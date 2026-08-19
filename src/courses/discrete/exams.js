@@ -5652,8 +5652,8 @@ export const EXAMS = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2020 (תש"פ) — מועד א'.  Source: merged PDF (24.02.20).
-  //  verified: false — שאלות טרם נקראו.
+  //  2020 (תש"פ) — מועד א'.  Source: merged PDF pp. 144–157 (24/02/20).
+  //  15 שאלות: 12 פתוחות ×8 נק' + 3 רבות-ברירה ×4 נק' (סה"כ 108, מקס' 100).
   // ════════════════════════════════════════════════════════════════
   {
     code: "2020_א_I",
@@ -5661,9 +5661,2755 @@ export const EXAMS = [
     moed: "א",
     semester: "winter",
     date: "24.02.20",
-    lecturers: [],
-    verified: false,
-    parts: [],
-    questions: [],
+    lecturers: ["פרופ' אורית רז", "פרופ' אלכסנדר גורביץ'", 'ד"ר בנואה ביגון'],
+    duration_hours: 3,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "שאלות פתוחות",
+        points: 96,
+        choose: 12,
+        from: ["1", "2", "3", "5", "6", "8", "9", "11", "12", "13", "14", "15"],
+        note: "12 שאלות פתוחות — 8 נק' כל אחת",
+      },
+      {
+        name: "שאלות רבות ברירה",
+        points: 12,
+        choose: 3,
+        from: ["4", "7", "10"],
+        note: "3 שאלות אמריקאיות — 4 נק' כל אחת, ללא נימוק",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "א",
+        type: "true_false",
+        topic: "propositional_logic",
+        topics: ["sets"],
+        points: 8,
+        summary:
+          "נתונות $A=\\{4,8\\}$ ו-$B=\\{3,5,6\\}$. קבעו לגבי כל אחת מארבע הטענות עם כמתים $\\forall/\\exists$ על $y<x<2y$ האם היא נכונה.",
+        subparts: [
+          { id: "א", type: "true_false", topic: "propositional_logic", summary: "$\\forall x\\in A\\,\\exists y\\in B\\; y<x<2y$" },
+          { id: "ב", type: "true_false", topic: "propositional_logic", summary: "$\\exists x\\in A\\,\\forall y\\in B\\; y<x<2y$" },
+          { id: "ג", type: "true_false", topic: "propositional_logic", summary: "$\\forall y\\in B\\,\\exists x\\in A\\; y<x<2y$" },
+          { id: "ד", type: "true_false", topic: "propositional_logic", summary: "$\\exists y\\in B\\,\\forall x\\in A\\; y<x<2y$" },
+        ],
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "א",
+        type: "counterexample",
+        topic: "function_composition",
+        topics: ["injection_surjection", "functions"],
+        points: 8,
+        summary:
+          'נתונות $f:A\\to B$ ו-$g,h:B\\to A$ כך ש-$f$ חח"ע וגם $g\\circ f=h\\circ f$. האם בהכרח $g=h$?',
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "א",
+        type: "counterexample",
+        topic: "permutations",
+        topics: ["function_composition"],
+        points: 8,
+        summary:
+          "נתונות התמורות $f=\\binom{1\\,2\\,3\\,4\\,5\\,6\\,7}{2\\,3\\,1\\,5\\,6\\,7\\,4}$ ו-$g=\\binom{1\\,2\\,3\\,4\\,5\\,6\\,7}{1\\,2\\,3\\,6\\,7\\,4\\,5}$.",
+        subparts: [
+          { id: "א", type: "counterexample", topic: "permutations", summary: "האם קיים $k$ טבעי כך ש-$f=g^k$?" },
+          { id: "ב", type: "counterexample", topic: "permutations", summary: "האם קיים $k$ טבעי כך ש-$g=f^k$?" },
+        ],
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "counting_basic",
+        topics: ["inclusion_exclusion"],
+        points: 4,
+        summary:
+          "לוח משבצות $4\\times 6$ (4 עמודות, 6 שורות). בכמה אופנים לסמן משבצות כך שבכל עמודה בדיוק משבצת מסומנת אחת, ובשורה התחתונה לפחות משבצת מסומנת אחת?",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "א",
+        type: "counterexample",
+        topic: "relations",
+        points: 8,
+        summary:
+          "יהיו $R,S$ יחסים טרנזיטיביים מעל קבוצה $A$. האם $R\\setminus S$ בהכרח טרנזיטיבי?",
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "binomial",
+        topics: ["combinatorial_proof"],
+        points: 8,
+        summary:
+          "הוכיחו כי לכל $n$ טבעי: $\\displaystyle\\sum_{k=0}^{n-1}(n-k)\\,3^{k}\\binom{n}{k}=n\\cdot 2^{2n-2}$.",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "permutations_with_repetition",
+        topics: ["inclusion_exclusion"],
+        points: 4,
+        summary:
+          "מספר הפתרונות השלמים האי-שליליים של $x_1+x_2+x_3+x_4+x_5=9$ בתנאי $x_1\\ge 1$ וגם $x_5\\le 5$.",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "pigeonhole",
+        points: 8,
+        summary:
+          "$A=\\{1,3,5,\\ldots,25\\}$ (המספרים האי-זוגיים עד 25) ו-$S\\subset A$ עם $|S|=7$. הוכיחו שקיימות $X,Y\\subseteq S$ שונות ולא ריקות בעלות אותו מספר איברים ואותו סכום.",
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "inclusion_exclusion",
+        points: 8,
+        summary:
+          "הוכיחו את אי-שוויוני בונפרוני התחתונים עבור עוצמת איחוד קבוצות סופיות.",
+        subparts: [
+          {
+            id: "א",
+            type: "proof_short",
+            topic: "inclusion_exclusion",
+            summary:
+              "$|A_1\\cup A_2\\cup A_3|\\ge |A_1|+|A_2|+|A_3|-|A_1\\cap A_2|-|A_1\\cap A_3|-|A_2\\cap A_3|$",
+          },
+          {
+            id: "ב",
+            type: "proof_short",
+            topic: "inclusion_exclusion",
+            summary:
+              "$\\bigl|\\bigcup_{i=1}^{n}A_i\\bigr|\\ge\\sum_{i=1}^{n}|A_i|-\\sum_{1\\le i<j\\le n}|A_i\\cap A_j|$",
+          },
+        ],
+      },
+      {
+        id: "10",
+        number: 10,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "catalan",
+        topics: ["reflection_principle", "lattice_paths"],
+        points: 4,
+        summary:
+          "מספר הסדרות $a_1,\\ldots,a_{16}$ עם $a_k^2=1$, $\\sum_{i=1}^{16}a_i=\\sum_{i=1}^{8}a_i=0$, וסכומים חלקיים $\\sum_{i=1}^{k}a_i\\ne 0$ לכל $1\\le k\\le 7$ ולכל $9\\le k\\le 15$.",
+      },
+      {
+        id: "11",
+        number: 11,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "recurrence",
+        topics: ["induction"],
+        points: 8,
+        summary:
+          "הסדרה $a_n=4a_{n-1}-3a_{n-2}-4$ עם $a_1=7,\\;a_2=21$. הוכיחו כי $a_n=2\\cdot 3^{n}+2n-1$ לכל $n$ טבעי.",
+      },
+      {
+        id: "12",
+        number: 12,
+        chapter: "ב",
+        type: "compute",
+        topic: "asymptotics",
+        points: 8,
+        summary:
+          "$f(n)=\\sum_{i=1}^{n}i^{2}2^{i}$. מצאו $k,l$ ממשיים כך ש-$f=\\Theta(g)$ עבור $g(n)=n^{k}\\cdot 2^{ln}$.",
+      },
+      {
+        id: "13",
+        number: 13,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "connectivity",
+        topics: ["trees", "degree_sequence"],
+        points: 8,
+        summary:
+          "גרף $G=(V,E)$ עם $|E|=8$, ללא מעגלים פשוטים וללא קודקודים מדרגה 0, ובו 11 עלים בדיוק. רשמו את כל מספרי רכיבי הקשירות האפשריים, הוכיחו שאין אחרים ותנו דוגמה לכל אחד.",
+      },
+      {
+        id: "14",
+        number: 14,
+        chapter: "ג",
+        type: "counterexample",
+        topic: "hamilton_path",
+        topics: ["euler_path", "graph_basic"],
+        points: 8,
+        summary:
+          "בגרף קשיר $G=(V,E)$ עם $|V|=7,\\;|E|=8$: האם ייתכן מעגל המילטון? האם ייתכן מעגל אוילר?",
+        subparts: [
+          { id: "א", type: "counterexample", topic: "hamilton_path", summary: "האם ייתכן כי ב-$G$ קיים מעגל המילטון?" },
+          { id: "ב", type: "counterexample", topic: "euler_path", summary: "האם ייתכן כי ב-$G$ קיים מעגל אוילר?" },
+        ],
+      },
+      {
+        id: "15",
+        number: 15,
+        chapter: "ג",
+        type: "counterexample",
+        topic: "ramsey",
+        topics: ["graph_coloring"],
+        points: 8,
+        summary:
+          "צלעות $K_6$ צבועות באדום/כחול. נתון שהצלע $e=\\{u,v\\}$ אדומה וכן כל צלע בעלת קודקוד משותף עם $e$. האם בהכרח קיים $K_4$ שכל צלעותיו באותו צבע?",
+      },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  //  2020 (תש"פ) — מועד ב'.  Source: merged PDF pp. 158–171 (09/09/20).
+  //  אותו פורמט כמו מועד א': 12 פתוחות ×8 + 3 אמריקאיות ×4.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2020_ב_I",
+    year: 2020,
+    moed: "ב",
+    semester: "winter",
+    date: "09.09.20",
+    lecturers: ["פרופ' אורית רז", "פרופ' אלכסנדר גורביץ'", 'ד"ר בנואה ביגון'],
+    duration_hours: 3,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "שאלות פתוחות",
+        points: 96,
+        choose: 12,
+        from: ["1", "2", "3", "5", "6", "8", "9", "11", "12", "13", "14", "15"],
+        note: "12 שאלות פתוחות — 8 נק' כל אחת",
+      },
+      {
+        name: "שאלות רבות ברירה",
+        points: 12,
+        choose: 3,
+        from: ["4", "7", "10"],
+        note: "3 שאלות אמריקאיות — 4 נק' כל אחת, ללא נימוק",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "א",
+        type: "counterexample",
+        topic: "propositional_logic",
+        points: 8,
+        summary: "האם הפסוקים המורכבים $A,B$ שקולים?",
+        subparts: [
+          { id: "א", type: "counterexample", topic: "propositional_logic", summary: "$A=(P\\to Q)\\to R$ מול $B=(P\\to R)\\to Q$" },
+          { id: "ב", type: "counterexample", topic: "propositional_logic", summary: "$A=P\\to(Q\\to R)$ מול $B=Q\\to(P\\to R)$" },
+        ],
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "א",
+        type: "counterexample",
+        topic: "invertible_function",
+        topics: ["function_composition"],
+        points: 8,
+        summary:
+          "נתונות $f,h,g,l:A\\to A$ עם $f=h\\circ h$, $g=l\\circ l$, ו-$f$ הופכית של $g$. האם בהכרח $h$ הופכית של $l$?",
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "ב",
+        type: "recurrence",
+        topic: "recurrence",
+        topics: ["counting_basic"],
+        points: 8,
+        summary:
+          "מצאו נוסחת נסיגה ותנאי התחלה למספר המילים באורך $n$ מעל $\\{A,B\\}$ שבהן לא מופיעים הצירופים $AAA$ ו-$AAB$.",
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "counting_basic",
+        points: 4,
+        summary:
+          "לוח משבצות $4\\times 13$ (4 עמודות, 13 שורות). בכמה אופנים לסמן 5 משבצות כך שבשורה התחתונה יהיו בדיוק 3 מסומנות ובכל שאר השורות לכל היותר אחת?",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "א",
+        type: "compute",
+        topic: "partial_order",
+        topics: ["relations"],
+        points: 8,
+        summary:
+          "יחס סדר חלקי על $A=\\{1,\\ldots,7\\}$: $R=\\{(a,b)\\mid a+1<b\\ \\text{או}\\ a=b\\}$. שרטטו דיאגרמת הסה ומצאו את כל האיברים המינימליים והמקסימליים.",
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "binomial",
+        topics: ["combinatorial_proof"],
+        points: 8,
+        summary:
+          "הוכיחו כי לכל $n$ טבעי: $\\binom{2n}{1}+\\binom{2n}{3}+\\binom{2n}{5}+\\ldots+\\binom{2n}{2n-1}=2^{2n-1}$.",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "permutations_with_repetition",
+        topics: ["inclusion_exclusion"],
+        points: 4,
+        summary:
+          "בכמה אופנים לסדר בשורה 4 כדורים אדומים, 3 כחולים ו-2 צהובים כך שארבעת האדומים אינם ברצף? (כדורים באותו צבע זהים.)",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "pigeonhole",
+        points: 8,
+        summary:
+          "$A=\\{1,2,\\ldots,100\\}$ ו-$S\\subset A$ עם $|S|=76$. הוכיחו שקיימת תת-קבוצה של $S$ בת ארבעה איברים שסכומם 202.",
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "catalan",
+        topics: ["lattice_paths", "reflection_principle"],
+        points: 8,
+        summary:
+          "$C(n)$ = מספר המסלולים באורך $2n$ מ-$(0,0)$ ל-$(n,n)$ (צעדי ימינה/מעלה) שאינם עולים מעל $y=x$. הוכיחו כי $C(n)\\le 4^{n-1}$.",
+      },
+      {
+        id: "10",
+        number: 10,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "euler_phi",
+        topics: ["inclusion_exclusion"],
+        points: 4,
+        summary: "חשבו את $\\bigl|\\{x\\in\\mathbb{N}\\mid x\\le 490,\\ \\gcd(x,7070)=1\\}\\bigr|$.",
+      },
+      {
+        id: "11",
+        number: 11,
+        chapter: "א",
+        type: "counterexample",
+        topic: "permutations",
+        topics: ["function_composition"],
+        points: 8,
+        summary: "$f,g$ תמורות של $[6]$ מסדר 3.",
+        subparts: [
+          { id: "א", type: "counterexample", topic: "permutations", summary: "האם ייתכן ש-$f\\circ g$ מסדר 5?" },
+          { id: "ב", type: "counterexample", topic: "permutations", summary: "האם ייתכן ש-$f\\circ g$ מסדר 5 וגם $g\\circ f=f\\circ g$?" },
+        ],
+      },
+      {
+        id: "12",
+        number: 12,
+        chapter: "ב",
+        type: "compute",
+        topic: "asymptotics",
+        points: 8,
+        summary:
+          "$f(n)=\\tfrac{2}{1}+\\tfrac{3}{2}+\\tfrac{4}{3}+\\ldots+\\tfrac{n+1}{n}$. מצאו $k$ ממשי כך ש-$f=\\Theta(n^{k})$.",
+      },
+      {
+        id: "13",
+        number: 13,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "degree_sequence",
+        topics: ["pigeonhole", "graph_basic"],
+        points: 8,
+        summary: "גרף $G=(V,E)$ עם $|V|=8$ ו-$|E|=17$.",
+        subparts: [
+          { id: "א", type: "proof_short", topic: "degree_sequence", summary: "הוכיחו שקיים $v\\in V$ עם $\\deg(v)\\ge 5$." },
+          { id: "ב", type: "proof_short", topic: "graph_basic", summary: "הוכיחו שב-$G$ קיים משולש." },
+        ],
+      },
+      {
+        id: "14",
+        number: 14,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "euler_path",
+        topics: ["graph_basic"],
+        points: 8,
+        summary:
+          "$Q_3$ גרף הקובייה התלת-ממדית. $G'=(V,E')$ עם $E\\subseteq E'$ שבו קיים מעגל אוילר — מהו המספר המינימלי ומהו המקסימלי של צלעות $G'$? הוכיחו ותנו דוגמה.",
+      },
+      {
+        id: "15",
+        number: 15,
+        chapter: "ג",
+        type: "counterexample",
+        topic: "matching",
+        topics: ["halls_theorem", "bipartite"],
+        points: 8,
+        summary:
+          "בגרף דו-צדדי $G=(V,E)$ שני הצדדים בעלי אותו מספר איברים וגם $\\deg(v)\\ge 2$ לכל $v\\in V$. האם בהכרח קיים זיווג מושלם?",
+      },
+    ],
+  },
+  // ════════════════════════════════════════════════════════════════
+  //  2021 (תשפ"א) — מועד א'.  Source: merged PDF pp. 172–185 (15.07.21).
+  //  קורס 80181-2, מורה: ד"ר מוריה סיגרון. 13 שאלות ×8 נק' (מקס' 100), 3 שעות.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2021_א_I",
+    year: 2021,
+    moed: "א",
+    semester: "spring",
+    date: "15.07.21",
+    lecturers: ['ד"ר מוריה סיגרון'],
+    duration_hours: 3,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "כל השאלות",
+        points: 104,
+        choose: 13,
+        from: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"],
+        note: "13 שאלות ×8 נק' — הציון הסופי לא יעלה על 100",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "א",
+        type: "true_false",
+        topic: "propositional_logic",
+        topics: ["sets"],
+        points: 8,
+        summary:
+          "נתונות $A=\\{1,2,3\\}$ ו-$B=\\{2,4,6,8\\}$. קבעו לכל טענה עם כמתים האם היא נכונה (ללא הוכחה).",
+        subparts: [
+          { id: "א", type: "true_false", topic: "propositional_logic", summary: "$\\forall x\\in A\\,\\exists y\\in B\\;\\; y=2x$" },
+          { id: "ב", type: "true_false", topic: "propositional_logic", summary: "$\\exists x\\in A\\,\\forall y\\in B\\;\\; y=2x$" },
+          { id: "ג", type: "true_false", topic: "propositional_logic", summary: "$\\forall y\\in B\\,\\exists x\\in A\\;\\; y=2x$" },
+          { id: "ד", type: "true_false", topic: "propositional_logic", summary: "$\\exists y\\in B\\,\\forall x\\in A\\;\\; \\tfrac{y}{x}\\in\\mathbb{Z}$" },
+        ],
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "א",
+        type: "proof_short",
+        topic: "injection_surjection",
+        topics: ["function_composition"],
+        points: 8,
+        summary: "נתונות $f:A\\to B$ ו-$g:B\\to C$.",
+        subparts: [
+          { id: "א", type: "counterexample", topic: "injection_surjection", summary: "הפריכו: אם $g\\circ f$ על אז $f$ על." },
+          { id: "ב", type: "proof_short", topic: "injection_surjection", summary: 'הוכיחו: אם $g\\circ f$ על וגם $g$ חח"ע אז $f$ על.' },
+        ],
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "ב",
+        type: "compute",
+        topic: "derangement",
+        topics: ["permutations"],
+        points: 8,
+        summary:
+          "חשבו את מספר התמורות ב-$S_8$ שהן בו-זמנית אי-סדר מלא (derangement) ומסדר 2.",
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ב",
+        type: "compute",
+        topic: "permutations_combinations",
+        points: 8,
+        summary:
+          "זוג הורים וארבעת ילדיהם יושבים בשורה. ההורים יושבים זה לצד זה אך לא ליד הבן הבכור. בכמה אופנים?",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "א",
+        type: "proof_short",
+        topic: "relations",
+        topics: ["partial_order"],
+        points: 8,
+        summary:
+          "$R$ יחס סדר על $A\\ne\\emptyset$. מגדירים $S$ על $A$: $(a,b)\\in S$ אם"+
+          " ורק אם קיים $c\\in A$ עם $(a,c)\\in R$ וגם $(b,c)\\in R$.",
+        subparts: [
+          { id: "א", points: 3, type: "proof_short", topic: "relations", summary: "הוכיחו כי $S$ רפלקסיבי." },
+          { id: "ב", points: 2, type: "proof_short", topic: "relations", summary: "הוכיחו כי $S$ סימטרי." },
+          { id: "ג", points: 3, type: "counterexample", topic: "relations", summary: "הציגו דוגמה שבה $S$ אינו טרנזיטיבי." },
+        ],
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "ב",
+        type: "compute",
+        topic: "permutations_with_repetition",
+        topics: ["inclusion_exclusion"],
+        points: 8,
+        summary:
+          "מספר הפתרונות השלמים האי-שליליים של $x_1+x_2+x_3=40$ המקיימים $x_1\\ge 5$ וגם $x_2\\le 20$.",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ב",
+        type: "compute",
+        topic: "permutations_combinations",
+        topics: ["counting_basic"],
+        points: 8,
+        summary:
+          "בכד 12 כדורים שונים: 4 כחולים, 3 אדומים, 5 צהובים. מוציאים 6 כדורים בבת אחת.",
+        subparts: [
+          { id: "א", type: "compute", topic: "permutations_combinations", summary: "הוצאו בדיוק 2 כדורים מכל צבע." },
+          {
+            id: "ב",
+            type: "compute",
+            topic: "inclusion_exclusion",
+            summary: "הוצאו לפחות כדור כחול אחד, לפחות 2 אדומים ולפחות 2 צהובים.",
+          },
+        ],
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "ב",
+        type: "recurrence",
+        topic: "recurrence",
+        points: 8,
+        summary:
+          "מצאו נוסחת נסיגה ותנאי התחלה למספר הדרכים לרצף לוח $2\\times n$ במרצפות $2\\times 2$, $2\\times 1$ ו-$1\\times 2$ (אין צורך בנוסחה סגורה).",
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "pigeonhole",
+        points: 8,
+        summary: "שריג $3\\times 7$ של נקודות; כל נקודה נצבעת באדום או בכחול.",
+        subparts: [
+          { id: "א", type: "proof_short", topic: "pigeonhole", summary: "הוכיחו שבשורה העליונה יש לפחות 4 נקודות באותו צבע." },
+          {
+            id: "ב",
+            type: "proof_short",
+            topic: "pigeonhole",
+            summary: "הוכיחו שבכל צביעה כזו קיים מלבן שארבעת קודקודיו צבועים באותו צבע.",
+          },
+        ],
+      },
+      {
+        id: "10",
+        number: 10,
+        chapter: "ג",
+        type: "compute",
+        topic: "prufer_sequence",
+        topics: ["trees"],
+        points: 8,
+        summary: "$V=\\{v_1,\\ldots,v_6\\}$ — מנייה של עצים מסומנים על $V$.",
+        subparts: [
+          { id: "א", type: "compute", topic: "prufer_sequence", summary: "כמה עצים על $V$ שבהם $v_1$ עלה ו-$\\{v_1,v_2\\}$ צלע?" },
+          { id: "ב", type: "compute", topic: "prufer_sequence", summary: "כמה עצים על $V$ שבהם $v_1,v_2,v_3$ הם עלים?" },
+        ],
+      },
+      {
+        id: "11",
+        number: 11,
+        chapter: "ב",
+        type: "compute",
+        topic: "asymptotics",
+        points: 8,
+        summary: "$f(n)=\\sum_{i=1}^{n}\\sqrt{i}$. מצאו $a\\in\\mathbb{R}$ כך ש-$f(n)=\\Theta(n^{a})$.",
+      },
+      {
+        id: "12",
+        number: 12,
+        chapter: "ג",
+        type: "proof_theorem",
+        topic: "ramsey",
+        points: 8,
+        summary: "הוכיחו כי מספר רמזי $R(3,n)$ גדול ממש מ-$n$ לכל $n=2,3,4,\\ldots$",
+      },
+      {
+        id: "13",
+        number: 13,
+        chapter: "ב",
+        type: "compute",
+        topic: "lattice_paths",
+        topics: ["inclusion_exclusion"],
+        points: 8,
+        summary:
+          "בשריג $7\\times 7$ (נקודות $(i,j)$, $0\\le i,j\\le 6$) ו-$D=\\{(1,1),(2,2),(3,3),(4,4),(5,5)\\}$ — כמה מסלולים באורך 12 מ-$(0,0)$ ל-$(6,6)$ אינם עוברים בנקודות $D$?",
+      },
+    ],
+  },
+  // ════════════════════════════════════════════════════════════════
+  //  2021 (תשפ"א) — מועד ב'.  Source: merged PDF pp. 186–196 (05.08.21).
+  //  קורס 80181-2, מורה: ד"ר מוריה סיגרון. 13 שאלות ×8 נק' (מקס' 100), 3 שעות.
+  //  הערה: עמוד 11 של השאלון חסר בסריקה — שאלה 13 אינה מתועדת כאן.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2021_ב_I",
+    year: 2021,
+    moed: "ב",
+    semester: "spring",
+    date: "05.08.21",
+    lecturers: ['ד"ר מוריה סיגרון'],
+    duration_hours: 3,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "כל השאלות",
+        points: 104,
+        choose: 13,
+        from: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"],
+        note: "13 שאלות ×8 נק' — הציון הסופי לא יעלה על 100",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "fibonacci",
+        topics: ["induction"],
+        points: 8,
+        summary:
+          "סדרת פיבונאצ'י $a_{n+2}=a_{n+1}+a_n$, $a_1=a_2=1$. הוכיחו כי $a_{4n}$ מתחלק ב-3 לכל $n\\in\\mathbb{N}$.",
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "א",
+        type: "true_false",
+        topic: "cardinality",
+        topics: ["countable"],
+        points: 8,
+        summary:
+          "השלימו $<$, $>$ או $=$ בין העוצמות (ללא נימוק): $|\\mathbb{N}|$ מול $|\\mathbb{Q}|$; $|\\mathbb{R}\\setminus\\mathbb{Q}|$ מול $|(0,1)|$; $|\\{a+b\\sqrt{2}: a,b\\in\\mathbb{Q}\\}|$ מול $|\\{x+\\pi: x\\in\\mathbb{R}\\}|$; $|(\\mathbb{Q}\\cap(0,1))\\times\\mathbb{Q}|$ מול $|((0,1)\\times\\mathbb{Q})\\cap\\mathbb{Q}|$.",
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "א",
+        type: "counterexample",
+        topic: "functions",
+        points: 8,
+        summary: "$f:A\\to B$ ו-$D\\subset B$.",
+        subparts: [
+          { id: "א", type: "counterexample", topic: "functions", summary: "הוכיחו או הפריכו: $f\\bigl(f^{-1}(D)\\bigr)\\subseteq D$." },
+          { id: "ב", type: "counterexample", topic: "functions", summary: "הוכיחו או הפריכו: $f\\bigl(f^{-1}(D)\\bigr)\\supseteq D$." },
+        ],
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "binomial",
+        points: 8,
+        summary:
+          "יהי $n\\ge 1$. הראו כי $\\displaystyle\\sum_{k=0}^{n}\\binom{n}{k}36^{k/2}\\,125^{(n-k)/3}(-1)^{n-k}=1$.",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "ב",
+        type: "compute",
+        topic: "inclusion_exclusion",
+        topics: ["permutations_combinations"],
+        points: 8,
+        summary:
+          'בכמה דרכים ניתן לסדר את האותיות א,ב,ג,ד,ה,ו,ז,ח כך שאף אחד מהצירופים "אבג" ו-"בגדה" אינו מופיע?',
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "ב",
+        type: "compute",
+        topic: "fourth_problem",
+        topics: ["multinomial"],
+        points: 8,
+        summary: "חלוקת 20 אנשים ל-4 קבוצות כדורסל בנות 5.",
+        subparts: [
+          { id: "א", type: "compute", topic: "fourth_problem", summary: "כשאין הבדל בין הקבוצות (רק מי עם מי)." },
+          { id: "ב", type: "compute", topic: "multinomial", summary: "כשכל קבוצה מקבלת חולצה בצבע אחר." },
+        ],
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ב",
+        type: "compute",
+        topic: "permutations_with_repetition",
+        points: 8,
+        summary:
+          "בכמה דרכים לסדר בשורה 7 כדורים לבנים ו-10 כדורים שחורים כך שלא יהיו 2 כדורים לבנים סמוכים?",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "erdos_szekeres",
+        points: 8,
+        summary: "תת-סדרות מונוטוניות בסדרות של מספרים שונים.",
+        subparts: [
+          {
+            id: "א",
+            type: "compute",
+            topic: "erdos_szekeres",
+            summary: "בסדרה בת 11 מספרים שונים ללא תת-סדרה עולה באורך 6 — מהו $n$ שעבורו מובטחת תת-סדרה יורדת באורך $n$?",
+          },
+          {
+            id: "ב",
+            type: "compute",
+            topic: "erdos_szekeres",
+            summary: "בנו סדרה בת 10 מספרים שונים ללא תת-סדרה עולה באורך 6 וללא תת-סדרה יורדת באורך $n$.",
+          },
+        ],
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "א",
+        type: "proof_short",
+        topic: "equivalence_relation",
+        topics: ["power_set"],
+        points: 8,
+        summary:
+          "$A=\\{1,2,3,4\\}$ ו-$R=\\{(X,Y): X,Y\\in P(A),\\ |X|=|Y|\\}$ יחס על $P(A)$.",
+        subparts: [
+          { id: "א", type: "true_false", topic: "equivalence_relation", summary: "האם $(\\{1,2\\},\\{2,3,4\\})\\in R$?" },
+          { id: "ב", type: "proof_short", topic: "equivalence_relation", summary: "הסבירו מדוע $R$ יחס שקילות ותארו את מחלקת השקילות של $\\{1,2\\}$." },
+          { id: "ג", type: "compute", topic: "equivalence_relation", summary: "כמה מחלקות שקילות יש ל-$R$?" },
+        ],
+      },
+      {
+        id: "10",
+        number: 10,
+        chapter: "ב",
+        type: "compute",
+        topic: "permutations_with_repetition",
+        topics: ["asymptotics"],
+        points: 8,
+        summary: "$f(n)$ = מספר הדרכים לצבוע $n$ כדורים זהים ב-5 צבעים.",
+        subparts: [
+          { id: "א", type: "compute", topic: "permutations_with_repetition", summary: "מצאו נוסחה מפורשת ל-$f(n)$ (ללא נימוק)." },
+          { id: "ב", type: "compute", topic: "asymptotics", summary: "מצאו $k\\in\\mathbb{N}$ כך ש-$f(n)=\\Theta(n^{k})$ והוכיחו." },
+        ],
+      },
+      {
+        id: "11",
+        number: 11,
+        chapter: "ג",
+        type: "true_false",
+        topic: "euler_path",
+        topics: ["hamilton_path", "graph_basic"],
+        points: 8,
+        summary:
+          "גרף הקובייה ה-$n$-ממדית $Q_n$: קבעו (ללא נימוק) האם ב-$Q_4$ קיים מעגל אוילר, האם ב-$Q_4$ קיימת מסילת המילטון, והאם קיימים כאלה ב-$Q_5$.",
+      },
+      {
+        id: "12",
+        number: 12,
+        chapter: "ב",
+        type: "compute",
+        topic: "derangement",
+        topics: ["permutations_combinations"],
+        points: 8,
+        summary: "נתונים $n$ גברים ו-$n$ נשים.",
+        subparts: [
+          { id: "א", type: "compute", topic: "permutations_combinations", summary: "בכמה דרכים לשדך אותם ל-$n$ זוגות (רק מי משודך למי)?" },
+          {
+            id: "ב",
+            type: "compute",
+            topic: "derangement",
+            summary: "בכמה דרכים, אם לכל גבר יש בדיוק אחות אחת בין הנשים ואסור לשדך אח ואחות?",
+          },
+        ],
+      },
+      {
+        // עמוד 11 של השאלון חסר בסריקה — נוסח השאלה אינו זמין.
+        id: "13",
+        number: 13,
+        points: 8,
+        missing: true,
+      },
+    ],
+  },
+  // ════════════════════════════════════════════════════════════════
+  //  2022 (תשפ"ב) — מועד ב' סמסטר א'.  Source: merged PDF pp. 197–206 (03/03/22).
+  //  14 שאלות: 5 פתוחות ×13 נק' (ענו על 4) + 9 רבות-ברירה ×6 נק'.  2.5 שעות.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2022_ב_I",
+    year: 2022,
+    moed: "ב",
+    semester: "winter",
+    date: "03.03.22",
+    lecturers: ["פרופ' אלכסנדר גורביץ'", "פרופ' אורית רז", 'ד"ר נעה ניצן'],
+    duration_hours: 2.5,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "שאלות פתוחות",
+        points: 52,
+        choose: 4,
+        from: ["2", "4", "6", "8", "10"],
+        note: "ענו על 4 מתוך 5 — 13 נק' כל שאלה",
+      },
+      {
+        name: "שאלות רבות ברירה",
+        points: 54,
+        choose: 9,
+        from: ["1", "3", "5", "7", "9", "11", "12", "13", "14"],
+        note: "ענו על כל 9 — 6 נק' כל שאלה, ללא נימוק",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "asymptotics",
+        topics: ["permutations_with_repetition"],
+        points: 6,
+        summary:
+          "$a_n$ = מספר הדרכים לסדר בשורה 3 כדורים כחולים, 3 צהובים ו-$n$ אדומים (כדורים באותו צבע זהים). מהו סדר קצב הגידול הפולינומיאלי של $(a_n)$?",
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "binomial",
+        topics: ["combinatorial_proof"],
+        points: 13,
+        summary:
+          "הוכיחו כי לכל $k,n\\in\\mathbb{N}$ עם $3\\le k\\le n-3$: $\\binom{n-3}{k-3}+3\\binom{n-3}{k-2}+3\\binom{n-3}{k-1}+\\binom{n-3}{k}=\\binom{n}{k}$.",
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "א",
+        type: "multiple_choice",
+        topic: "partial_order",
+        points: 6,
+        summary:
+          "$A=\\{(x,y)\\in\\mathbb{N}\\times\\mathbb{N}\\mid 3\\le x+y\\le 5\\}$ עם הסדר החלקי $((x_1,y_1),(x_2,y_2))\\in R \\iff x_1\\le x_2$ וגם $y_1\\le y_2$. כמה איברים מינימליים יש ב-$A$? (כאשר $0\\notin\\mathbb{N}$)",
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "pigeonhole",
+        points: 13,
+        summary:
+          "$A=\\{1,\\ldots,7\\}$, $B=\\{1,\\ldots,8\\}$ ו-$S\\subseteq A\\times B$ עם $|S|=29$. הוכיחו שקיימים $(x_1,y_1),(x_2,y_2)\\in S$ עם $x_2=x_1$ ו-$y_2=y_1+1$.",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "ג",
+        type: "multiple_choice",
+        topic: "degree_sequence",
+        topics: ["connectivity"],
+        points: 6,
+        summary:
+          "גרף קשיר $G=(V,E)$ שבו בדיוק שישה קודקודים מדרגה 3 ולשאר הקודקודים דרגה קטנה מ-3. מהו המספר המקסימלי של קודקודים מדרגה 1?",
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "induction",
+        topics: ["recurrence"],
+        points: 13,
+        summary:
+          "סדרה $(a_n)_{n=1}^{\\infty}$ עם $a_1=1$ ו-$a_n\\le a_{n+1}\\le 2a_n$ לכל $n$. הוכיחו שניתן להציג כל מספר טבעי כסכום של איברים שונים של הסדרה.",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "permutations_with_repetition",
+        points: 6,
+        summary:
+          "מספר הפתרונות השלמים האי-שליליים של $x_1+\\ldots+x_9=7$ המקיימים $x_1+x_2+x_3=3$.",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "ramsey",
+        topics: ["graph_coloring"],
+        points: 13,
+        summary:
+          "צלעות $K_9$ צבועות באדום/כחול, וקיימים $u,v,w$ שכל צלע הנוגעת לפחות באחד מהם אדומה. הוכיחו שקיים $K_6$ אדום כולו או $K_3$ כחול כולו.",
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "fourth_problem",
+        points: 6,
+        summary: "בכמה דרכים לחלק כיתה של $2n$ ילדים ל-$n$ זוגות (ללא חשיבות לסדר הזוגות)?",
+      },
+      {
+        id: "10",
+        number: 10,
+        chapter: "א",
+        type: "proof_short",
+        topic: "cardinality",
+        topics: ["functions"],
+        points: 13,
+        summary:
+          'בנו במפורש פונקציה חח"ע ועל מ-$\\{f:\\mathbb{N}\\to\\{0,1\\}\\}$ אל $\\{f:\\mathbb{N}\\to\\{0,1,\\ldots,7\\}\\}$.',
+      },
+      {
+        id: "11",
+        number: 11,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "inclusion_exclusion",
+        points: 6,
+        summary:
+          "בסקר בקרב 32 סטודנטים כל אחד אוהב לפחות שתיים מהתוספות זיתים/פטריות/אננס; 21 אוהבי זיתים, 22 אוהבי פטריות, 24 אוהבי אננס. כמה אוהבים את כל השלוש?",
+      },
+      {
+        id: "12",
+        number: 12,
+        chapter: "א",
+        type: "multiple_choice",
+        topic: "functions",
+        topics: ["injection_surjection"],
+        points: 6,
+        summary:
+          'נתונות $f:A\\to B$ ו-$S\\subseteq B$. איזו מהטענות על $f(f^{-1}(S))$ ביחס ל-$S$ (תחת הנחות חח"ע/על) אינה נכונה?',
+      },
+      {
+        id: "13",
+        number: 13,
+        chapter: "ג",
+        type: "multiple_choice",
+        topic: "trees",
+        topics: ["degree_sequence"],
+        points: 6,
+        summary:
+          "$G$ עץ על $V=\\{v_1,\\ldots,v_7\\}$. איזו מהסדרות הנתונות יכולה להיות סדרת הדרגות של $G$?",
+      },
+      {
+        id: "14",
+        number: 14,
+        chapter: "א",
+        type: "multiple_choice",
+        topic: "relations",
+        topics: ["functions"],
+        points: 6,
+        summary:
+          "$R=R_f=\\{(a,b)\\in A\\times A\\mid f(a)=b\\}$ עבור $f:A\\to A$ ו-$|A|\\ge 2$. האם נכון ש-$R$ סימטרי גורר $f=\\mathrm{Id}_A$, והאם $R$ טרנזיטיבי גורר $f=\\mathrm{Id}_A$?",
+      },
+    ],
+  },
+  // ════════════════════════════════════════════════════════════════
+  //  2022 (תשפ"ב) — מועד א' סמסטר ב'.  Source: merged PDF pp. 207–216 (19/07/22).
+  //  12 שאלות: 6 פתוחות ×12 נק' + 6 רבות-ברירה ×5 נק'.  2.5 שעות.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2022_קיץ_א_I",
+    year: 2022,
+    moed: "א",
+    semester: "spring",
+    date: "19.07.22",
+    lecturers: ["פרופ' אלכסנדר גורביץ'"],
+    duration_hours: 2.5,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "שאלות פתוחות",
+        points: 72,
+        choose: 6,
+        from: ["2", "4", "6", "8", "10", "12"],
+        note: "6 שאלות פתוחות — 12 נק' כל אחת",
+      },
+      {
+        name: "שאלות רבות ברירה",
+        points: 30,
+        choose: 6,
+        from: ["1", "3", "5", "7", "9", "11"],
+        note: "6 שאלות אמריקאיות — 5 נק' כל אחת, ללא נימוק",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "א",
+        type: "multiple_choice",
+        topic: "permutations",
+        points: 5,
+        summary: "$s$ תמורה של $[20]$ מסדר 72. מהו הסדר של $s^{420}$?",
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "binomial",
+        topics: ["combinatorial_proof"],
+        points: 12,
+        summary:
+          "הוכיחו כי לכל $n\\in\\mathbb{N}$: $\\binom{4n}{1}+\\binom{4n}{3}+\\binom{4n}{5}+\\ldots+\\binom{4n}{2n-1}=16^{\\,n-1/2}$.",
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "א",
+        type: "multiple_choice",
+        topic: "equivalence_relation",
+        topics: ["power_set", "binomial"],
+        points: 5,
+        summary:
+          "$A=P(\\{1,\\ldots,6\\})$ ו-$R=\\{(S,T)\\in A\\times A\\mid |S|=|T|\\}$ יחס שקילות. מהו גודל מחלקת השקילות הגדולה ביותר?",
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "pigeonhole",
+        topics: ["modular_arithmetic"],
+        points: 12,
+        summary: "הוכיחו כי קיים $n\\in\\mathbb{N}$, $n\\le 119$, כך ש-$5^{n}-1$ מתחלק ב-119.",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "counting_basic",
+        points: 5,
+        summary:
+          "כמה מספרים תלת-ספרתיים אפשר להרכיב מהספרות $1,2,3,4,5$ (עם חזרות) כך שמכפלת שלוש הספרות זוגית?",
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "ב",
+        type: "recurrence",
+        topic: "recurrence",
+        points: 12,
+        summary:
+          "מצאו נוסחת נסיגה ותנאי התחלה למספר המילים באורך $n$ מעל $\\{A,B,C,D\\}$ שבהן לא מופיעים הצירופים $AB,AC,BA,BC,AD,BD$.",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "catalan",
+        points: 5,
+        summary:
+          "קודקודי מעושר קמור ממוספרים $1..10$ לפי הסדר. בכמה שילושים (טריאנגולציות) של המעושר האלכסון $\\{1,5\\}$ הוא צלע של אחד המשולשים?",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "ג",
+        type: "counterexample",
+        topic: "hamilton_path",
+        topics: ["degree_sequence"],
+        points: 12,
+        summary:
+          "בגרף יש בדיוק 5 קודקודים מדרגה 3 ולשאר הקודקודים דרגה קטנה מ-3. האם ייתכן שיש בו מעגל המילטון? הוכיחו או תנו דוגמה.",
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ג",
+        type: "multiple_choice",
+        topic: "graph_basic",
+        topics: ["counting_basic", "power_set"],
+        points: 5,
+        summary:
+          "$V=\\{S\\subseteq\\{1,\\ldots,7\\}\\mid |S|=2$ או $|S|=4\\}$ ו-$E=\\{\\{S,T\\}\\mid S\\ne T,\\ S\\subseteq T\\}$. חשבו את $|E|$.",
+      },
+      {
+        id: "10",
+        number: 10,
+        chapter: "ג",
+        type: "counterexample",
+        topic: "matching",
+        topics: ["bipartite", "halls_theorem"],
+        points: 12,
+        summary:
+          "בגרף דו-צדדי קשיר ששני צדדיו שווים בגודלם ומספר צלעותיו שווה למספר קודקודיו — האם בהכרח קיים זיווג מושלם?",
+      },
+      {
+        id: "11",
+        number: 11,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "asymptotics",
+        topics: ["counting_basic"],
+        points: 5,
+        summary:
+          "$a_n$ = מספר הדרכים להכניס 20 כדורים שונים ל-$n$ תאים שונים כך שבכל שני תאים לא ריקים מספר הכדורים שווה. מהו סדר קצב הגידול הפולינומיאלי של $(a_n)$?",
+      },
+      {
+        id: "12",
+        number: 12,
+        chapter: "א",
+        type: "proof_short",
+        topic: "cardinality",
+        topics: ["functions"],
+        points: 12,
+        summary: 'בנו במפורש פונקציה חח"ע ועל מ-$\\mathbb{N}\\times(0,1]$ ל-$(0,1]$.',
+      },
+    ],
+  },
+  // ════════════════════════════════════════════════════════════════
+  //  2022 (תשפ"ב) — מועד ב' סמסטר ב'.  Source: merged PDF pp. 217–226 (11/08/22).
+  //  12 שאלות: 6 פתוחות ×12 נק' + 6 רבות-ברירה ×5 נק'.  2.5 שעות.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2022_קיץ_ב_I",
+    year: 2022,
+    moed: "ב",
+    semester: "spring",
+    date: "11.08.22",
+    lecturers: ["פרופ' אלכסנדר גורביץ'"],
+    duration_hours: 2.5,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "שאלות פתוחות",
+        points: 72,
+        choose: 6,
+        from: ["2", "4", "6", "8", "10", "12"],
+        note: "6 שאלות פתוחות — 12 נק' כל אחת",
+      },
+      {
+        name: "שאלות רבות ברירה",
+        points: 30,
+        choose: 6,
+        from: ["1", "3", "5", "7", "9", "11"],
+        note: "6 שאלות אמריקאיות — 5 נק' כל אחת, ללא נימוק",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "permutations_combinations",
+        points: 5,
+        summary:
+          "בכמה אופנים 5 אנשים (וביניהם אב ובנו) יכולים להסתדר בשורה כך שהאב יעמוד משמאל לבן אך לא לידו?",
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "א",
+        type: "proof_short",
+        topic: "relations",
+        points: 12,
+        summary:
+          "האם היחס $R=\\{(x,y)\\in\\mathbb{N}\\times\\mathbb{N}\\mid x^{2}=y\\}$ רפלקסיבי, סימטרי, אנטי-סימטרי, טרנזיטיבי? הוכיחו או הביאו דוגמאות נגדיות.",
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "equivalence_relation",
+        topics: ["graph_coloring", "counting_basic"],
+        points: 5,
+        summary:
+          "$C$ = צביעות צלעות מחומש משוכלל ב-3 צבעים ללא שתי צלעות סמוכות באותו צבע; שתי צביעות שקולות אם אפשר לקבל אחת מהשנייה בסיבוב. כמה מחלקות שקילות?",
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "bipartite",
+        topics: ["pigeonhole", "degree_sequence"],
+        points: 12,
+        summary:
+          "$G$ דו-צדדי עם $|V_1|=16$, $|V_2|=19$ ו-$\\deg(v)\\ge 6$ לכל $v\\in V_1$. הוכיחו שקיים $w\\in V_2$ עם $\\deg(w)\\ge 6$.",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "permutations_with_repetition",
+        points: 5,
+        summary:
+          "בכמה אופנים לסדר 20 כדורים לבנים ו-4 שחורים בשורה כך שבקצוות יהיו כדורים שחורים ובין כל זוג כדורים שחורים לפחות 4 לבנים? (כדורים באותו צבע זהים.)",
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "ב",
+        type: "recurrence",
+        topic: "recurrence",
+        points: 12,
+        summary:
+          "מצאו נוסחת נסיגה ותנאי התחלה למספר המילים באורך $n$ מעל $\\{A,B,C,D\\}$ שבהן לא מופיעים הצירופים $AC,BA,AB,BB,AA$.",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "catalan",
+        topics: ["reflection_principle", "lattice_paths"],
+        points: 5,
+        summary:
+          "מספר הסדרות $a_1,\\ldots,a_{12}$ עם $a_k\\in\\{-1,1\\}$, $\\sum_{i=1}^{12}a_i=0$, סכומים חלקיים אי-שליליים, וקיים $1\\le m\\le 11$ עם $\\sum_{i=1}^{m}a_i=0$.",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "ג",
+        type: "counterexample",
+        topic: "euler_path",
+        topics: ["degree_sequence"],
+        points: 12,
+        summary:
+          "$G=(V,E)$ עם $|E|\\ge|V|=5$. האם בהכרח קיים גרף $G'$ עם $|V'|=|V|$ ו-$|E'|=|E|$ שבו יש מעגל אוילר? הוכיחו או הביאו דוגמה נגדית.",
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ג",
+        type: "multiple_choice",
+        topic: "connectivity",
+        topics: ["graph_basic"],
+        points: 5,
+        summary: "מהו המספר המקסימלי של צלעות בגרף לא קשיר בעל 8 קודקודים?",
+      },
+      {
+        id: "10",
+        number: 10,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "ramsey",
+        topics: ["graph_coloring"],
+        points: 12,
+        summary:
+          "צלעות $K_{66}$ צבועות ב-4 צבעים (אדום, כחול, צהוב, ירוק). הוכיחו שקיים תת-גרף $K_3$ שכל צלעותיו באותו צבע.",
+      },
+      {
+        id: "11",
+        number: 11,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "asymptotics",
+        topics: ["counting_basic"],
+        points: 5,
+        summary:
+          "$a_n$ = מספר הדרכים להכניס 20 כדורים שונים ל-$n$ תאים שונים כך שהתא הראשון אינו ריק. מהו סדר קצב הגידול הפולינומיאלי?",
+      },
+      {
+        id: "12",
+        number: 12,
+        chapter: "א",
+        type: "proof_short",
+        topic: "countable",
+        topics: ["cardinality"],
+        points: 12,
+        summary: "הוכיחו כי $\\mathbb{N}\\times\\mathbb{N}\\times\\mathbb{N}$ בת מנייה.",
+      },
+    ],
+  },
+  // ════════════════════════════════════════════════════════════════
+  //  2023 (תשפ"ג) — מועד א' סמסטר א'.  Source: merged PDF pp. 227–236 (21/02/23).
+  //  12 שאלות: 6 פתוחות ×12 נק' + 6 רבות-ברירה ×5 נק'.  2.5 שעות.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2023_א_I",
+    year: 2023,
+    moed: "א",
+    semester: "winter",
+    date: "21.02.23",
+    lecturers: ['ד"ר נעה ניצן', 'ד"ר צור לוריא', "פרופ' אלכסנדר גורביץ'"],
+    duration_hours: 2.5,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "שאלות פתוחות",
+        points: 72,
+        choose: 6,
+        from: ["2", "4", "6", "8", "10", "12"],
+        note: "6 שאלות פתוחות — 12 נק' כל אחת",
+      },
+      {
+        name: "שאלות רבות ברירה",
+        points: 30,
+        choose: 6,
+        from: ["1", "3", "5", "7", "9", "11"],
+        note: "6 שאלות אמריקאיות — 5 נק' כל אחת, ללא נימוק",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "א",
+        type: "multiple_choice",
+        topic: "partial_order",
+        points: 5,
+        summary:
+          "יחס סדר חלקי על $A=\\{1,\\ldots,100\\}$: $R=\\{(a,b)\\mid \\exists k\\in\\mathbb{N}\\cup\\{0\\},\\ b=2^{k}a\\}$. כמה איברים מינימליים יש ב-$A$?",
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "binomial",
+        topics: ["combinatorial_proof"],
+        points: 12,
+        summary:
+          "הוכיחו כי לכל $n\\in\\mathbb{N}$: $\\displaystyle\\sum_{k=0}^{n}(2k+1)\\binom{n}{k}=(n+1)2^{n}$.",
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "counting_basic",
+        points: 5,
+        summary:
+          "בכמה אופנים להכניס 5 כדורים שונים ל-5 תאים מסודרים שונים כך שבתא הראשון יהיו בדיוק 2 כדורים?",
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "pigeonhole",
+        points: 12,
+        summary:
+          "נתונים 52 מספרים שלמים שונים בין 1 ל-101. הוכיחו שניתן לבחור מתוכם $a,b,c$ עם $a+b=c$.",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "permutations_with_repetition",
+        topics: ["inclusion_exclusion"],
+        points: 5,
+        summary:
+          "כמה מספרים בעלי 4 ספרות אינם מכילים את הספרה 0 וסכום ספרותיהם שווה ל-13?",
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "induction",
+        topics: ["counting_basic"],
+        points: 12,
+        summary:
+          "$A$ קבוצת מספרים טבעיים עם $|A|\\ge 2$. הוכיחו באינדוקציה כי $|\\{a+b\\mid a,b\\in A,\\ a\\ne b\\}|\\ge 2|A|-3$.",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "catalan",
+        points: 5,
+        summary:
+          "מהו מספר השילושים (טריאנגולציות) של מתומן קמור שבהם לכל קודקוד קיים משולש של השילוש שאינו מכיל אותו?",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "ג",
+        type: "counterexample",
+        topic: "degree_sequence",
+        points: 12,
+        summary:
+          "האם קיים גרף בעל עשרה קודקודים שבו דרגת שישה מהם היא 7 ודרגת ארבעת האחרים היא 3? הביאו דוגמה או הוכיחו שלא.",
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ג",
+        type: "multiple_choice",
+        topic: "trees",
+        topics: ["connectivity"],
+        points: 5,
+        summary:
+          "גרף ללא מעגלים פשוטים עם 100 קודקודים ו-30 רכיבי קשירות — כמה צלעות יש בו?",
+      },
+      {
+        id: "10",
+        number: 10,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "euler_path",
+        topics: ["hamilton_path", "bipartite"],
+        points: 12,
+        summary:
+          "$U=\\{1,\\ldots,8\\}$, $V_1$ תת-הקבוצות בגודל 4, $V_2$ תת-הקבוצות בגודל 2, ו-$E=\\{\\{A,B\\}\\mid A\\subseteq B$ או $B\\subseteq A\\}$. האם ב-$G$ קיים מעגל אוילר? מעגל המילטון?",
+      },
+      {
+        id: "11",
+        number: 11,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "asymptotics",
+        topics: ["counting_basic"],
+        points: 5,
+        summary:
+          "$a_n$ = מספר הדרכים להכניס 10 כדורים זהים ל-$n$ תאים כך שאין שני תאים לא ריקים עם אותו מספר כדורים. מהו סדר קצב הגידול הפולינומיאלי?",
+      },
+      {
+        id: "12",
+        number: 12,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "halls_theorem",
+        topics: ["matching"],
+        points: 12,
+        summary:
+          "20 סוגי עוגיות, 20 עוגיות מכל סוג, מפוזרות באקראי ב-20 מגשים (20 עוגיות בכל מגש). הוכיחו שניתן לבחור עוגייה אחת מכל מגש כך שלא יהיו שתי עוגיות מאותו סוג.",
+      },
+    ],
+  },
+  // ════════════════════════════════════════════════════════════════
+  //  2023 (תשפ"ג) — מועד א' סמסטר ב'.  Source: merged PDF pp. 237–246 (26/07/23).
+  //  12 שאלות: 6 פתוחות ×12 נק' + 6 רבות-ברירה ×5 נק'.  2.5 שעות.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2023_קיץ_א_I",
+    year: 2023,
+    moed: "א",
+    semester: "spring",
+    date: "26.07.23",
+    lecturers: ['ד"ר נעה ניצן'],
+    duration_hours: 2.5,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "שאלות פתוחות",
+        points: 72,
+        choose: 6,
+        from: ["2", "4", "6", "8", "10", "12"],
+        note: "6 שאלות פתוחות — 12 נק' כל אחת",
+      },
+      {
+        name: "שאלות רבות ברירה",
+        points: 30,
+        choose: 6,
+        from: ["1", "3", "5", "7", "9", "11"],
+        note: "6 שאלות אמריקאיות — 5 נק' כל אחת, ללא נימוק",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "א",
+        type: "multiple_choice",
+        topic: "partial_order",
+        points: 5,
+        summary:
+          "$C=\\{(x,y)\\in[5]\\times[6]\\mid xy\\ge 7\\}$ עם הסדר החלקי $(x_1,y_1)\\preceq(x_2,y_2)\\iff x_1\\le x_2$ וגם $y_1\\le y_2$. כמה איברים מינימליים יש ב-$C$?",
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "combinatorial_proof",
+        topics: ["binomial", "graph_basic"],
+        points: 12,
+        summary:
+          "הוכיחו כי לכל $n\\ge 4$: $\\binom{\\binom{n}{2}}{2}=3\\binom{n}{4}+3\\binom{n}{3}$ (רמז: $\\binom{n}{2}$ = מספר הצלעות ב-$K_n$).",
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "א",
+        type: "multiple_choice",
+        topic: "permutations",
+        points: 5,
+        summary: "מה מספר התמורות $\\sigma:[8]\\to[8]$ המקיימות $|\\sigma(1)-\\sigma(2)|=1$?",
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "pigeonhole",
+        points: 12,
+        summary:
+          "נתונים 14 מספרים שונים זוגית $c_1,\\ldots,c_{14}\\in[92]$. הוכיחו שקיימים 4 אינדקסים שונים $i,j,k,l$ עם $c_i+c_j=c_k+c_l$.",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "permutations_with_repetition",
+        points: 5,
+        summary:
+          "במבחן 10 שאלות, כל אחת שווה 15 נק' ומנוקדת ב-$0,5,10$ או 15. בכמה דרכים שונות אפשר לקבל בדיוק 55 נקודות?",
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "א",
+        type: "counterexample",
+        topic: "functions",
+        topics: ["injection_surjection"],
+        points: 12,
+        summary:
+          "$f:A\\to B$ על ו-$C_1,C_2\\subseteq B$. הוכיחו או הפריכו: אם $f^{-1}(C_1)=f^{-1}(C_2)$ אז $C_1=C_2$.",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "binomial",
+        points: 5,
+        summary: "מהו המקדם של $x^{5}$ בפיתוח $\\bigl(\\sqrt{x}+\\tfrac{1}{\\sqrt[3]{x}}\\bigr)^{15}$?",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "euler_path",
+        topics: ["degree_sequence", "connectivity"],
+        points: 12,
+        summary:
+          "$G$ קשיר, רגולרי, עם מספר זוגי $n>1$ של קודקודים, וללא מעגל אוילר. בהינתן שהגרף המשלים $\\overline{G}$ קשיר, הוכיחו שב-$\\overline{G}$ יש מעגל אוילר.",
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "lattice_paths",
+        topics: ["reflection_principle"],
+        points: 5,
+        summary:
+          "כמה הילוכים שריגיים מ-$(0,0)$ ל-$(7,5)$ עוברים דרך $(3,2)$ ואינם עולים מעל הישר $y=x$ ואף לא חותכים אותו (מלבד בנקודת ההתחלה)?",
+      },
+      {
+        id: "10",
+        number: 10,
+        chapter: "ב",
+        type: "recurrence",
+        topic: "recurrence",
+        points: 12,
+        summary:
+          "$c_n$ = מספר הדרכים לטפס סולם בן $n$ שלבים בצעדים של 1, 2 או 3 שלבים, כאשר אסור לעלות פעמיים ברציפות שלב אחד. מצאו נוסחת נסיגה כולל מקרי בסיס.",
+      },
+      {
+        id: "11",
+        number: 11,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "asymptotics",
+        topics: ["permutations_with_repetition"],
+        points: 5,
+        summary:
+          "$a_n$ = מספר הדרכים לחלק 20 כדורים זהים ל-$n$ תאים שונים כך שמספר הכדורים בתא הראשון גדול או שווה למספרם בתא השני. מהו סדר קצב הגידול הפולינומיאלי?",
+      },
+      {
+        id: "12",
+        number: 12,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "halls_theorem",
+        topics: ["matching", "bipartite"],
+        points: 12,
+        summary:
+          "בחנות פרחים $n$ לקוחות ו-$n$ עציצים שונים; לכל לקוח רשימה של 3 עציצים וכל עציץ מופיע ברשימות של לכל היותר 3 לקוחות. הוכיחו שניתן למכור לכל לקוח עציץ מרשימתו.",
+      },
+    ],
+  },
+  // ════════════════════════════════════════════════════════════════
+  //  2023 (תשפ"ג) — מועד ב' סמסטר ב'.  Source: merged PDF pp. 247–256 (18/08/23).
+  //  12 שאלות: 6 פתוחות ×12 נק' + 6 רבות-ברירה ×5 נק'.  2.5 שעות.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2023_קיץ_ב_I",
+    year: 2023,
+    moed: "ב",
+    semester: "spring",
+    date: "18.08.23",
+    lecturers: ['ד"ר נעה ניצן'],
+    duration_hours: 2.5,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "שאלות פתוחות",
+        points: 72,
+        choose: 6,
+        from: ["2", "4", "6", "8", "10", "12"],
+        note: "6 שאלות פתוחות — 12 נק' כל אחת",
+      },
+      {
+        name: "שאלות רבות ברירה",
+        points: 30,
+        choose: 6,
+        from: ["1", "3", "5", "7", "9", "11"],
+        note: "6 שאלות אמריקאיות — 5 נק' כל אחת, ללא נימוק",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "א",
+        type: "multiple_choice",
+        topic: "propositional_logic",
+        points: 5,
+        summary:
+          "$p,q$ פסוקים אטומיים. הקיפו את הפסוק היחיד מבין המוצעים ששקול לוגית ל-$p\\wedge(\\lnot q)$.",
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "binomial",
+        topics: ["combinatorial_proof"],
+        points: 12,
+        summary:
+          "הוכיחו כי לכל $m,n\\in\\mathbb{N}$: $\\displaystyle\\sum_{k=1}^{m}\\binom{m}{k}\\binom{n-1}{k-1}=\\binom{n+m-1}{n}$.",
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "counting_basic",
+        topics: ["sets"],
+        points: 5,
+        summary:
+          "מהו מספר הזוגות הסדורים $(A,B)$ של קבוצות $A,B\\subseteq[8]$ המקיימות $A\\cup B=[8]$ ו-$|A\\cap B|=2$?",
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "pigeonhole",
+        points: 12,
+        summary:
+          "באולימפיאדה השתתפו 221 מדינות; אף מדינה לא זכתה ביותר מ-9 מדליות. הוכיחו שיש שתי מדינות שזכו באותו הרכב מדליות (זהב/כסף/ארד).",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "inclusion_exclusion",
+        topics: ["permutations_with_repetition"],
+        points: 5,
+        summary:
+          "כמה מילים באורך 9 מעל $\\{A,B,C\\}$ שבהן כל אות מופיעה בדיוק 3 פעמים, $A$ אינה האות הראשונה, $B$ אינה השנייה ו-$C$ אינה השלישית?",
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "א",
+        type: "compute",
+        topic: "equivalence_relation",
+        topics: ["power_set"],
+        points: 12,
+        summary:
+          "$A=P([4])$, $B=[2]$ ו-$E=\\{(S,T)\\in A\\times A\\mid S\\setminus B=T\\setminus B\\}$ יחס שקילות. מצאו קבוצת נציגים הכוללת איבר אחד בדיוק מכל מחלקת שקילות ונמקו.",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "multinomial",
+        topics: ["binomial"],
+        points: 5,
+        summary: "מהו המקדם של $x^{5}$ בפיתוח $(1-x+2x^{3})^{8}$?",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "euler_path",
+        topics: ["bipartite", "graph_basic"],
+        points: 12,
+        summary: "נתון גרף מצויר $G=([5],E)$ עם 5 קודקודים ו-8 צלעות.",
+        subparts: [
+          { id: "א", points: 4, type: "proof_short", topic: "euler_path", summary: "האם קיימת בגרף מסילת אוילר? הוכיחו." },
+          {
+            id: "ב",
+            points: 8,
+            type: "proof_short",
+            topic: "bipartite",
+            summary: "האם ניתן להסיר מ-$G$ שתי צלעות (בלי להסיר קודקודים) כך שיתקבל גרף דו-צדדי? הוכיחו.",
+          },
+        ],
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "lattice_paths",
+        topics: ["reflection_principle"],
+        points: 5,
+        summary:
+          "מספר הסדרות $(a_i)_{i=1}^{12}$ עם $a_i^{2}=a_i$, $\\sum_{i=1}^{12}a_i=8$, ו-$\\sum_{i=1}^{k}a_i\\ge \\tfrac{k}{2}$ לכל $k\\in[12]$.",
+      },
+      {
+        id: "10",
+        number: 10,
+        chapter: "ב",
+        type: "recurrence",
+        topic: "recurrence",
+        points: 12,
+        summary:
+          "מצאו נוסחה מפורשת (לא רקורסיבית) לסדרה $a_0=2$, $a_1=-1$, $a_n=6a_{n-2}-a_{n-1}$ לכל $n\\ge 2$.",
+      },
+      {
+        id: "11",
+        number: 11,
+        chapter: "ג",
+        type: "multiple_choice",
+        topic: "trees",
+        topics: ["degree_sequence"],
+        points: 5,
+        summary: "$T$ עץ עם 88 קודקודים שדרגת כל קודקוד בו היא 1 או 3. כמה עלים יש ב-$T$?",
+      },
+      {
+        id: "12",
+        number: 12,
+        chapter: "ג",
+        type: "proof_theorem",
+        topic: "ramsey",
+        topics: ["graph_coloring"],
+        points: 12,
+        summary: "מספרי רמזי וצביעת צלעות $K_{30}$ בשלושה צבעים.",
+        subparts: [
+          {
+            id: "א",
+            points: 3,
+            type: "proof_theorem",
+            topic: "ramsey",
+            summary: "הגדירו מספר רמזי והיעזרו בחסם $R(m,n)\\le\\binom{m+n-2}{m-1}$ כדי להסיק $R(3,5)\\le 15$.",
+          },
+          {
+            id: "ב",
+            points: 9,
+            type: "proof_short",
+            topic: "ramsey",
+            summary:
+              "צלעות $K_{30}$ צבועות ב-3 צבעים ולפחות 211 מהן אדומות. הוכיחו שקיים משולש אדום, או $K_5$ כחול כולו, או $K_5$ צהוב כולו.",
+          },
+        ],
+      },
+    ],
+  },
+  // ════════════════════════════════════════════════════════════════
+  //  2024 (תשפ"ד) — מועד א' סמסטר א'.  Source: merged PDF pp. 257–264 (03/04/24).
+  //  10 שאלות: 5 פתוחות ×15 נק' + 5 רבות-ברירה ×6 נק' (מקס' 100).  2 שעות.
+  //  ניתן לכתוב "אינני יודע/ת" ולקבל 3 נק' על שאלה (נקודה אחת על סעיף).
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2024_א_I",
+    year: 2024,
+    moed: "א",
+    semester: "winter",
+    date: "03.04.24",
+    lecturers: ["פרופ' אלכסנדר גורביץ'", 'ד"ר נעה ניצן', "פרופ' אורית רז"],
+    duration_hours: 2,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "שאלות פתוחות",
+        points: 75,
+        choose: 5,
+        from: ["2", "4", "6", "8", "10"],
+        note: "5 שאלות פתוחות — 15 נק' כל אחת",
+      },
+      {
+        name: "שאלות רבות ברירה",
+        points: 30,
+        choose: 5,
+        from: ["1", "3", "5", "7", "9"],
+        note: "5 שאלות אמריקאיות — 6 נק' כל אחת",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "א",
+        type: "multiple_choice",
+        topic: "functions",
+        topics: ["counting_basic"],
+        points: 6,
+        summary:
+          "$f:[6]\\to[3]$ עם $f(1)=f(2)=f(3)=1$, $f(4)=f(5)=2$, $f(6)=3$. כמה פונקציות $g:[6]\\to[3]$ מקיימות $\\forall x\\ne y\\ (f(x)=f(y)\\Rightarrow g(x)\\ne g(y))$?",
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "א",
+        type: "counterexample",
+        topic: "injection_surjection",
+        topics: ["function_composition"],
+        points: 15,
+        summary:
+          "$f:A\\to A$ עם $f\\circ f=f$ ו-$f\\ne \\mathrm{id}_A$. אילו מהטענות נכונות?",
+        subparts: [
+          { id: "א", type: "counterexample", topic: "injection_surjection", summary: 'האם $f$ בהכרח אינה חח"ע?' },
+          { id: "ב", type: "counterexample", topic: "injection_surjection", summary: "האם $f$ בהכרח אינה על?" },
+        ],
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "permutations_with_repetition",
+        points: 6,
+        summary:
+          "בכמה דרכים להכניס 9 כדורים זהים ל-7 מגרות מסודרות זו מעל זו כך שב-3 המגרות העליונות יהיו בסך הכל בדיוק 4 כדורים?",
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "induction",
+        points: 15,
+        summary:
+          "הוכיחו באינדוקציה כי לכל $n$ טבעי: $\\tfrac{1}{2!}+\\tfrac{2}{3!}+\\ldots+\\tfrac{n}{(n+1)!}=1-\\tfrac{1}{(n+1)!}$.",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "inclusion_exclusion",
+        points: 6,
+        summary:
+          "כמה מספרים תלת-ספרתיים מקיימים לפחות אחד מהתנאים: ספרת האחדות מתחלקת ב-3, ספרת העשרות מתחלקת ב-4, ספרת המאות מתחלקת ב-5?",
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "trees",
+        topics: ["degree_sequence", "pigeonhole"],
+        points: 15,
+        summary:
+          "נתונים שני עצים $G_1=(V,E_1)$ ו-$G_2=(V,E_2)$ על אותה קבוצת קודקודים. הוכיחו שקיים $v\\in V$ עם $\\deg_{G_1}v+\\deg_{G_2}v\\le 3$.",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "counting_basic",
+        points: 6,
+        summary:
+          "בלוח משבצות $8\\times 8$ — מהו מספר תת-הלוחות המלבניים (כולל הלוח עצמו) המורכבים ממשבצות שלמות?",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "bipartite",
+        topics: ["connectivity", "graph_basic"],
+        points: 15,
+        summary:
+          "$G=(V,E)$ דו-צדדי עם צדדים $V_1,V_2$ שהגרף המשלים שלו אינו קשיר. הוכיחו כי $G$ דו-צדדי שלם.",
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "erdos_szekeres",
+        points: 6,
+        summary:
+          "בסדרת $N$ מספרים ממשיים שונים ללא תת-סדרה יורדת באורך 6 — מהו ה-$N$ המינימלי המבטיח תת-סדרה עולה באורך 11?",
+      },
+      {
+        id: "10",
+        number: 10,
+        chapter: "ג",
+        type: "counterexample",
+        topic: "ramsey",
+        topics: ["graph_coloring"],
+        points: 15,
+        summary:
+          "צלעות $K_6$ צבועות באדום/כחול ויש קודקוד שכל הצלעות שמכילות אותו אדומות. האם בהכרח קיים $K_4$ אדום או $K_3$ כחול? הוכיחו או הביאו דוגמה נגדית.",
+      },
+    ],
+  },
+  // ════════════════════════════════════════════════════════════════
+  //  2024 (תשפ"ד) — מועד ב' סמסטר א'.  Source: merged PDF pp. 265–272 (10/05/24).
+  //  10 שאלות: 5 פתוחות ×15 נק' + 5 רבות-ברירה ×6 נק' (מקס' 100).  2 שעות.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2024_ב_I",
+    year: 2024,
+    moed: "ב",
+    semester: "winter",
+    date: "10.05.24",
+    lecturers: ["פרופ' אלכסנדר גורביץ'", 'ד"ר נעה ניצן', "פרופ' אורית רז"],
+    duration_hours: 2,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "שאלות פתוחות",
+        points: 75,
+        choose: 5,
+        from: ["2", "4", "6", "8", "10"],
+        note: "5 שאלות פתוחות — 15 נק' כל אחת",
+      },
+      {
+        name: "שאלות רבות ברירה",
+        points: 30,
+        choose: 5,
+        from: ["1", "3", "5", "7", "9"],
+        note: "5 שאלות אמריקאיות — 6 נק' כל אחת",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "א",
+        type: "multiple_choice",
+        topic: "permutations",
+        topics: ["injection_surjection"],
+        points: 6,
+        summary:
+          'כמה פונקציות חח"ע $f:[5]\\to[5]$ מקיימות $f(f(i))=i$ לכל $1\\le i\\le 5$?',
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "א",
+        type: "proof_short",
+        topic: "function_composition",
+        topics: ["injection_surjection"],
+        points: 15,
+        summary:
+          'נתונה $h:A\\to C$. האם בהכרח קיימות קבוצה $B$, פונקציה על $f:A\\to B$ ופונקציה חח"ע $g:B\\to C$ עם $h=g\\circ f$? הוכיחו או הביאו דוגמה נגדית.',
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "permutations_with_repetition",
+        points: 6,
+        summary:
+          "מהו מספר הפתרונות בטבעיים של $x_1+x_2+x_3+x_4+x_5=13$ שבהם המכפלה $x_1x_2x_3x_4x_5$ אי-זוגית?",
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ב",
+        type: "recurrence",
+        topic: "recurrence",
+        points: 15,
+        summary:
+          "מצאו נוסחת נסיגה ותנאי התחלה ל-$a_n$ = מספר המספרים בעלי $n$ ספרות מהספרות $1,\\ldots,6$ שבהם סכום כל שתי ספרות סמוכות אי-זוגי.",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "counting_basic",
+        topics: ["sets"],
+        points: 6,
+        summary:
+          "מצאו את מספר תת-הקבוצות $S\\subseteq[12]$ שעבורן $S\\cap\\{2i-1,2i\\}\\ne\\emptyset$ לכל $1\\le i\\le 6$.",
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "ג",
+        type: "counterexample",
+        topic: "connectivity",
+        topics: ["graph_basic"],
+        points: 15,
+        summary:
+          "הביאו דוגמה לגרף קשיר $G=(V,E)$ ושלושה קודקודים $v_0,v_1,v_2$ עם $\\{v_0,v_1\\},\\{v_1,v_2\\}\\in E$, שאין בו מעגל פשוט המכיל את $v_0,v_1,v_2$ ברצף, וכך שלכל $e\\in E$ הגרף $(V,E\\setminus\\{e\\})$ עדיין קשיר.",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "counting_basic",
+        topics: ["permutations_combinations"],
+        points: 6,
+        summary:
+          "9 נקודות על מעגל; דרך כל זוג מעבירים ישר, ונקודות החיתוך שבתוך המעגל מסומנות באדום (אין 3 ישרים נחתכים בנקודה). מהו מספר הנקודות האדומות?",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "ג",
+        type: "counterexample",
+        topic: "bipartite",
+        topics: ["hamilton_path", "degree_sequence"],
+        points: 15,
+        summary:
+          "$G$ דו-צדדי עם צדדים $V_1,V_2$, $\\deg u=3$ לכל $u\\in V_1$ ו-$\\deg w=4$ לכל $w\\in V_2$.",
+        subparts: [
+          { id: "א", type: "counterexample", topic: "hamilton_path", summary: "האם ייתכן שב-$G$ יש מעגל המילטון?" },
+          { id: "ב", type: "counterexample", topic: "hamilton_path", summary: "האם ייתכן שב-$G$ יש מסילת המילטון?" },
+          { id: "ג", type: "counterexample", topic: "bipartite", summary: "האם ייתכן ש-$|V|=12$?" },
+        ],
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ב",
+        type: "multiple_choice",
+        topic: "permutations_combinations",
+        points: 6,
+        summary:
+          "בכמה דרכים לסדר בשורה 7 אנשים, וביניהם אב ובנו, כך שבין האב לבנו יושב בדיוק אדם אחד?",
+      },
+      {
+        id: "10",
+        number: 10,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "ramsey",
+        topics: ["graph_coloring"],
+        points: 15,
+        summary:
+          "צלעות $K_{70}$ צבועות בשלושה צבעים (אדום, כחול, צהוב). הוכיחו שקיים $K_2$ אדום, או $K_5$ כחול כולו, או $K_5$ צהוב כולו.",
+      },
+    ],
+  },
+  // ════════════════════════════════════════════════════════════════
+  //  2024 (תשפ"ד) — מועד א' סמסטר ב'.  Source: merged PDF pp. 273–280 (21/08/24).
+  //  10 שאלות, עונים על 9; 11 נק' לשאלה + נקודת מתנה = 100.  3 שעות.
+  //  מבנה: "תשובה קצרה" (נכון/לא נכון או מספר) + מסגרת נימוק.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2024_קיץ_א_I",
+    year: 2024,
+    moed: "א",
+    semester: "spring",
+    date: "21.08.24",
+    lecturers: ["פרופ' ערן נבו"],
+    duration_hours: 3,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "כל השאלות",
+        points: 99,
+        choose: 9,
+        from: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+        note: "ענו על 9 מתוך 10 — 11 נק' לשאלה, ועוד נקודת מתנה",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "א",
+        type: "true_false",
+        topic: "functions",
+        points: 11,
+        summary: "$f:A\\to B$ פונקציה לא הפיכה ו-$C\\subseteq A$.",
+        subparts: [
+          { id: "א", type: "true_false", topic: "functions", summary: "האם מתקיים $C\\subseteq f^{-1}(f(C))$?" },
+          { id: "ב", type: "true_false", topic: "functions", summary: "האם מתקיים $f^{-1}(f(C))\\subseteq C$?" },
+        ],
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "א",
+        type: "true_false",
+        topic: "partial_order",
+        topics: ["relations"],
+        points: 11,
+        summary:
+          "$(A,R)$ ו-$(B,S)$ קבוצות סדורות חלקית כאשר $A,B$ זרות. האם $(A\\cup B,\\ R\\cup S)$ בהכרח קבוצה סדורה חלקית?",
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "ב",
+        type: "compute",
+        topic: "counting_basic",
+        topics: ["permutations_combinations"],
+        points: 11,
+        summary:
+          "על כל אחת מצלעות ריבוע מסומנות 5 נקודות כחולות (לא בקודקודים). כמה משולשים שונים ניתן להרכיב שקודקודיהם בנקודות המסומנות?",
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "א",
+        type: "compute",
+        topic: "permutations",
+        points: 11,
+        summary:
+          "$A=[2k]$. כמה תמורות $f:A\\to A$ קיימות כך שלכל $n\\in A$ זוגי גם $f(n)$ זוגי?",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "ב",
+        type: "recurrence",
+        topic: "recurrence",
+        points: 11,
+        summary:
+          "$a_n$ = מספר המילים באורך $n$ מעל $\\{1,2,3,4,5,6,x,y,z\\}$ שאין בהן 2 ספרות צמודות ($x,y,z$ אינן ספרות). מצאו נוסחת נסיגה ותנאי התחלה וחשבו את $a_4$.",
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "ב",
+        type: "compute",
+        topic: "permutations_with_repetition",
+        topics: ["inclusion_exclusion"],
+        points: 11,
+        summary:
+          "בכמה אופנים לסדר בשורה 7 כדורים — 2 אדומים, 2 כחולים, 2 ורודים וכדור לבן — כך שאין שני כדורים סמוכים באותו צבע?",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ג",
+        type: "true_false",
+        topic: "degree_sequence",
+        topics: ["pigeonhole"],
+        points: 11,
+        summary:
+          "$G=(V,E)$ גרף עם $|V|=n\\ge 2$. האם בהכרח יש ב-$G$ שני קודקודים בעלי אותה דרגה?",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "euler_path",
+        topics: ["graph_basic", "power_set"],
+        points: 11,
+        summary:
+          "$S=[7]$, $V=P(S)$ ו-$E=\\{\\{u,w\\}\\mid u\\cap w=\\emptyset\\}$. האם קיימת ב-$G$ מסילת אוילר?",
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ג",
+        type: "true_false",
+        topic: "matching",
+        topics: ["trees"],
+        points: 11,
+        summary: "האם בכל עץ עם 10 קודקודים קיים זיווג מושלם?",
+      },
+      {
+        id: "10",
+        number: 10,
+        chapter: "ג",
+        type: "true_false",
+        topic: "ramsey",
+        topics: ["graph_basic"],
+        points: 11,
+        summary:
+          "$G$ גרף בעל 10 קודקודים ללא משולשים. האם בהכרח בגרף המשלים $\\overline{G}$ יש משולש?",
+      },
+    ],
+  },
+  // ════════════════════════════════════════════════════════════════
+  //  2024 (תשפ"ד) — מועד ב' סמסטר ב'.  Source: merged PDF pp. 281–288 (18/09/24).
+  //  10 שאלות, עונים על 9; 11 נק' לשאלה + נקודת מתנה = 100.  3 שעות.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2024_קיץ_ב_I",
+    year: 2024,
+    moed: "ב",
+    semester: "spring",
+    date: "18.09.24",
+    lecturers: ["פרופ' ערן נבו"],
+    duration_hours: 3,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "כל השאלות",
+        points: 99,
+        choose: 9,
+        from: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+        note: "ענו על 9 מתוך 10 — 11 נק' לשאלה, ועוד נקודת מתנה",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "א",
+        type: "true_false",
+        topic: "functions",
+        topics: ["set_identities"],
+        points: 11,
+        summary:
+          "$f:A\\to B$ פונקציה לא הפיכה ו-$D\\subseteq B$. האם מתקיים $A\\setminus f^{-1}(D)=f^{-1}(B\\setminus D)$?",
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "א",
+        type: "true_false",
+        topic: "partial_order",
+        topics: ["relations"],
+        points: 11,
+        summary:
+          "$(A,R)$ ו-$(B,S)$ קבוצות סדורות חלקית כאשר $A,B$ אינן בהכרח זרות. האם $(A\\cup B,\\ R\\cup S)$ בהכרח קבוצה סדורה חלקית?",
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "ב",
+        type: "compute",
+        topic: "multinomial",
+        topics: ["binomial"],
+        points: 11,
+        summary: "מהו המקדם של $x^{3}$ ב-$(1+x-x^{2})^{7}$?",
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ב",
+        type: "compute",
+        topic: "permutations_combinations",
+        points: 11,
+        summary:
+          "סביב שולחן עגול מסדרים $n$ משלחות שבכל אחת $k$ בובות. בכמה דרכים ניתן לסדר את $nk$ הבובות כך שכל בובות אותה משלחת יושבות ברצף?",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "ב",
+        type: "compute",
+        topic: "inclusion_exclusion",
+        topics: ["counting_basic"],
+        points: 11,
+        summary:
+          "5 קורסים במתמטיקה, 4 במדעי המחשב ו-3 בפיזיקה. בכמה דרכים לבחור 4 קורסים כך שנבחר לפחות קורס אחד מכל מקצוע?",
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "ב",
+        type: "compute",
+        topic: "sets",
+        topics: ["counting_basic", "power_set"],
+        points: 11,
+        summary: "מה מספר תת-הקבוצות המקסימלי של $[n]$ שאין ביניהן 2 קבוצות זרות?",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ב",
+        type: "true_false",
+        topic: "induction",
+        points: 11,
+        summary:
+          "האם לכל $x>0$ ממשי ולכל $n\\in\\mathbb{N}$ מתקיים $(1+x)^{n}\\ge 1+xn$?",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "euler_path",
+        topics: ["graph_basic", "power_set"],
+        points: 11,
+        summary:
+          "$S=[7]$, $V=P(S)$ ו-$E=\\{\\{u,w\\}\\mid u\\cap w=\\emptyset\\}$. האם קיים ב-$G$ מעגל אוילר?",
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ג",
+        type: "true_false",
+        topic: "matching",
+        topics: ["bipartite", "halls_theorem"],
+        points: 11,
+        summary:
+          "$G$ דו-צדדי 3-רגולרי עם 100 קודקודים בכל צד. האם קיימת צלע $e$ כך של-$G\\setminus\\{e\\}$ יש שידוך עם 99 צלעות?",
+      },
+      {
+        id: "10",
+        number: 10,
+        chapter: "ג",
+        type: "true_false",
+        topic: "ramsey",
+        topics: ["graph_coloring"],
+        points: 11,
+        summary:
+          "צלעות $K_{21}$ צבועות באדום, כחול ולבן. האם בהכרח קיים $K_3$ שכל צלעותיו באותו צבע?",
+      },
+    ],
+  },
+  // ════════════════════════════════════════════════════════════════
+  //  2025 (תשפ"ה) — מועד ב' סמסטר א'.  Source: merged PDF pp. 289–302 (13/03/25).
+  //  10 שאלות ×10 נק'.  3 שעות.  ניתן לכתוב "אינני יודע/ת" ולקבל נקודות חלקיות.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2025_ב_I",
+    year: 2025,
+    moed: "ב",
+    semester: "winter",
+    date: "13.03.25",
+    lecturers: ['ד"ר נעה ניצן', "פרופ' ערן נבו", "פרופ' אלכסנדר גורביץ'"],
+    duration_hours: 3,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "כל השאלות",
+        points: 100,
+        choose: 10,
+        from: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+        note: "10 שאלות ×10 נק' — תשובה קצרה + הסבר",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "א",
+        type: "counterexample",
+        topic: "functions",
+        points: 10,
+        summary:
+          "$f:A\\to A$ ו-$C\\subseteq A$ עם $C\\cap f(C)=\\emptyset$. האם בהכרח $C\\cap f^{-1}(C)=\\emptyset$? הוכיחו או הביאו דוגמה.",
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "א",
+        type: "compute",
+        topic: "functions",
+        topics: ["counting_basic"],
+        points: 10,
+        summary:
+          "כמה פונקציות $f:[6]\\to[6]$ מקיימות ש-$f(i)-i$ הוא מספר זוגי לכל $1\\le i\\le 6$?",
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "planar_graph",
+        topics: ["euler_formula"],
+        points: 10,
+        summary:
+          "$G$ מישורי בעל שיכון שבו כל פאה (כולל החיצונית) היא משולש, ו-$\\{u,w\\}\\notin E$. הוכיחו כי $G'=(V,E\\cup\\{\\{u,w\\}\\})$ אינו מישורי.",
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ב",
+        type: "compute",
+        topic: "recurrence",
+        topics: ["counting_basic"],
+        points: 10,
+        summary:
+          "כמה מילים באורך 9 ניתן להרכיב מהאותיות $A,B,C$ כך שלא מופיעים בהן הצירופים $AB,AC,BC$?",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "pigeonhole",
+        points: 10,
+        summary:
+          "נתונים 52 מספרים שלמים שונים בין 1 ל-100. הוכיחו שניתן לבחור מתוכם ארבעה מספרים שונים שסכומם 202.",
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "ב",
+        type: "compute",
+        topic: "lattice_paths",
+        topics: ["reflection_principle", "catalan"],
+        points: 10,
+        summary:
+          "מספר הסדרות $a_1,\\ldots,a_{16}$ עם $a_i\\in\\{0,1\\}$, $\\sum_{i=1}^{16}a_i=9$, $\\sum_{i=1}^{8}a_i=4$, ו-$\\sum_{i=1}^{k}a_i\\ge k/2$ לכל $1\\le k\\le 16$.",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ג",
+        type: "proof_short",
+        topic: "euler_path",
+        topics: ["degree_sequence"],
+        points: 10,
+        summary:
+          "$G=(V,E)$ גרף $d$-רגולרי עם $|V|$ אי-זוגי. הוכיחו שלפחות באחד מהגרפים $G$ ו-$\\overline{G}$ קיים מעגל אוילר.",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "ב",
+        type: "compute",
+        topic: "counting_basic",
+        topics: ["inclusion_exclusion"],
+        points: 10,
+        summary:
+          "כמה מספרים בעלי 3 ספרות שונות ניתן להרכיב מהספרות $1,\\ldots,7$ כך שמכפלת ספרותיהן זוגית?",
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ב",
+        type: "recurrence",
+        topic: "recurrence",
+        topics: ["fibonacci"],
+        points: 10,
+        summary:
+          "מצאו נוסחת נסיגה ותנאי התחלה ל-$a_n$ = מספר הריצופים של מלבן $2\\times n$ במרצפות $1\\times 2$ (במאונך או במאוזן, ללא חפיפה).",
+      },
+      {
+        id: "10",
+        number: 10,
+        chapter: "ג",
+        type: "counterexample",
+        topic: "matching",
+        topics: ["bipartite", "halls_theorem", "degree_sequence"],
+        points: 10,
+        summary:
+          "$G$ דו-צדדי קשיר עם $|V_1|=|V_2|$ וכל שני קודקודים שונים ב-$V_1$ בעלי דרגות שונות. האם בהכרח קיים ב-$G$ זיווג מושלם?",
+      },
+    ],
+  },
+  // ════════════════════════════════════════════════════════════════
+  //  2025 (תשפ"ה) — מועד א' סמסטר ב'.  Source: merged PDF pp. 303–315 (29/07/25).
+  //  9 שאלות, עונים על 8; 13 נק' לשאלה (מקס' 100).  3 שעות.
+  //  מבנה: מסגרת "תשובה קצרה" + מסגרת הסבר.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2025_קיץ_א_I",
+    year: 2025,
+    moed: "א",
+    semester: "spring",
+    date: "29.07.25",
+    lecturers: ['ד"ר יובל פלד'],
+    duration_hours: 3,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "כל השאלות",
+        points: 104,
+        choose: 8,
+        from: ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+        note: "ענו על 8 מתוך 9 — 13 נק' לשאלה, מקסימום 100",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "א",
+        type: "true_false",
+        topic: "functions",
+        topics: ["set_identities"],
+        points: 13,
+        summary:
+          "$f:A\\to B$ ו-$C,D\\subseteq B$. נכון/לא נכון: $f^{-1}(D\\setminus C)=f^{-1}(D)\\setminus f^{-1}(C)$.",
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "א",
+        type: "true_false",
+        topic: "partial_order",
+        topics: ["relations"],
+        points: 13,
+        summary:
+          "$R=\\{((a,b),(a',b'))\\mid a\\le a'\\ \\wedge\\ b\\le 2b'\\}$ יחס על $A=\\mathbb{N}^2$. האם $R$ יחס סדר חלקי?",
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "א",
+        type: "compute",
+        topic: "permutations",
+        topics: ["injection_surjection"],
+        points: 13,
+        summary:
+          "יהי $1\\le k<n$. כמה פונקציות חד-חד-ערכיות $f:[n]\\to[n]$ מקיימות $f^{-1}([k])=[k]$?",
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ב",
+        type: "compute",
+        topic: "binomial",
+        topics: ["counting_basic", "functions"],
+        points: 13,
+        summary:
+          "$a$ = מספר הפונקציות $f:[n]\\to[3]$ שבהן $|f^{-1}(\\{1\\})|$ זוגי, $b$ = אותו דבר עבור אי-זוגי. חשבו את $a-b$.",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "ב",
+        type: "compute",
+        topic: "inclusion_exclusion",
+        topics: ["permutations_with_repetition"],
+        points: 13,
+        summary:
+          "כמה פתרונות בשלמים אי-שליליים יש ל-$x_1+x_2+x_3+x_4=8$ שבהם $x_1>3$ או $x_2>3$?",
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "ב",
+        type: "recurrence",
+        topic: "recurrence",
+        points: 13,
+        summary:
+          "$a_n$ = מספר הסדרות באורך $n$ מהמספרים $1,\\ldots,5$ ללא שני מספרים זוגיים צמודים. מצאו נוסחת נסיגה ותנאי התחלה.",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ב",
+        type: "compute",
+        topic: "lattice_paths",
+        topics: ["reflection_principle", "catalan"],
+        points: 13,
+        summary:
+          "כמה סדרות $(a_1,\\ldots,a_{10})$ מעל $\\{-1,1\\}$ מקיימות $a_1+\\ldots+a_i\\ge 0$ לכל $i\\in[10]$ וגם $a_1+\\ldots+a_{10}=2$?",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "א",
+        type: "true_false",
+        topic: "countable",
+        topics: ["cardinality"],
+        points: 13,
+        summary: "האם הקבוצה $\\mathbb{Z}\\times\\{0,1\\}$ בת-מנייה?",
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ג",
+        type: "counterexample",
+        topic: "planar_graph",
+        topics: ["euler_formula", "degree_sequence"],
+        points: 13,
+        summary:
+          "האם קיים גרף סופי מישורי שבו כל קודקוד הוא בדרגה 4 וכל פאה היא מרובע?",
+      },
+    ],
+  },
+  // ════════════════════════════════════════════════════════════════
+  //  2025 (תשפ"ה) — מועד ב' סמסטר ב'.  Source: merged PDF pp. 316–328 (20/08/25).
+  //  9 שאלות, עונים על 8; 13 נק' לשאלה (מקס' 100).  3 שעות.
+  //  זהו המועד האחרון במאגר — הפורמט שלו הוא EXAM_FORMAT בקובץ config.js.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: "2025_קיץ_ב_I",
+    year: 2025,
+    moed: "ב",
+    semester: "spring",
+    date: "20.08.25",
+    lecturers: ['ד"ר יובל פלד'],
+    duration_hours: 3,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: "כל השאלות",
+        points: 104,
+        choose: 8,
+        from: ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+        note: "ענו על 8 מתוך 9 — 13 נק' לשאלה, מקסימום 100",
+      },
+    ],
+    questions: [
+      {
+        id: "1",
+        number: 1,
+        chapter: "א",
+        type: "true_false",
+        topic: "injection_surjection",
+        topics: ["function_composition"],
+        points: 13,
+        summary: "$f:A\\to B$ ו-$g:B\\to A$ מקיימות $f\\circ g=I_B$.",
+        subparts: [
+          { id: "א", type: "true_false", topic: "injection_surjection", summary: "האם $f$ על?" },
+          { id: "ב", type: "true_false", topic: "injection_surjection", summary: "האם $g$ על?" },
+        ],
+      },
+      {
+        id: "2",
+        number: 2,
+        chapter: "א",
+        type: "compute",
+        topic: "partial_order",
+        topics: ["power_set"],
+        points: 13,
+        summary:
+          "$R$ יחס סדר חלקי על $A=P([7])$: $(B,C)\\in R$ אם $B=C$ או שלכל $x\\in B$ קיים $y\\in C$ עם $x<y$. כמה איברים מקסימליים יש ב-$(A,R)$?",
+      },
+      {
+        id: "3",
+        number: 3,
+        chapter: "ב",
+        type: "compute",
+        topic: "inclusion_exclusion",
+        topics: ["functions", "counting_basic"],
+        points: 13,
+        summary: "יהי $n\\in\\mathbb{N}$. כמה פונקציות $f:[n]\\to[5]$ מקיימות שגודל התמונה של $f$ הוא 3?",
+      },
+      {
+        id: "4",
+        number: 4,
+        chapter: "ב",
+        type: "compute",
+        topic: "multinomial",
+        topics: ["counting_basic"],
+        points: 13,
+        summary:
+          "30 כדורים ממוספרים $1,\\ldots,30$. בכמה דרכים לשים אותם ב-6 מגירות כך שבכל מגירה 5 כדורים, אך לא יותר מ-2 כדורים בעלי מספר חד-ספרתי?",
+      },
+      {
+        id: "5",
+        number: 5,
+        chapter: "ב",
+        type: "proof_short",
+        topic: "binomial",
+        topics: ["combinatorial_proof"],
+        points: 13,
+        summary:
+          "יהי $n\\ge 0$ טבעי. חשבו את $\\displaystyle\\sum_{k=0}^{n}\\binom{n}{k}^{2}$ ובטאו את התשובה כמקדם בינומי יחיד.",
+      },
+      {
+        id: "6",
+        number: 6,
+        chapter: "ב",
+        type: "compute",
+        topic: "lattice_paths",
+        topics: ["reflection_principle", "catalan"],
+        points: 13,
+        summary:
+          "כמה מסלולים מ-$(0,0)$ ל-$(12,11)$ בצעדי ימינה/מעלה נחתכים עם האלכסון $y=x$ בשתי הנקודות $(0,0)$ ו-$(5,5)$ בלבד?",
+      },
+      {
+        id: "7",
+        number: 7,
+        chapter: "ב",
+        type: "true_false",
+        topic: "erdos_szekeres",
+        points: 13,
+        summary:
+          "נכון/לא נכון: בכל סידור של המספרים $1,\\ldots,66$ במעגל ניתן לחתוך את המעגל במקום כלשהו כך שבסדרה המתקבלת (עם כיוון השעון) תהיה תת-סדרה עולה או יורדת באורך 10.",
+      },
+      {
+        id: "8",
+        number: 8,
+        chapter: "א",
+        type: "true_false",
+        topic: "countable",
+        topics: ["cardinality"],
+        points: 13,
+        summary: "האם הקבוצה $[0,1]\\setminus\\mathbb{Q}$ בת-מנייה?",
+      },
+      {
+        id: "9",
+        number: 9,
+        chapter: "ג",
+        type: "compute",
+        topic: "trees",
+        topics: ["connectivity"],
+        points: 13,
+        summary:
+          "$G$ גרף בעל 20 קודקודים, 25 צלעות ו-2 רכיבי קשירות. מהו המספר המינימלי של צלעות שיש להסיר כדי להפוך אותו לחסר-מעגלים?",
+      },
+    ],
   },
 ];
