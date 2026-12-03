@@ -20,15 +20,7 @@ export default function GlobalFilters({
   const yearOptions = (filter) => years.filter(filter).map((y) => [String(y), String(y)]);
 
   return (
-    <div
-      style={{
-        marginRight: 'auto',
-        display: 'flex',
-        alignItems: 'center',
-        gap: 12,
-        flexWrap: 'wrap',
-      }}
-    >
+    <div className="global-filters">
       {hasYears && (
         <FilterSelect
           label="משנה"

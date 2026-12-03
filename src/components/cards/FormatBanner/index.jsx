@@ -1,9 +1,12 @@
+import { useState } from 'react';
 import { card, COLORS_UI, FONTS, primaryColor } from '../../../styles';
 import ChapterCell from './ChapterCell';
 import BadgePill from './BadgePill';
 
 export default function FormatBanner({ chapters, examFormat, colorsUI }) {
   const accent = primaryColor(colorsUI);
+  // On a phone the banner starts folded to one line, so the tabs are on the first screen.
+  const [open] = useState(() => !window.matchMedia('(max-width: 600px)').matches);
   const chapterByKey = Object.fromEntries(chapters.map((ch) => [ch.key, ch]));
 
   const s = {
@@ -14,7 +17,7 @@ export default function FormatBanner({ chapters, examFormat, colorsUI }) {
       background: `${accent}15`,
       marginBottom: 20,
     },
-    header: { display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 },
+    header: { display: 'flex', alignItems: 'center', gap: 12 },
     label: {
       background: accent,
       color: 'white',
@@ -55,8 +58,8 @@ export default function FormatBanner({ chapters, examFormat, colorsUI }) {
   };
 
   return (
-    <div style={s.banner}>
-      <div style={s.header}>
+    <details open={open} className="format-banner" style={s.banner}>
+      <summary className="format-summary" style={s.header}>
         <div style={s.label}>תבנית רשמית</div>
         <div style={s.session}>
           {examFormat.latestSession}
@@ -67,8 +70,8 @@ export default function FormatBanner({ chapters, examFormat, colorsUI }) {
             </span>
           )}
         </div>
-      </div>
-      <div style={s.grid}>
+      </summary>
+      <div style={{ ...s.grid, marginTop: 14 }}>
         {examFormat.chapters.map((ch) => {
           const color = chapterByKey[ch.key]?.chipColor ?? chapterByKey[ch.key]?.color ?? accent;
           return <ChapterCell key={ch.key} ch={ch} color={color} accent={accent} />;
@@ -79,6 +82,6 @@ export default function FormatBanner({ chapters, examFormat, colorsUI }) {
           <BadgePill key={b.label} {...b} accent={accent} />
         ))}
       </div>
-    </div>
+    </details>
   );
 }

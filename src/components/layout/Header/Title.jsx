@@ -1,4 +1,4 @@
-import { FONTS, primaryColor } from '../../../styles';
+import { primaryColor } from '../../../styles';
 import FilterChip from './FilterChip';
 
 // Human-readable label for the active year range, or null when no year filter
@@ -26,16 +26,7 @@ export default function Title({
 
   return (
     <>
-      <h1
-        style={{
-          margin: 0,
-          fontFamily: FONTS.sans,
-          fontWeight: 800,
-          fontSize: 38,
-          lineHeight: 1,
-          letterSpacing: '-0.03em',
-        }}
-      >
+      <h1 className="hero-title">
         מדד שאלות <span style={{ color: accent }}>{course.shortName}</span>
       </h1>
 
