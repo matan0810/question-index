@@ -121,6 +121,29 @@ async function main() {
   step('dark theme: applied before the first paint and remembered');
   await desk.close();
 
+  // ---------- Offline ----------
+  // A context of its own: request interception would bypass the service worker.
+  const offline = await browser.newContext({ locale: 'he-IL' });
+  const off = await offline.newPage();
+  off.on('pageerror', (error) => problems.push(`offline: ${error.message}`));
+  await off.goto(url);
+  await off.evaluate(() => navigator.serviceWorker.ready);
+  await off.reload();
+  await off.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await offline.setOffline(true);
+  await off.goto(`${url}#/course/algebra2?tab=search`);
+  await off.reload();
+  await off.getByRole('heading', { level: 1 }).waitFor();
+  await off.locator('.katex').first().waitFor();
+  const fonts = await off.evaluate(async () => {
+    const faces = await document.fonts.load('700 16px Heebo', 'אבג');
+    const saved = await (await caches.open('question-index-v1')).keys();
+    return { loaded: faces.length, saved: saved.filter((r) => r.url.endsWith('.woff2')).length };
+  });
+  assert.ok(fonts.loaded > 0 && fonts.saved > 0, `fonts work offline: ${JSON.stringify(fonts)}`);
+  await offline.close();
+  step('offline: a course opens from the saved copy, formulas and fonts included');
+
   // ---------- Phone ----------
   const { context, page: phone } = await open(
     { ...devices['iPhone 13'], locale: 'he-IL' },

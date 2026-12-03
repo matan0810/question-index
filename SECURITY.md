@@ -13,6 +13,9 @@ Update it whenever any of these change (CLAUDE.md, section 4).
 | `yearFrom:<course>`, `yearTo:<course>` | The header's year range                         |
 | `theme`                                | `dark` or `light`                               |
 
+The service worker also keeps a copy of the site's own files in the browser's cache storage
+(`question-index-v1`) for offline use; nothing personal is in it.
+
 Every value read back is parsed and checked (`src/hooks/storage.ts`, `useProgress`,
 `useLabels`, `useGlobalFilters`), never cast; a bad value means the default.
 
@@ -24,14 +27,16 @@ leaves the site. A new host needs a reason, a change to the policy and a line he
 
 ## Threats and what answers them
 
-| Threat                      | Answer                                                                                                     | Checked by                      |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| Script injection (XSS)      | Text is rendered as React text; CSP allows only the site's own files; Trusted Types on, one policy (KaTeX) | e2e: CSP present, no violations |
-| HTML from the data          | Only KaTeX writes HTML, from the LaTeX in the repository's own data, through the `katex` policy            | e2e: formulas render under CSP  |
-| Tampered saved choices      | Parsed and checked; a bad value means the default                                                          | unit (`storage.test.ts`)        |
-| A compromised dependency    | Few runtime dependencies; `npm audit` blocks high advisories; no install scripts                           | CI                              |
-| A compromised workflow step | Read-only permissions by default; checkouts keep no token                                                  | review                          |
-| A forged release            | Releases only from the deploy workflow; version, commit and date checked                                   | unit (`changelog.test.ts`)      |
+| Threat                         | Answer                                                                                                                       | Checked by                      |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| Script injection (XSS)         | Text is rendered as React text; CSP allows only the site's own files; Trusted Types on, two policies (KaTeX, service worker) | e2e: CSP present, no violations |
+| HTML from the data             | Only KaTeX writes HTML, from the LaTeX in the repository's own data, through the `katex` policy                              | e2e: formulas render under CSP  |
+| Tampered saved choices         | Parsed and checked; a bad value means the default                                                                            | unit (`storage.test.ts`)        |
+| A compromised dependency       | Few runtime dependencies; `npm audit` blocks high advisories; no install scripts                                             | CI                              |
+| A compromised workflow step    | Read-only permissions by default; checkouts keep no token                                                                    | review                          |
+| A planted service worker       | Only `<base>sw.js` passes the `sw` policy; `worker-src 'self'`                                                               | unit (`scriptUrl.test.ts`)      |
+| A stale or broken offline copy | Only a real site page is saved; a release replaces it and drops old files                                                    | unit (`tests/sw.test.ts`), e2e  |
+| A forged release               | Releases only from the deploy workflow; version, commit and date checked                                                     | unit (`changelog.test.ts`)      |
 
 ## Known limits, accepted
 

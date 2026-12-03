@@ -1,23 +1,9 @@
 import katex from 'katex';
+import { createPolicy } from '../security/trustedTypes';
 
-/** The one piece of the page that writes HTML from script: KaTeX's output. */
-interface TrustedTypePolicy {
-  createHTML(input: string): unknown;
-}
-declare global {
-  interface Window {
-    trustedTypes?: {
-      createPolicy(name: string, rules: { createHTML(input: string): string }): TrustedTypePolicy;
-    };
-  }
-}
-
-// The page's CSP enforces Trusted Types and allows this single policy ("katex"), so no other
-// code can write HTML. KaTeX escapes the LaTeX it is given; what it returns is its own markup.
-const policy =
-  typeof window === 'undefined'
-    ? undefined
-    : window.trustedTypes?.createPolicy('katex', { createHTML: (html) => html });
+// KaTeX escapes the LaTeX it is given; what it returns is its own markup. This policy is the
+// only way HTML is written on the page.
+const policy = createPolicy('katex', { createHTML: (html) => html });
 
 /** What React's dangerouslySetInnerHTML accepts: a string, or a TrustedHTML under the policy. */
 export interface MathHtml {

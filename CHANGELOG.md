@@ -11,6 +11,8 @@ All changes a user or the owner would notice are recorded here. The format follo
 - A link card for chats (WhatsApp, Telegram) and home-screen icons, from the brand's name,
   tagline and mark.
 - The version in the footer now comes from the release itself.
+- The site works offline once it has been opened, and the browser can install it as an app.
+  Every course is included; about 1.8 MB is kept on the device.
 
 ### Changed
 

@@ -17,7 +17,8 @@ const { name, version } = JSON.parse(
  * KaTeX is the one exception, and a narrow one: its formulas are HTML whose layout lives in
  * style attributes, so `style-src-attr` allows inline style attributes (never <style>
  * elements or inline scripts). The HTML itself may only be written through the Trusted Types
- * policy named "katex" (src/math/latex.ts); any other write of HTML from script fails.
+ * policy named "katex" (src/math/latex.ts), and the service worker is loaded through "sw"
+ * (src/security/scriptUrl.ts); any other write of HTML or script address fails.
  * Only in the build: the dev server injects inline scripts of its own.
  * A new outside host needs a reason here and a line in SECURITY.md.
  */
@@ -29,12 +30,13 @@ export const CONTENT_SECURITY_POLICY = [
   "img-src 'self' data:",
   "font-src 'self' data:",
   "connect-src 'self'",
+  "worker-src 'self'",
   "manifest-src 'self'",
   "base-uri 'none'",
   "form-action 'none'",
   "object-src 'none'",
   "require-trusted-types-for 'script'",
-  'trusted-types katex',
+  'trusted-types katex sw',
 ].join('; ');
 
 function securityMeta(): Plugin {

@@ -77,7 +77,18 @@ unless asked for.
 Off by default, per course. Each question cycles none → done → hard → later; the header counts
 them, and Search filters by them. Everything stays on the device.
 
-## 4. Addresses
+## 4. Offline copy and installing
+
+`public/sw.js` saves the page, its scripts, its stylesheets, the icons and the woff2 fonts the
+stylesheets use (every browser with a service worker reads woff2; the older formats would add
+1.4 MB). Every course's data is inside the script, so the whole site works with no connection:
+about 1.8 MB on the device. The page comes from the network when it answers within 2.5
+seconds, so a release shows on the next visit, and from the saved copy otherwise. A page is
+saved only if it really is the site, so a host error page never replaces it. With the web
+manifest, this lets the browser offer to install the site as an app; there is no button of
+ours. The approach is the Pantheon's, shared across projects.
+
+## 5. Addresses
 
 Hash addresses, so GitHub Pages serves every one of them.
 
