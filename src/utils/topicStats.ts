@@ -1,15 +1,20 @@
-import { questionTopics } from "./questions";
+import type { Exam } from '../courses/types';
+import { questionTopics } from './questions';
 
 // Per-year topic frequencies from `fromYear` onward, skipping excluded topics:
 // { [year]: { [topic]: count } }. Feeds the year-over-year trend chart.
-export function computeYearTopics(exams, fromYear, isExcluded) {
-  const byYear = {};
+export function computeYearTopics(
+  exams: readonly Exam[],
+  fromYear: number,
+  isExcluded: (topic: string) => boolean,
+): Record<number, Record<string, number>> {
+  const byYear: Record<number, Record<string, number>> = {};
   for (const e of exams) {
     if (e.year < fromYear) continue;
-    if (!byYear[e.year]) byYear[e.year] = {};
+    const year = (byYear[e.year] ??= {});
     for (const q of e.questions) {
       for (const t of questionTopics(q)) {
-        if (!isExcluded(t)) byYear[e.year][t] = (byYear[e.year][t] || 0) + 1;
+        if (!isExcluded(t)) year[t] = (year[t] ?? 0) + 1;
       }
     }
   }
@@ -18,13 +23,18 @@ export function computeYearTopics(exams, fromYear, isExcluded) {
 
 // The `limit` most frequent (non-excluded) topics from `fromYear` onward,
 // most-frequent first — the series the trend chart plots.
-export function getTopTopics(exams, fromYear, isExcluded, limit = 15) {
-  const counts = {};
+export function getTopTopics(
+  exams: readonly Exam[],
+  fromYear: number,
+  isExcluded: (topic: string) => boolean,
+  limit = 15,
+): string[] {
+  const counts: Record<string, number> = {};
   exams.forEach((e) => {
     if (e.year < fromYear) return;
     e.questions.forEach((q) => {
       questionTopics(q).forEach((t) => {
-        if (!isExcluded(t)) counts[t] = (counts[t] || 0) + 1;
+        if (!isExcluded(t)) counts[t] = (counts[t] ?? 0) + 1;
       });
     });
   });

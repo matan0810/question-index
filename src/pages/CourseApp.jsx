@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useCallback, useEffect, useMemo } from 'react';
+import { useSearchParams } from 'react-router';
 import {
   useStats,
   useProgress,
@@ -9,11 +9,11 @@ import {
   useSearchFilters,
   useGlobalFilters,
   useExamFormat,
-} from "../hooks";
-import { Header, FormatBanner, TabBar, Footer, ScrollProgress } from "../components";
-import { Overview, Heatmap, ExamsTab, SearchTab, Insights } from "../tabs";
-import { useCourse } from "../context/CourseContext";
-import { examTotals } from "../utils";
+} from '../hooks';
+import { Header, FormatBanner, TabBar, Footer, ScrollProgress } from '../components';
+import { Overview, Heatmap, ExamsTab, SearchTab, Insights } from '../tabs';
+import { useCourse } from '../context/CourseContext';
+import { examTotals } from '../utils';
 
 export default function CourseApp() {
   const {
@@ -32,15 +32,8 @@ export default function CourseApp() {
 
   const courseId = COURSE.number;
 
-  const {
-    isDone,
-    toggleDone,
-    resetProgress,
-    doneCount,
-    doneVersion,
-    studyMode,
-    toggleStudyMode,
-  } = useProgress(courseId);
+  const { isDone, toggleDone, resetProgress, doneCount, doneVersion, studyMode, toggleStudyMode } =
+    useProgress(courseId);
 
   const { hasLabel, toggleLabel, labelsVersion, resetLabels, labelCount } = useLabels(courseId);
 
@@ -51,8 +44,11 @@ export default function CourseApp() {
 
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const { activeTab, setActiveTab, goToTopic, goToChapter, goToType } =
-    useTabNavigation(searchParams, setSearchParams, isExcluded);
+  const { activeTab, setActiveTab, goToTopic, goToChapter, goToType } = useTabNavigation(
+    searchParams,
+    setSearchParams,
+    isExcluded,
+  );
 
   // Global header filters (lecturer ∩ year range) — narrow every tab and the
   // format banner at once. `displayExams` is the filtered list every tab sees.
@@ -86,9 +82,7 @@ export default function CourseApp() {
   }, [COURSE]);
 
   // Progress + label callbacks — only wired through when study mode is on.
-  const studyProps = studyMode
-    ? { isDone, toggleDone, hasLabel, toggleLabel }
-    : {};
+  const studyProps = studyMode ? { isDone, toggleDone, hasLabel, toggleLabel } : {};
 
   return (
     <div className="course-page">
@@ -116,7 +110,7 @@ export default function CourseApp() {
       <FormatBanner chapters={CHAPTERS} examFormat={derivedExamFormat} colorsUI={colorsUI} />
       <TabBar tab={activeTab} setTab={setActiveTab} />
 
-      {activeTab === "overview" && (
+      {activeTab === 'overview' && (
         <Overview
           stats={stats}
           setSearchTopic={goToTopic}
@@ -129,7 +123,7 @@ export default function CourseApp() {
           chapters={CHAPTERS}
         />
       )}
-      {activeTab === "heatmap" && (
+      {activeTab === 'heatmap' && (
         <Heatmap
           stats={stats}
           setSearchTopic={goToTopic}
@@ -141,7 +135,7 @@ export default function CourseApp() {
           colors={COLORS}
         />
       )}
-      {activeTab === "exams" && (
+      {activeTab === 'exams' && (
         <ExamsTab
           {...examFilters}
           setSearchTopic={goToTopic}
@@ -158,7 +152,7 @@ export default function CourseApp() {
           {...studyProps}
         />
       )}
-      {activeTab === "search" && (
+      {activeTab === 'search' && (
         <SearchTab
           {...searchFilters}
           goToTopic={goToTopic}
@@ -175,7 +169,7 @@ export default function CourseApp() {
           {...studyProps}
         />
       )}
-      {activeTab === "insights" && (
+      {activeTab === 'insights' && (
         <Insights
           stats={stats}
           setSearchTopic={goToTopic}

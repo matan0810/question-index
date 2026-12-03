@@ -1,6 +1,6 @@
-import { SortControls } from "../../components";
-import { inp, clearBtn, countBadge, FONTS } from "../../styles";
-import { MOED_OPTIONS, SEMESTER_OPTIONS } from "../../utils";
+import { SortControls } from '../../components';
+import { inp, clearBtn, countBadge, FONTS } from '../../styles';
+import { MOED_OPTIONS, SEMESTER_OPTIONS } from '../../utils';
 
 export default function ExamsFilterBar({
   queryFilter,
@@ -31,7 +31,7 @@ export default function ExamsFilterBar({
     <div className="ui-card filter-bar">
       <input
         type="text"
-        value={queryFilter || ""}
+        value={queryFilter || ''}
         onChange={(e) => setQueryFilter(e.target.value)}
         placeholder="חיפוש חופשי..."
         style={{ ...inp, fontFamily: FONTS.sans, flex: 1, minWidth: 80 }}
@@ -39,26 +39,42 @@ export default function ExamsFilterBar({
       <select value={yearFilter} onChange={(e) => setYearFilter(e.target.value)} style={inp}>
         <option value="">כל השנים</option>
         {years.map((y) => (
-          <option key={y} value={y}>{y}</option>
+          <option key={y} value={y}>
+            {y}
+          </option>
         ))}
       </select>
       <select value={moedFilter} onChange={(e) => setMoedFilter(e.target.value)} style={inp}>
         <option value="">כל המועדים</option>
         {MOED_OPTIONS.map(({ value, label }) => (
-          <option key={value} value={value}>{label}</option>
+          <option key={value} value={value}>
+            {label}
+          </option>
         ))}
       </select>
-      <select value={semesterFilter} onChange={(e) => setSemesterFilter(e.target.value)} style={inp}>
+      <select
+        value={semesterFilter}
+        onChange={(e) => setSemesterFilter(e.target.value)}
+        style={inp}
+      >
         <option value="">כל הסמסטרים</option>
         {SEMESTER_OPTIONS.map(({ value, label }) => (
-          <option key={value} value={value}>{label}</option>
+          <option key={value} value={value}>
+            {label}
+          </option>
         ))}
       </select>
       {lecturers.length > 1 && (
-        <select value={lecturerFilter} onChange={(e) => setLecturerFilter(e.target.value)} style={inp}>
+        <select
+          value={lecturerFilter}
+          onChange={(e) => setLecturerFilter(e.target.value)}
+          style={inp}
+        >
           <option value="">כל המרצים</option>
           {lecturers.map((l) => (
-            <option key={l} value={l}>{l}</option>
+            <option key={l} value={l}>
+              {l}
+            </option>
           ))}
         </select>
       )}
@@ -71,7 +87,7 @@ export default function ExamsFilterBar({
         setHideLatest={setHideLatest}
         colorsUI={colorsUI}
       />
-      <span style={{ display: "inline-flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
         <span style={countBadge}>
           {examCount} מבחנים · {questionCount} שאלות
         </span>

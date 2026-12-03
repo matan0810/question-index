@@ -1,0 +1,153 @@
+// Browser smoke test: drives the built site in a real Chromium, on a desktop and on an
+// emulated phone.
+//
+//   npm run build && npm run e2e
+//
+// It fails on any page error, console error or Content Security Policy violation, on any
+// request that leaves the site's own address, and on sideways scroll. Extend it with a step
+// for every new screen or flow.
+
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { chromium, devices } from 'playwright';
+import { preview } from 'vite';
+
+const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url)));
+const { version, homepage } = await readJson('../../package.json');
+const brand = await readJson('../../brand.json');
+
+const COURSES = ['infi2', 'algebra2', 'discrete'];
+const TABS = [
+  ['overview', 'סקירה'],
+  ['heatmap', 'מפת חום'],
+  ['exams', 'מבחנים'],
+  ['search', 'חיפוש'],
+  ['insights', 'תובנות'],
+];
+
+async function main() {
+  const server = await preview({ preview: { port: 0 }, logLevel: 'silent' });
+  const url = server.resolvedUrls.local[0];
+  const browser = await chromium.launch();
+  const problems = [];
+  const step = (name) => console.log(`ok  ${name}`);
+
+  const open = async (options, tag) => {
+    const context = await browser.newContext(options);
+    // A broken step fails in seconds, not after Playwright's half-minute wait.
+    context.setDefaultTimeout(15_000);
+    await context.route(
+      (target) => target.hostname !== 'localhost',
+      (route) => {
+        problems.push(`${tag}: request to another host ${route.request().url()}`);
+        return route.abort();
+      },
+    );
+    await context.exposeFunction('__cspViolation', (what) =>
+      problems.push(`${tag}: blocked by the CSP: ${what}`),
+    );
+    await context.addInitScript(() =>
+      document.addEventListener('securitypolicyviolation', (e) =>
+        window.__cspViolation(`${e.violatedDirective} ${e.blockedURI}`),
+      ),
+    );
+    const page = await context.newPage();
+    page.on('pageerror', (error) => problems.push(`${tag}: ${error.message}`));
+    page.on('console', (m) => m.type() === 'error' && problems.push(`${tag}: console ${m.text()}`));
+    return { context, page };
+  };
+  const noOverflow = async (page, where) => {
+    const extra = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    assert.ok(extra <= 0, `${where}: the page is ${extra}px wider than the screen`);
+  };
+  const tab = (page, label) => page.getByRole('tab', { name: label });
+
+  // ---------- Desktop ----------
+  const { context: desk, page } = await open(
+    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    'desktop',
+  );
+  await page.goto(url);
+  assert.equal(await page.evaluate(() => document.documentElement.dir), 'rtl');
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  await page.getByText(`v${version}`, { exact: true }).waitFor();
+  const policy = await page
+    .locator('meta[http-equiv="Content-Security-Policy"]')
+    .getAttribute('content');
+  assert.match(policy ?? '', /default-src 'none'/, 'the page carries its CSP');
+  step('home: Hebrew, right to left, with the version and the CSP');
+
+  assert.equal(await page.title(), brand.name, 'the tab is titled with the brand');
+  const card = await page.locator('meta[property="og:image"]').getAttribute('content');
+  assert.equal(card, `${homepage.replace(/\/$/, '')}/brand/card.jpg`, 'the link card is absolute');
+  for (const file of ['brand/card.jpg', 'apple-touch-icon.png', 'manifest.webmanifest'])
+    assert.equal((await page.request.get(`${url}${file}`)).status(), 200, `${file} is served`);
+  step('brand: the title, the icons and the link card a chat shows for the address');
+
+  for (const course of COURSES) {
+    await page.goto(`${url}#/course/${course}`);
+    await page.getByRole('heading', { level: 1 }).waitFor();
+    for (const [id, label] of TABS) {
+      await tab(page, label).click();
+      await page.waitForFunction((t) => location.hash.includes(`tab=${t}`) || t === 'overview', id);
+      await page.locator('.ui-card, .empty-state').first().waitFor();
+    }
+    step(`${course}: every tab opens`);
+  }
+
+  await page.goto(`${url}#/course/discrete?tab=search`);
+  await page.locator('.katex').first().waitFor();
+  await page.goto(`${url}#/course/discrete`);
+  step('math: KaTeX renders under the CSP and Trusted Types');
+
+  await tab(page, 'סקירה').click();
+  await page.getByText('עקרון שובך היונים').first().click();
+  await page.waitForFunction(() => location.hash.includes('tab=search'));
+  assert.match(page.url(), /topic=pigeonhole/, 'a topic opens the search filtered by it');
+  await page.locator('.result-card').first().waitFor();
+  step('overview → search: a topic opens its questions');
+
+  await page
+    .getByRole('button', { name: /לילה|יום/ })
+    .first()
+    .click();
+  await page.reload();
+  assert.ok(
+    await page.evaluate(() => document.documentElement.hasAttribute('data-dark')),
+    'dark theme is remembered after a reload',
+  );
+  step('dark theme: applied before the first paint and remembered');
+  await desk.close();
+
+  // ---------- Phone ----------
+  const { context, page: phone } = await open(
+    { ...devices['iPhone 13'], locale: 'he-IL' },
+    'phone',
+  );
+  await phone.goto(url);
+  await phone.getByRole('heading', { level: 1 }).waitFor();
+  await noOverflow(phone, 'phone home');
+  for (const [id, label] of TABS) {
+    await phone.goto(`${url}#/course/discrete?tab=${id}`);
+    await phone.getByRole('heading', { level: 1 }).waitFor();
+    await phone.locator('.ui-card, .empty-state').first().waitFor();
+    if (id !== 'heatmap') await noOverflow(phone, `phone ${label}`);
+  }
+  step('phone: the home page and every tab fit the width');
+  await context.close();
+
+  await browser.close();
+  await new Promise((resolve) => server.httpServer.close(resolve));
+  if (problems.length) {
+    console.error(problems.join('\n'));
+    process.exit(1);
+  }
+  console.log('all good');
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

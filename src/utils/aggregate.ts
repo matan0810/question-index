@@ -1,19 +1,21 @@
+import type { Exam } from '../courses/types';
+
 // Aggregates over a list of exams — for headers, footers, badges and dropdowns.
 
-export const latestExamYear = (exams) =>
+export const latestExamYear = (exams: readonly Exam[]): number | null =>
   exams.length ? Math.max(...exams.map((e) => e.year)) : null;
 
 // Distinct exam years, oldest → newest — for the year-filter dropdowns.
-export const examYears = (exams) =>
+export const examYears = (exams: readonly Exam[]): number[] =>
   [...new Set(exams.map((e) => e.year))].sort((a, b) => a - b);
 
 // Total questions across a list of exams — for result-count badges.
-export const countQuestions = (exams) =>
+export const countQuestions = (exams: readonly Exam[]): number =>
   exams.reduce((sum, exam) => sum + exam.questions.length, 0);
 
 // Header/footer totals in a single pass: question count and the covered year
 // range. Returns zeros for an empty list.
-export const examTotals = (exams) => {
+export const examTotals = (exams: readonly Exam[]) => {
   if (!exams.length) return { totalQuestions: 0, minYear: 0, maxYear: 0 };
   let totalQuestions = 0;
   let minYear = Infinity;

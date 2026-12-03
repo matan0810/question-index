@@ -1,36 +1,52 @@
-import { useCallback, useMemo, useState } from "react";
-import { useUrlParam } from "./useUrlParam";
-import { examMatchesLecturer, buildLecturersList, examYears } from "../utils";
+import { useCallback, useMemo, useState } from 'react';
+import { useUrlParam } from './useUrlParam';
+import type { Params, SetParams } from './params';
+import type { Exam } from '../courses/types';
+import { examMatchesLecturer, buildLecturersList, examYears } from '../utils';
 
 // localStorage sentinel: user explicitly chose no lower bound (distinguishes "never set" from "cleared").
-const ALL_YEARS = "0";
+const ALL_YEARS = '0';
 const DEFAULT_LOOKBACK = 10;
 
-const storageKeys = (courseId) => ({
+const storageKeys = (courseId: string) => ({
   from: `yearFrom:${courseId}`,
   to: `yearTo:${courseId}`,
 });
 
-const readStorage = (key) => localStorage.getItem(key);
-const writeStorage = (key, val) =>
-  val != null ? localStorage.setItem(key, val) : localStorage.removeItem(key);
+// Saved as a plain year ("2016"), or the ALL_YEARS sentinel; anything else is ignored.
+export const parseStoredYear = (raw: string | null): string | null =>
+  raw !== null && (raw === ALL_YEARS || /^(19|20)\d{2}$/.test(raw)) ? raw : null;
+
+const readStorage = (key: string) => parseStoredYear(localStorage.getItem(key));
+const writeStorage = (key: string, val: string | null) => {
+  if (val !== null) localStorage.setItem(key, val);
+  else localStorage.removeItem(key);
+};
 
 // Per-course header filters — lecturer + year range — that narrow every tab at once.
 // Year bounds live only in localStorage; lecturer lives in the URL.
-export function useGlobalFilters(params, setParams, exams, courseId) {
-  const [activeLecturer, setActiveLecturer] = useUrlParam(params, setParams, "activeLecturer");
+export function useGlobalFilters(
+  params: Params,
+  setParams: SetParams,
+  exams: readonly Exam[],
+  courseId: string,
+) {
+  const [activeLecturer, setActiveLecturer] = useUrlParam(params, setParams, 'activeLecturer');
 
   const keys = storageKeys(courseId);
 
   const [yearFromStored, setYearFromStored] = useState(
     () => readStorage(keys.from) ?? String(new Date().getFullYear() - DEFAULT_LOOKBACK),
   );
-  const [yearToStored, setYearToStored] = useState(() => readStorage(keys.to) ?? "");
+  const [yearToStored, setYearToStored] = useState(() => {
+    const stored = readStorage(keys.to);
+    return stored === ALL_YEARS ? '' : (stored ?? '');
+  });
 
   // Hide the sentinel from consumers: "" means no lower bound.
-  const activeYearFrom = yearFromStored === ALL_YEARS ? "" : yearFromStored;
+  const activeYearFrom = yearFromStored === ALL_YEARS ? '' : yearFromStored;
   const setActiveYearFrom = useCallback(
-    (year) => {
+    (year: string) => {
       const v = year || ALL_YEARS;
       setYearFromStored(v);
       writeStorage(keys.from, v);
@@ -40,8 +56,8 @@ export function useGlobalFilters(params, setParams, exams, courseId) {
 
   const activeYearTo = yearToStored;
   const setActiveYearTo = useCallback(
-    (year) => {
-      setYearToStored(year || "");
+    (year: string) => {
+      setYearToStored(year || '');
       writeStorage(keys.to, year || null);
     },
     [keys.to],
@@ -50,13 +66,13 @@ export function useGlobalFilters(params, setParams, exams, courseId) {
   // Sentinel for FROM so the default isn't re-applied next visit; TO is simply removed.
   const clearYearFilter = useCallback(() => {
     setYearFromStored(ALL_YEARS);
-    setYearToStored("");
+    setYearToStored('');
     writeStorage(keys.from, ALL_YEARS);
     writeStorage(keys.to, null);
   }, [keys.from, keys.to]);
 
-  const yearFrom = activeYearFrom ? parseInt(activeYearFrom) : null;
-  const yearTo = activeYearTo ? parseInt(activeYearTo) : null;
+  const yearFrom = activeYearFrom ? parseInt(activeYearFrom, 10) : null;
+  const yearTo = activeYearTo ? parseInt(activeYearTo, 10) : null;
 
   const displayExams = useMemo(
     () =>

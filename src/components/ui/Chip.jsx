@@ -1,5 +1,5 @@
-import { useCourse } from "../../context/CourseContext";
-import { COLORS_UI } from "../../styles";
+import { useCourse } from '../../context/CourseContext';
+import { COLORS_UI } from '../../styles';
 
 const STATIC_TYPE_COLORS = {
   proof: {
@@ -7,20 +7,20 @@ const STATIC_TYPE_COLORS = {
     color: COLORS_UI.bg,
     border: `1px solid ${COLORS_UI.dark}`,
   },
-  theorem: { background: "#0f6b63", color: "white", border: "1px solid #0f6b63" },
+  theorem: { background: '#0f6b63', color: 'white', border: '1px solid #0f6b63' },
   ts: {
-    background: "#d4a017",
+    background: '#d4a017',
     color: COLORS_UI.dark,
-    border: "1px solid #d4a017",
+    border: '1px solid #d4a017',
   },
-  calc: { background: "#7a5aab", color: "white", border: "1px solid #7a5aab" },
+  calc: { background: '#7a5aab', color: 'white', border: '1px solid #7a5aab' },
 };
 
 export function useTypeHelpers() {
   const { QUESTION_TYPES } = useCourse();
   return {
     typeToLabel: (type) => QUESTION_TYPES?.[type]?.label ?? type,
-    typeToKind:  (type) => QUESTION_TYPES?.[type]?.kind  ?? "mixed",
+    typeToKind: (type) => QUESTION_TYPES?.[type]?.kind ?? 'mixed',
   };
 }
 
@@ -37,12 +37,12 @@ export default function Chip({ children, kind, onClick, title }) {
   const dynamicTypeColors = {
     mixed: {
       background: CHAPTERS[1]?.chipColor ?? CHAPTERS[1]?.color ?? colorsUI.secondary,
-      color: "white",
+      color: 'white',
       border: `1px solid ${CHAPTERS[1]?.chipColor ?? CHAPTERS[1]?.color ?? colorsUI.secondary}`,
     },
     hot: {
       background: colorsUI.primary,
-      color: "white",
+      color: 'white',
       border: `1px solid ${colorsUI.primary}`,
     },
   };
@@ -55,18 +55,18 @@ export default function Chip({ children, kind, onClick, title }) {
     border: `1px solid ${COLORS_UI.border}`,
   };
 
-  const clickable = typeof onClick === "function";
+  const clickable = typeof onClick === 'function';
 
   return (
     <span
       onClick={onClick}
       title={title}
-      role={clickable ? "button" : undefined}
+      role={clickable ? 'button' : undefined}
       tabIndex={clickable ? 0 : undefined}
       onKeyDown={
         clickable
           ? (e) => {
-              if (e.key === "Enter" || e.key === " ") {
+              if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 onClick();
               }
@@ -75,14 +75,14 @@ export default function Chip({ children, kind, onClick, title }) {
       }
       style={{
         ...(styles[kind] ?? defaultStyle),
-        padding: "3px 8px",
+        padding: '3px 8px',
         fontSize: 11,
         fontWeight: 700,
-        display: "inline-block",
+        display: 'inline-block',
         marginLeft: 4,
-        whiteSpace: "nowrap",
-        cursor: clickable ? "pointer" : "default",
-        userSelect: "none",
+        whiteSpace: 'nowrap',
+        cursor: clickable ? 'pointer' : 'default',
+        userSelect: 'none',
       }}
     >
       {children}

@@ -1,55 +1,50 @@
-import { useState, useCallback, useRef } from "react";
+import { useCallback, useState } from 'react';
+import { readStored } from './storage';
 
-const storageKey = (courseId) => `progress_${courseId}`;
-const modeKey = (courseId) => `studyMode_${courseId}`;
+const storageKey = (courseId: string) => `progress_${courseId}`;
+const modeKey = (courseId: string) => `studyMode_${courseId}`;
 
-function loadDone(courseId) {
-  try {
-    return new Set(
-      JSON.parse(localStorage.getItem(storageKey(courseId)) || "[]"),
-    );
-  } catch {
-    return new Set();
-  }
-}
+export const parseDone = (value: unknown): Set<string> | undefined =>
+  Array.isArray(value)
+    ? new Set(value.filter((key): key is string => typeof key === 'string'))
+    : undefined;
 
-export function useProgress(courseId) {
+const loadDone = (courseId: string) =>
+  readStored(localStorage.getItem(storageKey(courseId)), new Set<string>(), parseDone);
+
+export function useProgress(courseId: string) {
   const [done, setDone] = useState(() => loadDone(courseId));
-  const [studyMode, setStudyMode] = useState(
-    () => localStorage.getItem(modeKey(courseId)) === "1",
-  );
+  const [studyMode, setStudyMode] = useState(() => localStorage.getItem(modeKey(courseId)) === '1');
   const [doneVersion, setDoneVersion] = useState(0);
 
-  // Stable function reference — reads current set via ref so toggling one
-  // question does NOT cause useSearchData to recompute the entire results list.
-  const doneRef = useRef(done);
-  doneRef.current = done;
-  const isDone = useCallback((key) => doneRef.current.has(key), []);
+  const isDone = useCallback((key: string) => done.has(key), [done]);
 
-  const toggleDone = useCallback(
-    (key) => {
-      setDone((prev) => {
-        const next = new Set(prev);
-        if (next.has(key)) next.delete(key);
-        else next.add(key);
-        localStorage.setItem(storageKey(courseId), JSON.stringify([...next]));
-        return next;
-      });
+  const save = useCallback(
+    (next: Set<string>) => {
+      setDone(next);
       setDoneVersion((v) => v + 1);
+      if (next.size) localStorage.setItem(storageKey(courseId), JSON.stringify([...next]));
+      else localStorage.removeItem(storageKey(courseId));
     },
     [courseId],
   );
 
-  const resetProgress = useCallback(() => {
-    setDone(new Set());
-    setDoneVersion((v) => v + 1);
-    localStorage.removeItem(storageKey(courseId));
-  }, [courseId]);
+  const toggleDone = useCallback(
+    (key: string) => {
+      const next = new Set(done);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      save(next);
+    },
+    [done, save],
+  );
+
+  const resetProgress = useCallback(() => save(new Set()), [save]);
 
   const toggleStudyMode = useCallback(() => {
     setStudyMode((prev) => {
       const next = !prev;
-      if (next) localStorage.setItem(modeKey(courseId), "1");
+      if (next) localStorage.setItem(modeKey(courseId), '1');
       else localStorage.removeItem(modeKey(courseId));
       return next;
     });

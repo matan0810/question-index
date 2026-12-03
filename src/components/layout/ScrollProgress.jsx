@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
 
 // Thin fixed bar at the top of the viewport that fills as the page scrolls.
 export default function ScrollProgress({ color }) {
@@ -9,28 +9,28 @@ export default function ScrollProgress({ color }) {
       const max = el.scrollHeight - el.clientHeight;
       setPct(max > 0 ? (el.scrollTop / max) * 100 : 0);
     };
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
   }, []);
   return (
     <div
       style={{
-        position: "fixed",
+        position: 'fixed',
         top: 0,
         right: 0,
         left: 0,
         height: 3,
         zIndex: 1000,
-        pointerEvents: "none",
+        pointerEvents: 'none',
       }}
     >
       <div
         style={{
-          height: "100%",
+          height: '100%',
           width: `${pct}%`,
           background: color,
           opacity: 0.65,
-          transition: "width 0.08s linear",
+          transition: 'width 0.08s linear',
         }}
       />
     </div>

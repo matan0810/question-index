@@ -1,7 +1,7 @@
-import { COLORS_UI } from "../../../styles";
-import TopRow from "./TopRow";
-import Title from "./Title";
-import Stats from "./Stats";
+import { COLORS_UI } from '../../../styles';
+import TopRow from './TopRow';
+import Title from './Title';
+import Stats from './Stats';
 
 const wrapperStyle = {
   borderTop: `4px solid ${COLORS_UI.dark}`,

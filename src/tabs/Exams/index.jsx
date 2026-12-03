@@ -1,16 +1,16 @@
-import { useMemo } from "react";
-import { ShowMore, ExamCard } from "../../components";
-import { usePagination } from "../../hooks";
-import { COLORS_UI, primaryColor } from "../../styles";
+import { useMemo } from 'react';
+import { ShowMore, ExamCard } from '../../components';
+import { usePagination } from '../../hooks';
+import { COLORS_UI, primaryColor } from '../../styles';
 import {
   buildLecturersList,
   examYears,
   latestExamYear,
   countQuestions,
   filterAndSortExams,
-} from "../../utils";
-import { PAGE_SIZE, DEFAULT_SORT_BY, DEFAULT_SORT_DIR } from "./constants";
-import ExamsFilterBar from "./ExamsFilterBar";
+} from '../../utils';
+import { PAGE_SIZE, DEFAULT_SORT_BY, DEFAULT_SORT_DIR } from './constants';
+import ExamsFilterBar from './ExamsFilterBar';
 
 export default function ExamsTab({
   yearFilter,
@@ -58,7 +58,7 @@ export default function ExamsTab({
 
   const effectiveSortBy = sortBy || DEFAULT_SORT_BY;
   const effectiveSortDir = sortDir || DEFAULT_SORT_DIR;
-  const normalizedQuery = queryFilter?.trim().toLowerCase() ?? "";
+  const normalizedQuery = queryFilter?.trim().toLowerCase() ?? '';
 
   const filteredExams = useMemo(
     () =>
@@ -122,9 +122,7 @@ export default function ExamsTab({
         clearAll={clearAll}
       />
 
-      {filteredExams.length === 0 && (
-        <div className="empty-state">אין נתונים</div>
-      )}
+      {filteredExams.length === 0 && <div className="empty-state">אין נתונים</div>}
 
       <div className="auto-grid">
         {filteredExams.slice(0, page.visible).map((exam) => (

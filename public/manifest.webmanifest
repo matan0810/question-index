@@ -1,0 +1,21 @@
+{
+  "name": "מדד שאלות",
+  "short_name": "מדד שאלות",
+  "description": "שאלות ממבחני עבר, ממוינות לפי נושא, שנה ומבנה, ללמוד מהן לקראת המבחן.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#1a1a1a",
+  "theme_color": "#1a1a1a",
+  "icons": [
+    {
+      "src": "brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

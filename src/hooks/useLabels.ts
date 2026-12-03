@@ -1,62 +1,74 @@
-import { useState, useCallback, useRef } from "react";
+import { useCallback, useState } from 'react';
+import { readStored } from './storage';
+
+export type LabelKey = 'hard' | 'later';
+type Labels = Record<string, LabelKey[]>;
 
 export const LABEL_DEFS = [
-  { key: "hard",  label: "קשה",   color: "#c1440e", bg: "#c1440e18", icon: "★" },
-  { key: "later", label: "להמשך", color: "#4a7aab", bg: "#2b416218", icon: "◎" },
-];
+  { key: 'hard', label: 'קשה', color: '#c1440e', bg: '#c1440e18', icon: '★' },
+  { key: 'later', label: 'להמשך', color: '#4a7aab', bg: '#2b416218', icon: '◎' },
+] as const satisfies readonly {
+  key: LabelKey;
+  label: string;
+  color: string;
+  bg: string;
+  icon: string;
+}[];
 
-const storageKey = (courseId) => `labels_${courseId}`;
+const isLabelKey = (value: unknown): value is LabelKey =>
+  LABEL_DEFS.some((def) => def.key === value);
 
-function loadLabels(courseId) {
-  try {
-    return JSON.parse(localStorage.getItem(storageKey(courseId)) || "{}");
-  } catch {
-    return {};
+export function parseLabels(value: unknown): Labels | undefined {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return undefined;
+  const labels: Labels = {};
+  for (const [questionKey, keys] of Object.entries(value)) {
+    if (!Array.isArray(keys)) continue;
+    const valid = keys.filter(isLabelKey);
+    if (valid.length) labels[questionKey] = valid;
   }
+  return labels;
 }
 
-export function useLabels(courseId) {
+const storageKey = (courseId: string) => `labels_${courseId}`;
+
+const loadLabels = (courseId: string): Labels =>
+  readStored(localStorage.getItem(storageKey(courseId)), {}, parseLabels);
+
+export function useLabels(courseId: string) {
   const [labels, setLabels] = useState(() => loadLabels(courseId));
   const [version, setVersion] = useState(0);
 
-  // Stable references via ref — same pattern as useProgress.isDone
-  const labelsRef = useRef(labels);
-  labelsRef.current = labels;
-
-  const hasLabel = useCallback(
-    (questionKey, labelKey) =>
-      (labelsRef.current[questionKey] || []).includes(labelKey),
-    [],
-  );
-
-  const getLabels = useCallback(
-    (questionKey) => labelsRef.current[questionKey] || [],
-    [],
-  );
-
-  const toggleLabel = useCallback(
-    (questionKey, labelKey) => {
-      setLabels((prev) => {
-        const current = prev[questionKey] || [];
-        const next = current.includes(labelKey)
-          ? current.filter((l) => l !== labelKey)
-          : [...current, labelKey];
-        const updated = { ...prev };
-        if (next.length) updated[questionKey] = next;
-        else delete updated[questionKey];
-        localStorage.setItem(storageKey(courseId), JSON.stringify(updated));
-        return updated;
-      });
+  const save = useCallback(
+    (next: Labels) => {
+      setLabels(next);
       setVersion((v) => v + 1);
+      if (Object.keys(next).length)
+        localStorage.setItem(storageKey(courseId), JSON.stringify(next));
+      else localStorage.removeItem(storageKey(courseId));
     },
     [courseId],
   );
 
-  const resetLabels = useCallback(() => {
-    setLabels({});
-    setVersion((v) => v + 1);
-    localStorage.removeItem(storageKey(courseId));
-  }, [courseId]);
+  const hasLabel = useCallback(
+    (questionKey: string, labelKey: LabelKey) => (labels[questionKey] ?? []).includes(labelKey),
+    [labels],
+  );
+
+  const getLabels = useCallback((questionKey: string) => labels[questionKey] ?? [], [labels]);
+
+  const toggleLabel = useCallback(
+    (questionKey: string, labelKey: LabelKey) => {
+      const current = labels[questionKey] ?? [];
+      const keys = current.includes(labelKey)
+        ? current.filter((l) => l !== labelKey)
+        : [...current, labelKey];
+      const others = Object.entries(labels).filter(([k]) => k !== questionKey);
+      save(Object.fromEntries(keys.length ? [...others, [questionKey, keys]] : others));
+    },
+    [labels, save],
+  );
+
+  const resetLabels = useCallback(() => save({}), [save]);
 
   return {
     hasLabel,

@@ -1,6 +1,6 @@
-import MathText from "./MathText";
-import { COLORS_UI } from "../../styles";
-import { splitSummaryParts } from "../../utils";
+import MathText from './MathText';
+import { COLORS_UI } from '../../styles';
+import { splitSummaryParts } from '../../utils';
 
 export default function QuestionSummary({ summary }) {
   const parsed = splitSummaryParts(summary);
@@ -14,9 +14,9 @@ export default function QuestionSummary({ summary }) {
           <MathText>{stem}</MathText>
         </div>
       )}
-      <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
         {parts.map((p) => (
-          <div key={p.label} style={{ display: "flex", gap: 6, alignItems: "baseline" }}>
+          <div key={p.label} style={{ display: 'flex', gap: 6, alignItems: 'baseline' }}>
             <span style={{ fontWeight: 800, color: COLORS_UI.muted, flexShrink: 0 }}>
               {p.label})
             </span>

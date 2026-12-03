@@ -1,10 +1,10 @@
-import { useState, useMemo } from "react";
-import { COLORS_UI, primaryColor } from "../../styles";
-import { CardTitle } from "../../components";
-import { computeYearTopics, getTopTopics } from "../../utils";
-import TopicButtons from "./TopicButtons";
-import TrendsChart from "./TrendsChart";
-import TrendsLegend from "./TrendsLegend";
+import { useState, useMemo } from 'react';
+import { COLORS_UI, primaryColor } from '../../styles';
+import { CardTitle } from '../../components';
+import { computeYearTopics, getTopTopics } from '../../utils';
+import TopicButtons from './TopicButtons';
+import TrendsChart from './TrendsChart';
+import TrendsLegend from './TrendsLegend';
 
 export default function Trends({ exams, topicHe, isExcluded, trendFromYear, colorsUI, colors }) {
   const pri = primaryColor(colorsUI);

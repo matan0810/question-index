@@ -1,4 +1,4 @@
-import { COLORS_UI, FONTS } from "../../styles";
+import { COLORS_UI, FONTS } from '../../styles';
 
 // "Show more / show all" control shown under a paginated list (see usePagination).
 export default function ShowMore({ visible, total, remaining, step, unit, onMore, onAll }) {
@@ -8,9 +8,9 @@ export default function ShowMore({ visible, total, remaining, step, unit, onMore
     fontFamily: FONTS.sans,
     fontSize: 12,
     fontWeight: 600,
-    padding: "7px 16px",
-    cursor: "pointer",
-    background: "transparent",
+    padding: '7px 16px',
+    cursor: 'pointer',
+    background: 'transparent',
     border: `1px solid ${COLORS_UI.border}`,
     color: COLORS_UI.text,
   };
@@ -18,12 +18,12 @@ export default function ShowMore({ visible, total, remaining, step, unit, onMore
   return (
     <div
       style={{
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
         gap: 14,
         marginTop: 16,
-        flexWrap: "wrap",
+        flexWrap: 'wrap',
       }}
     >
       <button onClick={onMore} style={btn}>
@@ -36,10 +36,10 @@ export default function ShowMore({ visible, total, remaining, step, unit, onMore
         onClick={onAll}
         style={{
           ...btn,
-          border: "none",
+          border: 'none',
           color: COLORS_UI.muted,
-          textDecoration: "underline",
-          textDecorationStyle: "dotted",
+          textDecoration: 'underline',
+          textDecorationStyle: 'dotted',
         }}
       >
         הצג הכל

@@ -1,14 +1,14 @@
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import { COURSE_LIST } from "../courses/index";
-import { COLORS_UI, FONTS, card } from "../styles";
-import { DarkToggle, Footer } from "../components";
+import { useEffect } from 'react';
+import { useNavigate } from 'react-router';
+import { COURSE_LIST } from '../courses/index';
+import { COLORS_UI, FONTS, card } from '../styles';
+import { DarkToggle, Footer } from '../components';
 
 export default function CoursePicker() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.title = "מדד שאלות";
+    document.title = 'מדד שאלות';
   }, []);
 
   return (
@@ -20,22 +20,20 @@ export default function CoursePicker() {
 
       {/* Hero */}
       <div className="page-hero">
-        <div className="hero-title">מדד שאלות</div>
-        <div className="text-sm text-muted">
-          ניתוח מבחנים, נושאים ומגמות — בחר קורס כדי להתחיל
-        </div>
+        <h1 className="hero-title">מדד שאלות</h1>
+        <div className="text-sm text-muted">ניתוח מבחנים, נושאים ומגמות — בחר קורס כדי להתחיל</div>
 
         {/* Stats bar */}
         <div className="stats-row">
           {[
-            [COURSE_LIST.length, "קורסים"],
-            [COURSE_LIST.reduce((s, c) => s + c.EXAMS.length, 0), "מבחנים"],
+            [COURSE_LIST.length, 'קורסים'],
+            [COURSE_LIST.reduce((s, c) => s + c.EXAMS.length, 0), 'מבחנים'],
             [
               COURSE_LIST.reduce(
                 (s, c) => s + c.EXAMS.reduce((ss, e) => ss + e.questions.length, 0),
                 0,
               ),
-              "שאלות",
+              'שאלות',
             ],
           ].map(([value, label]) => (
             <div key={label}>
@@ -54,18 +52,18 @@ export default function CoursePicker() {
             onClick={() => navigate(`/course/${course.id}`)}
             style={{
               ...card,
-              textAlign: "right",
-              cursor: "pointer",
+              textAlign: 'right',
+              cursor: 'pointer',
               borderTop: `4px solid ${course.CHAPTERS[0].color}`,
               fontFamily: FONTS.sans,
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.boxShadow = `4px 4px 0 ${COLORS_UI.dark}`;
-              e.currentTarget.style.transform = "translate(-1px, -1px)";
+              e.currentTarget.style.transform = 'translate(-1px, -1px)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.boxShadow = `2px 2px 0 ${COLORS_UI.dark}`;
-              e.currentTarget.style.transform = "translate(0, 0)";
+              e.currentTarget.style.transform = 'translate(0, 0)';
             }}
           >
             <div className="text-sm text-muted" style={{ marginBottom: 4 }}>
@@ -81,25 +79,21 @@ export default function CoursePicker() {
             >
               {course.COURSE.name}
             </div>
-            <div
-              className="stats-row"
-              style={{ marginTop: 0, paddingTop: 10, gap: 16 }}
-            >
+            <div className="stats-row" style={{ marginTop: 0, paddingTop: 10, gap: 16 }}>
               {[
-                [course.EXAMS.length, "מבחנים"],
-                [
-                  course.EXAMS.reduce((s, e) => s + e.questions.length, 0),
-                  "שאלות",
-                ],
+                [course.EXAMS.length, 'מבחנים'],
+                [course.EXAMS.reduce((s, e) => s + e.questions.length, 0), 'שאלות'],
                 [
                   course.EXAMS.length
                     ? `${Math.min(...course.EXAMS.map((e) => e.year))}–${Math.max(...course.EXAMS.map((e) => e.year))}`
-                    : "—",
-                  "שנים",
+                    : '—',
+                  'שנים',
                 ],
               ].map(([value, label]) => (
                 <div key={label}>
-                  <div className="stat-num" style={{ fontSize: 20 }}>{value}</div>
+                  <div className="stat-num" style={{ fontSize: 20 }}>
+                    {value}
+                  </div>
                   <div className="stat-label">{label}</div>
                 </div>
               ))}

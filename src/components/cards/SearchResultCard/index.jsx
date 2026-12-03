@@ -1,17 +1,17 @@
-import { memo } from "react";
-import QuestionChips from "../../question/QuestionChips";
-import ExamPartLabel from "../../question/ExamPartLabel";
-import ActiveLabelChips from "../../question/ActiveLabelChips";
-import { ExcludedMark, strikeIfExcluded } from "../../question/ExcludedTag";
-import StudyControls from "../../question/StudyControls";
-import QuestionSummary from "../../question/QuestionSummary";
-import { COLORS_UI, FONTS, primaryColor } from "../../../styles";
+import { memo } from 'react';
+import QuestionChips from '../../question/QuestionChips';
+import ExamPartLabel from '../../question/ExamPartLabel';
+import ActiveLabelChips from '../../question/ActiveLabelChips';
+import { ExcludedMark, strikeIfExcluded } from '../../question/ExcludedTag';
+import StudyControls from '../../question/StudyControls';
+import QuestionSummary from '../../question/QuestionSummary';
+import { COLORS_UI, FONTS, primaryColor } from '../../../styles';
 import {
   examLecturerLabel,
   examSemesterLabel,
   questionExamPartName,
   questionDisplayNumber,
-} from "../../../utils";
+} from '../../../utils';
 
 function SearchResultCard({
   exam,
@@ -44,13 +44,13 @@ function SearchResultCard({
         background: done ? COLORS_UI.doneBg : COLORS_UI.cardBg,
         border: `1px solid ${done ? COLORS_UI.doneBorder : COLORS_UI.border}`,
         padding: 12,
-        display: "grid",
-        gridTemplateColumns: studyMode ? "110px auto 1fr auto" : "110px auto 1fr",
+        display: 'grid',
+        gridTemplateColumns: studyMode ? '110px auto 1fr auto' : '110px auto 1fr',
         gap: 12,
-        alignItems: "start",
+        alignItems: 'start',
         fontSize: 13,
         opacity: done ? 0.8 : 1,
-        transition: "background 0.15s, border-color 0.15s",
+        transition: 'background 0.15s, border-color 0.15s',
       }}
     >
       <div className="result-card-meta" style={{ lineHeight: 1.5 }}>
@@ -79,11 +79,7 @@ function SearchResultCard({
       </div>
 
       <div className="result-card-chips">
-        <QuestionChips
-          question={question}
-          onChapterClick={setChapter}
-          onTypeClick={setType}
-        />
+        <QuestionChips question={question} onChapterClick={setChapter} onTypeClick={setType} />
       </div>
 
       <div className="result-card-topic">
@@ -94,12 +90,12 @@ function SearchResultCard({
             color: excluded ? COLORS_UI.muted : sec,
             marginBottom: 4,
             fontWeight: 600,
-            cursor: "pointer",
-            textDecoration: "underline",
-            display: "flex",
-            alignItems: "center",
+            cursor: 'pointer',
+            textDecoration: 'underline',
+            display: 'flex',
+            alignItems: 'center',
             gap: 4,
-            flexWrap: "wrap",
+            flexWrap: 'wrap',
           }}
         >
           {excluded && <ExcludedMark />}

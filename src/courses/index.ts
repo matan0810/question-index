@@ -15,13 +15,13 @@ import {
   TRAPS as infi2Traps,
   EXAM_FORMAT as infi2ExamFormat,
   QUESTION_TYPES as infi2QuestionTypes,
-} from "./infi2/config";
+} from './infi2/config';
 import {
   TOPIC_HE as infi2TopicHe,
   COLORS as infi2Colors,
   isExcluded as infi2IsExcluded,
-} from "./infi2/topics";
-import { EXAMS as infi2Exams } from "./infi2/exams";
+} from './infi2/topics';
+import { EXAMS as infi2Exams } from './infi2/exams';
 
 import {
   COURSE as algebra2Course,
@@ -31,13 +31,13 @@ import {
   TRAPS as algebra2Traps,
   EXAM_FORMAT as algebra2ExamFormat,
   QUESTION_TYPES as algebra2QuestionTypes,
-} from "./algebra2/config";
+} from './algebra2/config';
 import {
   TOPIC_HE as algebra2TopicHe,
   COLORS as algebra2Colors,
   isExcluded as algebra2IsExcluded,
-} from "./algebra2/topics";
-import { EXAMS as algebra2Exams } from "./algebra2/exams";
+} from './algebra2/topics';
+import { EXAMS as algebra2Exams } from './algebra2/exams';
 
 import {
   COURSE as discreteCourse,
@@ -47,19 +47,21 @@ import {
   TRAPS as discreteTraps,
   EXAM_FORMAT as discreteExamFormat,
   QUESTION_TYPES as discreteQuestionTypes,
-} from "./discrete/config";
+} from './discrete/config';
 import {
   TOPIC_HE as discreteTopicHe,
   COLORS as discreteColors,
   isExcluded as discreteIsExcluded,
-} from "./discrete/topics";
-import { EXAMS as discreteExams } from "./discrete/exams";
+} from './discrete/topics';
+import { EXAMS as discreteExams } from './discrete/exams';
+
+import type { CourseData } from './types';
 
 // @scaffold:imports — new course imports are inserted above this line. Do not remove.
 
-export const COURSE_REGISTRY = {
+export const COURSE_REGISTRY: Record<string, CourseData> = {
   infi2: {
-    id: "infi2",
+    id: 'infi2',
     COURSE: infi2Course,
     CHAPTERS: infi2Chapters,
     EXCLUDED_TOPICS: infi2ExcludedTopics,
@@ -73,7 +75,7 @@ export const COURSE_REGISTRY = {
     EXAMS: infi2Exams,
   },
   algebra2: {
-    id: "algebra2",
+    id: 'algebra2',
     COURSE: algebra2Course,
     CHAPTERS: algebra2Chapters,
     EXCLUDED_TOPICS: algebra2ExcludedTopics,

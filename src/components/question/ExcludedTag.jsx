@@ -1,9 +1,9 @@
-import { FONTS } from "../../styles";
+import { FONTS } from '../../styles';
 
 const TAG = {
-  bg: "var(--bar-bg)",
-  text: "var(--muted)",
-  border: "var(--border)",
+  bg: 'var(--bar-bg)',
+  text: 'var(--muted)',
+  border: 'var(--border)',
 };
 
 export default function ExcludedTag() {
@@ -16,11 +16,11 @@ export default function ExcludedTag() {
         background: TAG.bg,
         color: TAG.text,
         border: `1px solid ${TAG.border}`,
-        padding: "2px 7px",
+        padding: '2px 7px',
         marginLeft: 8,
-        verticalAlign: "middle",
-        whiteSpace: "nowrap",
-        letterSpacing: "0.02em",
+        verticalAlign: 'middle',
+        whiteSpace: 'nowrap',
+        letterSpacing: '0.02em',
       }}
     >
       ✕ לא בחומר
@@ -30,8 +30,8 @@ export default function ExcludedTag() {
 
 export const excludedRowStyle = {
   opacity: 0.45,
-  filter: "grayscale(1)",
-  pointerEvents: "none",
+  filter: 'grayscale(1)',
+  pointerEvents: 'none',
 };
 
 // Compact, icon-only marker for a question whose topic is out of the current
@@ -48,8 +48,8 @@ export function ExcludedMark() {
         fontFamily: FONTS.sans,
         fontSize: 12,
         lineHeight: 1,
-        color: "var(--muted)",
-        cursor: "help",
+        color: 'var(--muted)',
+        cursor: 'help',
       }}
     >
       ⊘
@@ -60,4 +60,4 @@ export function ExcludedMark() {
 // Topic-text decoration applied next to an ExcludedMark: struck through so an
 // out-of-syllabus topic reads as "dropped" without spelling it out in words.
 export const strikeIfExcluded = (excluded) =>
-  excluded ? { textDecoration: "line-through" } : null;
+  excluded ? { textDecoration: 'line-through' } : null;

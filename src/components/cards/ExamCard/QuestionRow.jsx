@@ -1,11 +1,11 @@
-import QuestionChips from "../../question/QuestionChips";
-import ExamPartLabel from "../../question/ExamPartLabel";
-import ActiveLabelChips from "../../question/ActiveLabelChips";
-import { ExcludedMark, strikeIfExcluded } from "../../question/ExcludedTag";
-import StudyControls from "../../question/StudyControls";
-import QuestionSummary from "../../question/QuestionSummary";
-import { COLORS_UI, FONTS } from "../../../styles";
-import { questionExamPartName, questionDisplayNumber } from "../../../utils";
+import QuestionChips from '../../question/QuestionChips';
+import ExamPartLabel from '../../question/ExamPartLabel';
+import ActiveLabelChips from '../../question/ActiveLabelChips';
+import { ExcludedMark, strikeIfExcluded } from '../../question/ExcludedTag';
+import StudyControls from '../../question/StudyControls';
+import QuestionSummary from '../../question/QuestionSummary';
+import { COLORS_UI, FONTS } from '../../../styles';
+import { questionExamPartName, questionDisplayNumber } from '../../../utils';
 
 export default function QuestionRow({
   q,
@@ -27,19 +27,27 @@ export default function QuestionRow({
     return (
       <div
         style={{
-          display: "grid",
-          gridTemplateColumns: "28px 1fr",
+          display: 'grid',
+          gridTemplateColumns: '28px 1fr',
           gap: 8,
-          padding: "6px 0",
+          padding: '6px 0',
           borderBottom: `1px solid ${COLORS_UI.rowDivider}`,
-          alignItems: "center",
+          alignItems: 'center',
           opacity: 0.6,
         }}
       >
-        <div style={{ fontFamily: FONTS.serif, fontWeight: 900, fontSize: 16, color: COLORS_UI.muted, textAlign: "center" }}>
+        <div
+          style={{
+            fontFamily: FONTS.serif,
+            fontWeight: 900,
+            fontSize: 16,
+            color: COLORS_UI.muted,
+            textAlign: 'center',
+          }}
+        >
           {questionDisplayNumber(q)}
         </div>
-        <div style={{ fontSize: 12, fontStyle: "italic", color: COLORS_UI.muted }}>
+        <div style={{ fontSize: 12, fontStyle: 'italic', color: COLORS_UI.muted }}>
           תוכן השאלה אבד ואינו זמין במקורות שלנו
         </div>
       </div>
@@ -54,14 +62,14 @@ export default function QuestionRow({
   return (
     <div
       style={{
-        display: "grid",
-        gridTemplateColumns: studyMode ? "28px 1fr auto" : "28px 1fr",
+        display: 'grid',
+        gridTemplateColumns: studyMode ? '28px 1fr auto' : '28px 1fr',
         gap: 8,
-        padding: "6px 0",
+        padding: '6px 0',
         borderBottom: `1px solid ${COLORS_UI.rowDivider}`,
-        alignItems: "start",
+        alignItems: 'start',
         opacity: excluded ? 0.45 : 1,
-        background: done ? COLORS_UI.doneBg : "transparent",
+        background: done ? COLORS_UI.doneBg : 'transparent',
       }}
     >
       <div
@@ -70,7 +78,7 @@ export default function QuestionRow({
           fontWeight: 900,
           fontSize: 16,
           color: done ? COLORS_UI.doneText : pri,
-          textAlign: "center",
+          textAlign: 'center',
           paddingTop: 2,
         }}
       >
@@ -81,10 +89,10 @@ export default function QuestionRow({
       <div>
         <div
           style={{
-            display: "flex",
+            display: 'flex',
             gap: 3,
-            flexWrap: "wrap",
-            alignItems: "center",
+            flexWrap: 'wrap',
+            alignItems: 'center',
             marginBottom: 2,
           }}
         >
@@ -100,10 +108,10 @@ export default function QuestionRow({
               fontWeight: 600,
               color: excluded ? COLORS_UI.muted : sec,
               border: `1px dashed ${excluded ? COLORS_UI.border : sec}`,
-              padding: "1px 6px",
-              cursor: "pointer",
-              display: "inline-flex",
-              alignItems: "center",
+              padding: '1px 6px',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
               gap: 3,
             }}
           >

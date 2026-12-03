@@ -1,5 +1,5 @@
-import { Component } from "react";
-import { COLORS_UI, FONTS } from "../../styles";
+import { Component } from 'react';
+import { COLORS_UI, FONTS } from '../../styles';
 
 // Catches render-time errors anywhere below it and shows a friendly fallback
 // instead of a blank screen. Class component because React only exposes error
@@ -12,11 +12,11 @@ export default class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
-    console.error("Unexpected render error:", error, info);
+    console.error('Unexpected render error:', error, info);
   }
 
   goHome = () => {
-    window.location.hash = "#/";
+    window.location.hash = '#/';
     this.setState({ error: null });
   };
 
@@ -26,7 +26,7 @@ export default class ErrorBoundary extends Component {
     return (
       <div
         className="rtl-page"
-        style={{ alignItems: "center", justifyContent: "center", textAlign: "center" }}
+        style={{ alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}
       >
         <div style={{ fontFamily: FONTS.sans, maxWidth: 420 }}>
           <div style={{ fontSize: 38, fontWeight: 800, marginBottom: 8 }}>משהו השתבש</div>
@@ -39,12 +39,12 @@ export default class ErrorBoundary extends Component {
               background: `${COLORS_UI.primary}18`,
               border: `1px solid ${COLORS_UI.primary}55`,
               borderRadius: 3,
-              cursor: "pointer",
+              cursor: 'pointer',
               fontFamily: FONTS.sans,
               fontSize: 13,
               fontWeight: 600,
               color: COLORS_UI.primary,
-              padding: "6px 16px",
+              padding: '6px 16px',
             }}
           >
             חזרה לכל הקורסים

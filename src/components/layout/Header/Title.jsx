@@ -1,5 +1,5 @@
-import { FONTS, primaryColor } from "../../../styles";
-import FilterChip from "./FilterChip";
+import { FONTS, primaryColor } from '../../../styles';
+import FilterChip from './FilterChip';
 
 // Human-readable label for the active year range, or null when no year filter
 // is set. activeYearFrom is already "" when there is no from-year.
@@ -26,17 +26,18 @@ export default function Title({
 
   return (
     <>
-      <div
+      <h1
         style={{
+          margin: 0,
           fontFamily: FONTS.sans,
           fontWeight: 800,
           fontSize: 38,
           lineHeight: 1,
-          letterSpacing: "-0.03em",
+          letterSpacing: '-0.03em',
         }}
       >
         מדד שאלות <span style={{ color: accent }}>{course.shortName}</span>
-      </div>
+      </h1>
 
       {yearLabel && (
         <FilterChip
@@ -50,7 +51,7 @@ export default function Title({
       {activeLecturer && (
         <FilterChip
           label={`מרצה: ${activeLecturer}`}
-          onClear={() => setActiveLecturer("")}
+          onClear={() => setActiveLecturer('')}
           clearTitle="הסר סינון מרצה"
           accent={accent}
         />

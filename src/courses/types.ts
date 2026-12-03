@@ -1,0 +1,135 @@
+export type Moed = 'א' | 'ב' | 'ג' | 'מיוחד';
+export type Semester = 'winter' | 'spring' | 'summer' | 'annual';
+export type QuestionKind = 'proof' | 'theorem' | 'ts' | 'calc' | 'mixed';
+
+export interface Subpart {
+  id: string;
+  points?: number;
+  type?: string;
+  topic?: string;
+  summary?: string;
+}
+
+export interface FullQuestion {
+  id: string;
+  number?: number;
+  chapter: string;
+  /** Set when the question spans more than one chapter. */
+  chapters?: string[];
+  type: string;
+  /** The primary topic: a key of the course's TOPIC_HE. */
+  topic: string;
+  topics?: string[];
+  points?: number;
+  summary: string;
+  subparts?: Subpart[];
+  missing?: false;
+}
+
+/** A question known to exist whose text was not recovered from the source. */
+export interface MissingQuestion {
+  id: string;
+  number?: number;
+  points?: number;
+  missing: true;
+  chapter?: string;
+  chapters?: undefined;
+  type?: string;
+  topic?: string;
+  topics?: undefined;
+  summary?: undefined;
+  subparts?: undefined;
+}
+
+export type Question = FullQuestion | MissingQuestion;
+
+export interface ExamPart {
+  name: string;
+  points?: number;
+  choose?: number;
+  /** Question ids of this part. */
+  from?: string[];
+  mandatory?: string[];
+  note?: string;
+}
+
+export interface Exam {
+  code: string;
+  year: number;
+  moed: Moed;
+  semester?: Semester;
+  /** dd.mm.yy, or empty when unknown. */
+  date?: string;
+  lecturers?: string[];
+  duration_hours?: number;
+  total_points?: number;
+  /** Checked page by page against the source PDF. */
+  verified?: boolean;
+  chapter_structure?: string;
+  parts?: ExamPart[];
+  questions: Question[];
+}
+
+export interface Course {
+  name: string;
+  shortName: string;
+  number: string;
+  university: string;
+  teacher?: string;
+  hidden?: boolean;
+}
+
+export interface Chapter {
+  key: string;
+  label: string;
+  color: string;
+  chipColor?: string;
+  chipBg?: string;
+}
+
+export interface Trap {
+  /** The trap itself; may hold $LaTeX$. */
+  t: string;
+  /** Where it appeared and how to avoid it. */
+  n: string;
+}
+
+export interface QuestionType {
+  label: string;
+  kind: QuestionKind;
+}
+
+export interface FormatChapter {
+  key: string;
+  points: number;
+  description: string;
+  warning?: string;
+}
+
+export interface FormatBadge {
+  label: string;
+  variant: 'accent' | 'neutral';
+}
+
+export interface ExamFormat {
+  latestSession?: string;
+  latestDate?: string;
+  lecturer?: string;
+  chapters: FormatChapter[];
+  badges: FormatBadge[];
+}
+
+export interface CourseData {
+  id: string;
+  COURSE: Course;
+  CHAPTERS: Chapter[];
+  EXCLUDED_TOPICS: ReadonlySet<string>;
+  TREND_FROM_YEAR: number;
+  TRAPS: Trap[];
+  EXAM_FORMAT: ExamFormat;
+  QUESTION_TYPES: Record<string, QuestionType>;
+  TOPIC_HE: Record<string, string>;
+  COLORS: string[];
+  isExcluded: (topic: string) => boolean;
+  EXAMS: Exam[];
+}

@@ -1,4 +1,4 @@
-import { COLORS_UI, FONTS } from "../../../styles";
+import { COLORS_UI, FONTS } from '../../../styles';
 
 export default function BadgePill({ label, variant, accent }) {
   const styles = {
@@ -15,7 +15,7 @@ export default function BadgePill({ label, variant, accent }) {
         background,
         color,
         border: `1px solid ${color}33`,
-        padding: "4px 12px",
+        padding: '4px 12px',
       }}
     >
       {label}

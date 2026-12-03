@@ -1,19 +1,15 @@
-import { useState } from "react";
-import { COLORS_UI } from "../../styles";
-import { CardTitle, MathText } from "../../components";
-import InsightRow from "./InsightRow";
-import { CARD_TOP_N } from "./constants";
+import { useState } from 'react';
+import { COLORS_UI } from '../../styles';
+import { CardTitle, MathText } from '../../components';
+import InsightRow from './InsightRow';
+import { CARD_TOP_N } from './constants';
 
 export default function TrapsCard({ traps, accent }) {
   const [openTrap, setOpenTrap] = useState(null);
 
   return (
     <div className="ui-card">
-      <CardTitle
-        emoji="⚠️"
-        title="מלכודות חוזרות"
-        sub="שאלות כמעט זהות שחזרו מספר פעמים"
-      />
+      <CardTitle emoji="⚠️" title="מלכודות חוזרות" sub="שאלות כמעט זהות שחזרו מספר פעמים" />
       {traps.slice(0, CARD_TOP_N).map((trap, i) => (
         <InsightRow
           key={i}
@@ -22,9 +18,9 @@ export default function TrapsCard({ traps, accent }) {
         >
           <div
             style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-start",
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-start',
               gap: 8,
             }}
           >
@@ -39,7 +35,7 @@ export default function TrapsCard({ traps, accent }) {
                 marginTop: 2,
               }}
             >
-              {openTrap === i ? "▲" : "▼"}
+              {openTrap === i ? '▲' : '▼'}
             </span>
           </div>
           {openTrap === i && (

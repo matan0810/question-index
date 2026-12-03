@@ -1,4 +1,4 @@
-import FilterSelect from "./FilterSelect";
+import FilterSelect from './FilterSelect';
 
 // The global filter row: year-from, year-to and lecturer dropdowns. Each one
 // only renders when there is more than one value to choose from. The year
@@ -17,17 +17,16 @@ export default function GlobalFilters({
   const hasYears = years?.length > 1;
   const hasLecturers = lecturers?.length > 1;
 
-  const yearOptions = (filter) =>
-    years.filter(filter).map((y) => [String(y), String(y)]);
+  const yearOptions = (filter) => years.filter(filter).map((y) => [String(y), String(y)]);
 
   return (
     <div
       style={{
-        marginRight: "auto",
-        display: "flex",
-        alignItems: "center",
+        marginRight: 'auto',
+        display: 'flex',
+        alignItems: 'center',
         gap: 12,
-        flexWrap: "wrap",
+        flexWrap: 'wrap',
       }}
     >
       {hasYears && (

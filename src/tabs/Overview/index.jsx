@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react";
-import { Bar, CardTitle, useTypeHelpers } from "../../components";
-import { COLORS_UI } from "../../styles";
-import { questionTopics } from "../../utils";
-import { TOPICS_INITIAL } from "./constants";
-import ShowMoreControls from "./ShowMoreControls";
-import ExcludedSection from "./ExcludedSection";
+import { useMemo, useState } from 'react';
+import { Bar, CardTitle, useTypeHelpers } from '../../components';
+import { COLORS_UI } from '../../styles';
+import { questionTopics } from '../../utils';
+import { TOPICS_INITIAL } from './constants';
+import ShowMoreControls from './ShowMoreControls';
+import ExcludedSection from './ExcludedSection';
 
 export default function Overview({
   stats,
@@ -50,7 +50,7 @@ export default function Overview({
                 // bdi isolates the topic name so an English label ("lim sup /
                 // lim inf") doesn't merge with the count's digits under RTL; the
                 // flex gap spaces the two reliably in either direction.
-                <span style={{ display: "inline-flex", alignItems: "baseline", gap: 8 }}>
+                <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 8 }}>
                   <bdi>{topicHe[topicKey] || topicKey}</bdi>
                   <span style={{ fontSize: 11, color: COLORS_UI.muted }}>
                     {examCount}/{exams.length} מבחנים

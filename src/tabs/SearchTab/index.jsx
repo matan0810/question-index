@@ -1,24 +1,37 @@
-import { useSearchData, usePagination } from "../../hooks";
-import { ShowMore } from "../../components";
-import { SearchResultCard } from "../../components";
-import SearchFilterBar from "./SearchFilterBar";
+import { useSearchData, usePagination } from '../../hooks';
+import { ShowMore } from '../../components';
+import { SearchResultCard } from '../../components';
+import SearchFilterBar from './SearchFilterBar';
 
 const PAGE_SIZE = 50;
 
 export default function SearchTab({
-  query, setQuery,
-  topic, setTopic,
-  chapter, setChapter,
-  type, setType,
-  year, setYear,
-  moed, setMoed,
-  semester, setSemester,
-  lecturer, setLecturer,
-  progressFilter, setProgressFilter,
-  sortBy, setSortBy,
-  sortDir, setSortDir,
-  hideLatest, setHideLatest,
-  hideExcluded, setHideExcluded,
+  query,
+  setQuery,
+  topic,
+  setTopic,
+  chapter,
+  setChapter,
+  type,
+  setType,
+  year,
+  setYear,
+  moed,
+  setMoed,
+  semester,
+  setSemester,
+  lecturer,
+  setLecturer,
+  progressFilter,
+  setProgressFilter,
+  sortBy,
+  setSortBy,
+  sortDir,
+  setSortDir,
+  hideLatest,
+  setHideLatest,
+  hideExcluded,
+  setHideExcluded,
   clearAll,
   goToTopic,
   goToChapter,
@@ -36,8 +49,8 @@ export default function SearchTab({
   doneVersion,
   labelsVersion,
 }) {
-  const effectiveSortBy = sortBy || "date";
-  const effectiveSortDir = sortDir || "desc";
+  const effectiveSortBy = sortBy || 'date';
+  const effectiveSortDir = sortDir || 'desc';
   const filters = { query, topic, chapter, type, year, moed, semester, lecturer, progressFilter };
   const { topicOptions, years, lecturers, types, results } = useSearchData(
     exams,
@@ -51,9 +64,7 @@ export default function SearchTab({
     },
     topicHe,
     isDone,
-    doneVersion,
     hasLabel,
-    labelsVersion,
   );
   const hasActiveFilters = Object.values(filters).some(Boolean);
 
@@ -63,19 +74,32 @@ export default function SearchTab({
   return (
     <div>
       <SearchFilterBar
-        query={query} setQuery={setQuery}
-        topic={topic} setTopic={setTopic}
-        chapter={chapter} setChapter={setChapter}
-        type={type} setType={setType}
-        year={year} setYear={setYear}
-        moed={moed} setMoed={setMoed}
-        semester={semester} setSemester={setSemester}
-        lecturer={lecturer} setLecturer={setLecturer}
-        progressFilter={progressFilter} setProgressFilter={setProgressFilter}
-        sortBy={effectiveSortBy} setSortBy={setSortBy}
-        sortDir={effectiveSortDir} setSortDir={setSortDir}
-        hideLatest={hideLatest} setHideLatest={setHideLatest}
-        hideExcluded={hideExcluded} setHideExcluded={setHideExcluded}
+        query={query}
+        setQuery={setQuery}
+        topic={topic}
+        setTopic={setTopic}
+        chapter={chapter}
+        setChapter={setChapter}
+        type={type}
+        setType={setType}
+        year={year}
+        setYear={setYear}
+        moed={moed}
+        setMoed={setMoed}
+        semester={semester}
+        setSemester={setSemester}
+        lecturer={lecturer}
+        setLecturer={setLecturer}
+        progressFilter={progressFilter}
+        setProgressFilter={setProgressFilter}
+        sortBy={effectiveSortBy}
+        setSortBy={setSortBy}
+        sortDir={effectiveSortDir}
+        setSortDir={setSortDir}
+        hideLatest={hideLatest}
+        setHideLatest={setHideLatest}
+        hideExcluded={hideExcluded}
+        setHideExcluded={setHideExcluded}
         clearAll={clearAll}
         topicOptions={topicOptions}
         topicHe={topicHe}
@@ -89,9 +113,7 @@ export default function SearchTab({
         studyMode={studyMode}
       />
 
-      {results.length === 0 && (
-        <div className="empty-state">לא נמצאו שאלות</div>
-      )}
+      {results.length === 0 && <div className="empty-state">לא נמצאו שאלות</div>}
 
       <div className="results-grid">
         {results.slice(0, page.visible).map(({ exam, question }) => (

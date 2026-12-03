@@ -1,28 +1,30 @@
-import { useMemo } from "react";
-import { latestExamYear } from "../utils";
+import { useMemo } from 'react';
+import type { Exam, ExamFormat } from '../courses/types';
+import { latestExamYear } from '../utils';
 
 // Presentation data tied to the globally-latest exam, independent of any active
 // filter — so the format banner and "המבחן שלך!" badge always reflect the
 // current exam format, not whatever the user happens to be filtering by.
 // Returns the latest year (for the "hide latest" toggle + badge) and the exam
 // format stamped with that exam's session, date and lecturer.
-export function useExamFormat(exams, examFormat) {
+export function useExamFormat(exams: readonly Exam[], examFormat: ExamFormat) {
   const globalLatestYear = useMemo(() => latestExamYear(exams), [exams]);
 
   const latestExam = useMemo(() => {
-    if (!exams.length) return null;
-    return [...exams].sort((a, b) =>
-      b.year !== a.year ? b.year - a.year : b.moed > a.moed ? 1 : -1,
-    )[0];
+    return (
+      [...exams].sort((a, b) =>
+        b.year !== a.year ? b.year - a.year : b.moed > a.moed ? 1 : -1,
+      )[0] ?? null
+    );
   }, [exams]);
 
   const derivedExamFormat = useMemo(() => {
-    if (!examFormat || !latestExam) return examFormat;
+    if (!latestExam) return examFormat;
     return {
       ...examFormat,
       latestSession: `${latestExam.year} מועד ${latestExam.moed}`,
-      latestDate: latestExam.date ?? "",
-      lecturer: latestExam.lecturers?.join(" · ") ?? "",
+      latestDate: latestExam.date ?? '',
+      lecturer: latestExam.lecturers?.join(' · ') ?? '',
     };
   }, [examFormat, latestExam]);
 

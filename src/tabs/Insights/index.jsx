@@ -1,17 +1,17 @@
-import { useMemo } from "react";
-import { primaryColor } from "../../styles";
-import { questionTopics } from "../../utils";
+import { useMemo } from 'react';
+import { primaryColor } from '../../styles';
+import { questionTopics } from '../../utils';
 import {
   CARD_TOP_N,
   RARE_MAX_COUNT,
   OVERDUE_MIN_APPEARANCES,
   OVERDUE_MIN_GAP_YEARS,
-} from "./constants";
-import TopTopicsCard from "./TopTopicsCard";
-import TrapsCard from "./TrapsCard";
-import TrendCard from "./TrendCard";
-import OverdueTopicsCard from "./OverdueTopicsCard";
-import RareTopicsCard from "./RareTopicsCard";
+} from './constants';
+import TopTopicsCard from './TopTopicsCard';
+import TrapsCard from './TrapsCard';
+import TrendCard from './TrendCard';
+import OverdueTopicsCard from './OverdueTopicsCard';
+import RareTopicsCard from './RareTopicsCard';
 
 export default function Insights({
   stats,
@@ -84,10 +84,7 @@ export default function Insights({
   }, [exams, trendFromYear, excludedTopics]);
 
   const rareTopics = useMemo(
-    () =>
-      sortedTopics
-        .filter(([, count]) => count <= RARE_MAX_COUNT)
-        .slice(0, CARD_TOP_N),
+    () => sortedTopics.filter(([, count]) => count <= RARE_MAX_COUNT).slice(0, CARD_TOP_N),
     [sortedTopics],
   );
 

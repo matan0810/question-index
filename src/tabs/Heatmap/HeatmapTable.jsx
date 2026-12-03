@@ -1,6 +1,6 @@
-import { COLORS_UI } from "../../styles";
-import { ExcludedTag, excludedRowStyle } from "../../components";
-import { examShortLabel, examSemesterLabel } from "../../utils";
+import { COLORS_UI } from '../../styles';
+import { ExcludedTag, excludedRowStyle } from '../../components';
+import { examShortLabel, examSemesterLabel } from '../../utils';
 
 export default function HeatmapTable({
   sortedTopics,
@@ -14,14 +14,14 @@ export default function HeatmapTable({
   heatColor,
 }) {
   return (
-    <div style={{ overflowX: "auto" }}>
-      <table style={{ borderCollapse: "collapse", fontSize: 11, minWidth: 1000 }}>
+    <div style={{ overflowX: 'auto' }}>
+      <table style={{ borderCollapse: 'collapse', fontSize: 11, minWidth: 1000 }}>
         <thead>
           <tr>
             <th
               style={{
-                padding: "4px 16px 4px 0",
-                textAlign: "right",
+                padding: '4px 16px 4px 0',
+                textAlign: 'right',
                 fontSize: 11,
                 fontWeight: 700,
                 color: COLORS_UI.text,
@@ -34,14 +34,14 @@ export default function HeatmapTable({
               <th
                 key={exam.code}
                 style={{
-                  writingMode: "vertical-rl",
-                  transform: "rotate(180deg)",
-                  padding: "6px 3px",
+                  writingMode: 'vertical-rl',
+                  transform: 'rotate(180deg)',
+                  padding: '6px 3px',
                   fontSize: 9,
                   color: exam.year === latestYear ? pri : COLORS_UI.subdued,
                   fontWeight: exam.year === latestYear ? 800 : 500,
                   minWidth: 34,
-                  whiteSpace: "nowrap",
+                  whiteSpace: 'nowrap',
                 }}
               >
                 {examShortLabel(exam)}
@@ -53,9 +53,9 @@ export default function HeatmapTable({
                 fontWeight: 700,
                 color: COLORS_UI.bg,
                 background: COLORS_UI.dark,
-                padding: "4px 8px",
-                textAlign: "center",
-                whiteSpace: "nowrap",
+                padding: '4px 8px',
+                textAlign: 'center',
+                whiteSpace: 'nowrap',
               }}
             >
               סה״כ
@@ -68,17 +68,17 @@ export default function HeatmapTable({
             return (
               <tr
                 key={topicKey}
-                style={excluded ? { ...excludedRowStyle, pointerEvents: "auto" } : {}}
+                style={excluded ? { ...excludedRowStyle, pointerEvents: 'auto' } : {}}
               >
                 <td
                   style={{
-                    padding: "5px 16px 5px 0",
-                    textAlign: "right",
+                    padding: '5px 16px 5px 0',
+                    textAlign: 'right',
                     fontSize: 12,
                     fontWeight: 600,
                     color: excluded ? COLORS_UI.muted : COLORS_UI.dark,
                     borderLeft: `2px solid ${COLORS_UI.border}`,
-                    whiteSpace: "nowrap",
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   {excluded && <ExcludedTag />}
@@ -89,35 +89,42 @@ export default function HeatmapTable({
                   return (
                     <td
                       key={exam.code}
-                      onClick={() => { if (count > 0) setSearchTopic(topicKey); }}
-                      title={count ? `${topicHe[topicKey]} · ${exam.year} ${examSemesterLabel(exam)} מועד ${exam.moed} · ${count} שאלות` : ""}
+                      onClick={() => {
+                        if (count > 0) setSearchTopic(topicKey);
+                      }}
+                      title={
+                        count
+                          ? `${topicHe[topicKey]} · ${exam.year} ${examSemesterLabel(exam)} מועד ${exam.moed} · ${count} שאלות`
+                          : ''
+                      }
                       style={{
                         background: heatColor(count),
-                        color: count > 2 ? "white" : count > 0 ? pri : "transparent",
-                        textAlign: "center",
+                        color: count > 2 ? 'white' : count > 0 ? pri : 'transparent',
+                        textAlign: 'center',
                         fontWeight: 800,
                         fontSize: 11,
-                        padding: "3px 2px",
-                        cursor: count > 0 ? "pointer" : "default",
-                        border: exam.year === latestYear
-                          ? `2px solid ${pri}`
-                          : `1px solid ${COLORS_UI.bg}`,
+                        padding: '3px 2px',
+                        cursor: count > 0 ? 'pointer' : 'default',
+                        border:
+                          exam.year === latestYear
+                            ? `2px solid ${pri}`
+                            : `1px solid ${COLORS_UI.bg}`,
                         minWidth: 32,
                         height: 30,
                       }}
                     >
-                      {count || ""}
+                      {count || ''}
                     </td>
                   );
                 })}
                 <td
                   style={{
-                    textAlign: "center",
+                    textAlign: 'center',
                     fontWeight: 800,
                     fontSize: 12,
                     background: COLORS_UI.dark,
                     color: COLORS_UI.bg,
-                    padding: "3px 10px",
+                    padding: '3px 10px',
                   }}
                 >
                   {totalCount}

@@ -1,4 +1,4 @@
-export default function Badge({ children, bg = "var(--dark)", color = "var(--bg)" }) {
+export default function Badge({ children, bg = 'var(--dark)', color = 'var(--bg)' }) {
   return (
     <span
       style={{
@@ -6,8 +6,8 @@ export default function Badge({ children, bg = "var(--dark)", color = "var(--bg)
         color,
         fontWeight: 800,
         fontSize: 13,
-        padding: "3px 9px",
-        display: "inline-block",
+        padding: '3px 9px',
+        display: 'inline-block',
         flexShrink: 0,
       }}
     >

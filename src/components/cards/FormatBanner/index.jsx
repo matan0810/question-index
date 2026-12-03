@@ -1,6 +1,6 @@
-import { card, COLORS_UI, FONTS, primaryColor } from "../../../styles";
-import ChapterCell from "./ChapterCell";
-import BadgePill from "./BadgePill";
+import { card, COLORS_UI, FONTS, primaryColor } from '../../../styles';
+import ChapterCell from './ChapterCell';
+import BadgePill from './BadgePill';
 
 export default function FormatBanner({ chapters, examFormat, colorsUI }) {
   const accent = primaryColor(colorsUI);
@@ -14,16 +14,16 @@ export default function FormatBanner({ chapters, examFormat, colorsUI }) {
       background: `${accent}15`,
       marginBottom: 20,
     },
-    header: { display: "flex", alignItems: "center", gap: 12, marginBottom: 14 },
+    header: { display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 },
     label: {
       background: accent,
-      color: "white",
+      color: 'white',
       fontFamily: FONTS.sans,
       fontWeight: 800,
       fontSize: 13,
-      padding: "5px 14px",
-      letterSpacing: "0.06em",
-      whiteSpace: "nowrap",
+      padding: '5px 14px',
+      letterSpacing: '0.06em',
+      whiteSpace: 'nowrap',
     },
     session: {
       fontFamily: FONTS.sans,
@@ -38,8 +38,8 @@ export default function FormatBanner({ chapters, examFormat, colorsUI }) {
       fontSize: 13,
     },
     grid: {
-      display: "grid",
-      gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))",
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))',
       gap: 14,
       fontSize: 13,
       lineHeight: 1.6,
@@ -48,9 +48,9 @@ export default function FormatBanner({ chapters, examFormat, colorsUI }) {
       marginTop: 12,
       borderTop: `1px dashed ${COLORS_UI.border}`,
       paddingTop: 10,
-      display: "flex",
+      display: 'flex',
       gap: 8,
-      flexWrap: "wrap",
+      flexWrap: 'wrap',
     },
   };
 

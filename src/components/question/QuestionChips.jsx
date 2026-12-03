@@ -1,5 +1,5 @@
-import Chip, { useTypeHelpers } from "../ui/Chip";
-import { questionTypes } from "../../utils";
+import Chip, { useTypeHelpers } from '../ui/Chip';
+import { questionTypes } from '../../utils';
 
 // The classifier chips shown for every question: the course-topic chapter
 // (colored, "פרק X") and one chip per question type. A multi-part question
@@ -15,7 +15,7 @@ export default function QuestionChips({ question, onChapterClick, onTypeClick })
     <>
       <Chip
         kind={question.chapter}
-        title={onChapterClick ? "סנן לפי פרק" : undefined}
+        title={onChapterClick ? 'סנן לפי פרק' : undefined}
         onClick={onChapterClick ? () => onChapterClick(question.chapter) : undefined}
       >
         פרק {question.chapter}
@@ -24,7 +24,7 @@ export default function QuestionChips({ question, onChapterClick, onTypeClick })
         <Chip
           key={type}
           kind={typeToKind(type)}
-          title={onTypeClick ? "סנן לפי סוג" : undefined}
+          title={onTypeClick ? 'סנן לפי סוג' : undefined}
           onClick={onTypeClick ? () => onTypeClick(type) : undefined}
         >
           {typeToLabel(type)}

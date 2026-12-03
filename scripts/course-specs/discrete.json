@@ -30,7 +30,16 @@
       "chipBg": "#2b416218"
     }
   ],
-  "excludedTopics": ["divisibility", "divisors_count", "euler_phi", "modular_arithmetic", "generating_functions", "ramsey", "graph_coloring", "stable_matching"],
+  "excludedTopics": [
+    "divisibility",
+    "divisors_count",
+    "euler_phi",
+    "modular_arithmetic",
+    "generating_functions",
+    "ramsey",
+    "graph_coloring",
+    "stable_matching"
+  ],
   "trendFromYear": 2016,
   "traps": [
     {
@@ -94,7 +103,11 @@
     "latestDate": "20.08.25",
     "chapters": [
       { "key": "א", "points": 40, "description": "קבוצות, יחסים, פונקציות, עוצמות" },
-      { "key": "ב", "points": 47, "description": "קומבינטוריקה, ספירה, בינום, נסיגות, מספרים שלמים" },
+      {
+        "key": "ב",
+        "points": 47,
+        "description": "קומבינטוריקה, ספירה, בינום, נסיגות, מספרים שלמים"
+      },
       { "key": "ג", "points": 13, "description": "תורת הגרפים" }
     ],
     "badges": [

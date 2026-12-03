@@ -2,41 +2,49 @@
    THEME VARIABLES
    ============================================================ */
 :root {
-  --bg:           #f4f1ea;
-  --card-bg:      #ffffff;
-  --border:       #d4cfbf;
-  --dark:         #1a1a1a;
-  --text:         #4a4740;
-  --muted:        #9b9890;
-  --subdued:      #6d6a5e;
-  --bar-bg:       #ece7dc;
-  --row-divider:  #ede9e0;
-  --hover-bg:     #fef4ee;
-  --done-bg:      #f6fdf4;
-  --done-border:  #b2d8b2;
-  --done-text:    #3a7a3a;
+  /* The brand: the link card, the icons and the browser's theme colour (scripts/brand.ts). */
+  --ink: #1a1a1a;
+  --accent: #c1440e;
+
+  --bg: #f4f1ea;
+  --card-bg: #ffffff;
+  --border: #d4cfbf;
+  --dark: #1a1a1a;
+  --text: #4a4740;
+  --muted: #9b9890;
+  --subdued: #6d6a5e;
+  --bar-bg: #ece7dc;
+  --row-divider: #ede9e0;
+  --hover-bg: #fef4ee;
+  --done-bg: #f6fdf4;
+  --done-border: #b2d8b2;
+  --done-text: #3a7a3a;
 }
 
 :root[data-dark] {
-  --bg:           #1a1816;
-  --card-bg:      #232019;
-  --border:       #3d3830;
-  --dark:         #ddd9d1;
-  --text:         #b5b1a9;
-  --muted:        #6b6762;
-  --subdued:      #8a8680;
-  --bar-bg:       #26231e;
-  --row-divider:  #2d2a24;
-  --hover-bg:     #2b2218;
-  --done-bg:      #1b2b1b;
-  --done-border:  #3a6a3a;
-  --done-text:    #5ab05a;
+  --bg: #1a1816;
+  --card-bg: #232019;
+  --border: #3d3830;
+  --dark: #ddd9d1;
+  --text: #b5b1a9;
+  --muted: #6b6762;
+  --subdued: #8a8680;
+  --bar-bg: #26231e;
+  --row-divider: #2d2a24;
+  --hover-bg: #2b2218;
+  --done-bg: #1b2b1b;
+  --done-border: #3a6a3a;
+  --done-text: #5ab05a;
 }
 
 /* ============================================================
    BASE RESET
    ============================================================ */
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -45,18 +53,30 @@ body {
   font-family: Heebo, system-ui, sans-serif;
 }
 
-button, select, input, textarea { font-family: inherit; }
+button,
+select,
+input,
+textarea {
+  font-family: inherit;
+}
 
 /* ============================================================
    LAYOUT UTILITIES
    ============================================================ */
-.flex-end     { display: flex; justify-content: flex-end; }
+.flex-end {
+  display: flex;
+  justify-content: flex-end;
+}
 
 /* ============================================================
    TYPOGRAPHY UTILITIES
    ============================================================ */
-.text-sm      { font-size: 11px; }
-.text-muted   { color: var(--muted); }
+.text-sm {
+  font-size: 11px;
+}
+.text-muted {
+  color: var(--muted);
+}
 
 /* ============================================================
    PAGE STRUCTURE
@@ -92,6 +112,7 @@ button, select, input, textarea { font-family: inherit; }
 }
 
 .hero-title {
+  margin: 0;
   font-weight: 800;
   font-size: 38px;
   line-height: 1;
@@ -112,7 +133,7 @@ button, select, input, textarea { font-family: inherit; }
 }
 
 .stat-num {
-  font-family: "Frank Ruhl Libre", Georgia, serif;
+  font-family: 'Frank Ruhl Libre', Georgia, serif;
   font-weight: 900;
   font-size: 26px;
   color: var(--dark);
@@ -167,7 +188,9 @@ button, select, input, textarea { font-family: inherit; }
   flex-direction: column;
   gap: 10px;
 }
-.search-filters > .search-input { width: 100%; }
+.search-filters > .search-input {
+  width: 100%;
+}
 .filter-group {
   display: flex;
   flex-wrap: wrap;
@@ -182,7 +205,9 @@ button, select, input, textarea { font-family: inherit; }
   padding-top: 10px;
   border-top: 1px solid var(--row-divider);
 }
-.filter-controls .controls-spacer { flex: 1 1 auto; }
+.filter-controls .controls-spacer {
+  flex: 1 1 auto;
+}
 
 /* ============================================================
    TAB BAR
@@ -253,26 +278,38 @@ button, select, input, textarea { font-family: inherit; }
   padding: 40px;
   color: var(--subdued);
   font-style: italic;
-  font-family: "Frank Ruhl Libre", Georgia, serif;
+  font-family: 'Frank Ruhl Libre', Georgia, serif;
 }
 
 /* ============================================================
    CONFIRM DIALOG ANIMATIONS
    ============================================================ */
 @keyframes overlay-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @keyframes dialog-in {
-  from { opacity: 0; transform: translateY(10px) scale(0.98); }
-  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* ============================================================
    RESPONSIVE — MOBILE
    ============================================================ */
 @media (max-width: 600px) {
-  .rtl-page { padding: 12px 12px 40px; }
+  .rtl-page {
+    padding: 12px 12px 40px;
+  }
 
   /* SearchResultCard: stack to 2-column grid */
   .result-card {
@@ -285,18 +322,35 @@ button, select, input, textarea { font-family: inherit; }
     gap: 12px;
     align-items: center;
   }
-  .result-card-chips { flex-direction: row !important; flex-wrap: wrap; }
-  .result-card-topic { grid-column: 1 / -1; }
-  .result-card-done  { grid-row: 1; grid-column: 2; }
+  .result-card-chips {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+  }
+  .result-card-topic {
+    grid-column: 1 / -1;
+  }
+  .result-card-done {
+    grid-row: 1;
+    grid-column: 2;
+  }
 
   /* Filter bars: full-width inputs */
   .filter-bar select,
-  .filter-bar input[type="text"],
-  .filter-group select { width: 100%; }
-  .filter-group { flex-direction: column; align-items: stretch; }
+  .filter-bar input[type='text'],
+  .filter-group select {
+    width: 100%;
+  }
+  .filter-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 
 @media (max-width: 500px) {
-  .auto-grid   { grid-template-columns: 1fr !important; }
-  .course-grid { grid-template-columns: 1fr !important; }
+  .auto-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .course-grid {
+    grid-template-columns: 1fr !important;
+  }
 }

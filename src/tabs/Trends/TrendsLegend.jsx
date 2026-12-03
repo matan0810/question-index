@@ -1,4 +1,4 @@
-import { COLORS_UI } from "../../styles";
+import { COLORS_UI } from '../../styles';
 
 export default function TrendsLegend({ selected, topTopics, topicColors, topicHe, pri }) {
   if (selected.size === 0) return null;
@@ -8,9 +8,9 @@ export default function TrendsLegend({ selected, topTopics, topicColors, topicHe
         marginTop: 10,
         paddingTop: 10,
         borderTop: `1px solid ${COLORS_UI.rowDivider}`,
-        display: "flex",
+        display: 'flex',
         gap: 14,
-        flexWrap: "wrap",
+        flexWrap: 'wrap',
       }}
     >
       {[...selected].map((topic) => {
@@ -19,14 +19,20 @@ export default function TrendsLegend({ selected, topTopics, topicColors, topicHe
         return (
           <span
             key={topic}
-            style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 11, color: COLORS_UI.text }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 5,
+              fontSize: 11,
+              color: COLORS_UI.text,
+            }}
           >
             <span
               style={{
                 width: 18,
                 height: 3,
                 background: color,
-                display: "inline-block",
+                display: 'inline-block',
                 borderRadius: 2,
                 flexShrink: 0,
               }}

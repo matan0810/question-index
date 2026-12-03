@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo } from 'react';
 import {
   examMatchesLecturer,
   buildLecturersList,
@@ -9,19 +9,40 @@ import {
   questionTypes,
   questionInSyllabus,
   makeTopicOrder,
-} from "../utils";
+} from '../utils';
+import type { Exam, Question } from '../courses/types';
+import type { LabelKey } from './useLabels';
 
-// isDone and hasLabel are stable refs (see useProgress/useLabels).
-// doneVersion / labelsVersion are integer counters that increment on every
-// change — they trigger recomputation without creating new function references.
+export interface SearchFilters {
+  query: string;
+  topic: string;
+  chapter: string;
+  type: string;
+  year: string;
+  moed: string;
+  semester: string;
+  lecturer: string;
+  progressFilter: string;
+  sortBy: string;
+  sortDir: string;
+  hideLatest: boolean;
+  hideExcluded: boolean;
+  isExcluded?: (topic: string) => boolean;
+}
+
+export interface SearchResult {
+  exam: Exam;
+  question: Question;
+}
+
+// isDone and hasLabel change identity whenever progress or labels change, which is what
+// recomputes the results when the progress filter is on.
 export function useSearchData(
-  exams,
-  filters,
-  topicHe,
-  isDone,
-  doneVersion,
-  hasLabel,
-  labelsVersion,
+  exams: readonly Exam[],
+  filters: SearchFilters,
+  topicHe: Record<string, string>,
+  isDone: ((key: string) => boolean) | undefined,
+  hasLabel: ((key: string, label: LabelKey) => boolean) | undefined,
 ) {
   const {
     query,
@@ -43,11 +64,9 @@ export function useSearchData(
   // Topics present in the exams, ordered as they appear in the syllabus
   // (TOPIC_HE order) so the filter dropdown reads top-to-bottom like the course.
   const topicOptions = useMemo(() => {
-    const present = new Set();
+    const present = new Set<string>();
     exams.forEach((exam) =>
-      exam.questions.forEach((q) =>
-        questionTopics(q).forEach((t) => present.add(t)),
-      ),
+      exam.questions.forEach((q) => questionTopics(q).forEach((t) => present.add(t))),
     );
     return [...present].sort(makeTopicOrder(topicHe));
   }, [exams, topicHe]);
@@ -57,28 +76,24 @@ export function useSearchData(
   const lecturers = useMemo(() => buildLecturersList(exams), [exams]);
 
   const types = useMemo(
-    () =>
-      [
-        ...new Set(exams.flatMap((e) => e.questions.flatMap(questionTypes))),
-      ].sort(),
+    () => [...new Set(exams.flatMap((e) => e.questions.flatMap(questionTypes)))].sort(),
     [exams],
   );
 
-  const results = useMemo(() => {
+  const results = useMemo((): SearchResult[] => {
     const queryLower = query.toLowerCase();
     const latestYear = hideLatest ? latestExamYear(exams) : null;
 
-    const examMatches = (exam) =>
+    const examMatches = (exam: Exam) =>
       (!year || String(exam.year) === year) &&
       (!moed || exam.moed === moed) &&
       (!semester || exam.semester === semester) &&
       (!lecturer || examMatchesLecturer(exam, lecturer)) &&
       (latestYear === null || exam.year !== latestYear);
 
-    const questionMatches = (q, exam) => {
+    const questionMatches = (q: Question, exam: Exam) => {
       if (q.missing) return false;
-      if (hideExcluded && isExcluded && !questionInSyllabus(q, isExcluded))
-        return false;
+      if (hideExcluded && isExcluded && !questionInSyllabus(q, isExcluded)) return false;
       if (topic && !questionTopics(q).includes(topic)) return false;
       if (chapter && q.chapter !== chapter) return false;
       if (type && !questionTypes(q).includes(type)) return false;
@@ -87,8 +102,8 @@ export function useSearchData(
         !(
           q.summary +
           questionTopics(q)
-            .map((t) => topicHe[t] ?? "")
-            .join(" ") +
+            .map((t) => topicHe[t] ?? '')
+            .join(' ') +
           exam.code
         )
           .toLowerCase()
@@ -96,20 +111,20 @@ export function useSearchData(
       )
         return false;
       const qKey = `${exam.code}__${q.id}`;
-      if (progressFilter === "done" && !isDone?.(qKey)) return false;
-      if (progressFilter === "undone" && isDone?.(qKey)) return false;
-      if (progressFilter === "hard" && !hasLabel?.(qKey, "hard")) return false;
-      if (progressFilter === "later" && !hasLabel?.(qKey, "later")) return false;
+      if (progressFilter === 'done' && !isDone?.(qKey)) return false;
+      if (progressFilter === 'undone' && isDone?.(qKey)) return false;
+      if (progressFilter === 'hard' && !hasLabel?.(qKey, 'hard')) return false;
+      if (progressFilter === 'later' && !hasLabel?.(qKey, 'later')) return false;
       return true;
     };
 
-    return sortExams(exams.filter(examMatches), sortBy || "date", sortDir || "desc")
-      .flatMap((exam) =>
+    return sortExams(exams.filter(examMatches), sortBy || 'date', sortDir || 'desc').flatMap(
+      (exam) =>
         exam.questions
           .filter((q) => questionMatches(q, exam))
           .sort((a, b) => (a.number ?? 0) - (b.number ?? 0))
           .map((question) => ({ exam, question })),
-      );
+    );
   }, [
     exams,
     query,
@@ -127,8 +142,8 @@ export function useSearchData(
     hideLatest,
     hideExcluded,
     isExcluded,
-    doneVersion,
-    labelsVersion,
+    isDone,
+    hasLabel,
   ]);
 
   return { topicOptions, years, lecturers, types, results };

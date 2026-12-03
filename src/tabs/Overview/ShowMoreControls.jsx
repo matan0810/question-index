@@ -1,5 +1,5 @@
-import { COLORS_UI, FONTS } from "../../styles";
-import { TOPICS_INITIAL, TOPICS_INCREMENT } from "./constants";
+import { COLORS_UI, FONTS } from '../../styles';
+import { TOPICS_INITIAL, TOPICS_INCREMENT } from './constants';
 
 export default function ShowMoreControls({ active, visibleCount, setVisibleCount }) {
   const remaining = active.length - visibleCount;
@@ -9,9 +9,9 @@ export default function ShowMoreControls({ active, visibleCount, setVisibleCount
     <div style={{ marginTop: 14 }}>
       <div
         style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
           marginBottom: showingAll ? 0 : 8,
         }}
       >
@@ -22,15 +22,15 @@ export default function ShowMoreControls({ active, visibleCount, setVisibleCount
           <button
             onClick={() => setVisibleCount(TOPICS_INITIAL)}
             style={{
-              background: "transparent",
-              border: "none",
+              background: 'transparent',
+              border: 'none',
               color: COLORS_UI.muted,
-              cursor: "pointer",
+              cursor: 'pointer',
               fontSize: 11,
-              padding: "2px 6px",
+              padding: '2px 6px',
               fontFamily: FONTS.sans,
-              textDecoration: "underline",
-              textDecorationStyle: "dotted",
+              textDecoration: 'underline',
+              textDecorationStyle: 'dotted',
             }}
           >
             ▲ צמצם
@@ -42,25 +42,25 @@ export default function ShowMoreControls({ active, visibleCount, setVisibleCount
         <button
           onClick={() => setVisibleCount((v) => Math.min(v + TOPICS_INCREMENT, active.length))}
           style={{
-            width: "100%",
-            background: "transparent",
+            width: '100%',
+            background: 'transparent',
             border: `1px solid ${COLORS_UI.border}`,
             color: COLORS_UI.subdued,
-            cursor: "pointer",
+            cursor: 'pointer',
             fontSize: 12,
-            padding: "7px 14px",
+            padding: '7px 14px',
             fontFamily: FONTS.sans,
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            transition: "background 0.12s, color 0.12s",
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            transition: 'background 0.12s, color 0.12s',
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.background = COLORS_UI.barBg;
             e.currentTarget.style.color = COLORS_UI.text;
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.background = "transparent";
+            e.currentTarget.style.background = 'transparent';
             e.currentTarget.style.color = COLORS_UI.subdued;
           }}
         >

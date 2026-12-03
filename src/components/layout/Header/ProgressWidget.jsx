@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from "react";
-import { COLORS_UI, FONTS } from "../../../styles";
-import ConfirmDialog from "../../ui/ConfirmDialog";
+import { useState, useEffect, useRef } from 'react';
+import { COLORS_UI, FONTS } from '../../../styles';
+import ConfirmDialog from '../../ui/ConfirmDialog';
 
 export default function ProgressWidget({ doneCount, labelCount, totalQuestions, resetProgress }) {
   const [resetArmed, setResetArmed] = useState(false);
@@ -31,9 +31,9 @@ export default function ProgressWidget({ doneCount, labelCount, totalQuestions, 
     <div style={{ minWidth: 150 }}>
       <div
         style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
           marginBottom: 4,
         }}
       >
@@ -44,30 +44,30 @@ export default function ProgressWidget({ doneCount, labelCount, totalQuestions, 
         {(doneCount > 0 || labelCount > 0) && (
           <button
             onClick={handleResetClick}
-            title={resetArmed ? "לחץ שוב לאיפוס" : "איפוס התקדמות"}
+            title={resetArmed ? 'לחץ שוב לאיפוס' : 'איפוס התקדמות'}
             style={{
               fontFamily: FONTS.sans,
               fontSize: 10,
               fontWeight: resetArmed ? 600 : 400,
-              background: resetArmed ? "#c1440e0e" : "transparent",
-              border: resetArmed ? "1px solid #c1440e60" : "none",
-              color: resetArmed ? "#c1440e" : COLORS_UI.muted,
-              cursor: "pointer",
-              padding: resetArmed ? "2px 7px" : "1px 4px",
+              background: resetArmed ? '#c1440e0e' : 'transparent',
+              border: resetArmed ? '1px solid #c1440e60' : 'none',
+              color: resetArmed ? '#c1440e' : COLORS_UI.muted,
+              cursor: 'pointer',
+              padding: resetArmed ? '2px 7px' : '1px 4px',
               opacity: resetArmed ? 1 : 0.45,
-              transition: "all 0.2s",
-              whiteSpace: "nowrap",
+              transition: 'all 0.2s',
+              whiteSpace: 'nowrap',
             }}
             onMouseEnter={(e) => {
               if (!resetArmed) e.currentTarget.style.opacity = 0.85;
-              else e.currentTarget.style.background = "#c1440e1c";
+              else e.currentTarget.style.background = '#c1440e1c';
             }}
             onMouseLeave={(e) => {
               if (!resetArmed) e.currentTarget.style.opacity = 0.45;
-              else e.currentTarget.style.background = "#c1440e0e";
+              else e.currentTarget.style.background = '#c1440e0e';
             }}
           >
-            {resetArmed ? "↺ איפוס" : "↺"}
+            {resetArmed ? '↺ איפוס' : '↺'}
           </button>
         )}
       </div>
@@ -75,10 +75,10 @@ export default function ProgressWidget({ doneCount, labelCount, totalQuestions, 
       <div style={{ height: 4, background: COLORS_UI.barBg }}>
         <div
           style={{
-            height: "100%",
+            height: '100%',
             width: `${progressPct}%`,
             background: COLORS_UI.doneText,
-            transition: "width 0.3s ease",
+            transition: 'width 0.3s ease',
           }}
         />
       </div>

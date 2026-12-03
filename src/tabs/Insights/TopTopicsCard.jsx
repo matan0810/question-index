@@ -1,6 +1,6 @@
-import { CardTitle, Badge } from "../../components";
-import InsightRow from "./InsightRow";
-import { CARD_TOP_N } from "./constants";
+import { CardTitle, Badge } from '../../components';
+import InsightRow from './InsightRow';
+import { CARD_TOP_N } from './constants';
 
 export default function TopTopicsCard({
   sortedTopics,
@@ -24,8 +24,8 @@ export default function TopTopicsCard({
                   {topicHe[key]}
                 </div>
                 <div className="topic-sub">
-                  {examCount}/{exams.length} מבחנים ·{" "}
-                  {Math.round((examCount / exams.length) * 100)}%
+                  {examCount}/{exams.length} מבחנים · {Math.round((examCount / exams.length) * 100)}
+                  %
                 </div>
               </div>
             </div>

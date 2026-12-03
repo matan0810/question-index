@@ -1,5 +1,5 @@
-import { CardTitle, Badge } from "../../components";
-import InsightRow from "./InsightRow";
+import { CardTitle, Badge } from '../../components';
+import InsightRow from './InsightRow';
 
 export default function TrendCard({
   recentTrend,

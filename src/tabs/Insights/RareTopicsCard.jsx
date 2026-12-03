@@ -1,6 +1,6 @@
-import { COLORS_UI } from "../../styles";
-import { CardTitle, Badge } from "../../components";
-import InsightRow from "./InsightRow";
+import { COLORS_UI } from '../../styles';
+import { CardTitle, Badge } from '../../components';
+import InsightRow from './InsightRow';
 
 export default function RareTopicsCard({
   rareTopics,

@@ -1,28 +1,41 @@
-import { useTypeHelpers, SortControls } from "../../components";
-import { inp, clearBtn, countBadge, primaryColor, toggleChip } from "../../styles";
-import { MOED_OPTIONS, SEMESTER_OPTIONS } from "../../utils";
+import { useTypeHelpers, SortControls } from '../../components';
+import { inp, clearBtn, countBadge, primaryColor, toggleChip } from '../../styles';
+import { MOED_OPTIONS, SEMESTER_OPTIONS } from '../../utils';
 
 const PROGRESS_OPTIONS = [
-  { value: "done",   label: "✓ בוצע" },
-  { value: "undone", label: "○ לא בוצע" },
-  { value: "hard",   label: "★ קשה" },
-  { value: "later",  label: "◎ להמשך" },
+  { value: 'done', label: '✓ בוצע' },
+  { value: 'undone', label: '○ לא בוצע' },
+  { value: 'hard', label: '★ קשה' },
+  { value: 'later', label: '◎ להמשך' },
 ];
 
 export default function SearchFilterBar({
-  query, setQuery,
-  topic, setTopic,
-  chapter, setChapter,
-  type, setType,
-  year, setYear,
-  moed, setMoed,
-  semester, setSemester,
-  lecturer, setLecturer,
-  progressFilter, setProgressFilter,
-  sortBy, setSortBy,
-  sortDir, setSortDir,
-  hideLatest, setHideLatest,
-  hideExcluded, setHideExcluded,
+  query,
+  setQuery,
+  topic,
+  setTopic,
+  chapter,
+  setChapter,
+  type,
+  setType,
+  year,
+  setYear,
+  moed,
+  setMoed,
+  semester,
+  setSemester,
+  lecturer,
+  setLecturer,
+  progressFilter,
+  setProgressFilter,
+  sortBy,
+  setSortBy,
+  sortDir,
+  setSortDir,
+  hideLatest,
+  setHideLatest,
+  hideExcluded,
+  setHideExcluded,
   clearAll,
   topicOptions,
   topicHe,
@@ -55,52 +68,72 @@ export default function SearchFilterBar({
         <select value={topic} onChange={(e) => setTopic(e.target.value)} style={inp}>
           <option value="">כל הנושאים</option>
           {topicOptions.map((key) => (
-            <option key={key} value={key}>{topicHe[key] || key}</option>
+            <option key={key} value={key}>
+              {topicHe[key] || key}
+            </option>
           ))}
         </select>
         <select value={chapter} onChange={(e) => setChapter(e.target.value)} style={inp}>
           <option value="">כל הפרקים</option>
           {chapters.map(({ key, label }) => (
-            <option key={key} value={key}>{label}</option>
+            <option key={key} value={key}>
+              {label}
+            </option>
           ))}
         </select>
         <select value={type} onChange={(e) => setType(e.target.value)} style={inp}>
           <option value="">כל הסוגים</option>
           {types.map((t) => (
-            <option key={t} value={t}>{typeToLabel(t)}</option>
+            <option key={t} value={t}>
+              {typeToLabel(t)}
+            </option>
           ))}
         </select>
         <select value={year} onChange={(e) => setYear(e.target.value)} style={inp}>
           <option value="">כל השנים</option>
           {years.map((y) => (
-            <option key={y} value={y}>{y}</option>
+            <option key={y} value={y}>
+              {y}
+            </option>
           ))}
         </select>
         <select value={moed} onChange={(e) => setMoed(e.target.value)} style={inp}>
           <option value="">כל המועדים</option>
           {MOED_OPTIONS.map(({ value, label }) => (
-            <option key={value} value={value}>{label}</option>
+            <option key={value} value={value}>
+              {label}
+            </option>
           ))}
         </select>
         <select value={semester} onChange={(e) => setSemester(e.target.value)} style={inp}>
           <option value="">כל הסמסטרים</option>
           {SEMESTER_OPTIONS.map(({ value, label }) => (
-            <option key={value} value={value}>{label}</option>
+            <option key={value} value={value}>
+              {label}
+            </option>
           ))}
         </select>
         {lecturers.length > 1 && (
           <select value={lecturer} onChange={(e) => setLecturer(e.target.value)} style={inp}>
             <option value="">כל המרצים</option>
             {lecturers.map((l) => (
-              <option key={l} value={l}>{l}</option>
+              <option key={l} value={l}>
+                {l}
+              </option>
             ))}
           </select>
         )}
         {studyMode && setProgressFilter && (
-          <select value={progressFilter || ""} onChange={(e) => setProgressFilter(e.target.value)} style={inp}>
+          <select
+            value={progressFilter || ''}
+            onChange={(e) => setProgressFilter(e.target.value)}
+            style={inp}
+          >
             <option value="">כל הסטטוסים</option>
             {PROGRESS_OPTIONS.map(({ value, label }) => (
-              <option key={value} value={value}>{label}</option>
+              <option key={value} value={value}>
+                {label}
+              </option>
             ))}
           </select>
         )}
@@ -124,13 +157,15 @@ export default function SearchFilterBar({
           title="הסתר שאלות בנושאים שאינם בסילבוס הנוכחי"
           style={toggleChip(hideExcluded, accent)}
         >
-          <span style={{ fontSize: 15, lineHeight: 1 }}>{hideExcluded ? "☑" : "☐"}</span>
+          <span style={{ fontSize: 15, lineHeight: 1 }}>{hideExcluded ? '☑' : '☐'}</span>
           הסתר לא בחומר
         </button>
         <span className="controls-spacer" />
         <span style={countBadge}>{resultCount} תוצאות</span>
         {hasActiveFilters && (
-          <button onClick={clearAll} style={clearBtn}>נקה סינון</button>
+          <button onClick={clearAll} style={clearBtn}>
+            נקה סינון
+          </button>
         )}
       </div>
     </div>
