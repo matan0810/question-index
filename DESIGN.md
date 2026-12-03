@@ -27,6 +27,15 @@ course card, the active tab and the bars.
 **The brand**: the name מדד שאלות and its tagline (`brand.json`), and the mark, three ascending
 bars (`public/favicon.svg`), drawn into the icons and the link card by `scripts/brand.ts`.
 
+**Colours that carry meaning** (the study labels, destructive actions, the question-type
+chips) are tokens too (`--danger`, `--info`, `--chip-*`), so they follow the theme. Anything a
+user can press is a real `<button>` or `<a>`: it is reached with the keyboard and announced by
+screen readers.
+
+**On a phone** the header is compact and the exam-format banner starts folded to one line
+(open it with a tap), so the tabs are on the first screen, not below it. On a wide screen the
+banner starts open.
+
 ## 3. Behaviour
 
 ### Course picker
@@ -82,7 +91,7 @@ them, and Search filters by them. Everything stays on the device.
 `public/sw.js` saves the page, its scripts, its stylesheets, the icons and the woff2 fonts the
 stylesheets use (every browser with a service worker reads woff2; the older formats would add
 1.4 MB). Every course's data is inside the script, so the whole site works with no connection:
-about 1.8 MB on the device. The page comes from the network when it answers within 2.5
+about 1.5 MB on the device. The page comes from the network when it answers within 2.5
 seconds, so a release shows on the next visit, and from the saved copy otherwise. A page is
 saved only if it really is the site, so a host error page never replaces it. With the web
 manifest, this lets the browser offer to install the site as an app; there is no button of

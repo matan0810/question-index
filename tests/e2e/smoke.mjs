@@ -109,6 +109,30 @@ async function main() {
   await page.locator('.result-card').first().waitFor();
   step('overview → search: a topic opens its questions');
 
+  // The student's progress is the most valuable thing the site keeps: it must survive a reload.
+  await page.goto(`${url}#/course/discrete?tab=search&topic=pigeonhole`);
+  await page.locator('.result-card').first().waitFor();
+  await page.getByTitle('הפעל מצב למידה לסימון שאלות').click();
+  const mark = page.locator('.result-card').first().locator('button[title$="← לחץ"]');
+  await mark.click();
+  await page.locator('.result-card').first().locator('button[title="בוצע ← לחץ"]').waitFor();
+  await page.reload();
+  await page.getByTitle('כבה מצב למידה').waitFor();
+  await page.goto(`${url}#/course/discrete?tab=search&topic=pigeonhole&progress=done`);
+  await page.locator('.result-card').first().waitFor();
+  assert.equal(
+    await page.locator('.result-card').count(),
+    1,
+    'the done filter shows the one question',
+  );
+  await page.getByTitle('איפוס התקדמות').click();
+  await page.getByTitle('לחץ שוב לאיפוס').click();
+  await page.getByRole('button', { name: 'איפוס הכל' }).click();
+  await page.waitForFunction(() => !document.querySelector('.result-card'));
+  step(
+    'progress: a marked question and study mode survive a reload, the filter finds it, reset clears it',
+  );
+
   await page
     .getByRole('button', { name: /לילה|יום/ })
     .first()
@@ -158,7 +182,9 @@ async function main() {
     await phone.locator('.ui-card, .empty-state').first().waitFor();
     if (id !== 'heatmap') await noOverflow(phone, `phone ${label}`);
   }
-  step('phone: the home page and every tab fit the width');
+  const tabsTop = await phone.getByRole('tablist').evaluate((el) => el.getBoundingClientRect().top);
+  assert.ok(tabsTop < 600, `the tabs start at ${tabsTop}px: they should be on the first screen`);
+  step('phone: the home page and every tab fit the width, the tabs are on the first screen');
   await context.close();
 
   await browser.close();

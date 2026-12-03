@@ -12,13 +12,20 @@ All changes a user or the owner would notice are recorded here. The format follo
   tagline and mark.
 - The version in the footer now comes from the release itself.
 - The site works offline once it has been opened, and the browser can install it as an app.
-  Every course is included; about 1.8 MB is kept on the device.
+  Every course is included; about 1.5 MB is kept on the device.
 
 ### Changed
 
 - The fonts are served from the site itself instead of Google Fonts: faster, and no request
   leaves the site.
 - Tabs are announced as tabs to screen readers, and each page has a real main heading.
+- Bars, rows, topic labels, chips and heat-map cells that open something are real buttons:
+  they can be reached and pressed with the keyboard, and show where the focus is.
+- Colours of the study labels, the reset button and the question-type chips follow the light
+  and dark themes.
+- On a phone the header is more compact and the exam-format banner starts folded, so the tabs
+  are on the first screen. The banner can be folded on any screen.
+- Only the Hebrew and Latin parts of the fonts are loaded: a smaller offline copy.
 
 ### Fixed
 
