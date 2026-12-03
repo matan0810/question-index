@@ -9,6 +9,8 @@ Versions up to 2.3.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-03
+
 ### Added
 
 - A link card for chats (WhatsApp, Telegram) and home-screen icons, from the brand's name,
