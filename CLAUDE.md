@@ -1,261 +1,284 @@
-# CLAUDE.md — Project Standards
+# Question Index: working procedure
 
-## Project Overview
+Question Index (מדד שאלות in Hebrew; repository `matan0810/question-index`) is a study tool for
+university courses: every past exam question, sorted by topic, year and format, with the
+trends and the recurring traps. Live at https://matan0810.github.io/question-index/.
 
-**question-index** — אפליקציית React לסטודנטים לחיפוש, מיון וניתוח שאלות ממבחנים.
-Stack: React 18, Vite 5, React Router v7, KaTeX. ממשק RTL בעברית, פריסה ל-GitHub Pages.
+This file is binding. Follow it on every task, in every session.
 
----
+## 1. Ground rules
 
-## Tech Stack
+- The owner writes in Hebrew. Answer in Hebrew.
+- Everything in the repository is in English: docs, code comments, commit messages. The only
+  Hebrew is interface text and user data.
+- **Single source of truth.** Every fact lives in one place, and everywhere else links to it:
+  planned work in the issues, the version in `package.json`, changes in `CHANGELOG.md`, rules
+  and numbers in `DESIGN.md`, what is stored and which hosts are used in `SECURITY.md`. Never
+  copy one into another. Shared values in code (a constant, a shape, a colour) are defined once
+  and imported.
+- Keep it simple. A new feature earns a control only if it cannot be a default.
+- `master` is production. **Nothing reaches `master` until the owner says to release**
+  ("תעלה גרסה", "תמזג", "release", or the like). A request to fix or build something is not
+  a request to release it.
+- Never rewrite published history: no force push, no rebase of `dev` or `master`.
+- No model names or IDs in commits, docs or code. No secrets in the repository.
 
-| כלי | גרסה | שימוש |
-|-----|------|--------|
-| React | 18 | UI components |
-| Vite | 5 | Dev server + bundler |
-| React Router | 7 (HashRouter) | Routing + URL state |
-| KaTeX | 0.16 | Math rendering |
-| gh-pages | 6 | Deploy to GitHub Pages |
+## 2. Working with the owner
 
-**אין:** TypeScript, CSS-in-JS library, test framework, linter/formatter config.
+- **Decisions are the owner's.** Look, wording, scope and what counts as a feature: when a
+  request leaves one of these open, ask before building. Offer two to four options with a
+  recommendation, not a survey.
+- **Ideas first, then building.** When asked for ideas (features, names, statistics, a logo),
+  present a numbered list, each with what it is and why, checked against the real data where
+  that applies, and build only what the owner picks.
+- **Show, don't describe, a visual choice.** For a look decision, render the options and send
+  screenshots before touching the product.
+- **Say when you were wrong.** If a number, a claim or an earlier recommendation turns out
+  wrong, say so plainly in the report and correct it.
+- **The owner often works from a phone.** Instructions for them are steps in a browser
+  (a settings page, a workflow run), with the exact link, never terminal commands.
+- **Report** after every task, in Hebrew: what changed, how it was tested, what was not
+  tested, what the owner must do by hand, and whether it is on `dev` or live. Never call
+  something live without having checked the deploy.
 
----
+## 3. Branches
 
-## Architecture
+| Branch         | Role                                                                             | Who writes                      |
+| -------------- | -------------------------------------------------------------------------------- | ------------------------------- |
+| `dev`          | Integration. Every task lands here. CI runs every check on every push.           | Claude                          |
+| `master`       | Production. Every push deploys and, with a new version, tags a release.          | Claude, only on a release order |
+| `dependabot/*` | Dependency updates.                                                              | Dependabot                      |
+| other          | A session's own working branch. Fast-forwarded into `dev`; otherwise disposable. | Claude                          |
+
+`master` is always an ancestor of `dev`: work flows `dev` → `master` by fast-forward only.
+
+Start every session with:
 
 ```
-src/
-  App.jsx              — Router root, course loader
-  main.jsx             — ReactDOM entry
-  index.css            — Theme variables, utility classes, responsive styles
-  context/
-    CourseContext.jsx   — כל נתוני הקורס הנוכחי (EXAMS, COLORS, config…)
-  courses/
-    index.js           — COURSE_REGISTRY: { [courseId]: courseData }
-  pages/
-    CoursePicker.jsx   — דף בחירת קורס
-    CourseApp.jsx      — הדף הראשי — state management, routing tabs
-  tabs/                — כל טאב הוא קובץ נפרד (Overview, Heatmap, ExamsTab, SearchTab, Insights, Trends)
-  components/          — קומפוננטות משותפות (Header, TabBar, FormatBanner, Badge, Bar…)
-  hooks/               — useStats, useProgress, useLabels, useSearchData
-  styles/
-    theme.js           — FONTS, COLORS_UI, shared style objects (card, inp, clearBtn…)
-    colorUtils.js      — Color manipulation helpers
-    index.js           — Re-export
-  utils/
-    exam.js            — Pure utility functions (examMatchesLecturer, buildLecturersList…)
+git fetch origin dev master
+git checkout dev                 # or the session's working branch, reset to origin/dev
+git pull --ff-only origin dev
+git log --oneline -5 origin/master
+git log --oneline origin/master..origin/dev   # what is waiting for the next release
 ```
 
-### State Management
+If `master` has commits that `dev` lacks, stop and tell the owner.
 
-- **CourseContext** — נתוני הקורס הנוכחי (read-only config). ניגש דרך `useCourse()`.
-- **URL params** — כל הפילטרים וה-tab הפעיל. שימוש ב-`useSearchParams` + helper `useParam` ב-CourseApp.
-- **localStorage** — progress (done/undone) ו-labels דרך `useProgress` ו-`useLabels`.
-- **useState** — state מקומי בלבד שלא צריך להישמר.
+## 4. Doing a task
 
-**כלל:** לעולם לא לשים state בקומפוננט ילד שמשפיע על הורה — מעלים state ל-CourseApp ומורידים כ-props.
+1. **Understand.** Restate the request in one or two lines; ask if it is the owner's call
+   (section 2).
+2. **Plan.** For anything bigger than a small fix, outline the change and the files it
+   touches. Update `DESIGN.md` when a rule, number or behaviour changes.
+3. **Build** on `dev` (or a working branch based on it), in small commits that each leave
+   the checks green.
+4. **Test.** All of these, every time:
+   - `npm run check` passes (types, lint, format, unit tests).
+   - New logic gets a unit test next to it. Logic that reads real data is tested against
+     the real data, not only against a sample.
+   - A bug fix starts with a test that fails without the fix.
+   - Any UI change is checked in a real browser: `npm run build && npm run e2e` (extend the
+     smoke test for new screens and flows), and screenshots are looked at: desktop 1280×800
+     and a 390px phone, no page errors, no sideways scroll.
+   - Browser tests wait for a condition, never for a fixed time, and fail in seconds, not
+     after a long default timeout.
+5. **Record.** A line under `## [Unreleased]` in `CHANGELOG.md` for every change a user or
+   the owner would notice (Added, Changed, Fixed, Removed, Security). Update `README.md` when
+   setup, commands or layout change, `SECURITY.md` when what is stored or which hosts are
+   used changes.
+6. **Push to `dev`.** From a working branch: push it, then `git push origin HEAD:dev`
+   (a fast-forward; if `dev` moved, merge `origin/dev` first).
+7. **Check CI on `dev`**, fix it if it fails, then report (section 2).
 
----
+### Deferred work and ideas
 
-## Coding Conventions
+Postponed work and ideas are GitHub issues, not TODO comments or lists in docs: one issue
+per topic, with what was found and the options. Close it when the work ships, with the
+version.
 
-### כללי
-- **JavaScript בלבד** — אין TypeScript בפרויקט זה.
-- **Named exports** מקומפוננטות — `export default function MyComp()`.
-- **Barrel files** ב-`components/index.js`, `hooks/index.js`, `tabs/index.js` — מייבאים דרכם.
-- **אין הערות** — שמות משמעותיים מסבירים את עצמם. הערה רק כשה-WHY לא ברור.
-- **אין console.log** בקוד שנשלח.
+### Definition of done
 
-### קומפוננטות
-- קומפוננט אחד לכל קובץ, שם הקובץ = שם הקומפוננט.
-- Props שמורידים ל-tabs: `exams`, `topicHe`, `colorsUI`, `isExcluded`, `studyMode` + handlers.
-- `studyProps` (`isDone`, `toggleDone`, `hasLabel`, `toggleLabel`) מורדים רק כש-`studyMode === true` דרך spread: `{...studyProps}`.
+Checks green, browser checked when the UI changed, CHANGELOG updated, pushed to `dev`, CI on
+`dev` green, owner told.
 
-### Hooks
-- Hook מתחיל ב-`use`, מוגדר בתיקיית `hooks/`, מיוצא מ-`hooks/index.js`.
-- Side effects ב-`useEffect` עם cleanup תמיד.
-- `useMemo` ו-`useCallback` — רק כשיש חישוב כבד או dependency array שתלויה בהם; לא בכל מקום.
+### Commits
 
-### Utilities
-- פונקציות pure בלבד ב-`utils/` — ללא state, ללא side effects.
-- מייצאים named exports, לא default.
+- Imperative subject under 72 characters: `Add room passwords`, `Fix menu on phones`.
+- A blank line and a short body when the reason is not obvious.
+- One topic per commit. Release commits are exactly `Release vX.Y.Z`.
 
----
+## 5. Code
 
-## Styling System
+- TypeScript in strict mode. No `any`, no non-null assertions, no casts of outside data:
+  everything from outside (files, storage, addresses, the network, the user) is parsed and
+  checked, and a bad value falls back to a safe default.
+- Code layout is whatever Prettier produces. Comments say why, not what.
+- Logic lives in plain modules with no UI (pure, testable); components only display.
+  One component per file, named like the file; split one that grows past about 150 lines.
+- Styles use shared design tokens and logical properties (`inline-start`, not `left`), so
+  right-to-left works without special cases.
+- Every text a user reads is in the strings file; a test checks that every key has a text.
+- Accessible by default: real `<button>`s and `<a>`s, a visible label or an `aria-label`,
+  every screen has its own address.
+- No new runtime dependency without a reason in the commit body.
+- **Brand and link card, in every project.** A name, a mark and a tagline go wherever the
+  site's address travels: the tab's title, the favicon, the home-screen icons and the web
+  manifest, and a link card of 1200 × 630 that chats (WhatsApp, Telegram) show, through Open
+  Graph and Twitter tags with the card's address absolute. Each fact lives once: the name
+  and tagline in `brand.json`, the colours in the design tokens, the address in
+  `package.json`'s homepage, the mark in `public/favicon.svg`. `node scripts/brand.ts` draws
+  the files, which are committed; a unit test fails when they are missing or stale, and the
+  browser test checks the tags and that the card is served. The name and the mark are the
+  owner's choice (section 2: options rendered and shown before building).
 
-### CSS Custom Properties (theme variables)
-מוגדרות ב-`index.css`. **לעולם לא להשתמש בצבעים hardcoded** — רק דרך variables:
+## 6. Security baseline
 
-```css
-/* Light theme (:root) + Dark theme (:root[data-dark]) */
---bg, --card-bg, --border, --dark, --text, --muted, --subdued,
---bar-bg, --row-divider, --hover-bg, --latest-bg,
---done-bg, --done-border, --done-text
+- Text from data or users is rendered as text, never as HTML.
+- A Content Security Policy allows only the project's own files: no inline scripts, no
+  outside hosts unless listed in `SECURITY.md` with a reason.
+- Every value from a client is checked against a closed list; every length and number is
+  capped. Every admin endpoint checks authorization first and has a test that it refuses.
+- Files a user downloads are safe: CSV cells that start like a formula are escaped; file
+  names cannot climb folders or hide their type.
+- Secrets live in the hosting platform's secret store, never in the repository.
+- Supply chain: `ignore-scripts=true` in `.npmrc`, `npm ci` from the lockfile, `npm audit`
+  blocks high advisories in runtime dependencies.
+- CI: read-only permissions by default, more only for the job that needs it; checkouts do
+  not keep the token (`persist-credentials: false`); no untrusted text in shell commands.
+- `SECURITY.md` keeps the threat model: each threat, its answer and the test that proves it,
+  plus the known limits that were accepted.
+
+## 7. What CI runs
+
+One reusable workflow, `.github/workflows/checks.yml`, called on every push to `dev` (and
+working branches), every pull request, and again on `master` before a deploy, so `dev` and
+production can never drift apart. A new check belongs there.
+
+| Job                                    | What it proves                                             |
+| -------------------------------------- | ---------------------------------------------------------- |
+| Types, lint, format, audit, unit tests | `npm audit --omit=dev --audit-level=high`, `npm run check` |
+| Browser smoke test                     | `npm run e2e`: desktop and phone, every course and tab     |
+
+## 8. Versions
+
+Semantic versioning, `MAJOR.MINOR.PATCH`:
+
+| Bump    | When                                              |
+| ------- | ------------------------------------------------- |
+| `patch` | Fixes only, or new data                           |
+| `minor` | Anything new or changed that users notice         |
+| `major` | A break with the past (old addresses, saved data) |
+
+The version lives in `package.json` and `package-lock.json`, kept in step by `npm run bump`
+and checked by a test, and is shown in the interface.
+
+## 9. Releasing (only on the owner's order)
+
+A release is a push to `master` whose version has no tag yet. After the deploy, the deploy
+workflow tags the commit `vX.Y.Z` and publishes a GitHub release with the version's
+CHANGELOG section. Tags are created only by that workflow; never push one by hand.
+
+**Before:** CI on `dev` is green; `## [Unreleased]` describes everything in
+`git log origin/master..origin/dev`, plus any lines marked live without a version (if it
+is empty there is nothing to release: say so); pick the bump by section 8 and tell the owner
+which one and why.
+
+**Release:**
+
+```
+npm run bump -- patch|minor|major     # version files + CHANGELOG section dated today
+npm run check
+git commit -am "Release vX.Y.Z"
+git push origin HEAD:dev              # wait for CI on dev to pass
+git push origin dev:master          # must fast-forward; if refused, stop and report
 ```
 
-### theme.js — Shared Style Objects
-```js
-import { COLORS_UI, FONTS, card, inp, clearBtn, countBadge } from "../styles";
-```
-- **COLORS_UI** — ניגש ל-CSS variables דרך `var(--name)` (מלבד `primary` ו-`secondary` שהם hardcoded).
-- **FONTS** — `FONTS.sans` (Heebo), `FONTS.serif` (Frank Ruhl Libre).
-- **card** — base style לכרטיסיות. כשצריך overrides: `{ ...card, padding: 12 }`.
-- **inp / clearBtn / countBadge** — base לאלמנטי form.
+**After:** the deploy run passed every job; the releases page shows `vX.Y.Z` as latest; the
+live interface shows `vX.Y.Z` (ask the owner if the session cannot reach it); tell the owner
+the version, the release link, what is in it and what to check by hand.
 
-### Inline Styles vs Classes
-- **Inline styles** — לפרמטרים דינמיים (צבע קורס, width %, transitions).
-- **CSS classes** (`index.css`) — layout utilities (`flex-center`, `flex-between`), page structure (`.rtl-page`, `.course-page`), responsive.
-- **`className="ui-card"`** — כשמשתמשים ב-card בלי overrides.
+**Without a version.** Docs, workflows and tooling reach `master` without a bump, on the
+owner's order: fast-forward and skip `npm run bump`. If the owner wants a change users see to
+go live without a version, mark its CHANGELOG line
+`_(Live since YYYY-MM-DD, published without a version at the owner's request.)_`; it stays
+under Unreleased until the next release, where `npm run bump` drops the mark. So the
+CHANGELOG alone always tells what is live.
 
-### Dark Mode
-- Toggle דרך `data-dark` attribute על `document.documentElement`.
-- לעולם לא `prefers-color-scheme` — רק toggle ידני.
-- שמירה ב-localStorage key `"dark"`.
+## 10. Something is wrong in production
 
-### RTL
-- כל הדפים: `direction: rtl`.
-- כפתור "חזרה": `←` (ולא `→`) כי RTL הופך את הכיוון הסמנטי.
+- _Rollback first:_ the owner re-runs the deploy of the previous release from the Actions
+  tab (or the host's rollback), from a phone.
+- _Hotfix:_ fix on `dev` with a test that reproduces the bug, a `Fixed` line in the
+  CHANGELOG, then ask the owner for a `patch` release.
+- _Undo a release:_ `git revert` on `dev`, then a `patch` release. Never reset or
+  force-push.
 
-### Responsive
-- Breakpoint יחיד: `640px` — קלאסים ב-`index.css`, לא media queries inline.
-- Mobile: עמודה, Desktop: שורה.
+## 11. Dependency updates
 
----
+Dependabot opens at most two grouped pull requests a month against `dev` (npm, GitHub
+Actions). Security updates target the default branch: never merge them from GitHub; merge
+into `dev` locally like any update. For each: read its changelog, merge into `dev`, run
+`npm run check` and `npm run e2e`, push, note it in the CHANGELOG if users notice. An update
+that breaks the build gets an `ignore` in `dependabot.yml` with the reason, and the owner is
+told. Tools pinned to the cloud sessions' versions (Playwright) are never upgraded alone.
 
-## URL State
+## 12. The documents
 
-כל פילטר שהמשתמש יכול לשתף = URL param.
+| File           | Holds                                                       |
+| -------------- | ----------------------------------------------------------- |
+| `CLAUDE.md`    | How work is done (this file)                                |
+| `README.md`    | What it is, how to run it, the layout; links to open issues |
+| `DESIGN.md`    | Rules, numbers and behaviour: what the product does and why |
+| `CHANGELOG.md` | Every change users notice, by version                       |
+| `SECURITY.md`  | What is stored, which hosts, threats and answers, settings  |
+| `SERVER.md`    | For a project with a server: the platform, identity, access |
 
-```js
-// Pattern מ-CourseApp.jsx:
-function useParam(params, setParams, key) {
-  const value = params.get(key) ?? "";
-  const setValue = useCallback(
-    (v) => setParams((prev) => {
-      const next = new URLSearchParams(prev);
-      if (v) next.set(key, v); else next.delete(key);
-      return next;
-    }, { replace: true }),
-    [setParams, key],
-  );
-  return [value, setValue];
-}
-```
+## 13. This project
 
-**חשוב:** כשצריך לעדכן כמה params יחד (כמו tab + filter), לעשות זאת בקריאה אחת ל-`setSearchParams` — שתי קריאות נפרדות מאבדות את הראשונה.
-
----
-
-## Data Model
-
-```js
-// Course
-{
-  number: "20474",
-  name: "אלגברה לינארית",
-  shortName: "אלגברה",
-}
-
-// Exam
-{
-  year: 2023,
-  moed: "א",          // "א" | "ב" | "ג"
-  date: "2023-01-15", // optional
-  lecturers: ["שם מרצה"],
-  questions: [Question],
-}
-
-// Question
-{
-  topic: "eigenvalues",     // key מ-TOPIC_HE
-  chapter: "א",             // "א" | "ב" | "ג"
-  type: "proof",            // "proof" | "calc" | "theory"
-  text: "...",              // טקסט השאלה (LaTeX OK)
-  points: 20,               // optional
-}
-```
-
----
-
-## LocalStorage Keys
-
-| Key | ערך | שימוש |
-|-----|-----|--------|
-| `done-{courseId}` | `{ [questionId]: true }` | סימון שאלות כ"בוצע" |
-| `labels-{courseId}` | `{ [questionId]: string }` | תיוג שאלות |
-| `"dark"` | `"1"` | מצב כהה |
-
----
-
-## Performance Patterns
-
-- **`useMemo`** לחישובים יקרים: `displayExams` אחרי פילטר מרצה, `latestExam`, `derivedExamFormat`.
-- **`useCallback`** ל-handlers שיורדים ל-tabs: `goToSearch`, `goToTopic`, `clearSearchFilters`.
-- **Passive event listeners** לאירועי scroll: `{ passive: true }`.
-- **Derived state** — לא לשמור ב-state מה שניתן לחשב מ-state קיים.
-
----
-
-## Git Workflow
-
-```bash
-git checkout -b feature/short-description
-# ... פיתוח ...
-git add src/specific/file.jsx  # תמיד קבצים ספציפיים, לא git add .
-git commit -m "feat: תיאור קצר בעברית או אנגלית"
-git push -u origin feature/short-description
-```
-
-### Commit Message Format
-```
-feat:  תכונה חדשה
-fix:   תיקון באג
-refactor: שינוי מבנה ללא שינוי פונקציונלי
-style: שינויי עיצוב בלבד
-chore: תחזוקה (deps, config)
-```
-
----
-
-## Commands
-
-```bash
-npm run dev      # dev server on http://localhost:5173
-npm run build    # production build → dist/
-npm run preview  # preview the build locally
-npm run deploy   # build + push to gh-pages branch
-```
-
----
-
-## Adding a New Course
-
-1. צור תיקיית קורס ב-`src/courses/[courseId]/`:
-   - `index.js` — export `courseData` object עם `COURSE`, `EXAMS`, `TOPIC_HE`, `COLORS`, `CHAPTERS`, `EXCLUDED_TOPICS`, `EXAM_FORMAT`, `TRAPS`, `TREND_FROM_YEAR`.
-2. הוסף לרישום ב-`src/courses/index.js`: `COURSE_REGISTRY[courseId] = courseData`.
-3. הפרויקט יטפל בשאר אוטומטית (routing, CourseContext, כפתור ב-CoursePicker).
-
----
-
-## Adding a New Tab
-
-1. צור `src/tabs/MyTab.jsx` — קומפוננט שמקבל props מ-CourseApp.
-2. Export מ-`src/tabs/index.js`.
-3. הוסף entry ל-`TabBar.jsx`.
-4. הוסף `{activeTab === "mytab" && <MyTab ... />}` ב-CourseApp.
-
----
-
-## Do / Don't
-
-| Do | Don't |
-|----|-------|
-| השתמש ב-CSS variables לצבעים | צבע hardcoded `#hex` בתוך קומפוננט |
-| שים פילטרים ב-URL params | שים פילטרים ב-useState בלבד |
-| חשב derived values ב-`useMemo` | שמור derived values ב-`useState` |
-| הוצא פונקציות pure ל-`utils/` | לוגיקה עסקית בתוך JSX |
-| קומפוננט אחד לקובץ | כמה קומפוננטות exported מאותו קובץ |
-| Cleanup ב-`useEffect` (removeEventListener) | `useEffect` ללא cleanup כשיש subscription |
-| `useCallback` לhandlers שיורדים ל-tabs | יצירת function חדש בכל render שיורד כ-prop |
-| ספציפי `git add src/file.jsx` | `git add .` או `git add -A` |
+- **Stack:** React, Vite, React Router (hash addresses), KaTeX for the formulas, Vitest,
+  Playwright for the browser test. Node 22 (`.nvmrc`). Runtime dependencies: React, React
+  Router, KaTeX and the Heebo and Frank Ruhl Libre fonts (served from the site).
+- **TypeScript, in two steps.** The data, the types (`src/courses/types.ts`), `utils/`,
+  `hooks/`, `styles/` and `math/` are TypeScript in strict mode. The components (`components/`,
+  `tabs/`, `pages/`, `context/`, `App.jsx`, `main.jsx`) are still JavaScript; they move to
+  TypeScript, with their texts moving into a strings file, as they are next rebuilt. A
+  component that is rewritten for any reason is rewritten in TypeScript. New code is never
+  JavaScript.
+- **Hosting:** GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to
+  `master` (Settings → Pages → Source: GitHub Actions); the repository's name in
+  `package.json` is the site's path. The old `gh-pages` branch and `npm run deploy` are gone.
+- **Commands:** `npm run dev` (local site), `npm run check` (types, lint, format, unit tests),
+  `npm run build && npm run e2e` (browser test), `npm run bump -- patch|minor|major`
+  (release), `npm run scaffold:course -- scripts/course-specs/<id>.json` (a new course).
+- **Layout:** `src/courses/` one folder per course (`config.ts`, `topics.ts`, `exams.ts`), the
+  registry `index.ts` and the types; `src/utils/` pure logic over exams and questions;
+  `src/hooks/` state (address, saved progress, filters); `src/math/` KaTeX; `src/pages/` the
+  course picker and the course page; `src/tabs/` one folder per tab; `src/components/` shared
+  pieces; `src/styles/` the tokens (`global.css`) and shared style objects (`theme.ts`);
+  `src/test/` fixtures for unit tests; `scripts/` version bump, CHANGELOG, release plan,
+  brand files and the course scaffold; `tests/e2e/` browser test; `.github/` workflows and
+  Dependabot.
+- **Data and how to update it:** each course is three files in `src/courses/<id>/`: the
+  course, its chapters, traps and exam format (`config.ts`); the topics in syllabus order and
+  the heatmap colours (`topics.ts`); and the exams (`exams.ts`), typed by `Exam` in
+  `src/courses/types.ts`. Exams are entered by reading the source PDF; an exam checked page
+  by page against it is marked `verified: true`. A question is counted under every topic it
+  touches (its `topic`, its `topics` and each subpart's `topic`). `npm run check` validates
+  every course (`src/courses/__tests__/courseData.test.ts`): known topics, types and chapters,
+  unique ids, parts that point at real questions. A new course starts with
+  `npm run scaffold:course`. New exams or corrections are a `patch` release; a new course is
+  a `minor` one.
+- **Rules only this project has:**
+  - All filters a user may want to share live in the address (`useUrlParam`); several params
+    that change together change in one `setSearchParams` call, or the first is lost.
+  - Saved on the device, per course: progress (`progress_<course>`), labels
+    (`labels_<course>`), study mode (`studyMode_<course>`) and the year range
+    (`yearFrom:<course>`, `yearTo:<course>`); the theme under `theme`. Every value is parsed
+    and checked when read (`SECURITY.md`). Renaming a key loses users' progress: never do it
+    without a migration.
+  - The interface is Hebrew only and right to left. Formulas are LTR islands inside it
+    (`MathText`).
+  - Dark mode is a manual toggle (`data-dark` on `<html>`), never `prefers-color-scheme`
+    alone.
+  - Colours come from the tokens in `src/styles/global.css`; a course's own colours come from
+    its chapters (`CourseContext`).

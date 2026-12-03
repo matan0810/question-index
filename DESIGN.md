@@ -1,0 +1,91 @@
+# Question Index: design
+
+What the product does and why: the rules, the numbers and the behaviour. A change to any of
+them is made here first (CLAUDE.md, section 4).
+
+## 1. Scope
+
+| In                                                        | Out                                              |
+| --------------------------------------------------------- | ------------------------------------------------ |
+| Past exam questions of a course, summarised and tagged    | The full text of exams (copyright of the source) |
+| Statistics over topics, chapters, types, years, lecturers | Solutions                                        |
+| Personal study marks, saved on the device                 | Accounts, servers, syncing between devices       |
+| Several courses, each in its own folder                   | Courses without verified source exams            |
+
+The data is classified by hand from the exam PDFs ("סיווג ידני" in the footer): every question
+has a primary topic, optional secondary topics, a chapter, a type and a one-line summary with
+formulas in LaTeX.
+
+## 2. Look
+
+The design tokens are in `src/styles/global.css`, light (`:root`) and dark (`:root[data-dark]`).
+The direction is editorial, like a printed study booklet: warm paper (`--bg`), black rules,
+Frank Ruhl Libre for numbers and Heebo for text, square cards with a hard 2px offset shadow.
+Each course has its own colour, the colour of its first chapter, carried by the title, the
+course card, the active tab and the bars.
+
+**The brand**: the name מדד שאלות and its tagline (`brand.json`), and the mark, three ascending
+bars (`public/favicon.svg`), drawn into the icons and the link card by `scripts/brand.ts`.
+
+## 3. Behaviour
+
+### Course picker
+
+All courses that are not `hidden`, in registry order, each with its number of exams,
+questions and years; the totals above.
+
+### Header (every tab)
+
+The course, the format of its latest exam (chapters, points, rules), and two global filters
+that narrow every tab at once: a year range and a lecturer. The year range is saved per course
+on the device; on a first visit it starts 10 years back (`DEFAULT_LOOKBACK`), since older
+exams follow older syllabi. The lecturer is in the address.
+
+### Overview
+
+Topics by number of questions, with the share of exams each appears in; 14 shown, 7 more per
+step. Chapters and question types the same way. A click opens Search filtered by it. A
+question is counted under every topic and type it touches, so the counts can add up to more
+than the number of questions.
+
+### Heatmap
+
+Topic × exam: each cell is how many questions of that exam touch that topic. Exams from the
+course's trend year (`TREND_FROM_YEAR`) are marked.
+
+### Exams
+
+Every exam, newest first or by lecturer, filtered by year, session, semester, lecturer or text;
+6 cards at a time. The latest exam is marked, and can be hidden to practise on it blind.
+
+### Search
+
+Every question, filtered by text, topic, chapter, type, year, session, semester, lecturer and
+study mark; 50 at a time. Questions whose every topic left the syllabus ("לא בחומר") are hidden
+unless asked for.
+
+### Insights
+
+- Top topics: the 7 most frequent.
+- Overdue: topics asked at least 3 times that have not appeared for 3 years or more.
+- Rare: topics asked 3 times or fewer.
+- Trend: what rose and fell since `TREND_FROM_YEAR`.
+- Traps: the course's recurring pitfalls, written by hand in `config.ts`.
+
+### Study mode
+
+Off by default, per course. Each question cycles none → done → hard → later; the header counts
+them, and Search filters by them. Everything stays on the device.
+
+## 4. Addresses
+
+Hash addresses, so GitHub Pages serves every one of them.
+
+| Address                       | Screen                                     |
+| ----------------------------- | ------------------------------------------ |
+| `#/`                          | Course picker                              |
+| `#/course/<id>`               | A course, Overview                         |
+| `#/course/<id>?tab=<tab>`     | `heatmap`, `exams`, `search` or `insights` |
+| `…&topic=&chapter=&type=&q=…` | Search filters                             |
+| `…&examYear=&examMoed=…`      | Exams filters                              |
+| `…&activeLecturer=`           | The header's lecturer filter               |
