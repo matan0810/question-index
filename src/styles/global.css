@@ -6,6 +6,14 @@
   --ink: #1a1a1a;
   --accent: #c1440e;
 
+  /* Colours of the study labels, the destructive actions and the question-type chips. */
+  --danger: #c1440e;
+  --danger-strong: #a83a0b;
+  --info: #4a7aab;
+  --chip-theorem: #0f6b63;
+  --chip-ts: #d4a017;
+  --chip-calc: #7a5aab;
+
   --bg: #f4f1ea;
   --card-bg: #ffffff;
   --border: #d4cfbf;
@@ -58,6 +66,60 @@ select,
 input,
 textarea {
   font-family: inherit;
+}
+
+/* A button that looks like the text around it: for rows, chips and links that open something. */
+.reset-button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* A whole row that is one button; --row-hover sets its hover colour. */
+.row-button {
+  display: block;
+  width: 100%;
+}
+.row-button:hover {
+  background: var(--row-hover, var(--hover-bg));
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.danger-button {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+.danger-button:hover {
+  background: var(--danger-strong);
+  border-color: var(--danger-strong);
+}
+
+.reset-progress {
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+.reset-progress:hover {
+  opacity: 0.85;
+}
+.reset-progress[data-armed] {
+  opacity: 1;
+  background: color-mix(in srgb, var(--danger) 6%, transparent);
+}
+.reset-progress[data-armed]:hover {
+  background: color-mix(in srgb, var(--danger) 11%, transparent);
+}
+
+.cancel-button:hover {
+  border-color: var(--subdued);
 }
 
 /* ============================================================
@@ -144,6 +206,32 @@ textarea {
   font-size: 11px;
   color: var(--text);
   margin-top: 2px;
+}
+
+.global-filters {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* The exam-format banner: one line when folded, a chevron to open it. */
+.format-summary {
+  cursor: pointer;
+  list-style: none;
+}
+.format-summary::-webkit-details-marker {
+  display: none;
+}
+.format-summary::after {
+  content: '▾';
+  margin-inline-start: auto;
+  color: var(--subdued);
+  transition: transform 0.15s;
+}
+.format-banner:not([open]) .format-summary::after {
+  transform: rotate(90deg);
 }
 
 /* ============================================================
@@ -309,6 +397,23 @@ textarea {
 @media (max-width: 600px) {
   .rtl-page {
     padding: 12px 12px 40px;
+  }
+
+  /* A compact header: the tabs should be on the first screen. */
+  .hero-title {
+    font-size: 28px;
+  }
+  .stats-row {
+    gap: 14px;
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .stat-num {
+    font-size: 21px;
+  }
+  .global-filters {
+    flex: 1 1 100%;
+    gap: 8px;
   }
 
   /* SearchResultCard: stack to 2-column grid */

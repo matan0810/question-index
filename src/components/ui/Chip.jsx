@@ -7,13 +7,21 @@ const STATIC_TYPE_COLORS = {
     color: COLORS_UI.bg,
     border: `1px solid ${COLORS_UI.dark}`,
   },
-  theorem: { background: '#0f6b63', color: 'white', border: '1px solid #0f6b63' },
-  ts: {
-    background: '#d4a017',
-    color: COLORS_UI.dark,
-    border: '1px solid #d4a017',
+  theorem: {
+    background: 'var(--chip-theorem)',
+    color: 'white',
+    border: '1px solid var(--chip-theorem)',
   },
-  calc: { background: '#7a5aab', color: 'white', border: '1px solid #7a5aab' },
+  ts: {
+    background: 'var(--chip-ts)',
+    color: COLORS_UI.dark,
+    border: '1px solid var(--chip-ts)',
+  },
+  calc: {
+    background: 'var(--chip-calc)',
+    color: 'white',
+    border: '1px solid var(--chip-calc)',
+  },
 };
 
 export function useTypeHelpers() {
@@ -57,22 +65,12 @@ export default function Chip({ children, kind, onClick, title }) {
 
   const clickable = typeof onClick === 'function';
 
+  const Tag = clickable ? 'button' : 'span';
+
   return (
-    <span
-      onClick={onClick}
+    <Tag
+      {...(clickable && { type: 'button', onClick, className: 'reset-button' })}
       title={title}
-      role={clickable ? 'button' : undefined}
-      tabIndex={clickable ? 0 : undefined}
-      onKeyDown={
-        clickable
-          ? (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                onClick();
-              }
-            }
-          : undefined
-      }
       style={{
         ...(styles[kind] ?? defaultStyle),
         padding: '3px 8px',
@@ -81,11 +79,11 @@ export default function Chip({ children, kind, onClick, title }) {
         display: 'inline-block',
         marginLeft: 4,
         whiteSpace: 'nowrap',
-        cursor: clickable ? 'pointer' : 'default',
+        textAlign: 'center',
         userSelect: 'none',
       }}
     >
       {children}
-    </span>
+    </Tag>
   );
 }

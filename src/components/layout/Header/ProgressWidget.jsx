@@ -44,27 +44,21 @@ export default function ProgressWidget({ doneCount, labelCount, totalQuestions, 
         {(doneCount > 0 || labelCount > 0) && (
           <button
             onClick={handleResetClick}
+            className="reset-progress"
+            data-armed={resetArmed || undefined}
             title={resetArmed ? 'לחץ שוב לאיפוס' : 'איפוס התקדמות'}
             style={{
               fontFamily: FONTS.sans,
               fontSize: 10,
               fontWeight: resetArmed ? 600 : 400,
-              background: resetArmed ? '#c1440e0e' : 'transparent',
-              border: resetArmed ? '1px solid #c1440e60' : 'none',
-              color: resetArmed ? '#c1440e' : COLORS_UI.muted,
+              background: 'transparent',
+              border: resetArmed
+                ? '1px solid color-mix(in srgb, var(--danger) 38%, transparent)'
+                : 'none',
+              color: resetArmed ? 'var(--danger)' : COLORS_UI.muted,
               cursor: 'pointer',
               padding: resetArmed ? '2px 7px' : '1px 4px',
-              opacity: resetArmed ? 1 : 0.45,
-              transition: 'all 0.2s',
               whiteSpace: 'nowrap',
-            }}
-            onMouseEnter={(e) => {
-              if (!resetArmed) e.currentTarget.style.opacity = 0.85;
-              else e.currentTarget.style.background = '#c1440e1c';
-            }}
-            onMouseLeave={(e) => {
-              if (!resetArmed) e.currentTarget.style.opacity = 0.45;
-              else e.currentTarget.style.background = '#c1440e0e';
             }}
           >
             {resetArmed ? '↺ איפוס' : '↺'}

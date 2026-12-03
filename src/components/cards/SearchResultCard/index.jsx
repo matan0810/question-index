@@ -83,7 +83,9 @@ function SearchResultCard({
       </div>
 
       <div className="result-card-topic">
-        <div
+        <button
+          type="button"
+          className="reset-button"
           onClick={() => setTopic(question.topic)}
           style={{
             fontSize: 12,
@@ -102,7 +104,7 @@ function SearchResultCard({
           <span style={strikeIfExcluded(excluded)}>
             {topicHe[question.topic] || question.topic}
           </span>
-        </div>
+        </button>
         <div style={{ lineHeight: 1.5, fontSize: 13 }}>
           <QuestionSummary summary={question.summary} />
         </div>

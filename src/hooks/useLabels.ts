@@ -5,8 +5,20 @@ export type LabelKey = 'hard' | 'later';
 type Labels = Record<string, LabelKey[]>;
 
 export const LABEL_DEFS = [
-  { key: 'hard', label: 'קשה', color: '#c1440e', bg: '#c1440e18', icon: '★' },
-  { key: 'later', label: 'להמשך', color: '#4a7aab', bg: '#2b416218', icon: '◎' },
+  {
+    key: 'hard',
+    label: 'קשה',
+    color: 'var(--danger)',
+    bg: 'color-mix(in srgb, var(--danger) 9%, transparent)',
+    icon: '★',
+  },
+  {
+    key: 'later',
+    label: 'להמשך',
+    color: 'var(--info)',
+    bg: 'color-mix(in srgb, var(--info) 9%, transparent)',
+    icon: '◎',
+  },
 ] as const satisfies readonly {
   key: LabelKey;
   label: string;

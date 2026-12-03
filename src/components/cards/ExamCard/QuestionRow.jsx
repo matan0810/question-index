@@ -101,7 +101,9 @@ export default function QuestionRow({
             onChapterClick={setSearchChapter}
             onTypeClick={setSearchType}
           />
-          <span
+          <button
+            type="button"
+            className="reset-button"
             onClick={() => setSearchTopic(q.topic)}
             style={{
               fontSize: 11,
@@ -117,7 +119,7 @@ export default function QuestionRow({
           >
             {excluded && <ExcludedMark />}
             <span style={strikeIfExcluded(excluded)}>{topicHe[q.topic] || q.topic}</span>
-          </span>
+          </button>
         </div>
         <div style={{ fontSize: 12, lineHeight: 1.4, color: COLORS_UI.text }}>
           <QuestionSummary summary={q.summary} />

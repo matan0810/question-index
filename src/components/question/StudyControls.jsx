@@ -1,4 +1,5 @@
 import { COLORS_UI, FONTS } from '../../styles';
+import { LABEL_DEFS } from '../../hooks/useLabels';
 
 const STATES = [
   {
@@ -17,8 +18,7 @@ const STATES = [
     border: 'var(--done-text)',
     color: 'var(--card-bg)',
   },
-  { key: 'hard', icon: '★', label: 'קשה', bg: '#c1440e18', border: '#c1440e', color: '#c1440e' },
-  { key: 'later', icon: '◎', label: 'להמשך', bg: '#2b416218', border: '#4a7aab', color: '#4a7aab' },
+  ...LABEL_DEFS.map((def) => ({ ...def, border: def.color })),
 ];
 
 export default function StudyControls({ done, questionKey, toggleDone, hasLabel, toggleLabel }) {

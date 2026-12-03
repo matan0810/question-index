@@ -89,14 +89,6 @@ export default function HeatmapTable({
                   return (
                     <td
                       key={exam.code}
-                      onClick={() => {
-                        if (count > 0) setSearchTopic(topicKey);
-                      }}
-                      title={
-                        count
-                          ? `${topicHe[topicKey]} · ${exam.year} ${examSemesterLabel(exam)} מועד ${exam.moed} · ${count} שאלות`
-                          : ''
-                      }
                       style={{
                         background: heatColor(count),
                         color: count > 2 ? 'white' : count > 0 ? pri : 'transparent',
@@ -104,7 +96,6 @@ export default function HeatmapTable({
                         fontWeight: 800,
                         fontSize: 11,
                         padding: '3px 2px',
-                        cursor: count > 0 ? 'pointer' : 'default',
                         border:
                           exam.year === latestYear
                             ? `2px solid ${pri}`
@@ -113,7 +104,17 @@ export default function HeatmapTable({
                         height: 30,
                       }}
                     >
-                      {count || ''}
+                      {count > 0 && (
+                        <button
+                          type="button"
+                          className="reset-button"
+                          onClick={() => setSearchTopic(topicKey)}
+                          title={`${topicHe[topicKey]} · ${exam.year} ${examSemesterLabel(exam)} מועד ${exam.moed} · ${count} שאלות`}
+                          style={{ width: '100%', height: '100%', textAlign: 'center' }}
+                        >
+                          {count}
+                        </button>
+                      )}
                     </td>
                   );
                 })}

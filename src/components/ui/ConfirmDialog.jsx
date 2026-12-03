@@ -46,7 +46,7 @@ export default function ConfirmDialog({ title, body, confirmLabel = 'אשר', on
         <div
           style={{
             height: 4,
-            background: '#c1440e',
+            background: 'var(--danger)',
             marginBottom: 20,
             marginInline: -32,
             marginTop: -28,
@@ -93,32 +93,22 @@ export default function ConfirmDialog({ title, body, confirmLabel = 'אשר', on
               cursor: 'pointer',
               transition: 'border-color 0.15s',
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.borderColor = COLORS_UI.subdued)}
-            onMouseLeave={(e) => (e.currentTarget.style.borderColor = COLORS_UI.border)}
           >
             ביטול
           </button>
           <button
             onClick={onConfirm}
+            className="danger-button"
             style={{
               fontFamily: FONTS.sans,
               fontSize: 13,
               fontWeight: 700,
-              background: '#c1440e',
               color: '#fff',
-              border: '2px solid #c1440e',
+              border: '2px solid',
               padding: '7px 20px',
               cursor: 'pointer',
               letterSpacing: '-0.01em',
               transition: 'background 0.15s, border-color 0.15s',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = '#a83a0b';
-              e.currentTarget.style.borderColor = '#a83a0b';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = '#c1440e';
-              e.currentTarget.style.borderColor = '#c1440e';
             }}
           >
             {confirmLabel}

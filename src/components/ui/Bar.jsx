@@ -1,22 +1,17 @@
 import { COLORS_UI, FONTS } from '../../styles';
 
 export default function Bar({ label, val, max, color, pct, onClick }) {
+  const Row = onClick ? 'button' : 'div';
   return (
-    <div
-      onClick={onClick}
+    <Row
+      {...(onClick && { type: 'button', onClick, className: 'reset-button row-button' })}
       style={{
         padding: '10px 0',
         borderBottom: `1px solid ${COLORS_UI.rowDivider}`,
-        cursor: onClick ? 'pointer' : 'default',
-      }}
-      onMouseEnter={(e) => {
-        if (onClick) e.currentTarget.style.background = `${color}15`;
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.background = 'transparent';
+        '--row-hover': `color-mix(in srgb, ${color} 8%, transparent)`,
       }}
     >
-      <div
+      <span
         style={{
           display: 'flex',
           justifyContent: 'space-between',
@@ -24,7 +19,7 @@ export default function Bar({ label, val, max, color, pct, onClick }) {
           marginBottom: 6,
         }}
       >
-        <div
+        <span
           style={{
             fontFamily: FONTS.sans,
             fontWeight: 700,
@@ -33,8 +28,8 @@ export default function Bar({ label, val, max, color, pct, onClick }) {
           }}
         >
           {label}
-        </div>
-        <div
+        </span>
+        <span
           style={{
             display: 'flex',
             gap: 8,
@@ -66,17 +61,18 @@ export default function Bar({ label, val, max, color, pct, onClick }) {
           >
             {pct}%
           </span>
-        </div>
-      </div>
-      <div style={{ background: COLORS_UI.barBg, height: 5 }}>
-        <div
+        </span>
+      </span>
+      <span style={{ display: 'block', background: COLORS_UI.barBg, height: 5 }}>
+        <span
           style={{
+            display: 'block',
             background: color,
             height: '100%',
             width: `${(val / max) * 100}%`,
           }}
         />
-      </div>
-    </div>
+      </span>
+    </Row>
   );
 }
