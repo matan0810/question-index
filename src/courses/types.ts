@@ -87,11 +87,20 @@ export interface Chapter {
   chipBg?: string;
 }
 
+/**
+ * A recurring question: the same question in different costumes over the years, or a
+ * recurring pitfall. With its questions listed it is a family, shown with its years and
+ * linked from each of its questions (DESIGN.md, "Questions that keep coming back").
+ */
 export interface Trap {
-  /** The trap itself; may hold $LaTeX$. */
+  /** Stable and URL-safe: the search address of the family is `?family=<id>`. */
+  id: string;
+  /** The pattern; may hold $LaTeX$. */
   t: string;
-  /** Where it appeared and how to avoid it. */
+  /** How to solve it and what to watch for. */
   n: string;
+  /** Its questions, as `<exam code>__<question id>`, checked by hand against the exams. */
+  questions?: string[];
 }
 
 export interface QuestionType {

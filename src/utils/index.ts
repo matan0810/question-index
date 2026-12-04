@@ -16,3 +16,4 @@ export * from './questions';
 export * from './parts';
 export * from './filter';
 export * from './topicStats';
+export * from './families';

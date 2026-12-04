@@ -4,9 +4,10 @@
 // an exam, andevery part must reference questions that exist.
 import { describe, it, expect } from 'vitest';
 import { COURSE_LIST } from '../index';
+import { familyMembers, questionKey } from '../../utils/families';
 
 describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
-  const { EXAMS, TOPIC_HE, QUESTION_TYPES, CHAPTERS } = course;
+  const { EXAMS, TOPIC_HE, QUESTION_TYPES, CHAPTERS, TRAPS } = course;
   const topics = new Set(Object.keys(TOPIC_HE));
   const types = new Set(Object.keys(QUESTION_TYPES));
   const chapters = new Set(CHAPTERS.map((c) => c.key));
@@ -62,4 +63,28 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
       }
     }
   });
+
+  // Families of recurring questions are curated by hand (scripts/families.ts only suggests).
+  it('gives every trap a unique, address-safe id', () => {
+    const ids = TRAPS.map((t) => t.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+  });
+
+  const keys = new Set(
+    EXAMS.flatMap((exam) =>
+      exam.questions.filter((q) => !q.missing).map((q) => questionKey(exam, q)),
+    ),
+  );
+  it.each(TRAPS.filter((t) => t.questions).map((t) => [t.id, t] as const))(
+    'family %s lists real questions, each once, from at least three exams',
+    (_id, trap) => {
+      const listed = trap.questions ?? [];
+      for (const key of listed) expect(keys, `unknown question ${key}`).toContain(key);
+      expect(new Set(listed).size).toBe(listed.length);
+      expect(
+        new Set(familyMembers(trap, EXAMS).map((m) => m.exam.code)).size,
+      ).toBeGreaterThanOrEqual(3);
+    },
+  );
 });
