@@ -459,3 +459,84 @@ textarea {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ============================================================
+   RECURRING QUESTIONS  (Insights card, search banner, link on a question)
+   ============================================================ */
+.recurring-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.recurring-meta {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  margin-top: 3px;
+}
+.recurring-detail {
+  padding: 8px 0 12px;
+  border-bottom: 1px solid var(--row-divider);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.recurring-open {
+  display: block;
+  margin-top: 8px;
+  padding: 5px 12px;
+  border: 1px solid;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.recurring-more {
+  margin-top: 12px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.family-link {
+  margin-top: 4px;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  color: var(--subdued);
+  font-size: 10px;
+  font-weight: 700;
+}
+.family-link:hover {
+  border-color: var(--subdued);
+  color: var(--dark);
+}
+
+.family-banner {
+  border-inline-start: 4px solid var(--dark);
+}
+.family-banner-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.family-banner-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--subdued);
+}
+.family-banner-clear {
+  font-size: 12px;
+  color: var(--muted);
+}
+.family-banner .topic-sub {
+  line-height: 1.6;
+  margin-top: 4px;
+}

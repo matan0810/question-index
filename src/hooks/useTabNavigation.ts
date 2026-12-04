@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { useLatest } from './useLatest';
 import { useUrlParam } from './useUrlParam';
+import { SEARCH_KEYS } from './useSearchFilters';
 import type { Params, SetParams } from './params';
 
 export function useTabNavigation(
@@ -22,17 +23,7 @@ export function useTabNavigation(
         (prev) => {
           const next = new URLSearchParams(prev);
           next.set('tab', 'search');
-          [
-            'q',
-            'topic',
-            'chapter',
-            'type',
-            'year',
-            'moed',
-            'semester',
-            'lecturer',
-            'progress',
-          ].forEach((k) => next.delete(k));
+          SEARCH_KEYS.forEach((k) => next.delete(k));
           if (filterValue) next.set(filterKey, filterValue);
           if (revealExcluded) next.set('showExcl', '1');
           return next;
@@ -49,6 +40,7 @@ export function useTabNavigation(
   );
   const goToChapter = useCallback((v: string) => goToSearch('chapter', v), [goToSearch]);
   const goToType = useCallback((v: string) => goToSearch('type', v), [goToSearch]);
+  const goToFamily = useCallback((v: string) => goToSearch('family', v), [goToSearch]);
 
-  return { activeTab, setActiveTab, goToTopic, goToChapter, goToType };
+  return { activeTab, setActiveTab, goToTopic, goToChapter, goToType, goToFamily };
 }

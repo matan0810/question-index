@@ -29,6 +29,8 @@ Live at https://matan0810.github.io/question-index/
 - `npm run build && npm run e2e`: the browser test.
 - `npm run bump -- patch|minor|major`: prepare a release (`CLAUDE.md`, section 9).
 - `npm run scaffold:course -- scripts/course-specs/<id>.json`: start a new course.
+- `node scripts/families.ts <course> [threshold]`: suggest families of recurring questions
+  (`DESIGN.md`).
 
 ## Adding a course
 

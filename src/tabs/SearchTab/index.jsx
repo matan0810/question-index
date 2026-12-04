@@ -1,7 +1,10 @@
 import { useSearchData, usePagination } from '../../hooks';
 import { ShowMore } from '../../components';
 import { SearchResultCard } from '../../components';
+import { useMemo } from 'react';
+import { useFamilies } from '../../context/families';
 import SearchFilterBar from './SearchFilterBar';
+import FamilyBanner from './FamilyBanner';
 
 const PAGE_SIZE = 50;
 
@@ -24,6 +27,8 @@ export default function SearchTab({
   setLecturer,
   progressFilter,
   setProgressFilter,
+  family,
+  setFamily,
   sortBy,
   setSortBy,
   sortDir,
@@ -51,7 +56,25 @@ export default function SearchTab({
 }) {
   const effectiveSortBy = sortBy || 'date';
   const effectiveSortDir = sortDir || 'desc';
-  const filters = { query, topic, chapter, type, year, moed, semester, lecturer, progressFilter };
+  const { summary } = useFamilies();
+  // An unknown family id (an old or mistyped address) is ignored rather than showing nothing.
+  const activeFamily = family ? summary(family) : undefined;
+  const familyKeys = useMemo(
+    () => (activeFamily ? new Set(activeFamily.trap.questions ?? []) : undefined),
+    [activeFamily],
+  );
+  const filters = {
+    query,
+    topic,
+    chapter,
+    type,
+    year,
+    moed,
+    semester,
+    lecturer,
+    progressFilter,
+    family: activeFamily ? family : '',
+  };
   const { topicOptions, years, lecturers, types, results } = useSearchData(
     exams,
     {
@@ -61,6 +84,7 @@ export default function SearchTab({
       hideLatest,
       hideExcluded,
       isExcluded,
+      familyKeys,
     },
     topicHe,
     isDone,
@@ -68,7 +92,7 @@ export default function SearchTab({
   );
   const hasActiveFilters = Object.values(filters).some(Boolean);
 
-  const resetKey = `${query}|${topic}|${chapter}|${type}|${year}|${moed}|${semester}|${lecturer}|${progressFilter}|${effectiveSortBy}|${effectiveSortDir}|${hideLatest}|${hideExcluded}`;
+  const resetKey = `${query}|${topic}|${chapter}|${type}|${year}|${moed}|${semester}|${lecturer}|${progressFilter}|${family}|${effectiveSortBy}|${effectiveSortDir}|${hideLatest}|${hideExcluded}`;
   const page = usePagination(results.length, { pageSize: PAGE_SIZE, resetKey });
 
   return (
@@ -112,6 +136,8 @@ export default function SearchTab({
         colorsUI={colorsUI}
         studyMode={studyMode}
       />
+
+      {activeFamily && <FamilyBanner family={activeFamily} onClear={() => setFamily('')} />}
 
       {results.length === 0 && <div className="empty-state">לא נמצאו שאלות</div>}
 

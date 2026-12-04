@@ -1,6 +1,7 @@
 import QuestionChips from '../../question/QuestionChips';
 import ExamPartLabel from '../../question/ExamPartLabel';
 import ActiveLabelChips from '../../question/ActiveLabelChips';
+import FamilyLink from '../../question/FamilyLink';
 import { ExcludedMark, strikeIfExcluded } from '../../question/ExcludedTag';
 import StudyControls from '../../question/StudyControls';
 import QuestionSummary from '../../question/QuestionSummary';
@@ -125,6 +126,7 @@ export default function QuestionRow({
           <QuestionSummary summary={q.summary} />
         </div>
         <ActiveLabelChips questionKey={questionKey} hasLabel={hasLabel} />
+        <FamilyLink questionKey={questionKey} />
       </div>
 
       {studyMode && (

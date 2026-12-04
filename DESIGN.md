@@ -60,7 +60,8 @@ than the number of questions.
 ### Heatmap
 
 Topic × exam: each cell is how many questions of that exam touch that topic. Exams from the
-course's trend year (`TREND_FROM_YEAR`) are marked.
+course's trend year (`TREND_FROM_YEAR`) are marked. Below it, a chart of questions per year
+since that year, for the 5 most frequent topics at first; the student adds or removes topics.
 
 ### Exams
 
@@ -79,7 +80,24 @@ unless asked for.
 - Overdue: topics asked at least 3 times that have not appeared for 3 years or more.
 - Rare: topics asked 3 times or fewer.
 - Trend: what rose and fell since `TREND_FROM_YEAR`.
-- Traps: the course's recurring pitfalls, written by hand in `config.ts`.
+- Questions that keep coming back: see below.
+
+### Questions that keep coming back
+
+A family is the same question asked again in other words: the same method, other numbers.
+Families are `TRAPS` in each course's `config.ts`, one list for the families and the pitfalls:
+an entry with `questions` (keys `<exam code>__<question id>`) is a family, one without is a
+pitfall. A family must reach at least 3 different exams; the data test enforces it, and that
+every key is a real question, listed once.
+
+- Families are chosen by hand. `node scripts/families.ts <course> [threshold]` only suggests
+  candidates: questions whose summaries look alike (character trigrams) within a shared topic.
+- Insights lists the families by the number of exams in view (the header's filters apply),
+  then the pitfalls. A row opens to the method and a button to all the family's questions.
+- Every question of a family carries "חוזרת ב-N מבחנים"; a question in two families shows the
+  one that reached more exams.
+- `?family=<id>` filters Search to the family, with its method above the results. An unknown id
+  is ignored.
 
 ### Study mode
 
@@ -107,5 +125,6 @@ Hash addresses, so GitHub Pages serves every one of them.
 | `#/course/<id>`               | A course, Overview                         |
 | `#/course/<id>?tab=<tab>`     | `heatmap`, `exams`, `search` or `insights` |
 | `…&topic=&chapter=&type=&q=…` | Search filters                             |
+| `…&family=<id>`               | Search, one family of recurring questions  |
 | `…&examYear=&examMoed=…`      | Exams filters                              |
 | `…&activeLecturer=`           | The header's lecturer filter               |

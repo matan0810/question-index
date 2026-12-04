@@ -3,7 +3,7 @@ import { useUrlParam } from './useUrlParam';
 import type { Params, SetParams } from './params';
 
 // Keys cleared by "נקה סינון"; view toggles (hideLatest/showExcl) persist.
-const SEARCH_KEYS = [
+export const SEARCH_KEYS = [
   'q',
   'topic',
   'chapter',
@@ -13,6 +13,7 @@ const SEARCH_KEYS = [
   'semester',
   'lecturer',
   'progress',
+  'family',
 ];
 
 // SearchTab's full filter set, keyed to the tab's prop names for spreading onto
@@ -28,6 +29,8 @@ export function useSearchFilters(params: Params, setParams: SetParams) {
   const [semester, setSemester] = useUrlParam(params, setParams, 'semester');
   const [lecturer, setLecturer] = useUrlParam(params, setParams, 'lecturer');
   const [progressFilter, setProgressFilter] = useUrlParam(params, setParams, 'progress');
+  // A family of recurring questions (`?family=<id>`), opened from Insights or from a question.
+  const [family, setFamily] = useUrlParam(params, setParams, 'family');
   const [sortBy, setSortBy] = useUrlParam(params, setParams, 'sort');
   const [sortDir, setSortDir] = useUrlParam(params, setParams, 'dir');
   const [hideLatest, setHideLatest] = useUrlParam(params, setParams, 'hideLatest');
@@ -65,6 +68,8 @@ export function useSearchFilters(params: Params, setParams: SetParams) {
     setLecturer,
     progressFilter,
     setProgressFilter,
+    family,
+    setFamily,
     sortBy,
     setSortBy,
     sortDir,

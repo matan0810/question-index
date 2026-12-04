@@ -9,6 +9,7 @@ import {
   questionTypes,
   questionInSyllabus,
   makeTopicOrder,
+  questionKey,
 } from '../utils';
 import type { Exam, Question } from '../courses/types';
 import type { LabelKey } from './useLabels';
@@ -28,6 +29,8 @@ export interface SearchFilters {
   hideLatest: boolean;
   hideExcluded: boolean;
   isExcluded?: (topic: string) => boolean;
+  /** The questions of the family being shown, when the search is on one. */
+  familyKeys?: ReadonlySet<string>;
 }
 
 export interface SearchResult {
@@ -59,6 +62,7 @@ export function useSearchData(
     hideLatest,
     hideExcluded,
     isExcluded,
+    familyKeys,
   } = filters;
 
   // Topics present in the exams, ordered as they appear in the syllabus
@@ -110,7 +114,8 @@ export function useSearchData(
           .includes(queryLower)
       )
         return false;
-      const qKey = `${exam.code}__${q.id}`;
+      const qKey = questionKey(exam, q);
+      if (familyKeys && !familyKeys.has(qKey)) return false;
       if (progressFilter === 'done' && !isDone?.(qKey)) return false;
       if (progressFilter === 'undone' && isDone?.(qKey)) return false;
       if (progressFilter === 'hard' && !hasLabel?.(qKey, 'hard')) return false;
@@ -144,6 +149,7 @@ export function useSearchData(
     isExcluded,
     isDone,
     hasLabel,
+    familyKeys,
   ]);
 
   return { topicOptions, years, lecturers, types, results };

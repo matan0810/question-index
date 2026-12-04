@@ -8,7 +8,7 @@ import {
   OVERDUE_MIN_GAP_YEARS,
 } from './constants';
 import TopTopicsCard from './TopTopicsCard';
-import TrapsCard from './TrapsCard';
+import RecurringCard from './RecurringCard';
 import TrendCard from './TrendCard';
 import OverdueTopicsCard from './OverdueTopicsCard';
 import RareTopicsCard from './RareTopicsCard';
@@ -20,6 +20,7 @@ export default function Insights({
   topicHe,
   excludedTopics,
   traps,
+  goToFamily,
   trendFromYear,
   colorsUI,
 }) {
@@ -113,7 +114,7 @@ export default function Insights({
           onTopicClick={setSearchTopic}
         />
       )}
-      {traps.length > 0 && <TrapsCard traps={traps} accent={accent} />}
+      <RecurringCard traps={traps} exams={exams} accent={accent} onOpenFamily={goToFamily} />
       {hasTrend && (
         <TrendCard
           recentTrend={recentTrend}

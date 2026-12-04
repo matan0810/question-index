@@ -9,6 +9,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- Questions that keep coming back: Insights lists the questions asked again and again across
+  the years, with the method, and opens all their versions at once. Each such question in
+  Search and Exams says in how many exams it appeared.
+
 ## [1.0.0] - 2026-12-04
 
 ### Added

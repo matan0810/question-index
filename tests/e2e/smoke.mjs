@@ -109,6 +109,29 @@ async function main() {
   await page.locator('.result-card').first().waitFor();
   step('overview → search: a topic opens its questions');
 
+  await page.goto(`${url}#/course/discrete?tab=insights`);
+  await page.locator('.recurring-row').first().click();
+  const openAll = page.locator('.recurring-open');
+  const promised = Number(/\((\d+)\)/.exec(await openAll.innerText())?.[1]);
+  await openAll.click();
+  await page.waitForFunction(() => /[?&]family=/.test(location.hash));
+  await page.locator('.family-banner').waitFor();
+  await page.locator('.result-card').first().waitFor();
+  assert.ok(promised >= 3, 'a family has at least three questions');
+  assert.equal(
+    await page.locator('.result-card').count(),
+    promised,
+    'the search shows exactly the family',
+  );
+  await page.locator('.result-card .family-link').first().waitFor();
+  await page.locator('.family-banner-clear').click();
+  await page.waitForFunction(() => !/[?&]family=/.test(location.hash));
+  assert.equal(await page.locator('.family-banner').count(), 0, 'clearing removes the banner');
+  await page.goto(`${url}#/course/discrete?tab=search&family=no-such-family`);
+  await page.locator('.result-card').first().waitFor();
+  assert.equal(await page.locator('.family-banner').count(), 0, 'an unknown family is ignored');
+  step('recurring questions: a family opens its questions, the address keeps it, clear undoes it');
+
   // The student's progress is the most valuable thing the site keeps: it must survive a reload.
   await page.goto(`${url}#/course/discrete?tab=search&topic=pigeonhole`);
   await page.locator('.result-card').first().waitFor();
