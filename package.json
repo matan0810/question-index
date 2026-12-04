@@ -1,7 +1,7 @@
 {
   "name": "question-index",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Past exam questions of university courses, sorted by topic, year and format, to study from",
   "type": "module",
   "homepage": "https://matan0810.github.io/question-index",
