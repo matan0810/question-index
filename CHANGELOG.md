@@ -9,6 +9,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- The mark's paper has rounded corners, so the tab's icon is no longer a hard square. The
+  home-screen icons are drawn on the paper colour, so the phone rounds them without dark corners.
+
 ## [1.1.0] - 2026-12-04
 
 ### Changed

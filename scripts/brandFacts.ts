@@ -14,6 +14,8 @@ export interface Brand {
   homepage: string;
   ink: string;
   accent: string;
+  /** The page colour, which fills the home-screen icons behind the mark's rounded corners. */
+  paper: string;
 }
 
 /** Where the brand files live, relative to the site's root. */
@@ -58,5 +60,6 @@ export function readBrand(): Brand {
     homepage,
     ink: token(css, 'ink'),
     accent: token(css, 'accent'),
+    paper: token(css, 'bg'),
   };
 }

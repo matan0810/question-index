@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Three ascending bars on paper, in the three chapter colours, standing on a baseline -->
-  <rect width="32" height="32" fill="#f4f1ea"/>
+  <!-- Three ascending bars on a rounded sheet of paper, in the three chapter colours, standing on a baseline -->
+  <rect width="32" height="32" rx="7" fill="#f4f1ea"/>
   <rect x="7" y="17" width="5" height="8" fill="#2f7d4f"/>
   <rect x="13.5" y="12" width="5" height="13" fill="#c1440e"/>
   <rect x="20" y="7" width="5" height="18" fill="#2b4162"/>

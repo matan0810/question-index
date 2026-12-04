@@ -28,7 +28,7 @@ const page = (body: string) => `<!doctype html><meta charset="utf-8"><style>
 const glow = `radial-gradient(ellipse at 30% 40%, ${brand.accent}33 0%, transparent 60%), ${brand.ink}`;
 
 const icon = (size: number) =>
-  page(`<div style="width:${size}px;height:${size}px;background:${brand.ink};display:grid;place-items:center">
+  page(`<div style="width:${size}px;height:${size}px;background:${brand.paper};display:grid;place-items:center">
     <img src="${markUrl}" style="width:${size}px;height:${size}px"></div>`);
 
 const card =
