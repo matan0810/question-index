@@ -6,6 +6,7 @@ export const STRINGS = {
   recurringTitle: 'שאלות שחוזרות',
   recurringSub: 'אותה שאלה בתחפושות שונות. לחצו לשיטה ולכל הגרסאות',
   recurringPitfall: 'מלכודת',
+  recurringExams: 'מבחנים',
   recurringOpenAll: 'לכל השאלות',
   recurringShowAll: 'הצג את כולן',
   recurringShowFewer: 'הצג פחות',

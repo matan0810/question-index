@@ -11,8 +11,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
-- A new mark: the letter מ in the headings' typeface, on the accent colour. It is the tab's icon, the
-  home-screen icon and the link card's mark; the old one turned muddy on black.
+- A new mark: the three bars in the chapter colours on paper, standing on a black baseline. It is
+  the tab's icon, the home-screen icon and the link card's mark; the old one turned muddy on black.
+- Recurring questions in Insights show a big count and a strip of the years each appeared in.
 
 ### Added
 

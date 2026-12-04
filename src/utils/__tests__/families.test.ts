@@ -46,6 +46,7 @@ describe('summariseFamily', () => {
   it('counts exams, not questions, and spans the years', () => {
     const s = summariseFamily(family('f', ['e2015__q1', 'e2015__q2', 'e2020__q4']), exams);
     expect(s).toMatchObject({ examCount: 2, questionCount: 3, firstYear: 2015, lastYear: 2020 });
+    expect(s.years).toEqual([2015, 2020]);
   });
 
   it('has no years when nothing matches', () => {

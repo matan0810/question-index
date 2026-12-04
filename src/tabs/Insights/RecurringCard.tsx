@@ -1,11 +1,12 @@
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, useMemo, useState, type CSSProperties } from 'react';
 import CardTitle from '../../components/ui/CardTitle';
 import MathText from '../../components/question/MathText';
 import type { Exam, Trap } from '../../courses/types';
-import { STRINGS, examCountText, yearSpanText } from '../../strings';
+import { STRINGS } from '../../strings';
 import { orderFamilies } from '../../utils/families';
 import { CARD_TOP_N } from './constants';
 import InsightRow from './InsightRow';
+import YearStrip from './YearStrip';
 
 interface Props {
   traps: readonly Trap[];
@@ -18,6 +19,11 @@ interface Props {
 // method and a link to all the family's questions.
 export default function RecurringCard({ traps, exams, accent, onOpenFamily }: Props) {
   const families = useMemo(() => orderFamilies(traps, exams), [traps, exams]);
+  // One square per year of the exams in view, so every strip has the same scale.
+  const span = useMemo(() => {
+    const years = exams.map((e) => e.year);
+    return years.length ? ([Math.min(...years), Math.max(...years)] as const) : null;
+  }, [exams]);
   const [open, setOpen] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
   if (!families.length) return null;
@@ -26,7 +32,7 @@ export default function RecurringCard({ traps, exams, accent, onOpenFamily }: Pr
   return (
     <div className="ui-card">
       <CardTitle emoji="↻" title={STRINGS.recurringTitle} sub={STRINGS.recurringSub} />
-      {shown.map(({ trap, examCount, questionCount, firstYear, lastYear }) => {
+      {shown.map(({ trap, examCount, questionCount, years }) => {
         const isOpen = open === trap.id;
         return (
           <Fragment key={trap.id}>
@@ -35,15 +41,22 @@ export default function RecurringCard({ traps, exams, accent, onOpenFamily }: Pr
               hoverBg={`color-mix(in srgb, ${accent} 6%, transparent)`}
               expanded={isOpen}
             >
-              <span className="recurring-row">
-                <span className="topic-title" style={{ color: accent }}>
-                  <MathText>{trap.t}</MathText>
+              <span
+                className="recurring-row"
+                style={{ '--recurring-accent': accent } as CSSProperties}
+              >
+                <span className="recurring-count">
+                  {questionCount ? examCount : '!'}
+                  <small>{questionCount ? STRINGS.recurringExams : STRINGS.recurringPitfall}</small>
                 </span>
-                <span className="recurring-meta">
-                  {questionCount
-                    ? `${examCountText(examCount)} · ${yearSpanText(firstYear, lastYear)}`
-                    : STRINGS.recurringPitfall}
-                  <span aria-hidden="true">{isOpen ? ' ▲' : ' ▼'}</span>
+                <span className="recurring-main">
+                  <span className="topic-title">
+                    <MathText>{trap.t}</MathText>
+                  </span>
+                  {questionCount > 0 && span && <YearStrip span={span} years={years} />}
+                </span>
+                <span className="recurring-chevron" aria-hidden="true">
+                  {isOpen ? '▲' : '▼'}
                 </span>
               </span>
             </InsightRow>

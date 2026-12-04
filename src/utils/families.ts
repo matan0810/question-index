@@ -28,6 +28,8 @@ export interface FamilySummary {
   /** How many of the given exams hold at least one of its questions. */
   examCount: number;
   questionCount: number;
+  /** The distinct years of its exams, oldest first. */
+  years: number[];
   firstYear: number | null;
   lastYear: number | null;
 }
@@ -39,6 +41,7 @@ export function summariseFamily(trap: Trap, exams: readonly Exam[]): FamilySumma
     trap,
     examCount: new Set(members.map((m) => m.exam.code)).size,
     questionCount: members.length,
+    years: [...new Set(years)].sort((a, b) => a - b),
     firstYear: years.length ? Math.min(...years) : null,
     lastYear: years.length ? Math.max(...years) : null,
   };

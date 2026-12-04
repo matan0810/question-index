@@ -93,7 +93,8 @@ every key is a real question, listed once.
 - Families are chosen by hand. `node scripts/families.ts <course> [threshold]` only suggests
   candidates: questions whose summaries look alike (character trigrams) within a shared topic.
 - Insights lists the families by the number of exams in view (the header's filters apply),
-  then the pitfalls. A row opens to the method and a button to all the family's questions.
+  then the pitfalls. A row shows the count of exams and a strip with a square for each year of
+  the exams in view, filled in the years the family appeared. It opens to the method and a button to all the family's questions.
 - Every question of a family carries "חוזרת ב-N מבחנים"; a question in two families shows the
   one that reached more exams.
 - `?family=<id>` filters Search to the family, with its method above the results. An unknown id
