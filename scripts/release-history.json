@@ -1,30 +1,30 @@
 [
   {
-    "version": "1.0.0",
+    "version": "0.1.0",
     "commit": "8c05ad41c922d3ae2ed55e5a168fb150b1dc064a"
   },
   {
-    "version": "1.1.0",
+    "version": "0.2.0",
     "commit": "abe050a6fa8b67d9f170ff5c4c2df0b020381acf"
   },
   {
-    "version": "2.0.0",
+    "version": "0.3.0",
     "commit": "2a408abcb565058a5dfa93652103915abff2fe63"
   },
   {
-    "version": "2.1.0",
+    "version": "0.4.0",
     "commit": "15819df2e25c267320e36020650dc69c283827ae"
   },
   {
-    "version": "2.2.0",
+    "version": "0.5.0",
     "commit": "c71c8d307bf159ce35bae3ec840d5a2780646bae"
   },
   {
-    "version": "2.3.0",
+    "version": "0.6.0",
     "commit": "d6dc67b00ba2098e9a5efa751a086537b46f1f6c"
   },
   {
-    "version": "2.3.1",
+    "version": "0.6.1",
     "commit": "99361038e296b2b89340672d063b4a76e1d9f3be"
   }
 ]

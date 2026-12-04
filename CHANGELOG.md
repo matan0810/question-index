@@ -4,12 +4,12 @@ All changes a user or the owner would notice are recorded here. The format follo
 [Keep a Changelog](https://keepachangelog.com/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-Versions up to 2.3.1 were numbered in December 2026, after the fact, from the git history
+Versions up to 0.6.1 were numbered in December 2026, after the fact, from the git history
 (each at the commit it describes); nothing was tagged at the time.
 
 ## [Unreleased]
 
-## [2.4.0] - 2026-12-03
+## [1.0.0] - 2026-12-04
 
 ### Added
 
@@ -44,13 +44,13 @@ Versions up to 2.3.1 were numbered in December 2026, after the fact, from the gi
 - Everything saved on the device (progress, labels, the year range) is checked when read back;
   a corrupted value falls back to the default instead of breaking the page.
 
-## [2.3.1] - 2026-08-21
+## [0.6.1] - 2026-08-21
 
 ### Added
 
 - Discrete Mathematics: the exam bank is complete with the 2020–2025 sessions (49 exams).
 
-## [2.3.0] - 2026-06-27
+## [0.6.0] - 2026-06-27
 
 ### Added
 
@@ -58,7 +58,7 @@ Versions up to 2.3.1 were numbered in December 2026, after the fact, from the gi
 - A year range and a lecturer at the top of a course, applied to every tab and remembered
   on the device.
 
-## [2.2.0] - 2026-06-24
+## [0.5.0] - 2026-06-24
 
 ### Added
 
@@ -72,7 +72,7 @@ Versions up to 2.3.1 were numbered in December 2026, after the fact, from the gi
 - Resetting the progress asks for confirmation first.
 - Algebra 2: more exams (48).
 
-## [2.1.0] - 2026-05-04
+## [0.4.0] - 2026-05-04
 
 ### Added
 
@@ -82,7 +82,7 @@ Versions up to 2.3.1 were numbered in December 2026, after the fact, from the gi
 - A layout for phones.
 - Algebra 2: question types and more exams.
 
-## [2.0.0] - 2026-04-26
+## [0.3.0] - 2026-04-26
 
 ### Added
 
@@ -92,7 +92,7 @@ Versions up to 2.3.1 were numbered in December 2026, after the fact, from the gi
 
 - Addresses of the form `#/course/<id>` replace the single course's: old links no longer work.
 
-## [1.1.0] - 2026-04-26
+## [0.2.0] - 2026-04-26
 
 ### Added
 
@@ -100,7 +100,7 @@ Versions up to 2.3.1 were numbered in December 2026, after the fact, from the gi
 - Topics that left the syllabus are marked and can be left out.
 - Insights: topics that are overdue, recurring traps, and a click on a topic opens its search.
 
-## [1.0.0] - 2026-04-24
+## [0.1.0] - 2026-04-24
 
 The first published version: Calculus 2 with 17 exams, in five tabs (overview, heat map, exams,
 search, insights).
