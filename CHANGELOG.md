@@ -9,6 +9,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- A new mark: the letter מ in the headings' typeface, on the accent colour. It is the tab's icon, the
+  home-screen icon and the link card's mark; the old one turned muddy on black.
+
 ### Added
 
 - Questions that keep coming back: Insights lists the questions asked again and again across
