@@ -125,8 +125,8 @@ async function main() {
   );
   await page.locator('.result-card .family-link').first().waitFor();
   await page.locator('.family-banner-clear').click();
-  await page.waitForFunction(() => !/[?&]family=/.test(location.hash));
-  assert.equal(await page.locator('.family-banner').count(), 0, 'clearing removes the banner');
+  await page.locator('.family-banner').waitFor({ state: 'detached' });
+  assert.doesNotMatch(page.url(), /[?&]family=/, 'clearing drops the family from the address');
   await page.goto(`${url}#/course/discrete?tab=search&family=no-such-family`);
   await page.locator('.result-card').first().waitFor();
   assert.equal(await page.locator('.family-banner').count(), 0, 'an unknown family is ignored');
