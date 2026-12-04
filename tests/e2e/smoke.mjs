@@ -17,6 +17,8 @@ const { version, homepage } = await readJson('../../package.json');
 const brand = await readJson('../../brand.json');
 
 const COURSES = ['infi2', 'algebra2', 'discrete'];
+// What every tab shows first: a card, or the note that there is nothing to show.
+const TAB_CONTENT = '.ui-card, .insight-card, .empty-state';
 const TABS = [
   ['overview', 'סקירה'],
   ['exams', 'מבחנים'],
@@ -92,7 +94,7 @@ async function main() {
     for (const [id, label] of TABS) {
       await tab(page, label).click();
       await page.waitForFunction((t) => location.hash.includes(`tab=${t}`) || t === 'overview', id);
-      await page.locator('.ui-card, .empty-state').first().waitFor();
+      await page.locator(TAB_CONTENT).first().waitFor();
     }
     step(`${course}: every tab opens`);
   }
@@ -110,9 +112,14 @@ async function main() {
   step('overview → search: a topic opens its questions');
 
   await page.goto(`${url}#/course/discrete?tab=insights`);
-  await page.locator('.recurring-row').first().click();
+  // The first family stands open; folding and opening it again works the same.
+  const firstFamily = page.locator('.recurring-row').first();
   const openAll = page.locator('.recurring-open');
-  const promised = Number(/\((\d+)\)/.exec(await openAll.innerText())?.[1]);
+  await openAll.waitFor();
+  await firstFamily.click();
+  await openAll.waitFor({ state: 'detached' });
+  await firstFamily.click();
+  const promised = Number(/(\d+)/.exec(await openAll.innerText())?.[1]);
   await openAll.click();
   await page.waitForFunction(() => /[?&]family=/.test(location.hash));
   await page.locator('.family-banner').waitFor();
@@ -131,6 +138,14 @@ async function main() {
   await page.locator('.result-card').first().waitFor();
   assert.equal(await page.locator('.family-banner').count(), 0, 'an unknown family is ignored');
   step('recurring questions: a family opens its questions, the address keeps it, clear undoes it');
+
+  await page.goto(`${url}#/course/discrete?tab=insights`);
+  await page.getByRole('button', { name: 'שינוי' }).click();
+  await page.waitForFunction(() => document.activeElement?.id === 'course-filters');
+  await page.locator('.top-topic').first().click();
+  await page.waitForFunction(() => /tab=search.*topic=|topic=.*tab=search/.test(location.hash));
+  await page.locator('.result-card').first().waitFor();
+  step('insights: "change" leads to the filters, a top topic opens its questions');
 
   // The student's progress is the most valuable thing the site keeps: it must survive a reload.
   await page.goto(`${url}#/course/discrete?tab=search&topic=pigeonhole`);
@@ -202,7 +217,7 @@ async function main() {
   for (const [id, label] of TABS) {
     await phone.goto(`${url}#/course/discrete?tab=${id}`);
     await phone.getByRole('heading', { level: 1 }).waitFor();
-    await phone.locator('.ui-card, .empty-state').first().waitFor();
+    await phone.locator(TAB_CONTENT).first().waitFor();
     if (id !== 'heatmap') await noOverflow(phone, `phone ${label}`);
   }
   const tabsTop = await phone.getByRole('tablist').evaluate((el) => el.getBoundingClientRect().top);

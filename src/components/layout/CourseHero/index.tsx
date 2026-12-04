@@ -1,6 +1,7 @@
 import type { Course, Exam } from '../../../courses/types';
 import { STRINGS } from '../../../strings';
 import Icon from '../../ui/Icon';
+import { FILTERS_ID } from '../ids';
 import HeroStats from './HeroStats';
 import LecturerFilter from './LecturerFilter';
 import StudyProgress from './StudyProgress';
@@ -41,7 +42,13 @@ export default function CourseHero({ course, exams, filters, progress }: Props) 
         </div>
         <HeroStats exams={exams} />
       </div>
-      <div className="course-hero-filters" role="group" aria-label={STRINGS.filtersLabel}>
+      <div
+        id={FILTERS_ID}
+        className="course-hero-filters"
+        tabIndex={-1}
+        role="group"
+        aria-label={STRINGS.filtersLabel}
+      >
         <YearRangeFilter
           years={filters.years}
           from={filters.activeYearFrom}

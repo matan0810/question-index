@@ -1,90 +1,88 @@
-import { Fragment, useMemo, useState, type CSSProperties } from 'react';
-import CardTitle from '../../components/ui/CardTitle';
+import { useId, useMemo, useState } from 'react';
+import Icon from '../../components/ui/Icon';
 import MathText from '../../components/question/MathText';
 import type { Exam, Trap } from '../../courses/types';
-import { STRINGS } from '../../strings';
+import { STRINGS, recurringOpenAll, recurringShowAll, recurringSub } from '../../strings';
 import { orderFamilies } from '../../utils/families';
-import { CARD_TOP_N } from './constants';
-import InsightRow from './InsightRow';
+import InsightCard from './InsightCard';
 import YearStrip from './YearStrip';
+
+const SHOWN = 5;
 
 interface Props {
   traps: readonly Trap[];
   exams: readonly Exam[];
-  accent: string;
   onOpenFamily: (id: string) => void;
 }
 
-// The families of recurring questions, the most frequent first; a row folds open to the
-// method and a link to all the family's questions.
-export default function RecurringCard({ traps, exams, accent, onOpenFamily }: Props) {
+// The families of recurring questions, the most frequent first; the first is open, and a
+// row opens to the method and a link to all the family's questions.
+export default function RecurringCard({ traps, exams, onOpenFamily }: Props) {
   const families = useMemo(() => orderFamilies(traps, exams), [traps, exams]);
-  // One square per year of the exams in view, so every strip has the same scale.
   const span = useMemo(() => {
     const years = exams.map((e) => e.year);
     return years.length ? ([Math.min(...years), Math.max(...years)] as const) : null;
   }, [exams]);
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null | undefined>(undefined);
   const [showAll, setShowAll] = useState(false);
-  if (!families.length) return null;
-  const shown = showAll ? families : families.slice(0, CARD_TOP_N);
+  const baseId = useId();
+  if (!families.length || !span) return null;
+  // Until the student folds or opens a row, the first family stands open as an example.
+  const openId = open === undefined ? families[0]?.trap.id : open;
+  const shown = showAll ? families : families.slice(0, SHOWN);
 
   return (
-    <div className="ui-card">
-      <CardTitle emoji="↻" title={STRINGS.recurringTitle} sub={STRINGS.recurringSub} />
-      {shown.map(({ trap, examCount, questionCount, years }) => {
-        const isOpen = open === trap.id;
-        return (
-          <Fragment key={trap.id}>
-            <InsightRow
-              onClick={() => setOpen(isOpen ? null : trap.id)}
-              hoverBg={`color-mix(in srgb, ${accent} 6%, transparent)`}
-              expanded={isOpen}
-            >
-              <span
+    <InsightCard
+      icon="repeat"
+      tone="var(--recurring)"
+      title={STRINGS.recurringTitle}
+      sub={recurringSub(span[0])}
+    >
+      <ul className="recurring-list">
+        {shown.map(({ trap, examCount, questionCount, years }) => {
+          const isOpen = openId === trap.id;
+          const detailId = `${baseId}-${trap.id}`;
+          return (
+            <li key={trap.id} className={isOpen ? 'recurring is-open' : 'recurring'}>
+              <button
+                type="button"
                 className="recurring-row"
-                style={{ '--recurring-accent': accent } as CSSProperties}
+                aria-expanded={isOpen}
+                aria-controls={detailId}
+                onClick={() => setOpen(isOpen ? null : trap.id)}
               >
-                <span className="recurring-count">
-                  {questionCount ? examCount : '!'}
-                  <small>{questionCount ? STRINGS.recurringExams : STRINGS.recurringPitfall}</small>
+                <b className="recurring-count">{questionCount ? examCount : '!'}</b>
+                <span className="recurring-name">
+                  {!questionCount && <small>{STRINGS.recurringPitfall} · </small>}
+                  <MathText>{trap.t}</MathText>
                 </span>
-                <span className="recurring-main">
-                  <span className="topic-title">
-                    <MathText>{trap.t}</MathText>
-                  </span>
-                  {questionCount > 0 && span && <YearStrip span={span} years={years} />}
-                </span>
-                <span className="recurring-chevron" aria-hidden="true">
-                  {isOpen ? '▲' : '▼'}
-                </span>
-              </span>
-            </InsightRow>
-            {isOpen && (
-              <div className="recurring-detail">
-                <MathText>{trap.n}</MathText>
-                {questionCount > 0 && (
-                  <button
-                    type="button"
-                    className="recurring-open"
-                    style={{ color: accent, borderColor: accent }}
-                    onClick={() => onOpenFamily(trap.id)}
-                  >
-                    {STRINGS.recurringOpenAll} ({questionCount}) ←
-                  </button>
-                )}
-              </div>
-            )}
-          </Fragment>
-        );
-      })}
-      {families.length > CARD_TOP_N && (
+                {questionCount > 0 ? <YearStrip span={span} years={years} /> : <span />}
+                <Icon name="chevronDown" size={16} className="recurring-chevron" />
+              </button>
+              {isOpen && (
+                <div className="recurring-detail" id={detailId}>
+                  <MathText>{trap.n}</MathText>
+                  {questionCount > 0 && (
+                    <button
+                      type="button"
+                      className="recurring-open"
+                      onClick={() => onOpenFamily(trap.id)}
+                    >
+                      {recurringOpenAll(questionCount)}
+                      <Icon name="chevronEnd" size={14} />
+                    </button>
+                  )}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {families.length > SHOWN && (
         <button type="button" className="recurring-more" onClick={() => setShowAll(!showAll)}>
-          {showAll
-            ? STRINGS.recurringShowFewer
-            : `${STRINGS.recurringShowAll} (${families.length})`}
+          {showAll ? STRINGS.recurringShowFewer : recurringShowAll(families.length)}
         </button>
       )}
-    </div>
+    </InsightCard>
   );
 }

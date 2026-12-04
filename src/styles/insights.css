@@ -1,0 +1,513 @@
+/* ============================================================
+   INSIGHTS: one idea per card. Rules and numbers: DESIGN.md, "Insights".
+   ============================================================ */
+
+.insights {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.insight-base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 0 6px;
+  font-size: 13px;
+  color: var(--subdued);
+}
+.insight-base b {
+  color: var(--text);
+}
+.insight-base .text-button {
+  color: var(--course);
+}
+
+/* ---------- A card ---------- */
+.insight-card {
+  min-inline-size: 0;
+  padding: 24px 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+}
+.insight-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.insight-head h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--dark);
+}
+.insight-head p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--subdued);
+}
+.insight-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 12px;
+  color: var(--c, var(--course));
+  background: color-mix(in oklab, var(--c, var(--course)) 12%, var(--card-bg));
+}
+:root[data-dark] .insight-icon {
+  color: color-mix(in oklab, var(--c, var(--course)) 55%, #fff);
+  background: color-mix(in oklab, var(--c, var(--course)) 22%, var(--card-bg));
+}
+.insight-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ---------- Study standing (study mode only) ---------- */
+.study-standing {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 18px 24px;
+  border: 1px solid var(--done-border);
+  border-radius: var(--radius-card);
+  background: color-mix(in oklab, var(--done-bg) 55%, var(--card-bg));
+}
+.study-standing-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  font-size: 14px;
+  color: var(--text);
+  --c: var(--done-text);
+}
+.study-standing-main b {
+  font-size: 16px;
+  color: var(--done-text);
+}
+.study-standing-bar {
+  display: block;
+  inline-size: 220px;
+  block-size: 6px;
+  margin-top: 6px;
+  border-radius: 99px;
+  background: var(--well);
+  overflow: hidden;
+}
+.study-standing-bar i {
+  display: block;
+  block-size: 100%;
+  border-radius: 99px;
+  background: var(--done-text);
+}
+.study-standing-next {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-inline-start: 24px;
+  border-inline-start: 1px solid var(--done-border);
+  font-size: 14px;
+  color: var(--text);
+}
+.study-standing-next small {
+  font-size: 12px;
+  color: var(--subdued);
+}
+.study-standing-next b {
+  font-size: 15px;
+}
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--done-text);
+  color: var(--card-bg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- What matters most ---------- */
+.top-topics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  gap: 8px 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.top-topic,
+.change-row,
+.recurring-row {
+  inline-size: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.top-topic {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: 6px 12px;
+  padding: 6px 0;
+}
+.top-topic-name {
+  font-size: 15px;
+  font-weight: 800;
+}
+.top-topic-points {
+  font-size: 12px;
+  color: var(--muted);
+}
+.top-topic > b {
+  min-inline-size: 22px;
+  font-size: 16px;
+  color: var(--dark);
+  text-align: end;
+}
+.top-topic-bar {
+  grid-column: 1 / -1;
+  block-size: 5px;
+  border-radius: 99px;
+  background: var(--well);
+  overflow: hidden;
+}
+.top-topic-bar i {
+  display: block;
+  block-size: 100%;
+  border-radius: 99px;
+  background: var(--c);
+  opacity: 0.75;
+}
+.top-topic:hover .top-topic-name,
+.change-row:hover .ink-c {
+  text-decoration: underline;
+}
+
+/* ---------- Recurring questions ---------- */
+.recurring-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.recurring {
+  border-top: 1px solid var(--row-divider);
+}
+.recurring-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 190px 18px;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 0;
+}
+.recurring-count {
+  font-size: 18px;
+  color: var(--recurring);
+  text-align: center;
+}
+.recurring-name {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--dark);
+}
+.recurring-name small {
+  font-weight: 700;
+  color: var(--hard);
+}
+.recurring-chevron {
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+.recurring.is-open .recurring-chevron {
+  transform: rotate(180deg);
+}
+.year-strip {
+  display: flex;
+  gap: 3px;
+}
+.year-strip i {
+  flex: 1;
+  block-size: 7px;
+  border-radius: 2px;
+  background: var(--well);
+}
+.year-strip i.on {
+  background: var(--recurring);
+  opacity: 0.75;
+}
+.recurring-detail {
+  margin: 0 54px 14px 34px;
+  padding: 14px 18px;
+  border-radius: var(--radius-control);
+  background: var(--well);
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text);
+}
+.recurring-open {
+  display: flex;
+  inline-size: fit-content;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--recurring);
+  cursor: pointer;
+}
+.recurring-more {
+  display: block;
+  inline-size: 100%;
+  margin-top: 14px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* ---------- How they ask ---------- */
+.ask-row {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  font-size: 13px;
+  color: var(--dark);
+}
+.ask-bar {
+  display: flex;
+  block-size: 30px;
+  border-radius: 8px;
+  overflow: hidden;
+  gap: 2px;
+}
+.ask-bar i {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--series-ink);
+  background: var(--c);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ask-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--subdued);
+}
+.ask-legend li::before {
+  content: '';
+  display: inline-block;
+  inline-size: 9px;
+  block-size: 9px;
+  margin-inline-end: 5px;
+  border-radius: 3px;
+  background: var(--c);
+}
+
+/* ---------- How much to learn ---------- */
+.coverage {
+  margin: 0;
+}
+.coverage svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+.coverage-area {
+  fill: color-mix(in oklab, var(--done-text) 10%, transparent);
+}
+.coverage-line {
+  fill: none;
+  stroke: var(--done-text);
+  stroke-width: 2.2;
+}
+.coverage-mark {
+  stroke: var(--done-text);
+  stroke-dasharray: 3 3;
+}
+.coverage-dot {
+  fill: var(--done-text);
+}
+.coverage-value {
+  font-size: 12px;
+  font-weight: 800;
+  fill: var(--done-text);
+}
+.coverage-tick {
+  font-size: 11px;
+  fill: var(--muted);
+}
+.coverage figcaption {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- What changed ---------- */
+.changes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.changes-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--subdued);
+}
+.changes-head.is-up {
+  color: var(--done-text);
+}
+.changes-head.is-down {
+  color: var(--hard);
+}
+.changes-head small {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--muted);
+}
+.changes-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.change-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--row-divider);
+  font-size: 14px;
+  font-weight: 700;
+}
+.change-values {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text);
+  white-space: nowrap;
+}
+.change-values b {
+  font-size: 14px;
+  color: var(--dark);
+}
+.change-values span {
+  margin-inline-start: 4px;
+  color: var(--muted);
+}
+.changes-none {
+  font-size: 13px;
+  color: var(--muted);
+}
+.changes > div > .changes-head:not(:first-child) {
+  margin-top: 22px;
+}
+.rare-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rare-chips button {
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 600px) {
+  .insight-card {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+  .insight-pair,
+  .changes,
+  .top-topics {
+    grid-template-columns: 1fr;
+  }
+  .top-topics {
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+  .changes {
+    gap: 20px;
+  }
+  .study-standing {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .study-standing-bar {
+    inline-size: 100%;
+  }
+  .study-standing-next {
+    padding: 0;
+    border: 0;
+  }
+  .pill-button {
+    justify-content: center;
+  }
+  .recurring-row {
+    grid-template-columns: 30px minmax(0, 1fr) 16px;
+    gap: 6px 10px;
+  }
+  .recurring-row .year-strip {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .recurring-detail {
+    margin: 0 0 14px;
+  }
+  .change-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .change-values {
+    white-space: normal;
+  }
+}

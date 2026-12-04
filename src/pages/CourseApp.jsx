@@ -26,6 +26,7 @@ export default function CourseApp() {
     TRAPS,
     EXAM_FORMAT,
     TOPIC_HE,
+    QUESTION_TYPES,
     COLORS,
     isExcluded,
     EXAMS,
@@ -170,15 +171,16 @@ export default function CourseApp() {
         )}
         {activeTab === 'insights' && (
           <Insights
-            stats={stats}
-            setSearchTopic={goToTopic}
             exams={displayExams}
             topicHe={TOPIC_HE}
-            excludedTopics={EXCLUDED_TOPICS}
+            chapters={CHAPTERS}
+            questionTypes={QUESTION_TYPES}
+            isExcluded={isExcluded}
             traps={TRAPS}
+            activeLecturer={activeLecturer}
+            goToTopic={goToTopic}
             goToFamily={goToFamily}
-            trendFromYear={TREND_FROM_YEAR}
-            colorsUI={colorsUI}
+            study={studyMode ? { isDone, hasLabel } : null}
           />
         )}
 

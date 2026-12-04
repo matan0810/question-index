@@ -76,11 +76,29 @@ unless asked for.
 
 ### Insights
 
-- Top topics: the 7 most frequent.
-- Overdue: topics asked at least 3 times that have not appeared for 3 years or more.
-- Rare: topics asked 3 times or fewer.
-- Trend: what rose and fell since `TREND_FROM_YEAR`.
-- Questions that keep coming back: see below.
+One idea per card, all counted over the exams in view (the header's filters apply), and a
+line on top that says so, with "שינוי" leading to the filters. The numbers come from
+`src/utils/insights.ts`; topics that left the syllabus are skipped.
+
+- **Recent and earlier.** Recent is the last 3 years in view, earlier the years before. With
+  fewer than 4 exams on either side nothing is compared, and the cards that compare are
+  hidden.
+- **A topic's share** is the fraction of exams it appears in. It **rose** when its recent share
+  is at least .25 above its earlier one, and **fell** when at least .3 below.
+- **Points per topic.** A subpart with its own topic gives its points to that topic; the rest
+  of the question's points go to the question's topic. Per exam: the total over the number of
+  exams in view.
+- **Study standing** (study mode only): how many of the 8 top topics have at least one question
+  in view marked done; next up is the first top topic neither practised nor marked hard.
+- **What matters most:** the 8 topics in the most exams (ties by points), each in its
+  chapter's colour, with its points per exam and a bar of its share of exams.
+- **Recurring questions:** the 5 most frequent families, the first open; see below.
+- **How they ask:** the mix of the 5 main question types and "other", recent against earlier;
+  the line under the title names the type whose share moved the most.
+- **How much to learn:** the share of all points covered by the k most valuable topics,
+  marked at 10 and 20. Hidden below 12 topics with points.
+- **What changed:** up to 6 rising and 6 falling topics, each "N of recent against M of
+  earlier", and up to 6 rare topics (in 1 or 2 exams).
 
 ### Questions that keep coming back
 
@@ -93,8 +111,10 @@ every key is a real question, listed once.
 - Families are chosen by hand. `node scripts/families.ts <course> [threshold]` only suggests
   candidates: questions whose summaries look alike (character trigrams) within a shared topic.
 - Insights lists the families by the number of exams in view (the header's filters apply),
-  then the pitfalls. A row shows the count of exams and a strip with a square for each year of
-  the exams in view, filled in the years the family appeared. It opens to the method and a button to all the family's questions.
+  then the pitfalls; 5 at first, all on request. A row shows the count of exams and a strip
+  with a mark for each year of the exams in view, the first on the start side, filled in the
+  years the family appeared. It opens to the method and a button to all the family's
+  questions; the first row stands open until the student opens or folds one.
 - Every question of a family carries "חוזרת ב-N מבחנים"; a question in two families shows the
   one that reached more exams.
 - `?family=<id>` filters Search to the family, with its method above the results. An unknown id

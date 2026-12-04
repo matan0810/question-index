@@ -19,6 +19,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   is now "שאלות"; old links with `tab=search` still open it.
 - A calmer night mode: a deeper page, lifted cards, and the course colour as a soft tint rather
   than a bright fill.
+- Insights, rebuilt calmer, one idea per card: what matters most (exams and points per exam),
+  the questions that keep coming back, how questions are asked now against before, how much of
+  the exam the top topics cover, and what rose or fell lately, with the rare topics. In study
+  mode, how many of the top topics you practised and what is next.
 
 - The mark's paper has rounded corners, so the tab's icon is no longer a hard square. The
   home-screen icons are drawn on the paper colour, so the phone rounds them without dark corners.
