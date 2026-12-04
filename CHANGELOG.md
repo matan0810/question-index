@@ -11,6 +11,15 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
+- A new look for the course page: a top bar with the course switcher, study mode as a switch
+  and a sun or moon for the theme; a course header with its numbers and the year and lecturer
+  filters; the latest exam's format as one bar of points per chapter. Rounded cards, and one set
+  of drawn icons in place of emoji.
+- The tabs are in the order you study: overview, exams, questions, heat map, insights. "חיפוש"
+  is now "שאלות"; old links with `tab=search` still open it.
+- A calmer night mode: a deeper page, lifted cards, and the course colour as a soft tint rather
+  than a bright fill.
+
 - The mark's paper has rounded corners, so the tab's icon is no longer a hard square. The
   home-screen icons are drawn on the paper colour, so the phone rounds them without dark corners.
 

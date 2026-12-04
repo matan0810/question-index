@@ -19,8 +19,9 @@ import '@fontsource/frank-ruhl-libre/hebrew-900.css';
 import '@fontsource/frank-ruhl-libre/latin-900.css';
 import 'katex/dist/katex.min.css';
 import './styles/global.css';
+import './styles/shell.css';
 import App from './App.jsx';
-import { ThemeProvider } from './context/ThemeContext.jsx';
+import { ThemeProvider } from './context/ThemeContext.tsx';
 import { registerServiceWorker } from './security/scriptUrl';
 
 createRoot(document.getElementById('root')).render(

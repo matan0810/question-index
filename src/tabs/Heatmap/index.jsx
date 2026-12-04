@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { COLORS_UI, blendHex, darkenHex, primaryColor } from '../../styles';
 import { CardTitle } from '../../components';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../context/theme';
 import { makeTopicOrder } from '../../utils';
 import Trends from '../Trends';
 import HeatmapTable from './HeatmapTable';

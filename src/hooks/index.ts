@@ -10,3 +10,4 @@ export { useSearchFilters } from './useSearchFilters';
 export { useGlobalFilters } from './useGlobalFilters';
 export { useExamFormat } from './useExamFormat';
 export { useFamilyIndex } from './useFamilyIndex';
+export { useMediaQuery, PHONE_QUERY } from './useMediaQuery';

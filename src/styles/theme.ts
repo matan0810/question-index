@@ -36,8 +36,8 @@ export const primaryColor = (colorsUI?: { primary?: string }): string =>
 export const card: CSSProperties = {
   background: 'var(--card-bg)',
   border: `1px solid ${COLORS_UI.border}`,
+  borderRadius: 'var(--radius-card)',
   padding: 20,
-  boxShadow: `2px 2px 0 ${COLORS_UI.dark}`,
   marginBottom: 16,
 };
 

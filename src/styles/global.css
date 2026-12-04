@@ -13,36 +13,63 @@
   --chip-theorem: #0f6b63;
   --chip-ts: #d4a017;
   --chip-calc: #7a5aab;
+  --hard: #a0461b;
+  --later: #b7871f;
+  --recurring: #7a4fa0;
 
-  --bg: #f4f1ea;
+  /* Surfaces: the page, a card on it, and a well inside a card (bars, insets). */
+  --bg: #faf7f2;
   --card-bg: #ffffff;
-  --border: #d4cfbf;
-  --dark: #1a1a1a;
-  --text: #4a4740;
-  --muted: #9b9890;
-  --subdued: #6d6a5e;
-  --bar-bg: #ece7dc;
-  --row-divider: #ede9e0;
-  --hover-bg: #fef4ee;
-  --done-bg: #f6fdf4;
-  --done-border: #b2d8b2;
-  --done-text: #3a7a3a;
+  --well: #f3eee6;
+  --border: #ece5da;
+  --dark: #222222;
+  --text: #4a3f35;
+  --muted: #a09486;
+  --subdued: #8a7d70;
+  --bar-bg: #f3eee6;
+  --row-divider: #f3eee6;
+  --hover-bg: #faf6ef;
+  --done-bg: #e8f2ec;
+  --done-border: #cfe6d7;
+  --done-text: #1f5a38;
+  --hard-bg: #fbeee6;
+  --hard-border: #f3d6c4;
+
+  --radius-card: 24px;
+  --radius-control: 14px;
+  --page-pad: 64px;
+  --gap: 18px;
 }
 
 :root[data-dark] {
-  --bg: #1a1816;
-  --card-bg: #232019;
-  --border: #3d3830;
-  --dark: #ddd9d1;
-  --text: #b5b1a9;
-  --muted: #6b6762;
-  --subdued: #8a8680;
-  --bar-bg: #26231e;
-  --row-divider: #2d2a24;
-  --hover-bg: #2b2218;
-  --done-bg: #1b2b1b;
-  --done-border: #3a6a3a;
-  --done-text: #5ab05a;
+  --hard: #e0906a;
+  --later: #dcb45e;
+  --recurring: #b99ad6;
+
+  --bg: #13110f;
+  --card-bg: #221f1b;
+  --well: #2f2b26;
+  --border: #38332c;
+  --dark: #ece7de;
+  --text: #cbc4b8;
+  --muted: #8d857a;
+  --subdued: #a69e92;
+  --bar-bg: #2f2b26;
+  --row-divider: #2c2823;
+  --hover-bg: #2a2620;
+  --done-bg: #1d3427;
+  --done-border: #2f5c42;
+  --done-text: #9fdcb6;
+  --hard-bg: #3a2419;
+  --hard-border: #5c3523;
+}
+
+/* A course or chapter colour carried as --c: as text it is lightened in the dark theme. */
+.ink-c {
+  color: var(--c);
+}
+:root[data-dark] .ink-c {
+  color: color-mix(in oklab, var(--c) 55%, #fff);
 }
 
 /* ============================================================
@@ -160,9 +187,10 @@ textarea {
 .course-page {
   min-height: 100vh;
   direction: rtl;
-  padding: 20px;
-  max-width: 100vw;
-  overflow-x: hidden;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--page-pad) 20px;
+  overflow-x: clip;
 }
 
 .page-hero {
@@ -240,8 +268,8 @@ textarea {
 .ui-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  padding: 20px;
-  box-shadow: 2px 2px 0 var(--dark);
+  border-radius: var(--radius-card);
+  padding: 22px 24px;
   margin-bottom: 16px;
 }
 
@@ -300,14 +328,6 @@ textarea {
 /* ============================================================
    TAB BAR
    ============================================================ */
-.tab-bar {
-  display: flex;
-  gap: 2px;
-  border-bottom: 2px solid var(--dark);
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-}
-
 /* ============================================================
    AUTO-FIT GRIDS
    ============================================================ */

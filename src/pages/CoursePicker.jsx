@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { COURSE_LIST } from '../courses/index';
 import { COLORS_UI, FONTS, card } from '../styles';
-import { DarkToggle, Footer } from '../components';
+import { TopBar, Footer } from '../components';
 
 export default function CoursePicker() {
   const navigate = useNavigate();
@@ -13,10 +13,7 @@ export default function CoursePicker() {
 
   return (
     <div className="rtl-page">
-      {/* Dark mode toggle */}
-      <div className="flex-end" style={{ marginBottom: 12 }}>
-        <DarkToggle />
-      </div>
+      <TopBar />
 
       {/* Hero */}
       <div className="page-hero">
@@ -103,7 +100,7 @@ export default function CoursePicker() {
       </div>
 
       {/* Footer — pushed to the bottom of the viewport */}
-      <Footer stickToBottom />
+      <Footer />
     </div>
   );
 }

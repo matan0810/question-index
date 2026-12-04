@@ -1,4 +1,5 @@
 import type { Exam } from '../courses/types';
+import { questionTopics } from './questions';
 
 // Aggregates over a list of exams — for headers, footers, badges and dropdowns.
 
@@ -27,3 +28,7 @@ export const examTotals = (exams: readonly Exam[]) => {
   }
   return { totalQuestions, minYear, maxYear };
 };
+
+// Distinct topics the exams touch, every topic of a question counted (questionTopics).
+export const countTopics = (exams: readonly Exam[]): number =>
+  new Set(exams.flatMap((exam) => exam.questions.flatMap(questionTopics))).size;

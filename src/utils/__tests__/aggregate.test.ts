@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { latestExamYear, examYears, countQuestions, examTotals } from '../aggregate';
-import { exam } from '../../test/fixtures';
+import { latestExamYear, examYears, countQuestions, examTotals, countTopics } from '../aggregate';
+import { exam, question } from '../../test/fixtures';
 
 describe('latestExamYear', () => {
   it('returns the most recent year', () => {
@@ -73,5 +73,19 @@ describe('examTotals', () => {
 
   it('returns zeros for an empty list', () => {
     expect(examTotals([])).toEqual({ totalQuestions: 0, minYear: 0, maxYear: 0 });
+  });
+});
+
+describe('countTopics', () => {
+  it('counts each topic once, including secondary topics and subparts', () => {
+    const exams = [
+      exam({ questions: [question({ topic: 'a', topics: ['b'] }), question({ topic: 'a' })] }),
+      exam({ questions: [question({ topic: 'c', subparts: [{ id: 'א', topic: 'b' }] })] }),
+    ];
+    expect(countTopics(exams)).toBe(3);
+  });
+
+  it('is zero for no exams', () => {
+    expect(countTopics([])).toBe(0);
   });
 });

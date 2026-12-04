@@ -12,7 +12,7 @@ import {
   useFamilyIndex,
 } from '../hooks';
 import { FamiliesContext } from '../context/families';
-import { Header, FormatBanner, TabBar, Footer, ScrollProgress } from '../components';
+import { TopBar, CourseHero, ExamFormat, TabBar, Footer, ScrollProgress } from '../components';
 import { Overview, Heatmap, ExamsTab, SearchTab, Insights } from '../tabs';
 import { useCourse } from '../context/CourseContext';
 import { examTotals } from '../utils';
@@ -72,10 +72,7 @@ export default function CourseApp() {
   const families = useFamilyIndex(TRAPS, displayExams, goToFamily);
   const { globalLatestYear, derivedExamFormat } = useExamFormat(EXAMS, EXAM_FORMAT);
 
-  const { totalQuestions, minYear, maxYear } = useMemo(
-    () => examTotals(displayExams),
-    [displayExams],
-  );
+  const { totalQuestions } = useMemo(() => examTotals(displayExams), [displayExams]);
 
   useEffect(() => {
     document.title = `מדד שאלות - ${COURSE.name} · ${COURSE.number}`;
@@ -86,29 +83,30 @@ export default function CourseApp() {
 
   return (
     <FamiliesContext.Provider value={families}>
-      <div className="course-page">
+      <div className="course-page" style={{ '--course': colorsUI.primary }}>
         <ScrollProgress color={colorsUI.primary} />
-        <Header
+        <TopBar course={COURSE} studyMode={studyMode} toggleStudyMode={toggleStudyMode} />
+        <CourseHero
           course={COURSE}
           exams={displayExams}
-          colorsUI={colorsUI}
-          doneCount={doneCount}
-          labelCount={labelCount}
-          totalQuestions={totalQuestions}
-          resetProgress={resetAll}
-          studyMode={studyMode}
-          toggleStudyMode={toggleStudyMode}
-          activeLecturer={activeLecturer}
-          setActiveLecturer={setActiveLecturer}
-          lecturers={lecturers}
-          activeYearFrom={activeYearFrom}
-          setActiveYearFrom={setActiveYearFrom}
-          activeYearTo={activeYearTo}
-          setActiveYearTo={setActiveYearTo}
-          clearYearFilter={clearYearFilter}
-          years={years}
+          filters={{
+            years,
+            activeYearFrom,
+            activeYearTo,
+            setActiveYearFrom,
+            setActiveYearTo,
+            clearYearFilter,
+            lecturers,
+            activeLecturer,
+            setActiveLecturer,
+          }}
+          progress={
+            studyMode
+              ? { done: doneCount, labels: labelCount, total: totalQuestions, reset: resetAll }
+              : null
+          }
         />
-        <FormatBanner chapters={CHAPTERS} examFormat={derivedExamFormat} colorsUI={colorsUI} />
+        <ExamFormat chapters={CHAPTERS} format={derivedExamFormat} />
         <TabBar tab={activeTab} setTab={setActiveTab} />
 
         {activeTab === 'overview' && (
@@ -184,14 +182,7 @@ export default function CourseApp() {
           />
         )}
 
-        <Footer
-          stats={{
-            exams: displayExams.length,
-            questions: totalQuestions,
-            minYear,
-            maxYear,
-          }}
-        />
+        <Footer />
       </div>
     </FamiliesContext.Provider>
   );

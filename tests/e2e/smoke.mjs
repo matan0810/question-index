@@ -19,9 +19,9 @@ const brand = await readJson('../../brand.json');
 const COURSES = ['infi2', 'algebra2', 'discrete'];
 const TABS = [
   ['overview', 'סקירה'],
-  ['heatmap', 'מפת חום'],
   ['exams', 'מבחנים'],
-  ['search', 'חיפוש'],
+  ['search', 'שאלות'],
+  ['heatmap', 'מפת חום'],
   ['insights', 'תובנות'],
 ];
 
@@ -135,12 +135,13 @@ async function main() {
   // The student's progress is the most valuable thing the site keeps: it must survive a reload.
   await page.goto(`${url}#/course/discrete?tab=search&topic=pigeonhole`);
   await page.locator('.result-card').first().waitFor();
-  await page.getByTitle('הפעל מצב למידה לסימון שאלות').click();
+  const studySwitch = page.getByRole('switch', { name: 'מצב למידה' });
+  await studySwitch.click();
   const mark = page.locator('.result-card').first().locator('button[title$="← לחץ"]');
   await mark.click();
   await page.locator('.result-card').first().locator('button[title="בוצע ← לחץ"]').waitFor();
   await page.reload();
-  await page.getByTitle('כבה מצב למידה').waitFor();
+  await page.locator('[role="switch"][aria-checked="true"]').waitFor();
   await page.goto(`${url}#/course/discrete?tab=search&topic=pigeonhole&progress=done`);
   await page.locator('.result-card').first().waitFor();
   assert.equal(
@@ -148,9 +149,8 @@ async function main() {
     1,
     'the done filter shows the one question',
   );
-  await page.getByTitle('איפוס התקדמות').click();
-  await page.getByTitle('לחץ שוב לאיפוס').click();
-  await page.getByRole('button', { name: 'איפוס הכל' }).click();
+  await page.locator('.study-progress').getByRole('button', { name: 'איפוס' }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'איפוס הכול' }).click();
   await page.waitForFunction(() => !document.querySelector('.result-card'));
   step(
     'progress: a marked question and study mode survive a reload, the filter finds it, reset clears it',
