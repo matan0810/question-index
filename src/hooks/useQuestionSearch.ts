@@ -8,6 +8,7 @@ import { moedLabel, SEMESTER_HE } from '../utils/sessions';
 import {
   FACETS,
   allQuestions,
+  byFacet,
   facetCounts,
   facetValues,
   isProgress,
@@ -42,30 +43,21 @@ export function useQuestionSearch(
     [exams, filters.sortBy, filters.sortDir],
   );
 
-  // Every value each facet can take in view, the most frequent first.
+  // Every value each facet can take in view: years newest first, the rest most frequent first.
   const values = useMemo(() => {
-    const tally = Object.fromEntries(FACETS.map((f) => [f, new Map<string, number>()]));
+    const tally = byFacet(() => new Map<string, number>());
     for (const { exam, question } of all) {
       const v = facetValues(exam, question);
-      for (const f of FACETS) for (const x of v[f]) tally[f]?.set(x, (tally[f]?.get(x) ?? 0) + 1);
+      for (const f of FACETS) for (const x of v[f]) tally[f].set(x, (tally[f].get(x) ?? 0) + 1);
     }
-    const ranked = (f: Facet) => [...(tally[f] ?? [])].sort((a, b) => b[1] - a[1]).map(([x]) => x);
-    return {
-      topic: ranked('topic'),
-      chapter: ranked('chapter'),
-      type: ranked('type'),
-      moed: ranked('moed'),
-      semester: ranked('semester'),
-    };
+    return byFacet((f) =>
+      [...tally[f]]
+        .sort((a, b) => (f === 'year' ? Number(b[0]) - Number(a[0]) : b[1] - a[1]))
+        .map(([x]) => x),
+    );
   }, [all]);
 
-  const chosen: Record<Facet, string[]> = {
-    topic: parseList(filters.facets.topic, new Set(values.topic)),
-    chapter: parseList(filters.facets.chapter, new Set(values.chapter)),
-    type: parseList(filters.facets.type, new Set(values.type)),
-    moed: parseList(filters.facets.moed, new Set(values.moed)),
-    semester: parseList(filters.facets.semester, new Set(values.semester)),
-  };
+  const chosen = byFacet((f) => parseList(filters.facets[f], new Set(values[f])));
   const query: QuestionQuery = {
     text: filters.query,
     facets: chosen,
@@ -99,7 +91,8 @@ export function useQuestionSearch(
     if (facet === 'chapter') return chapters.find((c) => c.key === v)?.label ?? v;
     if (facet === 'type') return questionTypes[v]?.label ?? v;
     if (facet === 'moed') return moedLabel(v);
-    return SEMESTER_HE[v] ?? v;
+    if (facet === 'semester') return SEMESTER_HE[v] ?? v;
+    return v;
   };
 
   return {

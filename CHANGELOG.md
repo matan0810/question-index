@@ -28,7 +28,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   (done, hard, later) and your progress per exam. On a phone, the list opens each exam as a
   page of its own.
 - Questions: filters beside the results, each value with how many questions it would show, and
-  several values of a filter at once (two topics, two types). Each question links to its exam.
+  several values of a filter at once (two topics, two types). Years and lecturer can be narrowed
+  here for a quick look, inside the range chosen at the top of the page. Each question links to its exam.
   On a phone the filters open in a sheet from the bottom.
 
 - The mark's paper has rounded corners, so the tab's icon is no longer a hard square. The

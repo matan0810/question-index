@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { useUrlParam } from './useUrlParam';
 import type { Params, SetParams } from './params';
-import { FACETS, type Facet } from '../utils/questionSearch';
+import { FACETS, byFacet, type Facet } from '../utils/questionSearch';
 
 // The address keys of the Questions tab's filters, cleared together by "ניקוי הכול" and
 // when another tab opens the tab on one filter. Sort and view toggles persist. A facet holds
@@ -20,14 +20,7 @@ export function useSearchFilters(params: Params, setParams: SetParams) {
   // the other state, so "showExcl=1" means "show them".
   const [showExcluded, setShowExcluded] = useUrlParam(params, setParams, 'showExcl');
 
-  const get = (facet: Facet) => params.get(facet) ?? '';
-  const facets: Record<Facet, string> = {
-    topic: get('topic'),
-    chapter: get('chapter'),
-    type: get('type'),
-    moed: get('moed'),
-    semester: get('semester'),
-  };
+  const facets = byFacet((facet) => params.get(facet) ?? '');
 
   // One setParams call per change: two in a row would each start from the same old address.
   const edit = useCallback(

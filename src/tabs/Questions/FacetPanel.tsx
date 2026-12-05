@@ -49,6 +49,14 @@ export default function FacetPanel({ search, filters, studyMode }: Props) {
         toggle={(v) => filters.toggleFacet('type', v)}
       />
       <ChipFacet
+        title={STRINGS.questionsYear}
+        values={values.year}
+        chosen={chosen.year}
+        label={(v) => v}
+        counts={counts('year')}
+        toggle={(v) => filters.toggleFacet('year', v)}
+      />
+      <ChipFacet
         title={STRINGS.questionsSession}
         values={values.moed}
         chosen={chosen.moed}
@@ -64,6 +72,16 @@ export default function FacetPanel({ search, filters, studyMode }: Props) {
           label={(v) => label('semester', v)}
           counts={counts('semester')}
           toggle={(v) => filters.toggleFacet('semester', v)}
+        />
+      )}
+      {values.lecturer.length > 1 && (
+        <ChipFacet
+          title={STRINGS.questionsLecturer}
+          values={values.lecturer}
+          chosen={chosen.lecturer}
+          label={(v) => v}
+          counts={counts('lecturer')}
+          toggle={(v) => filters.toggleFacet('lecturer', v)}
         />
       )}
       {studyMode && (

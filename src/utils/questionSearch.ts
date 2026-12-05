@@ -1,16 +1,32 @@
 import type { Exam, FullQuestion } from '../courses/types';
 import type { LabelKey } from '../hooks/useLabels';
 import { questionKey } from './keys';
+import { UNKNOWN_LECTURER } from './lecturers';
 import { questionInSyllabus, questionTopics, questionTypes } from './questions';
 import { sortExams } from './sorting';
 
 // The Questions tab's search: every question in view, narrowed by text and by facets.
 // Within a facet the values are alternatives (any of them); across facets all must hold.
 // Each facet counts its values over the questions every other filter lets through, so a
-// count says how many questions choosing that value would add. Rules: DESIGN.md, "Questions".
+// count says how many questions choosing that value would add. The years and the lecturer
+// narrow the header's range for a quick look; the header's choice stays the standing one.
+// Rules: DESIGN.md, "Questions".
 
-export const FACETS = ['topic', 'chapter', 'type', 'moed', 'semester'] as const;
+export const FACETS = ['topic', 'chapter', 'type', 'year', 'moed', 'semester', 'lecturer'] as const;
 export type Facet = (typeof FACETS)[number];
+
+/** A record with one entry per facet; the one place that lists them by name. */
+export function byFacet<T>(make: (facet: Facet) => T): Record<Facet, T> {
+  return {
+    topic: make('topic'),
+    chapter: make('chapter'),
+    type: make('type'),
+    year: make('year'),
+    moed: make('moed'),
+    semester: make('semester'),
+    lecturer: make('lecturer'),
+  };
+}
 
 export const PROGRESS = ['done', 'undone', 'hard', 'later'] as const;
 export type Progress = (typeof PROGRESS)[number];
@@ -46,8 +62,10 @@ export function facetValues(exam: Exam, q: FullQuestion): Record<Facet, string[]
     topic: questionTopics(q),
     chapter: [q.chapter, ...(q.chapters ?? [])],
     type: questionTypes(q),
+    year: [String(exam.year)],
     moed: [exam.moed],
     semester: exam.semester ? [exam.semester] : [],
+    lecturer: exam.lecturers?.length ? exam.lecturers : [UNKNOWN_LECTURER],
   };
 }
 

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   allQuestions,
+  byFacet,
   facetCounts,
   isProgress,
   matches,
@@ -42,7 +43,7 @@ const exams = [
   }),
 ];
 
-const none = { topic: [], chapter: [], type: [], moed: [], semester: [] };
+const none = byFacet((): string[] => []);
 const query = (fields: Partial<QuestionQuery> = {}): QuestionQuery => ({
   text: '',
   facets: none,
@@ -73,6 +74,11 @@ describe('matches', () => {
   it('needs every facet to hold', () => {
     const q = query({ facets: { ...none, topic: ['trees'], moed: ['א'] } });
     expect(keys(q)).toEqual(['e1__1']);
+  });
+
+  it('narrows by year and lecturer, an exam without lecturers under "unknown"', () => {
+    expect(keys(query({ facets: { ...none, year: ['2020'] } }))).toEqual(['e1__1', 'e1__2']);
+    expect(keys(query({ facets: { ...none, lecturer: ['לא ידוע'] } }))).toHaveLength(3);
   });
 
   it('finds text in the summary and in topic names', () => {
@@ -129,6 +135,15 @@ describe('on the real data', () => {
         );
         expect(shown.length, topic).toBe(n);
       }
+    });
+
+    it(`${id}: the year and lecturer counts add up to every question`, () => {
+      const found = allQuestions(course.EXAMS, 'date', 'desc');
+      const real = { topicName: (t: string) => t, isExcluded: () => false };
+      const sum = (m: Map<string, number>) => [...m.values()].reduce((a, b) => a + b, 0);
+      expect(sum(facetCounts(found, query(), real, 'year'))).toBe(found.length);
+      const lecturers = facetCounts(found, query(), real, 'lecturer');
+      expect(sum(lecturers)).toBeGreaterThanOrEqual(found.length);
     });
   }
 });
