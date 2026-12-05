@@ -68,7 +68,11 @@ async function main() {
 
   // ---------- Desktop ----------
   const { context: desk, page } = await open(
-    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    {
+      viewport: { width: 1280, height: 800 },
+      locale: 'he-IL',
+      permissions: ['clipboard-read', 'clipboard-write'],
+    },
     'desktop',
   );
   await page.goto(url);
@@ -87,6 +91,22 @@ async function main() {
   for (const file of ['brand/card.jpg', 'apple-touch-icon.png', 'manifest.webmanifest'])
     assert.equal((await page.request.get(`${url}${file}`)).status(), 200, `${file} is served`);
   step('brand: the title, the icons and the link card a chat shows for the address');
+
+  // A course's shared page carries its own card for chats, and opens the course.
+  const shared = await (await page.request.get(`${url}c/discrete/`)).text();
+  assert.match(shared, /property="og:image" content="[^"]*\/brand\/course-discrete\.jpg"/);
+  assert.equal((await page.request.get(`${url}brand/course-discrete.jpg`)).status(), 200);
+  await page.goto(`${url}c/discrete/`);
+  await page.waitForFunction(() => location.hash.startsWith('#/course/discrete'));
+  await page.getByRole('heading', { level: 1, name: 'מתמטיקה דיסקרטית' }).waitFor();
+  await page.getByRole('button', { name: 'שיתוף הקורס' }).click();
+  await page.getByRole('status').filter({ hasText: 'הקישור הועתק' }).waitFor();
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    `${url}c/discrete/`,
+    'sharing copies the course page',
+  );
+  step('course card: its page carries the card and opens the course; sharing copies it');
 
   for (const course of COURSES) {
     await page.goto(`${url}#/course/${course}`);

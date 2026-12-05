@@ -86,6 +86,12 @@ const ICONS = {
   pie: [{ circle: [12, 12, 8] }, { path: 'M12 4v8l6 5' }],
   tag: [{ path: 'M3 12V4h8l10 10-8 8z' }, { circle: [7.5, 7.5, 1.3] }],
   document: [{ path: 'M6 3h9l4 4v14H6z' }, { path: 'M14 3v5h5M9 13h6M9 17h6' }],
+  share: [
+    { circle: [6, 12, 2.5] },
+    { circle: [18, 6, 2.5] },
+    { circle: [18, 18, 2.5] },
+    { path: 'M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8' },
+  ],
   more: [{ path: 'M5.5 12h.01M12 12h.01M18.5 12h.01' }],
 } satisfies Record<string, Shape[]>;
 

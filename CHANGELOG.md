@@ -71,6 +71,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Added
 
+- A link card for each course: a course shared in WhatsApp or Telegram shows its name, its
+  number and how many questions it holds. A share button in the course's top bar shares it.
 - Where to start: before you mark anything, the course header offers its three most asked
   topics, each opening its questions. Once you mark questions, the header shows what you solved,
   takes you back to the questions you marked hard or for later, and names the next topic.

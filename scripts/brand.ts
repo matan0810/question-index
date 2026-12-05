@@ -11,7 +11,18 @@
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
-import { CARD, CARD_SIZE, ICONS, readBrand } from './brandFacts.ts';
+import { createServer } from 'vite';
+import {
+  CARD,
+  CARD_SIZE,
+  COURSE_CARDS,
+  ICONS,
+  cardOfCourse,
+  courseCard,
+  readBrand,
+  type CourseCard,
+} from './brandFacts.ts';
+import { cardCounts, cardCourse } from '../src/strings.ts';
 
 const root = new URL('../', import.meta.url);
 const file = (path: string) => new URL(path, root);
@@ -22,8 +33,28 @@ const escape = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] ?? c);
 const rtl = /^(he|ar|fa)_/.test(brand.locale);
 
-const page = (body: string) => `<!doctype html><meta charset="utf-8"><style>
-  *{box-sizing:border-box}body{margin:0;overflow:hidden;font-family:system-ui,sans-serif}
+// The site's own typeface, Heebo, for the course cards, so they read like the site.
+const fontFile = (subset: string, weight: number) =>
+  readFile(file(`node_modules/@fontsource/heebo/files/heebo-${subset}-${weight}-normal.woff2`));
+const fontFaces = (
+  await Promise.all(
+    [400, 700, 900].flatMap((weight) =>
+      ['hebrew', 'latin'].map(
+        async (subset) =>
+          `@font-face{font-family:Heebo;font-weight:${weight};src:url(data:font/woff2;base64,${(
+            await fontFile(subset, weight)
+          ).toString('base64')}) format("woff2")}`,
+      ),
+    ),
+  )
+).join('');
+
+const page = (
+  body: string,
+  font = 'system-ui,sans-serif',
+) => `<!doctype html><meta charset="utf-8"><style>
+  ${font.startsWith('Heebo') ? fontFaces : ''}
+  *{box-sizing:border-box}body{margin:0;overflow:hidden;font-family:${font}}
   </style><body>${body}</body>`;
 const glow = `radial-gradient(ellipse at 30% 40%, ${brand.accent}33 0%, transparent 60%), ${brand.ink}`;
 
@@ -45,11 +76,60 @@ const card =
     <div dir="auto" style="font-size:42px;line-height:1.3;opacity:.85">${escape(brand.tagline)}</div>
   </div></div>`);
 
+// The courses on the home page, as the site counts them: the registry is loaded through Vite,
+// which reads its TypeScript the way the site does.
+async function readCourses(): Promise<CourseCard[]> {
+  const vite = await createServer({
+    root: file('.').pathname,
+    configFile: false,
+    logLevel: 'error',
+    server: { middlewareMode: true },
+    appType: 'custom',
+  });
+  try {
+    const registry: unknown = await vite.ssrLoadModule('/src/courses/index.ts');
+    const list =
+      typeof registry === 'object' && registry !== null && 'COURSE_LIST' in registry
+        ? registry.COURSE_LIST
+        : undefined;
+    if (!Array.isArray(list)) throw new Error('src/courses/index.ts: no COURSE_LIST');
+    return list.map(cardOfCourse);
+  } finally {
+    await vite.close();
+  }
+}
+
+const courseCardPage = (c: CourseCard) =>
+  page(
+    `<div dir="${rtl ? 'rtl' : 'ltr'}" style="position:relative;overflow:hidden;width:${CARD_SIZE.width}px;height:${CARD_SIZE.height}px;
+  background:${brand.paper};display:flex;flex-direction:column;justify-content:space-between;padding:70px 90px;color:${brand.ink}">
+  <div style="position:absolute;left:-140px;bottom:-200px;width:520px;height:520px;border-radius:50%;background:${c.color}1f"></div>
+  <div style="position:relative;font-size:30px;font-weight:700;color:${c.color}">${escape(cardCourse(c.number, c.university))}</div>
+  <div style="position:relative">
+    <div style="font-size:92px;font-weight:900;line-height:1.05">${escape(c.name)}</div>
+    <div style="margin-top:22px;font-size:40px;opacity:.75">${escape(cardCounts(c.exams, c.questions))}</div>
+  </div>
+  <div style="position:relative;display:flex;align-items:center;gap:16px">
+    <img src="${markUrl}" style="width:64px;height:64px">
+    <span style="font-size:34px;font-weight:900">${escape(brand.name)}</span>
+    <span style="font-size:28px;opacity:.6">· ${escape(brand.tagline)}</span>
+  </div></div>`,
+    'Heebo,sans-serif',
+  );
+
+const courses = await readCourses();
 await mkdir(file('public/brand'), { recursive: true });
+await writeFile(file(`public/${COURSE_CARDS}`), `${JSON.stringify(courses, null, 2)}\n`);
 const browser = await chromium.launch();
 const shots: [string, string, number, number][] = [
   ...ICONS.map((i): [string, string, number, number] => [i.path, icon(i.size), i.size, i.size]),
   [CARD, card, CARD_SIZE.width, CARD_SIZE.height],
+  ...courses.map((c): [string, string, number, number] => [
+    courseCard(c.id),
+    courseCardPage(c),
+    CARD_SIZE.width,
+    CARD_SIZE.height,
+  ]),
 ];
 for (const [path, html, width, height] of shots) {
   const tab = await browser.newPage({ viewport: { width, height } });

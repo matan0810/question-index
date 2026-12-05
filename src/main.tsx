@@ -30,6 +30,11 @@ import './styles/home.css';
 import App from './App';
 import { ThemeProvider } from './context/ThemeContext';
 import { registerServiceWorker } from './security/scriptUrl';
+import { courseOfPagePath } from './utils/coursePage';
+
+// A course's shared page, answered by the service worker with the site itself: open the course.
+const shared = courseOfPagePath(location.pathname, import.meta.env.BASE_URL);
+if (shared && !location.hash) location.replace(`${import.meta.env.BASE_URL}#/course/${shared}`);
 
 const root = document.getElementById('root');
 if (!root) throw new Error('index.html has no #root');

@@ -2,17 +2,19 @@ import { Link } from 'react-router';
 import type { Course } from '../../../courses/types';
 import { STRINGS } from '../../../strings';
 import CourseSwitcher from './CourseSwitcher';
+import ShareButton from './ShareButton';
 import ThemeButton from './ThemeButton';
 
 interface Props {
   /** Absent on the course picker: the bar then has the brand and the theme only. */
   course?: Course;
+  courseId?: string;
 }
 
 // The mark is the site's own favicon, so the bar and the tab can never show two marks.
 const MARK = `${import.meta.env.BASE_URL}favicon.svg`;
 
-export default function TopBar({ course }: Props) {
+export default function TopBar({ course, courseId }: Props) {
   return (
     <header className="top-bar">
       <nav className="top-bar-start" aria-label={STRINGS.brandName}>
@@ -23,6 +25,7 @@ export default function TopBar({ course }: Props) {
         {course && <CourseSwitcher course={course} />}
       </nav>
       <div className="top-bar-tools">
+        {course && courseId && <ShareButton courseId={courseId} title={course.name} />}
         <ThemeButton />
       </div>
     </header>

@@ -44,6 +44,9 @@ Live at https://matan0810.github.io/question-index/
    `Exam` in `src/courses/types.ts`.
 3. `npm run check` validates the new data, and `npm run data:report` lists what it still
    lacks. What is required and what is recommended: `DESIGN.md`, "Course data".
+4. Run `node scripts/brand.ts` once the course is on the home page, and again after new
+   exams: each course's link card shows its numbers, and `npm run check` fails while a card
+   is missing or out of date.
 
 ## Layout
 

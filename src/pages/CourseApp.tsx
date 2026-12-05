@@ -65,7 +65,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
     <FamiliesContext.Provider value={families}>
       <div className="course-page" style={{ '--course': courseColor(course) } as CSSProperties}>
         <ScrollProgress />
-        <TopBar course={COURSE} />
+        <TopBar course={COURSE} courseId={course.id} />
         <CourseHero
           course={COURSE}
           exams={exams}

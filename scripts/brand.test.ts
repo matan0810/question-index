@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CARD, ICONS, readBrand } from './brandFacts';
+import { COURSE_LIST } from '../src/courses';
+import { CARD, ICONS, cardOfCourse, courseCard, readBrand, readCourseCards } from './brandFacts';
 
 const publicFile = (path: string) => new URL(`../public/${path}`, import.meta.url);
 
@@ -24,5 +25,11 @@ describe('the brand', () => {
       description: brand.tagline,
       theme_color: brand.ink,
     });
+  });
+
+  it('has a card for every course on the home page, with its current numbers', () => {
+    expect(readCourseCards(), 'run node scripts/brand.ts').toEqual(COURSE_LIST.map(cardOfCourse));
+    for (const c of readCourseCards())
+      expect(existsSync(publicFile(courseCard(c.id))), courseCard(c.id)).toBe(true);
   });
 });

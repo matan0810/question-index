@@ -1,0 +1,29 @@
+[
+  {
+    "id": "infi2",
+    "name": "חשבון אינפיניטסימלי 2",
+    "number": "80132",
+    "university": "האוניברסיטה העברית בירושלים",
+    "color": "#c1440e",
+    "exams": 17,
+    "questions": 198
+  },
+  {
+    "id": "algebra2",
+    "name": "אלגברה לינארית 2",
+    "number": "80135",
+    "university": "האוניברסיטה העברית בירושלים",
+    "color": "#2b4162",
+    "exams": 47,
+    "questions": 384
+  },
+  {
+    "id": "discrete",
+    "name": "מתמטיקה דיסקרטית",
+    "number": "80181",
+    "university": "האוניברסיטה העברית בירושלים",
+    "color": "#2f7d4f",
+    "exams": 48,
+    "questions": 653
+  }
+]

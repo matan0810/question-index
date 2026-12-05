@@ -2,7 +2,15 @@ import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
-import { CARD, CARD_SIZE, readBrand } from './scripts/brandFacts.ts';
+import {
+  CARD,
+  CARD_SIZE,
+  courseCard,
+  coursePage,
+  readBrand,
+  readCourseCards,
+} from './scripts/brandFacts.ts';
+import { cardCounts, courseTitle } from './src/strings.ts';
 
 const { name, version } = JSON.parse(
   readFileSync(new URL('./package.json', import.meta.url), 'utf8'),
@@ -103,11 +111,58 @@ function brandMeta(): Plugin {
   };
 }
 
+const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/**
+ * A page of its own for each course, c/<id>/, since a chat reads no address after "#": it
+ * carries the course's link card (drawn by scripts/brand.ts) and opens the course. No script:
+ * a refresh tag moves on, and a link does if the refresh is blocked.
+ */
+function coursePages(): Plugin {
+  const brand = readBrand();
+  return {
+    name: 'course-pages',
+    apply: 'build',
+    generateBundle() {
+      for (const c of readCourseCards()) {
+        const target = `../../#/course/${c.id}`;
+        const title = courseTitle(c.name, c.number);
+        const description = cardCounts(c.exams, c.questions);
+        const meta = (key: 'name' | 'property', k: string, v: string) =>
+          `<meta ${key}="${k}" content="${escapeHtml(v)}">`;
+        const html = [
+          '<!doctype html>',
+          `<html lang="he" dir="rtl"><head><meta charset="utf-8">`,
+          `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">`,
+          '<meta name="referrer" content="no-referrer">',
+          `<meta http-equiv="refresh" content="0; url=${target}">`,
+          `<title>${escapeHtml(title)}</title>`,
+          meta('name', 'description', description),
+          meta('property', 'og:type', 'website'),
+          meta('property', 'og:site_name', brand.name),
+          meta('property', 'og:title', `${c.name} · ${brand.name}`),
+          meta('property', 'og:description', description),
+          meta('property', 'og:url', `${brand.homepage}/${coursePage(c.id)}`),
+          meta('property', 'og:locale', brand.locale),
+          meta('property', 'og:image', `${brand.homepage}/${courseCard(c.id)}`),
+          meta('property', 'og:image:width', String(CARD_SIZE.width)),
+          meta('property', 'og:image:height', String(CARD_SIZE.height)),
+          meta('property', 'og:image:alt', `${c.name}: ${description}`),
+          meta('name', 'twitter:card', 'summary_large_image'),
+          `</head><body><a href="${target}">${escapeHtml(c.name)}</a></body></html>`,
+          '',
+        ].join('\n');
+        this.emitFile({ type: 'asset', fileName: `${coursePage(c.id)}index.html`, source: html });
+      }
+    },
+  };
+}
+
 // GitHub Pages serves a project site at /<repository>/; package.json's name is the repository.
 const BASE = `/${name}/`;
 
 export default defineConfig({
-  plugins: [react(), securityMeta(), brandMeta()],
+  plugins: [react(), securityMeta(), brandMeta(), coursePages()],
   define: {
     __APP_VERSION__: JSON.stringify(version),
   },

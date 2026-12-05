@@ -29,6 +29,15 @@ papers fanned out in the three chapter colours, the top one checked (`public/fav
 mark is transparent, for the browser's tab and the top bar; `scripts/brand.ts` puts it on a
 paper tile for the home-screen icons and the link card, which must be full squares.
 
+**A card for each course.** A chat reads no address after "#", so each course on the home page
+has a small page of its own, `c/<id>/`, written by the build: it carries the course's own link
+card (its name, number and how many questions from how many exams, in the course's colour and
+the site's typeface) and opens the course, with no script. The card's facts are drawn from the
+registry by `scripts/brand.ts` into `public/brand/courses.json`; a test fails while they are
+out of date. The share button in the course's top bar hands out that address: the phone's
+share sheet where there is one, a copied link otherwise. When the service worker answers that
+address with the site, the site opens the course itself.
+
 **Colours that carry meaning** (the study labels, destructive actions, the question-type
 chips) are tokens too (`--danger`, `--info`, `--chip-*`), so they follow the theme. Anything a
 user can press is a real `<button>` or `<a>`: it is reached with the keyboard and announced by

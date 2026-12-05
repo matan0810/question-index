@@ -80,6 +80,8 @@ export const STRINGS = {
   standingPractised: 'מהנושאים החשובים תרגלתם',
   standingNext: 'הבא בתור',
   startHere: 'מאיפה להתחיל',
+  shareCourse: 'שיתוף הקורס',
+  shareCopied: 'הקישור הועתק',
   infoLabel: 'איך לקרוא את זה',
   infoTopics:
     'כל נושא בחומר, לפי מספר השאלות עליו במבחנים שבתצוגה. ליד השם: בכמה מבחנים הופיע. שאלה עם כמה נושאים נספרת בכל אחד מהם.',
@@ -236,6 +238,10 @@ export const yearSpanText = (first: number | null, last: number | null) =>
       : `\u2066${first}–${last}\u2069`;
 
 /** "סימנתם 12 מתוך 332 שאלות" */
+/** The link card of a course (scripts/brand.ts). */
+export const cardCourse = (number: string, university: string) => `קורס ${number} · ${university}`;
+export const cardCounts = (exams: number, questions: number) =>
+  `${questions} שאלות מ־${exams} מבחנים, לפי נושא`;
 export const progressText = (done: number, total: number) => `פתרתם ${done} מתוך ${total} שאלות`;
 
 /** "מועד ב", and "מועד מיוחד" for a session that is not numbered. */

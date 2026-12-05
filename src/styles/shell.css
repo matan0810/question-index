@@ -117,6 +117,14 @@
   border: 1px solid var(--border);
   border-radius: 99px;
 }
+.share-note:empty {
+  display: none;
+}
+.share-note {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
 .icon-button {
   display: grid;
   place-items: center;
