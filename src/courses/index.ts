@@ -107,3 +107,7 @@ export const COURSE_REGISTRY: Record<string, CourseData> = {
 
 // Order on the home page follows insertion order in COURSE_REGISTRY above.
 export const COURSE_LIST = Object.values(COURSE_REGISTRY).filter((c) => !c.COURSE.hidden);
+
+/** A course's own colour: its first chapter's, as on its page and its card. */
+export const courseColor = (course: CourseData): string =>
+  course.CHAPTERS[0]?.color ?? 'var(--ink)';

@@ -1,6 +1,5 @@
 /**
- * Every text the interface shows, in one place. Components that are still JavaScript keep
- * their texts inline until they are rebuilt (CLAUDE.md, section 13).
+ * Every text the interface shows, in one place.
  */
 export const STRINGS = {
   // The page around every tab.
@@ -8,6 +7,13 @@ export const STRINGS = {
   homeLabel: 'מדד שאלות: כל הקורסים',
   switchCourse: 'החלפת קורס',
   allCourses: 'כל הקורסים',
+  tagline: 'ניתוח מבחנים, נושאים ומגמות',
+  pickerContinue: 'ממשיכים מאיפה שעצרת',
+  pickerGo: 'להמשיך',
+  pickerChoose: 'בחרו קורס',
+  statYears: 'שנים',
+  errorTitle: 'משהו השתבש',
+  errorText: 'אירעה תקלה בלתי צפויה בעת הצגת העמוד.',
   studyMode: 'מצב למידה',
   studyModeShort: 'למידה',
   themeToDark: 'מעבר למצב לילה',
@@ -42,6 +48,15 @@ export const STRINGS = {
   cancel: 'ביטול',
 
   noData: 'אין נתונים',
+  overviewTopics: 'דירוג נושאים',
+  overviewTopicsSub: 'לחצו על נושא לשאלות שלו',
+  overviewQuestions: 'שאלות',
+  overviewChapters: 'פרקים',
+  overviewChaptersSub: 'חלוקת השאלות בין הפרקים',
+  overviewTypes: 'סוג שאלה',
+  overviewTypesSub: 'לחצו על סוג לשאלות שלו',
+  overviewExcluded: 'נושאים שלא בחומר',
+  overviewFewer: 'פחות נושאים',
   heatTitle: 'מפת חום',
   heatSub:
     'כמה שאלות היו בכל נושא בכל שנה. לחצו על פרק כדי לראות את הנושאים שלו, ועל שנה כדי לפרק אותה למועדים.',
@@ -173,6 +188,10 @@ export const heatTrendTitle = (recent: number, of: number, earlier: number, ofEa
   `ב־${recent} מתוך ${of} המבחנים האחרונים, לעומת ${earlier} מתוך ${ofEarlier} קודם`;
 export const heatCellTitle = (name: string, when: string, n: number) =>
   `${name} · ${when} · ${questionCount(n)}`;
+export const examsOf = (n: number, of: number) => `${n}/${of} מבחנים`;
+export const percent = (share: number) => `${Math.round(share * 100)}%`;
+export const courseTitle = (name: string, number: string) =>
+  `${STRINGS.brandName} - ${name} · ${number}`;
 export const moreTopics = (n: number) => `עוד ${n} נושאים`;
 export const showQuestions = (n: number) => `הצגת ${questionCount(n)}`;
 export const showMore = (n: number) => `הצגת עוד ${n}`;
@@ -184,9 +203,16 @@ export const examsInView = (exams: number) => `${exams} מבחנים`;
 /** "ב-7 מבחנים" */
 export const examCountText = (count: number) => (count === 1 ? 'במבחן אחד' : `ב-${count} מבחנים`);
 
-/** "2006–2025", or a single year. */
+/**
+ * "2006–2025", or a single year. Isolated left to right, or a Hebrew line would show the
+ * span backwards ("2025–2006").
+ */
 export const yearSpanText = (first: number | null, last: number | null) =>
-  first === null || last === null ? '' : first === last ? String(first) : `${first}–${last}`;
+  first === null || last === null
+    ? ''
+    : first === last
+      ? String(first)
+      : `\u2066${first}–${last}\u2069`;
 
 /** "סימנתם 12 מתוך 332 שאלות" */
 export const progressText = (done: number, total: number) => `סימנתם ${done} מתוך ${total} שאלות`;

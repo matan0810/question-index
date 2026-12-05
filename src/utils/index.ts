@@ -7,7 +7,6 @@
 //   questions  — per-question topics/types, syllabus membership, ordering
 //   parts      — exam-part names and summary-part parsing
 //   filter     — apply the exam filter bar to a list of exams
-//   topicStats — per-year topic frequencies for the trend chart
 export * from './lecturers';
 export * from './sessions';
 export * from './sorting';
@@ -15,5 +14,4 @@ export * from './aggregate';
 export * from './questions';
 export * from './parts';
 export * from './filter';
-export * from './topicStats';
 export * from './families';

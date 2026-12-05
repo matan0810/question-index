@@ -15,14 +15,12 @@ const loadDone = (courseId: string) =>
 export function useProgress(courseId: string) {
   const [done, setDone] = useState(() => loadDone(courseId));
   const [studyMode, setStudyMode] = useState(() => localStorage.getItem(modeKey(courseId)) === '1');
-  const [doneVersion, setDoneVersion] = useState(0);
 
   const isDone = useCallback((key: string) => done.has(key), [done]);
 
   const save = useCallback(
     (next: Set<string>) => {
       setDone(next);
-      setDoneVersion((v) => v + 1);
       if (next.size) localStorage.setItem(storageKey(courseId), JSON.stringify([...next]));
       else localStorage.removeItem(storageKey(courseId));
     },
@@ -55,7 +53,6 @@ export function useProgress(courseId: string) {
     toggleDone,
     resetProgress,
     doneCount: done.size,
-    doneVersion,
     studyMode,
     toggleStudyMode,
   };

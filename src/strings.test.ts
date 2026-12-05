@@ -16,7 +16,7 @@ describe('examCountText', () => {
 
 describe('yearSpanText', () => {
   it('shows a range, a single year, or nothing', () => {
-    expect(yearSpanText(2006, 2025)).toBe('2006–2025');
+    expect(yearSpanText(2006, 2025)).toBe('\u20662006–2025\u2069');
     expect(yearSpanText(2020, 2020)).toBe('2020');
     expect(yearSpanText(null, null)).toBe('');
   });

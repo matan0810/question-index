@@ -1,6 +1,6 @@
 import Icon from '../../components/ui/Icon';
 import { FILTERS_ID } from '../../components/layout/ids';
-import { STRINGS, examsInView } from '../../strings';
+import { STRINGS, examsInView, yearSpanText } from '../../strings';
 
 interface Props {
   exams: number;
@@ -22,7 +22,7 @@ export default function BaseLine({ exams, firstYear, lastYear, lecturer }: Props
       <Icon name="calendar" size={14} />
       {STRINGS.insightsBasedOn} <b>{examsInView(exams)}</b>
       {' · '}
-      <bdi dir="ltr">{firstYear === lastYear ? firstYear : `${firstYear}–${lastYear}`}</bdi>
+      {yearSpanText(firstYear, lastYear)}
       {' · '}
       {lecturer || STRINGS.insightsAllLecturers}
       <button type="button" className="text-button" onClick={focusFilters}>

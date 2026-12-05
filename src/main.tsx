@@ -25,11 +25,15 @@ import './styles/insights.css';
 import './styles/exams.css';
 import './styles/questions.css';
 import './styles/heatmap.css';
-import App from './App.jsx';
-import { ThemeProvider } from './context/ThemeContext.tsx';
+import './styles/overview.css';
+import './styles/home.css';
+import App from './App';
+import { ThemeProvider } from './context/ThemeContext';
 import { registerServiceWorker } from './security/scriptUrl';
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root');
+if (!root) throw new Error('index.html has no #root');
+createRoot(root).render(
   <StrictMode>
     <ThemeProvider>
       <App />

@@ -526,10 +526,6 @@
   font-size: 13px;
   color: var(--muted);
 }
-.rtl-page .site-footer {
-  margin-top: auto;
-}
-
 /* ---------- Phone ---------- */
 @media (max-width: 600px) {
   :root {
@@ -652,4 +648,20 @@
 }
 .dialog-confirm:hover {
   background: var(--danger-strong);
+}
+
+/* ---------- Scroll progress: a thin bar along the top ---------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  block-size: 3px;
+  pointer-events: none;
+}
+.scroll-progress i {
+  display: block;
+  inline-size: calc(var(--share) * 100%);
+  block-size: 100%;
+  background: var(--course);
+  opacity: 0.65;
 }

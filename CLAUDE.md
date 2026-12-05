@@ -238,12 +238,8 @@ told. Tools pinned to the cloud sessions' versions (Playwright) are never upgrad
 - **Stack:** React, Vite, React Router (hash addresses), KaTeX for the formulas, Vitest,
   Playwright for the browser test. Node 22 (`.nvmrc`). Runtime dependencies: React, React
   Router, KaTeX and the Heebo and Frank Ruhl Libre fonts (served from the site).
-- **TypeScript, in two steps.** The data, the types (`src/courses/types.ts`), `utils/`,
-  `hooks/`, `styles/` and `math/` are TypeScript in strict mode. The components (`components/`,
-  `tabs/`, `pages/`, `context/`, `App.jsx`, `main.jsx`) are still JavaScript; they move to
-  TypeScript, with their texts moving into a strings file, as they are next rebuilt. A
-  component that is rewritten for any reason is rewritten in TypeScript. New code is never
-  JavaScript.
+- **TypeScript throughout,** in strict mode: the data, the logic and every component. Every
+  text the interface shows is in `src/strings.ts`. New code is never JavaScript.
 - **Hosting:** GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to
   `master` (Settings → Pages → Source: GitHub Actions); the repository's name in
   `package.json` is the site's path. The old `gh-pages` branch and `npm run deploy` are gone.
@@ -254,7 +250,7 @@ told. Tools pinned to the cloud sessions' versions (Playwright) are never upgrad
   registry `index.ts` and the types; `src/utils/` pure logic over exams and questions;
   `src/hooks/` state (address, saved progress, filters); `src/math/` KaTeX; `src/pages/` the
   course picker and the course page; `src/tabs/` one folder per tab; `src/components/` shared
-  pieces; `src/styles/` the tokens (`global.css`) and shared style objects (`theme.ts`);
+  pieces; `src/styles/` the tokens (`global.css`) and one style sheet per screen;
   `src/test/` fixtures for unit tests; `scripts/` version bump, CHANGELOG, release plan,
   brand files and the course scaffold; `tests/e2e/` browser test; `.github/` workflows and
   Dependabot.
@@ -273,12 +269,13 @@ told. Tools pinned to the cloud sessions' versions (Playwright) are never upgrad
     that change together change in one `setSearchParams` call, or the first is lost.
   - Saved on the device, per course: progress (`progress_<course>`), labels
     (`labels_<course>`), study mode (`studyMode_<course>`) and the year range
-    (`yearFrom:<course>`, `yearTo:<course>`); the theme under `theme`. Every value is parsed
+    (`yearFrom:<course>`, `yearTo:<course>`); the theme under `theme` and the course last
+    opened under `lastCourse`. Every value is parsed
     and checked when read (`SECURITY.md`). Renaming a key loses users' progress: never do it
     without a migration.
   - The interface is Hebrew only and right to left. Formulas are LTR islands inside it
     (`MathText`).
   - Dark mode is a manual toggle (`data-dark` on `<html>`), never `prefers-color-scheme`
     alone.
-  - Colours come from the tokens in `src/styles/global.css`; a course's own colours come from
-    its chapters (`CourseContext`).
+  - Colours come from the tokens in `src/styles/global.css`; a course's own colour comes from
+    its first chapter (`courseColor`), as `--course`; a chapter's as `--c`.

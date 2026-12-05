@@ -1,0 +1,82 @@
+import type { StudyMarks } from '../components/question/StudyButtons';
+import type { CourseData, Exam } from '../courses/types';
+import type { useExamFilters } from '../hooks/useExamFilters';
+import type { SearchFilterState } from '../hooks/useSearchFilters';
+import type { useTabNavigation } from '../hooks/useTabNavigation';
+import ExamsTab from '../tabs/Exams';
+import Heatmap from '../tabs/Heatmap';
+import Insights from '../tabs/Insights';
+import Overview from '../tabs/Overview';
+import QuestionsTab from '../tabs/Questions';
+
+interface Props {
+  course: CourseData;
+  /** The exams in view: the header's filters applied. */
+  exams: readonly Exam[];
+  tab: string;
+  navigation: ReturnType<typeof useTabNavigation>;
+  examFilters: ReturnType<typeof useExamFilters>;
+  searchFilters: SearchFilterState;
+  activeLecturer: string;
+  globalLatestYear: number | null;
+  study: StudyMarks | null;
+}
+
+// The open tab, given what it needs of the course and the page's state.
+export default function CourseTabs({ course, exams, tab, navigation, study, ...state }: Props) {
+  const data = {
+    exams,
+    topicHe: course.TOPIC_HE,
+    chapters: course.CHAPTERS,
+    questionTypes: course.QUESTION_TYPES,
+    isExcluded: course.isExcluded,
+  };
+  const { goToTopic, goToType } = navigation;
+  switch (tab) {
+    case 'heatmap':
+      return <Heatmap {...data} goToQuestions={navigation.goToQuestions} />;
+    case 'exams':
+      return (
+        <ExamsTab
+          {...state.examFilters}
+          {...data}
+          globalLatestYear={state.globalLatestYear}
+          goToTopic={goToTopic}
+          goToType={goToType}
+          study={study}
+        />
+      );
+    case 'search':
+      return (
+        <QuestionsTab
+          {...data}
+          filters={state.searchFilters}
+          globalLatestYear={state.globalLatestYear}
+          goToTopic={goToTopic}
+          goToType={goToType}
+          goToExam={navigation.goToExam}
+          study={study}
+        />
+      );
+    case 'insights':
+      return (
+        <Insights
+          {...data}
+          traps={course.TRAPS}
+          activeLecturer={state.activeLecturer}
+          goToTopic={goToTopic}
+          goToFamily={navigation.goToFamily}
+          study={study}
+        />
+      );
+    default:
+      return (
+        <Overview
+          {...data}
+          goToTopic={goToTopic}
+          goToChapter={navigation.goToChapter}
+          goToType={goToType}
+        />
+      );
+  }
+}

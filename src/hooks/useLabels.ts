@@ -48,12 +48,10 @@ const loadLabels = (courseId: string): Labels =>
 
 export function useLabels(courseId: string) {
   const [labels, setLabels] = useState(() => loadLabels(courseId));
-  const [version, setVersion] = useState(0);
 
   const save = useCallback(
     (next: Labels) => {
       setLabels(next);
-      setVersion((v) => v + 1);
       if (Object.keys(next).length)
         localStorage.setItem(storageKey(courseId), JSON.stringify(next));
       else localStorage.removeItem(storageKey(courseId));
@@ -87,7 +85,6 @@ export function useLabels(courseId: string) {
     getLabels,
     toggleLabel,
     resetLabels,
-    labelsVersion: version,
     labelCount: Object.keys(labels).length,
   };
 }

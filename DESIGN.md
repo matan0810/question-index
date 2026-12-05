@@ -40,8 +40,9 @@ banner starts open.
 
 ### Course picker
 
-All courses that are not `hidden`, in registry order, each with its number of exams,
-questions and years; the totals above.
+The course last opened, with a button back to it (`lastCourse` on the device); on a first
+visit, the site's name and what it does. Below, every course that is not `hidden`, in registry
+order, as a card in its colour with its number of exams, questions and years.
 
 ### Header (every tab)
 
@@ -52,10 +53,13 @@ exams follow older syllabi. The lecturer is in the address.
 
 ### Overview
 
-Topics by number of questions, with the share of exams each appears in; 14 shown, 7 more per
-step. Chapters and question types the same way. A click opens Questions filtered by it. A
-question is counted under every topic and type it touches, so the counts can add up to more
-than the number of questions.
+Topics ranked by questions (ties by exams), each with its place, the chapter's colour, in how
+many of the exams in view it appears and a bar; 14 shown, the rest behind "more", and those out
+of the syllabus folded away below. Beside them, the chapters as one bar of shares and a row
+each, and the question types as rows filled in proportion. A click opens Questions on it, with
+the same count (`src/utils/overview.ts`). A question counts under every topic and type it
+touches, so those can add up to more than the questions; under its own chapter only, so the
+chapters add up to the whole.
 
 ### Heatmap
 

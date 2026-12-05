@@ -1,4 +1,3 @@
-export { useStats } from './useStats';
 export { useProgress } from './useProgress';
 export { useLabels } from './useLabels';
 export { useUrlParam } from './useUrlParam';

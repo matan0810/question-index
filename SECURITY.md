@@ -12,12 +12,13 @@ Update it whenever any of these change (CLAUDE.md, section 4).
 | `studyMode_<course>`                   | Study mode is on (`1`)                          |
 | `yearFrom:<course>`, `yearTo:<course>` | The header's year range                         |
 | `theme`                                | `dark` or `light`                               |
+| `lastCourse`                           | The course last opened, for the home page       |
 
 The service worker also keeps a copy of the site's own files in the browser's cache storage
 (`question-index-v1`) for offline use; nothing personal is in it.
 
 Every value read back is parsed and checked (`src/hooks/storage.ts`, `useProgress`,
-`useLabels`, `useGlobalFilters`), never cast; a bad value means the default.
+`useLabels`, `useGlobalFilters`, `useLastCourse`: only a course that exists), never cast; a bad value means the default.
 
 ## Hosts
 

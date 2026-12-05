@@ -18,7 +18,7 @@ const brand = await readJson('../../brand.json');
 
 const COURSES = ['infi2', 'algebra2', 'discrete'];
 // What every tab shows first: a card, or the note that there is nothing to show.
-const TAB_CONTENT = '.ui-card, .insight-card, .exams-aside, .search-bar, .empty-state';
+const TAB_CONTENT = '.insight-card, .exams-aside, .search-bar, .empty-state';
 const TABS = [
   ['overview', 'סקירה'],
   ['exams', 'מבחנים'],
@@ -105,11 +105,23 @@ async function main() {
   step('math: KaTeX renders under the CSP and Trusted Types');
 
   await tab(page, 'סקירה').click();
-  await page.getByText('עקרון שובך היונים').first().click();
+  const pigeonhole = page.locator('.topic-bar', { hasText: 'עקרון שובך היונים' });
+  const promisedRows = Number(await pigeonhole.locator('.topic-bar-count').innerText());
+  await pigeonhole.click();
   await page.waitForFunction(() => location.hash.includes('tab=search'));
   assert.match(page.url(), /topic=pigeonhole/, 'a topic opens the search filtered by it');
-  await page.locator('.question-row').first().waitFor();
-  step('overview → search: a topic opens its questions');
+  await page.waitForFunction(
+    (n) => document.querySelectorAll('.question-row').length === n,
+    promisedRows,
+    { timeout: 3000 },
+  );
+  step('overview → questions: a topic opens as many questions as it counts');
+
+  await page.goto(url);
+  await page.locator('.home-hero.is-continue', { hasText: 'מתמטיקה דיסקרטית' }).waitFor();
+  await page.locator('.home-go').click();
+  await page.waitForFunction(() => location.hash.startsWith('#/course/discrete'));
+  step('home: the course last opened is one step away');
 
   await page.goto(`${url}#/course/discrete?tab=insights`);
   // The first family stands open; folding and opening it again works the same.

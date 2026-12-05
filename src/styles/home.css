@@ -1,0 +1,199 @@
+/* ============================================================
+   HOME: back to the last course, or any course. Rules: DESIGN.md, "Course picker".
+   ============================================================ */
+
+.home-page {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+  max-inline-size: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--page-pad) 20px;
+}
+.home-page main {
+  flex: 1;
+}
+
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 48px;
+  border-radius: 32px;
+  background: color-mix(in oklab, var(--course, var(--accent)) 10%, var(--card-bg));
+}
+.home-hero::before {
+  content: '';
+  position: absolute;
+  inset-inline-end: -60px;
+  inset-block-start: -40px;
+  inline-size: 240px;
+  block-size: 240px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--course, var(--accent)) 10%, transparent);
+}
+.home-hero h1 {
+  position: relative;
+  margin: 0;
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+}
+.home-hero.is-continue h1 {
+  color: color-mix(in oklab, var(--course) 80%, #000);
+}
+.home-hero p {
+  position: relative;
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--subdued);
+}
+.home-hero.is-continue p {
+  color: var(--course);
+}
+:root[data-dark] .home-hero.is-continue h1,
+:root[data-dark] .home-hero.is-continue p {
+  color: color-mix(in oklab, var(--course) 55%, #fff);
+}
+.home-go {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px 22px;
+  border-radius: 99px;
+  background: var(--course);
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  text-decoration: none;
+}
+.home-go:hover {
+  background: color-mix(in oklab, var(--course) 85%, #000);
+}
+
+.home-choose {
+  margin: 40px 0 16px;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--dark);
+}
+.home-courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.course-card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  block-size: 100%;
+  padding: 22px 24px;
+  border: 1px solid color-mix(in oklab, var(--course) 14%, var(--border));
+  border-radius: 28px;
+  background: color-mix(in oklab, var(--course) 9%, var(--card-bg));
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.course-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px color-mix(in oklab, var(--course) 22%, transparent);
+}
+.course-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.course-card-head small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--subdued);
+}
+.course-card-head b {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--course);
+}
+:root[data-dark] .course-card-head b {
+  color: color-mix(in oklab, var(--course) 55%, #fff);
+}
+.course-card-go {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+  background: var(--course);
+  color: #fff;
+}
+.course-card-stats {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+.course-card-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+  flex: 1 1 auto;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--card-bg);
+}
+.course-card-stats dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--dark);
+}
+.course-card-stats dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- When something breaks ---------- */
+.error-page {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  min-block-size: 100vh;
+  padding: 20px;
+  text-align: center;
+}
+.error-page h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+}
+.error-page p {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .home-hero {
+    padding: 28px 24px;
+    border-radius: 26px;
+  }
+  .home-hero h1 {
+    font-size: 34px;
+  }
+  .home-choose {
+    margin-top: 28px;
+  }
+  .home-courses {
+    grid-template-columns: 1fr;
+  }
+}

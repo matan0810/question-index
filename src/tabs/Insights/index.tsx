@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { Chapter, Exam, QuestionType, Trap } from '../../courses/types';
 import type { LabelKey } from '../../hooks/useLabels';
-import { STRINGS } from '../../strings';
+import { STRINGS, yearSpanText } from '../../strings';
 import {
   pointsCoverage,
   questionKeysByTopic,
@@ -47,9 +47,7 @@ interface Props {
 
 const span = (exams: readonly Exam[]) => {
   const years = exams.map((e) => e.year);
-  const first = Math.min(...years);
-  const last = Math.max(...years);
-  return first === last ? String(first) : `${first}–${last}`;
+  return yearSpanText(Math.min(...years), Math.max(...years));
 };
 
 export default function Insights(props: Props) {

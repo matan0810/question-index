@@ -27,6 +27,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   chapter was worth, subparts and their topics. In study mode, three marks on each question
   (done, hard, later) and your progress per exam. On a phone, the list opens each exam as a
   page of its own.
+- Overview: the topics ranked with their place, their chapter's colour and in how many exams
+  they appear; the chapters as one bar of shares; the question types as filled rows.
+- Home page: the course you last opened is one step away, and each course is a card in its
+  colour.
 - Heat map: one column per year, chapters that open to their topics, a year that opens into
   its sessions, and a small "rising" or "falling" by the topics that moved lately. A cell opens
   its questions. On a phone the names stay and the years scroll, the newest first.
@@ -37,6 +41,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 - The mark's paper has rounded corners, so the tab's icon is no longer a hard square. The
   home-screen icons are drawn on the paper colour, so the phone rounds them without dark corners.
+
+### Fixed
+
+- Year spans read the right way round in Hebrew lines ("2006–2025", not "2025–2006").
 
 ### Removed
 
