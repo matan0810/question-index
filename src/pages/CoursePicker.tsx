@@ -4,6 +4,7 @@ import TopBar from '../components/layout/TopBar';
 import { COURSE_LIST, COURSE_REGISTRY } from '../courses';
 import { readLastCourse } from '../hooks/useLastCourse';
 import { STRINGS } from '../strings';
+import { byUniversity } from '../utils/universities';
 import ContinueHero from './ContinueHero';
 import CourseCard from './CourseCard';
 
@@ -27,13 +28,18 @@ export default function CoursePicker() {
           </section>
         )}
         <h2 className="home-choose">{STRINGS.pickerChoose}</h2>
-        <ul className="home-courses">
-          {COURSE_LIST.map((course) => (
-            <li key={course.id}>
-              <CourseCard course={course} />
-            </li>
-          ))}
-        </ul>
+        {byUniversity(COURSE_LIST, (c) => c.COURSE.university).map((group) => (
+          <section key={group.university} aria-label={group.university}>
+            <h3 className="home-university">{group.university}</h3>
+            <ul className="home-courses">
+              {group.courses.map((course) => (
+                <li key={course.id}>
+                  <CourseCard course={course} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </main>
       <Footer />
     </div>

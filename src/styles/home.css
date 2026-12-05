@@ -81,6 +81,16 @@
   font-weight: 800;
   color: var(--dark);
 }
+/* The university the courses below are taught at: a quiet line, not a heading to read. */
+.home-university {
+  margin: -8px 0 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--subdued);
+}
+section + section .home-university {
+  margin-top: 28px;
+}
 .home-courses {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));

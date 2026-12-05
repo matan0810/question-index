@@ -18,6 +18,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
+- An exam has a previous and a next one, as arrows beside its title and as cards at its end
+  that name them. Next is always the newer exam, however the list is sorted.
+- The university is named on the home page above its courses, not in each course's header.
+- On a phone the course's header is shorter: its numbers are one line, and the two filters
+  share a line.
 - "What the exam looks like" is a card at the top of Overview, each chapter with its points,
   what it asks and its warning, instead of a banner under the header on every tab.
 - The year range opens a grid of the course's years: pick a first year, and a last one if you
@@ -40,6 +45,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Fixed
 
+- A folded chapter in the heat map pointed its arrow away from its name.
 - The year range showed its first or last year twice.
 - A hovered cell of the heat map was hard to see when the cell was dark.
 - An exam whose source names no lecturer no longer says "לא ידוע".

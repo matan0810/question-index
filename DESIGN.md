@@ -43,7 +43,9 @@ chips) are tokens too (`--danger`, `--info`, `--chip-*`), so they follow the the
 user can press is a real `<button>` or `<a>`: it is reached with the keyboard and announced by
 screen readers.
 
-**On a phone** the header is compact, so the tabs are on the first screen, not below it.
+**On a phone** the header is compact, so the tabs are on the first screen, not below it: the
+numbers are one quiet line under the course's name, not a card, and the year range drops its
+word so both filters share a line.
 
 ## 3. Behaviour
 
@@ -51,7 +53,8 @@ screen readers.
 
 The course last opened, with a button back to it (`lastCourse` on the device); on a first
 visit, the site's name and what it does. Below, every course that is not `hidden`, in registry
-order, as a card in its colour with its number of exams, questions and years. In the dark theme a
+order and under a quiet line naming its university (the course's own header names only its
+number), as a card in its colour with its number of exams, questions and years. In the dark theme a
 tint of the colour turns muddy, so the cards stay plain, with a stripe of the colour on top.
 
 ### Header (every tab)
@@ -134,6 +137,10 @@ its own, an exam opens over it, and the back button returns to the list.
   chapter with what it was worth (points, or the count of questions in an exam without points);
   once a question is marked, a dot per question (solved, hard, later) and the counts; then its parts in order, each with "answer N
   of M" and its points, and the questions that belong to no part last.
+- Previous and next: two small arrows beside the title, and two cards at the paper's end that
+  name their exams. When the list runs by date they go through time, whichever way the list is
+  sorted: previous is the older exam, next the newer. Sorted by lecturer, they follow the list.
+  A missing side keeps its place, so the other never moves under the finger.
 - A question: its number in its chapter's colour, its topic and type (each opens the
   questions of that topic or type), its family of recurring questions, its text and its
   subparts; a subpart with a topic of its own shows it. A topic that left the syllabus is

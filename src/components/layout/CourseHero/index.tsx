@@ -40,7 +40,6 @@ export default function CourseHero({ course, exams, filters, progress, start }: 
           <p className="course-hero-kicker">
             <Icon name="book" size={15} />
             {STRINGS.courseKicker} {course.number}
-            {` · ${course.university}`}
           </p>
           <h1>{course.name}</h1>
         </div>

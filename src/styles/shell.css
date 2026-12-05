@@ -541,18 +541,43 @@
   .course-hero-row {
     flex-direction: column;
     align-items: stretch;
-    gap: 16px;
+    gap: 10px;
   }
   .course-hero h1 {
     font-size: 32px;
     letter-spacing: -0.5px;
   }
+  /* On a phone the numbers are one quiet line under the name, not a card of their own. */
+  .hero-stats {
+    gap: 14px;
+    padding: 0;
+    background: none;
+  }
   .hero-stats div {
-    flex: 1;
-    padding-inline: 8px;
+    flex-direction: row-reverse;
+    align-items: baseline;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+  }
+  .hero-stats dd {
+    font-size: 18px;
+  }
+  .hero-stats dt {
+    font-size: 13px;
   }
   .course-hero-filters {
     margin-top: 16px;
+  }
+  /* The calendar and the range say it; the word would push the lecturers to a line of their
+     own. It stays for screen readers. */
+  .year-filter .filter-chip-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .study-progress,
   .start-here {
