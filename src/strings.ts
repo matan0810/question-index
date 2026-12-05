@@ -103,6 +103,7 @@ export const STRINGS = {
   topPoints: 'נק׳',
   coverageTitle: 'כמה צריך ללמוד',
   coverageAxis: 'מספר הנושאים, מהשווה ביותר',
+  coverageOpen: 'לשאלות שלהם',
   askTitle: 'איך שואלים',
   askOther: 'אחר',
   changesTitle: 'מה השתנה לאחרונה',
@@ -183,6 +184,10 @@ export const coverageSub = (k10: number, k20: number | null) =>
   k20 === null
     ? `10 נושאים מכסים ${k10}% מהנקודות`
     : `20 נושאים מכסים ${k20}% מהנקודות, 10 נושאים ${k10}%`;
+export const coverageAt = (topics: number, share: number) =>
+  topics === 1 ? `נושא אחד מכסה ${share}% מהנקודות` : `${topics} נושאים מכסים ${share}% מהנקודות`;
+export const askOpen = (part: string, years: string) => `${part} · ${years}: לשאלות`;
+export const coveragePoint = (topics: number, share: number) => `${topics} נושאים · ${share}%`;
 export const changesSub = (recent: number, earlier: number) =>
   `בכמה מ־${recent} המבחנים האחרונים הופיע הנושא, לעומת ${earlier} שלפניהם`;
 export const changesVersus = (earlier: number, of: number) => `לעומת ${earlier} מתוך ${of}`;

@@ -79,6 +79,7 @@ export default function CourseTabs(props: Props) {
           activeLecturer={state.activeLecturer}
           goToTopic={goToTopic}
           goToFamily={navigation.goToFamily}
+          goToQuestions={navigation.goToQuestions}
           study={marked ? study : null}
         />
       );

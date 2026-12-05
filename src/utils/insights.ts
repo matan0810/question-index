@@ -204,13 +204,19 @@ export function rareTopics(exams: readonly Exam[], isExcluded: IsExcluded) {
     .sort((a, b) => a.exams - b.exams);
 }
 
-/** Share of all points covered by the k most valuable topics, for k = 1 … every topic. */
-export function pointsCoverage(exams: readonly Exam[], isExcluded: IsExcluded): number[] {
-  const values = [...pointsByTopic(exams, isExcluded).values()].sort((a, b) => b - a);
-  const total = values.reduce((sum, v) => sum + v, 0);
+/** One step of the coverage curve: a topic, and the share covered with it and those before. */
+export interface CoverageStep {
+  topic: string;
+  share: number;
+}
+
+/** The topics, most valuable first, each with the share of all points covered up to it. */
+export function pointsCoverage(exams: readonly Exam[], isExcluded: IsExcluded): CoverageStep[] {
+  const values = [...pointsByTopic(exams, isExcluded)].sort((a, b) => b[1] - a[1]);
+  const total = values.reduce((sum, [, v]) => sum + v, 0);
   if (!total) return [];
   let running = 0;
-  return values.map((v) => (running += v) / total);
+  return values.map(([topic, v]) => ({ topic, share: (running += v) / total }));
 }
 
 /** Share of questions of each main type in a set of exams; missing questions are skipped. */

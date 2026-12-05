@@ -179,6 +179,25 @@ async function main() {
   await page.locator('.question-row').first().waitFor();
   step('insights: "change" leads to the filters, a top topic opens its questions');
 
+  // The coverage curve: a marked point opens exactly its topics' questions.
+  await page.goto(`${url}#/course/discrete?tab=insights`);
+  await page.locator('.coverage-point').first().click();
+  await page.waitForFunction(
+    () => (location.hash.match(/topic=([^&]*)/)?.[1] ?? '').split('%2C').length === 10,
+  );
+  await page.locator('.question-row').first().waitFor();
+  // How questions are asked: a segment opens its type in its years; hover dims the others.
+  await page.goto(`${url}#/course/discrete?tab=insights`);
+  const segment = page.locator('button.ask-part').first();
+  await segment.hover();
+  await page.locator('.ask-part.is-dim').first().waitFor();
+  await segment.click();
+  await page.waitForFunction(
+    () => /[?&]type=/.test(location.hash) && /[?&]year=/.test(location.hash),
+  );
+  await page.locator('.question-row').first().waitFor();
+  step('insights: a coverage point opens its topics, a question type opens its questions');
+
   await page.goto(`${url}#/course/discrete?tab=exams`);
   const firstTitle = await page.locator('.exam-paper h2').innerText();
   await page.getByRole('button', { name: 'המבחן הבא' }).click();

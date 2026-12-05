@@ -192,9 +192,13 @@ line on top that says so, with "שינוי" leading to the filters. The numbers 
   chapter's colour, with its points per exam and a bar of its share of exams.
 - **Recurring questions:** the 5 most frequent families, the first open; see below.
 - **How they ask:** the mix of the 5 main question types and "other", recent against earlier;
-  the line under the title names the type whose share moved the most.
-- **How much to learn:** the share of all points covered by the k most valuable topics,
-  marked at 10 and 20. Hidden below 12 topics with points.
+  the line under the title names the type whose share moved the most. A type under the pointer
+  (a segment or its name) lights up in both rows and the others dim; a segment opens that type's
+  questions in its period's years, a name opens them in every year.
+- **How much to learn:** the share of all points covered by the k most valuable topics, marked
+  at 10 and 20. The pointer on the curve adds a point of its own, "k topics · N%"; a marked
+  point (a real button, for the keyboard) or a click on the curve opens exactly those topics'
+  questions. No slider: the drawing is the control. Hidden below 12 topics with points.
 - **What changed:** up to 6 rising and 6 falling topics, each "N of recent against M of
   earlier", and up to 6 rare topics (in 1 or 2 exams).
 

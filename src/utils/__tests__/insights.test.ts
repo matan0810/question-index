@@ -145,7 +145,11 @@ describe('rareTopics', () => {
 
 describe('pointsCoverage', () => {
   it('climbs to one, the most valuable topic first', () => {
-    expect(pointsCoverage(series, none)).toEqual([160 / 240, 210 / 240, 1]);
+    expect(pointsCoverage(series, none).map((s) => s.share)).toEqual([160 / 240, 210 / 240, 1]);
+  });
+
+  it('names its topics in that order', () => {
+    expect(pointsCoverage(series, none).map((s) => s.topic)).toEqual(['a', 'c', 'b']);
   });
 
   it('is empty without points', () => {
@@ -252,7 +256,7 @@ describe('on the real data', () => {
       });
 
       it('has a coverage curve that rises to one', () => {
-        const curve = pointsCoverage(EXAMS, isExcluded);
+        const curve = pointsCoverage(EXAMS, isExcluded).map((s) => s.share);
         if (!hasPoints) return expect(curve).toEqual([]);
         expect(curve.at(-1)).toBeCloseTo(1);
         curve.forEach((v, i) => i && expect(v).toBeGreaterThanOrEqual(curve[i - 1] ?? 0));

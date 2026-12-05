@@ -40,6 +40,8 @@ interface Props {
   activeLecturer: string;
   goToTopic: (topic: string) => void;
   goToFamily: (id: string) => void;
+  /** Opens the Questions tab on these filters, by address key. */
+  goToQuestions: (values: Readonly<Record<string, string>>) => void;
   /** Present once the student has marked a question. */
   study: {
     isDone: (key: string) => boolean;
@@ -130,9 +132,19 @@ export default function Insights(props: Props) {
               recentYears={span(periods.recent)}
               earlierYears={span(periods.earlier)}
               label={(type) => questionTypes[type]?.label ?? type}
+              open={(type, period) => {
+                const of = period && periods[period];
+                const inPeriod = of ? [...new Set(of.map((e) => e.year))].join(',') : '';
+                props.goToQuestions({ type, year: inPeriod });
+              }}
             />
           )}
-          {data.curve.length >= COVERAGE_MIN_TOPICS && <CoverageCard curve={data.curve} />}
+          {data.curve.length >= COVERAGE_MIN_TOPICS && (
+            <CoverageCard
+              steps={data.curve}
+              openTopics={(topics) => props.goToQuestions({ topic: topics.join(',') })}
+            />
+          )}
         </div>
       )}
       {periods.from !== null && (

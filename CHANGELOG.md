@@ -9,6 +9,13 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- In Insights, "how much to learn" shows how much any number of topics covers as the pointer
+  moves along the curve, and a click (or the marked 10 and 20) opens those topics' questions.
+- In "how questions are asked", a type under the pointer lights up in both periods, and a click
+  opens its questions from those years.
+
 ### Changed
 
 - "What the exam looks like" is a card at the top of Overview, each chapter with its points,
