@@ -1,6 +1,6 @@
 # Question Index: working procedure
 
-Question Index (מדד שאלות in Hebrew; repository `matan0810/question-index`) is a study tool for
+Pastpaper (repository `matan0810/question-index`; formerly מדד שאלות) is a study tool for
 university courses: every past exam question, sorted by topic, year and format, with the
 trends and the recurring traps. Live at https://matan0810.github.io/question-index/.
 

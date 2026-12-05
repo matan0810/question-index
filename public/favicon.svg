@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Three ascending bars on a rounded sheet of paper, in the three chapter colours, standing on a baseline -->
-  <rect width="32" height="32" rx="7" fill="#f4f1ea"/>
-  <rect x="7" y="17" width="5" height="8" fill="#2f7d4f"/>
-  <rect x="13.5" y="12" width="5" height="13" fill="#c1440e"/>
-  <rect x="20" y="7" width="5" height="18" fill="#2b4162"/>
-  <rect x="5.5" y="25" width="21" height="1.6" fill="#1a1a1a"/>
+  <!-- Three past papers fanned out, in the three chapter colours, the top one checked. Transparent: the app icons put it on a paper tile (scripts/brand.ts) -->
+  <rect x="2.5" y="8" width="17" height="19.5" rx="3.5" fill="#2b4162" transform="rotate(-12 11 17.75)"/>
+  <rect x="7" y="5.5" width="17" height="19.5" rx="3.5" fill="#c1440e" transform="rotate(-1 15.5 15.25)"/>
+  <rect x="12" y="3" width="17" height="19.5" rx="3.5" fill="#2f7d4f" transform="rotate(10 20.5 12.75)"/>
+  <path d="M16.4 13.2l3 3 5.4-6.2" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(10 20.5 12.75)"/>
 </svg>

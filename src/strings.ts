@@ -3,8 +3,8 @@
  */
 export const STRINGS = {
   // The page around every tab.
-  brandName: 'מדד שאלות',
-  homeLabel: 'מדד שאלות: כל הקורסים',
+  brandName: 'Pastpaper',
+  homeLabel: 'Pastpaper: כל הקורסים',
   switchCourse: 'החלפת קורס',
   allCourses: 'כל הקורסים',
   tagline: 'ניתוח מבחנים, נושאים ומגמות',

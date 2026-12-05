@@ -50,10 +50,6 @@
   text-decoration: none;
   white-space: nowrap;
 }
-.top-bar-home img {
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px var(--border);
-}
 .top-bar-home:hover {
   background: var(--card-bg);
 }

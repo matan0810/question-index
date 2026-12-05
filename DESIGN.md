@@ -24,8 +24,10 @@ Frank Ruhl Libre for numbers and Heebo for text, square cards with a hard 2px of
 Each course has its own colour, the colour of its first chapter, carried by the title, the
 course card, the active tab and the bars.
 
-**The brand**: the name מדד שאלות and its tagline (`brand.json`), and the mark, three ascending
-bars (`public/favicon.svg`), drawn into the icons and the link card by `scripts/brand.ts`.
+**The brand**: the name Pastpaper and its tagline (`brand.json`), and the mark, three past
+papers fanned out in the three chapter colours, the top one checked (`public/favicon.svg`). The
+mark is transparent, for the browser's tab and the top bar; `scripts/brand.ts` puts it on a
+paper tile for the home-screen icons and the link card, which must be full squares.
 
 **Colours that carry meaning** (the study labels, destructive actions, the question-type
 chips) are tokens too (`--danger`, `--info`, `--chip-*`), so they follow the theme. Anything a

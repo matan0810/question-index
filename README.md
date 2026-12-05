@@ -1,4 +1,4 @@
-# Question Index · מדד שאלות
+# Pastpaper
 
 A study tool for university courses: every past exam question of a course, sorted by topic,
 year and format, so a student sees what is asked, how often, and what is likely next. Three

@@ -27,16 +27,21 @@ const page = (body: string) => `<!doctype html><meta charset="utf-8"><style>
   </style><body>${body}</body>`;
 const glow = `radial-gradient(ellipse at 30% 40%, ${brand.accent}33 0%, transparent 60%), ${brand.ink}`;
 
+// The mark is transparent for the browser's tab; an app icon is a full square (the home
+// screen rounds its corners, and iOS fills transparency with black), so the mark sits on a
+// paper tile with room around it.
+const MARK_SHARE = 0.72;
 const icon = (size: number) =>
   page(`<div style="width:${size}px;height:${size}px;background:${brand.paper};display:grid;place-items:center">
-    <img src="${markUrl}" style="width:${size}px;height:${size}px"></div>`);
+    <img src="${markUrl}" style="width:${size * MARK_SHARE}px;height:${size * MARK_SHARE}px"></div>`);
 
 const card =
   page(`<div dir="${rtl ? 'rtl' : 'ltr'}" style="width:${CARD_SIZE.width}px;height:${CARD_SIZE.height}px;
   background:${glow};display:flex;align-items:center;gap:64px;padding:0 96px;color:#fff">
-  <img src="${markUrl}" style="width:240px;height:240px;flex:none;border-radius:48px">
+  <div style="width:240px;height:240px;flex:none;border-radius:48px;background:${brand.paper};display:grid;place-items:center">
+    <img src="${markUrl}" style="width:${240 * MARK_SHARE}px;height:${240 * MARK_SHARE}px"></div>
   <div style="display:flex;flex-direction:column;gap:24px">
-    <div dir="auto" style="font-size:96px;font-weight:800;line-height:1;color:${brand.accent}">${escape(brand.name)}</div>
+    <div style="font-size:96px;font-weight:800;line-height:1;color:${brand.accent}">${escape(brand.name)}</div>
     <div dir="auto" style="font-size:42px;line-height:1.3;opacity:.85">${escape(brand.tagline)}</div>
   </div></div>`);
 

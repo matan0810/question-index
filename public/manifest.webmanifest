@@ -1,6 +1,6 @@
 {
-  "name": "מדד שאלות",
-  "short_name": "מדד שאלות",
+  "name": "Pastpaper",
+  "short_name": "Pastpaper",
   "description": "שאלות ממבחני עבר, ממוינות לפי נושא, שנה ומבנה, ללמוד מהן לקראת המבחן.",
   "start_url": ".",
   "display": "standalone",
