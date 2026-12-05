@@ -189,8 +189,11 @@ describe('studyStanding', () => {
   });
 });
 
+// A course just scaffolded has no exams yet, and nothing to check.
+const coursesWithExams = Object.entries(COURSE_REGISTRY).filter(([, c]) => c.EXAMS.length);
+
 describe('on the real data', () => {
-  for (const [id, course] of Object.entries(COURSE_REGISTRY)) {
+  for (const [id, course] of coursesWithExams) {
     describe(id, () => {
       const { EXAMS, isExcluded, TOPIC_HE, CHAPTERS, QUESTION_TYPES } = course;
       const chapterKeys = new Set(CHAPTERS.map((c) => c.key));

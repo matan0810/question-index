@@ -47,7 +47,8 @@ describe('chapterShares', () => {
 });
 
 describe('on the real data', () => {
-  for (const [id, course] of Object.entries(COURSE_REGISTRY)) {
+  // A course just scaffolded has no exams yet, and nothing to check.
+  for (const [id, course] of Object.entries(COURSE_REGISTRY).filter(([, c]) => c.EXAMS.length)) {
     it(`${id}: a topic's and a type's count is what the Questions tab shows for it`, () => {
       const found = allQuestions(course.EXAMS, 'date', 'desc');
       const query = {

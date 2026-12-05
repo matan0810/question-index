@@ -1,4 +1,4 @@
-import { EXCLUDED_TOPICS, CHAPTERS } from './config';
+import { EXCLUDED_TOPICS } from './config';
 export { EXCLUDED_TOPICS };
 export const isExcluded = (topic: string): boolean => EXCLUDED_TOPICS.has(topic);
 
@@ -61,16 +61,3 @@ export const TOPIC_HE: Record<string, string> = {
   volume_function: 'פונקציית נפח',
   field_char: 'שדה במציין שונה מ-2',
 };
-
-export const COLORS: string[] = [
-  ...CHAPTERS.map((ch) => ch.chipColor ?? ch.color),
-  '#d4a017', // gold
-  '#8a5aab', // purple
-  '#c05050', // red
-  '#a07850', // brown
-  '#3a9696', // teal
-  '#3a7aac', // blue
-  '#9a50c0', // violet
-  '#8e44ad', // bright purple
-  '#16a085', // bright teal
-];

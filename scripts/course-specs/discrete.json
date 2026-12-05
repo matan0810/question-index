@@ -11,23 +11,17 @@
     {
       "key": "א",
       "label": "פרק א — לוגיקה, קבוצות, יחסים, פונקציות ועוצמות",
-      "color": "#2f7d4f",
-      "chipColor": "#3a9d63",
-      "chipBg": "#2f7d4f18"
+      "color": "#2f7d4f"
     },
     {
       "key": "ב",
       "label": "פרק ב — קומבינטוריקה, מנייה ונסיגות",
-      "color": "#c1440e",
-      "chipColor": "#c1440e",
-      "chipBg": "#c1440e18"
+      "color": "#c1440e"
     },
     {
       "key": "ג",
       "label": "פרק ג — תורת הגרפים",
-      "color": "#2b4162",
-      "chipColor": "#4a7aab",
-      "chipBg": "#2b416218"
+      "color": "#2b4162"
     }
   ],
   "excludedTopics": [
@@ -40,7 +34,6 @@
     "graph_coloring",
     "stable_matching"
   ],
-  "trendFromYear": 2016,
   "traps": [
     {
       "t": "זהויות קבוצות, למשל $(A\\setminus B)\\cup(B\\setminus A)=(A\\cup B)\\setminus(A\\cap B)$",
@@ -56,12 +49,30 @@
     }
   ],
   "questionTypes": {
-    "proof_theorem": { "label": "הוכחת משפט", "kind": "theorem" },
-    "proof_short": { "label": "הוכחה", "kind": "proof" },
-    "compute": { "label": "חישוב", "kind": "calc" },
-    "counterexample": { "label": "הוכח/הפרך", "kind": "ts" },
-    "true_false": { "label": "אמת/שקר", "kind": "ts" },
-    "multiple_choice": { "label": "רב-ברירה", "kind": "ts" }
+    "proof_theorem": {
+      "label": "הוכחת משפט",
+      "kind": "theorem"
+    },
+    "proof_short": {
+      "label": "הוכחה",
+      "kind": "proof"
+    },
+    "compute": {
+      "label": "חישוב",
+      "kind": "calc"
+    },
+    "counterexample": {
+      "label": "הוכח/הפרך",
+      "kind": "ts"
+    },
+    "true_false": {
+      "label": "אמת/שקר",
+      "kind": "ts"
+    },
+    "multiple_choice": {
+      "label": "רב-ברירה",
+      "kind": "ts"
+    }
   },
   "topics": {
     "propositional_logic": "לוגיקה פסוקית",
@@ -75,7 +86,6 @@
     "injection_surjection": "חח\"ע ועל",
     "function_composition": "הרכבת פונקציות",
     "cardinality": "עוצמות",
-
     "induction": "אינדוקציה",
     "counting_basic": "ספירה בסיסית",
     "permutations_combinations": "תמורות וצירופים",
@@ -87,7 +97,6 @@
     "catalan": "מספרי קטלן",
     "divisibility": "חלוקה ומחלק משותף",
     "modular_arithmetic": "חשבון מודולרי",
-
     "graph_basic": "גרפים: יסודות",
     "degree_sequence": "סדרת דרגות",
     "trees": "עצים",
@@ -102,19 +111,39 @@
     "latestSession": "תשפ\"ה מועד ב'",
     "latestDate": "20.08.25",
     "chapters": [
-      { "key": "א", "points": 40, "description": "קבוצות, יחסים, פונקציות, עוצמות" },
+      {
+        "key": "א",
+        "points": 40,
+        "description": "קבוצות, יחסים, פונקציות, עוצמות"
+      },
       {
         "key": "ב",
         "points": 47,
         "description": "קומבינטוריקה, ספירה, בינום, נסיגות, מספרים שלמים"
       },
-      { "key": "ג", "points": 13, "description": "תורת הגרפים" }
+      {
+        "key": "ג",
+        "points": 13,
+        "description": "תורת הגרפים"
+      }
     ],
     "badges": [
-      { "label": "9 שאלות, ענו על 8", "variant": "accent" },
-      { "label": "13 נק' לשאלה · מקס' 100", "variant": "accent" },
-      { "label": "מחשבון בלבד", "variant": "neutral" },
-      { "label": "3 שעות", "variant": "neutral" }
+      {
+        "label": "9 שאלות, ענו על 8",
+        "variant": "accent"
+      },
+      {
+        "label": "13 נק' לשאלה · מקס' 100",
+        "variant": "accent"
+      },
+      {
+        "label": "מחשבון בלבד",
+        "variant": "neutral"
+      },
+      {
+        "label": "3 שעות",
+        "variant": "neutral"
+      }
     ]
   }
 }

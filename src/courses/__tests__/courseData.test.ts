@@ -1,10 +1,10 @@
 // Data-integrity checks for the question banks in src/courses/*.
 // These guard the exam data itself (not the UI): every question must point at
 // a topic/type/chapter the course actually declares, ids must be unique inside
-// an exam, andevery part must reference questions that exist.
+// an exam, and every part must reference questions that exist.
 import { describe, it, expect } from 'vitest';
 import { COURSE_LIST } from '../index';
-import { familyMembers, questionKey } from '../../utils/families';
+import { FAMILY_ID, familyMembers, questionKey } from '../../utils/families';
 
 describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
   const { EXAMS, TOPIC_HE, QUESTION_TYPES, CHAPTERS, TRAPS } = course;
@@ -91,7 +91,7 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
   it('gives every trap a unique, address-safe id', () => {
     const ids = TRAPS.map((t) => t.id);
     expect(new Set(ids).size).toBe(ids.length);
-    for (const id of ids) expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    for (const id of ids) expect(id).toMatch(FAMILY_ID);
   });
 
   const keys = new Set(

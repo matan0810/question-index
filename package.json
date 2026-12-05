@@ -18,7 +18,7 @@
     "e2e": "node tests/e2e/smoke.mjs",
     "data:report": "vitest run --silent=false --reporter=dot src/courses/__tests__/completeness.test.ts",
     "bump": "node scripts/bump.ts",
-    "scaffold:course": "node scripts/scaffold-course.mjs"
+    "scaffold:course": "node scripts/scaffold-course.ts"
   },
   "dependencies": {
     "@fontsource/frank-ruhl-libre": "^5.3.0",

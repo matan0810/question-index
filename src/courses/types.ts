@@ -54,6 +54,7 @@ export interface ExamPart {
 }
 
 export interface Exam {
+  /** Unique in the course: `<year>[w]_[קיץ_]<session>_<form>`, such as `2024_א_I`. */
   code: string;
   year: number;
   moed: Moed;
@@ -83,8 +84,6 @@ export interface Chapter {
   key: string;
   label: string;
   color: string;
-  chipColor?: string;
-  chipBg?: string;
 }
 
 /**
@@ -133,12 +132,10 @@ export interface CourseData {
   COURSE: Course;
   CHAPTERS: Chapter[];
   EXCLUDED_TOPICS: ReadonlySet<string>;
-  TREND_FROM_YEAR: number;
   TRAPS: Trap[];
   EXAM_FORMAT: ExamFormat;
   QUESTION_TYPES: Record<string, QuestionType>;
   TOPIC_HE: Record<string, string>;
-  COLORS: string[];
   isExcluded: (topic: string) => boolean;
   EXAMS: Exam[];
 }

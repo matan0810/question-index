@@ -7,3 +7,6 @@ import type { Exam, Question } from '../courses/types';
 /** `<exam code>__<question id>` */
 export const questionKey = (exam: Pick<Exam, 'code'>, question: Pick<Question, 'id'>): string =>
   `${exam.code}__${question.id}`;
+
+/** A family's id is its address (`?family=<id>`): lowercase words joined by hyphens. */
+export const FAMILY_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;

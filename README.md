@@ -37,8 +37,9 @@ Live at https://matan0810.github.io/question-index/
 
 1. Write a spec like `scripts/course-specs/discrete.json` (the course, its chapters, topics in
    syllabus order, question types, exam format) and run `npm run scaffold:course` with it. It
-   writes `src/courses/<id>/config.ts`, `topics.ts` and an empty `exams.ts`, and registers the
-   course in `src/courses/index.ts`.
+   writes `src/courses/<id>/config.ts`, `topics.ts` and an empty `exams.ts`, and adds the
+   course to `src/courses/index.ts`. With `"hidden": true` in the spec's `course`, the course
+   stays off the home page (its address still opens it) until it is removed from `config.ts`.
 2. Fill `exams.ts` from the source PDFs. The shape of an exam, a question and a part is
    `Exam` in `src/courses/types.ts`.
 3. `npm run check` validates the new data, and `npm run data:report` lists what it still

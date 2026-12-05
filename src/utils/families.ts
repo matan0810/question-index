@@ -1,9 +1,9 @@
 import type { Exam, FullQuestion, Trap } from '../courses/types';
 import { examDateCompare } from './sorting';
-import { questionKey } from './keys';
+import { FAMILY_ID, questionKey } from './keys';
 
 /** The key a question is saved and linked under: its exam's code and its own id. */
-export { questionKey };
+export { FAMILY_ID, questionKey };
 
 /** A family's appearances among the given exams, oldest first. */
 export interface FamilyMember {

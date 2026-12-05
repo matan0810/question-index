@@ -1,7 +1,7 @@
 import type { Chapter, Course, ExamFormat, QuestionType, Trap } from '../types';
 
 // ─────────────────────────────────────────────────────────────────────
-//  src/courses/algebra2/config.js
+//  src/courses/algebra2/config.ts
 //  Course-level metadata: course identity, chapter mapping,
 //  excluded topics, traps, latest exam format.
 // ─────────────────────────────────────────────────────────────────────
@@ -23,27 +23,21 @@ export const CHAPTERS: Chapter[] = [
     key: 'א',
     label: 'פרק א — פולינומים, ע"ע, לכסינות (פרקים 1+2)',
     color: '#2b4162',
-    chipColor: '#4a7aab',
-    chipBg: '#2b416218',
   },
   {
     key: 'ב',
     label: "פרק ב — אופרטורים נילפוטנטיים וצורת ז'ורדן (פרק 3)",
     color: '#c1440e',
-    chipColor: '#c1440e',
-    chipBg: '#c1440e18',
   },
   {
     key: 'ג',
     label: 'פרק ג — מכפלה פנימית ואופרטורים (פרקים 4+5)',
     color: '#3a5a40',
-    chipColor: '#5a8a5a',
-    chipBg: '#3a5a4018',
   },
 ];
 
 // Topics that appear in old exams but are no longer in the current syllabus.
-// Excluded from trend graphs but still recorded in the data.
+// Out of the current syllabus: kept in the data, dimmed, and left out of Insights.
 export const EXCLUDED_TOPICS: ReadonlySet<string> = new Set([
   'bilinear_form', // תבנית בילינארית – הוסר מהסילבוס
   'dual_space', // מרחב דואלי / פונקציונלים – הוסר
@@ -52,8 +46,6 @@ export const EXCLUDED_TOPICS: ReadonlySet<string> = new Set([
   'quadratic_form', // תבנית ריבועית – הוסר/הוקטן
   'field_char', // שדה במציין שונה מ-2 – שולי
 ]);
-
-export const TREND_FROM_YEAR = 2016;
 
 export const TRAPS: Trap[] = [
   {

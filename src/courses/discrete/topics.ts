@@ -1,9 +1,9 @@
-import { EXCLUDED_TOPICS, CHAPTERS } from './config';
+import { EXCLUDED_TOPICS } from './config';
 export { EXCLUDED_TOPICS };
 export const isExcluded = (topic: string): boolean => EXCLUDED_TOPICS.has(topic);
 
 // Ordered by the official 80181 syllabus (11 sections). Earlier keys sort
-// earlier in stats, trends, and search. Topics that show up in old exams but
+// earlier everywhere they are listed. Topics that show up in old exams but
 // are no longer in the syllabus live in the EXCLUDED block at the end.
 export const TOPIC_HE: Record<string, string> = {
   // ── 1. קבוצות ולוגיקה ─────────────────────────────────────
@@ -84,17 +84,3 @@ export const TOPIC_HE: Record<string, string> = {
   generating_functions: 'פונקציות יוצרות',
   stable_matching: 'שידוכים יציבים',
 };
-
-// Heatmap palette: per-chapter colors first, then a shared fallback palette.
-export const COLORS: string[] = [
-  ...CHAPTERS.map((ch) => ch.chipColor ?? ch.color),
-  '#d4a017',
-  '#8a5aab',
-  '#c05050',
-  '#a07850',
-  '#3a9696',
-  '#3a7aac',
-  '#9a50c0',
-  '#8e44ad',
-  '#16a085',
-];

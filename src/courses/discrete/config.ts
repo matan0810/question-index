@@ -1,7 +1,7 @@
 import type { Chapter, Course, ExamFormat, QuestionType, Trap } from '../types';
 
 // ─────────────────────────────────────────────────────────────────────
-//  src/courses/discrete/config.js
+//  src/courses/discrete/config.ts
 //  Course-level metadata: identity, chapters, excluded topics, traps,
 //  question types, and the latest exam format.
 // ─────────────────────────────────────────────────────────────────────
@@ -20,27 +20,21 @@ export const CHAPTERS: Chapter[] = [
     key: 'א',
     label: 'פרק א — לוגיקה, קבוצות, יחסים, פונקציות ועוצמות',
     color: '#2f7d4f',
-    chipColor: '#3a9d63',
-    chipBg: '#2f7d4f18',
   },
   {
     key: 'ב',
     label: 'פרק ב — קומבינטוריקה, מנייה ונסיגות',
     color: '#c1440e',
-    chipColor: '#c1440e',
-    chipBg: '#c1440e18',
   },
   {
     key: 'ג',
     label: 'פרק ג — תורת הגרפים',
     color: '#2b4162',
-    chipColor: '#4a7aab',
-    chipBg: '#2b416218',
   },
 ];
 
-// Topics present in old exams but no longer in the current syllabus.
-// Recorded in the data but excluded from trend graphs.
+// Topics of old exams that are out of the current syllabus: kept in the data, dimmed,
+// and left out of Insights.
 export const EXCLUDED_TOPICS: ReadonlySet<string> = new Set([
   'divisibility', // תורת המספרים – אינה בסילבוס
   'divisors_count', // מספר/סכום מחלקים – אינה בסילבוס
@@ -49,8 +43,6 @@ export const EXCLUDED_TOPICS: ReadonlySet<string> = new Set([
   'generating_functions', // פונקציות יוצרות – אינה בסילבוס
   'stable_matching', // שידוכים יציבים – אינה בסילבוס
 ]);
-
-export const TREND_FROM_YEAR = 2020;
 
 export const TRAPS: Trap[] = [
   {

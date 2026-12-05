@@ -1,52 +1,6 @@
 import type { Exam } from '../types';
 
-// ─────────────────────────────────────────────────────────────────────
-//  src/courses/discrete/exams.js
-//
-//  Schema:
-//    {
-//      code: "<year>_<moed>_I",          // unique identifier
-//      year: 2024,
-//      moed: "א" | "ב" | "ג",            // exam session
-//      semester: "spring" | "winter" | "summer" | "annual",  // when course was taught
-//      date: "dd.mm.yy",
-//      lecturers: ["…", "…"],
-//      duration_hours: 3 | 2.5,
-//      total_points: 100,
-//      verified: true,                    // checked page-by-page against the PDF
-//      parts: [                           // ordered parts of the exam
-//        {
-//          name: "חלק א'",
-//          points: 30,                    // total points available in this part
-//          choose: 2,                     // student answers this many questions
-//          from: ["א1", "א2", "א3"],      // out of these (refs question.id)
-//          mandatory: ["א1"]              // optional: question(s) that must be answered
-//        }
-//      ],
-//      questions: [
-//        {
-//          id: "א1",                      // "<chapter><number>" or "Q<number>"
-//          number: 1,                     // sequential number on the exam
-//          chapter: "א" | "ב" | "ג",      // primary chapter
-//          chapters: ["א","ג"],           // optional: if it spans chapters
-//          type: "proof_theorem"          // one of QUESTION_TYPES keys; a
-//                | "...",                 // multi-part question carries extra
-//                                         // types on its subparts instead of "mixed".
-//          topic: "topic_key",            // primary topic from TOPIC_HE
-//          topics: ["k1","k2"],           // optional: secondary topics
-//          points: 25,                    // points for this question
-//          summary: "Short description with $LaTeX$.",
-//          subparts: [                    // optional; for multi-part questions.
-//            { id: "א", points: 10, type: "compute", topic: "...", summary: "…" },
-//            { id: "ב", points: 15, type: "proof_short", topic: "...", summary: "…" },
-//          ]
-//        }
-//      ]
-//    }
-//
-//  A question is counted under every topic it touches — primary topic,
-//  any topics:[], and each subpart's topic — across stats, trends, and search.
-// ─────────────────────────────────────────────────────────────────────
+// The exams, oldest first; the shape is Exam in ../types.ts.
 
 export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════

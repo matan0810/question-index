@@ -1,63 +1,6 @@
 import type { Exam } from '../types';
 
-// ─────────────────────────────────────────────────────────────────────
-//  src/courses/algebra2/exams.js
-//
-//  Schema:
-//    {
-//      code: "<year>_<moed>_I",          // unique identifier
-//      year: 2024,
-//      moed: "א" | "ב" | "ג",            // exam session
-//      semester: "spring" | "winter",     // when course was taught
-//      date: "dd.mm.yy",
-//      lecturers: ["…", "…"],
-//      duration_hours: 3 | 2.5,
-//      total_points: 100,
-//      verified: true,                    // checked page-by-page against the PDF
-//      parts: [                           // ordered parts of the exam
-//        {
-//          name: "חלק א'",
-//          points: 30,                    // total points available in this part
-//          choose: 2,                     // student answers this many questions
-//          from: ["א1", "א2", "א3"],      // out of these (refs question.id)
-//          mandatory: ["א1"]              // optional: question(s) that must be answered
-//        }
-//      ],
-//      questions: [
-//        {
-//          id: "א1",                      // "<chapter><number>" or "Q<number>"
-//          number: 1,                     // sequential number on the exam
-//          chapter: "א" | "ב" | "ג",      // primary chapter
-//          chapters: ["א","ג"],           // optional: if it spans chapters
-//          type: "proof_theorem"          // see types below — one specific type;
-//                | "proof_short"          // a multi-part question carries its
-//                | "compute"              // extra types on its subparts, not a
-//                | "true_false"           // catch-all "mixed".
-//                | "counterexample"       // הוכיחו או הפריכו
-//                | "definition_apply",    // הגדירו ויישום
-//          topic: "topic_key",            // primary topic from TOPIC_HE
-//          topics: ["k1","k2"],           // optional: secondary topics
-//          points: 25,                    // points for this question
-//          summary: "Short description with $LaTeX$.",
-//          subparts: [                    // optional; for multi-part questions.
-//            // Each subpart has its own type/topic; the question then surfaces
-//            // under every type it covers (see questionTypes) — computation here,
-//            // proof there — instead of a single "mixed" label.
-//            { id: "א", points: 10, type: "compute", topic: "...", summary: "…" },
-//            { id: "ב", points: 15, type: "proof_short", topic: "...", summary: "…" },
-//          ]
-//        }
-//      ]
-//    }
-//
-//  Question types:
-//    proof_theorem      — proof of a known theorem ("הוכיחו את משפט …")
-//    proof_short        — short proof of a specific claim
-//    compute            — pure computation (find $D$, find $J$, $\dim W$, …)
-//    true_false         — "true or false with justification" (older exams)
-//    counterexample     — "prove or disprove" / "הוכיחו או הפריכו"
-//    definition_apply   — "define X, then apply"
-// ─────────────────────────────────────────────────────────────────────
+// The exams, oldest first; the shape is Exam in ../types.ts.
 
 export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
