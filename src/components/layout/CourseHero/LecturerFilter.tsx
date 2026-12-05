@@ -1,5 +1,6 @@
 import { STRINGS } from '../../../strings';
 import Icon from '../../ui/Icon';
+import SelectMenu from '../../ui/SelectMenu';
 
 interface Props {
   lecturers: readonly string[];
@@ -10,21 +11,17 @@ interface Props {
 export default function LecturerFilter({ lecturers, value, setValue }: Props) {
   if (lecturers.length < 2) return null;
   return (
-    <label className={value ? 'filter-chip is-active' : 'filter-chip'}>
-      <Icon name="user" size={15} />
-      <select
-        aria-label={STRINGS.lecturerLabel}
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-      >
-        <option value="">{STRINGS.allLecturers}</option>
-        {lecturers.map((l) => (
-          <option key={l} value={l}>
-            {l}
-          </option>
-        ))}
-      </select>
-      <Icon name="chevronDown" size={14} className="filter-chip-caret" />
-    </label>
+    <SelectMenu
+      label={STRINGS.lecturerLabel}
+      value={value}
+      options={[
+        { value: '', label: STRINGS.allLecturers },
+        ...lecturers.map((l) => ({ value: l, label: l })),
+      ]}
+      choose={setValue}
+      className={value ? 'filter-chip is-active' : 'filter-chip'}
+      icon={<Icon name="user" size={15} />}
+      align="end"
+    />
   );
 }

@@ -309,11 +309,33 @@ async function main() {
 
   // The exams' order is one control apart from the filters, and sets both keys at once.
   await page.goto(`${url}#/course/discrete?tab=exams`);
-  await page.locator('.exams-order select').selectOption('date:asc');
+  await page.locator('.exams-order .sort-segments button').nth(1).click();
   await page.waitForFunction(
     () => /examSort=date/.test(location.hash) && /examDir=asc/.test(location.hash),
   );
+  assert.equal(
+    await page.locator('.exams-order .sort-segments [aria-pressed="true"]').count(),
+    1,
+    'one order is chosen',
+  );
   step('exams: the order is its own control and changes in one step');
+
+  // The lecturer: the site's own menu, worked by keyboard. It opens on the choice it holds.
+  const lecturer = page.locator('.course-hero-filters [aria-haspopup="listbox"]');
+  await lecturer.click();
+  await page.locator('.select-menu-list [aria-selected="true"]:focus').waitFor();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => /[?&]activeLecturer=/.test(location.hash));
+  await page.locator('.select-menu-list').waitFor({ state: 'detached' });
+  assert.equal(await lecturer.evaluate((b) => b === document.activeElement), true, 'focus returns');
+  await lecturer.click();
+  await page.keyboard.press('Escape');
+  await page.locator('.select-menu-list').waitFor({ state: 'detached' });
+  await lecturer.click();
+  await page.locator('.select-menu-list li').first().click();
+  await page.waitForFunction(() => !/[?&]activeLecturer=/.test(location.hash));
+  step('lecturer: a menu of the site, chosen by keyboard or tap, closed by Escape');
 
   // The student's progress is the most valuable thing the site keeps: it must survive a reload.
   await page.goto(`${url}#/course/discrete?tab=search&topic=pigeonhole`);

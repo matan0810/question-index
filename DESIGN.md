@@ -39,7 +39,10 @@ share sheet where there is one, a copied link otherwise. When the service worker
 address with the site, the site opens the course itself.
 
 **Colours that carry meaning** (the study labels, destructive actions, the question-type
-chips) are tokens too (`--danger`, `--info`, `--chip-*`), so they follow the theme. Anything a
+chips) are tokens too (`--danger`, `--info`, `--chip-*`), so they follow the theme. A choice
+from a list is the site's own menu (`SelectMenu`), never the browser's: it opens on the value
+held, arrows move along it, Enter or a tap chooses, Escape or a tap elsewhere closes. A list's
+order is three short segments (new, old, lecturer), one tap each. Anything a
 user can press is a real `<button>` or `<a>`: it is reached with the keyboard and announced by
 screen readers.
 
@@ -142,9 +145,12 @@ its own, an exam opens over it, and the back button returns to the list.
   name their exams. When the list runs by date they go through time, whichever way the list is
   sorted: previous is the older exam, next the newer. Sorted by lecturer, they follow the list.
   A missing side keeps its place, so the other never moves under the finger.
-- A question: its number in its chapter's colour, its topic and type (each opens the
+- A question: its number in its chapter's colour, its topics and type (each opens the
   questions of that topic or type), its family of recurring questions, its text and its
-  subparts; a subpart with a topic of its own shows it. A topic that left the syllabus is
+  subparts. Most questions with parts are about more than one topic (136 of Linear Algebra
+  2's 147), so the head names every topic the parts name, the question's own first, and when
+  the parts differ each part names its own, the first one too; when they agree none does. A
+  subpart names its topic when it differs from its part's (`questionTopics`). A topic that left the syllabus is
   dimmed and marked.
 - Marks: three on each question, each on or off by itself (done, hard, later), behind one
   small ⋯ button that opens a menu, so they take no room and are never set by a stray tap. Once

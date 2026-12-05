@@ -1,40 +1,40 @@
 import { STRINGS } from '../../strings';
-import Icon from './Icon';
 
 interface Props {
   by: string;
   dir: string;
   /** Both change in one step, so neither is lost (one address update). */
   setSort: (by: string, dir: string) => void;
-  /** "Newest first" and "oldest first", in the words of what is listed. */
+  /** "Newest first" and "oldest first" in full, in the words of what is listed. */
   newest: string;
   oldest: string;
 }
 
-// The order of a list, one control apart from its filters: date either way, or by lecturer.
+// The order of a list, apart from its filters: three short segments, one tap each.
 export default function SortSelect({ by, dir, setSort, newest, oldest }: Props) {
+  const current = by === 'lecturer' ? 'lecturer:asc' : `date:${dir || 'desc'}`;
   const sorts = [
-    { value: 'date:desc', label: newest },
-    { value: 'date:asc', label: oldest },
-    { value: 'lecturer:asc', label: STRINGS.questionsByLecturer },
+    { value: 'date:desc', short: STRINGS.sortNew, full: newest },
+    { value: 'date:asc', short: STRINGS.sortOld, full: oldest },
+    { value: 'lecturer:asc', short: STRINGS.sortLecturer, full: STRINGS.questionsByLecturer },
   ];
   return (
-    <label className="search-sort">
-      <Icon name="sort" size={16} />
-      <select
-        value={`${by || 'date'}:${by === 'lecturer' ? 'asc' : dir || 'desc'}`}
-        aria-label={STRINGS.questionsSort}
-        onChange={(e) => {
-          const [nextBy = 'date', nextDir = 'desc'] = e.target.value.split(':');
-          setSort(nextBy, nextDir);
-        }}
-      >
-        {sorts.map((s) => (
-          <option key={s.value} value={s.value}>
-            {s.label}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div className="sort-segments" role="group" aria-label={STRINGS.questionsSort}>
+      {sorts.map((s) => (
+        <button
+          key={s.value}
+          type="button"
+          aria-pressed={s.value === current}
+          aria-label={s.full}
+          title={s.full}
+          onClick={() => {
+            const [nextBy = 'date', nextDir = 'desc'] = s.value.split(':');
+            setSort(nextBy, nextDir);
+          }}
+        >
+          {s.short}
+        </button>
+      ))}
+    </div>
   );
 }

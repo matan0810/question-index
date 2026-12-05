@@ -9,6 +9,14 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- A question whose parts are about different topics names them all at its head, and each
+  part names its own, so it is clear which part is about what.
+- The order of a list is three short buttons (חדש, ישן, מרצה) instead of a drop-down.
+- The lecturer and the exam filters open a menu in the site's look, worked by keyboard too,
+  instead of the browser's drop-down.
+
 ## [1.3.0] - 2026-12-05
 
 ### Added

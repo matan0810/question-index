@@ -92,15 +92,34 @@
   font-size: 12px;
   color: var(--subdued);
 }
-.exam-filter select {
+.exam-filter .select-menu {
+  display: flex;
+}
+.exam-filter-button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
   min-inline-size: 0;
-  padding: 6px 8px;
+  padding: 6px 10px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--card-bg);
   font: inherit;
   font-size: 13px;
   color: var(--dark);
+  cursor: pointer;
+}
+.exam-filter-button b {
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.exam-filter-button:hover,
+.exam-filter-button[aria-expanded='true'] {
+  border-color: color-mix(in srgb, var(--course) 45%, var(--border));
 }
 .exam-filter-check {
   display: flex;
@@ -488,7 +507,4 @@
   margin: 10px 2px 6px;
   font-size: 13px;
   color: var(--subdued);
-}
-.exams-order .search-sort {
-  block-size: 34px;
 }

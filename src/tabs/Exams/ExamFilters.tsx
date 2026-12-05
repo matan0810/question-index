@@ -1,3 +1,4 @@
+import SelectMenu, { type MenuOption } from '../../components/ui/SelectMenu';
 import { STRINGS } from '../../strings';
 import { MOED_OPTIONS, SEMESTER_OPTIONS } from '../../utils/sessions';
 
@@ -29,21 +30,21 @@ function Select(props: {
   label: string;
   value: string;
   set: (v: string) => void;
-  all?: string;
-  options: readonly { value: string; label: string }[];
+  all: string;
+  options: readonly MenuOption[];
 }) {
   return (
-    <label className="exam-filter">
-      <span>{props.label}</span>
-      <select value={props.value} onChange={(e) => props.set(e.target.value)}>
-        {props.all !== undefined && <option value="">{props.all}</option>}
-        {props.options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div className="exam-filter">
+      <span aria-hidden="true">{props.label}</span>
+      <SelectMenu
+        label={props.label}
+        value={props.value}
+        options={[{ value: '', label: props.all }, ...props.options]}
+        choose={props.set}
+        className="exam-filter-button"
+        align="stretch"
+      />
+    </div>
   );
 }
 
