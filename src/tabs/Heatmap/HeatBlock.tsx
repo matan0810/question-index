@@ -32,7 +32,7 @@ export default function HeatBlock(props: Props) {
   const title = chapter ? (
     <button type="button" className="reset-button" aria-expanded={open} onClick={props.toggle}>
       <span className="heat-chevron">
-        <Icon name={open ? 'chevronDown' : 'chevronStart'} size={14} />
+        <Icon name={open ? 'chevronDown' : 'chevronEnd'} size={14} />
       </span>
       <span className="heat-chapter-name ink-c" title={chapter.label}>
         {chapterShortName(chapter.label)}
