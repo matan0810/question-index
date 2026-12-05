@@ -9,6 +9,23 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- A question shows each part once: the parts written in its text and its subparts are one list,
+  subparts indented under their part, a part of another topic named beside it.
+- The heat map puts the newest years next to the names on a wide screen too, so they show
+  without scrolling, and shortens long chapter names.
+- In the Questions filters a chapter's name is a quiet heading, picked whole by a "כל הפרק"
+  box, and a choice no longer makes other values vanish: they stay in place, dimmed when they
+  would show nothing.
+- Links and rows light up softly under the pointer instead of being underlined.
+
+### Fixed
+
+- English notes from the data ("EXCLUDED") no longer show in Linear Algebra 2's questions,
+  and seven of its questions no longer list their parts twice.
+- A Discrete Mathematics topic name showed raw formula code.
+
 ## [1.2.0] - 2026-12-05
 
 ### Added

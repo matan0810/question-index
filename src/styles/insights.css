@@ -222,9 +222,19 @@
   background: var(--c);
   opacity: 0.75;
 }
-.top-topic:hover .top-topic-name,
-.change-row:hover .ink-c {
-  text-decoration: underline;
+.top-topic,
+.change-row {
+  margin-inline: -10px;
+  padding-inline: 10px;
+  inline-size: calc(100% + 20px);
+  border-radius: 10px;
+  transition: background-color 0.15s;
+}
+.top-topic:hover,
+.change-row:hover,
+.top-topic:focus-visible,
+.change-row:focus-visible {
+  background: color-mix(in oklab, var(--c, var(--course)) 9%, transparent);
 }
 
 /* ---------- Recurring questions ---------- */

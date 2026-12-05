@@ -93,7 +93,8 @@ same count the Questions tab shows for that topic and year (`src/utils/heatmap.t
   starts open. A topic sits under the chapter most of its questions belong to (or, if it is
   never a question's main topic, of the questions it appears in), in syllabus order, those out
   of the syllabus last and dimmed. A chapter's row counts each question once.
-- **Columns.** One per year, with how many exams it had, the latest year marked. A year's head
+- **Columns.** One per year, newest next to the names (older years scroll away from them),
+  with how many exams it had, the latest year marked. A year's head
   opens it into one column per exam and closes it again.
 - **Shades.** Four steps of the course colour up to the largest cell, counted separately for
   chapters' rows and topics' rows; the numbers are in the cells, so the legend is "less → more".
@@ -101,8 +102,9 @@ same count the Questions tab shows for that topic and year (`src/utils/heatmap.t
   year, or the exam's year, session and semester.
 - **Trends.** A small "עולה" or "יורד" by a topic that rose or fell, by the Insights rule
   below; hovering it gives the numbers. No chart: the trends belong to Insights.
-- **On a phone** the topic names stay put and the years scroll sideways, the newest next to the
-  names; a chapter's name takes a line of its own above its row, and a topic's trend goes under
+- **Chapter names** are short: without the syllabus reference in brackets, at most two lines;
+  the full name is the row's tooltip.
+- **On a phone** the topic names stay put and the years scroll sideways; a chapter's name takes a line of its own above its row, and a topic's trend goes under
   its name. The page itself never scrolls sideways.
 
 ### Exams
@@ -130,11 +132,12 @@ its own, an exam opens over it, and the back button returns to the list.
 
 Every question in view (the tab's address keeps its old name, `tab=search`), searched by text
 (its summary, its topics' names, its exam) and narrowed by facets: topic (grouped under the
-chapter most of its questions belong to; a chapter's name picks the whole chapter), question
+chapter most of its questions belong to; the chapter's first box, "כל הפרק", picks all of it), question
 type, year, session, semester, lecturer, and, once anything is marked, the student's marks. Within a facet
 the values are alternatives; across facets all must hold. Each value shows how many questions
-choosing it would show, given every other filter; a value that would show none is left out
-unless it is chosen. A facet's values sit in the address comma-separated (`topic=trees,graphs`);
+choosing it would show, given every other filter. Values keep their place and their order (the
+course's, most asked first) whatever is chosen, so a click never moves what is under the
+pointer; one that would show none is dimmed and cannot be picked, unless it is chosen. A facet's values sit in the address comma-separated (`topic=trees,graphs`);
 unknown values are ignored.
 
 - Years and lecturer appear twice, on purpose. The header's range is the standing choice,
@@ -143,7 +146,10 @@ unknown values are ignored.
 - Questions whose every topic left the syllabus are hidden unless asked for; the latest year
   can be hidden to practise on it blind.
 - A row: where it comes from (year, session, semester, question number, which opens the exam's
-  paper), its tags, text and subparts, its points, and the ⋯ menu of marks. On a
+  paper), its tags, its text, its points, and the ⋯ menu of marks. The text lists each part
+  once: a text written "א) … ב) …" takes its subparts under the parts they name (`א.i` under
+  `א`), and a part of another topic names it, with "לא בחומר" when it left the syllabus
+  (`questionLayout`, `src/utils/parts.ts`). On a
   phone the number goes and the points join the source line.
 - 50 rows at a time. On a wide screen the facets stand beside the results; on a phone they
   open in a sheet from the bottom whose button shows how many questions it will show.
