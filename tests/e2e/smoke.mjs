@@ -450,7 +450,18 @@ async function main() {
     { timeout: 3000 },
   );
 
+  // Where to start opens Overview on a phone, not the header.
+  await phone.goto(`${url}#/course/discrete`);
+  await phone.locator('.overview-start .topic-link').first().waitFor();
+  assert.equal(
+    await phone.locator('.course-hero .start-here').count(),
+    0,
+    'the header stays short',
+  );
+
   await phone.goto(`${url}#/course/discrete?tab=exams`);
+  const phoneRow = await phone.locator('.exam-item-main small').first().innerText();
+  assert.match(phoneRow, /^[\d.]+$/, 'a row of the list shows its date alone');
   await phone.locator('.exam-item').first().click();
   await phone.locator('.exam-paper').waitFor();
   await noOverflow(phone, 'phone exam paper');
@@ -460,7 +471,7 @@ async function main() {
   const tabsTop = await phone.getByRole('tablist').evaluate((el) => el.getBoundingClientRect().top);
   assert.ok(tabsTop < 600, `the tabs start at ${tabsTop}px: they should be on the first screen`);
   step(
-    'phone: the home page and every tab fit the width, the tabs are on the first screen, the filter sheet narrows the questions, an exam opens over the list',
+    'phone: the home page and every tab fit the width, the tabs are on the first screen, where to start opens Overview, the filter sheet narrows the questions, an exam opens over the list',
   );
   await context.close();
 

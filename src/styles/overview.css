@@ -311,3 +311,15 @@
     font-size: 22px;
   }
 }
+
+/* Where to start, on a phone: the header has no room for it, so Overview opens with it. */
+.overview-start {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card-bg);
+}
+.overview-start .start-here {
+  margin: 0;
+}

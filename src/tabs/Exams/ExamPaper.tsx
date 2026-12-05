@@ -60,16 +60,18 @@ export default function ExamPaper({ exam, neighbours, onOpen, onBack, ...ctx }: 
         <div>
           <h2 id={`paper-${exam.code}`}>
             {examTitle(exam.year, sessionName(exam.moed), examSemesterLabel(exam))}
-          </h2>
-          <p className="paper-meta">
-            {meta.join(' · ')}
             {exam.verified && (
-              <span className="paper-verified">
-                <Icon name="check" size={13} />
-                {STRINGS.examsVerified}
+              <span
+                className="paper-verified"
+                role="img"
+                aria-label={STRINGS.examsVerified}
+                title={STRINGS.examsVerified}
+              >
+                <Icon name="check" size={14} />
               </span>
             )}
-          </p>
+          </h2>
+          <p className="paper-meta">{meta.join(' · ')}</p>
         </div>
         <PaperPager {...neighbours} onOpen={onOpen} compact />
       </header>

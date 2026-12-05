@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import StartHere, { type StartHereProps } from '../../components/layout/CourseHero/StartHere';
 import type { Chapter, Exam, ExamFormat, QuestionType } from '../../courses/types';
 import { STRINGS } from '../../strings';
 import { topicChapters } from '../../utils/insights';
@@ -19,6 +20,8 @@ export interface OverviewProps {
   goToType: (type: string) => void;
   /** The latest exam's shape, shown on top. */
   format: ExamFormat;
+  /** Where to start, shown here when the header has no room for it. */
+  start: StartHereProps | null;
 }
 
 // What the course asks most: its topics ranked, and the split by chapter and by question type.
@@ -33,6 +36,11 @@ export default function Overview(props: OverviewProps) {
   const colorOf = (topic: string) => chapters.find((c) => c.key === chapterOf.get(topic))?.color;
   return (
     <>
+      {props.start && (
+        <div className="overview-start">
+          <StartHere {...props.start} />
+        </div>
+      )}
       <ExamFormatCard chapters={chapters} format={props.format} />
       <div className="overview">
         <TopicRanking

@@ -201,12 +201,17 @@
   font-size: 13px;
   color: var(--subdued);
 }
+/* Checked against the source: a small tick by the title, named by its label and tooltip. */
 .paper-verified {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 22px;
+  block-size: 22px;
+  margin-inline-start: 8px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--done-text) 15%, transparent);
   color: var(--done-text);
+  vertical-align: middle;
 }
 /* Previous and next: two cards at the paper's end, and two small arrows by its title. */
 .paper-pager {
@@ -273,6 +278,7 @@
   border-radius: 50%;
 }
 :root[data-dark] .paper-pager button svg,
+:root[data-dark] .paper-back,
 :root[data-dark] .insight-base .text-button {
   color: color-mix(in oklab, var(--course) 55%, #fff);
 }

@@ -13,6 +13,7 @@ import { useExamFormat } from '../hooks/useExamFormat';
 import { useFamilyIndex } from '../hooks/useFamilyIndex';
 import { useGlobalFilters } from '../hooks/useGlobalFilters';
 import { useLabels } from '../hooks/useLabels';
+import { PHONE_QUERY, useMediaQuery } from '../hooks/useMediaQuery';
 import { useRememberCourse } from '../hooks/useLastCourse';
 import { useProgress } from '../hooks/useProgress';
 import { useSearchFilters } from '../hooks/useSearchFilters';
@@ -55,6 +56,9 @@ export default function CourseApp({ course }: { course: CourseData }) {
   const marked = progress.doneCount + labels.labelCount > 0;
   const isHard = useCallback((key: string) => hasLabel(key, 'hard'), [hasLabel]);
   const guide = useStudyGuide(course, exams, isDone, isHard);
+  // On a phone the header stays short: where to start opens Overview instead.
+  const phone = useMediaQuery(PHONE_QUERY);
+  const start = { topics: guide.start, open: navigation.goToTopic };
   const resetAll = () => {
     progress.resetProgress();
     labels.resetLabels();
@@ -83,7 +87,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
                 }
               : null
           }
-          start={{ topics: guide.start, open: navigation.goToTopic }}
+          start={phone ? null : start}
         />
         <TabBar tab={navigation.activeTab} setTab={navigation.setActiveTab} />
         <CourseTabs
@@ -98,6 +102,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
           examFormat={derivedExamFormat}
           study={study}
           marked={marked}
+          start={phone && !marked ? start : null}
         />
         <Footer />
       </div>

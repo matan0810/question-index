@@ -2,7 +2,6 @@ import Icon from '../../components/ui/Icon';
 import type { Exam } from '../../courses/types';
 import type { ExamGroup } from '../../utils/examPaper';
 import { examTitle, sessionName } from '../../strings';
-import { examLecturerLabel } from '../../utils/lecturers';
 import { examSemesterLabel } from '../../utils/sessions';
 
 interface Props {
@@ -12,7 +11,7 @@ interface Props {
   onOpen: (code: string) => void;
   /** In study mode: how many of an exam's questions are done, of how many. */
   progress: ((exam: Exam) => { done: number; total: number }) | null;
-  /** The phone's list is a page of its own, with room for the lecturers. */
+  /** The phone's list is a page of its own: each row shows an arrow to its exam. */
   roomy: boolean;
   /** Year headings repeat the year in each title only when grouped otherwise. */
   byYear: boolean;
@@ -43,11 +42,7 @@ export default function ExamList({ groups, current, onOpen, progress, roomy, byY
                   >
                     <span className="exam-item-main">
                       <b>{title}</b>
-                      <small>
-                        {roomy
-                          ? [exam.date, examLecturerLabel(exam)].filter(Boolean).join(' · ')
-                          : exam.date}
-                      </small>
+                      <small>{exam.date}</small>
                     </span>
                     {p && p.done > 0 && (
                       <span

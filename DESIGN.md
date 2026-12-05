@@ -45,7 +45,7 @@ screen readers.
 
 **On a phone** the header is compact, so the tabs are on the first screen, not below it: the
 numbers are one quiet line under the course's name, not a card, and the year range drops its
-word so both filters share a line.
+word so both filters share a line. "Where to start" opens Overview instead of the header.
 
 ## 3. Behaviour
 
@@ -133,8 +133,8 @@ how many exams it holds (the same control as the Questions tab's). On a wide scr
 the one in the address (`exam=<code>`), else the first listed. On a phone the list is a page of
 its own, an exam opens over it, and the back button returns to the list.
 
-- The paper: the title (year, session, semester), the date, lecturers, duration and whether
-  it was checked against the source (no lecturer when the source names none); a chip per
+- The paper: the title (year, session, semester) with a tick when it was checked against the
+  source, then the date, lecturers and duration (no lecturer when the source names none); a chip per
   chapter with what it was worth (points, or the count of questions in an exam without points);
   once a question is marked, a dot per question (solved, hard, later) and the counts; then its parts in order, each with "answer N
   of M" and its points, and the questions that belong to no part last.

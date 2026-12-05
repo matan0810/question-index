@@ -1,3 +1,4 @@
+import type { StartHereProps } from '../components/layout/CourseHero/StartHere';
 import type { StudyMarks } from '../components/question/StudyMenu';
 import type { CourseData, Exam, ExamFormat } from '../courses/types';
 import type { useExamFilters } from '../hooks/useExamFilters';
@@ -24,11 +25,13 @@ interface Props {
   study: StudyMarks;
   /** The student has marked a question of the course. */
   marked: boolean;
+  /** Where to start, when the header has no room for it (a phone). */
+  start: StartHereProps | null;
 }
 
 // The open tab, given what it needs of the course and the page's state.
 export default function CourseTabs(props: Props) {
-  const { course, exams, tab, navigation, study, marked, ...state } = props;
+  const { course, exams, tab, navigation, study, marked, start, ...state } = props;
   const data = {
     exams,
     topicHe: course.TOPIC_HE,
@@ -88,6 +91,7 @@ export default function CourseTabs(props: Props) {
         <Overview
           {...data}
           format={state.examFormat}
+          start={start}
           goToTopic={goToTopic}
           goToChapter={navigation.goToChapter}
           goToType={goToType}
