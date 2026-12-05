@@ -3,7 +3,7 @@ import { useUrlParam } from './useUrlParam';
 import type { Params, SetParams } from './params';
 import type { Exam } from '../courses/types';
 import { examYears } from '../utils/aggregate';
-import { buildLecturersList, examMatchesLecturer } from '../utils/lecturers';
+import { examMatchesLecturer, lecturersInYears } from '../utils/lecturers';
 
 // localStorage sentinel: user explicitly chose no lower bound (distinguishes "never set" from "cleared").
 const ALL_YEARS = '0';
@@ -86,7 +86,10 @@ export function useGlobalFilters(
     [exams, activeLecturer, yearFrom, yearTo],
   );
 
-  const lecturers = useMemo(() => buildLecturersList(exams), [exams]);
+  const lecturers = useMemo(
+    () => lecturersInYears(exams, yearFrom, yearTo, activeLecturer),
+    [exams, yearFrom, yearTo, activeLecturer],
+  );
   const years = useMemo(() => examYears(exams), [exams]);
 
   return {

@@ -4,6 +4,7 @@ import {
   examMatchesLecturer,
   examLecturerLabel,
   buildLecturersList,
+  lecturersInYears,
 } from '../lecturers';
 import { exam } from '../../test/fixtures';
 
@@ -80,5 +81,19 @@ describe('buildLecturersList', () => {
 
   it('returns an empty list for no exams', () => {
     expect(buildLecturersList([])).toEqual([]);
+  });
+});
+
+describe('lecturersInYears', () => {
+  const list = [
+    exam({ code: 'a', year: 2012, lecturers: ['old'] }),
+    exam({ code: 'b', year: 2024, lecturers: ['new'] }),
+  ];
+  it('leaves out a lecturer with no exam in the years', () => {
+    expect(lecturersInYears(list, 2016, null, '')).toEqual(['new']);
+    expect(lecturersInYears(list, null, null, '')).toEqual(['new', 'old']);
+  });
+  it('keeps the one chosen, so it can be undone', () => {
+    expect(lecturersInYears(list, 2016, 2026, 'old')).toEqual(['new', 'old']);
   });
 });

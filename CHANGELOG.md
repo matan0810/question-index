@@ -45,6 +45,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Fixed
 
+- The lecturer list at the top no longer offers lecturers with no exam in the chosen years.
 - A folded chapter in the heat map pointed its arrow away from its name.
 - The year range showed its first or last year twice.
 - A hovered cell of the heat map was hard to see when the cell was dark.

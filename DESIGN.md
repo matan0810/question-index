@@ -61,7 +61,8 @@ tint of the colour turns muddy, so the cards stay plain, with a stripe of the co
 
 The course and two global filters that narrow every tab at once: a year range and a lecturer.
 The year range is saved per course on the device; on a first visit it starts 10 years back
-(`DEFAULT_LOOKBACK`), since older exams follow older syllabi. The lecturer is in the address.
+(`DEFAULT_LOOKBACK`), since older exams follow older syllabi. The lecturer is in the address;
+its list holds only lecturers with an exam in the chosen years, and the one chosen.
 
 - **The year range** is one chip that reads as the range and opens a grid of the course's years
   with exams, each once: a first pick starts a range open to the latest year ("from 2016 on",
