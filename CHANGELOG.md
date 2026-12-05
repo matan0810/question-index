@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-05
+
 ### Changed
 
 - A question whose parts are about different topics names them all at its head, and each
