@@ -11,17 +11,18 @@ interface Props extends QuestionLinks {
   study: Pick<StudyMarks, 'hasLabel'> | null;
 }
 
-// A question's tags and text, wherever it is shown: the topics in the head are the ones its
-// parts name, so a part is never left to guess which topic it is about.
+// A question's tags and text, wherever it is shown: the head names every topic the question
+// is counted under, so a filter by any of them shows why the question is there.
 export default function QuestionContent({ questionKey, question: q, study, ...links }: Props) {
   const { topic } = q;
   const layout = useMemo(() => questionLayout(q.summary, q.subparts ?? []), [q]);
-  const { topics, perPart } = questionTopics(layout, topic);
+  const { topics, perPart, secondary } = questionTopics(layout, topic, q.topics);
   return (
     <>
       <QuestionTags
         questionKey={questionKey}
         topics={topics}
+        secondary={secondary}
         type={q.type}
         study={study}
         {...links}

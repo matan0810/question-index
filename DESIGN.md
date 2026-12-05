@@ -151,7 +151,9 @@ its own, an exam opens over it, and the back button returns to the list.
   subparts. Most questions with parts are about more than one topic (136 of Linear Algebra
   2's 147), so the head names every topic the parts name, the question's own first, and when
   the parts differ each part names its own, the first one too; when they agree none does. A
-  subpart names its topic when it differs from its part's (`questionTopics`). A topic that left the syllabus is
+  subpart names its topic when it differs from its part's (`questionTopics`). Topics the
+  question touches besides (its `topics`) come last, quieter: grey, not in the chapter's
+  colour. The head so names every topic the question is counted under. A topic that left the syllabus is
   dimmed and marked.
 - Marks: three on each question, each on or off by itself (done, hard, later), behind one
   small ⋯ button that opens a menu, so they take no room and are never set by a stray tap. Once

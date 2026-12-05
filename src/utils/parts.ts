@@ -171,19 +171,27 @@ export interface QuestionTopics {
   topics: string[];
   /** Its parts are about different topics, so each part names its own. */
   perPart: boolean;
+  /** Topics it touches besides (the question's `topics`), none of the above. */
+  secondary: string[];
 }
 
 /**
  * What a question is about, part by part. A part without a topic of its own is about its
  * question's, and a subpart without one about its part's.
  */
-export function questionTopics(layout: QuestionLayout, topic: string): QuestionTopics {
+export function questionTopics(
+  layout: QuestionLayout,
+  topic: string,
+  besides: readonly string[] = [],
+): QuestionTopics {
   const all = layout.parts.flatMap((p) => {
     const own = p.topic ?? topic;
     return [own, ...p.subs.map((s) => s.topic ?? own)];
   });
+  const topics = [...new Set([topic, ...all])];
   return {
-    topics: [...new Set([topic, ...all])],
+    topics,
     perPart: all.some((t) => t !== topic),
+    secondary: [...new Set(besides)].filter((t) => !topics.includes(t)),
   };
 }

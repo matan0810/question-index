@@ -13,6 +13,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 - A question whose parts are about different topics names them all at its head, and each
   part names its own, so it is clear which part is about what.
+- A question shows the other topics it touches, quieter, after its own: filtered by one of
+  them, it is clear why the question is there.
 - The order, the lecturer and the exam filters open a menu in the site's look, worked by keyboard too,
   instead of the browser's drop-down.
 

@@ -204,17 +204,26 @@ describe('questionTopics', () => {
 
   it('names one topic when every part is about it', () => {
     const layout = questionLayout('א) x; ב) y', [sub('ב', 'm')]);
-    expect(questionTopics(layout, 'm')).toEqual({ topics: ['m'], perPart: false });
+    expect(questionTopics(layout, 'm')).toEqual({ topics: ['m'], perPart: false, secondary: [] });
   });
 
   it('lists the question’s topic first, then each part’s, once', () => {
     const layout = questionLayout('א) x; ב) y; ג) z', [sub('ב', 'b'), sub('ג', 'b')]);
-    expect(questionTopics(layout, 'm')).toEqual({ topics: ['m', 'b'], perPart: true });
+    expect(questionTopics(layout, 'm')).toEqual({
+      topics: ['m', 'b'],
+      perPart: true,
+      secondary: [],
+    });
   });
 
   it('lets a subpart without a topic take its part’s', () => {
     const layout = questionLayout('א) x', [sub('א', 'a'), sub('א.1')]);
-    expect(questionTopics(layout, 'a')).toEqual({ topics: ['a'], perPart: false });
+    expect(questionTopics(layout, 'a')).toEqual({ topics: ['a'], perPart: false, secondary: [] });
+  });
+
+  it('adds the topics it touches besides, once and after the others', () => {
+    const layout = questionLayout('א) x; ב) y', [sub('ב', 'b')]);
+    expect(questionTopics(layout, 'm', ['b', 's', 's']).secondary).toEqual(['s']);
   });
 
   it('marks most questions with parts of the real data as mixed, and none without parts', () => {
@@ -223,8 +232,10 @@ describe('questionTopics', () => {
       for (const e of course.EXAMS)
         for (const q of e.questions) {
           if (q.missing || !q.topic) continue;
-          const t = questionTopics(questionLayout(q.summary, q.subparts ?? []), q.topic);
+          const t = questionTopics(questionLayout(q.summary, q.subparts ?? []), q.topic, q.topics);
           expect(t.topics[0]).toBe(q.topic);
+          // The head names every topic the question is counted under.
+          for (const x of q.topics ?? []) expect([...t.topics, ...t.secondary]).toContain(x);
           if (!q.subparts?.length) expect(t.perPart).toBe(false);
           if (t.perPart) mixed++;
         }

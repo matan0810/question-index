@@ -40,6 +40,10 @@
   font-size: 14.5px;
   font-weight: 800;
 }
+.question-topic.is-secondary {
+  font-weight: 600;
+  color: var(--subdued);
+}
 .question-type {
   font-size: 12.5px;
   color: var(--muted);
