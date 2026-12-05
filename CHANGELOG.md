@@ -11,7 +11,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
-- A new name and mark: Pastpaper, three past papers fanned out in the course colours. The tab
+- A new name, mark and tagline: Pastpaper, "המקום המושלם להתכונן למבחן", three past papers fanned out in the course colours. The tab
   shows the mark on a clear background; the home-screen icon and the link card show it on a
   paper tile.
 - Marks are always there, with no study-mode switch: each question has a small ⋯ menu for done

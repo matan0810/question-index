@@ -1,7 +1,7 @@
 {
   "name": "Pastpaper",
   "short_name": "Pastpaper",
-  "description": "שאלות ממבחני עבר, ממוינות לפי נושא, שנה ומבנה, ללמוד מהן לקראת המבחן.",
+  "description": "המקום המושלם להתכונן למבחן",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#1a1a1a",

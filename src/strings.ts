@@ -29,8 +29,7 @@ export const STRINGS = {
   lecturerLabel: 'מרצה',
   progressReset: 'איפוס',
   progressResetTitle: 'איפוס כל הסימונים',
-  progressResetBody:
-    'כל הסימונים יוסרו: בוצע, קשה ולחזור אליה. השאלות עצמן לא ישתנו. אי אפשר לבטל.',
+  progressResetBody: 'כל הסימונים יוסרו: פתרתי, קשה ולהמשך. השאלות עצמן לא ישתנו. אי אפשר לבטל.',
   progressResetConfirm: 'איפוס הכול',
   formatTitle: 'מבנה המבחן האחרון',
   formatChapter: 'פרק',
