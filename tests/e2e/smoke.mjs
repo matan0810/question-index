@@ -219,6 +219,20 @@ async function main() {
   );
   step('heat map: a chapter opens, a year opens into its sessions, a cell shows its questions');
 
+  // A choice in the filters never moves the others: what was under the pointer stays there.
+  await page.goto(`${url}#/course/discrete?tab=search`);
+  await page.locator('.question-row').first().waitFor();
+  const chips = page.locator('.facet-chip');
+  const chipCount = await chips.count();
+  const boxes = await page.locator('.facet-check').count();
+  await chips.first().click();
+  await page.waitForFunction(() => /[?&]type=/.test(location.hash));
+  assert.equal(await chips.count(), chipCount, 'every chip stays after a choice');
+  assert.equal(await page.locator('.facet-check').count(), boxes, 'every topic stays too');
+  await page.locator('.facet-check.is-whole').first().click();
+  await page.waitForFunction(() => /[?&]chapter=/.test(location.hash));
+  step('filters: a choice keeps every value in place; a chapter is picked from its first box');
+
   // The student's progress is the most valuable thing the site keeps: it must survive a reload.
   await page.goto(`${url}#/course/discrete?tab=search&topic=pigeonhole`);
   await page.locator('.question-row').first().waitFor();
@@ -337,7 +351,7 @@ async function main() {
   await phone.getByRole('button', { name: 'סינון', exact: true }).click();
   const action = phone.locator('.filter-sheet-action');
   const before = await action.textContent();
-  await phone.locator('.filter-sheet .facet-check').first().click();
+  await phone.locator('.filter-sheet .facet-check:not(.is-whole)').first().click();
   await phone.waitForFunction(() => /[?&]topic=/.test(location.hash));
   // The button's count follows the choice a render later: read it once it has changed.
   await phone.waitForFunction(

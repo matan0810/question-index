@@ -20,8 +20,8 @@ export interface HeatmapProps {
   goToQuestions: (values: Readonly<Record<string, string>>) => void;
 }
 
-// Topics down, years across. On a phone the newest years sit by the names and the rest
-// scroll; on a wide screen the years run from the names, oldest first, as on a timeline.
+// Topics down, years across. The newest years sit by the names, so what matters most shows
+// without scrolling; older years run away from them.
 export default function Heatmap(props: HeatmapProps) {
   const { exams, chapters, topicHe, isExcluded, recentFrom } = props;
   const phone = useMediaQuery(PHONE_QUERY);
@@ -35,10 +35,7 @@ export default function Heatmap(props: HeatmapProps) {
     return next;
   };
 
-  const columns = useMemo(() => {
-    const all = heatColumns(exams, openYears);
-    return phone ? all.reverse() : all;
-  }, [exams, openYears, phone]);
+  const columns = useMemo(() => heatColumns(exams, openYears).reverse(), [exams, openYears]);
   const blocks = useMemo(
     () => heatGrid({ exams, chapters, topicHe, isExcluded, recentFrom }, columns),
     [exams, chapters, topicHe, isExcluded, recentFrom, columns],

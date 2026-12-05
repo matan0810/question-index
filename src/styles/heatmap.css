@@ -115,7 +115,7 @@
 .heat-chapter th,
 .heat-topic th {
   min-inline-size: 150px;
-  max-inline-size: 300px;
+  max-inline-size: 260px;
   padding-inline-end: 14px;
 }
 .heat-chapter th button,
@@ -140,8 +140,14 @@
   color: var(--card-bg);
 }
 .heat-chapter-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   font-size: 15px;
   font-weight: 800;
+  text-align: start;
 }
 .heat-chapter th small,
 .heat-chapter-title small {

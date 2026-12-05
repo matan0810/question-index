@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import type { Chapter } from '../../courses/types';
 import { STRINGS, moreTopics } from '../../strings';
+import { chapterShortName } from '../../utils/chapters';
 
 // Topics shown per chapter before "more"; a chosen topic is always shown.
 const SHOWN = 6;
@@ -21,7 +22,7 @@ interface Props {
   toggleChapter: (chapter: string) => void;
 }
 
-// The topics, under their chapters in the chapters' colours; a chapter's name picks all of it.
+// The topics, under their chapters' names; a chapter's first box picks all of it.
 export default function TopicFacet(props: Props) {
   const { groups, chosen, counts, name, toggle } = props;
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
@@ -35,21 +36,27 @@ export default function TopicFacet(props: Props) {
           : topics.filter((t, i) => i < SHOWN || chosen.includes(t));
         return (
           <div key={id} className="topic-group" style={{ '--c': chapter?.color } as CSSProperties}>
-            {chapter ? (
-              <button
-                type="button"
-                className="topic-group-name ink-c"
-                aria-pressed={props.chosenChapters.includes(chapter.key)}
-                onClick={() => props.toggleChapter(chapter.key)}
-              >
-                {chapter.label}
-              </button>
-            ) : (
-              <p className="topic-group-name">{STRINGS.questionsOtherTopics}</p>
+            <p className="topic-group-name" title={chapter?.label}>
+              {chapter ? chapterShortName(chapter.label) : STRINGS.questionsOtherTopics}
+            </p>
+            {chapter && (
+              <label className="facet-check is-whole">
+                <input
+                  type="checkbox"
+                  checked={props.chosenChapters.includes(chapter.key)}
+                  onChange={() => props.toggleChapter(chapter.key)}
+                />
+                <span>{STRINGS.heatWholeChapter}</span>
+              </label>
             )}
             {shown.map((t) => (
               <label key={t} className="facet-check">
-                <input type="checkbox" checked={chosen.includes(t)} onChange={() => toggle(t)} />
+                <input
+                  type="checkbox"
+                  checked={chosen.includes(t)}
+                  disabled={!counts.get(t) && !chosen.includes(t)}
+                  onChange={() => toggle(t)}
+                />
                 <span>{name(t)}</span>
                 <small>{counts.get(t) ?? 0}</small>
               </label>

@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import Icon from '../../components/ui/Icon';
 import { STRINGS, topicCount } from '../../strings';
+import { chapterShortName } from '../../utils/chapters';
 import type { ChapterBlock, HeatColumn } from '../../utils/heatmap';
 import HeatCells from './HeatCells';
 import TrendMark from './TrendMark';
@@ -33,7 +34,9 @@ export default function HeatBlock(props: Props) {
       <span className="heat-chevron">
         <Icon name={open ? 'chevronDown' : 'chevronStart'} size={14} />
       </span>
-      <span className="heat-chapter-name ink-c">{chapter.label}</span>
+      <span className="heat-chapter-name ink-c" title={chapter.label}>
+        {chapterShortName(chapter.label)}
+      </span>
       <small>{topicCount(block.topics.length)}</small>
     </button>
   ) : (

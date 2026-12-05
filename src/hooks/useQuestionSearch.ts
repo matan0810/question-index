@@ -78,13 +78,12 @@ export function useQuestionSearch(
   const topicCounts = counts('topic');
 
   // Topics under the chapter most of their questions belong to; those with none come last.
+  // The order is the course's, most asked first, and stays put while filters change, so a
+  // click never moves what is under the pointer.
   const chapterOf = topicChapters(exams);
   const topicGroups = [...chapters, null].map((chapter) => ({
     chapter,
-    topics: values.topic
-      .filter((t) => (chapterOf.get(t) ?? null) === (chapter?.key ?? null))
-      .filter((t) => (topicCounts.get(t) ?? 0) > 0 || chosen.topic.includes(t))
-      .sort((a, b) => (topicCounts.get(b) ?? 0) - (topicCounts.get(a) ?? 0)),
+    topics: values.topic.filter((t) => (chapterOf.get(t) ?? null) === (chapter?.key ?? null)),
   }));
 
   const label = (facet: Facet, v: string): string => {
