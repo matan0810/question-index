@@ -165,3 +165,39 @@ Hash addresses, so GitHub Pages serves every one of them.
 | `…&examYear=&examMoed=…`      | Exams filters                              |
 | `…&exam=<code>`               | Exams, the open exam                       |
 | `…&activeLecturer=`           | The header's lecturer filter               |
+
+## 6. Course data
+
+What a course must hold to be added, and what it should hold for the site to show everything.
+The shape is `Exam` in `src/courses/types.ts`; a new course starts with
+`npm run scaffold:course` (README, "Adding a course").
+
+**Required.** `npm run check` fails without them (`src/courses/__tests__/courseData.test.ts`).
+
+| What             | Rule                                                                         |
+| ---------------- | ---------------------------------------------------------------------------- |
+| Course           | Name, short name, number, university; chapters with a key, label and colour  |
+| Topics           | In syllabus order; those that left the syllabus marked excluded              |
+| Question types   | Each with a label and a kind                                                 |
+| Exam             | A unique code, a year from 1990 to this year, a session, at least a question |
+| Question         | An id unique in its exam; a declared chapter, type and topic; its text       |
+| Secondary topics | Declared topics only, on the question or its subparts                        |
+| Subpart points   | Together no more than the question's points                                  |
+| Parts            | Point only at questions of their exam                                        |
+| Families         | A unique address-safe id; real questions, each once, from 3 exams or more    |
+
+**Recommended.** The site works without them and hides what they would enable.
+`npm run data:report` lists what each course lacks, and CI prints the list on every run
+(`src/courses/completeness.ts`).
+
+| What                                           | Enables                                                          |
+| ---------------------------------------------- | ---------------------------------------------------------------- |
+| Points on every question                       | Points per topic, "how much to learn", chapter weights by points |
+| A topic on every subpart                       | The subpart's own topic, its points counted under it             |
+| The text of every question                     | The question everywhere (a lost one shows a note)                |
+| Lecturers of every exam                        | The lecturer filter                                              |
+| The date of every exam                         | The order of exams within a year                                 |
+| Parts of every exam                            | The paper by parts, "answer N of M"                              |
+| Every exam checked against its PDF             | The "checked" mark (`verified: true`)                            |
+| Families of recurring questions                | Recurring questions in Insights and on each question             |
+| 4 exams or more in the last 3 years and before | What rose and fell; how questions are asked now                  |

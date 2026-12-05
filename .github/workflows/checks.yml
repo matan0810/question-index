@@ -30,6 +30,9 @@ jobs:
       - name: Known vulnerabilities in build and test tools (report only)
         run: npm audit --audit-level=high || echo "::warning::Advisories in dev dependencies; see the log above."
       - run: npm run check
+      # What each course's data still lacks; it never fails (DESIGN.md, "Course data").
+      - name: Course data report
+        run: npm run data:report
 
   browser:
     name: Browser smoke test (desktop and phone, Hebrew and English)

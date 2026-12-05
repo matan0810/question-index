@@ -6,7 +6,7 @@ import StudyButtons, { type StudyMarks } from '../../components/question/StudyBu
 import Icon from '../../components/ui/Icon';
 import type { Exam, Question } from '../../courses/types';
 import { STRINGS, pointsText } from '../../strings';
-import { progressKey } from '../../utils/insights';
+import { questionKey } from '../../utils/keys';
 import { questionDisplayNumber } from '../../utils/questions';
 
 export interface PaperContext {
@@ -36,7 +36,7 @@ export default function PaperQuestion({ exam, question: q, ...ctx }: Props) {
       </li>
     );
 
-  const key = progressKey(exam, q);
+  const key = questionKey(exam, q);
   const { study } = ctx;
   const done = study?.isDone(key) ?? false;
   const excluded = ctx.isExcluded(q.topic);

@@ -6,7 +6,7 @@
  *   node scripts/families.ts <course id> [threshold, default 0.35]
  */
 import type { Exam, FullQuestion } from '../src/courses/types.ts';
-import { questionKey } from '../src/utils/families.ts';
+import { questionKey } from '../src/utils/keys.ts';
 
 const [courseId, thresholdArg] = process.argv.slice(2);
 if (!courseId || !/^[a-z0-9]+$/.test(courseId)) {

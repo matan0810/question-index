@@ -29,6 +29,7 @@ Live at https://matan0810.github.io/question-index/
 - `npm run build && npm run e2e`: the browser test.
 - `npm run bump -- patch|minor|major`: prepare a release (`CLAUDE.md`, section 9).
 - `npm run scaffold:course -- scripts/course-specs/<id>.json`: start a new course.
+- `npm run data:report`: what each course's data still lacks (`DESIGN.md`, "Course data").
 - `node scripts/families.ts <course> [threshold]`: suggest families of recurring questions
   (`DESIGN.md`).
 
@@ -40,7 +41,8 @@ Live at https://matan0810.github.io/question-index/
    course in `src/courses/index.ts`.
 2. Fill `exams.ts` from the source PDFs. The shape of an exam, a question and a part is
    `Exam` in `src/courses/types.ts`.
-3. `npm run check` validates the new data.
+3. `npm run check` validates the new data, and `npm run data:report` lists what it still
+   lacks. What is required and what is recommended: `DESIGN.md`, "Course data".
 
 ## Layout
 

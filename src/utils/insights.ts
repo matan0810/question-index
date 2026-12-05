@@ -1,4 +1,5 @@
-import type { Exam, Question } from '../courses/types';
+import type { Exam } from '../courses/types';
+import { questionKey } from './keys';
 import { questionTopics } from './questions';
 
 // The numbers behind the Insights tab and the heat map's trend marks. Rules and thresholds:
@@ -182,16 +183,13 @@ export function typeShares(exams: readonly Exam[]): Map<string, number> {
   return new Map([...counts].map(([type, n]) => [type, n / total]));
 }
 
-/** The question's key in the saved progress and labels. */
-export const progressKey = (exam: Exam, question: Question) => `${exam.code}__${question.id}`;
-
 /** For each topic, the progress keys of its questions in view. */
 export function questionKeysByTopic(exams: readonly Exam[]): Map<string, string[]> {
   const keys = new Map<string, string[]>();
   for (const exam of exams)
     for (const q of exam.questions)
       for (const t of questionTopics(q))
-        keys.set(t, [...(keys.get(t) ?? []), progressKey(exam, q)]);
+        keys.set(t, [...(keys.get(t) ?? []), questionKey(exam, q)]);
   return keys;
 }
 

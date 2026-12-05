@@ -23,6 +23,29 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
     expect(new Set(codes).size).toBe(codes.length);
   });
 
+  // The required fields of the data standard (DESIGN.md, "Course data"); the recommended ones
+  // are reported by completeness.test.ts (`npm run data:report`) without failing.
+  it('has questions in every exam, and a plausible year', () => {
+    const thisYear = new Date().getFullYear();
+    for (const exam of EXAMS) {
+      expect(exam.questions.length, `${exam.code} has no questions`).toBeGreaterThan(0);
+      expect(exam.year, exam.code).toBeGreaterThanOrEqual(1990);
+      expect(exam.year, exam.code).toBeLessThanOrEqual(thisYear);
+    }
+  });
+
+  it.each(allQuestions)('%s has its text', (_key, q) => {
+    expect(q.summary.trim()).not.toBe('');
+  });
+
+  it.each(allQuestions.filter(([, q]) => q.points !== undefined && q.subparts?.length))(
+    '%s gives its subparts no more points than it has',
+    (_key, q) => {
+      const given = (q.subparts ?? []).reduce((sum, sp) => sum + (sp.points ?? 0), 0);
+      expect(given).toBeLessThanOrEqual(q.points ?? 0);
+    },
+  );
+
   it('has unique question ids within each exam', () => {
     for (const exam of EXAMS) {
       const ids = exam.questions.map((q) => q.id);

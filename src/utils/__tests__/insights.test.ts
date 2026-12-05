@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import {
   pointsByTopic,
   pointsCoverage,
-  progressKey,
   questionKeysByTopic,
   rareTopics,
   splitPeriods,
@@ -13,6 +12,7 @@ import {
   typeMix,
 } from '../insights';
 import { exam, question } from '../../test/fixtures';
+import { questionKey } from '../keys';
 import { COURSE_REGISTRY } from '../../courses';
 
 const none = () => false;
@@ -172,7 +172,7 @@ describe('studyStanding', () => {
     const first = series[0];
     const q = first?.questions[0];
     if (!first || !q) throw new Error('fixture');
-    expect(progressKey(first, q)).toBe('e0__q1');
+    expect(questionKey(first, q)).toBe('e0__q1');
     expect(questionKeysByTopic(series).get('b')).toEqual(['e5__q2', 'e6__q2', 'e7__q2']);
   });
 });

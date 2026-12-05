@@ -1,7 +1,7 @@
 import type { Exam, Question } from '../courses/types';
 import { examLecturerLabel } from './lecturers';
 import { normalizeExamPart } from './parts';
-import { progressKey } from './insights';
+import { questionKey } from './keys';
 
 // The exam as a paper: its sections in order, what each chapter is worth, and the student's
 // progress on it. Rules: DESIGN.md, "Exams".
@@ -79,7 +79,7 @@ export function examProgress(
   isDone: (key: string) => boolean,
   hasLabel: (key: string, label: 'hard' | 'later') => boolean,
 ): ExamProgress {
-  const keys = exam.questions.filter((q) => !q.missing).map((q) => progressKey(exam, q));
+  const keys = exam.questions.filter((q) => !q.missing).map((q) => questionKey(exam, q));
   return {
     total: keys.length,
     done: keys.filter(isDone).length,
