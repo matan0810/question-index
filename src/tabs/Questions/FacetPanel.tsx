@@ -54,6 +54,7 @@ export default function FacetPanel({ search, filters, showMarks }: Props) {
         chosen={chosen.year}
         label={(v) => v}
         counts={counts('year')}
+        limit={9}
         toggle={(v) => filters.toggleFacet('year', v)}
       />
       <ChipFacet
@@ -81,6 +82,7 @@ export default function FacetPanel({ search, filters, showMarks }: Props) {
           chosen={chosen.lecturer}
           label={(v) => v}
           counts={counts('lecturer')}
+          limit={6}
           toggle={(v) => filters.toggleFacet('lecturer', v)}
         />
       )}

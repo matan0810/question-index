@@ -197,8 +197,27 @@
   color: var(--muted);
 }
 .facet-more {
-  margin-top: 2px;
+  margin-top: 4px;
+  padding: 3px 6px;
+  border-radius: 8px;
+  font-size: 13px;
   color: var(--course);
+}
+.facet-more:hover {
+  background: color-mix(in oklab, var(--course) 10%, transparent);
+}
+.facet-check,
+.facet-chip {
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.facet-check:not(:has(input:disabled, input:checked)):hover {
+  background: var(--hover-bg);
+}
+.facet-chip:not(:disabled, [aria-pressed='true']):hover {
+  border-color: color-mix(in oklab, var(--course) 45%, var(--border));
+  background: color-mix(in oklab, var(--course) 6%, var(--card-bg));
 }
 .facet-chips {
   display: flex;

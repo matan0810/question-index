@@ -1,10 +1,11 @@
 import { useState, type CSSProperties } from 'react';
 import type { Chapter } from '../../courses/types';
 import { STRINGS, moreTopics } from '../../strings';
+import { shownValues } from '../../utils/facetList';
 import { chapterShortName } from '../../utils/chapters';
 
 // Topics shown per chapter before "more"; a chosen topic is always shown.
-const SHOWN = 6;
+const SHOWN = 5;
 
 export interface TopicGroup {
   chapter: Chapter | null;
@@ -31,9 +32,13 @@ export default function TopicFacet(props: Props) {
       <legend>{STRINGS.questionsTopic}</legend>
       {groups.map(({ chapter, topics }) => {
         const id = chapter?.key ?? '';
-        const shown = open.has(id)
-          ? topics
-          : topics.filter((t, i) => i < SHOWN || chosen.includes(t));
+        const isOpen = open.has(id);
+        const shown = shownValues(topics, chosen, SHOWN, isOpen);
+        const flip = () => {
+          const next = new Set(open);
+          if (!next.delete(id)) next.add(id);
+          setOpen(next);
+        };
         return (
           <div key={id} className="topic-group" style={{ '--c': chapter?.color } as CSSProperties}>
             <p className="topic-group-name" title={chapter?.label}>
@@ -61,13 +66,9 @@ export default function TopicFacet(props: Props) {
                 <small>{counts.get(t) ?? 0}</small>
               </label>
             ))}
-            {shown.length < topics.length && (
-              <button
-                type="button"
-                className="text-button facet-more"
-                onClick={() => setOpen(new Set([...open, id]))}
-              >
-                {moreTopics(topics.length - shown.length)}
+            {(isOpen || shown.length < topics.length) && (
+              <button type="button" className="text-button facet-more" onClick={flip}>
+                {isOpen ? STRINGS.showLess : moreTopics(topics.length - shown.length)}
               </button>
             )}
           </div>

@@ -1,3 +1,7 @@
+import { useState } from 'react';
+import { STRINGS, moreValues } from '../../strings';
+import { shownValues } from '../../utils/facetList';
+
 interface Props {
   title: string;
   values: readonly string[];
@@ -6,17 +10,23 @@ interface Props {
   /** How many questions each value would show; a value without one shows no number. */
   counts?: ReadonlyMap<string, number>;
   toggle: (value: string) => void;
+  /** How many show before "more"; all by default. */
+  limit?: number;
 }
 
 // A facet of a few values, each a chip that is on or off. Every value stays in its place; one
 // that would show nothing is dimmed and cannot be picked, unless it is chosen.
-export default function ChipFacet({ title, values, chosen, label, counts, toggle }: Props) {
+export default function ChipFacet(props: Props) {
+  const { title, values, chosen, label, counts, toggle } = props;
+  const [open, setOpen] = useState(false);
   if (!values.length) return null;
+  const shown = shownValues(values, chosen, props.limit ?? values.length, open);
+  const folds = shown.length < values.length || open;
   return (
     <fieldset className="facet">
       <legend>{title}</legend>
       <div className="facet-chips">
-        {values.map((v) => (
+        {shown.map((v) => (
           <button
             key={v}
             type="button"
@@ -30,6 +40,11 @@ export default function ChipFacet({ title, values, chosen, label, counts, toggle
           </button>
         ))}
       </div>
+      {folds && (
+        <button type="button" className="text-button facet-more" onClick={() => setOpen(!open)}>
+          {open ? STRINGS.showLess : moreValues(values.length - shown.length)}
+        </button>
+      )}
     </fieldset>
   );
 }
