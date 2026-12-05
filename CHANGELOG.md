@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-05
+
 ### Added
 
 - A link card for each course: a course shared in WhatsApp or Telegram shows its name, its
