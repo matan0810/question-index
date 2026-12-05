@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-05
+
 ### Added
 
 - In Insights, "how much to learn" shows how much any number of topics covers as the pointer
