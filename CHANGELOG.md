@@ -9,6 +9,16 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- A link card for each course: a course shared in WhatsApp or Telegram shows its name, its
+  number and how many questions it holds. A share button in the course's top bar shares it.
+- Where to start: before you mark anything, the course header offers its three most asked
+  topics, each opening its questions. Once you mark questions, the header shows what you solved,
+  takes you back to the questions you marked hard or for later, and names the next topic.
+- An "i" on the cards of Overview, the heat map and Insights explains, in a line, how to read
+  them.
+
 ### Changed
 
 - A new name, mark and tagline: Pastpaper, "המקום המושלם להתכונן למבחן", and three past
@@ -17,9 +27,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - Marks are always there, with no study-mode switch: each question has a small ⋯ menu for done
   ("פתרתי"), hard and later. Progress, the marks filter and the study standing appear once you
   mark something.
-- A new look for the course page: a top bar with the course switcher and a sun or moon for the theme; a course header with its numbers and the year and lecturer
-  filters; the latest exam's format as one bar of points per chapter. Rounded cards, and one set
-  of drawn icons in place of emoji.
+- A new look for the course page: a top bar with the course switcher and a sun or moon for the
+  theme; a course header with its numbers and the year and lecturer filters; the latest exam's
+  format as one bar of points per chapter. Rounded cards, and one set of drawn icons in place of
+  emoji.
 - The tabs are in the order you study: overview, exams, questions, heat map, insights. "חיפוש"
   is now "שאלות"; old links with `tab=search` still open it.
 - A calmer night mode: a deeper page, lifted cards, and the course colour as a soft tint rather
@@ -29,8 +40,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   the exam the top topics cover, and what rose or fell lately, with the rare topics. Once you
   mark questions, how many of the top topics you practised and what is next.
 - Exams: a list beside the open exam, shown as the paper it was, with its parts, what each
-  chapter was worth, subparts and their topics. Three marks on each question
-  (done, hard, later) and your progress per exam. On a phone, the list opens each exam as a
+  chapter was worth, subparts and their topics. Three marks on each question (done, hard,
+  later) and your progress per exam. On a phone, the list opens each exam as a
   page of its own.
 - Overview: the topics ranked with their place, their chapter's colour and in how many exams
   they appear; the chapters as one bar of shares; the question types as filled rows.
@@ -41,11 +52,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   its questions. On a phone the names stay and the years scroll, the newest first.
 - Questions: filters beside the results, each value with how many questions it would show, and
   several values of a filter at once (two topics, two types). Years and lecturer can be narrowed
-  here for a quick look, inside the range chosen at the top of the page. Each question links to its exam.
-  On a phone the filters open in a sheet from the bottom.
-
-- The mark's paper has rounded corners, so the tab's icon is no longer a hard square. The
-  home-screen icons are drawn on the paper colour, so the phone rounds them without dark corners.
+  here for a quick look, inside the range chosen at the top of the page. Each question links to
+  its exam. On a phone the filters open in a sheet from the bottom.
 
 ### Fixed
 
@@ -71,13 +79,6 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Added
 
-- A link card for each course: a course shared in WhatsApp or Telegram shows its name, its
-  number and how many questions it holds. A share button in the course's top bar shares it.
-- Where to start: before you mark anything, the course header offers its three most asked
-  topics, each opening its questions. Once you mark questions, the header shows what you solved,
-  takes you back to the questions you marked hard or for later, and names the next topic.
-- An "i" on the cards of Overview, the heat map and Insights explains, in a line, how to read
-  them.
 - Questions that keep coming back: Insights lists the questions asked again and again across
   the years, with the method, and opens all their versions at once. Each such question in
   Search and Exams says in how many exams it appeared. Each family shows its count and a strip of
