@@ -165,3 +165,25 @@ export function questionLayout(summary: string, subparts: readonly Subpart[]): Q
   if (!split || !parts.length) return { stem: summary, parts: rest };
   return { stem: split.stem, parts: [...parts, ...rest] };
 }
+
+export interface QuestionTopics {
+  /** Every topic the question touches: its own first, then its parts', in their order. */
+  topics: string[];
+  /** Its parts are about different topics, so each part names its own. */
+  perPart: boolean;
+}
+
+/**
+ * What a question is about, part by part. A part without a topic of its own is about its
+ * question's, and a subpart without one about its part's.
+ */
+export function questionTopics(layout: QuestionLayout, topic: string): QuestionTopics {
+  const all = layout.parts.flatMap((p) => {
+    const own = p.topic ?? topic;
+    return [own, ...p.subs.map((s) => s.topic ?? own)];
+  });
+  return {
+    topics: [...new Set([topic, ...all])],
+    perPart: all.some((t) => t !== topic),
+  };
+}

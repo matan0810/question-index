@@ -19,6 +19,23 @@
   font: inherit;
   cursor: pointer;
 }
+/* A question about several topics names them all, its own first, a quiet dot between. */
+.question-topics {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+}
+.question-topics > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.question-topics > span + span::before {
+  content: '·' / '';
+  color: var(--muted);
+  font-weight: 800;
+}
 .question-topic {
   font-size: 14.5px;
   font-weight: 800;

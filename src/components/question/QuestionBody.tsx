@@ -1,31 +1,32 @@
 import MathText from './MathText';
 import type { QuestionLinks } from './QuestionTags';
-import type { Subpart } from '../../courses/types';
 import { STRINGS } from '../../strings';
-import { questionLayout, type LaidSubpart } from '../../utils/parts';
+import type { LaidSubpart, QuestionLayout } from '../../utils/parts';
 
 interface Props extends Pick<QuestionLinks, 'topicName' | 'isExcluded' | 'goToTopic'> {
-  summary: string;
-  subparts: readonly Subpart[];
-  /** The question's own topic: a part shows its topic only when it differs. */
+  layout: QuestionLayout;
+  /** The question's own topic, which a part without one is about. */
   topic: string;
+  /** The parts differ in topic: each names its own. Otherwise none does. */
+  perPart: boolean;
 }
 
 // A question's text: its opening, then each part once, with its own subparts under it.
-export default function QuestionBody({ summary, subparts, topic, ...links }: Props) {
-  const { stem, parts } = questionLayout(summary, subparts);
-  const line = (p: LaidSubpart) => (
+export default function QuestionBody({ layout, topic, perPart, ...links }: Props) {
+  const { stem, parts } = layout;
+  // A part names its topic when the parts differ; a subpart, when it differs from its part's.
+  const line = (p: LaidSubpart, shown: string | null) => (
     <>
       <b>{p.label}.</b>
       <span className="question-part-text">
         <MathText>{p.text}</MathText>
       </span>
-      {p.topic && p.topic !== topic && (
+      {shown && (
         <span className="question-part-topic">
-          <button type="button" onClick={() => p.topic && links.goToTopic(p.topic)}>
-            {links.topicName(p.topic)}
+          <button type="button" onClick={() => links.goToTopic(shown)}>
+            {links.topicName(shown)}
           </button>
-          {links.isExcluded(p.topic) && (
+          {links.isExcluded(shown) && (
             <small className="question-excluded">{STRINGS.examsExcluded}</small>
           )}
         </span>
@@ -43,12 +44,12 @@ export default function QuestionBody({ summary, subparts, topic, ...links }: Pro
         <ol className="question-parts">
           {parts.map((p) => (
             <li key={p.label}>
-              <div className="question-part">{line(p)}</div>
+              <div className="question-part">{line(p, perPart ? (p.topic ?? topic) : null)}</div>
               {p.subs.length > 0 && (
                 <ol className="question-subs">
                   {p.subs.map((s) => (
                     <li key={s.label} className="question-part">
-                      {line(s)}
+                      {line(s, s.topic && s.topic !== (p.topic ?? topic) ? s.topic : null)}
                     </li>
                   ))}
                 </ol>

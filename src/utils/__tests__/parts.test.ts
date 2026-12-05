@@ -1,6 +1,6 @@
 import { COURSE_REGISTRY } from '../../courses';
 import { describe, it, expect } from 'vitest';
-import { questionExamPartName, questionLayout, splitSummaryParts } from '../parts';
+import { questionExamPartName, questionLayout, questionTopics, splitSummaryParts } from '../parts';
 import { exam } from '../../test/fixtures';
 import type { SummaryParts } from '../parts';
 
@@ -196,5 +196,38 @@ describe('questionLayout', () => {
           const split = splitSummaryParts(q.summary);
           if (split) expect(parts.length, where).toBe(split.parts.length);
         }
+  });
+});
+
+describe('questionTopics', () => {
+  const sub = (id: string, topic?: string) => ({ id, summary: id, topic });
+
+  it('names one topic when every part is about it', () => {
+    const layout = questionLayout('א) x; ב) y', [sub('ב', 'm')]);
+    expect(questionTopics(layout, 'm')).toEqual({ topics: ['m'], perPart: false });
+  });
+
+  it('lists the question’s topic first, then each part’s, once', () => {
+    const layout = questionLayout('א) x; ב) y; ג) z', [sub('ב', 'b'), sub('ג', 'b')]);
+    expect(questionTopics(layout, 'm')).toEqual({ topics: ['m', 'b'], perPart: true });
+  });
+
+  it('lets a subpart without a topic take its part’s', () => {
+    const layout = questionLayout('א) x', [sub('א', 'a'), sub('א.1')]);
+    expect(questionTopics(layout, 'a')).toEqual({ topics: ['a'], perPart: false });
+  });
+
+  it('marks most questions with parts of the real data as mixed, and none without parts', () => {
+    let mixed = 0;
+    for (const course of Object.values(COURSE_REGISTRY))
+      for (const e of course.EXAMS)
+        for (const q of e.questions) {
+          if (q.missing || !q.topic) continue;
+          const t = questionTopics(questionLayout(q.summary, q.subparts ?? []), q.topic);
+          expect(t.topics[0]).toBe(q.topic);
+          if (!q.subparts?.length) expect(t.perPart).toBe(false);
+          if (t.perPart) mixed++;
+        }
+    expect(mixed).toBeGreaterThan(100);
   });
 });

@@ -12,25 +12,36 @@ export interface QuestionLinks {
 
 interface Props extends QuestionLinks {
   questionKey: string;
-  topic: string;
+  /** Every topic of the question, its own first (questionTopics). */
+  topics: readonly string[];
   type: string;
   study: Pick<StudyMarks, 'hasLabel'> | null;
 }
 
-// The line above a question's text: its topic (in its chapter's colour, set by the row) and
+// The line above a question's text: its topics (in its chapter's colour, set by the row) and
 // type, each opening its questions; its family of recurring questions; the student's labels.
-export default function QuestionTags({ questionKey, topic, type, study, ...links }: Props) {
+export default function QuestionTags({ questionKey, topics, type, study, ...links }: Props) {
   const labels = study
     ? (['hard', 'later'] as const).filter((label) => study.hasLabel(questionKey, label))
     : [];
   return (
     <p className="question-tags">
-      <button type="button" className="question-topic ink-c" onClick={() => links.goToTopic(topic)}>
-        {links.topicName(topic)}
-      </button>
-      {links.isExcluded(topic) && (
-        <small className="question-excluded">{STRINGS.examsExcluded}</small>
-      )}
+      <span className="question-topics">
+        {topics.map((topic) => (
+          <span key={topic}>
+            <button
+              type="button"
+              className="question-topic ink-c"
+              onClick={() => links.goToTopic(topic)}
+            >
+              {links.topicName(topic)}
+            </button>
+            {links.isExcluded(topic) && (
+              <small className="question-excluded">{STRINGS.examsExcluded}</small>
+            )}
+          </span>
+        ))}
+      </span>
       {type && (
         <button type="button" className="question-type" onClick={() => links.goToType(type)}>
           {links.typeName(type)}
