@@ -162,6 +162,24 @@
   color: var(--muted);
 }
 
+/* ---------- Dark theme ----------
+   A tint of the course colour turns muddy on a dark page, so the cards stay plain and carry
+   the colour in a stripe on top, in the course's name and in its button. */
+:root[data-dark] .home-hero,
+:root[data-dark] .course-card {
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+}
+:root[data-dark] .course-card {
+  border-block-start: 4px solid var(--course);
+}
+:root[data-dark] .home-hero::before {
+  background: color-mix(in oklab, var(--course, var(--accent)) 16%, transparent);
+}
+:root[data-dark] .course-card-stats div {
+  background: var(--well);
+}
+
 /* ---------- When something breaks ---------- */
 .error-page {
   display: grid;

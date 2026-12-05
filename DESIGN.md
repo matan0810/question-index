@@ -42,7 +42,8 @@ banner starts open.
 
 The course last opened, with a button back to it (`lastCourse` on the device); on a first
 visit, the site's name and what it does. Below, every course that is not `hidden`, in registry
-order, as a card in its colour with its number of exams, questions and years.
+order, as a card in its colour with its number of exams, questions and years. In the dark theme a
+tint of the colour turns muddy, so the cards stay plain, with a stripe of the colour on top.
 
 ### Header (every tab)
 
