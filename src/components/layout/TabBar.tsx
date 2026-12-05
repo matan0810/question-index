@@ -1,4 +1,5 @@
 import { STRINGS } from '../../strings';
+import type { TabId } from '../../utils/coursePage';
 import Icon, { type IconName } from '../ui/Icon';
 
 // The order a student works in: the picture, the exams, the questions, then the analysis.
@@ -9,7 +10,7 @@ const TABS = [
   { id: 'search', label: STRINGS.tabQuestions, icon: 'questions' },
   { id: 'heatmap', label: STRINGS.tabHeatmap, icon: 'heatmap' },
   { id: 'insights', label: STRINGS.tabInsights, icon: 'insights' },
-] as const satisfies readonly { id: string; label: string; icon: IconName }[];
+] as const satisfies readonly { id: TabId; label: string; icon: IconName }[];
 
 interface Props {
   tab: string;

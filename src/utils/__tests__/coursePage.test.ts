@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { courseOfPagePath } from '../coursePage';
+import { courseAddress, courseOfPagePath } from '../coursePage';
 
 describe('courseOfPagePath', () => {
   const base = '/question-index/';
@@ -12,5 +12,17 @@ describe('courseOfPagePath', () => {
       expect(courseOfPagePath(path, base)).toBeNull();
     expect(courseOfPagePath('/question-index/c/../x/', base)).toBeNull();
     expect(courseOfPagePath('/question-index/c/Discrete/', base)).toBeNull();
+  });
+});
+
+describe('courseAddress', () => {
+  it('keeps the open tab, and nothing else', () => {
+    expect(courseAddress('discrete', 'heatmap')).toBe('/course/discrete?tab=heatmap');
+    expect(courseAddress('discrete', 'overview')).toBe('/course/discrete');
+    expect(courseAddress('discrete', null)).toBe('/course/discrete');
+  });
+
+  it('drops a tab it does not know', () => {
+    expect(courseAddress('discrete', 'x&exam=1')).toBe('/course/discrete');
   });
 });

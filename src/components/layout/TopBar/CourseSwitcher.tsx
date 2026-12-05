@@ -1,33 +1,60 @@
-import { Link } from 'react-router';
+import { useId } from 'react';
+import { Link, useSearchParams } from 'react-router';
 import type { Course } from '../../../courses/types';
 import { COURSE_LIST, courseColor } from '../../../courses/index';
+import { usePopover } from '../../../hooks/usePopover';
 import { STRINGS } from '../../../strings';
+import { courseAddress } from '../../../utils/coursePage';
 import Icon from '../../ui/Icon';
 
-// The current course, which opens to the others. The page remounts on a new course, so the
-// menu closes by itself.
+// The current course, which opens to every course; another one opens on the same tab. The
+// home page, with every course, is a quieter link under the list.
 export default function CourseSwitcher({ course }: { course: Course }) {
-  const others = COURSE_LIST.filter((c) => c.COURSE.number !== course.number);
+  const { open, setOpen, root, button } = usePopover<HTMLDivElement>();
+  const [params] = useSearchParams();
+  const menuId = useId();
+  const tab = params.get('tab');
   return (
-    <details className="course-switcher">
-      <summary aria-label={`${course.name}: ${STRINGS.switchCourse}`}>
+    <div className="course-switcher" ref={root}>
+      <button
+        ref={button}
+        type="button"
+        className="course-switcher-button"
+        aria-expanded={open}
+        aria-controls={menuId}
+        aria-label={`${course.name}: ${STRINGS.switchCourse}`}
+        onClick={() => setOpen(!open)}
+      >
         <Icon name="book" size={16} className="course-switcher-book" />
         <span>{course.shortName}</span>
-        <Icon name="chevronDown" size={15} />
-      </summary>
-      <ul>
-        {others.map((c) => (
-          <li key={c.id}>
-            <Link to={`/course/${c.id}`}>
-              <i style={{ background: courseColor(c) }} aria-hidden="true" />
-              {c.COURSE.name}
-            </Link>
-          </li>
-        ))}
-        <li>
-          <Link to="/">{STRINGS.allCourses}</Link>
-        </li>
-      </ul>
-    </details>
+        <Icon name="chevronDown" size={15} className="course-switcher-caret" />
+      </button>
+      {open && (
+        <div className="course-switcher-menu" id={menuId}>
+          <ul>
+            {COURSE_LIST.map((c) => {
+              const current = c.COURSE.number === course.number;
+              return (
+                <li key={c.id}>
+                  <Link
+                    to={courseAddress(c.id, tab)}
+                    aria-current={current ? 'page' : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    <i style={{ background: courseColor(c) }} aria-hidden="true" />
+                    <span>{c.COURSE.name}</span>
+                    {current && <Icon name="check" size={15} />}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <Link to="/" className="course-switcher-home" onClick={() => setOpen(false)}>
+            {STRINGS.allCourses}
+            <Icon name="chevronEnd" size={14} />
+          </Link>
+        </div>
+      )}
+    </div>
   );
 }
