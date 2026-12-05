@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { chapterWeights, examProgress, groupExams, nextExam, paperSections } from '../examPaper';
+import {
+  chapterWeights,
+  examProgress,
+  examNeighbours,
+  groupExams,
+  paperSections,
+} from '../examPaper';
 import { exam, question } from '../../test/fixtures';
 import { COURSE_REGISTRY } from '../../courses';
 
@@ -63,7 +69,7 @@ describe('examProgress', () => {
   });
 });
 
-describe('groupExams and nextExam', () => {
+describe('groupExams and examNeighbours', () => {
   const list = [
     exam({ code: 'a', year: 2025, lecturers: ['x'] }),
     exam({ code: 'b', year: 2025, lecturers: ['y'] }),
@@ -76,10 +82,21 @@ describe('groupExams and nextExam', () => {
     ]);
     expect(groupExams(list, 'lecturer').map((g) => g.exams.length)).toEqual([1, 2]);
   });
-  it('finds the next exam in the list', () => {
-    expect(nextExam(list, 'a')?.code).toBe('b');
-    expect(nextExam(list, 'c')).toBeNull();
-    expect(nextExam(list, 'nope')).toBeNull();
+  const codes = (n: { prev: { code: string } | null; next: { code: string } | null }) => [
+    n.prev?.code ?? null,
+    n.next?.code ?? null,
+  ];
+  it('goes forward in time when the list runs newest first', () => {
+    // a 2025 (newer), c 2024 (older): next is the newer one, above it in the list.
+    expect(codes(examNeighbours(list, 'b', true))).toEqual(['c', 'a']);
+    expect(codes(examNeighbours(list, 'a', true))).toEqual(['b', null]);
+  });
+  it('follows the list otherwise', () => {
+    expect(codes(examNeighbours(list, 'b', false))).toEqual(['a', 'c']);
+    expect(codes(examNeighbours(list, 'c', false))).toEqual(['b', null]);
+  });
+  it('has none for an exam not listed', () => {
+    expect(codes(examNeighbours(list, 'nope', true))).toEqual([null, null]);
   });
 });
 

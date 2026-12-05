@@ -67,6 +67,7 @@ export default function ExamsTab(props: ExamsProps) {
     ],
   );
   const byYear = sortBy !== 'lecturer';
+  const newestFirst = byYear && sortDir === 'desc';
   const groups = useMemo(() => groupExams(listed, byYear ? 'year' : 'lecturer'), [listed, byYear]);
   const years = useMemo(() => examYears(exams), [exams]);
   const lecturers = useMemo(() => buildLecturersList(exams), [exams]);
@@ -88,7 +89,14 @@ export default function ExamsTab(props: ExamsProps) {
   if (phone && open)
     return (
       <div className="exams">
-        <OpenExam {...props} exam={open} listed={listed} chapterColor={chapterColor} phone />
+        <OpenExam
+          {...props}
+          exam={open}
+          listed={listed}
+          chapterColor={chapterColor}
+          newestFirst={newestFirst}
+          phone
+        />
       </div>
     );
 
@@ -100,6 +108,7 @@ export default function ExamsTab(props: ExamsProps) {
           exam={open}
           listed={listed}
           chapterColor={chapterColor}
+          newestFirst={newestFirst}
           phone={false}
         />
       )}

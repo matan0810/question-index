@@ -117,8 +117,23 @@ export function groupExams(exams: readonly Exam[], by: 'year' | 'lecturer'): Exa
   return groups;
 }
 
-/** The exam after this one in the list, or null at its end or when it is not listed. */
-export function nextExam(exams: readonly Exam[], code: string): Exam | null {
+export interface ExamNeighbours {
+  prev: Exam | null;
+  next: Exam | null;
+}
+
+/**
+ * The exams on either side of this one. In time when the list runs by date, so "next" is
+ * always the newer exam whichever way the list is sorted; in list order otherwise.
+ */
+export function examNeighbours(
+  exams: readonly Exam[],
+  code: string,
+  newestFirst: boolean,
+): ExamNeighbours {
   const i = exams.findIndex((e) => e.code === code);
-  return i < 0 ? null : (exams[i + 1] ?? null);
+  if (i < 0) return { prev: null, next: null };
+  const before = exams[i - 1] ?? null;
+  const after = exams[i + 1] ?? null;
+  return newestFirst ? { prev: after, next: before } : { prev: before, next: after };
 }

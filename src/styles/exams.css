@@ -208,11 +208,71 @@
   font-weight: 700;
   color: var(--done-text);
 }
-.paper-next {
+/* Previous and next: two cards at the paper's end, and two small arrows by its title. */
+.paper-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 28px;
+}
+.paper-pager button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--dark);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.paper-pager button:hover {
+  border-color: color-mix(in srgb, var(--course) 40%, var(--border));
+  background: color-mix(in oklab, var(--course) 6%, transparent);
+}
+.paper-pager button svg {
   flex: none;
   color: var(--course);
 }
-:root[data-dark] .paper-next,
+.paper-pager span {
+  display: grid;
+  gap: 2px;
+}
+.paper-pager small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--subdued);
+}
+/* The next card sits at the end and reads toward its arrow. */
+.paper-pager-next {
+  justify-content: flex-end;
+  text-align: end;
+}
+.paper-pager-next span {
+  justify-items: end;
+}
+.paper-pager.is-compact {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  margin: 0;
+}
+.paper-pager.is-compact > * {
+  display: grid;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  padding: 0;
+  border-radius: 50%;
+}
+:root[data-dark] .paper-pager button svg,
 :root[data-dark] .insight-base .text-button {
   color: color-mix(in oklab, var(--course) 55%, #fff);
 }

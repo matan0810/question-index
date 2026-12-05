@@ -10,13 +10,20 @@ import {
   sectionText,
   sessionName,
 } from '../../strings';
-import { chapterWeights, examProgress, paperSections, weighsByPoints } from '../../utils/examPaper';
+import {
+  chapterWeights,
+  examProgress,
+  paperSections,
+  weighsByPoints,
+  type ExamNeighbours,
+} from '../../utils/examPaper';
 import { examSemesterLabel } from '../../utils/sessions';
+import PaperPager from './PaperPager';
 import PaperQuestion, { type PaperContext } from './PaperQuestion';
 
 interface Props extends PaperContext {
   exam: Exam;
-  next: Exam | null;
+  neighbours: ExamNeighbours;
   onOpen: (code: string) => void;
   /** On a phone: back to the list. */
   onBack: (() => void) | null;
@@ -24,7 +31,7 @@ interface Props extends PaperContext {
 
 // One exam as it was handed out: its sections and questions, what each chapter was worth,
 // and in study mode how far the student got.
-export default function ExamPaper({ exam, next, onOpen, onBack, ...ctx }: Props) {
+export default function ExamPaper({ exam, neighbours, onOpen, onBack, ...ctx }: Props) {
   const sections = useMemo(() => paperSections(exam), [exam]);
   const ref = useRef<HTMLElement>(null);
   // A newly opened exam starts at its top, when the page had been scrolled past it.
@@ -64,16 +71,7 @@ export default function ExamPaper({ exam, next, onOpen, onBack, ...ctx }: Props)
             )}
           </p>
         </div>
-        {next && (
-          <button
-            type="button"
-            className="text-button paper-next"
-            onClick={() => onOpen(next.code)}
-          >
-            {STRINGS.examsNext}
-            <Icon name="chevronEnd" size={15} />
-          </button>
-        )}
+        <PaperPager {...neighbours} onOpen={onOpen} compact />
       </header>
       {weights.length > 1 && (
         <ul className="paper-chapters">
@@ -119,6 +117,7 @@ export default function ExamPaper({ exam, next, onOpen, onBack, ...ctx }: Props)
           </ol>
         </section>
       ))}
+      <PaperPager {...neighbours} onOpen={onOpen} compact={false} />
     </article>
   );
 }

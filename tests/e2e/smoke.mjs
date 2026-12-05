@@ -200,10 +200,27 @@ async function main() {
 
   await page.goto(`${url}#/course/discrete?tab=exams`);
   const firstTitle = await page.locator('.exam-paper h2').innerText();
-  await page.getByRole('button', { name: 'המבחן הבא' }).click();
+  // Newest first, the first exam is the latest: there is no next one, and previous is older.
+  assert.equal(
+    await page
+      .locator('.paper-pager-next')
+      .first()
+      .evaluate((e) => e.tagName),
+    'SPAN',
+  );
+  await page.locator('.paper-pager.is-compact button.paper-pager-prev').click();
   await page.waitForFunction(() => /[?&]exam=/.test(location.hash));
   await page.waitForFunction(
     (t) => document.querySelector('.exam-paper h2')?.textContent !== t,
+    firstTitle,
+    { timeout: 3000 },
+  );
+  const year = async () => Number((await page.locator('.exam-paper h2').innerText()).slice(0, 4));
+  assert.ok((await year()) <= Number(firstTitle.slice(0, 4)), 'previous is older');
+  // Next, from the card at the paper's end, goes back to the newer one.
+  await page.locator('.paper-pager:not(.is-compact) button.paper-pager-next').click();
+  await page.waitForFunction(
+    (t) => document.querySelector('.exam-paper h2')?.textContent === t,
     firstTitle,
     { timeout: 3000 },
   );
@@ -215,7 +232,9 @@ async function main() {
   await page.locator('.exams-search input').fill('zzzz-no-such-exam');
   await page.locator('.exams-aside .empty-state').waitFor();
   await page.locator('.exams-search input').fill('');
-  step('exams: the paper opens, the next exam follows, the list marks it and searches');
+  step(
+    'exams: the paper opens, previous and next go back and forward in time, the list marks it and searches',
+  );
 
   await page.goto(`${url}#/course/discrete?tab=heatmap`);
   const chapters = page.locator('.heat-chapter th button');

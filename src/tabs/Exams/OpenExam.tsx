@@ -1,5 +1,5 @@
 import type { Exam } from '../../courses/types';
-import { nextExam } from '../../utils/examPaper';
+import { examNeighbours } from '../../utils/examPaper';
 import ExamPaper from './ExamPaper';
 import type { ExamsProps } from './index';
 
@@ -10,13 +10,15 @@ export default function OpenExam(
     listed: readonly Exam[];
     chapterColor: (c: string) => string;
     phone: boolean;
+    /** The list runs by date, newest first: "next" is then above in the list. */
+    newestFirst: boolean;
   },
 ) {
   const { exam, listed, openExam, phone } = props;
   return (
     <ExamPaper
       exam={exam}
-      next={nextExam(listed, exam.code)}
+      neighbours={examNeighbours(listed, exam.code, props.newestFirst)}
       onOpen={(code) => openExam(code, false)}
       onBack={phone ? () => openExam('', false) : null}
       topicName={(t) => props.topicHe[t] ?? t}
