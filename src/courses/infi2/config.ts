@@ -28,6 +28,9 @@ export const CHAPTERS: Chapter[] = [
 
 export const EXCLUDED_TOPICS: ReadonlySet<string> = new Set(['multivariable']);
 
+// Recent in Insights and the heat map's trends: from this year on (CourseData).
+export const RECENT_FROM_YEAR = 2021;
+
 export const TRAPS: Trap[] = [
   {
     id: 'uniform-limit-continuous',

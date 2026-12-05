@@ -47,6 +47,9 @@ export const EXCLUDED_TOPICS: ReadonlySet<string> = new Set([
   'field_char', // שדה במציין שונה מ-2 – שולי
 ]);
 
+// Recent in Insights and the heat map's trends: from this year on (CourseData).
+export const RECENT_FROM_YEAR = 2016;
+
 export const TRAPS: Trap[] = [
   {
     id: 'vector-min-poly-jordan',

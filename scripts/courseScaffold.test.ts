@@ -45,7 +45,15 @@ describe('a scaffolded course', () => {
     expect(config.COURSE).toEqual(spec.course);
     expect(config.CHAPTERS).toEqual(spec.chapters);
     expect(Object.keys(config).sort()).toEqual(
-      ['CHAPTERS', 'COURSE', 'EXAM_FORMAT', 'EXCLUDED_TOPICS', 'QUESTION_TYPES', 'TRAPS'].sort(),
+      [
+        'CHAPTERS',
+        'COURSE',
+        'EXAM_FORMAT',
+        'EXCLUDED_TOPICS',
+        'QUESTION_TYPES',
+        'RECENT_FROM_YEAR',
+        'TRAPS',
+      ].sort(),
     );
     expect(topics.TOPIC_HE).toEqual(spec.topics);
     expect(typeof topics.isExcluded === 'function' && topics.isExcluded('divisibility')).toBe(true);
@@ -82,6 +90,13 @@ describe('the spec', () => {
     expect(parseSpec({ ...base, course: { ...base.course, hidden: true } }).course.hidden).toBe(
       true,
     );
+  });
+
+  it('may say from which year the course is in its present form', () => {
+    expect(parseSpec(base).recentFromYear).toBeUndefined();
+    const parsed = parseSpec({ ...base, recentFromYear: 2020 });
+    expect(configSource(parsed)).toContain('export const RECENT_FROM_YEAR = 2020;');
+    expect(() => parseSpec({ ...base, recentFromYear: 'soon' })).toThrow(SpecError);
   });
 
   it('numbers traps without an id', () => {

@@ -22,6 +22,8 @@ export interface CourseSpec {
   /** Topic key → its name, in syllabus order. */
   topics: Record<string, string>;
   excludedTopics: string[];
+  /** CourseData.RECENT_FROM_YEAR, when the course says where its present form starts. */
+  recentFromYear?: number;
   traps: Trap[];
   questionTypes: Record<string, QuestionType>;
   examFormat: ExamFormat;
@@ -151,6 +153,9 @@ export function parseSpec(raw: unknown): CourseSpec {
   });
   if (!chapters.length) throw new SpecError('chapters: at least one');
   const traps = list(s.traps, 'traps').map(trap);
+  const recent = s.recentFromYear;
+  if (recent !== undefined && (!Number.isInteger(recent) || typeof recent !== 'number'))
+    throw new SpecError('recentFromYear: a year');
   if (new Set(traps.map((t) => t.id)).size !== traps.length)
     throw new SpecError('traps: every id once');
   return {
@@ -161,6 +166,7 @@ export function parseSpec(raw: unknown): CourseSpec {
     excludedTopics: list(s.excludedTopics, 'excludedTopics').map((t, i) =>
       text(t, `excludedTopics[${i}]`),
     ),
+    ...(typeof recent === 'number' ? { recentFromYear: recent } : {}),
     traps,
     questionTypes: questionTypes(s.questionTypes),
     examFormat: examFormat(s.examFormat, chapters),
@@ -181,7 +187,11 @@ export const CHAPTERS: Chapter[] = ${json(s.chapters)};
 // Topics of old exams that are out of the current syllabus: kept in the data, dimmed,
 // and left out of Insights.
 export const EXCLUDED_TOPICS: ReadonlySet<string> = new Set(${json(s.excludedTopics)});
-
+${
+  s.recentFromYear === undefined
+    ? ''
+    : `\n// Recent in Insights and the heat map's trends: from this year on (CourseData).\nexport const RECENT_FROM_YEAR = ${s.recentFromYear};\n`
+}
 // Families of recurring questions and pitfalls (DESIGN.md, "Questions that keep coming back").
 export const TRAPS: Trap[] = ${json(s.traps)};
 

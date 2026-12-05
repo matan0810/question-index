@@ -76,16 +76,18 @@ export interface HeatSource {
   chapters: readonly Chapter[];
   topicHe: Readonly<Record<string, string>>;
   isExcluded: (topic: string) => boolean;
+  /** The course's RECENT_FROM_YEAR, where its trends start. */
+  recentFrom?: number;
 }
 
 /** The grid's rows: every chapter with its topics in syllabus order, those out of it last. */
 export function heatGrid(source: HeatSource, columns: readonly HeatColumn[]): ChapterBlock[] {
-  const { exams, chapters, topicHe, isExcluded } = source;
+  const { exams, chapters, topicHe, isExcluded, recentFrom } = source;
   const full = (e: Exam) => e.questions.flatMap((q) => (q.missing ? [] : [q]));
   const byTopic = tally(exams, (e) => full(e).map(questionTopics));
   const byChapter = tally(exams, (e) => full(e).map(questionChapters));
   const chapterOf = topicChapters(exams);
-  const trends = topicTrends(exams, isExcluded);
+  const trends = topicTrends(exams, isExcluded, recentFrom);
   const bySyllabus = makeTopicOrder({ ...topicHe });
   const topics = [...new Set([...byTopic.values()].flatMap((m) => [...m.keys()]))];
 

@@ -34,6 +34,8 @@ interface Props {
   chapters: readonly Chapter[];
   questionTypes: Readonly<Record<string, QuestionType>>;
   isExcluded: (topic: string) => boolean;
+  /** Where the course's trends start (CourseData.RECENT_FROM_YEAR). */
+  recentFrom?: number;
   traps: readonly Trap[];
   activeLecturer: string;
   goToTopic: (topic: string) => void;
@@ -51,22 +53,24 @@ const span = (exams: readonly Exam[]) => {
 };
 
 export default function Insights(props: Props) {
-  const { exams, topicHe, chapters, questionTypes, isExcluded, traps, goToTopic, study } = props;
+  const { exams, topicHe, chapters, questionTypes, isExcluded, recentFrom, traps, goToTopic } =
+    props;
+  const { study } = props;
 
   const data = useMemo(
     () => ({
-      periods: splitPeriods(exams),
-      top: topTopics(exams, isExcluded, TOP),
-      ...topicChanges(exams, isExcluded, CHANGES),
+      periods: splitPeriods(exams, recentFrom),
+      top: topTopics(exams, isExcluded, TOP, recentFrom),
+      ...topicChanges(exams, isExcluded, CHANGES, recentFrom),
       rare: rareTopics(exams, isExcluded)
         .slice(0, RARE)
         .map((t) => t.topic),
       curve: pointsCoverage(exams, isExcluded),
-      mix: typeMix(exams, TYPES),
+      mix: typeMix(exams, TYPES, recentFrom),
       chapterOf: topicChapters(exams),
       keys: questionKeysByTopic(exams),
     }),
-    [exams, isExcluded],
+    [exams, isExcluded, recentFrom],
   );
 
   if (!exams.length || !data.top.length) return <div className="empty-state">{STRINGS.noData}</div>;

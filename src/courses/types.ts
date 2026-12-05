@@ -132,6 +132,12 @@ export interface CourseData {
   COURSE: Course;
   CHAPTERS: Chapter[];
   EXCLUDED_TOPICS: ReadonlySet<string>;
+  /**
+   * The year the course took its present form (a new syllabus or lecturer): its exams from
+   * this year on are the recent ones in Insights and the heat map's trends. Without it, the
+   * last three years in view are.
+   */
+  RECENT_FROM_YEAR?: number;
   TRAPS: Trap[];
   EXAM_FORMAT: ExamFormat;
   QUESTION_TYPES: Record<string, QuestionType>;

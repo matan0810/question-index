@@ -46,6 +46,13 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
     },
   );
 
+  it('starts its recent years within its exams', () => {
+    if (course.RECENT_FROM_YEAR === undefined) return;
+    const years = EXAMS.map((e) => e.year);
+    expect(course.RECENT_FROM_YEAR).toBeGreaterThan(Math.min(...years));
+    expect(course.RECENT_FROM_YEAR).toBeLessThanOrEqual(Math.max(...years));
+  });
+
   it('has unique question ids within each exam', () => {
     for (const exam of EXAMS) {
       const ids = exam.questions.map((q) => q.id);

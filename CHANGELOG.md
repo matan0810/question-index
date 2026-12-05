@@ -45,6 +45,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 ### Fixed
 
 - Year spans read the right way round in Hebrew lines ("2006–2025", not "2025–2006").
+- What rose and fell is counted again from the year each course took its present form (infi2
+  from 2021), not from the last three years alone, so infi2, with one exam in those years,
+  shows its trends again.
 - Adding a course with `npm run scaffold:course` works again: the course it wrote failed the
   checks (its recurring questions had no id). A spec may now keep the course off the home page
   (`"hidden": true`) while its exams are entered.

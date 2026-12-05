@@ -13,9 +13,9 @@ export interface Gap {
   enables: string;
 }
 
-type CourseInput = Pick<CourseData, 'EXAMS' | 'TRAPS'>;
+type CourseInput = Pick<CourseData, 'EXAMS' | 'TRAPS' | 'RECENT_FROM_YEAR'>;
 
-export function dataGaps({ EXAMS, TRAPS }: CourseInput): Gap[] {
+export function dataGaps({ EXAMS, TRAPS, RECENT_FROM_YEAR }: CourseInput): Gap[] {
   const questions = EXAMS.flatMap((e) => e.questions);
   const present = questions.filter((q) => !q.missing);
   const subparts = present.flatMap((q) => q.subparts ?? []);
@@ -71,7 +71,7 @@ export function dataGaps({ EXAMS, TRAPS }: CourseInput): Gap[] {
     },
     {
       field: 'exams to compare recent years with',
-      missing: splitPeriods(EXAMS).from === null ? 1 : 0,
+      missing: splitPeriods(EXAMS, RECENT_FROM_YEAR).from === null ? 1 : 0,
       of: 1,
       enables: 'what rose and fell, and how questions are asked now (4+ exams each side)',
     },

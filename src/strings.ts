@@ -191,8 +191,8 @@ export const examCountLine = (exams: number) => (exams === 1 ? 'מבחן אחד'
 export const questionCount = (n: number) => (n === 1 ? 'שאלה אחת' : `${n} שאלות`);
 export const fromExams = (n: number) => (n === 1 ? 'ממבחן אחד' : `מתוך ${n} מבחנים`);
 export const topicCount = (n: number) => (n === 1 ? 'נושא אחד' : `${n} נושאים`);
-export const heatTrendNote = (years: number) =>
-  `עולה או יורד: ב־${years} השנים האחרונות הנושא הופיע בהרבה יותר, או בהרבה פחות, מבחנים מבעבר. ריחוף מראה את המספרים.`;
+export const heatTrendNote = (from: number) =>
+  `עולה או יורד: מאז ${from} הנושא הופיע בהרבה יותר, או בהרבה פחות, מבחנים מבעבר. ריחוף מראה את המספרים.`;
 export const heatTrendTitle = (recent: number, of: number, earlier: number, ofEarlier: number) =>
   `ב־${recent} מתוך ${of} המבחנים האחרונים, לעומת ${earlier} מתוך ${ofEarlier} קודם`;
 export const heatCellTitle = (name: string, when: string, n: number) =>

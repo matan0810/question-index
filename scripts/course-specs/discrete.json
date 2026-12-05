@@ -34,6 +34,7 @@
     "graph_coloring",
     "stable_matching"
   ],
+  "recentFromYear": 2020,
   "traps": [
     {
       "t": "זהויות קבוצות, למשל $(A\\setminus B)\\cup(B\\setminus A)=(A\\cup B)\\setminus(A\\cap B)$",

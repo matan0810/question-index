@@ -8,7 +8,10 @@ import { questionTopics } from './questions';
 
 type IsExcluded = (topic: string) => boolean;
 
-/** The most recent years, compared with the years before them for trends and formats. */
+/**
+ * The most recent years, compared with the years before them for trends and formats, in a
+ * course that does not say from which year it took its present form (RECENT_FROM_YEAR).
+ */
 export const RECENT_YEARS = 3;
 /** A topic rises when its share of exams grew by this much, and falls when it shrank by FALL. */
 export const RISE = 0.25;
@@ -25,10 +28,13 @@ export interface Periods {
   from: number | null;
 }
 
-/** The exams of the last RECENT_YEARS years in view, and those before them. */
-export function splitPeriods(exams: readonly Exam[]): Periods {
+/**
+ * The recent exams and those before them: recent from the course's own year when it has one,
+ * else the last RECENT_YEARS years in view.
+ */
+export function splitPeriods(exams: readonly Exam[], recentFrom?: number): Periods {
   if (!exams.length) return { recent: [], earlier: [], from: null };
-  const from = Math.max(...exams.map((e) => e.year)) - RECENT_YEARS + 1;
+  const from = recentFrom ?? Math.max(...exams.map((e) => e.year)) - RECENT_YEARS + 1;
   const recent = exams.filter((e) => e.year >= from);
   const earlier = exams.filter((e) => e.year < from);
   const enough = recent.length >= MIN_EXAMS_PER_PERIOD && earlier.length >= MIN_EXAMS_PER_PERIOD;
@@ -85,8 +91,9 @@ export interface TopicTrend {
 export function topicTrends(
   exams: readonly Exam[],
   isExcluded: IsExcluded,
+  recentFrom?: number,
 ): Map<string, TopicTrend> {
-  const { recent, earlier, from } = splitPeriods(exams);
+  const { recent, earlier, from } = splitPeriods(exams, recentFrom);
   const result = new Map<string, TopicTrend>();
   for (const [topic, codes] of examsByTopic(exams, isExcluded)) {
     const r = recent.filter((e) => codes.has(e.code)).length;
@@ -112,11 +119,12 @@ export function topicChanges(
   exams: readonly Exam[],
   isExcluded: IsExcluded,
   n: number,
+  recentFrom?: number,
 ): TopicChanges {
-  const { recent, earlier } = splitPeriods(exams);
+  const { recent, earlier } = splitPeriods(exams, recentFrom);
   const moved = (t: TopicTrend) =>
     t.recent / Math.max(1, recent.length) - t.earlier / Math.max(1, earlier.length);
-  const trends = [...topicTrends(exams, isExcluded).values()];
+  const trends = [...topicTrends(exams, isExcluded, recentFrom).values()];
   const pick = (trend: Trend, sign: number) =>
     trends
       .filter((t) => t.trend === trend)
@@ -167,10 +175,11 @@ export function topTopics(
   exams: readonly Exam[],
   isExcluded: IsExcluded,
   limit: number,
+  recentFrom?: number,
 ): TopTopic[] {
   if (!exams.length) return [];
   const points = pointsByTopic(exams, isExcluded);
-  const trends = topicTrends(exams, isExcluded);
+  const trends = topicTrends(exams, isExcluded, recentFrom);
   const chapters = topicChapters(exams);
   return [...examsByTopic(exams, isExcluded)]
     .map(([topic, codes]) => ({
@@ -235,8 +244,12 @@ export interface TypeMix {
 }
 
 /** How questions are asked, recent exams against earlier ones, in the `limit` main types. */
-export function typeMix(exams: readonly Exam[], limit: number): TypeMix | null {
-  const { recent, earlier, from } = splitPeriods(exams);
+export function typeMix(
+  exams: readonly Exam[],
+  limit: number,
+  recentFrom?: number,
+): TypeMix | null {
+  const { recent, earlier, from } = splitPeriods(exams, recentFrom);
   if (from === null) return null;
   const all = typeShares(exams);
   const r = typeShares(recent);

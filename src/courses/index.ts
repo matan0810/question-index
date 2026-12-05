@@ -19,7 +19,13 @@ import * as discreteExams from './discrete/exams';
 
 type Config = Pick<
   CourseData,
-  'COURSE' | 'CHAPTERS' | 'EXCLUDED_TOPICS' | 'TRAPS' | 'EXAM_FORMAT' | 'QUESTION_TYPES'
+  | 'COURSE'
+  | 'CHAPTERS'
+  | 'EXCLUDED_TOPICS'
+  | 'RECENT_FROM_YEAR'
+  | 'TRAPS'
+  | 'EXAM_FORMAT'
+  | 'QUESTION_TYPES'
 >;
 
 const assemble = (
@@ -32,6 +38,7 @@ const assemble = (
   COURSE: config.COURSE,
   CHAPTERS: config.CHAPTERS,
   EXCLUDED_TOPICS: config.EXCLUDED_TOPICS,
+  ...(config.RECENT_FROM_YEAR === undefined ? {} : { RECENT_FROM_YEAR: config.RECENT_FROM_YEAR }),
   TRAPS: config.TRAPS,
   EXAM_FORMAT: config.EXAM_FORMAT,
   QUESTION_TYPES: config.QUESTION_TYPES,

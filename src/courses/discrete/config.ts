@@ -44,6 +44,9 @@ export const EXCLUDED_TOPICS: ReadonlySet<string> = new Set([
   'stable_matching', // שידוכים יציבים – אינה בסילבוס
 ]);
 
+// Recent in Insights and the heat map's trends: from this year on (CourseData).
+export const RECENT_FROM_YEAR = 2020;
+
 export const TRAPS: Trap[] = [
   {
     id: 'set-inclusion',

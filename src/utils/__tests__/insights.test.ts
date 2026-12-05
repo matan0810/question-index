@@ -52,6 +52,20 @@ describe('splitPeriods', () => {
   it('copes with no exams', () => {
     expect(splitPeriods([]).from).toBeNull();
   });
+
+  it("starts recent at the course's own year when it has one", () => {
+    const { recent, earlier, from } = splitPeriods(series, 2014);
+    expect(recent.map((e) => e.year)).toEqual([2014, 2015, 2016, 2017]);
+    expect(earlier).toHaveLength(4);
+    expect(from).toBe(2014);
+  });
+
+  it('marks trends from that year too', () => {
+    // From 2015, b is in all 3 recent exams and none before: still too few to compare.
+    expect(topicTrends(series, none, 2015).get('b')?.trend).toBeNull();
+    // From 2014, b is in 3 of 4 recent exams against none of 4 before.
+    expect(topicTrends(series, none, 2014).get('b')?.trend).toBe('up');
+  });
 });
 
 describe('topicTrends', () => {
@@ -258,6 +272,10 @@ describe('on the real data', () => {
           const shifts = list.map((t) => Math.abs(moved(t)));
           expect(shifts).toEqual([...shifts].sort((a, b) => b - a));
         }
+      });
+
+      it('has enough exams on both sides of its recent year to compare', () => {
+        expect(splitPeriods(EXAMS, course.RECENT_FROM_YEAR).from).not.toBeNull();
       });
 
       it('compares question types that the course defines', () => {

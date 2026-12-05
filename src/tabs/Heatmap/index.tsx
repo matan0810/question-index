@@ -4,7 +4,7 @@ import InsightCard from '../../components/ui/InsightCard';
 import { PHONE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
 import { STRINGS, heatTrendNote } from '../../strings';
 import { heatColumns, heatGrid, heatMax } from '../../utils/heatmap';
-import { RECENT_YEARS, splitPeriods } from '../../utils/insights';
+import { splitPeriods } from '../../utils/insights';
 import HeatBlock from './HeatBlock';
 import HeatHead from './HeatHead';
 import HeatLegend from './HeatLegend';
@@ -14,6 +14,8 @@ export interface HeatmapProps {
   chapters: readonly Chapter[];
   topicHe: Readonly<Record<string, string>>;
   isExcluded: (topic: string) => boolean;
+  /** Where the course's trends start (CourseData.RECENT_FROM_YEAR). */
+  recentFrom?: number;
   /** Opens the Questions tab on these filters, by address key. */
   goToQuestions: (values: Readonly<Record<string, string>>) => void;
 }
@@ -21,7 +23,7 @@ export interface HeatmapProps {
 // Topics down, years across. On a phone the newest years sit by the names and the rest
 // scroll; on a wide screen the years run from the names, oldest first, as on a timeline.
 export default function Heatmap(props: HeatmapProps) {
-  const { exams, chapters, topicHe, isExcluded } = props;
+  const { exams, chapters, topicHe, isExcluded, recentFrom } = props;
   const phone = useMediaQuery(PHONE_QUERY);
   const [openChapters, setOpenChapters] = useState<ReadonlySet<string>>(
     () => new Set(chapters.slice(0, 1).map((c) => c.key)),
@@ -38,12 +40,12 @@ export default function Heatmap(props: HeatmapProps) {
     return phone ? all.reverse() : all;
   }, [exams, openYears, phone]);
   const blocks = useMemo(
-    () => heatGrid({ exams, chapters, topicHe, isExcluded }, columns),
-    [exams, chapters, topicHe, isExcluded, columns],
+    () => heatGrid({ exams, chapters, topicHe, isExcluded, recentFrom }, columns),
+    [exams, chapters, topicHe, isExcluded, recentFrom, columns],
   );
   const max = heatMax(blocks);
   const latest = Math.max(...exams.map((e) => e.year));
-  const periods = splitPeriods(exams);
+  const periods = splitPeriods(exams, recentFrom);
   const hasTrends = periods.from !== null;
 
   if (!exams.length) return <div className="empty-state">{STRINGS.noData}</div>;
@@ -81,7 +83,9 @@ export default function Heatmap(props: HeatmapProps) {
         </table>
       </div>
       {phone && columns.length > 4 && <p className="heat-hint">{STRINGS.heatScroll}</p>}
-      {hasTrends && <p className="heat-note">{heatTrendNote(RECENT_YEARS)}</p>}
+      {hasTrends && periods.from !== null && (
+        <p className="heat-note">{heatTrendNote(periods.from)}</p>
+      )}
     </InsightCard>
   );
 }

@@ -34,7 +34,13 @@ export default function CourseTabs({ course, exams, tab, navigation, study, ...s
   const { goToTopic, goToType } = navigation;
   switch (tab) {
     case 'heatmap':
-      return <Heatmap {...data} goToQuestions={navigation.goToQuestions} />;
+      return (
+        <Heatmap
+          {...data}
+          recentFrom={course.RECENT_FROM_YEAR}
+          goToQuestions={navigation.goToQuestions}
+        />
+      );
     case 'exams':
       return (
         <ExamsTab
@@ -62,6 +68,7 @@ export default function CourseTabs({ course, exams, tab, navigation, study, ...s
       return (
         <Insights
           {...data}
+          recentFrom={course.RECENT_FROM_YEAR}
           traps={course.TRAPS}
           activeLecturer={state.activeLecturer}
           goToTopic={goToTopic}

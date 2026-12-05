@@ -131,9 +131,10 @@ One idea per card, all counted over the exams in view (the header's filters appl
 line on top that says so, with "שינוי" leading to the filters. The numbers come from
 `src/utils/insights.ts`; topics that left the syllabus are skipped.
 
-- **Recent and earlier.** Recent is the last 3 years in view, earlier the years before. With
-  fewer than 4 exams on either side nothing is compared, and the cards that compare are
-  hidden.
+- **Recent and earlier.** Recent is from the year the course took its present form, a new
+  syllabus or lecturer (`RECENT_FROM_YEAR` in its `config.ts`); a course without one takes
+  the last 3 years in view. Earlier is the years before. With fewer than 4 exams on either
+  side nothing is compared, and the cards that compare are hidden.
 - **A topic's share** is the fraction of exams it appears in. It **rose** when its recent share
   is at least .25 above its earlier one, and **fell** when at least .3 below.
 - **Points per topic.** A subpart with its own topic gives its points to that topic; the rest
@@ -226,14 +227,14 @@ The shape is `Exam` in `src/courses/types.ts`; a new course starts with
 `npm run data:report` lists what each course lacks, and CI prints the list on every run
 (`src/courses/completeness.ts`).
 
-| What                                           | Enables                                                          |
-| ---------------------------------------------- | ---------------------------------------------------------------- |
-| Points on every question                       | Points per topic, "how much to learn", chapter weights by points |
-| A topic on every subpart                       | The subpart's own topic, its points counted under it             |
-| The text of every question                     | The question everywhere (a lost one shows a note)                |
-| Lecturers of every exam                        | The lecturer filter                                              |
-| The date of every exam                         | The order of exams within a year                                 |
-| Parts of every exam                            | The paper by parts, "answer N of M"                              |
-| Every exam checked against its PDF             | The "checked" mark (`verified: true`)                            |
-| Families of recurring questions                | Recurring questions in Insights and on each question             |
-| 4 exams or more in the last 3 years and before | What rose and fell; how questions are asked now                  |
+| What                                       | Enables                                                          |
+| ------------------------------------------ | ---------------------------------------------------------------- |
+| Points on every question                   | Points per topic, "how much to learn", chapter weights by points |
+| A topic on every subpart                   | The subpart's own topic, its points counted under it             |
+| The text of every question                 | The question everywhere (a lost one shows a note)                |
+| Lecturers of every exam                    | The lecturer filter                                              |
+| The date of every exam                     | The order of exams within a year                                 |
+| Parts of every exam                        | The paper by parts, "answer N of M"                              |
+| Every exam checked against its PDF         | The "checked" mark (`verified: true`)                            |
+| Families of recurring questions            | Recurring questions in Insights and on each question             |
+| 4 exams or more in recent years and before | What rose and fell; how questions are asked now                  |
