@@ -1,6 +1,6 @@
-import { heatCellTitle } from '../../strings';
+import { heatCellTitle, sessionName } from '../../strings';
 import { columnFilters, heatLevel, type HeatColumn, type HeatRow } from '../../utils/heatmap';
-import { examSemesterLabel, moedLabel } from '../../utils/sessions';
+import { examSemesterLabel } from '../../utils/sessions';
 
 interface Props {
   row: HeatRow;
@@ -13,7 +13,7 @@ interface Props {
 
 const when = (col: HeatColumn) =>
   col.session
-    ? [col.year, moedLabel(col.session.moed), examSemesterLabel(col.session)]
+    ? [col.year, sessionName(col.session.moed), examSemesterLabel(col.session)]
         .filter(Boolean)
         .join(' ')
     : String(col.year);

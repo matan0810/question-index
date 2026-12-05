@@ -1,6 +1,6 @@
-import { STRINGS, examCountLine } from '../../strings';
+import { STRINGS, examCountLine, sessionName } from '../../strings';
 import type { HeatColumn } from '../../utils/heatmap';
-import { examSemesterLabel, moedLabel } from '../../utils/sessions';
+import { examSemesterLabel } from '../../utils/sessions';
 
 interface Props {
   columns: readonly HeatColumn[];
@@ -31,7 +31,7 @@ export default function HeatHead({ columns, latest, trendColumn, toggleYear }: P
             >
               {col.session ? (
                 <>
-                  <b>{moedLabel(col.session.moed)}</b>
+                  <b>{sessionName(col.session.moed)}</b>
                   <small>
                     {[col.year, examSemesterLabel(col.session)].filter(Boolean).join(' ')}
                   </small>

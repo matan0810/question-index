@@ -8,8 +8,8 @@ import {
   rareTopics,
   splitPeriods,
   studyStanding,
+  topicChanges,
   topicChapters,
-  topicTrends,
   topTopics,
   typeMix,
 } from '../../utils/insights';
@@ -53,22 +53,11 @@ const span = (exams: readonly Exam[]) => {
 export default function Insights(props: Props) {
   const { exams, topicHe, chapters, questionTypes, isExcluded, traps, goToTopic, study } = props;
 
-  const data = useMemo(() => {
-    const periods = splitPeriods(exams);
-    const trends = [...topicTrends(exams, isExcluded).values()];
-    const change = (t: (typeof trends)[number]) =>
-      t.recent / periods.recent.length - t.earlier / Math.max(1, periods.earlier.length);
-    return {
-      periods,
+  const data = useMemo(
+    () => ({
+      periods: splitPeriods(exams),
       top: topTopics(exams, isExcluded, TOP),
-      ups: trends
-        .filter((t) => t.trend === 'up')
-        .sort((a, b) => change(b) - change(a))
-        .slice(0, CHANGES),
-      downs: trends
-        .filter((t) => t.trend === 'down')
-        .sort((a, b) => change(a) - change(b))
-        .slice(0, CHANGES),
+      ...topicChanges(exams, isExcluded, CHANGES),
       rare: rareTopics(exams, isExcluded)
         .slice(0, RARE)
         .map((t) => t.topic),
@@ -76,8 +65,9 @@ export default function Insights(props: Props) {
       mix: typeMix(exams, TYPES),
       chapterOf: topicChapters(exams),
       keys: questionKeysByTopic(exams),
-    };
-  }, [exams, isExcluded]);
+    }),
+    [exams, isExcluded],
+  );
 
   if (!exams.length || !data.top.length) return <div className="empty-state">{STRINGS.noData}</div>;
 

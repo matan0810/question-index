@@ -8,13 +8,13 @@ import { renderLatex, splitMath } from '../../math/latex';
 function MathText({ children }: { children?: string | number | null }) {
   if (!children) return null;
   return (
-    <span dir="rtl" style={{ unicodeBidi: 'isolate' }}>
+    <span dir="rtl" className="math-text">
       {splitMath(String(children)).map((part, i) => {
         if (!part.math) return <span key={i}>{part.text}</span>;
         const html = renderLatex(part.text);
         if (html === null) {
           return (
-            <span key={i} dir="ltr" style={{ unicodeBidi: 'isolate' }}>
+            <span key={i} dir="ltr" className="math-island">
               {part.text}
             </span>
           );
@@ -23,7 +23,7 @@ function MathText({ children }: { children?: string | number | null }) {
           <span
             key={i}
             dir="ltr"
-            style={{ display: 'inline-block', unicodeBidi: 'isolate', verticalAlign: 'middle' }}
+            className="math-island math-formula"
             dangerouslySetInnerHTML={html}
           />
         );

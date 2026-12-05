@@ -1,8 +1,10 @@
 // Lecturer matching, labels and the de-duplicated lecturers list.
 
 import type { Exam } from '../courses/types';
+import { STRINGS } from '../strings';
 
-export const UNKNOWN_LECTURER = 'לא ידוע';
+// Also the value in the address and on the device for exams without lecturers.
+export const UNKNOWN_LECTURER = STRINGS.unknownLecturer;
 
 export const examMatchesLecturer = (exam: Exam, lecturer: string): boolean =>
   exam.lecturers?.length ? exam.lecturers.includes(lecturer) : lecturer === UNKNOWN_LECTURER;

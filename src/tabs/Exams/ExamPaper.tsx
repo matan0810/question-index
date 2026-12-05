@@ -1,10 +1,17 @@
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 import Icon from '../../components/ui/Icon';
 import type { Exam } from '../../courses/types';
-import { STRINGS, examTitle, hoursText, practisedText, sectionText } from '../../strings';
+import {
+  STRINGS,
+  examTitle,
+  hoursText,
+  practisedText,
+  sectionText,
+  sessionName,
+} from '../../strings';
 import { chapterWeights, examProgress, paperSections } from '../../utils/examPaper';
 import { examLecturerLabel } from '../../utils/lecturers';
-import { examSemesterLabel, moedLabel } from '../../utils/sessions';
+import { examSemesterLabel } from '../../utils/sessions';
 import PaperQuestion, { type PaperContext } from './PaperQuestion';
 
 interface Props extends PaperContext {
@@ -45,7 +52,7 @@ export default function ExamPaper({ exam, next, onOpen, onBack, ...ctx }: Props)
       <header className="paper-head">
         <div>
           <h2 id={`paper-${exam.code}`}>
-            {examTitle(exam.year, moedLabel(exam.moed), examSemesterLabel(exam))}
+            {examTitle(exam.year, sessionName(exam.moed), examSemesterLabel(exam))}
           </h2>
           <p className="paper-meta">
             {meta.join(' · ')}

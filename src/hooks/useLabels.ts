@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { STRINGS } from '../strings';
 import { readStored } from './storage';
 
 export type LabelKey = 'hard' | 'later';
@@ -7,14 +8,14 @@ type Labels = Record<string, LabelKey[]>;
 export const LABEL_DEFS = [
   {
     key: 'hard',
-    label: 'קשה',
+    label: STRINGS.labelHard,
     color: 'var(--danger)',
     bg: 'color-mix(in srgb, var(--danger) 9%, transparent)',
     icon: '★',
   },
   {
     key: 'later',
-    label: 'להמשך',
+    label: STRINGS.labelLater,
     color: 'var(--info)',
     bg: 'color-mix(in srgb, var(--info) 9%, transparent)',
     icon: '◎',

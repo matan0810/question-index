@@ -48,6 +48,15 @@ export const STRINGS = {
   cancel: 'ביטול',
 
   noData: 'אין נתונים',
+  labelHard: 'קשה',
+  labelLater: 'להמשך',
+  unknownLecturer: 'לא ידוע',
+  semesterWinter: 'חורף',
+  semesterSpring: 'אביב',
+  semesterSummer: 'קיץ',
+  semesterAnnual: 'שנתי',
+  /** Marks a winter exam in a short label: "2024ח/א". */
+  winterMark: 'ח',
   overviewTopics: 'דירוג נושאים',
   overviewTopicsSub: 'לחצו על נושא לשאלות שלו',
   overviewQuestions: 'שאלות',
@@ -216,3 +225,6 @@ export const yearSpanText = (first: number | null, last: number | null) =>
 
 /** "סימנתם 12 מתוך 332 שאלות" */
 export const progressText = (done: number, total: number) => `סימנתם ${done} מתוך ${total} שאלות`;
+
+/** "מועד ב", and "מועד מיוחד" for a session that is not numbered. */
+export const sessionName = (moed: string) => `מועד ${moed}`;

@@ -2,7 +2,8 @@ import { useCallback, useMemo, useState } from 'react';
 import { useUrlParam } from './useUrlParam';
 import type { Params, SetParams } from './params';
 import type { Exam } from '../courses/types';
-import { examMatchesLecturer, buildLecturersList, examYears } from '../utils';
+import { examYears } from '../utils/aggregate';
+import { buildLecturersList, examMatchesLecturer } from '../utils/lecturers';
 
 // localStorage sentinel: user explicitly chose no lower bound (distinguishes "never set" from "cleared").
 const ALL_YEARS = '0';

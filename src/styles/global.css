@@ -208,3 +208,15 @@ textarea {
   flex: none;
   color: var(--muted);
 }
+
+/* Hebrew prose with formulas (MathText): each formula is an isolated left-to-right island, so
+   the bidi algorithm never reorders the Hebrew around it. */
+.math-text,
+.math-island {
+  unicode-bidi: isolate;
+}
+
+.math-formula {
+  display: inline-block;
+  vertical-align: middle;
+}

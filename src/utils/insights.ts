@@ -102,6 +102,29 @@ export function topicTrends(
   return result;
 }
 
+export interface TopicChanges {
+  ups: TopicTrend[];
+  downs: TopicTrend[];
+}
+
+/** The topics that rose and fell, each list by how far its share of exams moved, at most n. */
+export function topicChanges(
+  exams: readonly Exam[],
+  isExcluded: IsExcluded,
+  n: number,
+): TopicChanges {
+  const { recent, earlier } = splitPeriods(exams);
+  const moved = (t: TopicTrend) =>
+    t.recent / Math.max(1, recent.length) - t.earlier / Math.max(1, earlier.length);
+  const trends = [...topicTrends(exams, isExcluded).values()];
+  const pick = (trend: Trend, sign: number) =>
+    trends
+      .filter((t) => t.trend === trend)
+      .sort((a, b) => sign * (moved(b) - moved(a)))
+      .slice(0, n);
+  return { ups: pick('up', 1), downs: pick('down', -1) };
+}
+
 export interface TopTopic {
   topic: string;
   /** The chapter most of its questions belong to, for its colour. */

@@ -7,6 +7,7 @@ import {
   splitPeriods,
   studyStanding,
   topicChapters,
+  topicChanges,
   topicTrends,
   topTopics,
   typeMix,
@@ -68,6 +69,20 @@ describe('topicTrends', () => {
 
   it('skips excluded topics', () => {
     expect(topicTrends(more, (t) => t === 'b').has('b')).toBe(false);
+  });
+});
+
+describe('topicChanges', () => {
+  const more = [...series, exam({ code: 'x', year: 2017 })];
+
+  it('lists the risers and the fallers apart', () => {
+    const { ups, downs } = topicChanges(more, none, 6);
+    expect(ups.map((t) => t.topic)).toEqual(['b']);
+    expect(downs.map((t) => t.topic)).toEqual(['c']);
+  });
+
+  it('keeps at most n of each', () => {
+    expect(topicChanges(more, none, 0)).toEqual({ ups: [], downs: [] });
   });
 });
 
@@ -227,6 +242,22 @@ describe('on the real data', () => {
         if (!hasPoints) return expect(curve).toEqual([]);
         expect(curve.at(-1)).toBeCloseTo(1);
         curve.forEach((v, i) => i && expect(v).toBeGreaterThanOrEqual(curve[i - 1] ?? 0));
+      });
+
+      it('orders what rose and fell by how far it moved', () => {
+        const { recent, earlier } = splitPeriods(EXAMS);
+        const moved = (t: { recent: number; earlier: number }) =>
+          t.recent / recent.length - t.earlier / earlier.length;
+        const { ups, downs } = topicChanges(EXAMS, isExcluded, 6);
+        for (const [list, trend] of [
+          [ups, 'up'],
+          [downs, 'down'],
+        ] as const) {
+          expect(list.length).toBeLessThanOrEqual(6);
+          for (const t of list) expect(t.trend).toBe(trend);
+          const shifts = list.map((t) => Math.abs(moved(t)));
+          expect(shifts).toEqual([...shifts].sort((a, b) => b - a));
+        }
       });
 
       it('compares question types that the course defines', () => {

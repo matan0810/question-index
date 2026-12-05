@@ -4,7 +4,8 @@ import type { StudyMarks } from '../components/question/StudyButtons';
 import type { FamilySummary } from '../utils/families';
 import { topicChapters } from '../utils/insights';
 import { latestExamYear } from '../utils/aggregate';
-import { moedLabel, SEMESTER_HE } from '../utils/sessions';
+import { sessionName } from '../strings';
+import { SEMESTER_HE } from '../utils/sessions';
 import {
   FACETS,
   allQuestions,
@@ -90,7 +91,7 @@ export function useQuestionSearch(
     if (facet === 'topic') return topicHe[v] ?? v;
     if (facet === 'chapter') return chapters.find((c) => c.key === v)?.label ?? v;
     if (facet === 'type') return questionTypes[v]?.label ?? v;
-    if (facet === 'moed') return moedLabel(v);
+    if (facet === 'moed') return sessionName(v);
     if (facet === 'semester') return SEMESTER_HE[v] ?? v;
     return v;
   };

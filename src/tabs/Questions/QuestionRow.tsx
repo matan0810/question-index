@@ -5,9 +5,9 @@ import StudyButtons, { type StudyMarks } from '../../components/question/StudyBu
 import Subparts from '../../components/question/Subparts';
 import Icon from '../../components/ui/Icon';
 import type { Found } from '../../utils/questionSearch';
-import { STRINGS, examTitle, pointsText, questionNumber } from '../../strings';
+import { STRINGS, examTitle, pointsText, questionNumber, sessionName } from '../../strings';
 import { questionDisplayNumber } from '../../utils/questions';
-import { examSemesterLabel, moedLabel } from '../../utils/sessions';
+import { examSemesterLabel } from '../../utils/sessions';
 
 interface Props extends QuestionLinks {
   found: Found;
@@ -22,7 +22,7 @@ export default function QuestionRow({ found, color, goToExam, study, ...links }:
   const done = study?.isDone(key) ?? false;
   const number = questionDisplayNumber(q);
   const source = [
-    examTitle(exam.year, moedLabel(exam.moed), examSemesterLabel(exam)),
+    examTitle(exam.year, sessionName(exam.moed), examSemesterLabel(exam)),
     questionNumber(number),
   ].join(' · ');
   return (

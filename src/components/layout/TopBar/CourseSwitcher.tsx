@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import type { Course } from '../../../courses/types';
-import { COURSE_LIST } from '../../../courses/index';
+import { COURSE_LIST, courseColor } from '../../../courses/index';
 import { STRINGS } from '../../../strings';
 import Icon from '../../ui/Icon';
 
@@ -19,7 +19,7 @@ export default function CourseSwitcher({ course }: { course: Course }) {
         {others.map((c) => (
           <li key={c.id}>
             <Link to={`/course/${c.id}`}>
-              <i style={{ background: c.CHAPTERS[0]?.color }} aria-hidden="true" />
+              <i style={{ background: courseColor(c) }} aria-hidden="true" />
               {c.COURSE.name}
             </Link>
           </li>

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { Exam, ExamFormat } from '../courses/types';
-import { latestExamYear } from '../utils';
+import { sessionName } from '../strings';
+import { latestExamYear } from '../utils/aggregate';
 
 // Presentation data tied to the globally-latest exam, independent of any active
 // filter — so the format banner and "המבחן שלך!" badge always reflect the
@@ -22,7 +23,7 @@ export function useExamFormat(exams: readonly Exam[], examFormat: ExamFormat) {
     if (!latestExam) return examFormat;
     return {
       ...examFormat,
-      latestSession: `${latestExam.year} מועד ${latestExam.moed}`,
+      latestSession: `${latestExam.year} ${sessionName(latestExam.moed)}`,
       latestDate: latestExam.date ?? '',
       lecturer: latestExam.lecturers?.join(' · ') ?? '',
     };

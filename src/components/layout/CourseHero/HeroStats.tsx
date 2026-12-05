@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { Exam } from '../../../courses/types';
 import { STRINGS } from '../../../strings';
-import { countQuestions, countTopics } from '../../../utils';
+import { countQuestions, countTopics } from '../../../utils/aggregate';
 
 // The three headline numbers of the exams in view.
 export default function HeroStats({ exams }: { exams: readonly Exam[] }) {

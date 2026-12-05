@@ -1,9 +1,9 @@
 import Icon from '../../components/ui/Icon';
 import type { Exam } from '../../courses/types';
 import type { ExamGroup } from '../../utils/examPaper';
-import { examTitle } from '../../strings';
+import { examTitle, sessionName } from '../../strings';
 import { examLecturerLabel } from '../../utils/lecturers';
-import { examSemesterLabel, moedLabel } from '../../utils/sessions';
+import { examSemesterLabel } from '../../utils/sessions';
 
 interface Props {
   groups: readonly ExamGroup[];
@@ -28,7 +28,7 @@ export default function ExamList({ groups, current, onOpen, progress, roomy, byY
           <ul>
             {g.exams.map((exam) => {
               const p = progress?.(exam);
-              const session = moedLabel(exam.moed);
+              const session = sessionName(exam.moed);
               const semester = examSemesterLabel(exam);
               const title = byYear
                 ? [session, semester].filter(Boolean).join(' · ')
