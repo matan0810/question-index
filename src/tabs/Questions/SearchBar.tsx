@@ -1,14 +1,9 @@
+import SortSelect from '../../components/ui/SortSelect';
 import Icon from '../../components/ui/Icon';
 import type { SearchFilterState } from '../../hooks/useSearchFilters';
 import type { QuestionSearch } from '../../hooks/useQuestionSearch';
 import { STRINGS } from '../../strings';
 import { FACETS } from '../../utils/questionSearch';
-
-const SORTS = [
-  { value: 'date:desc', label: STRINGS.questionsNewest },
-  { value: 'date:asc', label: STRINGS.questionsOldest },
-  { value: 'lecturer:asc', label: STRINGS.questionsByLecturer },
-];
 
 interface Props {
   filters: SearchFilterState;
@@ -19,7 +14,6 @@ interface Props {
 
 // The text search and the order, and below them every filter chosen, each removable.
 export default function SearchBar({ filters, search, onOpenFilters }: Props) {
-  const sort = `${filters.sortBy || 'date'}:${filters.sortDir || 'desc'}`;
   const chips = FACETS.flatMap((facet) =>
     search.chosen[facet].map((value) => ({ facet, value, text: search.label(facet, value) })),
   );
@@ -36,23 +30,13 @@ export default function SearchBar({ filters, search, onOpenFilters }: Props) {
             aria-label={STRINGS.questionsSearch}
           />
         </label>
-        <label className="search-sort">
-          <Icon name="sort" size={16} />
-          <select
-            value={sort}
-            aria-label={STRINGS.questionsSort}
-            onChange={(e) => {
-              const [by = 'date', dir = 'desc'] = e.target.value.split(':');
-              filters.setSort(by, dir);
-            }}
-          >
-            {SORTS.map((s) => (
-              <option key={s.value} value={s.value}>
-                {s.label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <SortSelect
+          by={filters.sortBy}
+          dir={filters.sortDir}
+          setSort={filters.setSort}
+          newest={STRINGS.questionsNewest}
+          oldest={STRINGS.questionsOldest}
+        />
         {onOpenFilters && (
           <button type="button" className="search-filters-button" onClick={onOpenFilters}>
             <Icon name="filter" size={16} />

@@ -53,11 +53,15 @@ export function paperSections(exam: Exam): PaperSection[] {
 }
 
 /** Each chapter's weight in the exam: its points, or its count of questions without points. */
+/** Whether an exam's chapters are weighed by points (else by how many questions they hold). */
+export const weighsByPoints = (exam: Exam): boolean =>
+  exam.questions.some((q) => !q.missing && !!q.points);
+
 export function chapterWeights(exam: Exam): Map<string, number> {
   const known = exam.questions.filter(
     (q): q is Question & { chapter: string } => !q.missing && !!q.chapter,
   );
-  const usePoints = known.some((q) => q.points);
+  const usePoints = weighsByPoints(exam);
   const weights = new Map<string, number>();
   for (const q of known) {
     const w = usePoints ? (q.points ?? 0) : 1;
@@ -66,11 +70,16 @@ export function chapterWeights(exam: Exam): Map<string, number> {
   return weights;
 }
 
+/** A question's mark as the exam's progress shows it: done wins over hard, hard over later. */
+export type QuestionMark = 'done' | 'hard' | 'later' | '';
+
 export interface ExamProgress {
   total: number;
   done: number;
   hard: number;
   later: number;
+  /** Each question's mark, in the exam's order. */
+  marks: QuestionMark[];
 }
 
 /** How far the student is in an exam: its questions marked done, hard and for later. */
@@ -85,6 +94,9 @@ export function examProgress(
     done: keys.filter(isDone).length,
     hard: keys.filter((k) => hasLabel(k, 'hard')).length,
     later: keys.filter((k) => hasLabel(k, 'later')).length,
+    marks: keys.map((k) =>
+      isDone(k) ? 'done' : hasLabel(k, 'hard') ? 'hard' : hasLabel(k, 'later') ? 'later' : '',
+    ),
   };
 }
 

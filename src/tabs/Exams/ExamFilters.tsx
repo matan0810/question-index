@@ -11,9 +11,8 @@ export interface ExamFilterState {
   lecturerFilter: string;
   setLecturerFilter: (v: string) => void;
   sortBy: string;
-  setSortBy: (v: string) => void;
   sortDir: string;
-  setSortDir: (v: string) => void;
+  setSort: (by: string, dir: string) => void;
   hideLatest: boolean;
   setHideLatest: (on: boolean) => void;
   clearAll: () => void;
@@ -48,7 +47,8 @@ function Select(props: {
   );
 }
 
-// The list's filters and order, folded under one button: most visits need none of them.
+// The list's filters, folded under one button: most visits need none of them. The order is
+// apart, above the list (SortSelect).
 export default function ExamFilters(p: Props) {
   const asOptions = (xs: readonly (string | number)[]) =>
     xs.map((x) => ({ value: String(x), label: String(x) }));
@@ -89,24 +89,6 @@ export default function ExamFilters(p: Props) {
             options={asOptions(p.lecturers)}
           />
         )}
-        <Select
-          label={STRINGS.examsSortBy}
-          value={p.sortBy}
-          set={p.setSortBy}
-          options={[
-            { value: 'date', label: STRINGS.examsSortDate },
-            { value: 'lecturer', label: STRINGS.examsSortLecturer },
-          ]}
-        />
-        <Select
-          label={STRINGS.examsOrder}
-          value={p.sortDir}
-          set={p.setSortDir}
-          options={[
-            { value: 'desc', label: STRINGS.examsNewestFirst },
-            { value: 'asc', label: STRINGS.examsOldestFirst },
-          ]}
-        />
         <label className="exam-filter-check">
           <input
             type="checkbox"

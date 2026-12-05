@@ -1,8 +1,9 @@
+import SortSelect from '../../components/ui/SortSelect';
 import { useMemo } from 'react';
 import type { StudyMarks } from '../../components/question/StudyMenu';
 import type { Chapter, Exam, QuestionType } from '../../courses/types';
 import { PHONE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
-import { STRINGS } from '../../strings';
+import { STRINGS, examCountLine } from '../../strings';
 import { examProgress, groupExams } from '../../utils/examPaper';
 import { examYears, latestExamYear } from '../../utils/aggregate';
 import { filterAndSortExams } from '../../utils/filter';
@@ -114,6 +115,16 @@ export default function ExamsTab(props: ExamsProps) {
           />
         </label>
         <ExamFilters {...props} years={years} lecturers={lecturers} active={active} />
+        <div className="exams-order">
+          <span>{examCountLine(listed.length)}</span>
+          <SortSelect
+            by={props.sortBy}
+            dir={props.sortDir}
+            setSort={props.setSort}
+            newest={STRINGS.examsNewestFirst}
+            oldest={STRINGS.examsOldestFirst}
+          />
+        </div>
         {listed.length ? (
           <ExamList
             groups={groups}

@@ -3,14 +3,14 @@ import Icon from '../../components/ui/Icon';
 import type { Exam } from '../../courses/types';
 import {
   STRINGS,
+  chapterShare,
   examTitle,
   hoursText,
   practisedText,
   sectionText,
   sessionName,
 } from '../../strings';
-import { chapterWeights, examProgress, paperSections } from '../../utils/examPaper';
-import { examLecturerLabel } from '../../utils/lecturers';
+import { chapterWeights, examProgress, paperSections, weighsByPoints } from '../../utils/examPaper';
 import { examSemesterLabel } from '../../utils/sessions';
 import PaperQuestion, { type PaperContext } from './PaperQuestion';
 
@@ -33,11 +33,11 @@ export default function ExamPaper({ exam, next, onOpen, onBack, ...ctx }: Props)
     if (top < 0) ref.current?.scrollIntoView({ block: 'start' });
   }, [exam.code]);
   const weights = [...chapterWeights(exam)];
-  const total = weights.reduce((s, [, w]) => s + w, 0);
+  const byPoints = weighsByPoints(exam);
   const progress = ctx.study && examProgress(exam, ctx.study.isDone, ctx.study.hasLabel);
   const meta = [
     exam.date,
-    examLecturerLabel(exam),
+    exam.lecturers?.join(', '),
     exam.duration_hours !== undefined && hoursText(exam.duration_hours),
   ].filter(Boolean);
 
@@ -75,22 +75,23 @@ export default function ExamPaper({ exam, next, onOpen, onBack, ...ctx }: Props)
           </button>
         )}
       </header>
-      {total > 0 && (
-        <span className="paper-chapters" aria-hidden="true">
+      {weights.length > 1 && (
+        <ul className="paper-chapters">
           {weights.map(([chapter, w]) => (
-            <i
-              key={chapter}
-              style={{ flexGrow: w, '--c': ctx.chapterColor(chapter) } as CSSProperties}
-            />
+            <li key={chapter} style={{ '--c': ctx.chapterColor(chapter) } as CSSProperties}>
+              {chapterShare(chapter, w, byPoints)}
+            </li>
           ))}
-        </span>
+        </ul>
       )}
-      {progress && progress.total > 0 && progress.done + progress.hard + progress.later > 0 && (
-        <p className="paper-progress">
-          <b>{practisedText(progress.done, progress.total)}</b>
-          <span className="paper-progress-bar" aria-hidden="true">
-            <i style={{ inlineSize: `${(progress.done / progress.total) * 100}%` }} />
+      {progress && progress.done + progress.hard + progress.later > 0 && (
+        <div className="paper-progress">
+          <span className="paper-dots" aria-hidden="true">
+            {progress.marks.map((mark, i) => (
+              <i key={i} className={mark ? `is-${mark}` : undefined} />
+            ))}
           </span>
+          <b>{practisedText(progress.done, progress.total)}</b>
           {progress.hard > 0 && (
             <span className="paper-count is-hard">
               {progress.hard} {STRINGS.studyHard}
@@ -101,7 +102,7 @@ export default function ExamPaper({ exam, next, onOpen, onBack, ...ctx }: Props)
               {progress.later} {STRINGS.studyLater}
             </span>
           )}
-        </p>
+        </div>
       )}
       {sections.map((section, i) => (
         <section key={section.name ?? `rest-${i}`} className="paper-section">

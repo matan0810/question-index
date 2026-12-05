@@ -59,7 +59,7 @@ describe('examProgress', () => {
       (k) => k === 'x__1',
       (k, l) => k === 'x__2' && l === 'hard',
     );
-    expect(p).toEqual({ total: 2, done: 1, hard: 1, later: 0 });
+    expect(p).toEqual({ total: 2, done: 1, hard: 1, later: 0, marks: ['done', 'hard'] });
   });
 });
 

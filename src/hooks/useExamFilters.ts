@@ -13,8 +13,8 @@ export function useExamFilters(params: Params, setParams: SetParams) {
   const [semesterFilter, setSemesterFilter] = useUrlParam(params, setParams, 'examSemester');
   const [lecturerFilter, setLecturerFilter] = useUrlParam(params, setParams, 'examLecturer');
   const [queryFilter, setQueryFilter] = useUrlParam(params, setParams, 'examQuery');
-  const [sortBy, setSortBy] = useUrlParam(params, setParams, 'examSort');
-  const [sortDir, setSortDir] = useUrlParam(params, setParams, 'examDir');
+  const sortBy = params.get('examSort') ?? '';
+  const sortDir = params.get('examDir') ?? '';
   const [hideLatest, setHideLatest] = useUrlParam(params, setParams, 'examHideLatest');
   const examCode = params.get('exam') ?? '';
 
@@ -30,6 +30,21 @@ export function useExamFilters(params: Params, setParams: SetParams) {
           return next;
         },
         { replace: !push },
+      ),
+    [setParams],
+  );
+
+  // The order is two keys that change together: one address update, or the first is lost.
+  const setSort = useCallback(
+    (by: string, dir: string) =>
+      setParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.set('examSort', by);
+          next.set('examDir', dir);
+          return next;
+        },
+        { replace: true },
       ),
     [setParams],
   );
@@ -59,9 +74,8 @@ export function useExamFilters(params: Params, setParams: SetParams) {
     queryFilter,
     setQueryFilter,
     sortBy,
-    setSortBy,
     sortDir,
-    setSortDir,
+    setSort,
     hideLatest: hideLatest === '1',
     setHideLatest: (on: boolean) => setHideLatest(on ? '1' : ''),
     clearAll,

@@ -223,12 +223,27 @@
 }
 .paper-chapters {
   display: flex;
-  gap: 3px;
-  block-size: 6px;
-  margin-top: 18px;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
 }
-.paper-chapters i {
-  flex-basis: 0;
+.paper-chapters li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--c) 9%, var(--card-bg));
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dark);
+}
+.paper-chapters li::before {
+  content: '';
+  inline-size: 8px;
+  block-size: 8px;
   border-radius: 99px;
   background: var(--c);
 }
@@ -236,29 +251,37 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 16px;
+  gap: 8px 14px;
   margin: 14px 0 0;
-  padding: 9px 16px;
-  border-radius: var(--radius-control);
-  background: var(--well);
-  font-size: 13px;
+  font-size: 14px;
+  color: var(--text);
 }
 .paper-progress b {
   color: var(--dark);
 }
-.paper-progress-bar {
-  flex: 1;
-  min-inline-size: 80px;
-  block-size: 6px;
-  border-radius: 99px;
-  background: color-mix(in oklab, var(--border) 70%, var(--card-bg));
-  overflow: hidden;
+.paper-dots {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
 }
-.paper-progress-bar i {
-  display: block;
-  block-size: 100%;
+.paper-dots i {
+  inline-size: 12px;
+  block-size: 12px;
+  border: 1.5px solid var(--border);
   border-radius: 99px;
+  background: var(--well);
+}
+.paper-dots i.is-done {
+  border-color: var(--done-text);
   background: var(--done-text);
+}
+.paper-dots i.is-hard {
+  border: 2px solid var(--hard);
+  background: var(--card-bg);
+}
+.paper-dots i.is-later {
+  border: 2px solid var(--later);
+  background: var(--card-bg);
 }
 .paper-count::before {
   content: '';
@@ -388,4 +411,18 @@
   .paper-body {
     grid-column: 1 / -1;
   }
+}
+
+/* The list's order, apart from its filters, with how many exams the list holds. */
+.exams-order {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 2px 6px;
+  font-size: 13px;
+  color: var(--subdued);
+}
+.exams-order .search-sort {
+  block-size: 34px;
 }
