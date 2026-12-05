@@ -279,10 +279,18 @@ async function main() {
   }
   await phone.goto(`${url}#/course/discrete?tab=search`);
   await phone.getByRole('button', { name: 'סינון', exact: true }).click();
+  const action = phone.locator('.filter-sheet-action');
+  const before = await action.textContent();
   await phone.locator('.filter-sheet .facet-check').first().click();
   await phone.waitForFunction(() => /[?&]topic=/.test(location.hash));
-  const shown = Number(/\d+/.exec(await phone.locator('.filter-sheet-action').innerText())?.[0]);
-  await phone.locator('.filter-sheet-action').click();
+  // The button's count follows the choice a render later: read it once it has changed.
+  await phone.waitForFunction(
+    (text) => document.querySelector('.filter-sheet-action')?.textContent !== text,
+    before,
+    { timeout: 3000 },
+  );
+  const shown = Number(/\d+/.exec(await action.innerText())?.[0]);
+  await action.click();
   await phone.locator('.filter-sheet').waitFor({ state: 'hidden' });
   await phone.waitForFunction(
     (n) => document.querySelectorAll('.question-row').length === Math.min(n, 50),
