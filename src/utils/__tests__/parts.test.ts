@@ -1,5 +1,6 @@
+import { COURSE_REGISTRY } from '../../courses';
 import { describe, it, expect } from 'vitest';
-import { questionExamPartName, splitSummaryParts } from '../parts';
+import { questionExamPartName, questionLayout, splitSummaryParts } from '../parts';
 import { exam } from '../../test/fixtures';
 import type { SummaryParts } from '../parts';
 
@@ -143,5 +144,57 @@ describe('splitSummaryParts', () => {
 
   it('does not split a single-formula summary that merely contains parens', () => {
     expect(splitSummaryParts('$f(1)$ ו-$g(2)$ שווים')).toBeNull();
+  });
+});
+
+describe('questionLayout', () => {
+  const sub = (id: string, summary: string, topic?: string) => ({ id, summary, topic });
+
+  it('puts each subpart under the part it names, and the part itself once', () => {
+    const layout = questionLayout('נתון $A$: א) טענות על $A$; ב) מצאו בסיס', [
+      sub('א.i', 'טענה ראשונה'),
+      sub('א.ii', 'טענה שנייה'),
+      sub('ב', 'בסיס', 'bilinear'),
+    ]);
+    expect(layout.stem).toBe('נתון $A$');
+    expect(layout.parts).toEqual([
+      {
+        label: 'א',
+        text: 'טענות על $A$',
+        subs: [
+          { label: 'i', text: 'טענה ראשונה' },
+          { label: 'ii', text: 'טענה שנייה' },
+        ],
+      },
+      { label: 'ב', text: 'מצאו בסיס', topic: 'bilinear', subs: [] },
+    ]);
+  });
+
+  it('lists subparts under a plain text, and ones no part names at the end', () => {
+    expect(questionLayout('קבעו אם נכון', [sub('א', 'x')])).toEqual({
+      stem: 'קבעו אם נכון',
+      parts: [{ label: 'א', text: 'x', subs: [] }],
+    });
+    expect(questionLayout('א) x; ב) y', [sub('ג', 'z')]).parts.map((p) => p.label)).toEqual([
+      'א',
+      'ב',
+      'ג',
+    ]);
+  });
+
+  it('shows every subpart of the real data exactly once', () => {
+    for (const course of Object.values(COURSE_REGISTRY))
+      for (const exam of course.EXAMS)
+        for (const q of exam.questions) {
+          if (q.missing || !q.subparts) continue;
+          const { parts } = questionLayout(q.summary, q.subparts);
+          const own = parts.filter((p) => q.subparts?.some((s) => s.id === p.label)).length;
+          const shown = own + parts.reduce((n, p) => n + p.subs.length, 0);
+          const where = `${course.id} ${exam.code} ${q.id}`;
+          expect(shown, where).toBe(q.subparts.length);
+          // A text in parts names every subpart: none is left over after its parts.
+          const split = splitSummaryParts(q.summary);
+          if (split) expect(parts.length, where).toBe(split.parts.length);
+        }
   });
 });

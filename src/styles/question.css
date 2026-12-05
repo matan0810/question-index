@@ -12,7 +12,7 @@
 }
 .question-topic,
 .question-type,
-.question-subparts button {
+.question-part-topic button {
   padding: 0;
   border: 0;
   background: none;
@@ -27,10 +27,18 @@
   font-size: 12.5px;
   color: var(--muted);
 }
+.question-topic,
+.question-type,
+.question-part-topic button {
+  margin-inline: -6px;
+  padding: 1px 6px;
+  border-radius: 7px;
+  transition: background-color 0.15s;
+}
 .question-topic:hover,
 .question-type:hover,
-.question-subparts button:hover {
-  text-decoration: underline;
+.question-part-topic button:hover {
+  background: color-mix(in oklab, var(--c, var(--course)) 12%, transparent);
 }
 .question-excluded,
 .question-label {
@@ -56,36 +64,54 @@
   line-height: 1.75;
   color: var(--text);
 }
-.question-subparts {
+.question-stem {
+  margin: 0;
+}
+.question-parts,
+.question-subs {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin: 10px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.question-subparts li {
-  display: flex;
-  align-items: baseline;
+.question-parts {
   gap: 8px;
-  padding: 7px 12px;
-  border-radius: 10px;
-  background: var(--well);
+}
+.question-stem + .question-parts {
+  margin-top: 8px;
+}
+.question-subs {
+  gap: 4px;
+  margin-block-start: 6px;
+  margin-inline-start: 22px;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--row-divider);
   font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--text);
 }
-.question-subparts li > span {
-  flex: 1;
+.question-part {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
 }
-.question-subparts b {
+.question-part > b {
+  flex: none;
+  min-inline-size: 14px;
   color: var(--muted);
 }
-.question-subparts button {
-  flex: none;
+.question-part-text {
+  flex: 1 1 60%;
+}
+.question-part-topic {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
   font-size: 12px;
   font-weight: 700;
-  color: var(--dark);
+}
+.question-part-topic button {
+  color: var(--subdued);
 }
 /* ---------- Study marks: one small button, and a menu of the three marks ---------- */
 .study-menu {

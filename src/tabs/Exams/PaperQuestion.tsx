@@ -1,8 +1,7 @@
 import type { CSSProperties } from 'react';
-import QuestionSummary from '../../components/question/QuestionSummary';
+import QuestionBody from '../../components/question/QuestionBody';
 import QuestionTags, { type QuestionLinks } from '../../components/question/QuestionTags';
 import StudyMenu, { type StudyMarks } from '../../components/question/StudyMenu';
-import Subparts from '../../components/question/Subparts';
 import Icon from '../../components/ui/Icon';
 import type { Exam, Question } from '../../courses/types';
 import { STRINGS, pointsText } from '../../strings';
@@ -44,13 +43,12 @@ export default function PaperQuestion({ exam, question: q, chapterColor, study, 
       </span>
       <div className="paper-body">
         <QuestionTags questionKey={key} topic={q.topic} type={q.type} study={study} {...links} />
-        <div className="question-text">
-          <QuestionSummary summary={q.summary} />
-        </div>
-        <Subparts
+        <QuestionBody
+          summary={q.summary}
           subparts={q.subparts ?? []}
           topic={q.topic}
           topicName={links.topicName}
+          isExcluded={links.isExcluded}
           goToTopic={links.goToTopic}
         />
       </div>

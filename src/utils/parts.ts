@@ -7,7 +7,7 @@
 // "חלק <X>" (no apostrophes/brackets, and "פרק" mapped to "חלק" so it never
 // collides with the topic chip, which uses "פרק"). Non-part labels such as
 // "חובה" are kept as-is.
-import type { Exam } from '../courses/types';
+import type { Exam, Subpart } from '../courses/types';
 
 export const normalizeExamPart = (raw: string): string => {
   const name = raw.trim();
@@ -110,3 +110,58 @@ export const splitSummaryParts = (summary: unknown): SummaryParts | null => {
 
   return { stem, parts };
 };
+
+/** A subpart as shown: its label within its part ("i" under "א") and its own topic. */
+export interface LaidSubpart {
+  label: string;
+  text: string;
+  topic?: string;
+}
+
+/** One lettered part of a question, with the subparts that belong to it. */
+export interface LaidPart extends LaidSubpart {
+  subs: LaidSubpart[];
+}
+
+export interface QuestionLayout {
+  stem: string;
+  parts: LaidPart[];
+}
+
+const laid = (label: string, sp: Subpart): LaidSubpart => ({
+  label,
+  text: sp.summary ?? '',
+  ...(sp.topic ? { topic: sp.topic } : {}),
+});
+
+/**
+ * A question's text and subparts as one list, each part once. Many questions spell their
+ * parts in the text ("א) … ב) …") and list them again as subparts ("א.i", "ב"): a subpart
+ * goes under the part it names, and one that is the part itself lends it only its topic,
+ * since the text's wording is the fuller one. Subparts no part names follow at the end.
+ */
+export function questionLayout(summary: string, subparts: readonly Subpart[]): QuestionLayout {
+  const split = subparts.length ? splitSummaryParts(summary) : null;
+  const used = new Set<Subpart>();
+  const parts: LaidPart[] = (split?.parts ?? []).map(({ label, text }) => {
+    const own = subparts.find((sp) => sp.id === label);
+    if (own) used.add(own);
+    const subs = subparts
+      .filter((sp) => sp.id.startsWith(`${label}.`))
+      .map((sp) => {
+        used.add(sp);
+        return laid(sp.id.slice(label.length + 1), sp);
+      });
+    return {
+      label,
+      text: text || (own?.summary ?? ''),
+      ...(own?.topic ? { topic: own.topic } : {}),
+      subs,
+    };
+  });
+  const rest = subparts
+    .filter((sp) => !used.has(sp))
+    .map((sp) => ({ ...laid(sp.id, sp), subs: [] }));
+  if (!split || !parts.length) return { stem: summary, parts: rest };
+  return { stem: split.stem, parts: [...parts, ...rest] };
+}

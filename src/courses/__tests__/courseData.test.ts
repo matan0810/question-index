@@ -94,6 +94,20 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
     }
   });
 
+  // Names are shown as plain text everywhere (chips, tooltips, the heat map), never as math.
+  it('names its topics and chapters in plain text, without formulas', () => {
+    for (const name of [...Object.values(TOPIC_HE), ...CHAPTERS.map((c) => c.label)])
+      expect(name).not.toMatch(/[$\\]/);
+  });
+
+  // Whether a topic is in the syllabus is shown from its topic (isExcluded), in Hebrew; a
+  // note in the text itself would reach the student as English.
+  it('keeps notes for the data out of the text a student reads', () => {
+    for (const [where, q] of allQuestions)
+      for (const text of [q.summary, ...(q.subparts ?? []).map((s) => s.summary ?? '')])
+        expect(text, where).not.toMatch(/EXCLUDED|TODO/);
+  });
+
   // Families of recurring questions are curated by hand (scripts/families.ts only suggests).
   it('gives every trap a unique, address-safe id', () => {
     const ids = TRAPS.map((t) => t.id);

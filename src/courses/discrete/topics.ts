@@ -51,7 +51,7 @@ export const TOPIC_HE: Record<string, string> = {
   // ── 9. אינדוקציה ורקורסיה ─────────────────────────────────
   induction: 'אינדוקציה מלאה',
   recurrence: 'רקורסיה ונוסחאות נסיגה',
-  asymptotics: 'סדרי גודל אסימפטוטיים ($\\Theta$, $O$)',
+  asymptotics: 'סדרי גודל אסימפטוטיים (Θ, O)',
   hanoi: 'מגדלי הנוי',
   fibonacci: "מספרי פיבונאצ'י",
 

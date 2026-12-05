@@ -1080,8 +1080,7 @@ export const EXAMS: Exam[] = [
         type: 'proof_short',
         topic: 'bilinear_form',
         points: 17,
-        summary:
-          '$g$ ביליניארית סימטרית מוגדרת חיובית ↔ מטריצת גרם בכל בסיס היא PD (EXCLUDED — תבניות ביליניאריות)',
+        summary: '$g$ ביליניארית סימטרית מוגדרת חיובית ↔ מטריצת גרם בכל בסיס היא PD',
       },
     ],
   },
@@ -1179,7 +1178,7 @@ export const EXAMS: Exam[] = [
         topic: 'bilinear_form',
         points: 16,
         summary:
-          'כל תבנית ביליניארית מיוצגת על-ידי מטריצה $\\begin{pmatrix}D_r & * \\\\ 0 & I_r\\end{pmatrix}$ (EXCLUDED)',
+          'כל תבנית ביליניארית מיוצגת על-ידי מטריצה $\\begin{pmatrix}D_r & * \\\\ 0 & I_r\\end{pmatrix}$',
       },
       {
         id: 'א2',
@@ -2151,7 +2150,7 @@ export const EXAMS: Exam[] = [
         topic: 'bilinear_form',
         points: 16,
         summary:
-          '$F$ שדה במציין שונה מ-2: כל תבנית ביליניארית סימטרית מעל $V$ ניתנת לייצוג ע"י מטריצה אלכסונית (EXCLUDED)',
+          '$F$ שדה במציין שונה מ-2: כל תבנית ביליניארית סימטרית מעל $V$ ניתנת לייצוג ע"י מטריצה אלכסונית',
       },
       {
         id: 'ג2',
@@ -2323,7 +2322,7 @@ export const EXAMS: Exam[] = [
         topic: 'sylvester_inertia',
         points: 30,
         summary:
-          '$V$ מ"ו ממשי סוף-מימדי, $B$ תבנית ביליניארית סימטרית לא מנוונת ⟹ קיים בסיס שמטריצת $B$ אלכסונית עם $1$ או $-1$ באלכסון, ומספר ה-1 לא תלוי בבחירה (EXCLUDED)',
+          '$V$ מ"ו ממשי סוף-מימדי, $B$ תבנית ביליניארית סימטרית לא מנוונת ⟹ קיים בסיס שמטריצת $B$ אלכסונית עם $1$ או $-1$ באלכסון, ומספר ה-1 לא תלוי בבחירה',
       },
       {
         id: 'ג1',
@@ -2418,7 +2417,7 @@ export const EXAMS: Exam[] = [
         topic: 'bilinear_form',
         points: 5,
         summary:
-          '$V$ מ"ו $n$-מימדי, $B:V\\times V^*\\to F$ ביליניארית $B(v,\\lambda)=\\lambda(v)$ ⟹ דרגת $B$ היא $n$ (EXCLUDED)',
+          '$V$ מ"ו $n$-מימדי, $B:V\\times V^*\\to F$ ביליניארית $B(v,\\lambda)=\\lambda(v)$ ⟹ דרגת $B$ היא $n$',
       },
       {
         id: 'א2',
@@ -2427,7 +2426,7 @@ export const EXAMS: Exam[] = [
         type: 'true_false',
         topic: 'dual_space',
         points: 5,
-        summary: '$V$ מ"ו: גרעיני שני פונקציונלים לא תלויים שונים (EXCLUDED)',
+        summary: '$V$ מ"ו: גרעיני שני פונקציונלים לא תלויים שונים',
       },
       {
         id: 'ג3',
@@ -2522,7 +2521,7 @@ export const EXAMS: Exam[] = [
         topic: 'sylvester_inertia',
         points: 15,
         summary:
-          '$V$ מ"ו $n$-מימדי, $g$ תבנית ביליניארית סימטרית; עבור בסיס $B=(b^1,\\ldots,b^n)$, $p_B$ מספר $i$ עם $g(b^i,b^i)>0$. הוכיחו $p_{B_1}=p_{B_2}$ לכל שני בסיסים אורתוגונליים (EXCLUDED)',
+          '$V$ מ"ו $n$-מימדי, $g$ תבנית ביליניארית סימטרית; עבור בסיס $B=(b^1,\\ldots,b^n)$, $p_B$ מספר $i$ עם $g(b^i,b^i)>0$. הוכיחו $p_{B_1}=p_{B_2}$ לכל שני בסיסים אורתוגונליים',
       },
       {
         id: 'ב2',
@@ -2532,7 +2531,7 @@ export const EXAMS: Exam[] = [
         topic: 'dual_space',
         points: 20,
         summary:
-          "$V=\\mathbb{R}^2_{col}$, $B=(b^1,b^2)=\\left(\\binom{5}{3}, \\binom{2}{1}\\right)$. א) $B^\\vee=(\\ell_1,\\ell_2)$ באמצעות הבסיס הסטנ' של $\\mathbb{R}_1[x,y]$; ב) $\\ell(x,y)=4x-7y$, $[\\ell]_{B^\\vee}$; ג) $f$ עם $[f]=\\begin{pmatrix}1&2\\\\1&0\\end{pmatrix}$, מצאו $[f^\\vee]_{B^\\vee}$ (EXCLUDED — מרחב דואלי)",
+          "$V=\\mathbb{R}^2_{col}$, $B=(b^1,b^2)=\\left(\\binom{5}{3}, \\binom{2}{1}\\right)$. א) $B^\\vee=(\\ell_1,\\ell_2)$ באמצעות הבסיס הסטנ' של $\\mathbb{R}_1[x,y]$; ב) $\\ell(x,y)=4x-7y$, $[\\ell]_{B^\\vee}$; ג) $f$ עם $[f]=\\begin{pmatrix}1&2\\\\1&0\\end{pmatrix}$, מצאו $[f^\\vee]_{B^\\vee}$",
       },
       {
         id: 'ג2',
@@ -2589,7 +2588,7 @@ export const EXAMS: Exam[] = [
         topic: 'bilinear_form',
         points: 20,
         summary:
-          '$V=\\mathbb{R}_{\\leq2}[t]$, $g(p,q)=p(3)q(1)+p(1)q(3)$. א) $g$ סימטרית; ב) מטריצה Gram ב-$B=(1,t,t^2)$; ג) בסיס שבו מטריצה Gram אלכסונית; ד) $g$ מנוונת? (EXCLUDED)',
+          '$V=\\mathbb{R}_{\\leq2}[t]$, $g(p,q)=p(3)q(1)+p(1)q(3)$. א) $g$ סימטרית; ב) מטריצה Gram ב-$B=(1,t,t^2)$; ג) בסיס שבו מטריצה Gram אלכסונית; ד) $g$ מנוונת?',
       },
       {
         id: 'א2',
@@ -2599,7 +2598,7 @@ export const EXAMS: Exam[] = [
         topic: 'dual_space',
         points: 6,
         summary:
-          '$V$ ממ"ס מעל $\\mathbb{F}$, $f:V\\to V$ ל"ל. הוכיחו או הפריכו: לכל $W\\leq V$ $f$-אינווריאנטי, המאפס $W^\\circ\\leq V^\\vee$ הוא $f^\\vee$-אינווריאנטי (EXCLUDED — מרחב דואלי)',
+          '$V$ ממ"ס מעל $\\mathbb{F}$, $f:V\\to V$ ל"ל. הוכיחו או הפריכו: לכל $W\\leq V$ $f$-אינווריאנטי, המאפס $W^\\circ\\leq V^\\vee$ הוא $f^\\vee$-אינווריאנטי',
       },
       {
         id: 'א3',
@@ -2629,7 +2628,7 @@ export const EXAMS: Exam[] = [
         topic: 'bilinear_form',
         points: 6,
         summary:
-          "$V$ ממ\"ס, $g$ ביליניארית סימטרית: לכל $W\\subseteq V$ קיים $W'$ עם $V=W\\oplus W'$ עם $g(w,u)=0$ לכל $w\\in W, u\\in W'$ (EXCLUDED)",
+          "$V$ ממ\"ס, $g$ ביליניארית סימטרית: לכל $W\\subseteq V$ קיים $W'$ עם $V=W\\oplus W'$ עם $g(w,u)=0$ לכל $w\\in W, u\\in W'$",
       },
       {
         id: 'א4',
@@ -2682,7 +2681,7 @@ export const EXAMS: Exam[] = [
         topic: 'dual_space',
         points: 15,
         summary:
-          '$V$ מ"ו $n$-מימדי מעל $\\mathbb{F}$, $U\\leq V$ ת"מ $k$-מימדי, $U^\\circ\\subseteq V^\\vee$ המאפס. הוכיחו $\\dim U^\\circ=n-k$ (EXCLUDED)',
+          '$V$ מ"ו $n$-מימדי מעל $\\mathbb{F}$, $U\\leq V$ ת"מ $k$-מימדי, $U^\\circ\\subseteq V^\\vee$ המאפס. הוכיחו $\\dim U^\\circ=n-k$',
       },
       {
         id: 'ב2',
@@ -2692,7 +2691,7 @@ export const EXAMS: Exam[] = [
         topic: 'bilinear_form',
         points: 15,
         summary:
-          '$V$ מ"ו $n$-מימדי, $g$ תבנית ביליניארית סימטרית ⟹ קיים $V$-בסיס אורתוגונלי $(b^1,\\ldots,b^n)$ עם $g(b^i,b^j)=0$ לכל $i\\neq j$ (EXCLUDED)',
+          '$V$ מ"ו $n$-מימדי, $g$ תבנית ביליניארית סימטרית ⟹ קיים $V$-בסיס אורתוגונלי $(b^1,\\ldots,b^n)$ עם $g(b^i,b^j)=0$ לכל $i\\neq j$',
       },
       {
         id: 'א1',
@@ -2735,7 +2734,7 @@ export const EXAMS: Exam[] = [
         topic: 'dual_space',
         points: 20,
         summary:
-          "$V=\\mathbb{R}_{\\leq2}[x]$, $\\mathcal{L}=(\\ell_1,\\ell_2,\\ell_3)$ עם $\\ell_1(p)=p(0), \\ell_2(p)=p'(1), \\ell_3(p)=p''(1)$. א) $\\ell\\in V^\\vee$ עם $\\ell(p)=p'(0)$, מצאו $[\\ell]_\\mathcal{L}$; ב) $f:V\\to V$, $f(p)=p'$, מטריצה $[f^\\vee]_\\mathcal{L}$; ג) בסיס $B$ ב-$V$: $\\mathcal{L}=B^\\vee$ (EXCLUDED)",
+          "$V=\\mathbb{R}_{\\leq2}[x]$, $\\mathcal{L}=(\\ell_1,\\ell_2,\\ell_3)$ עם $\\ell_1(p)=p(0), \\ell_2(p)=p'(1), \\ell_3(p)=p''(1)$. א) $\\ell\\in V^\\vee$ עם $\\ell(p)=p'(0)$, מצאו $[\\ell]_\\mathcal{L}$; ב) $f:V\\to V$, $f(p)=p'$, מטריצה $[f^\\vee]_\\mathcal{L}$; ג) בסיס $B$ ב-$V$: $\\mathcal{L}=B^\\vee$",
       },
       {
         id: 'ג1',
@@ -2824,7 +2823,7 @@ export const EXAMS: Exam[] = [
         topic: 'bilinear_form',
         points: 6,
         summary:
-          '$g$ ביליניארית סימטרית על $\\mathbb{R}^2_{col}$. אם קיים $0\\neq v$ עם $g(v,v)=0$ ⟹ $g$ מנוונת (EXCLUDED)',
+          '$g$ ביליניארית סימטרית על $\\mathbb{R}^2_{col}$. אם קיים $0\\neq v$ עם $g(v,v)=0$ ⟹ $g$ מנוונת',
       },
       {
         id: 'א3',
@@ -2863,7 +2862,7 @@ export const EXAMS: Exam[] = [
         topic: 'bilinear_form',
         points: 6,
         summary:
-          '$A\\in M_n(\\mathbb{R})$ סימטרית ⟹ קיימת $P\\in M_n(\\mathbb{R})$ הפיכה: $A^3=P^tAP$ (EXCLUDED — סוגיית סיגנטורה)',
+          '$A\\in M_n(\\mathbb{R})$ סימטרית ⟹ קיימת $P\\in M_n(\\mathbb{R})$ הפיכה: $A^3=P^tAP$',
       },
     ],
   },
@@ -2932,7 +2931,7 @@ export const EXAMS: Exam[] = [
         topic: 'bilinear_form',
         points: 15,
         summary:
-          '$g$ ביליניארית סימטרית על $\\mathbb{R}^n$, $B=(b^1,\\ldots,b^n)$ בסיס אורתוגונלי ביחס ל-$g$ עם $g(b^i,b^i)\\neq0$ עבור $i=1,\\ldots,r$ ו-$g(b^i,b^i)=0$ עבור $i=r+1,\\ldots,n$. הוכיחו $\\mathrm{Span}(b^{r+1},\\ldots,b^n)=\\{w\\in\\mathbb{R}^n: g(v,w)=0\\,\\forall v\\}$ (EXCLUDED)',
+          '$g$ ביליניארית סימטרית על $\\mathbb{R}^n$, $B=(b^1,\\ldots,b^n)$ בסיס אורתוגונלי ביחס ל-$g$ עם $g(b^i,b^i)\\neq0$ עבור $i=1,\\ldots,r$ ו-$g(b^i,b^i)=0$ עבור $i=r+1,\\ldots,n$. הוכיחו $\\mathrm{Span}(b^{r+1},\\ldots,b^n)=\\{w\\in\\mathbb{R}^n: g(v,w)=0\\,\\forall v\\}$',
       },
       {
         id: 'ג3',
@@ -3071,7 +3070,7 @@ export const EXAMS: Exam[] = [
         topic: 'bilinear_form',
         points: 6,
         summary:
-          '$g$ ביליניארית סימטרית על $\\mathbb{C}^2_{col}$ ⟹ קיים $0\\neq v\\in\\mathbb{C}^2_{col}$: $g(v,v)=0$ (EXCLUDED)',
+          '$g$ ביליניארית סימטרית על $\\mathbb{C}^2_{col}$ ⟹ קיים $0\\neq v\\in\\mathbb{C}^2_{col}$: $g(v,v)=0$',
       },
       {
         id: 'ב3',
@@ -3081,7 +3080,7 @@ export const EXAMS: Exam[] = [
         topic: 'dual_space',
         points: 6,
         summary:
-          '$V,W$ ממ"ס מעל $\\mathbb{F}$, $f:V\\to W$ ל"ל, $f^\\vee:W^\\vee\\to V^\\vee$ דואלית (EXCLUDED)',
+          '$V,W$ ממ"ס מעל $\\mathbb{F}$, $f:V\\to W$ ל"ל, $f^\\vee:W^\\vee\\to V^\\vee$ דואלית',
       },
       {
         id: 'ב4',
@@ -3090,7 +3089,7 @@ export const EXAMS: Exam[] = [
         type: 'counterexample',
         topic: 'dual_space',
         points: 6,
-        summary: '$V,W$ ממ"ס, $f:V\\to W$ ל"ל. $f^\\vee$ חח"ע ⟹ $f$ על (EXCLUDED)',
+        summary: '$V,W$ ממ"ס, $f:V\\to W$ ל"ל. $f^\\vee$ חח"ע ⟹ $f$ על',
       },
     ],
   },
@@ -3181,7 +3180,7 @@ export const EXAMS: Exam[] = [
         topic: 'dual_space',
         points: 21,
         summary:
-          "$V=\\mathbb{R}_{\\leq1}[t]$, $\\varphi^1,\\varphi^2\\in V^\\vee$: $\\varphi^1(p)=\\int_{-1}^1 p(t)dt$, $\\varphi^2(p)=\\int_0^1 p(t)dt$. א) $\\mathcal{C}=(\\varphi^1,\\varphi^2)$ בסיס $V^\\vee$; ב) $B$ בסיס $V$: $B^\\vee=\\mathcal{C}$; ג) $\\phi(p)=p(0)+p'(0)$, $[\\phi]_\\mathcal{C}$; ד) $D:V\\to V$ גזירה, $[D^\\vee]_\\mathcal{C}$ (EXCLUDED — מרחב דואלי)",
+          "$V=\\mathbb{R}_{\\leq1}[t]$, $\\varphi^1,\\varphi^2\\in V^\\vee$: $\\varphi^1(p)=\\int_{-1}^1 p(t)dt$, $\\varphi^2(p)=\\int_0^1 p(t)dt$. א) $\\mathcal{C}=(\\varphi^1,\\varphi^2)$ בסיס $V^\\vee$; ב) $B$ בסיס $V$: $B^\\vee=\\mathcal{C}$; ג) $\\phi(p)=p(0)+p'(0)$, $[\\phi]_\\mathcal{C}$; ד) $D:V\\to V$ גזירה, $[D^\\vee]_\\mathcal{C}$",
       },
       {
         id: 'ג2',
@@ -3278,7 +3277,7 @@ export const EXAMS: Exam[] = [
         topic: 'bilinear_form',
         points: 21,
         summary:
-          '$g_A:\\mathbb{R}^3_{col}\\times\\mathbb{R}^3_{col}\\to\\mathbb{R}$, $A=\\begin{pmatrix}1&0&2\\\\0&-1&0\\\\2&0&a\\end{pmatrix}$. א) $D,P\\in M_3(\\mathbb{R})$, $P$ הפיכה, $D$ אלכסונית: $D=P^tAP$; ב) ערך $a$: $g_A$ מנוונת; ג) $\\ker g_A=\\{v: g_A(v,w)=0\\,\\forall w\\}$ — ת"מ של $\\mathbb{R}^3_{col}$; ד) $a$ עם סיגנטורה $(2,1)$, מספר $+$, מספר $-$, מימד הגרעין; ה) $U$ במימד מקסימלי: $g_A$ חיובית בהחלט על $U$ (EXCLUDED)',
+          '$g_A:\\mathbb{R}^3_{col}\\times\\mathbb{R}^3_{col}\\to\\mathbb{R}$, $A=\\begin{pmatrix}1&0&2\\\\0&-1&0\\\\2&0&a\\end{pmatrix}$. א) $D,P\\in M_3(\\mathbb{R})$, $P$ הפיכה, $D$ אלכסונית: $D=P^tAP$; ב) ערך $a$: $g_A$ מנוונת; ג) $\\ker g_A=\\{v: g_A(v,w)=0\\,\\forall w\\}$ — ת"מ של $\\mathbb{R}^3_{col}$; ד) $a$ עם סיגנטורה $(2,1)$, מספר $+$, מספר $-$, מימד הגרעין; ה) $U$ במימד מקסימלי: $g_A$ חיובית בהחלט על $U$',
       },
       {
         id: 'ג5',
@@ -3288,7 +3287,7 @@ export const EXAMS: Exam[] = [
         topic: 'dual_space',
         points: 20,
         summary:
-          '$V$ ממ"ס, $W\\subseteq V$ ת"מ. א) $\\varphi^1,\\ldots,\\varphi^m:V\\to\\mathbb{F}$ פונקציונלים, $\\psi^i=\\varphi^i|_W$. א) $\\psi^1,\\ldots,\\psi^m$ בת"ל ב-$W^\\vee$ ⟺ $\\varphi^1,\\ldots,\\varphi^m$ בת"ל ב-$V^\\vee$; ב) $\\{\\psi^1,\\ldots,\\psi^m\\}$ פורשת $W^\\vee$ ⟺ $\\{\\varphi^1,\\ldots,\\varphi^m\\}$ פורשת $V^\\vee$; ב) $(\\psi^1,\\ldots,\\psi^k)$ בסיס של $W^\\vee$ ⟹ קיים בסיס $(\\varphi^1,\\ldots,\\varphi^n)$ של $V^\\vee$ עם $\\varphi^i|_W=\\psi^i$ לכל $1\\leq i\\leq k$ (EXCLUDED)',
+          '$V$ ממ"ס, $W\\subseteq V$ ת"מ. א) $\\varphi^1,\\ldots,\\varphi^m:V\\to\\mathbb{F}$ פונקציונלים, $\\psi^i=\\varphi^i|_W$. א) $\\psi^1,\\ldots,\\psi^m$ בת"ל ב-$W^\\vee$ ⟺ $\\varphi^1,\\ldots,\\varphi^m$ בת"ל ב-$V^\\vee$; ב) $\\{\\psi^1,\\ldots,\\psi^m\\}$ פורשת $W^\\vee$ ⟺ $\\{\\varphi^1,\\ldots,\\varphi^m\\}$ פורשת $V^\\vee$; ב) $(\\psi^1,\\ldots,\\psi^k)$ בסיס של $W^\\vee$ ⟹ קיים בסיס $(\\varphi^1,\\ldots,\\varphi^n)$ של $V^\\vee$ עם $\\varphi^i|_W=\\psi^i$ לכל $1\\leq i\\leq k$',
       },
       {
         id: 'ג6',
@@ -3369,7 +3368,7 @@ export const EXAMS: Exam[] = [
         topic: 'dual_space',
         points: 21,
         summary:
-          "$V=\\mathbb{R}_{\\leq2}[x]$, $\\varphi_0,\\varphi_1,\\varphi_2\\in V^\\vee$: $\\varphi_i(p)=p^{(i)}(0)$. א) $\\mathcal{C}=(\\varphi^0,\\varphi^1,\\varphi^2)$ בסיס $V^\\vee$; ב) $B=(p_0,p_1,p_2)$ בסיס $V$: $B^\\vee=\\mathcal{C}$; ג) $\\phi(p)=\\int_0^1 p(t)dt$, $[\\phi]_\\mathcal{C}$; ד) $D:V\\to V$, $D(p)=p'$, $[D^\\vee]_\\mathcal{C}$ (EXCLUDED — מרחב דואלי)",
+          "$V=\\mathbb{R}_{\\leq2}[x]$, $\\varphi_0,\\varphi_1,\\varphi_2\\in V^\\vee$: $\\varphi_i(p)=p^{(i)}(0)$. א) $\\mathcal{C}=(\\varphi^0,\\varphi^1,\\varphi^2)$ בסיס $V^\\vee$; ב) $B=(p_0,p_1,p_2)$ בסיס $V$: $B^\\vee=\\mathcal{C}$; ג) $\\phi(p)=\\int_0^1 p(t)dt$, $[\\phi]_\\mathcal{C}$; ד) $D:V\\to V$, $D(p)=p'$, $[D^\\vee]_\\mathcal{C}$",
       },
       {
         id: 'ג3',
@@ -3459,7 +3458,7 @@ export const EXAMS: Exam[] = [
         topic: 'bilinear_form',
         points: 21,
         summary:
-          '$V=M_2(\\mathbb{R})$, $g(A,B)=\\mathrm{tr}(AB)$. א) מטריצה $C$ המייצגת את $g$ ב-$B=(e_{11},e_{12},e_{21},e_{22})$; ב) $P,D\\in M_4(\\mathbb{R})$, $P$ הפיכה, $D$ אלכסונית: $D=P^tCP$; ג) הסיגנטורה של $g$; ד) הסיגנטורה של $g$ לתת-מרחב המטריצות בעלות עקבה 0 (EXCLUDED — תבניות)',
+          '$V=M_2(\\mathbb{R})$, $g(A,B)=\\mathrm{tr}(AB)$. א) מטריצה $C$ המייצגת את $g$ ב-$B=(e_{11},e_{12},e_{21},e_{22})$; ב) $P,D\\in M_4(\\mathbb{R})$, $P$ הפיכה, $D$ אלכסונית: $D=P^tCP$; ג) הסיגנטורה של $g$; ד) הסיגנטורה של $g$ לתת-מרחב המטריצות בעלות עקבה 0',
       },
       {
         id: 'ב1',
@@ -3469,7 +3468,7 @@ export const EXAMS: Exam[] = [
         topic: 'dual_space',
         points: 20,
         summary:
-          '$V$ ממ"ס, $W\\subseteq V$ ת"מ, $\\varphi^1,\\ldots,\\varphi^m:V\\to\\mathbb{F}$, $\\psi^i:=\\varphi^i|_W:W\\to\\mathbb{F}$. א) $\\psi^1,\\ldots,\\psi^m$ בת"ל ב-$W^\\vee$ ⟺ $\\varphi^i$ בת"ל; $\\{\\psi^i\\}$ פורשת ⟺ $\\{\\varphi^i\\}$ פורשת; ב) $(\\psi^1,\\ldots,\\psi^k)$ בסיס $W^\\vee$ ⟹ קיים בסיס $(\\varphi^1,\\ldots,\\varphi^n)$ של $V^\\vee$ עם $\\varphi^i|_W=\\psi^i$ (EXCLUDED)',
+          '$V$ ממ"ס, $W\\subseteq V$ ת"מ, $\\varphi^1,\\ldots,\\varphi^m:V\\to\\mathbb{F}$, $\\psi^i:=\\varphi^i|_W:W\\to\\mathbb{F}$. א) $\\psi^1,\\ldots,\\psi^m$ בת"ל ב-$W^\\vee$ ⟺ $\\varphi^i$ בת"ל; $\\{\\psi^i\\}$ פורשת ⟺ $\\{\\varphi^i\\}$ פורשת; ב) $(\\psi^1,\\ldots,\\psi^k)$ בסיס $W^\\vee$ ⟹ קיים בסיס $(\\varphi^1,\\ldots,\\varphi^n)$ של $V^\\vee$ עם $\\varphi^i|_W=\\psi^i$',
       },
       {
         id: 'ג6',
@@ -3617,7 +3616,7 @@ export const EXAMS: Exam[] = [
         topic: 'jordan_form',
         points: 25,
         summary:
-          "א) $A=\\begin{pmatrix}1&1&1\\\\-1&-1&-1\\\\1&1&0\\end{pmatrix}$ נילפוטנטית: $k$ מינימלי, $J$ ז'ורדן, $P$ הפיכה: $J=P^{-1}AP$; ב) $V$, $g$ ביליניארית סימטרית, $B,B'$ בסיסים — $G,G'$ חופפות (EXCLUDED לסעיף ב')",
+          "א) $A=\\begin{pmatrix}1&1&1\\\\-1&-1&-1\\\\1&1&0\\end{pmatrix}$ נילפוטנטית: $k$ מינימלי, $J$ ז'ורדן, $P$ הפיכה: $J=P^{-1}AP$; ב) $V$, $g$ ביליניארית סימטרית, $B,B'$ בסיסים — $G,G'$ חופפות",
         subparts: [
           {
             id: 'א.i',
@@ -3645,7 +3644,7 @@ export const EXAMS: Exam[] = [
             points: 9,
             type: 'proof_short',
             topic: 'bilinear_form',
-            summary: "$G,G'$ מטריצות מייצגות חופפות (EXCLUDED)",
+            summary: "$G,G'$ מטריצות מייצגות חופפות",
           },
         ],
       },
@@ -3690,28 +3689,28 @@ export const EXAMS: Exam[] = [
         topic: 'cyclic_subspace',
         points: 25,
         summary:
-          'א) $g_A$ עם $A=\\begin{pmatrix}1&2&-1\\\\2&5&-1\\\\-1&-1&1\\end{pmatrix}$: בסיס אורתוגונלי, $G$ המייצגת, $0\\neq v: g(v,v)=0$ (EXCLUDED לסעיף א\'); ב) $V$ ממ"ס, $T:V\\to V$, $v\\in V$, $T^kv\\in\\mathrm{Span}(v,Tv,\\ldots,T^{k-1}v)$ עם $k$ מינימלי ⟹ $T^mv\\in\\mathrm{Span}(...)$ לכל $m$',
+          'א) $g_A$ עם $A=\\begin{pmatrix}1&2&-1\\\\2&5&-1\\\\-1&-1&1\\end{pmatrix}$: בסיס אורתוגונלי, $G$ המייצגת, $0\\neq v: g(v,v)=0$; ב) $V$ ממ"ס, $T:V\\to V$, $v\\in V$, $T^kv\\in\\mathrm{Span}(v,Tv,\\ldots,T^{k-1}v)$ עם $k$ מינימלי ⟹ $T^mv\\in\\mathrm{Span}(...)$ לכל $m$',
         subparts: [
           {
             id: 'א.i',
             points: 5,
             type: 'compute',
             topic: 'bilinear_form',
-            summary: 'בסיס אורתוגונלי ל-$g$ (EXCLUDED)',
+            summary: 'בסיס אורתוגונלי ל-$g$',
           },
           {
             id: 'א.ii',
             points: 4,
             type: 'compute',
             topic: 'bilinear_form',
-            summary: 'מטריצה $G$ המייצגת ב-$B$ (EXCLUDED)',
+            summary: 'מטריצה $G$ המייצגת ב-$B$',
           },
           {
             id: 'א.iii',
             points: 4,
             type: 'compute',
             topic: 'bilinear_form',
-            summary: '$0\\neq v$: $g(v,v)=0$ (EXCLUDED)',
+            summary: '$0\\neq v$: $g(v,v)=0$',
           },
           {
             id: 'ב',
@@ -3898,28 +3897,28 @@ export const EXAMS: Exam[] = [
         topic: 'unitary_operator',
         points: 25,
         summary:
-          'א) $q(x_1,x_2,x_3)=x_1^2-4x_1x_2+3x_2^2-6x_2x_3-9x_3^2$: מטריצת $g$, בסיס למשלים $\\binom{3}{1,0}^\\perp$, גרעין (EXCLUDED לסעיף א\'); ב) $V$ ממ"פ ממ"ס מעל $\\mathbb{C}$, $T$ אוניטרי, $\\lambda$ ע"ע ⟹ $|\\lambda|=1$',
+          'א) $q(x_1,x_2,x_3)=x_1^2-4x_1x_2+3x_2^2-6x_2x_3-9x_3^2$: מטריצת $g$, בסיס למשלים $\\binom{3}{1,0}^\\perp$, גרעין; ב) $V$ ממ"פ ממ"ס מעל $\\mathbb{C}$, $T$ אוניטרי, $\\lambda$ ע"ע ⟹ $|\\lambda|=1$',
         subparts: [
           {
             id: 'א.i',
             points: 5,
             type: 'compute',
             topic: 'quadratic_form',
-            summary: "מטריצת $g$ ב-בסיס סטנ' (EXCLUDED)",
+            summary: "מטריצת $g$ ב-בסיס סטנ'",
           },
           {
             id: 'א.ii',
             points: 5,
             type: 'compute',
             topic: 'quadratic_form',
-            summary: 'בסיס למשלים $\\binom{3}{1,0}^\\perp$ (EXCLUDED)',
+            summary: 'בסיס למשלים $\\binom{3}{1,0}^\\perp$',
           },
           {
             id: 'א.iii',
             points: 5,
             type: 'compute',
             topic: 'quadratic_form',
-            summary: '$g$ מנוונת? בסיס לגרעין (EXCLUDED)',
+            summary: '$g$ מנוונת? בסיס לגרעין',
           },
           {
             id: 'ב',
@@ -3963,7 +3962,7 @@ export const EXAMS: Exam[] = [
         topic: 'eigenvalue_definition',
         points: 25,
         summary:
-          'א) $A=(a^i_j)\\in M_n(\\mathbb{R})$: אלו מהטענות נכונות (הוכחה/דוגמה נגדית) — תנאים על שוויון סכומי שורות/עמודות (וסכומי ריבועים) הגוררים קיום ע"ע; ב) $g$ ביליניארית סימטרית עם מטריצת גרם נתונה, מצאו בסיס $B$ אלכסונה (EXCLUDED לסעיף ב\')',
+          'א) $A=(a^i_j)\\in M_n(\\mathbb{R})$: אלו מהטענות נכונות (הוכחה/דוגמה נגדית) — תנאים על שוויון סכומי שורות/עמודות (וסכומי ריבועים) הגוררים קיום ע"ע; ב) $g$ ביליניארית סימטרית עם מטריצת גרם נתונה, מצאו בסיס $B$ אלכסונה',
         subparts: [
           {
             id: 'א.i',
@@ -3991,7 +3990,7 @@ export const EXAMS: Exam[] = [
             points: 10,
             type: 'compute',
             topic: 'bilinear_form',
-            summary: 'בסיס $B$ עם מטריצת גרם אלכסונית (EXCLUDED)',
+            summary: 'בסיס $B$ עם מטריצת גרם אלכסונית',
           },
         ],
       },
@@ -4243,7 +4242,7 @@ export const EXAMS: Exam[] = [
         topic: 'self_adjoint',
         points: 25,
         summary:
-          'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{C}$, $f$ צמוד לעצמו, $\\lambda\\neq\\mu$ ע"ע, $u,v$ ו"ע ⟹ $\\langle u|v\\rangle=0$; ב) $A=\\begin{pmatrix}1&\\alpha\\\\\\alpha&0\\end{pmatrix}$ עם $\\alpha=1+i\\sqrt{3}$, מצאו $P\\in M_2(\\mathbb{C})$: $P^tAP=I$ (EXCLUDED לסעיף ב\')',
+          'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{C}$, $f$ צמוד לעצמו, $\\lambda\\neq\\mu$ ע"ע, $u,v$ ו"ע ⟹ $\\langle u|v\\rangle=0$; ב) $A=\\begin{pmatrix}1&\\alpha\\\\\\alpha&0\\end{pmatrix}$ עם $\\alpha=1+i\\sqrt{3}$, מצאו $P\\in M_2(\\mathbb{C})$: $P^tAP=I$',
         subparts: [
           {
             id: 'א',
@@ -4257,7 +4256,7 @@ export const EXAMS: Exam[] = [
             points: 15,
             type: 'compute',
             topic: 'bilinear_form',
-            summary: '$P$: $P^tAP=I$ (EXCLUDED)',
+            summary: '$P$: $P^tAP=I$',
           },
         ],
       },
@@ -4426,21 +4425,21 @@ export const EXAMS: Exam[] = [
         topic: 'matrix_similarity',
         points: 25,
         summary:
-          'א) $V$ ממ"ס, $\\mathrm{char}\\,F\\neq 2$, $g$ ביליניארית סימטרית, $q$ ריבועית. (i) $g(u,v)=(q(u+v)-q(u-v))/4$; (ii) $g\\neq0$ ⟹ קיים $0\\neq v: q(v)\\neq0$ (EXCLUDED לסעיף א\'); ב) $A=\\begin{pmatrix}0&0&0\\\\1&0&-4\\\\0&0&2\\end{pmatrix}, B=\\begin{pmatrix}0&-2&0\\\\0&2&0\\\\1&-3&0\\end{pmatrix}$: האם דומות?',
+          'א) $V$ ממ"ס, $\\mathrm{char}\\,F\\neq 2$, $g$ ביליניארית סימטרית, $q$ ריבועית. (i) $g(u,v)=(q(u+v)-q(u-v))/4$; (ii) $g\\neq0$ ⟹ קיים $0\\neq v: q(v)\\neq0$; ב) $A=\\begin{pmatrix}0&0&0\\\\1&0&-4\\\\0&0&2\\end{pmatrix}, B=\\begin{pmatrix}0&-2&0\\\\0&2&0\\\\1&-3&0\\end{pmatrix}$: האם דומות?',
         subparts: [
           {
             id: 'א.i',
             points: 5,
             type: 'proof_short',
             topic: 'bilinear_form',
-            summary: '$g(u,v)=(q(u+v)-q(u-v))/4$ (EXCLUDED)',
+            summary: '$g(u,v)=(q(u+v)-q(u-v))/4$',
           },
           {
             id: 'א.ii',
             points: 5,
             type: 'proof_short',
             topic: 'bilinear_form',
-            summary: '$g\\neq0$ ⟹ קיים $v: q(v)\\neq0$ (EXCLUDED)',
+            summary: '$g\\neq0$ ⟹ קיים $v: q(v)\\neq0$',
           },
           {
             id: 'ב',
@@ -4492,28 +4491,28 @@ export const EXAMS: Exam[] = [
         topic: 'cauchy_schwarz',
         points: 25,
         summary:
-          "א) (i) $A\\in M_n(\\mathbb{C}) ⟹ A,-A$ חופפות?; (ii) דוגמה $A\\neq0$: חופפות?; (iii) דוגמה לא חופפות? (EXCLUDED לסעיף א'); ב) $A,B\\in M_3(\\mathbb{R})$ עם $A^tB=I$ ⟹ $3\\leq\\sqrt{(\\sum a_{ij}^2)(\\sum b_{ij}^2)}$",
+          'א) (i) $A\\in M_n(\\mathbb{C}) ⟹ A,-A$ חופפות?; (ii) דוגמה $A\\neq0$: חופפות?; (iii) דוגמה לא חופפות?; ב) $A,B\\in M_3(\\mathbb{R})$ עם $A^tB=I$ ⟹ $3\\leq\\sqrt{(\\sum a_{ij}^2)(\\sum b_{ij}^2)}$',
         subparts: [
           {
             id: 'א.i',
             points: 4,
             type: 'proof_short',
             topic: 'bilinear_form',
-            summary: '$A,-A$ חופפות (EXCLUDED)',
+            summary: '$A,-A$ חופפות',
           },
           {
             id: 'א.ii',
             points: 4,
             type: 'counterexample',
             topic: 'bilinear_form',
-            summary: 'דוגמה $A\\neq0$ חופפות (EXCLUDED)',
+            summary: 'דוגמה $A\\neq0$ חופפות',
           },
           {
             id: 'א.iii',
             points: 4,
             type: 'counterexample',
             topic: 'bilinear_form',
-            summary: 'דוגמה לא חופפות (EXCLUDED)',
+            summary: 'דוגמה לא חופפות',
           },
           {
             id: 'ב',
@@ -4633,7 +4632,7 @@ export const EXAMS: Exam[] = [
         topic: 'orthogonal_operator',
         points: 25,
         summary:
-          'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{R}$, $(b_i)$ בסיס אורתונורמלי, $T$ ⟹ $T$ אורתוגונלי אמ"מ $(T(b_i))$ בסיס אורתונורמלי; ב) $g$ ביליניארית סימטרית על $\\mathbb{R}^{2n}$ עם $g(e_i,e_j)=-1$ עבור $1\\leq i,j\\leq n$ או $n+1\\leq i,j\\leq 2n$, אחרת $g(e_i,e_j)=1$. (EXCLUDED לסעיף ב\')',
+          'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{R}$, $(b_i)$ בסיס אורתונורמלי, $T$ ⟹ $T$ אורתוגונלי אמ"מ $(T(b_i))$ בסיס אורתונורמלי; ב) $g$ ביליניארית סימטרית על $\\mathbb{R}^{2n}$ עם $g(e_i,e_j)=-1$ עבור $1\\leq i,j\\leq n$ או $n+1\\leq i,j\\leq 2n$, אחרת $g(e_i,e_j)=1$.',
         subparts: [
           {
             id: 'א',
@@ -4647,21 +4646,21 @@ export const EXAMS: Exam[] = [
             points: 5,
             type: 'compute',
             topic: 'bilinear_form',
-            summary: 'מטריצת $g$ (EXCLUDED)',
+            summary: 'מטריצת $g$',
           },
           {
             id: 'ב.ii',
             points: 5,
             type: 'compute',
             topic: 'bilinear_form',
-            summary: 'בסיס לגרעין (EXCLUDED)',
+            summary: 'בסיס לגרעין',
           },
           {
             id: 'ב.iii',
             points: 5,
             type: 'compute',
             topic: 'bilinear_form',
-            summary: '$D$ אלכסונית, $B$: $g$ מיוצגת ע"י $D$ (EXCLUDED)',
+            summary: '$D$ אלכסונית, $B$: $g$ מיוצגת ע"י $D$',
           },
         ],
       },
@@ -5177,7 +5176,7 @@ export const EXAMS: Exam[] = [
         topic: 'self_adjoint',
         points: 25,
         summary:
-          'א) $V$ ממ"פ, $T,S:V\\to V$. (i) $\\langle u,Tv\\rangle=\\langle u,Sv\\rangle$ לכל $u,v$ ⟹ $T=S$; (ii) $(S\\circ T)^*=T^*\\circ S^*$; ב) $A,B$ נתונות. האם חופפות מעל $\\mathbb{R}$? מעל $\\mathbb{C}$? (EXCLUDED לסעיף ב\')',
+          'א) $V$ ממ"פ, $T,S:V\\to V$. (i) $\\langle u,Tv\\rangle=\\langle u,Sv\\rangle$ לכל $u,v$ ⟹ $T=S$; (ii) $(S\\circ T)^*=T^*\\circ S^*$; ב) $A,B$ נתונות. האם חופפות מעל $\\mathbb{R}$? מעל $\\mathbb{C}$?',
         subparts: [
           {
             id: 'א.i',
@@ -5198,14 +5197,14 @@ export const EXAMS: Exam[] = [
             points: 6,
             type: 'compute',
             topic: 'bilinear_form',
-            summary: '$A,B$ חופפות מעל $\\mathbb{R}$? (EXCLUDED)',
+            summary: '$A,B$ חופפות מעל $\\mathbb{R}$?',
           },
           {
             id: 'ב.ii',
             points: 6.5,
             type: 'compute',
             topic: 'bilinear_form',
-            summary: '$A,B$ חופפות מעל $\\mathbb{C}$? (EXCLUDED)',
+            summary: '$A,B$ חופפות מעל $\\mathbb{C}$?',
           },
         ],
       },
@@ -5217,7 +5216,7 @@ export const EXAMS: Exam[] = [
         topic: 'primary_decomposition',
         points: 25,
         summary:
-          'א) $V$ ממ"ס, $T:V\\to V$, $P,Q,R$ עם $\\gcd(Q,R)=1$, $P=QR$, $P(T)=0$ ⟹ $V=\\ker Q(T)\\oplus\\ker R(T)$; ב) $q(x,y,z,w)=x^2+y^2-z^2$. (i) 2 ו"ע ניצבים לעצמם, לא בגרעין; (ii) מימד ה-Span של ו"ע כאלה (EXCLUDED לסעיף ב\')',
+          'א) $V$ ממ"ס, $T:V\\to V$, $P,Q,R$ עם $\\gcd(Q,R)=1$, $P=QR$, $P(T)=0$ ⟹ $V=\\ker Q(T)\\oplus\\ker R(T)$; ב) $q(x,y,z,w)=x^2+y^2-z^2$. (i) 2 ו"ע ניצבים לעצמם, לא בגרעין; (ii) מימד ה-Span של ו"ע כאלה',
         subparts: [
           {
             id: 'א',
@@ -5231,14 +5230,14 @@ export const EXAMS: Exam[] = [
             points: 6,
             type: 'compute',
             topic: 'bilinear_form',
-            summary: 'ו"ע ניצבים לעצמם (EXCLUDED)',
+            summary: 'ו"ע ניצבים לעצמם',
           },
           {
             id: 'ב.ii',
             points: 6.5,
             type: 'compute',
             topic: 'bilinear_form',
-            summary: 'מימד ה-Span (EXCLUDED)',
+            summary: 'מימד ה-Span',
           },
         ],
       },
@@ -5290,7 +5289,7 @@ export const EXAMS: Exam[] = [
         topic: 'eigenvectors_independent',
         points: 25,
         summary:
-          'א) $V$, $T:V\\to V$, $(v_1,\\ldots,v_k)$ ו"ע עם ע"ע שונים זה מזה ⟹ בת"ל; ב) $A\\in M_3(\\mathbb{F}_3)$. האם $A$ לכסינה? (EXCLUDED — שדה $\\mathbb{F}_3$)',
+          'א) $V$, $T:V\\to V$, $(v_1,\\ldots,v_k)$ ו"ע עם ע"ע שונים זה מזה ⟹ בת"ל; ב) $A\\in M_3(\\mathbb{F}_3)$. האם $A$ לכסינה?',
         subparts: [
           {
             id: 'א',
@@ -5304,7 +5303,7 @@ export const EXAMS: Exam[] = [
             points: 12.5,
             type: 'compute',
             topic: 'field_char',
-            summary: '$A$ לכסינה ב-$\\mathbb{F}_3$? (EXCLUDED)',
+            summary: '$A$ לכסינה ב-$\\mathbb{F}_3$?',
           },
         ],
       },
@@ -5364,7 +5363,7 @@ export const EXAMS: Exam[] = [
         topic: 'self_adjoint',
         points: 25,
         summary:
-          'א) הגדירו $T$ צמוד לעצמו. (i) ע"ע ממשיים; (ii) ו"ע לע"ע שונים אורתוגונליים; ב) $A,B\\in M_4$ נתונות. האם חופפות מעל $\\mathbb{R}$? (EXCLUDED לסעיף ב\')',
+          'א) הגדירו $T$ צמוד לעצמו. (i) ע"ע ממשיים; (ii) ו"ע לע"ע שונים אורתוגונליים; ב) $A,B\\in M_4$ נתונות. האם חופפות מעל $\\mathbb{R}$?',
         subparts: [
           {
             id: 'א.i',
@@ -5385,7 +5384,7 @@ export const EXAMS: Exam[] = [
             points: 12.5,
             type: 'compute',
             topic: 'bilinear_form',
-            summary: '$A,B$ חופפות מעל $\\mathbb{R}$? (EXCLUDED)',
+            summary: '$A,B$ חופפות מעל $\\mathbb{R}$?',
           },
         ],
       },
@@ -5397,7 +5396,7 @@ export const EXAMS: Exam[] = [
         topic: 'char_polynomial',
         points: 25,
         summary:
-          'א) $\\mathbb{F}$ שדה, $P=a_0+\\ldots+a_{n-1}X^{n-1}+X^n$. $A$ המטריצה המלווה של $P$. הוכיחו $P(A)=O_n$ ו-$Q(A)\\neq O_n$ לכל $0\\leq\\deg Q<n$; ב) $V$ ממ"ס מעל $F$, $\\mathrm{char}(F)\\neq 2$, $g$ ביליניארית סימטרית. האם קיים בסיס $B$ אורתוגונלי ביחס ל-$g$ המכיל וקטור $b_i$ ניצב לעצמו שאינו בגרעין? (EXCLUDED לסעיף ב\')',
+          'א) $\\mathbb{F}$ שדה, $P=a_0+\\ldots+a_{n-1}X^{n-1}+X^n$. $A$ המטריצה המלווה של $P$. הוכיחו $P(A)=O_n$ ו-$Q(A)\\neq O_n$ לכל $0\\leq\\deg Q<n$; ב) $V$ ממ"ס מעל $F$, $\\mathrm{char}(F)\\neq 2$, $g$ ביליניארית סימטרית. האם קיים בסיס $B$ אורתוגונלי ביחס ל-$g$ המכיל וקטור $b_i$ ניצב לעצמו שאינו בגרעין?',
         subparts: [
           {
             id: 'א',
@@ -5411,7 +5410,7 @@ export const EXAMS: Exam[] = [
             points: 12.5,
             type: 'counterexample',
             topic: 'bilinear_form',
-            summary: 'בסיס אורתוגונלי עם וקטור איזוטרופי לא בגרעין? (EXCLUDED)',
+            summary: 'בסיס אורתוגונלי עם וקטור איזוטרופי לא בגרעין?',
           },
         ],
       },
@@ -5463,7 +5462,7 @@ export const EXAMS: Exam[] = [
         topic: 'primary_decomposition',
         points: 25,
         summary:
-          'א) $V$, $U_1,\\ldots,U_k$ ת"מ. $U=\\sum U_i$. (i) הגדירו ל"י; (ii) $\\dim U<\\sum\\dim U_i$ ⟹ לא ל"י; ב) $A\\in M_3(\\mathbb{F}_5)$. האם לכסינה? (EXCLUDED לסעיף ב\')',
+          'א) $V$, $U_1,\\ldots,U_k$ ת"מ. $U=\\sum U_i$. (i) הגדירו ל"י; (ii) $\\dim U<\\sum\\dim U_i$ ⟹ לא ל"י; ב) $A\\in M_3(\\mathbb{F}_5)$. האם לכסינה?',
         subparts: [
           {
             id: 'א.i',
@@ -5484,7 +5483,7 @@ export const EXAMS: Exam[] = [
             points: 12.5,
             type: 'compute',
             topic: 'field_char',
-            summary: '$A$ לכסינה ב-$\\mathbb{F}_5$? (EXCLUDED)',
+            summary: '$A$ לכסינה ב-$\\mathbb{F}_5$?',
           },
         ],
       },
@@ -5580,7 +5579,7 @@ export const EXAMS: Exam[] = [
         topic: 'normal_operator',
         points: 25,
         summary:
-          'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{C}$, $T,U:V\\to V$ עם $U$ אוניטרי, $T$ צמוד ⟹ $UT$ נורמלי ⟺ $UT^2=T^2U$; ב) $V=M_2(\\mathbb{R})$, $g(A,B)=\\mathrm{tr}(AB)$ — סימטרית, מטריצה ב-בסיס סטנ\' (EXCLUDED לסעיף ב\')',
+          'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{C}$, $T,U:V\\to V$ עם $U$ אוניטרי, $T$ צמוד ⟹ $UT$ נורמלי ⟺ $UT^2=T^2U$; ב) $V=M_2(\\mathbb{R})$, $g(A,B)=\\mathrm{tr}(AB)$ — סימטרית, מטריצה ב-בסיס סטנ\'',
         subparts: [
           {
             id: 'א',
@@ -5594,7 +5593,7 @@ export const EXAMS: Exam[] = [
             points: 13,
             type: 'compute',
             topic: 'bilinear_form',
-            summary: 'מטריצת $g(A,B)=\\mathrm{tr}(AB)$ (EXCLUDED)',
+            summary: 'מטריצת $g(A,B)=\\mathrm{tr}(AB)$',
           },
         ],
       },
@@ -5653,7 +5652,7 @@ export const EXAMS: Exam[] = [
         topic: 'self_adjoint',
         points: 25,
         summary:
-          'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{F}$, $T$ צמוד לעצמו. (i) ע"ע ב-$\\mathbb{R}$; (ii) ו"ע לע"ע שונים — אורתוגונליים; ב) $A\\in M_n(\\mathbb{F}_2)$. $A$ לכסינה ⟺ $A$ הטלה (EXCLUDED לסעיף ב\')',
+          'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{F}$, $T$ צמוד לעצמו. (i) ע"ע ב-$\\mathbb{R}$; (ii) ו"ע לע"ע שונים — אורתוגונליים; ב) $A\\in M_n(\\mathbb{F}_2)$. $A$ לכסינה ⟺ $A$ הטלה',
         subparts: [
           {
             id: 'א.i',
@@ -5674,7 +5673,7 @@ export const EXAMS: Exam[] = [
             points: 13,
             type: 'proof_short',
             topic: 'field_char',
-            summary: '$A\\in M_n(\\mathbb{F}_2)$ לכסינה ⟺ הטלה (EXCLUDED)',
+            summary: '$A\\in M_n(\\mathbb{F}_2)$ לכסינה ⟺ הטלה',
           },
         ],
       },
@@ -5961,14 +5960,14 @@ export const EXAMS: Exam[] = [
         topic: 'matrix_similarity',
         points: 25,
         summary:
-          'א) $V$, $g$ ביליניארית, $S$ סדרת ו"ע, $A_{ij}=g(s_i,s_j)$. הוכיחו $S$ בת"ל (EXCLUDED); ב) $\\begin{pmatrix}a&b\\\\0&d\\end{pmatrix}$ ו-$\\mathrm{diag}(a,d)$ דומות ⟺ $a\\neq d$',
+          'א) $V$, $g$ ביליניארית, $S$ סדרת ו"ע, $A_{ij}=g(s_i,s_j)$. הוכיחו $S$ בת"ל; ב) $\\begin{pmatrix}a&b\\\\0&d\\end{pmatrix}$ ו-$\\mathrm{diag}(a,d)$ דומות ⟺ $a\\neq d$',
         subparts: [
           {
             id: 'א',
             points: 12,
             type: 'proof_short',
             topic: 'bilinear_form',
-            summary: '$S$ עם מטריצת גרם הפיכה ⟹ בת"ל (EXCLUDED)',
+            summary: '$S$ עם מטריצת גרם הפיכה ⟹ בת"ל',
           },
           {
             id: 'ב',
@@ -6126,14 +6125,14 @@ export const EXAMS: Exam[] = [
         topic: 'spectral_theorem_real',
         points: 25,
         summary:
-          'א) $A$ סימטרית עם $(Ax)\\cdot x\\geq 0$ ⟹ חופפת ל-$D$ עם 0,1 (EXCLUDED); ב) $A=\\begin{pmatrix}1&i\\\\i&1\\end{pmatrix}$. (i) $A$ נורמלית; (ii) $U$ אוניטרית, $D$: $D=U^*AU$',
+          'א) $A$ סימטרית עם $(Ax)\\cdot x\\geq 0$ ⟹ חופפת ל-$D$ עם 0,1; ב) $A=\\begin{pmatrix}1&i\\\\i&1\\end{pmatrix}$. (i) $A$ נורמלית; (ii) $U$ אוניטרית, $D$: $D=U^*AU$',
         subparts: [
           {
             id: 'א',
             points: 12,
             type: 'proof_short',
             topic: 'bilinear_form',
-            summary: '$A$ אי-שלילית ⟹ חופפת ל-$D$ של 0,1 (EXCLUDED)',
+            summary: '$A$ אי-שלילית ⟹ חופפת ל-$D$ של 0,1',
           },
           {
             id: 'ב.i',
@@ -6246,7 +6245,7 @@ export const EXAMS: Exam[] = [
         topic: 'bilinear_form',
         points: 14,
         summary:
-          '$g:\\mathbb{R}^2\\times\\mathbb{R}^2\\to\\mathbb{R}$ ביליניארית מוגדרת בבסיס סטנ\' ע"י $G=\\begin{pmatrix}2&4\\\\4&1\\end{pmatrix}$. $D,P\\in M_2(\\mathbb{R})$ אלכסונית: $D=P^tGP$. האם $g$ מ"פ פנימית? נמקו (EXCLUDED — תבניות ביליניאריות)',
+          '$g:\\mathbb{R}^2\\times\\mathbb{R}^2\\to\\mathbb{R}$ ביליניארית מוגדרת בבסיס סטנ\' ע"י $G=\\begin{pmatrix}2&4\\\\4&1\\end{pmatrix}$. $D,P\\in M_2(\\mathbb{R})$ אלכסונית: $D=P^tGP$. האם $g$ מ"פ פנימית? נמקו',
       },
       {
         id: 'Q5',
@@ -6389,7 +6388,7 @@ export const EXAMS: Exam[] = [
         topic: 'bilinear_form',
         points: 14,
         summary:
-          '$g:\\mathbb{R}^3\\times\\mathbb{R}^3\\to\\mathbb{R}$ ביליניארית מוגדרת בבסיס סטנ\' ע"י $G=\\begin{pmatrix}4&-2\\\\-2&2\\\\&&1\\end{pmatrix}$. הוכיחו: $g$ תבנית חיובית בהחלט. מצאו בסיס $\\mathbb{R}^3$ אורתונורמלי ביחס ל-$g$ (EXCLUDED — תבניות)',
+          '$g:\\mathbb{R}^3\\times\\mathbb{R}^3\\to\\mathbb{R}$ ביליניארית מוגדרת בבסיס סטנ\' ע"י $G=\\begin{pmatrix}4&-2\\\\-2&2\\\\&&1\\end{pmatrix}$. הוכיחו: $g$ תבנית חיובית בהחלט. מצאו בסיס $\\mathbb{R}^3$ אורתונורמלי ביחס ל-$g$',
       },
       {
         id: 'Q5',
@@ -6477,14 +6476,14 @@ export const EXAMS: Exam[] = [
           'א) $A\\in M_n(\\mathbb{C})$ אנטי-סימטרית ($A=-A^t$) עם איברים ממשיים. הוכיחו ע"ע של $A$ הם מדומים טהורים (כלומר $\\lambda=ai$, $a\\in\\mathbb{R}$); ב) מצאו מטריצה לא-לכסינה $A\\in M_2(\\mathbb{R})$ עם ע"ע $\\lambda=1$ וו"ע $\\binom{1}{1}$',
         subparts: [
           {
-            id: 'i',
+            id: 'א',
             points: 12,
             type: 'proof_short',
             topic: 'self_adjoint',
             summary: 'ע"ע של $A=-A^t$ ממשית ⟹ מדומה טהור',
           },
           {
-            id: 'ii',
+            id: 'ב',
             points: 13,
             type: 'counterexample',
             topic: 'diagonalization',
@@ -6507,14 +6506,14 @@ export const EXAMS: Exam[] = [
             points: 5,
             type: 'counterexample',
             topic: 'bilinear_form',
-            summary: '$AB,BA$ חופפות מעל $\\mathbb{C}$? (EXCLUDED)',
+            summary: '$AB,BA$ חופפות מעל $\\mathbb{C}$?',
           },
           {
             id: 'א.ii',
             points: 5,
             type: 'counterexample',
             topic: 'bilinear_form',
-            summary: '$AB,BA$ חופפות מעל $\\mathbb{R}$? (EXCLUDED)',
+            summary: '$AB,BA$ חופפות מעל $\\mathbb{R}$?',
           },
           {
             id: 'ב',
@@ -6533,7 +6532,7 @@ export const EXAMS: Exam[] = [
         topic: 'char_polynomial',
         points: 25,
         summary:
-          'א) $A\\in M_n(\\mathbb{C})$ עם $A^m=I_n$ עבור $m\\in\\mathbb{N}$. בנוסף נתון של-$A$ יש ע"ע $\\lambda$ יחיד. הוכיחו $A=\\lambda I_n$; ב) $q:\\mathbb{R}^3\\to\\mathbb{R}$ תבנית ריבועית $q(x,y,z)=x^2+10y^2+3z^2+6xy+4yz$. האם קיים $0\\neq v\\in\\mathbb{R}^3$ עם $q(v)=0$? (EXCLUDED לסעיף ב\')',
+          'א) $A\\in M_n(\\mathbb{C})$ עם $A^m=I_n$ עבור $m\\in\\mathbb{N}$. בנוסף נתון של-$A$ יש ע"ע $\\lambda$ יחיד. הוכיחו $A=\\lambda I_n$; ב) $q:\\mathbb{R}^3\\to\\mathbb{R}$ תבנית ריבועית $q(x,y,z)=x^2+10y^2+3z^2+6xy+4yz$. האם קיים $0\\neq v\\in\\mathbb{R}^3$ עם $q(v)=0$?',
         subparts: [
           {
             id: 'א',
@@ -6547,7 +6546,7 @@ export const EXAMS: Exam[] = [
             points: 13,
             type: 'compute',
             topic: 'quadratic_form',
-            summary: 'האם $\\exists v: q(v)=0$? (EXCLUDED)',
+            summary: 'האם $\\exists v: q(v)=0$?',
           },
         ],
       },
@@ -6636,14 +6635,14 @@ export const EXAMS: Exam[] = [
           'א) $A\\in M_n(\\mathbb{C})$. הוכיחו $A$ דומה ל-$A^t$ (השחלוף); ב) הוכיחו לכל $x,y,z\\in\\mathbb{C}$ המקיימים $|y|=|z|$ קיים $a\\in\\mathbb{C}$ כך ש-$\\begin{pmatrix}x&y\\\\z&a\\end{pmatrix}$ ניתנת ללכסון אוניטרי',
         subparts: [
           {
-            id: 'i',
+            id: 'א',
             points: 12,
             type: 'proof_short',
             topic: 'matrix_similarity',
             summary: '$A$ דומה ל-$A^t$ (שחלוף)',
           },
           {
-            id: 'ii',
+            id: 'ב',
             points: 13,
             type: 'compute',
             topic: 'unitary_diagonalization',
@@ -6659,14 +6658,14 @@ export const EXAMS: Exam[] = [
         topic: 'jordan_form',
         points: 25,
         summary:
-          "א) $V$ ממ\"ס, $g:V\\times V\\to\\mathbb{R}$ תבנית ביליניארית סימטרית עם סיגנטורה (חתימה) שאינה $(0,n)$ ואינה $(n,0)$. הוכיחו שקיים $0\\neq v\\in V$ כך ש-$g(v,v)=0$ (EXCLUDED — סיגנטורה); ב) $B=(v_1,\\ldots,v_n)$ בסיס $V$ מעל $\\mathbb{C}$, $f:V\\to V$ אופ' עם $f(v_i)=v_{i+1}$ עבור $1\\leq i<n$ ו-$f(v_n)=v_1$. חשבו את צורת ז'ורדן של $f$",
+          "א) $V$ ממ\"ס, $g:V\\times V\\to\\mathbb{R}$ תבנית ביליניארית סימטרית עם סיגנטורה (חתימה) שאינה $(0,n)$ ואינה $(n,0)$. הוכיחו שקיים $0\\neq v\\in V$ כך ש-$g(v,v)=0$; ב) $B=(v_1,\\ldots,v_n)$ בסיס $V$ מעל $\\mathbb{C}$, $f:V\\to V$ אופ' עם $f(v_i)=v_{i+1}$ עבור $1\\leq i<n$ ו-$f(v_n)=v_1$. חשבו את צורת ז'ורדן של $f$",
         subparts: [
           {
             id: 'א',
             points: 12,
             type: 'proof_short',
             topic: 'bilinear_form',
-            summary: 'סיגנטורה לא מוגדרת ⟹ קיים $v\\neq0$: $g(v,v)=0$ (EXCLUDED)',
+            summary: 'סיגנטורה לא מוגדרת ⟹ קיים $v\\neq0$: $g(v,v)=0$',
           },
           {
             id: 'ב',
@@ -7360,14 +7359,14 @@ export const EXAMS: Exam[] = [
           '(1) $A\\in M_5(\\mathbb{R})$ עם $\\mathrm{rank}(I+A)=\\mathrm{rank}(2I-A)=3$ ו-$\\det(A)=20$. הוכיחו $A$ לכסינה ומצאו מטריצה אלכסונית הדומה לה; (2) $V$ ממ"פ פנימית ממ"ס מעל $\\mathbb{C}$, יהי $B$ בסיס אורתונורמלי, $T:V\\to V$ אופרטור. הוכיחו: $T$ אוניטרי אמ"מ $[T]_B$ אוניטרית',
         subparts: [
           {
-            id: 'i',
+            id: '1',
             points: 12,
             type: 'proof_short',
             topic: 'diagonalization',
             summary: '$A\\in M_5$ עם דרגות נתונות ו-$\\det=20$ ⟹ לכסינה',
           },
           {
-            id: 'ii',
+            id: '2',
             points: 13,
             type: 'proof_short',
             topic: 'unitary_operator',
@@ -7386,14 +7385,14 @@ export const EXAMS: Exam[] = [
           '(1) $V$ ממ"ס, $T:V\\to V$ ל"ל ⟹ $T$ לכסין אמ"מ $\\ker(T)\\cap\\mathrm{Im}(T)=\\{0\\}$. הוכיחו $\\mathrm{Im}(T)=\\{T(v)|v\\in V\\}$; (2) $A\\in M_n(\\mathbb{R})$. הראו שקיימת $B\\in M_n(\\mathbb{R})$ עם $B^2=A^tA$',
         subparts: [
           {
-            id: 'i',
+            id: '1',
             points: 12,
             type: 'proof_short',
             topic: 'primary_decomposition',
             summary: '$T$ לכסין ⟺ $\\ker T\\cap\\mathrm{Im}\\,T=\\{0\\}$',
           },
           {
-            id: 'ii',
+            id: '2',
             points: 13,
             type: 'compute',
             topic: 'self_adjoint',
@@ -7412,14 +7411,14 @@ export const EXAMS: Exam[] = [
           '(1) הראו שהמטריצות $A=\\begin{pmatrix}1&4&0\\\\0&2&0\\\\0&5&3\\end{pmatrix}, B=\\begin{pmatrix}3&0&0\\\\4&2&5\\\\0&0&1\\end{pmatrix}$ דומות; (2) הראו לכל $a,b,c\\in\\mathbb{R}$ מתקיים $(a^2b+b^2c+c^2a)(ab^2+bc^2+ca^2)\\geq 9a^2b^2c^2$',
         subparts: [
           {
-            id: 'i',
+            id: '1',
             points: 12,
             type: 'compute',
             topic: 'matrix_similarity',
             summary: "$A,B$ דומות (בדיקת ז'ורדן/חיתוך)",
           },
           {
-            id: 'ii',
+            id: '2',
             points: 13,
             type: 'proof_short',
             topic: 'cauchy_schwarz',
@@ -7438,14 +7437,14 @@ export const EXAMS: Exam[] = [
           '(1) $V$ מ"מ מעל $\\mathbb{R}$, $T:V\\to V$ אופ\', $\\alpha_1<\\ldots<\\alpha_n\\in\\mathbb{R}$, $v_1,\\ldots,v_n\\in V$ עם $T(v_k)=\\alpha_k\\cdot v_k$ לכל $k=1,\\ldots,n$. הוכיחו $v_1,\\ldots,v_n$ בלתי תלויים לינארית; (2) $V=\\mathbb{R}^2$ עם המ"פ הפנימית "הבאה" (אין צורך להוכיח שזאת מכ"פ): $\\langle,\\rangle:V\\times V\\to\\mathbb{R}$, $\\langle v,u\\rangle=v^t\\begin{pmatrix}2&-3\\\\-3&6\\end{pmatrix}u$. הפעילו את תהליך גרם-שמידט על הבסיס הסטנדרטי',
         subparts: [
           {
-            id: 'i',
+            id: '1',
             points: 12,
             type: 'proof_short',
             topic: 'eigenvectors_independent',
             summary: 'ו"ע לע"ע שונים בת"ל',
           },
           {
-            id: 'ii',
+            id: '2',
             points: 13,
             type: 'compute',
             topic: 'gram_schmidt',
@@ -7464,14 +7463,14 @@ export const EXAMS: Exam[] = [
           '(1) $A=\\begin{pmatrix}2&1\\\\-6&7\\end{pmatrix}\\in M_2(\\mathbb{R})$. חשבו את $A^{100}$; (2) $A\\in M_n(\\mathbb{C})$. הראו כי $\\ker(A)=\\ker(A^*A)$',
         subparts: [
           {
-            id: 'i',
+            id: '1',
             points: 12,
             type: 'compute',
             topic: 'diagonalization_compute',
             summary: 'חשבו $A^{100}$ עבור $A=\\begin{pmatrix}2&1\\\\-6&7\\end{pmatrix}$',
           },
           {
-            id: 'ii',
+            id: '2',
             points: 13,
             type: 'proof_short',
             topic: 'self_adjoint',

@@ -184,29 +184,7 @@ textarea {
   font-weight: 700;
 }
 .family-link:hover {
-  text-decoration: underline;
-}
-
-/* A question's text in parts: "(א) … (ב) …" one under another */
-.question-summary p {
-  margin: 0 0 4px;
-}
-.question-summary ol {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.question-summary li {
-  display: flex;
-  gap: 6px;
-  align-items: baseline;
-}
-.question-summary li b {
-  flex: none;
-  color: var(--muted);
+  color: var(--dark);
 }
 
 /* Hebrew prose with formulas (MathText): each formula is an isolated left-to-right island, so
