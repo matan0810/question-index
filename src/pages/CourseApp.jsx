@@ -79,6 +79,11 @@ export default function CourseApp() {
     document.title = `מדד שאלות - ${COURSE.name} · ${COURSE.number}`;
   }, [COURSE]);
 
+  const studyMarks = useMemo(
+    () => ({ isDone, toggleDone, hasLabel, toggleLabel }),
+    [isDone, toggleDone, hasLabel, toggleLabel],
+  );
+
   // Progress + label callbacks — only wired through when study mode is on.
   const studyProps = studyMode ? { isDone, toggleDone, hasLabel, toggleLabel } : {};
 
@@ -138,18 +143,15 @@ export default function CourseApp() {
         {activeTab === 'exams' && (
           <ExamsTab
             {...examFilters}
-            setSearchTopic={goToTopic}
-            setSearchChapter={goToChapter}
-            setSearchType={goToType}
             exams={displayExams}
             globalLatestYear={globalLatestYear}
             topicHe={TOPIC_HE}
+            chapters={CHAPTERS}
+            questionTypes={QUESTION_TYPES}
             isExcluded={isExcluded}
-            colorsUI={colorsUI}
-            studyMode={studyMode}
-            doneVersion={doneVersion}
-            labelsVersion={labelsVersion}
-            {...studyProps}
+            goToTopic={goToTopic}
+            goToType={goToType}
+            study={studyMode ? studyMarks : null}
           />
         )}
         {activeTab === 'search' && (
@@ -180,7 +182,7 @@ export default function CourseApp() {
             activeLecturer={activeLecturer}
             goToTopic={goToTopic}
             goToFamily={goToFamily}
-            study={studyMode ? { isDone, hasLabel } : null}
+            study={studyMode ? studyMarks : null}
           />
         )}
 

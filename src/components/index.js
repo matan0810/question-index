@@ -27,6 +27,5 @@ export { default as TopBar } from './layout/TopBar';
 export { default as ScrollProgress } from './layout/ScrollProgress';
 export { default as TabBar } from './layout/TabBar';
 
-export { default as ExamCard } from './cards/ExamCard';
 export { default as ExamFormat } from './cards/ExamFormat';
 export { default as SearchResultCard } from './cards/SearchResultCard';

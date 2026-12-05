@@ -40,3 +40,7 @@ export const examShortLabel = (exam: Exam): string => {
   const prefix = `${exam.year}${exam.semester === 'winter' ? 'ח' : ''}`;
   return `${prefix}/${exam.moed}`;
 };
+
+/** "מועד ב", or the session's own name when it is not a usual one. */
+export const moedLabel = (moed: string): string =>
+  MOED_OPTIONS.find((o) => o.value === moed)?.label ?? `מועד ${moed}`;

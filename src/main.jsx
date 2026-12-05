@@ -21,6 +21,7 @@ import 'katex/dist/katex.min.css';
 import './styles/global.css';
 import './styles/shell.css';
 import './styles/insights.css';
+import './styles/exams.css';
 import App from './App.jsx';
 import { ThemeProvider } from './context/ThemeContext.tsx';
 import { registerServiceWorker } from './security/scriptUrl';

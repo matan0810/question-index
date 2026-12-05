@@ -1,3 +1,4 @@
+import Icon from '../ui/Icon';
 import { useFamilies } from '../../context/families';
 import { STRINGS, examCountText } from '../../strings';
 
@@ -13,7 +14,8 @@ export default function FamilyLink({ questionKey }: { questionKey: string }) {
       title={STRINGS.familyLinkTitle}
       onClick={() => goToFamily(family.trap.id)}
     >
-      ↻ {STRINGS.familyLinkLabel} {examCountText(family.examCount)}
+      <Icon name="repeat" size={13} />
+      {STRINGS.familyLinkLabel} {examCountText(family.examCount)}
     </button>
   );
 }

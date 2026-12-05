@@ -23,6 +23,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   the questions that keep coming back, how questions are asked now against before, how much of
   the exam the top topics cover, and what rose or fell lately, with the rare topics. In study
   mode, how many of the top topics you practised and what is next.
+- Exams: a list beside the open exam, shown as the paper it was, with its parts, what each
+  chapter was worth, subparts and their topics. In study mode, three marks on each question
+  (done, hard, later) and your progress per exam. On a phone, the list opens each exam as a
+  page of its own.
 
 - The mark's paper has rounded corners, so the tab's icon is no longer a hard square. The
   home-screen icons are drawn on the paper colour, so the phone rounds them without dark corners.

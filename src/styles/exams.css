@@ -1,0 +1,512 @@
+/* ============================================================
+   EXAMS: the paper and the list beside it. Rules: DESIGN.md, "Exams".
+   ============================================================ */
+
+.exams {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  align-items: start;
+  gap: 20px;
+}
+.exam-paper,
+.exams-aside {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+}
+
+/* ---------- The list ---------- */
+.exams-aside {
+  position: sticky;
+  top: 12px;
+  grid-column: 2;
+  grid-row: 1;
+  max-block-size: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: 14px 12px;
+}
+.exams-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--well);
+  color: var(--muted);
+}
+.exams-search input {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--dark);
+  outline: none;
+}
+.exams-search:focus-within {
+  border-color: var(--course);
+}
+.exam-filters {
+  margin-top: 10px;
+}
+.exam-filters summary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+.exam-filters summary::-webkit-details-marker {
+  display: none;
+}
+.exam-filters-count {
+  display: grid;
+  place-items: center;
+  min-inline-size: 18px;
+  block-size: 18px;
+  border-radius: 99px;
+  background: var(--course);
+  color: var(--card-bg);
+  font-size: 11px;
+}
+.exam-filters-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 4px 4px;
+}
+.exam-filter {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--subdued);
+}
+.exam-filter select {
+  min-inline-size: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-bg);
+  font: inherit;
+  font-size: 13px;
+  color: var(--dark);
+}
+.exam-filter-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+.exam-list section h3 {
+  margin: 16px 10px 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--subdued);
+}
+.exam-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.exam-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  inline-size: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.exam-item:hover {
+  background: var(--hover-bg);
+}
+.exam-item[aria-current='page'] {
+  background: color-mix(in oklab, var(--course) 10%, var(--card-bg));
+}
+.exam-item-main {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  min-inline-size: 0;
+}
+.exam-item-main b {
+  font-size: 14px;
+  color: var(--dark);
+}
+.exam-item-main small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.exam-item-done {
+  display: grid;
+  place-items: center;
+  min-inline-size: 22px;
+  block-size: 20px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--done-bg);
+  color: var(--done-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+.exam-item-chevron {
+  color: var(--muted);
+}
+
+/* ---------- The paper ---------- */
+.exam-paper {
+  grid-column: 1;
+  grid-row: 1;
+  min-inline-size: 0;
+  padding: 28px 32px;
+  scroll-margin-top: 12px;
+}
+.paper-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.paper-head h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--dark);
+}
+.paper-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--subdued);
+}
+.paper-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 700;
+  color: var(--done-text);
+}
+.paper-next {
+  flex: none;
+  color: var(--course);
+}
+:root[data-dark] .paper-next,
+:root[data-dark] .insight-base .text-button {
+  color: color-mix(in oklab, var(--course) 55%, #fff);
+}
+.paper-back {
+  margin-bottom: 10px;
+  padding-inline-start: 0;
+  color: var(--course);
+}
+.paper-chapters {
+  display: flex;
+  gap: 3px;
+  block-size: 6px;
+  margin-top: 18px;
+}
+.paper-chapters i {
+  flex-basis: 0;
+  border-radius: 99px;
+  background: var(--c);
+}
+.paper-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 14px 0 0;
+  padding: 9px 16px;
+  border-radius: var(--radius-control);
+  background: var(--well);
+  font-size: 13px;
+}
+.paper-progress b {
+  color: var(--dark);
+}
+.paper-progress-bar {
+  flex: 1;
+  min-inline-size: 80px;
+  block-size: 6px;
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--border) 70%, var(--card-bg));
+  overflow: hidden;
+}
+.paper-progress-bar i {
+  display: block;
+  block-size: 100%;
+  border-radius: 99px;
+  background: var(--done-text);
+}
+.paper-count::before {
+  content: '';
+  display: inline-block;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-inline-end: 5px;
+  border-radius: 99px;
+  background: currentColor;
+}
+.paper-count.is-hard {
+  color: var(--hard);
+}
+.paper-count.is-later {
+  color: var(--later);
+}
+.paper-section h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 26px 0 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.paper-section h3 b {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--dark);
+}
+.paper-questions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- A question ---------- */
+.paper-question {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--row-divider);
+}
+.paper-question:last-child {
+  border-bottom: 0;
+}
+.paper-number {
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.paper-question.is-done .paper-number {
+  border-radius: 99px;
+  background: var(--done-text);
+  color: var(--card-bg);
+}
+.paper-question.is-excluded .paper-body {
+  opacity: 0.55;
+}
+.paper-question.is-missing {
+  grid-template-columns: 30px 1fr;
+  color: var(--muted);
+}
+.paper-question.is-missing p {
+  margin: 0;
+  font-size: 13px;
+  font-style: italic;
+}
+.paper-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 2px 0 6px;
+}
+.paper-topic,
+.paper-type,
+.paper-subparts button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.paper-topic {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.paper-type {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.paper-topic:hover,
+.paper-type:hover,
+.paper-subparts button:hover {
+  text-decoration: underline;
+}
+.paper-excluded,
+.paper-label {
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.paper-excluded {
+  background: var(--well);
+  color: var(--muted);
+}
+.paper-label.is-hard {
+  background: var(--hard-bg);
+  color: var(--hard);
+}
+.paper-label.is-later {
+  background: color-mix(in oklab, var(--later) 16%, var(--card-bg));
+  color: var(--later);
+}
+.paper-text {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--text);
+}
+.paper-subparts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.paper-subparts li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--well);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.paper-subparts li > span {
+  flex: 1;
+}
+.paper-subparts b {
+  color: var(--muted);
+}
+.paper-subparts button {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dark);
+}
+.paper-side {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: 10px;
+}
+.paper-points {
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- Study marks ---------- */
+.study-buttons {
+  display: inline-flex;
+  gap: 4px;
+}
+.study-button {
+  display: grid;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 30px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--card-bg);
+  color: var(--muted);
+  cursor: pointer;
+}
+.study-button:hover {
+  border-color: var(--subdued);
+  color: var(--dark);
+}
+.study-button.is-done[aria-pressed='true'] {
+  border-color: var(--done-text);
+  background: var(--done-text);
+  color: var(--card-bg);
+}
+.study-button.is-hard[aria-pressed='true'] {
+  border-color: var(--hard);
+  background: var(--hard);
+  color: var(--card-bg);
+}
+.study-button.is-later[aria-pressed='true'] {
+  border-color: var(--later);
+  background: var(--later);
+  color: var(--card-bg);
+}
+
+/* ---------- Phone: the list is a page, an exam opens over it ---------- */
+@media (max-width: 600px) {
+  .exams {
+    grid-template-columns: 1fr;
+  }
+  .exams-aside,
+  .exam-paper {
+    position: static;
+    grid-column: 1;
+    max-block-size: none;
+    border-radius: 20px;
+  }
+  .exam-paper {
+    padding: 18px 16px;
+  }
+  .exam-item {
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--row-divider);
+    border-radius: 0;
+  }
+  .exam-item-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .exam-item-main b {
+    font-size: 15.5px;
+  }
+  .paper-head h2 {
+    font-size: 22px;
+  }
+  .paper-question {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 4px 10px;
+  }
+  .paper-side {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: space-between;
+  }
+  .paper-body {
+    grid-column: 1 / -1;
+  }
+}

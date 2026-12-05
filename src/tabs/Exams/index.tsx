@@ -1,0 +1,132 @@
+import { useMemo } from 'react';
+import type { StudyMarks } from '../../components/question/StudyButtons';
+import type { Chapter, Exam, QuestionType } from '../../courses/types';
+import { PHONE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
+import { STRINGS } from '../../strings';
+import { examProgress, groupExams } from '../../utils/examPaper';
+import { examYears, latestExamYear } from '../../utils/aggregate';
+import { filterAndSortExams } from '../../utils/filter';
+import { buildLecturersList } from '../../utils/lecturers';
+import ExamFilters, { type ExamFilterState } from './ExamFilters';
+import ExamList from './ExamList';
+import OpenExam from './OpenExam';
+import Icon from '../../components/ui/Icon';
+
+export interface ExamsProps extends ExamFilterState {
+  queryFilter: string;
+  setQueryFilter: (v: string) => void;
+  examCode: string;
+  openExam: (code: string, push: boolean) => void;
+  exams: readonly Exam[];
+  /** The latest year of the course, whatever the header's filters: "hide latest" hides it. */
+  globalLatestYear: number | null;
+  topicHe: Readonly<Record<string, string>>;
+  chapters: readonly Chapter[];
+  questionTypes: Readonly<Record<string, QuestionType>>;
+  isExcluded: (topic: string) => boolean;
+  goToTopic: (topic: string) => void;
+  goToType: (type: string) => void;
+  study: StudyMarks | null;
+}
+
+// The exams: a list on one side and the open exam as a paper on the other. On a phone the
+// list is a page of its own and an exam opens over it.
+export default function ExamsTab(props: ExamsProps) {
+  const { exams, examCode, openExam, study } = props;
+  const phone = useMediaQuery(PHONE_QUERY);
+  const sortBy = props.sortBy || 'date';
+  const sortDir = props.sortDir || 'desc';
+  const query = props.queryFilter.trim().toLowerCase();
+  const latestYear = props.globalLatestYear ?? latestExamYear(exams);
+
+  const listed = useMemo(
+    () =>
+      filterAndSortExams(exams, {
+        yearFilter: props.yearFilter,
+        moedFilter: props.moedFilter,
+        semesterFilter: props.semesterFilter,
+        lecturerFilter: props.lecturerFilter,
+        query,
+        hideLatest: props.hideLatest,
+        latestYear,
+        sortBy,
+        sortDir,
+      }),
+    [
+      exams,
+      props.yearFilter,
+      props.moedFilter,
+      props.semesterFilter,
+      props.lecturerFilter,
+      query,
+      props.hideLatest,
+      latestYear,
+      sortBy,
+      sortDir,
+    ],
+  );
+  const byYear = sortBy !== 'lecturer';
+  const groups = useMemo(() => groupExams(listed, byYear ? 'year' : 'lecturer'), [listed, byYear]);
+  const years = useMemo(() => examYears(exams), [exams]);
+  const lecturers = useMemo(() => buildLecturersList(exams), [exams]);
+
+  // A wide screen always shows an exam: the one asked for, else the first listed.
+  const asked = exams.find((e) => e.code === examCode) ?? null;
+  const open = asked ?? (phone ? null : (listed[0] ?? null));
+  const active = [
+    props.yearFilter,
+    props.moedFilter,
+    props.semesterFilter,
+    props.lecturerFilter,
+    props.hideLatest,
+  ].filter(Boolean).length;
+
+  const chapterColor = (key: string) =>
+    props.chapters.find((c) => c.key === key)?.color ?? 'var(--dark)';
+
+  if (phone && open)
+    return (
+      <div className="exams">
+        <OpenExam {...props} exam={open} listed={listed} chapterColor={chapterColor} phone />
+      </div>
+    );
+
+  return (
+    <div className="exams">
+      {open && (
+        <OpenExam
+          {...props}
+          exam={open}
+          listed={listed}
+          chapterColor={chapterColor}
+          phone={false}
+        />
+      )}
+      <nav className="exams-aside" aria-label={STRINGS.examsListLabel}>
+        <label className="exams-search">
+          <Icon name="search" size={16} />
+          <input
+            type="search"
+            value={props.queryFilter}
+            onChange={(e) => props.setQueryFilter(e.target.value)}
+            placeholder={STRINGS.examsSearch}
+            aria-label={STRINGS.examsSearch}
+          />
+        </label>
+        <ExamFilters {...props} years={years} lecturers={lecturers} active={active} />
+        {listed.length ? (
+          <ExamList
+            groups={groups}
+            current={open?.code ?? null}
+            onOpen={(code) => openExam(code, phone)}
+            progress={study && ((e) => examProgress(e, study.isDone, study.hasLabel))}
+            roomy={phone}
+            byYear={byYear}
+          />
+        ) : (
+          <p className="empty-state">{STRINGS.noData}</p>
+        )}
+      </nav>
+    </div>
+  );
+}

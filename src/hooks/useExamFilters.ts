@@ -16,6 +16,23 @@ export function useExamFilters(params: Params, setParams: SetParams) {
   const [sortBy, setSortBy] = useUrlParam(params, setParams, 'examSort');
   const [sortDir, setSortDir] = useUrlParam(params, setParams, 'examDir');
   const [hideLatest, setHideLatest] = useUrlParam(params, setParams, 'examHideLatest');
+  const examCode = params.get('exam') ?? '';
+
+  // Opening an exam on a phone is a new page, so the back button returns to the list; on a
+  // wide screen the list stays beside it and a choice only replaces the address.
+  const openExam = useCallback(
+    (code: string, push: boolean) =>
+      setParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (code) next.set('exam', code);
+          else next.delete('exam');
+          return next;
+        },
+        { replace: !push },
+      ),
+    [setParams],
+  );
 
   // Reset every filter key in a single history replace; sequential setters would
   // each read the same stale params snapshot and only the last would survive.
@@ -48,5 +65,7 @@ export function useExamFilters(params: Params, setParams: SetParams) {
     hideLatest: hideLatest === '1',
     setHideLatest: (on: boolean) => setHideLatest(on ? '1' : ''),
     clearAll,
+    examCode,
+    openExam,
   };
 }

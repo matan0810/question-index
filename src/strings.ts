@@ -62,6 +62,33 @@ export const STRINGS = {
   rareTitle: 'נדירים',
   rareSub: 'במבחן אחד או שניים',
 
+  examsSearch: 'חיפוש במבחנים',
+  examsFilters: 'סינון ומיון',
+  examsAllYears: 'כל השנים',
+  examsAllSessions: 'כל המועדים',
+  examsAllSemesters: 'כל הסמסטרים',
+  examsYear: 'שנה',
+  examsSession: 'מועד',
+  examsSemester: 'סמסטר',
+  examsSortBy: 'מיון',
+  examsOrder: 'סדר',
+  examsSortDate: 'לפי תאריך',
+  examsSortLecturer: 'לפי מרצה',
+  examsNewestFirst: 'מהחדש לישן',
+  examsOldestFirst: 'מהישן לחדש',
+  examsHideLatest: 'הסתרת השנה האחרונה, לתרגול עיוור',
+  examsClear: 'ניקוי',
+  examsListLabel: 'המבחנים',
+  examsBack: 'כל המבחנים',
+  examsNext: 'המבחן הבא',
+  examsVerified: 'נבדק מול המקור',
+  examsMissing: 'תוכן השאלה אבד ואינו זמין במקורות',
+  examsExcluded: 'לא בחומר',
+  studyDone: 'בוצע',
+  studyHard: 'קשה',
+  studyLater: 'להמשך',
+  studyMarks: 'סימוני לימוד',
+
   recurringTitle: 'שאלות שחוזרות',
   recurringPitfall: 'מלכודת',
   recurringShowFewer: 'הצג פחות',
@@ -89,6 +116,19 @@ export const coverageSub = (k10: number, k20: number | null) =>
 export const changesSub = (recent: number, earlier: number) =>
   `בכמה מ־${recent} המבחנים האחרונים הופיע הנושא, לעומת ${earlier} שלפניהם`;
 export const changesVersus = (earlier: number, of: number) => `לעומת ${earlier} מתוך ${of}`;
+export const examTitle = (year: number, session: string, semester: string) =>
+  [year, session, semester].filter(Boolean).join(' · ');
+export const hoursText = (hours: number) => (hours === 1 ? 'שעה' : `${hours} שעות`);
+export const pointsText = (points: number) => `${points} ${STRINGS.topPoints}`;
+export const sectionText = (choose: number | undefined, of: number, points: number | undefined) =>
+  [
+    choose && choose < of ? `ענו על ${choose} מתוך ${of}` : `${of} שאלות`,
+    points && pointsText(points),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+export const practisedText = (done: number, total: number) => `תרגלת ${done} מתוך ${total}`;
+export const examCountLine = (exams: number) => (exams === 1 ? 'מבחן אחד' : `${exams} מבחנים`);
 export const askSub = (label: string, recent: number, earlier: number) =>
   `${label}: ${recent}% מהשאלות לאחרונה, ${earlier}% קודם`;
 export const examsInView = (exams: number) => `${exams} מבחנים`;

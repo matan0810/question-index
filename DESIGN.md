@@ -65,8 +65,23 @@ since that year, for the 5 most frequent topics at first; the student adds or re
 
 ### Exams
 
-Every exam, newest first or by lecturer, filtered by year, session, semester, lecturer or text;
-6 cards at a time. The latest exam is marked, and can be hidden to practise on it blind.
+A list of the exams in view beside the open exam, shown as the paper it was. The list is
+grouped by year (by lecturer when sorted by lecturer), newest first, and searched by text; the
+other filters and the order fold under "סינון ומיון". On a wide screen an exam is always open:
+the one in the address (`exam=<code>`), else the first listed. On a phone the list is a page of
+its own, an exam opens over it, and the back button returns to the list.
+
+- The paper: the title (year, session, semester), the date, lecturers, duration and whether
+  it was checked against the source; a bar of what each chapter was worth (points, or the
+  count of questions in an exam without points); then its parts in order, each with "answer N
+  of M" and its points, and the questions that belong to no part last.
+- A question: its number in its chapter's colour, its topic and type (each opens the
+  questions of that topic or type), its family of recurring questions, its text and its
+  subparts; a subpart with a topic of its own shows it. A topic that left the syllabus is
+  dimmed and marked.
+- Study mode: three marks on each question, each on or off by itself (done, hard, later); the
+  paper shows how many are done, hard and for later, and the list shows done of total.
+- "Hide the latest year" hides that year's exams, to practise on them blind.
 
 ### Search
 
@@ -148,4 +163,5 @@ Hash addresses, so GitHub Pages serves every one of them.
 | `…&topic=&chapter=&type=&q=…` | Search filters                             |
 | `…&family=<id>`               | Search, one family of recurring questions  |
 | `…&examYear=&examMoed=…`      | Exams filters                              |
+| `…&exam=<code>`               | Exams, the open exam                       |
 | `…&activeLecturer=`           | The header's lecturer filter               |

@@ -18,7 +18,7 @@ const brand = await readJson('../../brand.json');
 
 const COURSES = ['infi2', 'algebra2', 'discrete'];
 // What every tab shows first: a card, or the note that there is nothing to show.
-const TAB_CONTENT = '.ui-card, .insight-card, .empty-state';
+const TAB_CONTENT = '.ui-card, .insight-card, .exams-aside, .empty-state';
 const TABS = [
   ['overview', 'סקירה'],
   ['exams', 'מבחנים'],
@@ -147,6 +147,25 @@ async function main() {
   await page.locator('.result-card').first().waitFor();
   step('insights: "change" leads to the filters, a top topic opens its questions');
 
+  await page.goto(`${url}#/course/discrete?tab=exams`);
+  const firstTitle = await page.locator('.exam-paper h2').innerText();
+  await page.getByRole('button', { name: 'המבחן הבא' }).click();
+  await page.waitForFunction(() => /[?&]exam=/.test(location.hash));
+  await page.waitForFunction(
+    (t) => document.querySelector('.exam-paper h2')?.textContent !== t,
+    firstTitle,
+    { timeout: 3000 },
+  );
+  assert.equal(
+    await page.locator('.exam-item[aria-current="page"]').count(),
+    1,
+    'the list marks it',
+  );
+  await page.locator('.exams-search input').fill('zzzz-no-such-exam');
+  await page.locator('.exams-aside .empty-state').waitFor();
+  await page.locator('.exams-search input').fill('');
+  step('exams: the paper opens, the next exam follows, the list marks it and searches');
+
   // The student's progress is the most valuable thing the site keeps: it must survive a reload.
   await page.goto(`${url}#/course/discrete?tab=search&topic=pigeonhole`);
   await page.locator('.result-card').first().waitFor();
@@ -164,11 +183,17 @@ async function main() {
     1,
     'the done filter shows the one question',
   );
+  // The same mark shows on the exam's paper, and the exam's marks count in the list.
+  await page.goto(`${url}#/course/discrete?tab=exams`);
+  const doneButton = page.locator('.exam-paper').getByRole('button', { name: 'בוצע' }).first();
+  await doneButton.click();
+  await page.locator('.exam-paper [aria-pressed="true"]').first().waitFor();
+  await page.locator('.exam-item[aria-current="page"] .exam-item-done').waitFor();
   await page.locator('.study-progress').getByRole('button', { name: 'איפוס' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'איפוס הכול' }).click();
-  await page.waitForFunction(() => !document.querySelector('.result-card'));
+  await page.waitForFunction(() => !document.querySelector('.exam-paper [aria-pressed="true"]'));
   step(
-    'progress: a marked question and study mode survive a reload, the filter finds it, reset clears it',
+    'progress: a marked question and study mode survive a reload, the filter finds it, the exams show it, reset clears it',
   );
 
   await page
@@ -220,9 +245,18 @@ async function main() {
     await phone.locator(TAB_CONTENT).first().waitFor();
     if (id !== 'heatmap') await noOverflow(phone, `phone ${label}`);
   }
+  await phone.goto(`${url}#/course/discrete?tab=exams`);
+  await phone.locator('.exam-item').first().click();
+  await phone.locator('.exam-paper').waitFor();
+  await noOverflow(phone, 'phone exam paper');
+  await phone.goBack();
+  await phone.locator('.exam-item').first().waitFor();
+  assert.equal(await phone.locator('.exam-paper').count(), 0, 'back returns to the list');
   const tabsTop = await phone.getByRole('tablist').evaluate((el) => el.getBoundingClientRect().top);
   assert.ok(tabsTop < 600, `the tabs start at ${tabsTop}px: they should be on the first screen`);
-  step('phone: the home page and every tab fit the width, the tabs are on the first screen');
+  step(
+    'phone: the home page and every tab fit the width, the tabs are on the first screen, an exam opens over the list',
+  );
   await context.close();
 
   await browser.close();

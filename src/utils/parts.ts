@@ -9,7 +9,7 @@
 // "חובה" are kept as-is.
 import type { Exam } from '../courses/types';
 
-const normalizeExamPart = (raw: string): string => {
+export const normalizeExamPart = (raw: string): string => {
   const name = raw.trim();
   if (!/^(חלק|פרק)/.test(name)) return name;
   const token = name
