@@ -42,7 +42,8 @@ address with the site, the site opens the course itself.
 chips) are tokens too (`--danger`, `--info`, `--chip-*`), so they follow the theme. A choice
 from a list is the site's own menu (`SelectMenu`), never the browser's: it opens on the value
 held, arrows move along it, Enter or a tap chooses, Escape or a tap elsewhere closes. A list's
-order is three short segments (new, old, lecturer), one tap each. Anything a
+order is a button that says what it is and what is in force ("מיון: מהחדש לישן"), opening
+the same menu. Anything a
 user can press is a real `<button>` or `<a>`: it is reached with the keyboard and announced by
 screen readers.
 

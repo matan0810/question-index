@@ -92,6 +92,13 @@
   font-size: 12px;
   color: var(--subdued);
 }
+/* The list is narrow: the arrows say "order", and the word stays for screen readers. */
+.exams-order .sort-button-label {
+  display: none;
+}
+.exams-order > span {
+  white-space: nowrap;
+}
 .exam-filter .select-menu {
   display: flex;
 }

@@ -16,7 +16,8 @@ interface Props {
   choose: (value: string) => void;
   /** The button's look: a chip in the header, a field in a panel. */
   className: string;
-  icon?: ReactNode;
+  /** Shown before the value: an icon, and a word naming the choice. */
+  prefix?: ReactNode;
   /** "end" opens toward the screen's middle from a button at the row's end; "stretch" is as
    * wide as its button. */
   align: 'end' | 'stretch';
@@ -64,7 +65,7 @@ export default function SelectMenu(props: Props) {
         aria-label={`${label}: ${current?.label ?? ''}`}
         onClick={() => setOpen(!open)}
       >
-        {props.icon}
+        {props.prefix}
         <b>{current?.label}</b>
         <Icon name="chevronDown" size={13} className="select-menu-caret" />
       </button>

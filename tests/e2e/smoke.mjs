@@ -309,15 +309,12 @@ async function main() {
 
   // The exams' order is one control apart from the filters, and sets both keys at once.
   await page.goto(`${url}#/course/discrete?tab=exams`);
-  await page.locator('.exams-order .sort-segments button').nth(1).click();
+  await page.locator('.exams-order .sort-button').click();
+  await page.locator('.select-menu-list li').nth(1).click();
   await page.waitForFunction(
     () => /examSort=date/.test(location.hash) && /examDir=asc/.test(location.hash),
   );
-  assert.equal(
-    await page.locator('.exams-order .sort-segments [aria-pressed="true"]').count(),
-    1,
-    'one order is chosen',
-  );
+  await page.locator('.exams-order .sort-button', { hasText: 'מהישן' }).waitFor({ timeout: 3000 });
   step('exams: the order is its own control and changes in one step');
 
   // The lecturer: the site's own menu, worked by keyboard. It opens on the choice it holds.

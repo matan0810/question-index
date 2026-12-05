@@ -53,6 +53,8 @@
   color: var(--dark);
   outline: none;
 }
+/* The order: "מיון:" and the order in force, a button that opens the site's menu. */
+.sort-button,
 .search-filters-button {
   display: inline-flex;
   align-items: center;
@@ -66,36 +68,23 @@
   font-weight: 700;
   color: var(--text);
 }
-/* The order: three short segments in a well, the chosen one raised. */
-.sort-segments {
-  display: inline-flex;
-  flex: none;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 99px;
-  background: var(--well);
-}
-.sort-segments button {
-  padding: 5px 12px;
-  border: 0;
-  border-radius: 99px;
-  background: none;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--subdued);
+.sort-button {
+  white-space: nowrap;
+  block-size: 100%;
+  min-block-size: 34px;
   cursor: pointer;
-  transition:
-    background-color 0.15s,
-    color 0.15s;
 }
-.sort-segments button:hover {
+.sort-button b {
+  font-weight: 800;
   color: var(--dark);
 }
-.sort-segments button[aria-pressed='true'] {
-  background: var(--card-bg);
-  color: var(--dark);
-  box-shadow: 0 1px 3px #0002;
+.sort-button-label {
+  color: var(--subdued);
+  font-weight: 600;
+}
+.sort-button:hover,
+.sort-button[aria-expanded='true'] {
+  border-color: color-mix(in srgb, var(--course) 45%, var(--border));
 }
 .search-filters-button {
   cursor: pointer;
@@ -438,6 +427,17 @@
   .search-field {
     flex-basis: 100%;
   }
+  /* On a phone the order takes half the row: its menu is as wide as it, inside the screen. */
+  .search-bar-row > .select-menu .select-menu-list {
+    inset-inline: 0;
+    min-inline-size: 0;
+  }
+  .search-bar-row > .select-menu .sort-button {
+    flex: 1;
+    justify-content: center;
+    padding-block: 9px;
+  }
+  .search-bar-row > .select-menu,
   .search-filters-button {
     flex: 1;
     justify-content: center;

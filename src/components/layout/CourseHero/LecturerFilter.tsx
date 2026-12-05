@@ -20,7 +20,7 @@ export default function LecturerFilter({ lecturers, value, setValue }: Props) {
       ]}
       choose={setValue}
       className={value ? 'filter-chip is-active' : 'filter-chip'}
-      icon={<Icon name="user" size={15} />}
+      prefix={<Icon name="user" size={15} />}
       align="end"
     />
   );

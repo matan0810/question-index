@@ -1,40 +1,41 @@
 import { STRINGS } from '../../strings';
+import Icon from './Icon';
+import SelectMenu from './SelectMenu';
 
 interface Props {
   by: string;
   dir: string;
   /** Both change in one step, so neither is lost (one address update). */
   setSort: (by: string, dir: string) => void;
-  /** "Newest first" and "oldest first" in full, in the words of what is listed. */
+  /** "Newest first" and "oldest first", in the words of what is listed. */
   newest: string;
   oldest: string;
 }
 
-// The order of a list, apart from its filters: three short segments, one tap each.
+// The order of a list, apart from its filters: "מיון:" and the order in force, opening the
+// site's menu of the three.
 export default function SortSelect({ by, dir, setSort, newest, oldest }: Props) {
-  const current = by === 'lecturer' ? 'lecturer:asc' : `date:${dir || 'desc'}`;
-  const sorts = [
-    { value: 'date:desc', short: STRINGS.sortNew, full: newest },
-    { value: 'date:asc', short: STRINGS.sortOld, full: oldest },
-    { value: 'lecturer:asc', short: STRINGS.sortLecturer, full: STRINGS.questionsByLecturer },
-  ];
   return (
-    <div className="sort-segments" role="group" aria-label={STRINGS.questionsSort}>
-      {sorts.map((s) => (
-        <button
-          key={s.value}
-          type="button"
-          aria-pressed={s.value === current}
-          aria-label={s.full}
-          title={s.full}
-          onClick={() => {
-            const [nextBy = 'date', nextDir = 'desc'] = s.value.split(':');
-            setSort(nextBy, nextDir);
-          }}
-        >
-          {s.short}
-        </button>
-      ))}
-    </div>
+    <SelectMenu
+      label={STRINGS.questionsSort}
+      value={by === 'lecturer' ? 'lecturer:asc' : `date:${dir || 'desc'}`}
+      options={[
+        { value: 'date:desc', label: newest },
+        { value: 'date:asc', label: oldest },
+        { value: 'lecturer:asc', label: STRINGS.questionsByLecturer },
+      ]}
+      choose={(value) => {
+        const [nextBy = 'date', nextDir = 'desc'] = value.split(':');
+        setSort(nextBy, nextDir);
+      }}
+      className="sort-button"
+      prefix={
+        <>
+          <Icon name="sort" size={15} />
+          <span className="sort-button-label">{STRINGS.questionsSort}:</span>
+        </>
+      }
+      align="end"
+    />
   );
 }
