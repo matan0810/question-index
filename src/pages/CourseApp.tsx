@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, type CSSProperties } from 'react';
 import { useSearchParams } from 'react-router';
 import CourseHero from '../components/layout/CourseHero';
-import ExamFormat from '../components/cards/ExamFormat';
 import Footer from '../components/layout/Footer';
 import ScrollProgress from '../components/layout/ScrollProgress';
 import TabBar from '../components/layout/TabBar';
@@ -26,7 +25,7 @@ import CourseTabs from './CourseTabs';
 // A course's page: the header, its filters and the tab that is open. The state lives here;
 // the tabs only show it.
 export default function CourseApp({ course }: { course: CourseData }) {
-  const { COURSE, CHAPTERS, EXAMS, isExcluded } = course;
+  const { COURSE, EXAMS, isExcluded } = course;
   const id = COURSE.number;
   const progress = useProgress(id);
   const labels = useLabels(id);
@@ -42,7 +41,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
   useRememberCourse(course.id);
 
   useEffect(() => {
-    document.title = courseTitle(COURSE.name, COURSE.number);
+    document.title = courseTitle(COURSE.name);
   }, [COURSE]);
 
   const { isDone, toggleDone } = progress;
@@ -86,7 +85,6 @@ export default function CourseApp({ course }: { course: CourseData }) {
           }
           start={{ topics: guide.start, open: navigation.goToTopic }}
         />
-        <ExamFormat chapters={CHAPTERS} format={derivedExamFormat} />
         <TabBar tab={navigation.activeTab} setTab={navigation.setActiveTab} />
         <CourseTabs
           course={course}
@@ -97,6 +95,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
           searchFilters={searchFilters}
           activeLecturer={global.activeLecturer}
           globalLatestYear={globalLatestYear}
+          examFormat={derivedExamFormat}
           study={study}
           marked={marked}
         />

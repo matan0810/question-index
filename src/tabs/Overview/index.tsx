@@ -1,9 +1,10 @@
 import { useMemo } from 'react';
-import type { Chapter, Exam, QuestionType } from '../../courses/types';
+import type { Chapter, Exam, ExamFormat, QuestionType } from '../../courses/types';
 import { STRINGS } from '../../strings';
 import { topicChapters } from '../../utils/insights';
 import { chapterShares, topicRanking, typeRanking } from '../../utils/overview';
 import ChapterCard from './ChapterCard';
+import ExamFormatCard from './ExamFormatCard';
 import TopicRanking from './TopicRanking';
 import TypeCard from './TypeCard';
 
@@ -16,6 +17,8 @@ export interface OverviewProps {
   goToTopic: (topic: string) => void;
   goToChapter: (chapter: string) => void;
   goToType: (type: string) => void;
+  /** The latest exam's shape, shown on top. */
+  format: ExamFormat;
 }
 
 // What the course asks most: its topics ranked, and the split by chapter and by question type.
@@ -29,23 +32,26 @@ export default function Overview(props: OverviewProps) {
 
   const colorOf = (topic: string) => chapters.find((c) => c.key === chapterOf.get(topic))?.color;
   return (
-    <div className="overview">
-      <TopicRanking
-        topics={topics.filter((t) => !isExcluded(t.key))}
-        excluded={topics.filter((t) => isExcluded(t.key))}
-        examCount={exams.length}
-        name={(t) => props.topicHe[t] ?? t}
-        colorOf={colorOf}
-        open={props.goToTopic}
-      />
-      <div className="overview-side">
-        <ChapterCard shares={shares} open={props.goToChapter} />
-        <TypeCard
-          types={types}
-          name={(t) => props.questionTypes[t]?.label ?? t}
-          open={props.goToType}
+    <>
+      <ExamFormatCard chapters={chapters} format={props.format} />
+      <div className="overview">
+        <TopicRanking
+          topics={topics.filter((t) => !isExcluded(t.key))}
+          excluded={topics.filter((t) => isExcluded(t.key))}
+          examCount={exams.length}
+          name={(t) => props.topicHe[t] ?? t}
+          colorOf={colorOf}
+          open={props.goToTopic}
         />
+        <div className="overview-side">
+          <ChapterCard shares={shares} open={props.goToChapter} />
+          <TypeCard
+            types={types}
+            name={(t) => props.questionTypes[t]?.label ?? t}
+            open={props.goToType}
+          />
+        </div>
       </div>
-    </div>
+    </>
   );
 }

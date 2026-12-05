@@ -233,6 +233,50 @@ async function main() {
   await page.waitForFunction(() => /[?&]chapter=/.test(location.hash));
   step('filters: a choice keeps every value in place; a chapter is picked from its first box');
 
+  // The year range: a grid opens from the chip; two picks make a range; Escape closes it.
+  await page.goto(`${url}#/course/discrete`);
+  await page.locator('.format-card .format-row').first().waitFor();
+  const yearButton = page.locator('.year-filter-button');
+  await yearButton.click();
+  const cells = page.locator('.year-cell');
+  const cellYears = (await cells.allInnerTexts()).map(Number);
+  assert.equal(new Set(cellYears).size, cellYears.length, 'each year once in the grid');
+  await cells.nth(1).click();
+  await cells.nth(2).click();
+  await page.locator('.year-panel').waitFor({ state: 'detached' });
+  assert.equal(
+    (await yearButton.locator('b').innerText()).replace(/\s/g, ''),
+    `${cellYears[1]}–${cellYears[2]}`,
+    'two picks make the range',
+  );
+  await yearButton.click();
+  await page.keyboard.press('Escape');
+  await page.locator('.year-panel').waitFor({ state: 'detached' });
+  await page.getByRole('button', { name: 'הסרת סינון השנים' }).click();
+  step('header: the exam format card, the year grid picks a range and closes on Escape');
+
+  // Another course opens on the same tab; the menu closes on a tap outside it.
+  await page.goto(`${url}#/course/discrete?tab=heatmap`);
+  await page.locator('table.heat').waitFor();
+  const switcher = page.locator('.course-switcher-button');
+  await switcher.click();
+  await page.locator('.course-switcher-menu').waitFor();
+  await page.mouse.click(5, 400);
+  await page.locator('.course-switcher-menu').waitFor({ state: 'detached' });
+  await switcher.click();
+  await page.locator('.course-switcher-menu a', { hasText: 'אלגברה' }).click();
+  await page.waitForFunction(() => /course\/algebra2\?tab=heatmap/.test(location.hash));
+  await page.locator('table.heat').waitFor();
+  step('course switcher: closes on a tap outside, another course opens on the same tab');
+
+  // The exams' order is one control apart from the filters, and sets both keys at once.
+  await page.goto(`${url}#/course/discrete?tab=exams`);
+  await page.locator('.exams-order select').selectOption('date:asc');
+  await page.waitForFunction(
+    () => /examSort=date/.test(location.hash) && /examDir=asc/.test(location.hash),
+  );
+  step('exams: the order is its own control and changes in one step');
+
   // The student's progress is the most valuable thing the site keeps: it must survive a reload.
   await page.goto(`${url}#/course/discrete?tab=search&topic=pigeonhole`);
   await page.locator('.question-row').first().waitFor();

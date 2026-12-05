@@ -43,9 +43,7 @@ chips) are tokens too (`--danger`, `--info`, `--chip-*`), so they follow the the
 user can press is a real `<button>` or `<a>`: it is reached with the keyboard and announced by
 screen readers.
 
-**On a phone** the header is compact and the exam-format banner starts folded to one line
-(open it with a tap), so the tabs are on the first screen, not below it. On a wide screen the
-banner starts open.
+**On a phone** the header is compact, so the tabs are on the first screen, not below it.
 
 ## 3. Behaviour
 
@@ -58,10 +56,20 @@ tint of the colour turns muddy, so the cards stay plain, with a stripe of the co
 
 ### Header (every tab)
 
-The course, the format of its latest exam (chapters, points, rules), and two global filters
-that narrow every tab at once: a year range and a lecturer. The year range is saved per course
-on the device; on a first visit it starts 10 years back (`DEFAULT_LOOKBACK`), since older
-exams follow older syllabi. The lecturer is in the address.
+The course and two global filters that narrow every tab at once: a year range and a lecturer.
+The year range is saved per course on the device; on a first visit it starts 10 years back
+(`DEFAULT_LOOKBACK`), since older exams follow older syllabi. The lecturer is in the address.
+
+- **The year range** is one chip that reads as the range and opens a grid of the course's years
+  with exams, each once: a first pick starts a range open to the latest year ("from 2016 on",
+  the common case), a second ends it on either side; "5 / 10 latest" (offered when the course
+  has more years) and "all" are one tap (`src/utils/yearRange.ts`).
+- **The course switcher** lists every course, the open one checked, and the home page as a
+  quieter link under them. Another course opens on the tab open now; filters and the open exam
+  stay behind, since they belong to the course they were chosen in (`courseAddress`).
+- Menus and pickers that open from a button close on a tap outside them and on Escape
+  (`usePopover`).
+- The tab's title is the course's name, then the site's: a tab shows only its start.
 
 Under the filters, the student's way in (`src/utils/studyGuide.ts`). Before any mark: "where to
 start", the course's 3 most asked topics, by the rule of Insights' top topics; a topic, not an
@@ -75,6 +83,10 @@ Cards whose reading is not obvious (topic ranking, heat map, and the Insights ca
 small "i" that opens one line on how to read them, in the card, and folds it away again.
 
 ### Overview
+
+On top, "what the exam looks like", from the course's latest exam: each chapter as a row in its
+colour with its points, what it asks and its warning, then the rules (time, material, points).
+It is read once before studying, so it sits here rather than on every tab.
 
 Topics ranked by questions (ties by exams), each with its place, the chapter's colour, in how
 many of the exams in view it appears and a bar; 14 shown, the rest behind "more", and those out
@@ -98,7 +110,8 @@ same count the Questions tab shows for that topic and year (`src/utils/heatmap.t
   opens it into one column per exam and closes it again.
 - **Shades.** Four steps of the course colour up to the largest cell, counted separately for
   chapters' rows and topics' rows; the numbers are in the cells, so the legend is "less → more".
-- **A cell** with questions opens them in the Questions tab: the topic (or chapter) and the
+- **A cell** with questions opens them in the Questions tab; under the pointer it lifts with a
+  ring of the text colour around a gap of the page colour, which shows on the darkest cell: the topic (or chapter) and the
   year, or the exam's year, session and semester.
 - **Trends.** A small "עולה" or "יורד" by a topic that rose or fell, by the Insights rule
   below; hovering it gives the numbers. No chart: the trends belong to Insights.
@@ -111,13 +124,15 @@ same count the Questions tab shows for that topic and year (`src/utils/heatmap.t
 
 A list of the exams in view beside the open exam, shown as the paper it was. The list is
 grouped by year (by lecturer when sorted by lecturer), newest first, and searched by text; the
-other filters and the order fold under "סינון ומיון". On a wide screen an exam is always open:
+other filters fold under "סינון", and the order is one control of its own above the list, with
+how many exams it holds (the same control as the Questions tab's). On a wide screen an exam is always open:
 the one in the address (`exam=<code>`), else the first listed. On a phone the list is a page of
 its own, an exam opens over it, and the back button returns to the list.
 
 - The paper: the title (year, session, semester), the date, lecturers, duration and whether
-  it was checked against the source; a bar of what each chapter was worth (points, or the
-  count of questions in an exam without points); then its parts in order, each with "answer N
+  it was checked against the source (no lecturer when the source names none); a chip per
+  chapter with what it was worth (points, or the count of questions in an exam without points);
+  once a question is marked, a dot per question (solved, hard, later) and the counts; then its parts in order, each with "answer N
   of M" and its points, and the questions that belong to no part last.
 - A question: its number in its chapter's colour, its topic and type (each opens the
   questions of that topic or type), its family of recurring questions, its text and its
@@ -137,7 +152,9 @@ type, year, session, semester, lecturer, and, once anything is marked, the stude
 the values are alternatives; across facets all must hold. Each value shows how many questions
 choosing it would show, given every other filter. Values keep their place and their order (the
 course's, most asked first) whatever is chosen, so a click never moves what is under the
-pointer; one that would show none is dimmed and cannot be picked, unless it is chosen. A facet's values sit in the address comma-separated (`topic=trees,graphs`);
+pointer; one that would show none is dimmed and cannot be picked, unless it is chosen. Long
+lists start short (5 topics a chapter, 9 years, 6 lecturers; a chosen one further down shows
+too) and open with "עוד N", which then reads "הצגת פחות" and folds them back. A facet's values sit in the address comma-separated (`topic=trees,graphs`);
 unknown values are ignored.
 
 - Years and lecturer appear twice, on purpose. The header's range is the standing choice,

@@ -22,16 +22,16 @@ export const STRINGS = {
   statTopics: 'נושאים',
   filtersLabel: 'סינון לכל הטאבים',
   yearsLabel: 'שנים',
-  yearFrom: 'משנה',
-  yearTo: 'עד שנה',
   clearYears: 'הסרת סינון השנים',
+  yearsHint: 'בוחרים שנה ראשונה, ואם רוצים גם אחרונה',
+  yearsEvery: 'הכול',
   allLecturers: 'כל המרצים',
   lecturerLabel: 'מרצה',
   progressReset: 'איפוס',
   progressResetTitle: 'איפוס כל הסימונים',
   progressResetBody: 'כל הסימונים יוסרו: פתרתי, קשה ולהמשך. השאלות עצמן לא ישתנו. אי אפשר לבטל.',
   progressResetConfirm: 'איפוס הכול',
-  formatTitle: 'מבנה המבחן האחרון',
+  formatTitle: 'איך נראה המבחן',
   formatChapter: 'פרק',
   formatPoints: 'נק׳',
   tabsLabel: 'טאבים של הקורס',
@@ -70,6 +70,7 @@ export const STRINGS = {
   heatTotal: 'סה״כ',
   heatWholeChapter: 'כל הפרק',
   heatLess: 'פחות',
+  showLess: 'הצגת פחות',
   heatMore: 'יותר',
   heatUp: 'עולה',
   heatDown: 'יורד',
@@ -112,17 +113,13 @@ export const STRINGS = {
   rareSub: 'במבחן אחד או שניים',
 
   examsSearch: 'חיפוש במבחנים',
-  examsFilters: 'סינון ומיון',
+  examsFilters: 'סינון',
   examsAllYears: 'כל השנים',
   examsAllSessions: 'כל המועדים',
   examsAllSemesters: 'כל הסמסטרים',
   examsYear: 'שנה',
   examsSession: 'מועד',
   examsSemester: 'סמסטר',
-  examsSortBy: 'מיון',
-  examsOrder: 'סדר',
-  examsSortDate: 'לפי תאריך',
-  examsSortLecturer: 'לפי מרצה',
   examsNewestFirst: 'מהחדש לישן',
   examsOldestFirst: 'מהישן לחדש',
   examsHideLatest: 'הסתרת השנה האחרונה, לתרגול עיוור',
@@ -200,6 +197,10 @@ export const sectionText = (choose: number | undefined, of: number, points: numb
   ]
     .filter(Boolean)
     .join(' · ');
+/** A chapter's share of an exam, as its chip in the paper's head says it. */
+export const chapterShare = (chapter: string, weight: number, byPoints: boolean) =>
+  `פרק ${chapter}׳ · ${byPoints ? pointsText(weight) : questionCount(weight)}`;
+export const formatSource = (exam: string) => `לפי המבחן האחרון · ${exam}`;
 export const practisedText = (done: number, total: number) => `תרגלת ${done} מתוך ${total}`;
 export const examCountLine = (exams: number) => (exams === 1 ? 'מבחן אחד' : `${exams} מבחנים`);
 export const questionCount = (n: number) => (n === 1 ? 'שאלה אחת' : `${n} שאלות`);
@@ -213,9 +214,11 @@ export const heatCellTitle = (name: string, when: string, n: number) =>
   `${name} · ${when} · ${questionCount(n)}`;
 export const examsOf = (n: number, of: number) => `${n}/${of} מבחנים`;
 export const percent = (share: number) => `${Math.round(share * 100)}%`;
-export const courseTitle = (name: string, number: string) =>
-  `${STRINGS.brandName} - ${name} · ${number}`;
+/** A course's tab title: its name first, since a tab shows only its start. */
+export const courseTitle = (name: string) => `${name} · ${STRINGS.brandName}`;
+export const lastYearsText = (n: number) => `${n} אחרונות`;
 export const moreTopics = (n: number) => `עוד ${n} נושאים`;
+export const moreValues = (n: number) => `עוד ${n}`;
 export const showQuestions = (n: number) => `הצגת ${questionCount(n)}`;
 export const showMore = (n: number) => `הצגת עוד ${n}`;
 export const questionNumber = (n: number | string) => `שאלה ${n}`;

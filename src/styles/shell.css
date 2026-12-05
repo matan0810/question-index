@@ -57,38 +57,53 @@
 .course-switcher {
   position: relative;
 }
-.course-switcher summary {
+.course-switcher-button {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  list-style: none;
-  cursor: pointer;
   padding: 8px 14px;
+  border: 1px solid transparent;
   border-radius: var(--radius-control);
   background: color-mix(in srgb, var(--course) 12%, var(--card-bg));
-  color: var(--dark);
-  font-weight: 800;
+  font: inherit;
   font-size: 15px;
+  font-weight: 800;
   white-space: nowrap;
+  color: var(--dark);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
 }
-.course-switcher summary::-webkit-details-marker {
-  display: none;
+.course-switcher-button:hover,
+.course-switcher-button[aria-expanded='true'] {
+  border-color: color-mix(in srgb, var(--course) 40%, transparent);
+  background: color-mix(in srgb, var(--course) 20%, var(--card-bg));
 }
-.course-switcher ul {
+.course-switcher-caret {
+  transition: transform 0.15s;
+}
+.course-switcher-button[aria-expanded='true'] .course-switcher-caret {
+  transform: rotate(180deg);
+}
+.course-switcher-menu {
   position: absolute;
   z-index: 20;
   inset-inline-start: 0;
   top: calc(100% + 6px);
-  min-width: 230px;
-  margin: 0;
+  min-inline-size: 250px;
   padding: 6px;
-  list-style: none;
-  background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 18px;
+  background: var(--card-bg);
   box-shadow: 0 14px 30px -14px #0004;
 }
-.course-switcher a {
+.course-switcher-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.course-switcher-menu ul a {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -98,13 +113,35 @@
   text-decoration: none;
   font-weight: 600;
 }
-.course-switcher a:hover {
+.course-switcher-menu ul a span {
+  flex: 1;
+}
+.course-switcher-menu ul a:hover {
   background: var(--hover-bg);
 }
-.course-switcher a i {
-  width: 10px;
-  height: 10px;
+.course-switcher-menu ul a[aria-current='page'] {
+  font-weight: 800;
+}
+.course-switcher-menu ul a i {
+  flex: none;
+  inline-size: 10px;
+  block-size: 10px;
   border-radius: 3px;
+}
+.course-switcher-home {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding: 10px 12px 6px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--subdued);
+  text-decoration: none;
+}
+.course-switcher-home:hover {
+  color: var(--dark);
 }
 
 .top-bar-tools {
@@ -112,7 +149,6 @@
   align-items: center;
   gap: 6px;
   padding: 5px;
-  padding-inline-start: 16px;
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 99px;
@@ -141,27 +177,24 @@
 }
 
 /* ---------- Course hero ---------- */
+/* The circle in the corner is part of the background, not an element, so the header need not
+   clip what opens from it (the year grid). The page is right to left: its end is the left. */
 .course-hero {
   position: relative;
-  overflow: hidden;
   padding: 30px 38px 24px;
   border-radius: 32px;
   border: 1px solid color-mix(in srgb, var(--course) 18%, var(--border));
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--course) 14%, var(--card-bg)),
-    color-mix(in srgb, var(--course) 5%, var(--card-bg))
-  );
-}
-.course-hero::before {
-  content: '';
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--course) 7%, transparent);
-  inset-inline-end: -80px;
-  top: -140px;
+  background:
+    radial-gradient(
+      circle at 70px 10px,
+      color-mix(in srgb, var(--course) 7%, transparent) 150px,
+      transparent 151px
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--course) 14%, var(--card-bg)),
+      color-mix(in srgb, var(--course) 5%, var(--card-bg))
+    );
 }
 .course-hero-row {
   position: relative;
@@ -269,10 +302,87 @@
   margin-inline-start: -4px;
   pointer-events: none;
 }
-.year-range {
+.year-filter {
+  position: relative;
+}
+.year-filter-button {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.year-filter-button b {
+  color: var(--dark);
+}
+.year-panel {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-start: 0;
+  inline-size: min(300px, calc(100vw - 40px));
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card-bg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+}
+.year-panel p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--subdued);
+}
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.year-cell {
+  padding: 8px 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--well);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+  cursor: pointer;
+}
+.year-cell.is-in {
+  background: color-mix(in oklab, var(--course) 18%, var(--card-bg));
+}
+.year-cell.is-end {
+  background: var(--course);
+  color: var(--card-bg);
+}
+.year-cell:hover {
+  outline: 2px solid var(--course);
+  outline-offset: -2px;
+}
+.year-presets {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+.year-presets button {
+  flex: 1;
+  padding: 7px 0;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+.year-presets button[aria-pressed='true'] {
+  border-color: var(--course);
+  color: var(--course);
 }
 .filter-chip-clear {
   display: grid;
@@ -362,131 +472,6 @@
   color: var(--c);
 }
 
-/* ---------- Exam format ---------- */
-.exam-format {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 22px;
-  margin-top: 14px;
-  padding: 16px 22px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-}
-.exam-format-head,
-.exam-format summary {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.exam-format-icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  background: var(--hard-bg);
-  color: var(--accent);
-  flex: none;
-}
-:root[data-dark] .exam-format-icon {
-  color: var(--hard);
-}
-.exam-format-title {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.exam-format-title b {
-  font-size: 15px;
-  color: var(--dark);
-}
-.exam-format-title span {
-  font-size: 12px;
-  color: var(--subdued);
-}
-.format-points {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.format-points-bar {
-  display: flex;
-  gap: 3px;
-  height: 12px;
-  border-radius: 99px;
-  overflow: hidden;
-}
-:root[data-dark] .format-points-bar i {
-  filter: brightness(1.35) saturate(0.8);
-}
-.format-points-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 12.5px;
-  color: var(--text);
-}
-.format-points-legend li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.format-points-legend li::before {
-  content: '';
-  width: 9px;
-  height: 9px;
-  border-radius: 3px;
-  background: var(--c);
-}
-.format-points-legend b {
-  color: var(--dark);
-}
-.exam-format-rules {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.exam-format-rules li {
-  padding: 6px 11px;
-  border-radius: 12px;
-  background: var(--well);
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text);
-}
-.exam-format.is-folded {
-  display: block;
-}
-.exam-format.is-folded summary {
-  list-style: none;
-  cursor: pointer;
-}
-.exam-format.is-folded summary::-webkit-details-marker {
-  display: none;
-}
-.exam-format-caret {
-  margin-inline-start: auto;
-  color: var(--subdued);
-  transition: transform 0.15s;
-}
-.exam-format[open] .exam-format-caret {
-  transform: rotate(180deg);
-}
-.exam-format-body {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 14px;
-}
-
 /* ---------- Tabs ---------- */
 .tab-bar {
   display: flex;
@@ -549,9 +534,6 @@
   .course-switcher-book {
     display: none;
   }
-  .top-bar-tools {
-    padding-inline-start: 12px;
-  }
   .course-hero {
     padding: 20px 18px;
     border-radius: 24px;
@@ -590,14 +572,6 @@
   }
   .study-progress > span:first-child {
     order: -2;
-  }
-  .exam-format {
-    padding: 14px 16px;
-  }
-  .exam-format-title span {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
   .tab-bar {
     margin-top: 16px;

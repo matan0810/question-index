@@ -1,5 +1,5 @@
 import type { StudyMarks } from '../components/question/StudyMenu';
-import type { CourseData, Exam } from '../courses/types';
+import type { CourseData, Exam, ExamFormat } from '../courses/types';
 import type { useExamFilters } from '../hooks/useExamFilters';
 import type { SearchFilterState } from '../hooks/useSearchFilters';
 import type { useTabNavigation } from '../hooks/useTabNavigation';
@@ -19,6 +19,8 @@ interface Props {
   searchFilters: SearchFilterState;
   activeLecturer: string;
   globalLatestYear: number | null;
+  /** The latest exam's shape, for Overview. */
+  examFormat: ExamFormat;
   study: StudyMarks;
   /** The student has marked a question of the course. */
   marked: boolean;
@@ -84,6 +86,7 @@ export default function CourseTabs(props: Props) {
       return (
         <Overview
           {...data}
+          format={state.examFormat}
           goToTopic={goToTopic}
           goToChapter={navigation.goToChapter}
           goToType={goToType}

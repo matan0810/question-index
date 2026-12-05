@@ -187,9 +187,21 @@
 button.heat-cell {
   cursor: pointer;
 }
-button.heat-cell:hover {
-  outline: 2px solid var(--dark);
-  outline-offset: -2px;
+/* A gap of the page colour inside a ring of the text colour: it shows on the darkest cell too. */
+button.heat-cell {
+  transition:
+    box-shadow 0.12s,
+    transform 0.12s;
+}
+button.heat-cell:hover,
+button.heat-cell:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--card-bg),
+    0 0 0 4px var(--dark);
+  transform: scale(1.06);
+  position: relative;
+  z-index: 1;
 }
 .heat-chapter .heat-cell {
   block-size: 46px;

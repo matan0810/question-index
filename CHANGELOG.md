@@ -11,6 +11,17 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
+- "What the exam looks like" is a card at the top of Overview, each chapter with its points,
+  what it asks and its warning, instead of a banner under the header on every tab.
+- The year range opens a grid of the course's years: pick a first year, and a last one if you
+  like, or one of the quick ranges.
+- The course switcher lists every course, keeps the tab you are on, and closes when you tap
+  elsewhere or press Escape.
+- The Exams tab's order is its own control above the list, apart from the filters.
+- An exam's head shows a chip per chapter with its points, and a dot per question once you mark
+  one, instead of a coloured bar.
+- Long filter lists (topics, years, lecturers) start short and fold back with "הצגת פחות".
+- The tab's title starts with the course's name.
 - A question shows each part once: the parts written in its text and its subparts are one list,
   subparts indented under their part, a part of another topic named beside it.
 - The heat map puts the newest years next to the names on a wide screen too, so they show
@@ -22,6 +33,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Fixed
 
+- The year range showed its first or last year twice.
+- A hovered cell of the heat map was hard to see when the cell was dark.
+- An exam whose source names no lecturer no longer says "לא ידוע".
+- The top bar's buttons sat off-centre in their frame.
 - English notes from the data ("EXCLUDED") no longer show in Linear Algebra 2's questions,
   and seven of its questions no longer list their parts twice.
 - A Discrete Mathematics topic name showed raw formula code.

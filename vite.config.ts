@@ -126,7 +126,7 @@ function coursePages(): Plugin {
     generateBundle() {
       for (const c of readCourseCards()) {
         const target = `../../#/course/${c.id}`;
-        const title = courseTitle(c.name, c.number);
+        const title = courseTitle(c.name);
         const description = cardCounts(c.exams, c.questions);
         const meta = (key: 'name' | 'property', k: string, v: string) =>
           `<meta ${key}="${k}" content="${escapeHtml(v)}">`;
