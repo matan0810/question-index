@@ -104,9 +104,10 @@ Every question in view (the tab's address keeps its old name, `tab=search`), sea
 (its summary, its topics' names, its exam) and narrowed by facets: topic (grouped under the
 chapter most of its questions belong to; a chapter's name picks the whole chapter), question
 type, year, session, semester, lecturer, and in study mode the student's marks. Within a facet
-the values are alternatives; across facets all must hold. Each value shows how many questions choosing it
-would show, given every other filter. A facet's values sit in the address comma-separated
-(`topic=trees,graphs`); unknown values are ignored.
+the values are alternatives; across facets all must hold. Each value shows how many questions
+choosing it would show, given every other filter; a value that would show none is left out
+unless it is chosen. A facet's values sit in the address comma-separated (`topic=trees,graphs`);
+unknown values are ignored.
 
 - Years and lecturer appear twice, on purpose. The header's range is the standing choice,
   saved on the device and applied to every tab ("I study from 2016 on"). The facets are a quick

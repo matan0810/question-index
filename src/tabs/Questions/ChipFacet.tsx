@@ -8,14 +8,16 @@ interface Props {
   toggle: (value: string) => void;
 }
 
-// A facet of a few values, each a chip that is on or off.
+// A facet of a few values, each a chip that is on or off. A value that would show nothing is
+// left out, unless it is chosen, as the topics are.
 export default function ChipFacet({ title, values, chosen, label, counts, toggle }: Props) {
-  if (!values.length) return null;
+  const shown = values.filter((v) => !counts || (counts.get(v) ?? 0) > 0 || chosen.includes(v));
+  if (!shown.length) return null;
   return (
     <fieldset className="facet">
       <legend>{title}</legend>
       <div className="facet-chips">
-        {values.map((v) => (
+        {shown.map((v) => (
           <button
             key={v}
             type="button"
