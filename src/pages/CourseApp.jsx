@@ -13,7 +13,7 @@ import {
 } from '../hooks';
 import { FamiliesContext } from '../context/families';
 import { TopBar, CourseHero, ExamFormat, TabBar, Footer, ScrollProgress } from '../components';
-import { Overview, Heatmap, ExamsTab, SearchTab, Insights } from '../tabs';
+import { Overview, Heatmap, ExamsTab, QuestionsTab, Insights } from '../tabs';
 import { useCourse } from '../context/CourseContext';
 import { examTotals } from '../utils';
 
@@ -35,10 +35,10 @@ export default function CourseApp() {
 
   const courseId = COURSE.number;
 
-  const { isDone, toggleDone, resetProgress, doneCount, doneVersion, studyMode, toggleStudyMode } =
+  const { isDone, toggleDone, resetProgress, doneCount, studyMode, toggleStudyMode } =
     useProgress(courseId);
 
-  const { hasLabel, toggleLabel, labelsVersion, resetLabels, labelCount } = useLabels(courseId);
+  const { hasLabel, toggleLabel, resetLabels, labelCount } = useLabels(courseId);
 
   const resetAll = useCallback(() => {
     resetProgress();
@@ -47,7 +47,7 @@ export default function CourseApp() {
 
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const { activeTab, setActiveTab, goToTopic, goToChapter, goToType, goToFamily } =
+  const { activeTab, setActiveTab, goToTopic, goToChapter, goToType, goToFamily, goToExam } =
     useTabNavigation(searchParams, setSearchParams, isExcluded);
 
   // Global header filters (lecturer ∩ year range) — narrow every tab and the
@@ -83,9 +83,6 @@ export default function CourseApp() {
     () => ({ isDone, toggleDone, hasLabel, toggleLabel }),
     [isDone, toggleDone, hasLabel, toggleLabel],
   );
-
-  // Progress + label callbacks — only wired through when study mode is on.
-  const studyProps = studyMode ? { isDone, toggleDone, hasLabel, toggleLabel } : {};
 
   return (
     <FamiliesContext.Provider value={families}>
@@ -155,20 +152,18 @@ export default function CourseApp() {
           />
         )}
         {activeTab === 'search' && (
-          <SearchTab
-            {...searchFilters}
-            goToTopic={goToTopic}
-            goToChapter={goToChapter}
-            goToType={goToType}
+          <QuestionsTab
+            filters={searchFilters}
             exams={displayExams}
+            globalLatestYear={globalLatestYear}
             topicHe={TOPIC_HE}
-            isExcluded={isExcluded}
             chapters={CHAPTERS}
-            colorsUI={colorsUI}
-            studyMode={studyMode}
-            doneVersion={doneVersion}
-            labelsVersion={labelsVersion}
-            {...studyProps}
+            questionTypes={QUESTION_TYPES}
+            isExcluded={isExcluded}
+            goToTopic={goToTopic}
+            goToType={goToType}
+            goToExam={goToExam}
+            study={studyMode ? studyMarks : null}
           />
         )}
         {activeTab === 'insights' && (

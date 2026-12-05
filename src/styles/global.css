@@ -359,21 +359,6 @@ textarea {
 }
 
 /* ============================================================
-   SEARCH RESULTS
-   ============================================================ */
-.results-grid {
-  display: grid;
-  gap: 8px;
-}
-
-/* result-card-chips: vertical chip stack at desktop, row at mobile */
-.result-card-chips {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-/* ============================================================
    INSIGHT CARDS  (Insights tab)
    ============================================================ */
 .insight-item {
@@ -450,40 +435,6 @@ textarea {
     flex: 1 1 100%;
     gap: 8px;
   }
-
-  /* SearchResultCard: stack to 2-column grid */
-  .result-card {
-    grid-template-columns: 1fr auto !important;
-    grid-template-rows: auto auto !important;
-  }
-  .result-card-meta {
-    display: flex;
-    flex-direction: row;
-    gap: 12px;
-    align-items: center;
-  }
-  .result-card-chips {
-    flex-direction: row !important;
-    flex-wrap: wrap;
-  }
-  .result-card-topic {
-    grid-column: 1 / -1;
-  }
-  .result-card-done {
-    grid-row: 1;
-    grid-column: 2;
-  }
-
-  /* Filter bars: full-width inputs */
-  .filter-bar select,
-  .filter-bar input[type='text'],
-  .filter-group select {
-    width: 100%;
-  }
-  .filter-group {
-    flex-direction: column;
-    align-items: stretch;
-  }
 }
 
 @media (max-width: 500px) {
@@ -511,30 +462,6 @@ textarea {
 }
 .family-link:hover {
   text-decoration: underline;
-}
-
-.family-banner {
-  border-inline-start: 4px solid var(--dark);
-}
-.family-banner-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
-}
-.family-banner-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--subdued);
-}
-.family-banner-clear {
-  font-size: 12px;
-  color: var(--muted);
-}
-.family-banner .topic-sub {
-  line-height: 1.6;
-  margin-top: 4px;
 }
 
 /* A question's text in parts: "(א) … (ב) …" one under another */

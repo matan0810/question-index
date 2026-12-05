@@ -18,7 +18,7 @@ const brand = await readJson('../../brand.json');
 
 const COURSES = ['infi2', 'algebra2', 'discrete'];
 // What every tab shows first: a card, or the note that there is nothing to show.
-const TAB_CONTENT = '.ui-card, .insight-card, .exams-aside, .empty-state';
+const TAB_CONTENT = '.ui-card, .insight-card, .exams-aside, .search-bar, .empty-state';
 const TABS = [
   ['overview', 'סקירה'],
   ['exams', 'מבחנים'],
@@ -108,7 +108,7 @@ async function main() {
   await page.getByText('עקרון שובך היונים').first().click();
   await page.waitForFunction(() => location.hash.includes('tab=search'));
   assert.match(page.url(), /topic=pigeonhole/, 'a topic opens the search filtered by it');
-  await page.locator('.result-card').first().waitFor();
+  await page.locator('.question-row').first().waitFor();
   step('overview → search: a topic opens its questions');
 
   await page.goto(`${url}#/course/discrete?tab=insights`);
@@ -123,19 +123,19 @@ async function main() {
   await openAll.click();
   await page.waitForFunction(() => /[?&]family=/.test(location.hash));
   await page.locator('.family-banner').waitFor();
-  await page.locator('.result-card').first().waitFor();
+  await page.locator('.question-row').first().waitFor();
   assert.ok(promised >= 3, 'a family has at least three questions');
   assert.equal(
-    await page.locator('.result-card').count(),
+    await page.locator('.question-row').count(),
     promised,
     'the search shows exactly the family',
   );
-  await page.locator('.result-card .family-link').first().waitFor();
+  await page.locator('.question-row .family-link').first().waitFor();
   await page.locator('.family-banner-clear').click();
   await page.locator('.family-banner').waitFor({ state: 'detached' });
   assert.doesNotMatch(page.url(), /[?&]family=/, 'clearing drops the family from the address');
   await page.goto(`${url}#/course/discrete?tab=search&family=no-such-family`);
-  await page.locator('.result-card').first().waitFor();
+  await page.locator('.question-row').first().waitFor();
   assert.equal(await page.locator('.family-banner').count(), 0, 'an unknown family is ignored');
   step('recurring questions: a family opens its questions, the address keeps it, clear undoes it');
 
@@ -144,7 +144,7 @@ async function main() {
   await page.waitForFunction(() => document.activeElement?.id === 'course-filters');
   await page.locator('.top-topic').first().click();
   await page.waitForFunction(() => /tab=search.*topic=|topic=.*tab=search/.test(location.hash));
-  await page.locator('.result-card').first().waitFor();
+  await page.locator('.question-row').first().waitFor();
   step('insights: "change" leads to the filters, a top topic opens its questions');
 
   await page.goto(`${url}#/course/discrete?tab=exams`);
@@ -168,18 +168,17 @@ async function main() {
 
   // The student's progress is the most valuable thing the site keeps: it must survive a reload.
   await page.goto(`${url}#/course/discrete?tab=search&topic=pigeonhole`);
-  await page.locator('.result-card').first().waitFor();
+  await page.locator('.question-row').first().waitFor();
   const studySwitch = page.getByRole('switch', { name: 'מצב למידה' });
   await studySwitch.click();
-  const mark = page.locator('.result-card').first().locator('button[title$="← לחץ"]');
-  await mark.click();
-  await page.locator('.result-card').first().locator('button[title="בוצע ← לחץ"]').waitFor();
+  await page.locator('.question-row').first().getByRole('button', { name: 'בוצע' }).click();
+  await page.locator('.question-row').first().locator('[aria-pressed="true"]').waitFor();
   await page.reload();
   await page.locator('[role="switch"][aria-checked="true"]').waitFor();
   await page.goto(`${url}#/course/discrete?tab=search&topic=pigeonhole&progress=done`);
-  await page.locator('.result-card').first().waitFor();
+  await page.locator('.question-row').first().waitFor();
   assert.equal(
-    await page.locator('.result-card').count(),
+    await page.locator('.question-row').count(),
     1,
     'the done filter shows the one question',
   );
@@ -245,6 +244,19 @@ async function main() {
     await phone.locator(TAB_CONTENT).first().waitFor();
     if (id !== 'heatmap') await noOverflow(phone, `phone ${label}`);
   }
+  await phone.goto(`${url}#/course/discrete?tab=search`);
+  await phone.getByRole('button', { name: 'סינון', exact: true }).click();
+  await phone.locator('.filter-sheet .facet-check').first().click();
+  await phone.waitForFunction(() => /[?&]topic=/.test(location.hash));
+  const shown = Number(/\d+/.exec(await phone.locator('.filter-sheet-action').innerText())?.[0]);
+  await phone.locator('.filter-sheet-action').click();
+  await phone.locator('.filter-sheet').waitFor({ state: 'hidden' });
+  await phone.waitForFunction(
+    (n) => document.querySelectorAll('.question-row').length === Math.min(n, 50),
+    shown,
+    { timeout: 3000 },
+  );
+
   await phone.goto(`${url}#/course/discrete?tab=exams`);
   await phone.locator('.exam-item').first().click();
   await phone.locator('.exam-paper').waitFor();
@@ -255,7 +267,7 @@ async function main() {
   const tabsTop = await phone.getByRole('tablist').evaluate((el) => el.getBoundingClientRect().top);
   assert.ok(tabsTop < 600, `the tabs start at ${tabsTop}px: they should be on the first screen`);
   step(
-    'phone: the home page and every tab fit the width, the tabs are on the first screen, an exam opens over the list',
+    'phone: the home page and every tab fit the width, the tabs are on the first screen, the filter sheet narrows the questions, an exam opens over the list',
   );
   await context.close();
 

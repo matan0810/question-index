@@ -1,3 +1,4 @@
+import Icon from '../../components/ui/Icon';
 import MathText from '../../components/question/MathText';
 import { STRINGS, examCountText, yearSpanText } from '../../strings';
 import type { FamilySummary } from '../../utils/families';
@@ -11,27 +12,29 @@ interface Props {
 export default function FamilyBanner({ family, onClear }: Props) {
   const { trap, examCount, firstYear, lastYear } = family;
   return (
-    <div className="ui-card family-banner">
-      <div className="family-banner-head">
+    <section className="family-banner">
+      <header>
         <span className="family-banner-label">
-          ↻ {STRINGS.familyBannerLabel} · {examCountText(examCount)}
+          <Icon name="repeat" size={15} />
+          {STRINGS.familyBannerLabel} · {examCountText(examCount)}
           {firstYear !== null && ` · ${yearSpanText(firstYear, lastYear)}`}
         </span>
         <button
           type="button"
-          className="reset-button family-banner-clear"
+          className="text-button family-banner-clear"
           title={STRINGS.familyBannerClearTitle}
           onClick={onClear}
         >
-          ✕ {STRINGS.familyBannerClear}
+          <Icon name="close" size={14} />
+          {STRINGS.familyBannerClear}
         </button>
-      </div>
-      <div className="topic-title">
+      </header>
+      <h2>
         <MathText>{trap.t}</MathText>
-      </div>
-      <div className="topic-sub">
+      </h2>
+      <p>
         <MathText>{trap.n}</MathText>
-      </div>
-    </div>
+      </p>
+    </section>
   );
 }

@@ -42,5 +42,17 @@ export function useTabNavigation(
   const goToType = useCallback((v: string) => goToSearch('type', v), [goToSearch]);
   const goToFamily = useCallback((v: string) => goToSearch('family', v), [goToSearch]);
 
-  return { activeTab, setActiveTab, goToTopic, goToChapter, goToType, goToFamily };
+  // A question's source opens its exam's paper; a new page, so the back button returns.
+  const goToExam = useCallback(
+    (code: string) =>
+      setParamsRef.current((prev) => {
+        const next = new URLSearchParams(prev);
+        next.set('tab', 'exams');
+        next.set('exam', code);
+        return next;
+      }),
+    [setParamsRef],
+  );
+
+  return { activeTab, setActiveTab, goToTopic, goToChapter, goToType, goToFamily, goToExam };
 }

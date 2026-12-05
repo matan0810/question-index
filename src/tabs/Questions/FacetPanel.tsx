@@ -1,0 +1,96 @@
+import type { QuestionSearch } from '../../hooks/useQuestionSearch';
+import type { SearchFilterState } from '../../hooks/useSearchFilters';
+import { STRINGS } from '../../strings';
+import { PROGRESS, isProgress, type Progress } from '../../utils/questionSearch';
+import ChipFacet from './ChipFacet';
+import TopicFacet from './TopicFacet';
+
+interface Props {
+  search: QuestionSearch;
+  filters: SearchFilterState;
+  studyMode: boolean;
+}
+
+const PROGRESS_LABEL: Record<Progress, string> = {
+  done: STRINGS.questionsDone,
+  undone: STRINGS.questionsUndone,
+  hard: STRINGS.studyHard,
+  later: STRINGS.studyLater,
+};
+
+// Every filter of the questions: on a wide screen beside them, on a phone in a sheet.
+export default function FacetPanel({ search, filters, studyMode }: Props) {
+  const { chosen, values, counts, label } = search;
+  return (
+    <div className="facet-panel">
+      <header>
+        <h2>{STRINGS.questionsFilters}</h2>
+        {search.activeCount > 0 && (
+          <button type="button" className="text-button" onClick={filters.clearAll}>
+            {STRINGS.questionsClear}
+          </button>
+        )}
+      </header>
+      <TopicFacet
+        groups={search.topicGroups}
+        chosen={chosen.topic}
+        counts={search.topicCounts}
+        name={(t) => label('topic', t)}
+        toggle={(t) => filters.toggleFacet('topic', t)}
+        chosenChapters={chosen.chapter}
+        toggleChapter={(c) => filters.toggleFacet('chapter', c)}
+      />
+      <ChipFacet
+        title={STRINGS.questionsType}
+        values={values.type}
+        chosen={chosen.type}
+        label={(v) => label('type', v)}
+        counts={counts('type')}
+        toggle={(v) => filters.toggleFacet('type', v)}
+      />
+      <ChipFacet
+        title={STRINGS.questionsSession}
+        values={values.moed}
+        chosen={chosen.moed}
+        label={(v) => label('moed', v)}
+        counts={counts('moed')}
+        toggle={(v) => filters.toggleFacet('moed', v)}
+      />
+      {values.semester.length > 1 && (
+        <ChipFacet
+          title={STRINGS.questionsSemester}
+          values={values.semester}
+          chosen={chosen.semester}
+          label={(v) => label('semester', v)}
+          counts={counts('semester')}
+          toggle={(v) => filters.toggleFacet('semester', v)}
+        />
+      )}
+      {studyMode && (
+        <ChipFacet
+          title={STRINGS.questionsProgress}
+          values={PROGRESS}
+          chosen={search.progress ? [search.progress] : []}
+          label={(v) => (isProgress(v) ? PROGRESS_LABEL[v] : v)}
+          toggle={(v) => filters.setProgress(search.progress === v ? '' : v)}
+        />
+      )}
+      <label className="facet-toggle">
+        <input
+          type="checkbox"
+          checked={!filters.hideExcluded}
+          onChange={(e) => filters.setHideExcluded(!e.target.checked)}
+        />
+        {STRINGS.questionsShowExcluded}
+      </label>
+      <label className="facet-toggle">
+        <input
+          type="checkbox"
+          checked={filters.hideLatest}
+          onChange={(e) => filters.setHideLatest(e.target.checked)}
+        />
+        {STRINGS.examsHideLatest}
+      </label>
+    </div>
+  );
+}

@@ -89,6 +89,28 @@ export const STRINGS = {
   studyLater: 'להמשך',
   studyMarks: 'סימוני לימוד',
 
+  questionsSearch: 'חיפוש שאלה או נוסחה',
+  questionsSort: 'מיון',
+  questionsNewest: 'מהחדשה לישנה',
+  questionsOldest: 'מהישנה לחדשה',
+  questionsByLecturer: 'לפי מרצה',
+  questionsFilters: 'סינון',
+  questionsClear: 'ניקוי',
+  questionsClearAll: 'ניקוי הכול',
+  questionsRemove: 'הסרה',
+  questionsTopic: 'נושא',
+  questionsType: 'סוג שאלה',
+  questionsSession: 'מועד',
+  questionsSemester: 'סמסטר',
+  questionsProgress: 'ההתקדמות שלי',
+  questionsDone: 'תורגלו',
+  questionsUndone: 'טרם תורגלו',
+  questionsShowExcluded: 'להציג גם נושאים שלא בחומר',
+  questionsOtherTopics: 'נושאים נוספים',
+  questionsNone: 'לא נמצאו שאלות',
+  questionsChosen: 'הסינון שנבחר',
+  questionsOpenExam: 'פתיחת המבחן',
+
   recurringTitle: 'שאלות שחוזרות',
   recurringPitfall: 'מלכודת',
   recurringShowFewer: 'הצג פחות',
@@ -129,6 +151,12 @@ export const sectionText = (choose: number | undefined, of: number, points: numb
     .join(' · ');
 export const practisedText = (done: number, total: number) => `תרגלת ${done} מתוך ${total}`;
 export const examCountLine = (exams: number) => (exams === 1 ? 'מבחן אחד' : `${exams} מבחנים`);
+export const questionCount = (n: number) => (n === 1 ? 'שאלה אחת' : `${n} שאלות`);
+export const fromExams = (n: number) => (n === 1 ? 'ממבחן אחד' : `מתוך ${n} מבחנים`);
+export const moreTopics = (n: number) => `עוד ${n} נושאים`;
+export const showQuestions = (n: number) => `הצגת ${questionCount(n)}`;
+export const showMore = (n: number) => `הצגת עוד ${n}`;
+export const questionNumber = (n: number | string) => `שאלה ${n}`;
 export const askSub = (label: string, recent: number, earlier: number) =>
   `${label}: ${recent}% מהשאלות לאחרונה, ${earlier}% קודם`;
 export const examsInView = (exams: number) => `${exams} מבחנים`;

@@ -1,0 +1,98 @@
+import { useState } from 'react';
+import type { StudyMarks } from '../../components/question/StudyButtons';
+import { useFamilies } from '../../context/families';
+import { PHONE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
+import { usePagination } from '../../hooks/usePagination';
+import { useQuestionSearch, type QuestionData } from '../../hooks/useQuestionSearch';
+import type { SearchFilterState } from '../../hooks/useSearchFilters';
+import { STRINGS, fromExams, questionCount, showMore, showQuestions } from '../../strings';
+import FacetPanel from './FacetPanel';
+import FamilyBanner from './FamilyBanner';
+import FilterSheet from './FilterSheet';
+import QuestionRow from './QuestionRow';
+import SearchBar from './SearchBar';
+
+const PAGE = 50;
+
+interface Props extends QuestionData {
+  filters: SearchFilterState;
+  goToTopic: (topic: string) => void;
+  goToType: (type: string) => void;
+  goToExam: (code: string) => void;
+  study: StudyMarks | null;
+}
+
+// Every question in view, searched and filtered by facets: beside them on a wide screen,
+// in a sheet from the bottom on a phone.
+export default function QuestionsTab({ filters, study, ...props }: Props) {
+  const phone = useMediaQuery(PHONE_QUERY);
+  const [sheet, setSheet] = useState(false);
+  const { summary } = useFamilies();
+  // An unknown family id (an old or mistyped address) is ignored rather than showing nothing.
+  const family = filters.family ? summary(filters.family) : undefined;
+  const search = useQuestionSearch(filters, props, study, family);
+  const { results } = search;
+  const page = usePagination(results.length, {
+    pageSize: PAGE,
+    resetKey: JSON.stringify([filters.query, filters.facets, filters.progress, filters.family]),
+  });
+
+  const panel = <FacetPanel search={search} filters={filters} studyMode={study !== null} />;
+  const chapterColor = (key: string) =>
+    props.chapters.find((c) => c.key === key)?.color ?? 'var(--dark)';
+  const links = {
+    topicName: (t: string) => props.topicHe[t] ?? t,
+    typeName: (t: string) => props.questionTypes[t]?.label ?? t,
+    isExcluded: props.isExcluded,
+    goToTopic: props.goToTopic,
+    goToType: props.goToType,
+  };
+
+  return (
+    <div className="questions">
+      <SearchBar
+        filters={filters}
+        search={search}
+        onOpenFilters={phone ? () => setSheet(true) : null}
+      />
+      {phone ? (
+        <FilterSheet
+          open={sheet}
+          onClose={() => setSheet(false)}
+          action={showQuestions(results.length)}
+        >
+          {panel}
+        </FilterSheet>
+      ) : (
+        <aside className="questions-aside">{panel}</aside>
+      )}
+      <section className="questions-main">
+        {family && <FamilyBanner family={family} onClear={() => filters.setFamily('')} />}
+        <h2 className="questions-count" aria-live="polite">
+          {questionCount(results.length)} <small>{fromExams(search.examCount)}</small>
+        </h2>
+        {results.length ? (
+          <ol className="questions-list">
+            {results.slice(0, page.visible).map((found) => (
+              <QuestionRow
+                key={found.key}
+                found={found}
+                color={chapterColor(found.question.chapter)}
+                goToExam={props.goToExam}
+                study={study}
+                {...links}
+              />
+            ))}
+          </ol>
+        ) : (
+          <p className="empty-state">{STRINGS.questionsNone}</p>
+        )}
+        {page.hasMore && (
+          <button type="button" className="recurring-more" onClick={page.showMore}>
+            {showMore(Math.min(PAGE, page.remaining))}
+          </button>
+        )}
+      </section>
+    </div>
+  );
+}

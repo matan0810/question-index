@@ -1,0 +1,125 @@
+/* ============================================================
+   A QUESTION, wherever it is shown (the exam's paper, the Questions tab): its tags, text,
+   subparts and the student's marks.
+   ============================================================ */
+
+.question-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 2px 0 6px;
+}
+.question-topic,
+.question-type,
+.question-subparts button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.question-topic {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.question-type {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.question-topic:hover,
+.question-type:hover,
+.question-subparts button:hover {
+  text-decoration: underline;
+}
+.question-excluded,
+.question-label {
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.question-excluded {
+  background: var(--well);
+  color: var(--muted);
+}
+.question-label.is-hard {
+  background: var(--hard-bg);
+  color: var(--hard);
+}
+.question-label.is-later {
+  background: color-mix(in oklab, var(--later) 16%, var(--card-bg));
+  color: var(--later);
+}
+.question-text {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--text);
+}
+.question-subparts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.question-subparts li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--well);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.question-subparts li > span {
+  flex: 1;
+}
+.question-subparts b {
+  color: var(--muted);
+}
+.question-subparts button {
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dark);
+}
+/* ---------- Study marks ---------- */
+.study-buttons {
+  display: inline-flex;
+  gap: 4px;
+}
+.study-button {
+  display: grid;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 30px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--card-bg);
+  color: var(--muted);
+  cursor: pointer;
+}
+.study-button:hover {
+  border-color: var(--subdued);
+  color: var(--dark);
+}
+.study-button.is-done[aria-pressed='true'] {
+  border-color: var(--done-text);
+  background: var(--done-text);
+  color: var(--card-bg);
+}
+.study-button.is-hard[aria-pressed='true'] {
+  border-color: var(--hard);
+  background: var(--hard);
+  color: var(--card-bg);
+}
+.study-button.is-later[aria-pressed='true'] {
+  border-color: var(--later);
+  background: var(--later);
+  color: var(--card-bg);
+}

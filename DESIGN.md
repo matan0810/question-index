@@ -53,7 +53,7 @@ exams follow older syllabi. The lecturer is in the address.
 ### Overview
 
 Topics by number of questions, with the share of exams each appears in; 14 shown, 7 more per
-step. Chapters and question types the same way. A click opens Search filtered by it. A
+step. Chapters and question types the same way. A click opens Questions filtered by it. A
 question is counted under every topic and type it touches, so the counts can add up to more
 than the number of questions.
 
@@ -83,11 +83,25 @@ its own, an exam opens over it, and the back button returns to the list.
   paper shows how many are done, hard and for later, and the list shows done of total.
 - "Hide the latest year" hides that year's exams, to practise on them blind.
 
-### Search
+### Questions
 
-Every question, filtered by text, topic, chapter, type, year, session, semester, lecturer and
-study mark; 50 at a time. Questions whose every topic left the syllabus ("לא בחומר") are hidden
-unless asked for.
+Every question in view (the tab's address keeps its old name, `tab=search`), searched by text
+(its summary, its topics' names, its exam) and narrowed by facets: topic (grouped under the
+chapter most of its questions belong to; a chapter's name picks the whole chapter), question
+type, session, semester, and in study mode the student's marks. Within a facet the values are
+alternatives; across facets all must hold. Each value shows how many questions choosing it
+would show, given every other filter. A facet's values sit in the address comma-separated
+(`topic=trees,graphs`); unknown values are ignored.
+
+- The years and the lecturer are the header's filters, which apply to every tab; the facets
+  do not repeat them.
+- Questions whose every topic left the syllabus are hidden unless asked for; the latest year
+  can be hidden to practise on it blind.
+- A row: where it comes from (year, session, semester, question number, which opens the exam's
+  paper), its tags, text and subparts, its points, and in study mode the three marks. On a
+  phone the number goes and the points join the source line.
+- 50 rows at a time. On a wide screen the facets stand beside the results; on a phone they
+  open in a sheet from the bottom whose button shows how many questions it will show.
 
 ### Insights
 
@@ -132,13 +146,13 @@ every key is a real question, listed once.
   questions; the first row stands open until the student opens or folds one.
 - Every question of a family carries "חוזרת ב-N מבחנים"; a question in two families shows the
   one that reached more exams.
-- `?family=<id>` filters Search to the family, with its method above the results. An unknown id
+- `?family=<id>` filters Questions to the family, with its method above the results. An unknown id
   is ignored.
 
 ### Study mode
 
 Off by default, per course. Each question cycles none → done → hard → later; the header counts
-them, and Search filters by them. Everything stays on the device.
+them, and Questions filters by them. Everything stays on the device.
 
 ## 4. Offline copy and installing
 
@@ -160,8 +174,8 @@ Hash addresses, so GitHub Pages serves every one of them.
 | `#/`                          | Course picker                              |
 | `#/course/<id>`               | A course, Overview                         |
 | `#/course/<id>?tab=<tab>`     | `heatmap`, `exams`, `search` or `insights` |
-| `…&topic=&chapter=&type=&q=…` | Search filters                             |
-| `…&family=<id>`               | Search, one family of recurring questions  |
+| `…&topic=&chapter=&type=&q=…` | Questions filters, values comma-separated  |
+| `…&family=<id>`               | Questions, one family of recurring ones    |
 | `…&examYear=&examMoed=…`      | Exams filters                              |
 | `…&exam=<code>`               | Exams, the open exam                       |
 | `…&activeLecturer=`           | The header's lecturer filter               |

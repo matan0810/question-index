@@ -1,79 +1,87 @@
 import { useCallback } from 'react';
 import { useUrlParam } from './useUrlParam';
 import type { Params, SetParams } from './params';
+import { FACETS, type Facet } from '../utils/questionSearch';
 
-// Keys cleared by "נקה סינון"; view toggles (hideLatest/showExcl) persist.
-export const SEARCH_KEYS = [
-  'q',
-  'topic',
-  'chapter',
-  'type',
-  'year',
-  'moed',
-  'semester',
-  'lecturer',
-  'progress',
-  'family',
-];
+// The address keys of the Questions tab's filters, cleared together by "ניקוי הכול" and
+// when another tab opens the tab on one filter. Sort and view toggles persist. A facet holds
+// its values comma-separated: `topic=trees,graphs`.
+export const SEARCH_KEYS = [...FACETS, 'q', 'progress', 'family'];
 
-// SearchTab's full filter set, keyed to the tab's prop names for spreading onto
-// <SearchTab {...searchFilters} />. clearAll resets every search key in a single
-// history replace (two setParams calls would drop the first update).
 export function useSearchFilters(params: Params, setParams: SetParams) {
   const [query, setQuery] = useUrlParam(params, setParams, 'q');
-  const [topic, setTopic] = useUrlParam(params, setParams, 'topic');
-  const [chapter, setChapter] = useUrlParam(params, setParams, 'chapter');
-  const [type, setType] = useUrlParam(params, setParams, 'type');
-  const [year, setYear] = useUrlParam(params, setParams, 'year');
-  const [moed, setMoed] = useUrlParam(params, setParams, 'moed');
-  const [semester, setSemester] = useUrlParam(params, setParams, 'semester');
-  const [lecturer, setLecturer] = useUrlParam(params, setParams, 'lecturer');
-  const [progressFilter, setProgressFilter] = useUrlParam(params, setParams, 'progress');
+  const [progress, setProgress] = useUrlParam(params, setParams, 'progress');
   // A family of recurring questions (`?family=<id>`), opened from Insights or from a question.
   const [family, setFamily] = useUrlParam(params, setParams, 'family');
-  const [sortBy, setSortBy] = useUrlParam(params, setParams, 'sort');
-  const [sortDir, setSortDir] = useUrlParam(params, setParams, 'dir');
+  const sortBy = params.get('sort') ?? '';
+  const sortDir = params.get('dir') ?? '';
   const [hideLatest, setHideLatest] = useUrlParam(params, setParams, 'hideLatest');
-  // Out-of-syllabus ("לא בחומר") questions are hidden by default; the URL only
-  // records the non-default state, so "showExcl=1" means "show them".
+  // Out-of-syllabus ("לא בחומר") questions are hidden by default; the address records only
+  // the other state, so "showExcl=1" means "show them".
   const [showExcluded, setShowExcluded] = useUrlParam(params, setParams, 'showExcl');
 
-  const clearAll = useCallback(() => {
-    setParams(
-      (prev) => {
-        const next = new URLSearchParams(prev);
-        SEARCH_KEYS.forEach((k) => next.delete(k));
-        return next;
-      },
-      { replace: true },
-    );
-  }, [setParams]);
+  const get = (facet: Facet) => params.get(facet) ?? '';
+  const facets: Record<Facet, string> = {
+    topic: get('topic'),
+    chapter: get('chapter'),
+    type: get('type'),
+    moed: get('moed'),
+    semester: get('semester'),
+  };
+
+  // One setParams call per change: two in a row would each start from the same old address.
+  const edit = useCallback(
+    (change: (next: URLSearchParams) => void) =>
+      setParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          change(next);
+          return next;
+        },
+        { replace: true },
+      ),
+    [setParams],
+  );
+
+  const toggleFacet = useCallback(
+    (facet: Facet, value: string) =>
+      edit((next) => {
+        const values = (next.get(facet) ?? '').split(',').filter(Boolean);
+        const updated = values.includes(value)
+          ? values.filter((v) => v !== value)
+          : [...values, value];
+        if (updated.length) next.set(facet, updated.join(','));
+        else next.delete(facet);
+      }),
+    [edit],
+  );
+
+  const setSort = useCallback(
+    (by: string, dir: string) =>
+      edit((next) => {
+        next.set('sort', by);
+        next.set('dir', dir);
+      }),
+    [edit],
+  );
+
+  const clearAll = useCallback(
+    () => edit((next) => SEARCH_KEYS.forEach((k) => next.delete(k))),
+    [edit],
+  );
 
   return {
     query,
     setQuery,
-    topic,
-    setTopic,
-    chapter,
-    setChapter,
-    type,
-    setType,
-    year,
-    setYear,
-    moed,
-    setMoed,
-    semester,
-    setSemester,
-    lecturer,
-    setLecturer,
-    progressFilter,
-    setProgressFilter,
+    facets,
+    toggleFacet,
+    progress,
+    setProgress,
     family,
     setFamily,
     sortBy,
-    setSortBy,
     sortDir,
-    setSortDir,
+    setSort,
     hideLatest: hideLatest === '1',
     setHideLatest: (on: boolean) => setHideLatest(on ? '1' : ''),
     hideExcluded: showExcluded !== '1',
@@ -81,3 +89,5 @@ export function useSearchFilters(params: Params, setParams: SetParams) {
     clearAll,
   };
 }
+
+export type SearchFilterState = ReturnType<typeof useSearchFilters>;

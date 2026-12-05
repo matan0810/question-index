@@ -333,90 +333,6 @@
   font-size: 13px;
   font-style: italic;
 }
-.paper-tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 12px;
-  margin: 2px 0 6px;
-}
-.paper-topic,
-.paper-type,
-.paper-subparts button {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  cursor: pointer;
-}
-.paper-topic {
-  font-size: 14.5px;
-  font-weight: 800;
-}
-.paper-type {
-  font-size: 12.5px;
-  color: var(--muted);
-}
-.paper-topic:hover,
-.paper-type:hover,
-.paper-subparts button:hover {
-  text-decoration: underline;
-}
-.paper-excluded,
-.paper-label {
-  padding: 1px 8px;
-  border-radius: 99px;
-  font-size: 11.5px;
-  font-weight: 700;
-}
-.paper-excluded {
-  background: var(--well);
-  color: var(--muted);
-}
-.paper-label.is-hard {
-  background: var(--hard-bg);
-  color: var(--hard);
-}
-.paper-label.is-later {
-  background: color-mix(in oklab, var(--later) 16%, var(--card-bg));
-  color: var(--later);
-}
-.paper-text {
-  font-size: 14.5px;
-  line-height: 1.75;
-  color: var(--text);
-}
-.paper-subparts {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.paper-subparts li {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 7px 12px;
-  border-radius: 10px;
-  background: var(--well);
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--text);
-}
-.paper-subparts li > span {
-  flex: 1;
-}
-.paper-subparts b {
-  color: var(--muted);
-}
-.paper-subparts button {
-  flex: none;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--dark);
-}
 .paper-side {
   display: flex;
   align-items: center;
@@ -427,43 +343,6 @@
   font-size: 12.5px;
   color: var(--muted);
   white-space: nowrap;
-}
-
-/* ---------- Study marks ---------- */
-.study-buttons {
-  display: inline-flex;
-  gap: 4px;
-}
-.study-button {
-  display: grid;
-  place-items: center;
-  inline-size: 30px;
-  block-size: 30px;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--card-bg);
-  color: var(--muted);
-  cursor: pointer;
-}
-.study-button:hover {
-  border-color: var(--subdued);
-  color: var(--dark);
-}
-.study-button.is-done[aria-pressed='true'] {
-  border-color: var(--done-text);
-  background: var(--done-text);
-  color: var(--card-bg);
-}
-.study-button.is-hard[aria-pressed='true'] {
-  border-color: var(--hard);
-  background: var(--hard);
-  color: var(--card-bg);
-}
-.study-button.is-later[aria-pressed='true'] {
-  border-color: var(--later);
-  background: var(--later);
-  color: var(--card-bg);
 }
 
 /* ---------- Phone: the list is a page, an exam opens over it ---------- */
