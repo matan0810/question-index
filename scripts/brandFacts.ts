@@ -48,6 +48,9 @@ export interface CourseCard {
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v);
+
 function text(value: unknown, what: string, max: number): string {
   if (typeof value !== 'string' || !value.trim() || value.length > max)
     throw new Error(`${what} must be a text of 1 to ${max} characters`);
@@ -63,13 +66,13 @@ function token(css: string, name: string): string {
 export function readBrand(): Brand {
   const raw: unknown = JSON.parse(read('brand.json'));
   const pkg: unknown = JSON.parse(read('package.json'));
-  if (typeof raw !== 'object' || raw === null) throw new Error('brand.json: expected an object');
+  if (!isRecord(raw)) throw new Error('brand.json: expected an object');
   if (typeof pkg !== 'object' || pkg === null || !('homepage' in pkg))
     throw new Error('package.json: expected a homepage');
   const homepage = text(pkg.homepage, 'package.json: homepage', 200).replace(/\/$/, '');
   if (!/^https:\/\//.test(homepage)) throw new Error('package.json: homepage must be https');
   const css = read('src/styles/global.css');
-  const field = (key: string) => (key in raw ? (raw as Record<string, unknown>)[key] : undefined);
+  const field = (key: string) => raw[key];
   const locale = text(field('locale'), 'brand.json: locale', 10);
   if (!/^[a-z]{2}_[A-Z]{2}$/.test(locale)) throw new Error('brand.json: locale like he_IL');
   return {
@@ -82,9 +85,6 @@ export function readBrand(): Brand {
     paper: token(css, 'bg'),
   };
 }
-
-const isRecord = (v: unknown): v is Record<string, unknown> =>
-  typeof v === 'object' && v !== null && !Array.isArray(v);
 
 /** One course's card, checked: from the registry when drawn, from the file when built. */
 export function parseCourseCard(c: unknown, i: number): CourseCard {

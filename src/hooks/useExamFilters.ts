@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { useUrlParam } from './useUrlParam';
 import type { Params, SetParams } from './params';
 
-// Keys cleared by "נקה סינון"; sort/view toggles persist.
+// Keys cleared by "ניקוי" (STRINGS.examsClear); the order and "hide the latest" stay.
 const EXAM_FILTER_KEYS = ['examYear', 'examMoed', 'examSemester', 'examLecturer', 'examQuery'];
 
 // ExamsTab's filters + sort state, bundled and keyed to the tab's prop names so

@@ -3,11 +3,9 @@ import type { Exam, ExamFormat } from '../courses/types';
 import { sessionName } from '../strings';
 import { latestExamYear } from '../utils/aggregate';
 
-// Presentation data tied to the globally-latest exam, independent of any active
-// filter — so the format banner and "המבחן שלך!" badge always reflect the
-// current exam format, not whatever the user happens to be filtering by.
-// Returns the latest year (for the "hide latest" toggle + badge) and the exam
-// format stamped with that exam's session, date and lecturer.
+// What belongs to the course's latest exam whatever the filters: its year (for "hide the
+// latest year") and the exam format, stamped with that exam's session, date and lecturer, so
+// "what the exam looks like" always shows the current format.
 export function useExamFormat(exams: readonly Exam[], examFormat: ExamFormat) {
   const globalLatestYear = useMemo(() => latestExamYear(exams), [exams]);
 

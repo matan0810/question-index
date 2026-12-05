@@ -1,19 +1,8 @@
-import { useMemo } from 'react';
 import type { Chapter, Exam, QuestionType, Trap } from '../../courses/types';
+import { COVERAGE_MIN_TOPICS, useInsights } from '../../hooks/useInsights';
 import type { LabelKey } from '../../hooks/useLabels';
 import { STRINGS, yearSpanText } from '../../strings';
-import {
-  pointsCoverage,
-  questionKeysByTopic,
-  rareTopics,
-  splitPeriods,
-  studyStanding,
-  TOP_TOPICS,
-  topicChanges,
-  topicChapters,
-  topTopics,
-  typeMix,
-} from '../../utils/insights';
+import { studyStanding } from '../../utils/insights';
 import AskCard from './AskCard';
 import BaseLine from './BaseLine';
 import ChangesCard from './ChangesCard';
@@ -21,12 +10,6 @@ import CoverageCard from './CoverageCard';
 import RecurringCard from './RecurringCard';
 import StudyStanding from './StudyStanding';
 import TopTopicsCard from './TopTopicsCard';
-
-const CHANGES = 6;
-const RARE = 6;
-const TYPES = 5;
-// Below this many topics with points, a coverage curve says nothing.
-const COVERAGE_MIN_TOPICS = 12;
 
 interface Props {
   exams: readonly Exam[];
@@ -49,6 +32,9 @@ interface Props {
   } | null;
 }
 
+// A period's years as the Questions tab's year filter takes them.
+const yearsOf = (exams: readonly Exam[]) => [...new Set(exams.map((e) => e.year))].join(',');
+
 const span = (exams: readonly Exam[]) => {
   const years = exams.map((e) => e.year);
   return yearSpanText(Math.min(...years), Math.max(...years));
@@ -59,21 +45,7 @@ export default function Insights(props: Props) {
     props;
   const { study } = props;
 
-  const data = useMemo(
-    () => ({
-      periods: splitPeriods(exams, recentFrom),
-      top: topTopics(exams, isExcluded, TOP_TOPICS, recentFrom),
-      ...topicChanges(exams, isExcluded, CHANGES, recentFrom),
-      rare: rareTopics(exams, isExcluded)
-        .slice(0, RARE)
-        .map((t) => t.topic),
-      curve: pointsCoverage(exams, isExcluded),
-      mix: typeMix(exams, TYPES, recentFrom),
-      chapterOf: topicChapters(exams),
-      keys: questionKeysByTopic(exams),
-    }),
-    [exams, isExcluded, recentFrom],
-  );
+  const data = useInsights(exams, isExcluded, recentFrom);
 
   if (!exams.length || !data.top.length) return <div className="empty-state">{STRINGS.noData}</div>;
 
@@ -133,9 +105,7 @@ export default function Insights(props: Props) {
               earlierYears={span(periods.earlier)}
               label={(type) => questionTypes[type]?.label ?? type}
               open={(type, period) => {
-                const of = period && periods[period];
-                const inPeriod = of ? [...new Set(of.map((e) => e.year))].join(',') : '';
-                props.goToQuestions({ type, year: inPeriod });
+                props.goToQuestions({ type, year: period ? yearsOf(periods[period]) : '' });
               }}
             />
           )}
