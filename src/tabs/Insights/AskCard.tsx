@@ -70,6 +70,7 @@ export default function AskCard({ mix, recentYears, earlierYears, label }: Props
       icon="chat"
       tone="var(--recurring)"
       title={STRINGS.askTitle}
+      info={STRINGS.infoAsk}
       sub={moved && askSub(label(moved.type), pct(moved.recent), pct(moved.earlier))}
     >
       <Row years={recentYears} shares={mix.recent} other={mix.otherRecent} label={names} />

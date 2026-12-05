@@ -8,6 +8,9 @@ import { questionTopics } from './questions';
 
 type IsExcluded = (topic: string) => boolean;
 
+/** How many topics "what matters most" and the study standing take as the top ones. */
+export const TOP_TOPICS = 8;
+
 /**
  * The most recent years, compared with the years before them for trends and formats, in a
  * course that does not say from which year it took its present form (RECENT_FROM_YEAR).

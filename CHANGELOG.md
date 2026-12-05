@@ -11,9 +11,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
-- A new name, mark and tagline: Pastpaper, "המקום המושלם להתכונן למבחן", three past papers fanned out in the course colours. The tab
-  shows the mark on a clear background; the home-screen icon and the link card show it on a
-  paper tile.
+- A new name, mark and tagline: Pastpaper, "המקום המושלם להתכונן למבחן", and three past
+  papers fanned out in the course colours. The tab shows the mark on a clear background; the
+  home-screen icon and the link card show it on a paper tile.
 - Marks are always there, with no study-mode switch: each question has a small ⋯ menu for done
   ("פתרתי"), hard and later. Progress, the marks filter and the study standing appear once you
   mark something.
@@ -71,6 +71,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Added
 
+- Where to start: before you mark anything, the course header offers its three most asked
+  topics, each opening its questions. Once you mark questions, the header shows what you solved,
+  takes you back to the questions you marked hard or for later, and names the next topic.
+- An "i" on the cards of Overview, the heat map and Insights explains, in a line, how to read
+  them.
 - Questions that keep coming back: Insights lists the questions asked again and again across
   the years, with the method, and opens all their versions at once. Each such question in
   Search and Exams says in how many exams it appeared. Each family shows its count and a strip of

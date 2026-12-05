@@ -87,5 +87,8 @@ export function useLabels(courseId: string) {
     toggleLabel,
     resetLabels,
     labelCount: Object.keys(labels).length,
+    /** How many questions carry each label. */
+    countOf: (labelKey: LabelKey) =>
+      Object.values(labels).filter((keys) => keys.includes(labelKey)).length,
   };
 }

@@ -1,10 +1,12 @@
 import type { Course, Exam } from '../../../courses/types';
+import type { TopicLink } from '../../../hooks/useStudyGuide';
 import { STRINGS } from '../../../strings';
 import Icon from '../../ui/Icon';
 import { FILTERS_ID } from '../ids';
 import HeroStats from './HeroStats';
 import LecturerFilter from './LecturerFilter';
-import StudyProgress from './StudyProgress';
+import StartHere from './StartHere';
+import StudyProgress, { type StudyProgressProps } from './StudyProgress';
 import YearRangeFilter from './YearRangeFilter';
 
 export interface HeroFilters {
@@ -24,11 +26,13 @@ interface Props {
   /** The exams in view: the filters below already applied. */
   exams: readonly Exam[];
   filters: HeroFilters;
-  progress: { done: number; labels: number; total: number; reset: () => void } | null;
+  /** Once something is marked: the student's progress. Before: where to start. */
+  progress: StudyProgressProps | null;
+  start: { topics: readonly TopicLink[]; open: (topic: string) => void };
 }
 
 // The course, its numbers, and the two filters that narrow every tab at once.
-export default function CourseHero({ course, exams, filters, progress }: Props) {
+export default function CourseHero({ course, exams, filters, progress, start }: Props) {
   return (
     <section className="course-hero">
       <div className="course-hero-row">
@@ -62,7 +66,7 @@ export default function CourseHero({ course, exams, filters, progress }: Props) 
           value={filters.activeLecturer}
           setValue={filters.setActiveLecturer}
         />
-        {progress && <StudyProgress {...progress} />}
+        {progress ? <StudyProgress {...progress} /> : <StartHere {...start} />}
       </div>
     </section>
   );

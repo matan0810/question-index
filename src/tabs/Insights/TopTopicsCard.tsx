@@ -14,7 +14,13 @@ interface Props {
 // The topics in the most exams, with what each is worth in an exam.
 export default function TopTopicsCard({ topics, exams, name, color, onOpen }: Props) {
   return (
-    <InsightCard icon="target" tone="var(--course)" title={STRINGS.topTitle} sub={topSub(exams)}>
+    <InsightCard
+      icon="target"
+      tone="var(--course)"
+      title={STRINGS.topTitle}
+      info={STRINGS.infoTop}
+      sub={topSub(exams)}
+    >
       <ol className="top-topics">
         {topics.map((t) => (
           <li key={t.topic} style={{ '--c': color(t.chapter) } as CSSProperties}>

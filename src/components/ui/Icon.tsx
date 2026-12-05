@@ -81,7 +81,7 @@ const ICONS = {
     { path: 'M20 12a8 8 0 0 1-11.6 7.1L4 20l1.3-4A8 8 0 1 1 20 12z' },
     { path: 'M8 9h8M8 13h5' },
   ],
-  info: [{ circle: [12, 12, 8] }, { path: 'M12 8v5M12 16h.01' }],
+  info: [{ circle: [12, 12, 8] }, { path: 'M12 11v5M12 8h.01' }],
   list: [{ path: 'M9 6h11M9 12h11M9 18h11' }, { path: 'M4 6h.01M4 12h.01M4 18h.01' }],
   pie: [{ circle: [12, 12, 8] }, { path: 'M12 4v8l6 5' }],
   tag: [{ path: 'M3 12V4h8l10 10-8 8z' }, { circle: [7.5, 7.5, 1.3] }],

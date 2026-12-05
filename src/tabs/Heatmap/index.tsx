@@ -54,6 +54,7 @@ export default function Heatmap(props: HeatmapProps) {
       icon="heatmap"
       tone="var(--course)"
       title={STRINGS.heatTitle}
+      info={STRINGS.infoHeat}
       sub={STRINGS.heatSub}
     >
       <HeatLegend />

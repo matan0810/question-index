@@ -299,6 +299,61 @@
   background: var(--course);
 }
 
+.study-progress {
+  flex-wrap: wrap;
+}
+/* Where to start, and what is next: topics as quiet links, each with its chapter's dot. */
+.start-here {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+  font-size: 13px;
+}
+.start-here-label {
+  color: var(--subdued);
+  margin-inline-end: 2px;
+}
+.topic-link,
+.mark-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--c, var(--course)) 8%, var(--card-bg));
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dark);
+  cursor: pointer;
+}
+.topic-link:hover,
+.mark-link:hover {
+  border-color: color-mix(in srgb, var(--c, var(--course)) 40%, var(--border));
+}
+.topic-link i {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.topic-link small {
+  font-weight: 400;
+  color: var(--subdued);
+}
+.mark-link.is-hard {
+  --c: var(--danger);
+}
+.mark-link.is-later {
+  --c: var(--info);
+}
+.mark-link svg {
+  color: var(--c);
+}
+
 /* ---------- Exam format ---------- */
 .exam-format {
   display: grid;
@@ -509,9 +564,24 @@
   .course-hero-filters {
     margin-top: 16px;
   }
-  .study-progress {
+  .study-progress,
+  .start-here {
     margin-inline-start: 0;
-    flex-wrap: wrap;
+    gap: 6px;
+  }
+  /* The count says it on a phone; the bar would take a line of its own. */
+  .study-progress-bar {
+    display: none;
+  }
+  /* On a phone the reset, as an icon, follows the count, so it takes no line of its own. */
+  .study-progress-reset {
+    order: -1;
+  }
+  .study-progress-reset span {
+    display: none;
+  }
+  .study-progress > span:first-child {
+    order: -2;
   }
   .exam-format {
     padding: 14px 16px;

@@ -54,6 +54,17 @@ that narrow every tab at once: a year range and a lecturer. The year range is sa
 on the device; on a first visit it starts 10 years back (`DEFAULT_LOOKBACK`), since older
 exams follow older syllabi. The lecturer is in the address.
 
+Under the filters, the student's way in (`src/utils/studyGuide.ts`). Before any mark: "where to
+start", the course's 3 most asked topics, by the rule of Insights' top topics; a topic, not an
+exam, since practising by topic is what the site is for. Once something is marked: how many
+questions are solved, a link to the questions marked hard and one to those for later (each
+only when there are any), the next topic by the rule of Insights' study standing, and a reset.
+On a phone the bar goes and the reset is an icon beside the count, so the tabs stay on the first
+screen.
+
+Cards whose reading is not obvious (topic ranking, heat map, and the Insights cards) carry a
+small "i" that opens one line on how to read them, in the card, and folds it away again.
+
 ### Overview
 
 Topics ranked by questions (ties by exams), each with its place, the chapter's colour, in how
@@ -179,8 +190,8 @@ every key is a real question, listed once.
 
 Always available, with no switch: each question's ⋯ menu sets done, hard and later, each on or
 off by itself. Nothing about them shows until the student marks something; from then on the
-course header shows the progress, Questions filters by the marks and Insights shows the study
-standing. Everything stays on the device, per course. The key `studyMode_<course>` of the old
+course header shows the progress and the way back to them, Questions filters by the marks and
+Insights shows the study standing. Everything stays on the device, per course. The key `studyMode_<course>` of the old
 switch is no longer read.
 
 ## 4. Offline copy and installing

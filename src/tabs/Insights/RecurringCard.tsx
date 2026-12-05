@@ -36,6 +36,7 @@ export default function RecurringCard({ traps, exams, onOpenFamily }: Props) {
       icon="repeat"
       tone="var(--recurring)"
       title={STRINGS.recurringTitle}
+      info={STRINGS.infoRecurring}
       sub={recurringSub(span[0])}
     >
       <ul className="recurring-list">

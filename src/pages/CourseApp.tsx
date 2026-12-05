@@ -1,4 +1,4 @@
-import { useEffect, useMemo, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, type CSSProperties } from 'react';
 import { useSearchParams } from 'react-router';
 import CourseHero from '../components/layout/CourseHero';
 import ExamFormat from '../components/cards/ExamFormat';
@@ -17,6 +17,7 @@ import { useLabels } from '../hooks/useLabels';
 import { useRememberCourse } from '../hooks/useLastCourse';
 import { useProgress } from '../hooks/useProgress';
 import { useSearchFilters } from '../hooks/useSearchFilters';
+import { useStudyGuide } from '../hooks/useStudyGuide';
 import { useTabNavigation } from '../hooks/useTabNavigation';
 import { courseTitle } from '../strings';
 import { countQuestions } from '../utils/aggregate';
@@ -53,6 +54,8 @@ export default function CourseApp({ course }: { course: CourseData }) {
   // What only means something once the student has marked a question: their progress, the
   // filter by marks and how they stand in Insights.
   const marked = progress.doneCount + labels.labelCount > 0;
+  const isHard = useCallback((key: string) => hasLabel(key, 'hard'), [hasLabel]);
+  const guide = useStudyGuide(course, exams, isDone, isHard);
   const resetAll = () => {
     progress.resetProgress();
     labels.resetLabels();
@@ -69,9 +72,19 @@ export default function CourseApp({ course }: { course: CourseData }) {
           filters={global}
           progress={
             marked
-              ? { done: progress.doneCount, labels: labels.labelCount, total, reset: resetAll }
+              ? {
+                  done: progress.doneCount,
+                  total,
+                  hard: labels.countOf('hard'),
+                  later: labels.countOf('later'),
+                  next: guide.next,
+                  openMarked: (label) => navigation.goToQuestions({ progress: label }),
+                  openTopic: navigation.goToTopic,
+                  reset: resetAll,
+                }
               : null
           }
+          start={{ topics: guide.start, open: navigation.goToTopic }}
         />
         <ExamFormat chapters={CHAPTERS} format={derivedExamFormat} />
         <TabBar tab={navigation.activeTab} setTab={navigation.setActiveTab} />

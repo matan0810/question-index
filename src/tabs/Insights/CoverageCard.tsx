@@ -31,6 +31,7 @@ export default function CoverageCard({ curve }: Props) {
       icon="curve"
       tone="var(--done-text)"
       title={STRINGS.coverageTitle}
+      info={STRINGS.infoCoverage}
       sub={coverageSub(k10, k20)}
     >
       <figure className="coverage">

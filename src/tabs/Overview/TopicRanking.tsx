@@ -38,6 +38,7 @@ export default function TopicRanking({ topics, excluded, examCount, name, colorO
       icon="list"
       tone="var(--course)"
       title={STRINGS.overviewTopics}
+      info={STRINGS.infoTopics}
       sub={STRINGS.overviewTopicsSub}
     >
       <ol className="topic-ranking">{(all ? topics : topics.slice(0, SHOWN)).map(bar)}</ol>

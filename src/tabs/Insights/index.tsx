@@ -8,6 +8,7 @@ import {
   rareTopics,
   splitPeriods,
   studyStanding,
+  TOP_TOPICS,
   topicChanges,
   topicChapters,
   topTopics,
@@ -21,7 +22,6 @@ import RecurringCard from './RecurringCard';
 import StudyStanding from './StudyStanding';
 import TopTopicsCard from './TopTopicsCard';
 
-const TOP = 8;
 const CHANGES = 6;
 const RARE = 6;
 const TYPES = 5;
@@ -60,7 +60,7 @@ export default function Insights(props: Props) {
   const data = useMemo(
     () => ({
       periods: splitPeriods(exams, recentFrom),
-      top: topTopics(exams, isExcluded, TOP, recentFrom),
+      top: topTopics(exams, isExcluded, TOP_TOPICS, recentFrom),
       ...topicChanges(exams, isExcluded, CHANGES, recentFrom),
       rare: rareTopics(exams, isExcluded)
         .slice(0, RARE)

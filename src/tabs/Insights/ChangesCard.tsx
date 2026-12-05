@@ -52,6 +52,7 @@ export default function ChangesCard(props: Props) {
       icon="trendUp"
       tone="var(--later)"
       title={STRINGS.changesTitle}
+      info={STRINGS.infoChanges}
       sub={changesSub(recentExams, earlierExams)}
     >
       <div className="changes">

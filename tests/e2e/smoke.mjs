@@ -236,6 +236,34 @@ async function main() {
     'progress: a question marked from its menu survives a reload, the filter finds it, the exams show it, reset clears it',
   );
 
+  // Nothing marked: the header offers topics to start from. Something set aside: a way back.
+  await page.goto(`${url}#/course/discrete`);
+  const start = page.locator('.start-here .topic-link').first();
+  await start.click();
+  await page.waitForFunction(() => /tab=search.*topic=|topic=.*tab=search/.test(location.hash));
+  const row = page.locator('.question-row').first();
+  await row.getByRole('button', { name: 'סימון השאלה' }).click();
+  await page.getByRole('menuitemcheckbox', { name: 'קשה' }).click();
+  await page.locator('.start-here').waitFor({ state: 'detached' });
+  await page.locator('.study-progress .mark-link.is-hard').click();
+  await page.waitForFunction(() => location.hash.includes('progress=hard'));
+  await page.waitForFunction(() => document.querySelectorAll('.question-row').length === 1, null, {
+    timeout: 3000,
+  });
+  await page.locator('.study-progress').getByRole('button', { name: 'איפוס' }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'איפוס הכול' }).click();
+  await page.locator('.start-here').waitFor();
+  step('guide: a new student starts from a topic; a question marked hard is one tap away');
+
+  await page.goto(`${url}#/course/discrete?tab=insights`);
+  const info = page.getByRole('button', { name: 'איך לקרוא את זה' }).first();
+  await info.click();
+  await page.locator('.insight-info').waitFor();
+  assert.equal(await info.getAttribute('aria-expanded'), 'true', 'the "i" says it is open');
+  await info.click();
+  await page.locator('.insight-info').waitFor({ state: 'detached' });
+  step('info: a card explains how to read it, and folds the explanation away');
+
   await page
     .getByRole('button', { name: /לילה|יום/ })
     .first()
