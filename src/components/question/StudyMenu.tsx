@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
+import { usePopover } from '../../hooks/usePopover';
 import type { LabelKey } from '../../hooks/useLabels';
 import { STRINGS } from '../../strings';
 import Icon, { type IconName } from '../ui/Icon';
@@ -23,31 +24,15 @@ export default function StudyMenu({
   hasLabel,
   toggleLabel,
 }: Props) {
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, root, button } = usePopover<HTMLSpanElement>();
   // The menu opens toward the middle of the screen, wherever the row puts its button.
   const [toRight, setToRight] = useState(false);
-  const root = useRef<HTMLSpanElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
   const menuId = useId();
 
   useEffect(() => {
     if (!open) return;
     root.current?.querySelector<HTMLButtonElement>('[role="menuitemcheckbox"]')?.focus();
-    const away = (e: PointerEvent) => {
-      if (e.target instanceof Node && !root.current?.contains(e.target)) setOpen(false);
-    };
-    const key = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      setOpen(false);
-      button.current?.focus();
-    };
-    document.addEventListener('pointerdown', away);
-    document.addEventListener('keydown', key);
-    return () => {
-      document.removeEventListener('pointerdown', away);
-      document.removeEventListener('keydown', key);
-    };
-  }, [open]);
+  }, [open, root]);
 
   const items: { kind: string; icon: IconName; label: string; on: boolean; toggle: () => void }[] =
     [
