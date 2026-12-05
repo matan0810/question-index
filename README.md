@@ -17,7 +17,7 @@ Live at https://matan0810.github.io/question-index/
   lecturer or free text; formulas rendered.
 - **Insights:** the most frequent topics, topics overdue for a comeback, rare ones, trends since
   a set year, and the course's recurring traps.
-- **Study mode:** mark questions done, hard or for later; saved on the device, per course.
+- **Marks:** mark questions done, hard or for later from each question's ⋯ menu; saved on the device, per course.
 - Filters live in the address, so a view can be shared as a link. Light and dark themes.
 - Works offline once opened, and installs as an app from the browser.
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { StudyMarks } from '../../components/question/StudyButtons';
+import type { StudyMarks } from '../../components/question/StudyMenu';
 import { useFamilies } from '../../context/families';
 import { PHONE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
 import { usePagination } from '../../hooks/usePagination';
@@ -19,12 +19,14 @@ interface Props extends QuestionData {
   goToTopic: (topic: string) => void;
   goToType: (type: string) => void;
   goToExam: (code: string) => void;
-  study: StudyMarks | null;
+  study: StudyMarks;
+  /** The student has marked a question: the filter by marks appears. */
+  marked: boolean;
 }
 
 // Every question in view, searched and filtered by facets: beside them on a wide screen,
 // in a sheet from the bottom on a phone.
-export default function QuestionsTab({ filters, study, ...props }: Props) {
+export default function QuestionsTab({ filters, study, marked, ...props }: Props) {
   const phone = useMediaQuery(PHONE_QUERY);
   const [sheet, setSheet] = useState(false);
   const { summary } = useFamilies();
@@ -37,7 +39,7 @@ export default function QuestionsTab({ filters, study, ...props }: Props) {
     resetKey: JSON.stringify([filters.query, filters.facets, filters.progress, filters.family]),
   });
 
-  const panel = <FacetPanel search={search} filters={filters} studyMode={study !== null} />;
+  const panel = <FacetPanel search={search} filters={filters} showMarks={marked} />;
   const chapterColor = (key: string) =>
     props.chapters.find((c) => c.key === key)?.color ?? 'var(--dark)';
   const links = {

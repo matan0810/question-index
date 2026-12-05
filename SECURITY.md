@@ -9,7 +9,6 @@ Update it whenever any of these change (CLAUDE.md, section 4).
 | -------------------------------------- | ----------------------------------------------- |
 | `progress_<course>`                    | Questions marked done (a list of question keys) |
 | `labels_<course>`                      | Questions marked hard or for later              |
-| `studyMode_<course>`                   | Study mode is on (`1`)                          |
 | `yearFrom:<course>`, `yearTo:<course>` | The header's year range                         |
 | `theme`                                | `dark` or `light`                               |
 | `lastCourse`                           | The course last opened, for the home page       |

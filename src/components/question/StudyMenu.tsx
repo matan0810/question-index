@@ -1,0 +1,126 @@
+import { useEffect, useId, useRef, useState } from 'react';
+import type { LabelKey } from '../../hooks/useLabels';
+import { STRINGS } from '../../strings';
+import Icon, { type IconName } from '../ui/Icon';
+
+export interface StudyMarks {
+  isDone: (key: string) => boolean;
+  toggleDone: (key: string) => void;
+  hasLabel: (key: string, label: LabelKey) => boolean;
+  toggleLabel: (key: string, label: LabelKey) => void;
+}
+
+interface Props extends StudyMarks {
+  questionKey: string;
+}
+
+// The three marks a student puts on a question (done, hard, for later), behind one small
+// button: they take no room, and a mark takes a deliberate choice, never a stray tap.
+export default function StudyMenu({
+  questionKey,
+  isDone,
+  toggleDone,
+  hasLabel,
+  toggleLabel,
+}: Props) {
+  const [open, setOpen] = useState(false);
+  // The menu opens toward the middle of the screen, wherever the row puts its button.
+  const [toRight, setToRight] = useState(false);
+  const root = useRef<HTMLSpanElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    root.current?.querySelector<HTMLButtonElement>('[role="menuitemcheckbox"]')?.focus();
+    const away = (e: PointerEvent) => {
+      if (e.target instanceof Node && !root.current?.contains(e.target)) setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', key);
+    return () => {
+      document.removeEventListener('pointerdown', away);
+      document.removeEventListener('keydown', key);
+    };
+  }, [open]);
+
+  const items: { kind: string; icon: IconName; label: string; on: boolean; toggle: () => void }[] =
+    [
+      {
+        kind: 'done',
+        icon: 'check',
+        label: STRINGS.studyDone,
+        on: isDone(questionKey),
+        toggle: () => toggleDone(questionKey),
+      },
+      {
+        kind: 'hard',
+        icon: 'hard',
+        label: STRINGS.studyHard,
+        on: hasLabel(questionKey, 'hard'),
+        toggle: () => toggleLabel(questionKey, 'hard'),
+      },
+      {
+        kind: 'later',
+        icon: 'later',
+        label: STRINGS.studyLater,
+        on: hasLabel(questionKey, 'later'),
+        toggle: () => toggleLabel(questionKey, 'later'),
+      },
+    ];
+
+  return (
+    <span className="study-menu" ref={root}>
+      <button
+        ref={button}
+        type="button"
+        className="study-menu-button"
+        aria-label={STRINGS.studyMarks}
+        title={STRINGS.studyMarks}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={open ? menuId : undefined}
+        onClick={() => {
+          const r = button.current?.getBoundingClientRect();
+          if (r) setToRight(r.left + r.width / 2 < window.innerWidth / 2);
+          setOpen((o) => !o);
+        }}
+      >
+        <Icon name="more" size={18} />
+      </button>
+      {open && (
+        <span
+          className={`study-menu-list${toRight ? ' to-right' : ' to-left'}`}
+          role="menu"
+          id={menuId}
+          aria-label={STRINGS.studyMarks}
+        >
+          {items.map((item) => (
+            <button
+              key={item.kind}
+              type="button"
+              role="menuitemcheckbox"
+              aria-checked={item.on}
+              className={`study-menu-item is-${item.kind}`}
+              onClick={() => {
+                item.toggle();
+                setOpen(false);
+                button.current?.focus();
+              }}
+            >
+              <span className="study-menu-mark" aria-hidden="true">
+                <Icon name={item.icon} size={15} />
+              </span>
+              {item.label}
+            </button>
+          ))}
+        </span>
+      )}
+    </span>
+  );
+}

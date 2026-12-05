@@ -11,8 +11,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
-- A new look for the course page: a top bar with the course switcher, study mode as a switch
-  and a sun or moon for the theme; a course header with its numbers and the year and lecturer
+- Marks are always there, with no study-mode switch: each question has a small ⋯ menu for done
+  ("פתרתי"), hard and later. Progress, the marks filter and the study standing appear once you
+  mark something.
+- A new look for the course page: a top bar with the course switcher and a sun or moon for the theme; a course header with its numbers and the year and lecturer
   filters; the latest exam's format as one bar of points per chapter. Rounded cards, and one set
   of drawn icons in place of emoji.
 - The tabs are in the order you study: overview, exams, questions, heat map, insights. "חיפוש"
@@ -21,10 +23,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   than a bright fill.
 - Insights, rebuilt calmer, one idea per card: what matters most (exams and points per exam),
   the questions that keep coming back, how questions are asked now against before, how much of
-  the exam the top topics cover, and what rose or fell lately, with the rare topics. In study
-  mode, how many of the top topics you practised and what is next.
+  the exam the top topics cover, and what rose or fell lately, with the rare topics. Once you
+  mark questions, how many of the top topics you practised and what is next.
 - Exams: a list beside the open exam, shown as the paper it was, with its parts, what each
-  chapter was worth, subparts and their topics. In study mode, three marks on each question
+  chapter was worth, subparts and their topics. Three marks on each question
   (done, hard, later) and your progress per exam. On a phone, the list opens each exam as a
   page of its own.
 - Overview: the topics ranked with their place, their chapter's colour and in how many exams

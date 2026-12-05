@@ -40,7 +40,7 @@ interface Props {
   activeLecturer: string;
   goToTopic: (topic: string) => void;
   goToFamily: (id: string) => void;
-  /** Present in study mode only. */
+  /** Present once the student has marked a question. */
   study: {
     isDone: (key: string) => boolean;
     hasLabel: (key: string, label: LabelKey) => boolean;

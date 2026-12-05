@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { StudyMarks } from '../../components/question/StudyButtons';
+import type { StudyMarks } from '../../components/question/StudyMenu';
 import type { Chapter, Exam, QuestionType } from '../../courses/types';
 import { PHONE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
 import { STRINGS } from '../../strings';

@@ -85,7 +85,7 @@ export default function ExamPaper({ exam, next, onOpen, onBack, ...ctx }: Props)
           ))}
         </span>
       )}
-      {progress && progress.total > 0 && (
+      {progress && progress.total > 0 && progress.done + progress.hard + progress.later > 0 && (
         <p className="paper-progress">
           <b>{practisedText(progress.done, progress.total)}</b>
           <span className="paper-progress-bar" aria-hidden="true">

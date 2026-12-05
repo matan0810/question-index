@@ -202,12 +202,18 @@ async function main() {
   // The student's progress is the most valuable thing the site keeps: it must survive a reload.
   await page.goto(`${url}#/course/discrete?tab=search&topic=pigeonhole`);
   await page.locator('.question-row').first().waitFor();
-  const studySwitch = page.getByRole('switch', { name: 'מצב למידה' });
-  await studySwitch.click();
-  await page.locator('.question-row').first().getByRole('button', { name: 'בוצע' }).click();
-  await page.locator('.question-row').first().locator('[aria-pressed="true"]').waitFor();
+  // The marks sit behind one small button per question, and nothing needs switching on.
+  assert.equal(await page.getByRole('switch').count(), 0, 'no study-mode switch');
+  const firstRow = page.locator('.question-row').first();
+  await firstRow.getByRole('button', { name: 'סימון השאלה' }).click();
+  await page.getByRole('menuitemcheckbox', { name: 'פתרתי' }).click();
+  await page.getByRole('menu').waitFor({ state: 'detached' });
   await page.reload();
-  await page.locator('[role="switch"][aria-checked="true"]').waitFor();
+  await page.locator('.study-progress').waitFor();
+  await firstRow.getByRole('button', { name: 'סימון השאלה' }).click();
+  await page.getByRole('menuitemcheckbox', { name: 'פתרתי', checked: true }).waitFor();
+  await page.keyboard.press('Escape');
+  await page.getByRole('menu').waitFor({ state: 'detached' });
   await page.goto(`${url}#/course/discrete?tab=search&topic=pigeonhole&progress=done`);
   await page.locator('.question-row').first().waitFor();
   assert.equal(
@@ -217,15 +223,17 @@ async function main() {
   );
   // The same mark shows on the exam's paper, and the exam's marks count in the list.
   await page.goto(`${url}#/course/discrete?tab=exams`);
-  const doneButton = page.locator('.exam-paper').getByRole('button', { name: 'בוצע' }).first();
-  await doneButton.click();
-  await page.locator('.exam-paper [aria-pressed="true"]').first().waitFor();
+  await page.locator('.exam-paper').getByRole('button', { name: 'סימון השאלה' }).first().click();
+  await page.getByRole('menuitemcheckbox', { name: 'פתרתי' }).click();
+  await page.locator('.exam-paper .paper-question.is-done').first().waitFor();
   await page.locator('.exam-item[aria-current="page"] .exam-item-done').waitFor();
   await page.locator('.study-progress').getByRole('button', { name: 'איפוס' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'איפוס הכול' }).click();
-  await page.waitForFunction(() => !document.querySelector('.exam-paper [aria-pressed="true"]'));
+  await page.waitForFunction(() => !document.querySelector('.exam-paper .paper-question.is-done'));
+  // With nothing marked, the progress line goes away until the next mark.
+  await page.locator('.study-progress').waitFor({ state: 'detached' });
   step(
-    'progress: a marked question and study mode survive a reload, the filter finds it, the exams show it, reset clears it',
+    'progress: a question marked from its menu survives a reload, the filter finds it, the exams show it, reset clears it',
   );
 
   await page

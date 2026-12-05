@@ -8,7 +8,7 @@ import TopicFacet from './TopicFacet';
 interface Props {
   search: QuestionSearch;
   filters: SearchFilterState;
-  studyMode: boolean;
+  showMarks: boolean;
 }
 
 const PROGRESS_LABEL: Record<Progress, string> = {
@@ -19,7 +19,7 @@ const PROGRESS_LABEL: Record<Progress, string> = {
 };
 
 // Every filter of the questions: on a wide screen beside them, on a phone in a sheet.
-export default function FacetPanel({ search, filters, studyMode }: Props) {
+export default function FacetPanel({ search, filters, showMarks }: Props) {
   const { chosen, values, counts, label } = search;
   return (
     <div className="facet-panel">
@@ -84,7 +84,7 @@ export default function FacetPanel({ search, filters, studyMode }: Props) {
           toggle={(v) => filters.toggleFacet('lecturer', v)}
         />
       )}
-      {studyMode && (
+      {showMarks && (
         <ChipFacet
           title={STRINGS.questionsProgress}
           values={PROGRESS}

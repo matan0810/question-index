@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import type { Chapter, Exam, QuestionType } from '../courses/types';
-import type { StudyMarks } from '../components/question/StudyButtons';
+import type { StudyMarks } from '../components/question/StudyMenu';
 import type { FamilySummary } from '../utils/families';
 import { topicChapters } from '../utils/insights';
 import { latestExamYear } from '../utils/aggregate';

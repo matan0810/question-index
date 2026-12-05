@@ -1,5 +1,5 @@
 import FamilyLink from './FamilyLink';
-import type { StudyMarks } from './StudyButtons';
+import type { StudyMarks } from './StudyMenu';
 import { STRINGS } from '../../strings';
 
 export interface QuestionLinks {

@@ -1,4 +1,4 @@
-import type { StudyMarks } from '../components/question/StudyButtons';
+import type { StudyMarks } from '../components/question/StudyMenu';
 import type { CourseData, Exam } from '../courses/types';
 import type { useExamFilters } from '../hooks/useExamFilters';
 import type { SearchFilterState } from '../hooks/useSearchFilters';
@@ -19,11 +19,14 @@ interface Props {
   searchFilters: SearchFilterState;
   activeLecturer: string;
   globalLatestYear: number | null;
-  study: StudyMarks | null;
+  study: StudyMarks;
+  /** The student has marked a question of the course. */
+  marked: boolean;
 }
 
 // The open tab, given what it needs of the course and the page's state.
-export default function CourseTabs({ course, exams, tab, navigation, study, ...state }: Props) {
+export default function CourseTabs(props: Props) {
+  const { course, exams, tab, navigation, study, marked, ...state } = props;
   const data = {
     exams,
     topicHe: course.TOPIC_HE,
@@ -62,6 +65,7 @@ export default function CourseTabs({ course, exams, tab, navigation, study, ...s
           goToType={goToType}
           goToExam={navigation.goToExam}
           study={study}
+          marked={marked}
         />
       );
     case 'insights':
@@ -73,7 +77,7 @@ export default function CourseTabs({ course, exams, tab, navigation, study, ...s
           activeLecturer={state.activeLecturer}
           goToTopic={goToTopic}
           goToFamily={navigation.goToFamily}
-          study={study}
+          study={marked ? study : null}
         />
       );
     default:

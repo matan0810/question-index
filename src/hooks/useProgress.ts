@@ -2,7 +2,6 @@ import { useCallback, useState } from 'react';
 import { readStored } from './storage';
 
 const storageKey = (courseId: string) => `progress_${courseId}`;
-const modeKey = (courseId: string) => `studyMode_${courseId}`;
 
 export const parseDone = (value: unknown): Set<string> | undefined =>
   Array.isArray(value)
@@ -14,7 +13,6 @@ const loadDone = (courseId: string) =>
 
 export function useProgress(courseId: string) {
   const [done, setDone] = useState(() => loadDone(courseId));
-  const [studyMode, setStudyMode] = useState(() => localStorage.getItem(modeKey(courseId)) === '1');
 
   const isDone = useCallback((key: string) => done.has(key), [done]);
 
@@ -39,21 +37,10 @@ export function useProgress(courseId: string) {
 
   const resetProgress = useCallback(() => save(new Set()), [save]);
 
-  const toggleStudyMode = useCallback(() => {
-    setStudyMode((prev) => {
-      const next = !prev;
-      if (next) localStorage.setItem(modeKey(courseId), '1');
-      else localStorage.removeItem(modeKey(courseId));
-      return next;
-    });
-  }, [courseId]);
-
   return {
     isDone,
     toggleDone,
     resetProgress,
     doneCount: done.size,
-    studyMode,
-    toggleStudyMode,
   };
 }

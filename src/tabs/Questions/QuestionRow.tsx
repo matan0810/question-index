@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import QuestionSummary from '../../components/question/QuestionSummary';
 import QuestionTags, { type QuestionLinks } from '../../components/question/QuestionTags';
-import StudyButtons, { type StudyMarks } from '../../components/question/StudyButtons';
+import StudyMenu, { type StudyMarks } from '../../components/question/StudyMenu';
 import Subparts from '../../components/question/Subparts';
 import Icon from '../../components/ui/Icon';
 import type { Found } from '../../utils/questionSearch';
@@ -60,7 +60,7 @@ export default function QuestionRow({ found, color, goToExam, study, ...links }:
       </div>
       <div className="question-row-side">
         {q.points !== undefined && <span className="paper-points">{pointsText(q.points)}</span>}
-        {study && <StudyButtons questionKey={key} {...study} />}
+        {study && <StudyMenu questionKey={key} {...study} />}
       </div>
     </li>
   );

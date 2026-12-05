@@ -44,12 +44,15 @@ export default function CourseApp({ course }: { course: CourseData }) {
     document.title = courseTitle(COURSE.name, COURSE.number);
   }, [COURSE]);
 
-  const { isDone, toggleDone, studyMode } = progress;
+  const { isDone, toggleDone } = progress;
   const { hasLabel, toggleLabel } = labels;
   const study = useMemo(
-    () => (studyMode ? { isDone, toggleDone, hasLabel, toggleLabel } : null),
-    [studyMode, isDone, toggleDone, hasLabel, toggleLabel],
+    () => ({ isDone, toggleDone, hasLabel, toggleLabel }),
+    [isDone, toggleDone, hasLabel, toggleLabel],
   );
+  // What only means something once the student has marked a question: their progress, the
+  // filter by marks and how they stand in Insights.
+  const marked = progress.doneCount + labels.labelCount > 0;
   const resetAll = () => {
     progress.resetProgress();
     labels.resetLabels();
@@ -59,13 +62,13 @@ export default function CourseApp({ course }: { course: CourseData }) {
     <FamiliesContext.Provider value={families}>
       <div className="course-page" style={{ '--course': courseColor(course) } as CSSProperties}>
         <ScrollProgress />
-        <TopBar course={COURSE} studyMode={studyMode} toggleStudyMode={progress.toggleStudyMode} />
+        <TopBar course={COURSE} />
         <CourseHero
           course={COURSE}
           exams={exams}
           filters={global}
           progress={
-            studyMode
+            marked
               ? { done: progress.doneCount, labels: labels.labelCount, total, reset: resetAll }
               : null
           }
@@ -82,6 +85,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
           activeLecturer={global.activeLecturer}
           globalLatestYear={globalLatestYear}
           study={study}
+          marked={marked}
         />
         <Footer />
       </div>

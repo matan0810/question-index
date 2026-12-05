@@ -99,8 +99,9 @@ its own, an exam opens over it, and the back button returns to the list.
   questions of that topic or type), its family of recurring questions, its text and its
   subparts; a subpart with a topic of its own shows it. A topic that left the syllabus is
   dimmed and marked.
-- Study mode: three marks on each question, each on or off by itself (done, hard, later); the
-  paper shows how many are done, hard and for later, and the list shows done of total.
+- Marks: three on each question, each on or off by itself (done, hard, later), behind one
+  small ⋯ button that opens a menu, so they take no room and are never set by a stray tap. Once
+  the student has marked anything, the paper shows how many are done, hard and for later.
 - "Hide the latest year" hides that year's exams, to practise on them blind.
 
 ### Questions
@@ -108,7 +109,7 @@ its own, an exam opens over it, and the back button returns to the list.
 Every question in view (the tab's address keeps its old name, `tab=search`), searched by text
 (its summary, its topics' names, its exam) and narrowed by facets: topic (grouped under the
 chapter most of its questions belong to; a chapter's name picks the whole chapter), question
-type, year, session, semester, lecturer, and in study mode the student's marks. Within a facet
+type, year, session, semester, lecturer, and, once anything is marked, the student's marks. Within a facet
 the values are alternatives; across facets all must hold. Each value shows how many questions
 choosing it would show, given every other filter; a value that would show none is left out
 unless it is chosen. A facet's values sit in the address comma-separated (`topic=trees,graphs`);
@@ -120,7 +121,7 @@ unknown values are ignored.
 - Questions whose every topic left the syllabus are hidden unless asked for; the latest year
   can be hidden to practise on it blind.
 - A row: where it comes from (year, session, semester, question number, which opens the exam's
-  paper), its tags, text and subparts, its points, and in study mode the three marks. On a
+  paper), its tags, text and subparts, its points, and the ⋯ menu of marks. On a
   phone the number goes and the points join the source line.
 - 50 rows at a time. On a wide screen the facets stand beside the results; on a phone they
   open in a sheet from the bottom whose button shows how many questions it will show.
@@ -140,7 +141,7 @@ line on top that says so, with "שינוי" leading to the filters. The numbers 
 - **Points per topic.** A subpart with its own topic gives its points to that topic; the rest
   of the question's points go to the question's topic. Per exam: the total over the number of
   exams in view.
-- **Study standing** (study mode only): how many of the 8 top topics have at least one question
+- **Study standing** (once anything is marked): how many of the 8 top topics have at least one question
   in view marked done; next up is the first top topic neither practised nor marked hard.
 - **What matters most:** the 8 topics in the most exams (ties by points), each in its
   chapter's colour, with its points per exam and a bar of its share of exams.
@@ -172,10 +173,13 @@ every key is a real question, listed once.
 - `?family=<id>` filters Questions to the family, with its method above the results. An unknown id
   is ignored.
 
-### Study mode
+### Marks
 
-Off by default, per course. Each question cycles none → done → hard → later; the header counts
-them, and Questions filters by them. Everything stays on the device.
+Always available, with no switch: each question's ⋯ menu sets done, hard and later, each on or
+off by itself. Nothing about them shows until the student marks something; from then on the
+course header shows the progress, Questions filters by the marks and Insights shows the study
+standing. Everything stays on the device, per course. The key `studyMode_<course>` of the old
+switch is no longer read.
 
 ## 4. Offline copy and installing
 
