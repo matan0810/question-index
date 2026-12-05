@@ -17,14 +17,15 @@ export function useTabNavigation(
   const isExcludedRef = useLatest(isExcluded);
 
   // One setParams call so the tab + filter land atomically; two calls would race against the same prev.
-  const goToSearch = useCallback(
-    (filterKey: string, filterValue: string, { revealExcluded = false } = {}) => {
+  // `values` are Questions filters by address key, such as { topic: 'trees', year: '2023' }.
+  const goToQuestions = useCallback(
+    (values: Readonly<Record<string, string>>, { revealExcluded = false } = {}) => {
       setParamsRef.current(
         (prev) => {
           const next = new URLSearchParams(prev);
           next.set('tab', 'search');
           SEARCH_KEYS.forEach((k) => next.delete(k));
-          if (filterValue) next.set(filterKey, filterValue);
+          for (const [key, value] of Object.entries(values)) if (value) next.set(key, value);
           if (revealExcluded) next.set('showExcl', '1');
           return next;
         },
@@ -32,6 +33,11 @@ export function useTabNavigation(
       );
     },
     [setParamsRef],
+  );
+  const goToSearch = useCallback(
+    (key: string, value: string, options?: { revealExcluded?: boolean }) =>
+      goToQuestions({ [key]: value }, options),
+    [goToQuestions],
   );
 
   const goToTopic = useCallback(
@@ -54,5 +60,14 @@ export function useTabNavigation(
     [setParamsRef],
   );
 
-  return { activeTab, setActiveTab, goToTopic, goToChapter, goToType, goToFamily, goToExam };
+  return {
+    activeTab,
+    setActiveTab,
+    goToQuestions,
+    goToTopic,
+    goToChapter,
+    goToType,
+    goToFamily,
+    goToExam,
+  };
 }

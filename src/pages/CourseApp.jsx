@@ -47,8 +47,16 @@ export default function CourseApp() {
 
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const { activeTab, setActiveTab, goToTopic, goToChapter, goToType, goToFamily, goToExam } =
-    useTabNavigation(searchParams, setSearchParams, isExcluded);
+  const {
+    activeTab,
+    setActiveTab,
+    goToQuestions,
+    goToTopic,
+    goToChapter,
+    goToType,
+    goToFamily,
+    goToExam,
+  } = useTabNavigation(searchParams, setSearchParams, isExcluded);
 
   // Global header filters (lecturer ∩ year range) — narrow every tab and the
   // format banner at once. `displayExams` is the filtered list every tab sees.
@@ -127,14 +135,11 @@ export default function CourseApp() {
         )}
         {activeTab === 'heatmap' && (
           <Heatmap
-            stats={stats}
-            setSearchTopic={goToTopic}
             exams={displayExams}
+            chapters={CHAPTERS}
             topicHe={TOPIC_HE}
             isExcluded={isExcluded}
-            colorsUI={colorsUI}
-            trendFromYear={TREND_FROM_YEAR}
-            colors={COLORS}
+            goToQuestions={goToQuestions}
           />
         )}
         {activeTab === 'exams' && (

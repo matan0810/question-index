@@ -42,6 +42,17 @@ export const STRINGS = {
   cancel: 'ביטול',
 
   noData: 'אין נתונים',
+  heatTitle: 'מפת חום',
+  heatSub:
+    'כמה שאלות היו בכל נושא בכל שנה. לחצו על פרק כדי לראות את הנושאים שלו, ועל שנה כדי לפרק אותה למועדים.',
+  heatTopic: 'נושא',
+  heatTotal: 'סה״כ',
+  heatWholeChapter: 'כל הפרק',
+  heatLess: 'פחות',
+  heatMore: 'יותר',
+  heatUp: 'עולה',
+  heatDown: 'יורד',
+  heatScroll: 'החליקו לשנים קודמות',
   insightsBasedOn: 'מבוסס על',
   insightsAllLecturers: 'כל המרצים',
   insightsChange: 'שינוי',
@@ -155,6 +166,13 @@ export const practisedText = (done: number, total: number) => `תרגלת ${done
 export const examCountLine = (exams: number) => (exams === 1 ? 'מבחן אחד' : `${exams} מבחנים`);
 export const questionCount = (n: number) => (n === 1 ? 'שאלה אחת' : `${n} שאלות`);
 export const fromExams = (n: number) => (n === 1 ? 'ממבחן אחד' : `מתוך ${n} מבחנים`);
+export const topicCount = (n: number) => (n === 1 ? 'נושא אחד' : `${n} נושאים`);
+export const heatTrendNote = (years: number) =>
+  `עולה או יורד: ב־${years} השנים האחרונות הנושא הופיע בהרבה יותר, או בהרבה פחות, מבחנים מבעבר. ריחוף מראה את המספרים.`;
+export const heatTrendTitle = (recent: number, of: number, earlier: number, ofEarlier: number) =>
+  `ב־${recent} מתוך ${of} המבחנים האחרונים, לעומת ${earlier} מתוך ${ofEarlier} קודם`;
+export const heatCellTitle = (name: string, when: string, n: number) =>
+  `${name} · ${when} · ${questionCount(n)}`;
 export const moreTopics = (n: number) => `עוד ${n} נושאים`;
 export const showQuestions = (n: number) => `הצגת ${questionCount(n)}`;
 export const showMore = (n: number) => `הצגת עוד ${n}`;

@@ -135,6 +135,18 @@ describe('topicChapters', () => {
     });
     expect(topicChapters([e]).get('t')).toBe('ב');
   });
+
+  it('places a topic that is never a main topic by the questions it appears in', () => {
+    const e = exam({
+      questions: [
+        question({ topic: 't', chapter: 'א', topics: ['side'] }),
+        question({ topic: 'u', chapter: 'ג', subparts: [{ id: 'א', topic: 'side' }] }),
+        question({ topic: 'v', chapter: 'ג', topics: ['side', 't'] }),
+      ],
+    });
+    expect(topicChapters([e]).get('side')).toBe('ג');
+    expect(topicChapters([e]).get('t')).toBe('א');
+  });
 });
 
 describe('typeMix', () => {

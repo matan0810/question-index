@@ -166,6 +166,27 @@ async function main() {
   await page.locator('.exams-search input').fill('');
   step('exams: the paper opens, the next exam follows, the list marks it and searches');
 
+  await page.goto(`${url}#/course/discrete?tab=heatmap`);
+  const chapters = page.locator('.heat-chapter th button');
+  await chapters.nth(1).click();
+  await page.locator('.heat-chapter th button[aria-expanded="true"]').nth(1).waitFor();
+  const years = await page.locator('.heat-year').count();
+  await page.locator('.heat-year button').first().click();
+  await page.waitForFunction((n) => document.querySelectorAll('.heat-year').length > n, years, {
+    timeout: 3000,
+  });
+  await page.locator('.heat-year button').first().click();
+  const cell = page.locator('.heat-topic button.heat-cell').first();
+  const count = Number(await cell.innerText());
+  await cell.click();
+  await page.waitForFunction(() => /tab=search/.test(location.hash) && /year=/.test(location.hash));
+  await page.waitForFunction(
+    (n) => document.querySelectorAll('.question-row').length === n,
+    count,
+    { timeout: 3000 },
+  );
+  step('heat map: a chapter opens, a year opens into its sessions, a cell shows its questions');
+
   // The student's progress is the most valuable thing the site keeps: it must survive a reload.
   await page.goto(`${url}#/course/discrete?tab=search&topic=pigeonhole`);
   await page.locator('.question-row').first().waitFor();
@@ -242,7 +263,7 @@ async function main() {
     await phone.goto(`${url}#/course/discrete?tab=${id}`);
     await phone.getByRole('heading', { level: 1 }).waitFor();
     await phone.locator(TAB_CONTENT).first().waitFor();
-    if (id !== 'heatmap') await noOverflow(phone, `phone ${label}`);
+    await noOverflow(phone, `phone ${label}`);
   }
   await phone.goto(`${url}#/course/discrete?tab=search`);
   await phone.getByRole('button', { name: 'סינון', exact: true }).click();

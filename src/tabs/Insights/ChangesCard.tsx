@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import Icon from '../../components/ui/Icon';
 import type { TopicTrend } from '../../utils/insights';
 import { STRINGS, changesSub, changesVersus, ofText } from '../../strings';
-import InsightCard from './InsightCard';
+import InsightCard from '../../components/ui/InsightCard';
 
 interface Props {
   ups: readonly TopicTrend[];

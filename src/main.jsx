@@ -24,6 +24,7 @@ import './styles/question.css';
 import './styles/insights.css';
 import './styles/exams.css';
 import './styles/questions.css';
+import './styles/heatmap.css';
 import App from './App.jsx';
 import { ThemeProvider } from './context/ThemeContext.tsx';
 import { registerServiceWorker } from './security/scriptUrl';

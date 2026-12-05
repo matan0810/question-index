@@ -4,7 +4,7 @@
 // Truthy values in first-seen order, deduped — the shape both aggregators below
 // need so a multi-part question surfaces under each distinct topic/type it
 // covers, headline value first.
-import type { Question } from '../courses/types';
+import type { FullQuestion, Question } from '../courses/types';
 
 const distinct = (values: readonly (string | undefined)[]): string[] => [
   ...new Set(values.filter((v): v is string => Boolean(v))),
@@ -27,6 +27,9 @@ export const questionTypes = (q: Question): string[] =>
 // True when a question still belongs to the syllabus — i.e. at least one of the
 // topics it touches is not excluded. A question is "לא בחומר" only when every
 // topic it covers has been dropped from the course.
+/** The chapters a question belongs to: its own and any it also draws on. */
+export const questionChapters = (q: FullQuestion): string[] => [q.chapter, ...(q.chapters ?? [])];
+
 export const questionInSyllabus = (q: Question, isExcluded: (topic: string) => boolean): boolean =>
   questionTopics(q).some((t) => !isExcluded(t));
 

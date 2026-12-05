@@ -4,7 +4,7 @@ import MathText from '../../components/question/MathText';
 import type { Exam, Trap } from '../../courses/types';
 import { STRINGS, recurringOpenAll, recurringShowAll, recurringSub } from '../../strings';
 import { orderFamilies } from '../../utils/families';
-import InsightCard from './InsightCard';
+import InsightCard from '../../components/ui/InsightCard';
 import YearStrip from './YearStrip';
 
 const SHOWN = 5;

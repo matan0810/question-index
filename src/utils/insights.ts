@@ -113,19 +113,27 @@ export interface TopTopic {
   trend: Trend;
 }
 
-/** For each topic, the chapter of most of the questions it is the main topic of. */
+/**
+ * For each topic, the chapter of most of the questions it is the main topic of; a topic that
+ * is never a main topic takes the chapter of most of the questions it appears in.
+ */
 export function topicChapters(exams: readonly Exam[]): Map<string, string> {
-  const tally = new Map<string, Map<string, number>>();
+  const main = new Map<string, Map<string, number>>();
+  const any = new Map<string, Map<string, number>>();
+  const add = (tally: typeof main, topic: string, chapter: string) => {
+    let byChapter = tally.get(topic);
+    if (!byChapter) tally.set(topic, (byChapter = new Map()));
+    byChapter.set(chapter, (byChapter.get(chapter) ?? 0) + 1);
+  };
   for (const exam of exams)
     for (const q of exam.questions) {
-      if (q.missing || !q.topic) continue;
-      let byChapter = tally.get(q.topic);
-      if (!byChapter) tally.set(q.topic, (byChapter = new Map()));
-      byChapter.set(q.chapter, (byChapter.get(q.chapter) ?? 0) + 1);
+      if (q.missing) continue;
+      if (q.topic) add(main, q.topic, q.chapter);
+      for (const t of questionTopics(q)) add(any, t, q.chapter);
     }
   const result = new Map<string, string>();
-  for (const [topic, byChapter] of tally) {
-    const [best] = [...byChapter].sort((a, b) => b[1] - a[1]);
+  for (const [topic, byChapter] of any) {
+    const [best] = [...(main.get(topic) ?? byChapter)].sort((a, b) => b[1] - a[1]);
     if (best) result.set(topic, best[0]);
   }
   return result;

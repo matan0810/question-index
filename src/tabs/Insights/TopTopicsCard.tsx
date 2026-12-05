@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { TopTopic } from '../../utils/insights';
 import { STRINGS, aboutPoints, topSub } from '../../strings';
-import InsightCard from './InsightCard';
+import InsightCard from '../../components/ui/InsightCard';
 
 interface Props {
   topics: readonly TopTopic[];

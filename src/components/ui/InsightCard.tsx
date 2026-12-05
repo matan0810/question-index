@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import Icon, { type IconName } from '../../components/ui/Icon';
+import Icon, { type IconName } from './Icon';
 
 interface Props {
   icon: IconName;

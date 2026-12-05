@@ -1,0 +1,272 @@
+/* ============================================================
+   HEAT MAP: topics down, years across. Rules: DESIGN.md, "Heat map".
+   ============================================================ */
+
+.heat-legend {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  margin: -6px 0 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.heat-legend span {
+  margin-inline: 3px;
+}
+.heat-swatch {
+  inline-size: 22px;
+  block-size: 14px;
+  border-radius: 5px;
+}
+
+/* The shades: the course's colour, from a tint to a deep tone. */
+:is(.heat-cell, .heat-swatch)[data-level='0'] {
+  background: var(--well);
+}
+:is(.heat-cell, .heat-swatch)[data-level='1'] {
+  background: color-mix(in oklab, var(--course) 18%, var(--card-bg));
+}
+:is(.heat-cell, .heat-swatch)[data-level='2'] {
+  background: color-mix(in oklab, var(--course) 42%, var(--card-bg));
+}
+:is(.heat-cell, .heat-swatch)[data-level='3'] {
+  background: var(--course);
+  color: #fff;
+}
+:is(.heat-cell, .heat-swatch)[data-level='4'] {
+  background: color-mix(in oklab, var(--course) 62%, #000);
+  color: #fff;
+}
+:root[data-dark] :is(.heat-cell, .heat-swatch)[data-level='1'] {
+  background: color-mix(in oklab, var(--course) 40%, var(--card-bg));
+}
+:root[data-dark] :is(.heat-cell, .heat-swatch)[data-level='2'] {
+  background: color-mix(in oklab, var(--course) 70%, var(--card-bg));
+}
+:root[data-dark] :is(.heat-cell, .heat-swatch)[data-level='3'] {
+  background: color-mix(in oklab, var(--course) 75%, #fff);
+  color: var(--series-ink);
+}
+:root[data-dark] :is(.heat-cell, .heat-swatch)[data-level='4'] {
+  background: color-mix(in oklab, var(--course) 45%, #fff);
+  color: var(--series-ink);
+}
+
+.heat-scroll {
+  overflow-x: auto;
+}
+.heat {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-size: 13px;
+}
+.heat th {
+  font-weight: 400;
+  text-align: start;
+}
+.heat-corner {
+  font-size: 12px;
+  color: var(--muted);
+  vertical-align: bottom;
+}
+
+/* ---------- Years ---------- */
+.heat-year {
+  min-inline-size: 52px;
+  vertical-align: bottom;
+}
+.heat-year button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inline-size: 100%;
+  padding: 2px 0 6px;
+  border-radius: 8px;
+  text-align: center;
+}
+.heat-year button:hover {
+  background: var(--hover-bg);
+}
+.heat-year b {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--dark);
+}
+.heat-year small {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.heat-year.is-latest b,
+.heat-year.is-latest small {
+  color: var(--course);
+}
+:root[data-dark] .heat-year.is-latest b,
+:root[data-dark] .heat-year.is-latest small {
+  color: color-mix(in oklab, var(--course) 55%, #fff);
+}
+.heat-year button[aria-expanded='true'] {
+  background: var(--well);
+}
+
+/* ---------- Rows ---------- */
+.heat-chapter th,
+.heat-topic th {
+  min-inline-size: 150px;
+  max-inline-size: 300px;
+  padding-inline-end: 14px;
+}
+.heat-chapter th button,
+.heat-chapter-title button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  inline-size: 100%;
+}
+.heat-chevron {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 9px;
+  background: var(--well);
+  color: var(--text);
+}
+[aria-expanded='true'] > .heat-chevron {
+  background: var(--c);
+  color: var(--card-bg);
+}
+.heat-chapter-name {
+  font-size: 15px;
+  font-weight: 800;
+}
+.heat-chapter th small,
+.heat-chapter-title small {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.heat-topic th {
+  padding-inline-start: 36px;
+  color: var(--text);
+}
+.heat-topic.is-excluded th,
+.heat-topic.is-excluded .heat-cell {
+  opacity: 0.5;
+}
+.heat-excluded {
+  margin-inline-start: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.heat td {
+  padding: 0;
+}
+.heat-cell {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  min-inline-size: 38px;
+  block-size: 34px;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 800;
+  color: var(--dark);
+}
+button.heat-cell {
+  cursor: pointer;
+}
+button.heat-cell:hover {
+  outline: 2px solid var(--dark);
+  outline-offset: -2px;
+}
+.heat-chapter .heat-cell {
+  block-size: 46px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.heat-total {
+  padding-inline: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--dark);
+}
+th.heat-total {
+  color: var(--muted);
+}
+.heat-trend {
+  white-space: nowrap;
+}
+
+/* "Rising" and "falling": small, beside the topic. */
+.trend-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.trend-mark.is-up {
+  color: var(--done-text);
+}
+.trend-mark.is-down {
+  color: var(--hard);
+}
+
+.heat-hint,
+.heat-note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Phone: the names stay, the years scroll ---------- */
+@media (max-width: 600px) {
+  .heat {
+    border-spacing: 3px;
+  }
+  .heat thead th:first-child,
+  .heat tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    min-inline-size: 132px;
+    max-inline-size: 150px;
+    background: var(--card-bg);
+    white-space: normal;
+  }
+  .heat-topic th {
+    padding-inline-start: 6px;
+    font-size: 13px;
+  }
+  .heat-topic .trend-mark {
+    display: flex;
+  }
+  .heat-chapter-name {
+    font-size: 14px;
+  }
+  .heat-chapter-title th {
+    padding-top: 10px;
+  }
+  .heat-chapter-title button {
+    position: sticky;
+    inset-inline-start: 0;
+    max-inline-size: calc(100vw - 72px);
+    white-space: normal;
+  }
+  .heat-chapter-sum th {
+    padding-inline-start: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--subdued);
+  }
+  .heat-cell {
+    min-inline-size: 40px;
+  }
+}

@@ -1,5 +1,5 @@
 import { STRINGS, coverageSub } from '../../strings';
-import InsightCard from './InsightCard';
+import InsightCard from '../../components/ui/InsightCard';
 
 const W = 520;
 const H = 150;

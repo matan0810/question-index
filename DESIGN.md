@@ -59,9 +59,24 @@ than the number of questions.
 
 ### Heatmap
 
-Topic × exam: each cell is how many questions of that exam touch that topic. Exams from the
-course's trend year (`TREND_FROM_YEAR`) are marked. Below it, a chart of questions per year
-since that year, for the 5 most frequent topics at first; the student adds or removes topics.
+Topics down, years across: each cell is how many questions of that year touch the topic, the
+same count the Questions tab shows for that topic and year (`src/utils/heatmap.ts`).
+
+- **Rows.** Each chapter is a row of its own, which opens to its topics; the first chapter
+  starts open. A topic sits under the chapter most of its questions belong to (or, if it is
+  never a question's main topic, of the questions it appears in), in syllabus order, those out
+  of the syllabus last and dimmed. A chapter's row counts each question once.
+- **Columns.** One per year, with how many exams it had, the latest year marked. A year's head
+  opens it into one column per exam and closes it again.
+- **Shades.** Four steps of the course colour up to the largest cell, counted separately for
+  chapters' rows and topics' rows; the numbers are in the cells, so the legend is "less → more".
+- **A cell** with questions opens them in the Questions tab: the topic (or chapter) and the
+  year, or the exam's year, session and semester.
+- **Trends.** A small "עולה" or "יורד" by a topic that rose or fell, by the Insights rule
+  below; hovering it gives the numbers. No chart: the trends belong to Insights.
+- **On a phone** the topic names stay put and the years scroll sideways, the newest next to the
+  names; a chapter's name takes a line of its own above its row, and a topic's trend goes under
+  its name. The page itself never scrolls sideways.
 
 ### Exams
 
@@ -88,8 +103,8 @@ its own, an exam opens over it, and the back button returns to the list.
 Every question in view (the tab's address keeps its old name, `tab=search`), searched by text
 (its summary, its topics' names, its exam) and narrowed by facets: topic (grouped under the
 chapter most of its questions belong to; a chapter's name picks the whole chapter), question
-type, year, session, semester, lecturer, and in study mode the student's marks. Within a facet the values are
-alternatives; across facets all must hold. Each value shows how many questions choosing it
+type, year, session, semester, lecturer, and in study mode the student's marks. Within a facet
+the values are alternatives; across facets all must hold. Each value shows how many questions choosing it
 would show, given every other filter. A facet's values sit in the address comma-separated
 (`topic=trees,graphs`); unknown values are ignored.
 

@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { TypeMix } from '../../utils/insights';
 import { STRINGS, askSub } from '../../strings';
-import InsightCard from './InsightCard';
+import InsightCard from '../../components/ui/InsightCard';
 
 // A share too thin to hold its number inside the bar shows it only on hover.
 const LABEL_MIN = 0.08;

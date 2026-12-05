@@ -2,7 +2,7 @@ import type { Exam, FullQuestion } from '../courses/types';
 import type { LabelKey } from '../hooks/useLabels';
 import { questionKey } from './keys';
 import { UNKNOWN_LECTURER } from './lecturers';
-import { questionInSyllabus, questionTopics, questionTypes } from './questions';
+import { questionChapters, questionInSyllabus, questionTopics, questionTypes } from './questions';
 import { sortExams } from './sorting';
 
 // The Questions tab's search: every question in view, narrowed by text and by facets.
@@ -60,7 +60,7 @@ export interface Found {
 export function facetValues(exam: Exam, q: FullQuestion): Record<Facet, string[]> {
   return {
     topic: questionTopics(q),
-    chapter: [q.chapter, ...(q.chapters ?? [])],
+    chapter: questionChapters(q),
     type: questionTypes(q),
     year: [String(exam.year)],
     moed: [exam.moed],
