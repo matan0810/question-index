@@ -5,6 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import { COURSE_LIST } from '../index';
 import { FAMILY_ID, familyMembers, questionKey } from '../../utils/families';
+import { splitMath } from '../../math/latex';
 
 describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
   const { EXAMS, TOPIC_HE, QUESTION_TYPES, CHAPTERS, TRAPS } = course;
@@ -105,7 +106,17 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
   it('keeps notes for the data out of the text a student reads', () => {
     for (const [where, q] of allQuestions)
       for (const text of [q.summary, ...(q.subparts ?? []).map((s) => s.summary ?? '')])
-        expect(text, where).not.toMatch(/EXCLUDED|TODO/);
+        for (const p of splitMath(text).filter((p) => !p.math))
+          expect(p.text, where).not.toMatch(/EXCLUDED|TODO|\[[A-Z]+\]/);
+  });
+
+  // Outside $…$ the text is shown as it is: a LaTeX command there reaches the student raw.
+  it('keeps LaTeX inside its formulas', () => {
+    for (const [where, q] of allQuestions)
+      for (const text of [q.summary, ...(q.subparts ?? []).map((s) => s.summary ?? '')]) {
+        const prose = splitMath(text).filter((p) => !p.math);
+        for (const p of prose) expect(p.text, where).not.toMatch(/\\[a-zA-Z;,!]/);
+      }
   });
 
   // Families of recurring questions are curated by hand (scripts/families.ts only suggests).

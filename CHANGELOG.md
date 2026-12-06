@@ -17,6 +17,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 - When the years chosen are too few to compare recent exams with earlier ones, Insights says
   so and offers every year, instead of the card silently missing.
+- Items numbered (i), (ii), … in a question are shown once, not in the text and again below it.
+- Leftover markings in some questions are gone: a "[MC]" tag in 20 discrete-maths questions, and
+  stray LaTeX in two calculus questions.
 - Choosing a filter on a computer no longer moves the filters under the pointer.
 - The course button no longer changes colour after the rest of the page when the theme switches.
 

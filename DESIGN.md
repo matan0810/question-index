@@ -186,7 +186,8 @@ unknown values are ignored.
 - A row: where it comes from (year, session, semester, question number, which opens the exam's
   paper), its tags, its text, its points, and the ⋯ menu of marks. The text lists each part
   once: a text written "א) … ב) …" takes its subparts under the parts they name (`א.i` under
-  `א`), and a part of another topic names it, with "לא בחומר" when it left the syllabus
+  `א`), items a part's text spells out ("(i) … (ii) …") stand for its subparts in the text's
+  wording, so nothing reads twice, and a part of another topic names it, with "לא בחומר" when it left the syllabus
   (`questionLayout`, `src/utils/parts.ts`). On a
   phone the number goes and the points join the source line.
 - 50 rows at a time. On a wide screen the facets stand beside the results; on a phone they

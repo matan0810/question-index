@@ -83,7 +83,7 @@ export const EXAMS: Exam[] = [
         chapter: 'ג',
         type: 'אמת/שקר',
         topic: 'power_series',
-        summary: '$\\frac{x}{(1-x)^2}=\\sum nx^n$,\\; $\\sum \\frac{n!}{n^n}x^n$',
+        summary: '$\\frac{x}{(1-x)^2}=\\sum nx^n$, $\\sum \\frac{n!}{n^n}x^n$',
       },
       {
         id: 'ג7',
@@ -443,7 +443,7 @@ export const EXAMS: Exam[] = [
         chapter: 'ב',
         type: 'הוכחה',
         topic: 'int_series_link',
-        summary: '$f$ מונוטונית — $\\frac{1}{n}\\sum f(k/n) \\leq \\int f$,\\; $\\lim=\\int f$',
+        summary: '$f$ מונוטונית — $\\frac{1}{n}\\sum f(k/n) \\leq \\int f$, $\\lim=\\int f$',
       },
       {
         id: 'ג5',
