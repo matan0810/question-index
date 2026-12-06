@@ -94,7 +94,7 @@ The gear in the top bar opens the settings, at the side of a wide screen and fro
 a phone, with an address of its own (`?settings=1`), so Back closes them. They hold the theme
 (light and dark side by side, the one on plain to see), the student's progress in the course
 with two separate erases, "solved" (`איפוס ההתקדמות`) and the hard and later marks
-(`ניקוי הסימונים`), each asking first, and what the site is, what it keeps and its version.
+(`ניקוי הסימונים`), each asking first, and what the site is and its version.
 Erasing lives there, away from the progress the student looks at every day.
 
 Cards whose reading is not obvious (topic ranking, heat map, and the Insights cards) carry a

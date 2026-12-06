@@ -16,7 +16,6 @@ export default function About() {
         </div>
       </div>
       <p>{STRINGS.aboutBody}</p>
-      <p className="settings-note">{STRINGS.aboutPrivacy}</p>
       <p className="settings-note">{versionText(APP_VERSION)}</p>
     </section>
   );
