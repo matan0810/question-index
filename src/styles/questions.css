@@ -13,7 +13,6 @@
 }
 .search-bar,
 .questions-aside,
-.questions-list,
 .family-banner {
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
@@ -289,33 +288,36 @@
   font-weight: 400;
   color: var(--muted);
 }
+/* Each question a card of its own, its chapter's colour along its start edge: questions
+   read apart at a glance, and the colour says which chapter without a word. */
 .questions-list {
+  display: grid;
+  gap: 12px;
   margin: 0;
-  padding: 6px 30px;
+  padding: 0;
   list-style: none;
 }
 .question-row {
   display: grid;
-  grid-template-columns: 30px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 14px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--row-divider);
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--c);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow-soft);
 }
-.question-row:last-child {
-  border-bottom: 0;
-}
-.question-row-number {
-  display: grid;
+.question-done {
+  display: inline-grid;
   place-items: center;
-  inline-size: 28px;
-  block-size: 28px;
-  font-size: 18px;
-  font-weight: 800;
-}
-.question-row.is-done .question-row-number {
+  inline-size: 18px;
+  block-size: 18px;
+  margin-inline-end: 6px;
   border-radius: 99px;
   background: var(--done-text);
   color: var(--card-bg);
+  vertical-align: -3px;
 }
 .question-source {
   margin: 0 0 4px;
@@ -446,14 +448,13 @@
     padding-block: 9px;
   }
   .questions-list {
-    padding: 4px 16px;
-    border-radius: 20px;
+    gap: 10px;
   }
   .question-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
+    padding: 16px 16px 14px;
   }
-  .question-row-number,
   .question-row-side .paper-points {
     display: none;
   }

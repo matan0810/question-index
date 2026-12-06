@@ -183,13 +183,14 @@ unknown values are ignored.
   look inside it ("only 2023", "only this lecturer"), held in the address and gone when cleared.
 - Questions whose every topic left the syllabus are hidden unless asked for; the latest year
   can be hidden to practise on it blind.
-- A row: where it comes from (year, session, semester, question number, which opens the exam's
+- A question is a card of its own, its chapter's colour along its start edge, so questions
+  read apart. A card: where it comes from (year, session, semester, question number, which opens the exam's
   paper), its tags, its text, its points, and the ⋯ menu of marks. The text lists each part
   once: a text written "א) … ב) …" takes its subparts under the parts they name (`א.i` under
   `א`), items a part's text spells out ("(i) … (ii) …") stand for its subparts in the text's
   wording, so nothing reads twice, and a part of another topic names it, with "לא בחומר" when it left the syllabus
-  (`questionLayout`, `src/utils/parts.ts`). On a
-  phone the number goes and the points join the source line.
+  (`questionLayout`, `src/utils/parts.ts`). A solved
+  question has a check before its source. On a phone the points join the source line.
 - 50 rows at a time. On a wide screen the facets stand beside the results; on a phone they
   open in a sheet from the bottom whose button shows how many questions it will show.
 

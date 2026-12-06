@@ -29,11 +29,13 @@ export default function QuestionRow({ found, color, goToExam, study, ...links }:
       className={`question-row${done ? ' is-done' : ''}`}
       style={{ '--c': color } as CSSProperties}
     >
-      <span className="question-row-number ink-c" aria-hidden="true">
-        {done ? <Icon name="check" size={16} /> : number}
-      </span>
       <div className="question-row-body">
         <p className="question-source">
+          {done && (
+            <span className="question-done" role="img" aria-label={STRINGS.studyDone}>
+              <Icon name="check" size={12} />
+            </span>
+          )}
           <button
             type="button"
             title={STRINGS.questionsOpenExam}

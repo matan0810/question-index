@@ -36,6 +36,7 @@
   --subdued: #8a7d70;
   --bar-bg: #f3eee6;
   --row-divider: #f3eee6;
+  --card-shadow-soft: 0 1px 2px rgb(60 40 10 / 4%), 0 4px 14px rgb(60 40 10 / 5%);
   --hover-bg: #faf6ef;
   --done-bg: #e8f2ec;
   --done-border: #cfe6d7;
@@ -71,6 +72,7 @@
   --subdued: #a69e92;
   --bar-bg: #2f2b26;
   --row-divider: #2c2823;
+  --card-shadow-soft: 0 1px 2px rgb(0 0 0 / 30%);
   --hover-bg: #2a2620;
   --done-bg: #1d3427;
   --done-border: #2f5c42;
