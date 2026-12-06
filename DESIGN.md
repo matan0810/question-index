@@ -230,6 +230,11 @@ line on top that says so, with "שינוי" leading to the filters. The numbers 
   at 10 and 20. The pointer on the curve adds a point of its own, "k topics · N%"; a marked
   point (a real button, for the keyboard) or a click on the curve opens exactly those topics'
   questions. No slider: the drawing is the control. Hidden below 12 topics with points.
+  Under it, an honest look back over every exam of the course (not the header's filters, which
+  would leave too few years): from the 5th year on, each year is checked against the topics that
+  appeared in the most earlier exams (out-of-syllabus topics left out), and the line says the
+  share of that year's questions the top 10 covered on average and how many topics 80% took
+  (`src/utils/backtest.ts`). No line before 4 earlier years.
 - **What changed:** up to 6 rising and 6 falling topics, each "N of recent against M of
   earlier", and up to 6 rare topics (in 1 or 2 exams).
 

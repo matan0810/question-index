@@ -205,6 +205,9 @@ export const coverageSub = (k10: number, k20: number | null) =>
 export const coverageAt = (topics: number, share: number) =>
   topics === 1 ? `נושא אחד מכסה ${share}% מהנקודות` : `${topics} נושאים מכסים ${share}% מהנקודות`;
 export const askOpen = (part: string, years: string) => `${part} · ${years}: לשאלות`;
+export const coveragePast = (topics: number, share: number, forEnough: number | null) =>
+  `בעבר, ${topics} הנושאים השכיחים כיסו בממוצע ${share}% משאלות השנה שאחריה.` +
+  (forEnough === null ? '' : ` לכיסוי של 80% צריך ${forEnough} נושאים.`);
 export const coveragePoint = (topics: number, share: number) => `${topics} נושאים · ${share}%`;
 export const changesSub = (recent: number, earlier: number) =>
   `בכמה מ־${recent} המבחנים האחרונים הופיע הנושא, לעומת ${earlier} שלפניהם`;

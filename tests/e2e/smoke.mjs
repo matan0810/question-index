@@ -181,6 +181,11 @@ async function main() {
 
   // The coverage curve: a marked point opens exactly its topics' questions.
   await page.goto(`${url}#/course/discrete?tab=insights`);
+  assert.match(
+    (await page.locator('.coverage-past').textContent()) ?? '',
+    /^בעבר, 10 הנושאים השכיחים כיסו בממוצע \d+%/,
+    'the coverage card says how the top topics did in past years',
+  );
   await page.locator('.coverage-point').first().click();
   await page.waitForFunction(
     () => (location.hash.match(/topic=([^&]*)/)?.[1] ?? '').split('%2C').length === 10,

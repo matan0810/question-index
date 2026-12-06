@@ -617,3 +617,13 @@ button.ask-part:focus-visible {
 .changes-short .text-button {
   color: var(--course);
 }
+
+/* How the most frequent topics did in past years: honest about the past, under the curve. */
+.coverage-past {
+  margin: 14px 0 0;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--border);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--subdued);
+}
