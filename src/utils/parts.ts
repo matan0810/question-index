@@ -26,9 +26,13 @@ export const questionExamPartName = (exam: Exam | undefined, questionId: string)
   return raw ? normalizeExamPart(raw) : null;
 };
 
-// Hebrew ordinals tried first; numeric fallback covers "(1)…(2)…" style.
+// Hebrew ordinals tried first, then "(1)…(2)…", then "(i)…(ii)…". A roman numeral needs both
+// brackets, so that letters in a word are never taken for one.
 const PART_ORDINALS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];
 const PART_NUMBERS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+const PART_ROMANS = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix'];
+const markerPattern = (label: string) =>
+  PART_ROMANS.includes(label) ? `\\(${label}\\)` : `\\(?${label}[).]`;
 
 // Markers inside $…$ math spans are skipped so "(1)" in "$\det(A)=20$" isn't treated as a part.
 const mathSpans = (s: string): [number, number][] => {
@@ -45,7 +49,7 @@ const findMarker = (
   from: number,
   spans: readonly [number, number][],
 ): RegExpExecArray | null => {
-  const re = new RegExp(`\\(?${label}[).]`, 'g');
+  const re = new RegExp(markerPattern(label), 'g');
   re.lastIndex = from;
   let m;
   while ((m = re.exec(summary))) {
@@ -87,7 +91,9 @@ export const splitSummaryParts = (summary: unknown): SummaryParts | null => {
 
   const spans = mathSpans(summary);
   const markers =
-    collectMarkers(summary, PART_ORDINALS, spans) ?? collectMarkers(summary, PART_NUMBERS, spans);
+    collectMarkers(summary, PART_ORDINALS, spans) ??
+    collectMarkers(summary, PART_NUMBERS, spans) ??
+    collectMarkers(summary, PART_ROMANS, spans);
   if (!markers) return null;
 
   const [first] = markers;
@@ -134,6 +140,20 @@ const laid = (label: string, sp: Subpart): LaidSubpart => ({
   ...(sp.topic ? { topic: sp.topic } : {}),
 });
 
+// A part whose text spells its items ("נתון $A$. (i) … (ii) …") above the same items listed as
+// subparts would read twice: the text's items become the subparts, in its fuller wording,
+// each with its subpart's topic.
+function spelledItems(text: string, subs: LaidSubpart[]): { text: string; subs: LaidSubpart[] } {
+  const split = subs.length ? splitSummaryParts(text) : null;
+  if (!split?.parts.every((p) => subs.some((s) => s.label === p.label))) return { text, subs };
+  const items = split.parts.map(({ label, text: wording }) => {
+    const own = subs.find((s) => s.label === label);
+    return { ...own, label, text: wording || (own?.text ?? '') };
+  });
+  const rest = subs.filter((s) => !split.parts.some((p) => p.label === s.label));
+  return { text: split.stem, subs: [...items, ...rest] };
+}
+
 /**
  * A question's text and subparts as one list, each part once. Many questions spell their
  * parts in the text ("א) … ב) …") and list them again as subparts ("א.i", "ב"): a subpart
@@ -154,9 +174,8 @@ export function questionLayout(summary: string, subparts: readonly Subpart[]): Q
       });
     return {
       label,
-      text: text || (own?.summary ?? ''),
       ...(own?.topic ? { topic: own.topic } : {}),
-      subs,
+      ...spelledItems(text || (own?.summary ?? ''), subs),
     };
   });
   const rest = subparts

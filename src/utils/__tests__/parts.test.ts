@@ -182,6 +182,47 @@ describe('questionLayout', () => {
     ]);
   });
 
+  it('takes items spelled in a part’s text as its subparts, with the text’s wording', () => {
+    const layout = questionLayout('א) x; ב) נתון $A$. (i) מצאו בסיס; (ii) האם לכסינה?', [
+      sub('א', 'x'),
+      sub('ב.i', 'בסיס', 'basis'),
+      sub('ב.ii', 'לכסינה'),
+    ]);
+    expect(layout.parts[1]).toEqual({
+      label: 'ב',
+      text: 'נתון $A$.',
+      subs: [
+        { label: 'i', text: 'מצאו בסיס', topic: 'basis' },
+        { label: 'ii', text: 'האם לכסינה?' },
+      ],
+    });
+    expect(questionLayout('נתון $T$. (i) פ"א? (ii) ע"ע?', [sub('i', 'a'), sub('ii', 'b')])).toEqual(
+      {
+        stem: 'נתון $T$.',
+        parts: [
+          { label: 'i', text: 'פ"א?', subs: [] },
+          { label: 'ii', text: 'ע"ע?', subs: [] },
+        ],
+      },
+    );
+  });
+
+  // A part's text that spells its items, followed by the same items listed, reads twice.
+  it('never shows an item of the real data twice, in the text and again beneath it', () => {
+    for (const course of Object.values(COURSE_REGISTRY))
+      for (const exam of course.EXAMS)
+        for (const q of exam.questions) {
+          if (q.missing || !q.subparts?.length) continue;
+          const { stem, parts } = questionLayout(q.summary, q.subparts);
+          const where = `${course.id} ${exam.code} ${q.id}`;
+          const marked = (text: string, label: string) => text.includes(`(${label})`);
+          for (const p of parts) {
+            expect(marked(stem, p.label) && p.label.length > 0, where).toBe(false);
+            for (const s of p.subs) expect(marked(p.text, s.label), where).toBe(false);
+          }
+        }
+  });
+
   it('shows every subpart of the real data exactly once', () => {
     for (const course of Object.values(COURSE_REGISTRY))
       for (const exam of course.EXAMS)
