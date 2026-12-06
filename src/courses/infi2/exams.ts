@@ -143,14 +143,14 @@ export const EXAMS: Exam[] = [
         chapter: 'ג',
         type: 'אמת/שקר',
         topic: 'multivariable',
-        summary: '$f(x,y)=x^2+2x+3xy$ — גבול דיפרנציאבילי (לא בתכנית)',
+        summary: '$f(x,y)=x^2+2x+3xy$ — גבול דיפרנציאבילי',
       },
       {
         id: 'ג2',
         chapter: 'ג',
         type: 'אמת/שקר',
         topic: 'multivariable',
-        summary: '$f(x,y)=x/y$ — שוויון נגזרות חלקיות (לא בתכנית)',
+        summary: '$f(x,y)=x/y$ — שוויון נגזרות חלקיות',
       },
       {
         id: 'ג3',
@@ -1491,8 +1491,7 @@ export const EXAMS: Exam[] = [
         chapter: 'א',
         type: 'הוכחה',
         topic: 'func_sequences',
-        summary:
-          '$f_n\\to f$ במ"ש, כל $f_n$ רציפה ב-$x_0 \\Rightarrow f$ רציפה ב-$x_0$ (חזרה פעם 5!)',
+        summary: '$f_n\\to f$ במ"ש, כל $f_n$ רציפה ב-$x_0 \\Rightarrow f$ רציפה ב-$x_0$',
       },
       {
         id: 'ב3',

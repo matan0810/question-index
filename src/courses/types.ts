@@ -22,6 +22,10 @@ export interface FullQuestion {
   topics?: string[];
   points?: number;
   summary: string;
+  /** The answer, kept with the data and never shown, so practice is not spoiled. */
+  answer?: string;
+  /** A doubt about this entry, to check against the source PDF; never shown. */
+  check?: string;
   subparts?: Subpart[];
   missing?: false;
 }
@@ -38,6 +42,8 @@ export interface MissingQuestion {
   topic?: string;
   topics?: undefined;
   summary?: undefined;
+  answer?: undefined;
+  check?: undefined;
   subparts?: undefined;
 }
 

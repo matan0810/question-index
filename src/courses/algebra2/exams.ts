@@ -5416,6 +5416,7 @@ export const EXAMS: Exam[] = [
       },
       {
         id: 'Q4',
+        check: 'Subpart ב.i reads only "GCD תכונה": complete its wording from the exam.',
         number: 4,
         chapter: 'ג',
         type: 'definition_apply',

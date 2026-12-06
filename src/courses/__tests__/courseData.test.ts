@@ -110,6 +110,12 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
           expect(p.text, where).not.toMatch(/EXCLUDED|TODO|\[[A-Z]+\]/);
   });
 
+  // An answer in the text spoils practice: it is kept in `answer`, which is never shown.
+  it('keeps answers out of the text a student reads', () => {
+    for (const [where, q] of allQuestions)
+      expect(q.summary, where).not.toMatch(/\((\d+|\$[^()$]*=\s*\d[^()$]*\$)\)$/);
+  });
+
   // Outside $…$ the text is shown as it is: a LaTeX command there reaches the student raw.
   it('keeps LaTeX inside its formulas', () => {
     for (const [where, q] of allQuestions)

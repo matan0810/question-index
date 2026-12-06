@@ -58,6 +58,12 @@ export function dataGaps({ EXAMS, TRAPS, RECENT_FROM_YEAR }: CourseInput): Gap[]
       enables: 'the exam paper by parts, "answer N of M"',
     },
     {
+      field: 'entries to check against the source',
+      missing: present.filter((q) => q.check).length,
+      of: present.length,
+      enables: 'trust in those questions (each says what to check, in `check`)',
+    },
+    {
       field: 'verified against the source',
       missing: EXAMS.filter((e) => !e.verified).length,
       of: EXAMS.length,

@@ -298,6 +298,7 @@ The shape is `Exam` in `src/courses/types.ts`; a new course starts with
 | Subpart points   | Together no more than the question's points                                  |
 | Parts            | Point only at questions of their exam                                        |
 | Families         | A unique address-safe id; real questions, each once, from 3 exams or more    |
+| Text             | No notes for the data, no LaTeX outside formulas, no answer at its end       |
 
 **Recommended.** The site works without them and hides what they would enable.
 `npm run data:report` lists what each course lacks, and CI prints the list on every run
@@ -312,5 +313,6 @@ The shape is `Exam` in `src/courses/types.ts`; a new course starts with
 | The date of every exam                     | The order of exams within a year                                 |
 | Parts of every exam                        | The paper by parts, "answer N of M"                              |
 | Every exam checked against its PDF         | The "checked" mark (`verified: true`)                            |
+| No question left to check (`check`)        | Trust in those questions; `check` says what to look at           |
 | Families of recurring questions            | Recurring questions in Insights and on each question             |
 | 4 exams or more in recent years and before | What rose and fell; how questions are asked now                  |
