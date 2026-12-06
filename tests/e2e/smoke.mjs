@@ -263,8 +263,12 @@ async function main() {
   const chips = page.locator('.facet-chip');
   const chipCount = await chips.count();
   const boxes = await page.locator('.facet-check').count();
+  const top = () => chips.first().evaluate((el) => el.getBoundingClientRect().top);
+  await chips.first().scrollIntoViewIfNeeded();
+  const chipTop = await top();
   await chips.first().click();
   await page.waitForFunction(() => /[?&]type=/.test(location.hash));
+  assert.equal(await top(), chipTop, 'the chip stays under the pointer: nothing appears above it');
   assert.equal(await chips.count(), chipCount, 'every chip stays after a choice');
   assert.equal(await page.locator('.facet-check').count(), boxes, 'every topic stays too');
   await page.locator('.facet-check.is-whole').first().click();

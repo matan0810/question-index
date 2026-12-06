@@ -45,7 +45,9 @@ export default function SearchBar({ filters, search, onOpenFilters }: Props) {
           </button>
         )}
       </div>
-      {chips.length > 0 && (
+      {/* On a phone the filters are in a sheet, so the choices show here. On a wide screen the
+          checked boxes show them, and a row appearing above would push the page down. */}
+      {onOpenFilters && chips.length > 0 && (
         <ul className="search-chosen" aria-label={STRINGS.questionsChosen}>
           {chips.map((c) => (
             <li key={`${c.facet}:${c.value}`}>

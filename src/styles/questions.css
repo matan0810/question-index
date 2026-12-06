@@ -137,6 +137,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  /* As tall with "ניקוי" as without, so a first choice moves nothing. */
+  min-block-size: 30px;
 }
 .facet-panel h2 {
   margin: 0;
