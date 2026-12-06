@@ -1,9 +1,29 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { ThemeContext } from './theme';
 
 /** Saved on the device under `theme`: exactly 'dark', anything else is the light theme. */
 const STORAGE_KEY = 'theme';
 const readIsDark = () => localStorage.getItem(STORAGE_KEY) === 'dark';
+
+/**
+ * Turns the theme over in one step: a short cross-fade of the whole page where the browser
+ * can, with every element's own colour transition held back, so no button lags behind the
+ * rest. Without motion when the user asked for less.
+ */
+function switchTheme(apply: () => void) {
+  const root = document.documentElement;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run = () => {
+    root.classList.add('theme-switching');
+    apply();
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => root.classList.remove('theme-switching')),
+    );
+  };
+  if (still || typeof document.startViewTransition !== 'function') run();
+  else document.startViewTransition(run);
+}
 
 // The theme is a manual toggle (`data-dark` on <html>), never the system setting alone.
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -14,9 +34,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(STORAGE_KEY, isDark ? 'dark' : 'light');
   }, [isDark]);
 
-  return (
-    <ThemeContext.Provider value={{ isDark, toggle: () => setIsDark((d) => !d) }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  const toggle = () =>
+    switchTheme(() => {
+      document.documentElement.toggleAttribute('data-dark', !isDark);
+      flushSync(() => setIsDark(!isDark));
+    });
+
+  return <ThemeContext.Provider value={{ isDark, toggle }}>{children}</ThemeContext.Provider>;
 }

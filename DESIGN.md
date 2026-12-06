@@ -23,6 +23,9 @@ The direction is editorial, like a printed study booklet: warm paper (`--bg`), b
 Frank Ruhl Libre for numbers and Heebo for text, square cards with a hard 2px offset shadow.
 Each course has its own colour, the colour of its first chapter, carried by the title, the
 course card, the active tab and the bars.
+Switching between light and dark cross-fades the whole page in about a quarter of a second
+(a view transition), and every colour changes in the same frame, so no control lags behind;
+with reduced motion, or in a browser without view transitions, it changes at once.
 
 **The brand**: the name Pastpaper and its tagline (`brand.json`), and the mark, three past
 papers fanned out in the three chapter colours, the top one checked (`public/favicon.svg`). The
@@ -169,7 +172,8 @@ type, year, session, semester, lecturer, and, once anything is marked, the stude
 the values are alternatives; across facets all must hold. Each value shows how many questions
 choosing it would show, given every other filter. Values keep their place and their order (the
 course's, most asked first) whatever is chosen, so a click never moves what is under the
-pointer; one that would show none is dimmed and cannot be picked, unless it is chosen. Long
+pointer, and nothing appears above them when something is chosen (the chosen values show as
+removable chips only on the phone, where the facets are in a sheet); one that would show none is dimmed and cannot be picked, unless it is chosen. Long
 lists start short (5 topics a chapter, 9 years, 6 lecturers; a chosen one further down shows
 too) and open with "עוד N", which then reads "הצגת פחות" and folds them back. A facet's values sit in the address comma-separated (`topic=trees,graphs`);
 unknown values are ignored.

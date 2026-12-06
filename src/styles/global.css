@@ -198,3 +198,16 @@ textarea {
   display: inline-block;
   vertical-align: middle;
 }
+
+/* Turning the theme over: one short cross-fade of the page, and no element's own colour
+   transition meanwhile (ThemeContext), so nothing lags behind. */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+}

@@ -9,6 +9,15 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- Switching between light and dark fades softly, and the whole page changes together.
+
+### Fixed
+
+- Choosing a filter on a computer no longer moves the filters under the pointer.
+- The course button no longer changes colour after the rest of the page when the theme switches.
+
 ## [1.4.0] - 2026-12-05
 
 ### Changed
