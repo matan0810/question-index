@@ -14,8 +14,28 @@ export const STRINGS = {
   statYears: 'שנים',
   errorTitle: 'משהו השתבש',
   errorText: 'אירעה תקלה בלתי צפויה בעת הצגת העמוד.',
-  themeToDark: 'מעבר למצב לילה',
-  themeToLight: 'מעבר למצב יום',
+  settingsLabel: 'הגדרות',
+  settingsClose: 'סגירת ההגדרות',
+  settingsLook: 'מראה',
+  settingsTheme: 'ערכת צבעים',
+  themeLight: 'בהיר',
+  themeDark: 'כהה',
+  settingsProgressNote: 'נשמרת רק בדפדפן הזה. איפוס לא נוגע בשאלות עצמן, ואי אפשר לבטל אותו.',
+  settingsNothing: 'עוד לא סימנת שאלות בקורס הזה.',
+  resetDone: 'איפוס ההתקדמות',
+  resetDoneTitle: 'איפוס ההתקדמות בקורס',
+  resetDoneBody:
+    'סימוני "פתרתי" יימחקו מכל השאלות בקורס. סימוני "קשה" ו"להמשך" יישארו. אי אפשר לבטל.',
+  resetDoneConfirm: 'איפוס',
+  clearMarks: 'ניקוי הסימונים',
+  clearMarksTitle: 'ניקוי הסימונים בקורס',
+  clearMarksBody:
+    'סימוני "קשה" ו"להמשך" יימחקו מכל השאלות בקורס. סימוני "פתרתי" יישארו. אי אפשר לבטל.',
+  clearMarksConfirm: 'ניקוי',
+  settingsAbout: 'אודות',
+  aboutBody:
+    'כל שאלות המבחנים הקודמים, לפי נושא, שנה וסוג, עם המגמות והמלכודות שחוזרות. המבחנים הוזנו מקובצי המקור, ורובם נבדקו מולם עמוד אחר עמוד.',
+  aboutPrivacy: 'שום דבר לא נשלח לשרת, והאתר עובד גם בלי חיבור לרשת.',
   courseKicker: 'קורס',
   statExams: 'מבחנים',
   statQuestions: 'שאלות',
@@ -27,10 +47,6 @@ export const STRINGS = {
   yearsEvery: 'הכול',
   allLecturers: 'כל המרצים',
   lecturerLabel: 'מרצה',
-  progressReset: 'איפוס',
-  progressResetTitle: 'איפוס כל הסימונים',
-  progressResetBody: 'כל הסימונים יוסרו: פתרתי, קשה ולהמשך. השאלות עצמן לא ישתנו. אי אפשר לבטל.',
-  progressResetConfirm: 'איפוס הכול',
   formatTitle: 'איך נראה המבחן',
   formatChapter: 'פרק',
   tabsLabel: 'טאבים של הקורס',
@@ -224,6 +240,11 @@ export const heatCellTitle = (name: string, when: string, n: number) =>
 export const examsOf = (n: number, of: number) => `${n}/${of} מבחנים`;
 export const percent = (share: number) => `${Math.round(share * 100)}%`;
 /** A course's tab title: its name first, since a tab shows only its start. */
+export const settingsProgress = (course: string) => `ההתקדמות שלי · ${course}`;
+export const settingsDone = (n: number) => (n === 1 ? 'פתרתי שאלה אחת' : `פתרתי ${n} שאלות`);
+export const settingsMarks = (hard: number, later: number) =>
+  `סימנתי ${hard} כקשות ו־${later} להמשך`;
+export const versionText = (version: string) => `גרסה ${version}`;
 export const courseTitle = (name: string) => `${name} · ${STRINGS.brandName}`;
 export const lastYearsText = (n: number) => `${n} אחרונות`;
 export const moreTopics = (n: number) => `עוד ${n} נושאים`;

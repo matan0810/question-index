@@ -17,7 +17,10 @@ export default function ConfirmDialog({ title, body, confirmLabel, onConfirm, on
   useEffect(() => {
     cancelRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCancel();
+      if (e.key !== 'Escape') return;
+      // Inside a modal dialog (the settings), Escape would close that one too.
+      e.preventDefault();
+      onCancel();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

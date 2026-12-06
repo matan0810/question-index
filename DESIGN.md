@@ -86,9 +86,15 @@ Under the filters, the student's way in (`src/utils/studyGuide.ts`). Before any 
 start", the course's 3 most asked topics, by the rule of Insights' top topics; a topic, not an
 exam, since practising by topic is what the site is for. Once something is marked: how many
 questions are solved, a link to the questions marked hard and one to those for later (each
-only when there are any), the next topic by the rule of Insights' study standing, and a reset.
-On a phone the bar goes and the reset is an icon beside the count, so the tabs stay on the first
-screen.
+only when there are any), and the next topic by the rule of Insights' study standing.
+On a phone the bar goes, so the tabs stay on the first screen.
+
+The gear in the top bar opens the settings, at the side of a wide screen and from the bottom of
+a phone, with an address of its own (`?settings=1`), so Back closes them. They hold the theme
+(light and dark side by side, the one on plain to see), the student's progress in the course
+with two separate erases, "solved" (`איפוס ההתקדמות`) and the hard and later marks
+(`ניקוי הסימונים`), each asking first, and what the site is, what it keeps and its version.
+Erasing lives there, away from the progress the student looks at every day.
 
 Cards whose reading is not obvious (topic ranking, heat map, and the Insights cards) carry a
 small "i" that opens one line on how to read them, in the card, and folds it away again.

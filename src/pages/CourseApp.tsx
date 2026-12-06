@@ -78,16 +78,20 @@ export default function CourseApp({ course }: { course: CourseData }) {
     activeLecturer,
     clearYearFilter,
   ]);
-  const resetAll = () => {
-    progress.resetProgress();
-    labels.resetLabels();
+  const settingsProgress = {
+    course: COURSE.name,
+    done: progress.doneCount,
+    hard: labels.countOf('hard'),
+    later: labels.countOf('later'),
+    resetDone: progress.resetProgress,
+    clearMarks: labels.resetLabels,
   };
 
   return (
     <FamiliesContext.Provider value={families}>
       <div className="course-page" style={{ '--course': courseColor(course) } as CSSProperties}>
         <ScrollProgress />
-        <TopBar course={COURSE} courseId={course.id} />
+        <TopBar course={COURSE} courseId={course.id} progress={settingsProgress} />
         <CourseHero
           course={COURSE}
           exams={exams}
@@ -102,7 +106,6 @@ export default function CourseApp({ course }: { course: CourseData }) {
                   next: guide.next,
                   openMarked: (label) => navigation.goToQuestions({ progress: label }),
                   openTopic: navigation.goToTopic,
-                  reset: resetAll,
                 }
               : null
           }

@@ -374,13 +374,24 @@ async function main() {
   await page.getByRole('menuitemcheckbox', { name: 'פתרתי' }).click();
   await page.locator('.exam-paper .paper-question.is-done').first().waitFor();
   await page.locator('.exam-item[aria-current="page"] .exam-item-done').waitFor();
-  await page.locator('.study-progress').getByRole('button', { name: 'איפוס' }).click();
-  await page.getByRole('alertdialog').getByRole('button', { name: 'איפוס הכול' }).click();
+  // Erasing is in the settings, which have an address of their own; Escape keeps the sheet
+  // open while the question is asked, then closes it.
+  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.waitForFunction(() => /[?&]settings=1/.test(location.hash));
+  const sheet = page.getByRole('dialog', { name: 'הגדרות' });
+  await sheet.getByRole('button', { name: 'איפוס ההתקדמות' }).click();
+  await page.keyboard.press('Escape');
+  await page.getByRole('alertdialog').waitFor({ state: 'detached' });
+  assert.ok(await sheet.isVisible(), 'Escape in the question leaves the settings open');
+  await sheet.getByRole('button', { name: 'איפוס ההתקדמות' }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'איפוס', exact: true }).click();
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !/[?&]settings=/.test(location.hash));
   await page.waitForFunction(() => !document.querySelector('.exam-paper .paper-question.is-done'));
   // With nothing marked, the progress line goes away until the next mark.
   await page.locator('.study-progress').waitFor({ state: 'detached' });
   step(
-    'progress: a question marked from its menu survives a reload, the filter finds it, the exams show it, reset clears it',
+    'progress: a question marked from its menu survives a reload, the filter finds it, the exams show it, the settings reset it',
   );
 
   // Nothing marked: the header offers topics to start from. Something set aside: a way back.
@@ -397,8 +408,10 @@ async function main() {
   await page.waitForFunction(() => document.querySelectorAll('.question-row').length === 1, null, {
     timeout: 3000,
   });
-  await page.locator('.study-progress').getByRole('button', { name: 'איפוס' }).click();
-  await page.getByRole('alertdialog').getByRole('button', { name: 'איפוס הכול' }).click();
+  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'ניקוי הסימונים' }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'ניקוי', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   await page.locator('.start-here').waitFor();
   step('guide: a new student starts from a topic; a question marked hard is one tap away');
 
@@ -411,10 +424,11 @@ async function main() {
   await page.locator('.insight-info').waitFor({ state: 'detached' });
   step('info: a card explains how to read it, and folds the explanation away');
 
-  await page
-    .getByRole('button', { name: /לילה|יום/ })
-    .first()
-    .click();
+  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'כהה' }).click();
+  await page.waitForFunction(() => document.documentElement.hasAttribute('data-dark'));
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !/[?&]settings=/.test(location.hash));
   await page.reload();
   assert.ok(
     await page.evaluate(() => document.documentElement.hasAttribute('data-dark')),

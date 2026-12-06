@@ -11,6 +11,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
+- A settings button in the top bar opens the theme, your progress and what the site is. Erasing
+  progress moved there from the header, and "solved" and the hard and later marks are erased
+  separately, each with a clear name.
 - Each question in the questions list is a card of its own, edged in its chapter's colour, so
   questions read apart.
 - Switching between light and dark fades softly, and the whole page changes together.

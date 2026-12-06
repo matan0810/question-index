@@ -3,18 +3,19 @@ import type { Course } from '../../../courses/types';
 import { STRINGS } from '../../../strings';
 import CourseSwitcher from './CourseSwitcher';
 import ShareButton from './ShareButton';
-import ThemeButton from './ThemeButton';
+import Settings, { type SettingsProgress } from '../Settings';
 
 interface Props {
-  /** Absent on the course picker: the bar then has the brand and the theme only. */
+  /** Absent on the course picker: the bar then has the brand and the settings only. */
   course?: Course;
   courseId?: string;
+  progress?: SettingsProgress;
 }
 
 // The mark is the site's own favicon, so the bar and the tab can never show two marks.
 const MARK = `${import.meta.env.BASE_URL}favicon.svg`;
 
-export default function TopBar({ course, courseId }: Props) {
+export default function TopBar({ course, courseId, progress }: Props) {
   return (
     <header className="top-bar">
       <nav className="top-bar-start" aria-label={STRINGS.brandName}>
@@ -26,7 +27,7 @@ export default function TopBar({ course, courseId }: Props) {
       </nav>
       <div className="top-bar-tools">
         {course && courseId && <ShareButton courseId={courseId} title={course.name} />}
-        <ThemeButton />
+        <Settings {...(progress ? { progress } : {})} />
       </div>
     </header>
   );
