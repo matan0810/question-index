@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-06
+
 ### Changed
 
 - The years are chosen with two plain menus, "from" and "until", instead of a grid of years.
@@ -18,6 +20,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - Each question in the questions list is a card of its own, edged in its chapter's colour, so
   questions read apart.
 - Switching between light and dark fades softly, and the whole page changes together.
+- Linear Algebra 2 compares recent exams from 2021 on, so what changed shows in the usual
+  years.
 
 ### Fixed
 
@@ -26,8 +30,6 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - Items numbered (i), (ii), … in a question are shown once, not in the text and again below it.
 - Answers written at the end of 52 discrete-maths questions are no longer shown, so practice
   is not spoiled; they are kept with the course data.
-- Linear Algebra 2 compares recent exams from 2021 on, so what changed shows in the usual
-  years.
 - Leftover markings in some questions are gone: a "[MC]" tag in 20 discrete-maths questions, stray LaTeX
   in two calculus questions, and notes for the data in three.
 - Choosing a filter on a computer no longer moves the filters under the pointer.
