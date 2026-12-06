@@ -198,8 +198,10 @@ async function main() {
   await page.locator('.question-row').first().waitFor();
   step('insights: a coverage point opens its topics, a question type opens its questions');
 
-  // Too few exams before the recent years in the default range: the card says so and widens.
+  // Years chosen from 2023 on leave too few exams before 2021: the card says so and widens.
+  await page.evaluate(() => localStorage.setItem('yearFrom:80135', '2023'));
   await page.goto(`${url}#/course/algebra2?tab=insights`);
+  await page.reload();
   await page.locator('.changes-short button').click({ timeout: 3000 });
   await page.locator('.changes').waitFor({ timeout: 3000 });
   step('insights: when the years are too few to compare, one click shows them all');
