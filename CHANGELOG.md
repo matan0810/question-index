@@ -15,6 +15,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Fixed
 
+- When the years chosen are too few to compare recent exams with earlier ones, Insights says
+  so and offers every year, instead of the card silently missing.
 - Choosing a filter on a computer no longer moves the filters under the pointer.
 - The course button no longer changes colour after the rest of the page when the theme switches.
 

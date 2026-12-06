@@ -305,7 +305,8 @@
 }
 :root[data-dark] .paper-pager button svg,
 :root[data-dark] .paper-back,
-:root[data-dark] .insight-base .text-button {
+:root[data-dark] .insight-base .text-button,
+:root[data-dark] .changes-short .text-button {
   color: color-mix(in oklab, var(--course) 55%, #fff);
 }
 .paper-back {

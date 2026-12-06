@@ -6,6 +6,7 @@ import { studyStanding } from '../../utils/insights';
 import AskCard from './AskCard';
 import BaseLine from './BaseLine';
 import ChangesCard from './ChangesCard';
+import ChangesUnavailable from './ChangesUnavailable';
 import CoverageCard from './CoverageCard';
 import RecurringCard from './RecurringCard';
 import StudyStanding from './StudyStanding';
@@ -20,6 +21,8 @@ interface Props {
   /** Where the course's trends start (CourseData.RECENT_FROM_YEAR). */
   recentFrom?: number;
   traps: readonly Trap[];
+  /** Shows every year, when the years chosen are too few to compare and every year is not. */
+  widenYears: (() => void) | null;
   activeLecturer: string;
   goToTopic: (topic: string) => void;
   goToFamily: (id: string) => void;
@@ -117,7 +120,11 @@ export default function Insights(props: Props) {
           )}
         </div>
       )}
-      {periods.from !== null && (
+      {periods.from === null ? (
+        recentFrom !== undefined && (
+          <ChangesUnavailable from={recentFrom} widen={props.widenYears} />
+        )
+      ) : (
         <ChangesCard
           ups={data.ups}
           downs={data.downs}

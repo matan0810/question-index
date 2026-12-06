@@ -607,3 +607,13 @@ button.ask-part:focus-visible {
     white-space: normal;
   }
 }
+
+/* What changed, when it cannot be worked out for the years in view. */
+.changes-short {
+  margin: 0;
+  color: var(--subdued);
+  line-height: 1.6;
+}
+.changes-short .text-button {
+  color: var(--course);
+}

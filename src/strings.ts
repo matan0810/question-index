@@ -108,6 +108,7 @@ export const STRINGS = {
   changesUp: 'בעלייה',
   changesDown: 'בירידה',
   changesNone: 'אין שינוי בולט',
+  changesWiden: 'הצגת כל השנים',
   rareTitle: 'נדירים',
   rareSub: 'במבחן אחד או שניים',
 
@@ -190,6 +191,9 @@ export const askOpen = (part: string, years: string) => `${part} · ${years}: ל
 export const coveragePoint = (topics: number, share: number) => `${topics} נושאים · ${share}%`;
 export const changesSub = (recent: number, earlier: number) =>
   `בכמה מ־${recent} המבחנים האחרונים הופיע הנושא, לעומת ${earlier} שלפניהם`;
+export const changesShort = (from: number, min: number, narrowed: boolean) =>
+  `כדי להשוות את השנים האחרונות לקודמות צריך לפחות ${min} מבחנים מ־${from} והלאה ולפחות ${min} לפני ${from}` +
+  (narrowed ? '. בשנים שבחרת אין מספיק.' : '. עדיין אין מספיק מבחנים.');
 export const changesVersus = (earlier: number, of: number) => `לעומת ${earlier} מתוך ${of}`;
 export const examTitle = (year: number, session: string, semester: string) =>
   [year, session, semester].filter(Boolean).join(' · ');

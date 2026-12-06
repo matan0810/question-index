@@ -27,11 +27,13 @@ interface Props {
   marked: boolean;
   /** Where to start, when the header has no room for it (a phone). */
   start: StartHereProps | null;
+  /** For Insights: shows every year, when the years chosen are too few to compare. */
+  widenYears: (() => void) | null;
 }
 
 // The open tab, given what it needs of the course and the page's state.
 export default function CourseTabs(props: Props) {
-  const { course, exams, tab, navigation, study, marked, start, ...state } = props;
+  const { course, exams, tab, navigation, study, marked, start, widenYears, ...state } = props;
   const data = {
     exams,
     topicHe: course.TOPIC_HE,
@@ -79,6 +81,7 @@ export default function CourseTabs(props: Props) {
           {...data}
           recentFrom={course.RECENT_FROM_YEAR}
           traps={course.TRAPS}
+          widenYears={widenYears}
           activeLecturer={state.activeLecturer}
           goToTopic={goToTopic}
           goToFamily={navigation.goToFamily}

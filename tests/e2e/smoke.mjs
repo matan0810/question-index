@@ -198,6 +198,12 @@ async function main() {
   await page.locator('.question-row').first().waitFor();
   step('insights: a coverage point opens its topics, a question type opens its questions');
 
+  // Too few exams before the recent years in the default range: the card says so and widens.
+  await page.goto(`${url}#/course/algebra2?tab=insights`);
+  await page.locator('.changes-short button').click({ timeout: 3000 });
+  await page.locator('.changes').waitFor({ timeout: 3000 });
+  step('insights: when the years are too few to compare, one click shows them all');
+
   await page.goto(`${url}#/course/discrete?tab=exams`);
   const firstTitle = await page.locator('.exam-paper h2').innerText();
   // Newest first, the first exam is the latest: there is no next one, and previous is older.

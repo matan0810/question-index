@@ -7,6 +7,8 @@ import TabBar from '../components/layout/TabBar';
 import TopBar from '../components/layout/TopBar';
 import { FamiliesContext } from '../context/families';
 import { courseColor } from '../courses';
+import { splitPeriods } from '../utils/insights';
+import { examMatchesLecturer } from '../utils/lecturers';
 import type { CourseData } from '../courses/types';
 import { useExamFilters } from '../hooks/useExamFilters';
 import { useExamFormat } from '../hooks/useExamFormat';
@@ -59,6 +61,23 @@ export default function CourseApp({ course }: { course: CourseData }) {
   // On a phone the header stays short: where to start opens Overview instead.
   const phone = useMediaQuery(PHONE_QUERY);
   const start = { topics: guide.start, open: navigation.goToTopic };
+  // Insights compares recent years with earlier ones; when the years chosen leave too few
+  // exams on a side, it offers every year, if every year holds enough.
+  const { activeYearFrom, activeYearTo, activeLecturer, clearYearFilter } = global;
+  const widenYears = useMemo(() => {
+    if (!activeYearFrom && !activeYearTo) return null;
+    const ofLecturer = EXAMS.filter(
+      (e) => !activeLecturer || examMatchesLecturer(e, activeLecturer),
+    );
+    return splitPeriods(ofLecturer, course.RECENT_FROM_YEAR).from === null ? null : clearYearFilter;
+  }, [
+    EXAMS,
+    course.RECENT_FROM_YEAR,
+    activeYearFrom,
+    activeYearTo,
+    activeLecturer,
+    clearYearFilter,
+  ]);
   const resetAll = () => {
     progress.resetProgress();
     labels.resetLabels();
@@ -103,6 +122,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
           study={study}
           marked={marked}
           start={phone && !marked ? start : null}
+          widenYears={widenYears}
         />
         <Footer />
       </div>

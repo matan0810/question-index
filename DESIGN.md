@@ -201,7 +201,8 @@ line on top that says so, with "שינוי" leading to the filters. The numbers 
 - **Recent and earlier.** Recent is from the year the course took its present form, a new
   syllabus or lecturer (`RECENT_FROM_YEAR` in its `config.ts`); a course without one takes
   the last 3 years in view. Earlier is the years before. With fewer than 4 exams on either
-  side nothing is compared, and the cards that compare are hidden.
+  side nothing is compared: in place of what changed, a line says why, and, when the header's
+  years are the reason and every year would do, a button shows every year.
 - **A topic's share** is the fraction of exams it appears in. It **rose** when its recent share
   is at least .25 above its earlier one, and **fell** when at least .3 below.
 - **Points per topic.** A subpart with its own topic gives its points to that topic; the rest
