@@ -1,7 +1,6 @@
 import { useState, type PointerEvent } from 'react';
 import InsightCard from '../../components/ui/InsightCard';
-import { STRINGS, coverageAt, coveragePast, coveragePoint, coverageSub } from '../../strings';
-import type { Backtest } from '../../utils/backtest';
+import { STRINGS, coverageAt, coveragePoint, coverageSub } from '../../strings';
 import { nearestStep } from '../../utils/chart';
 import type { CoverageStep } from '../../utils/insights';
 
@@ -16,14 +15,12 @@ interface Props {
   steps: readonly CoverageStep[];
   /** Opens the Questions tab on these topics. */
   openTopics: (topics: readonly string[]) => void;
-  /** How the most frequent topics did in past years, over the whole course. */
-  past: Backtest | null;
 }
 
 // How much of the exam a student covers by learning the most valuable topics first. Drawn
 // from the start side, like the reading: one topic, then more. The marked points, and the
 // point under the pointer, open the questions of their topics.
-export default function CoverageCard({ steps, openTopics, past }: Props) {
+export default function CoverageCard({ steps, openTopics }: Props) {
   const n = steps.length;
   // The point under the pointer, besides the fixed ones; none when the pointer is away.
   const [hover, setHover] = useState<number | null>(null);
@@ -108,11 +105,6 @@ export default function CoverageCard({ steps, openTopics, past }: Props) {
         </div>
         <figcaption>{STRINGS.coverageAxis}</figcaption>
       </figure>
-      {past && (
-        <p className="coverage-past">
-          {coveragePast(past.topics, Math.round(past.share * 100), past.forEnough)}
-        </p>
-      )}
     </InsightCard>
   );
 }

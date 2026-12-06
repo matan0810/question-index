@@ -79,7 +79,6 @@ export default function CourseTabs(props: Props) {
       return (
         <Insights
           {...data}
-          courseExams={course.EXAMS}
           recentFrom={course.RECENT_FROM_YEAR}
           traps={course.TRAPS}
           widenYears={widenYears}

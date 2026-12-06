@@ -9,11 +9,6 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
-### Added
-
-- Insights, "כמה צריך ללמוד": a line on how well the most frequent topics predicted the next
-  year in the past, and how many topics it took to cover 80%.
-
 ## [1.5.0] - 2026-12-06
 
 ### Changed
