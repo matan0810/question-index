@@ -11,6 +11,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
+- The years are chosen with two plain menus, "from" and "until", instead of a grid of years.
 - A settings button in the top bar opens the theme, your progress and what the site is. Erasing
   progress moved there from the header, and "solved" and the hard and later marks are erased
   separately, each with a clear name.

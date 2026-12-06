@@ -1,10 +1,17 @@
-import { useId, useState } from 'react';
+import { useId } from 'react';
 import { usePopover } from '../../../hooks/usePopover';
 import { STRINGS, lastYearsText } from '../../../strings';
-import { lastYears, pickYear, yearPlace, type YearRange } from '../../../utils/yearRange';
+import {
+  chooseFrom,
+  chooseTo,
+  lastYears,
+  yearChoices,
+  type YearRange,
+} from '../../../utils/yearRange';
 import Icon from '../../ui/Icon';
+import SelectMenu from '../../ui/SelectMenu';
 
-// The quick ranges under the grid; each is offered only when the course has more years.
+// The quick ranges under the two ends; each is offered only when the course has more years.
 const PRESETS = [5, 10] as const;
 
 interface Props {
@@ -17,12 +24,13 @@ interface Props {
   clear: () => void;
 }
 
-// One chip that reads as the range, and opens a grid of the course's years: a first pick
-// starts the range, a second ends it; the quick ranges and "all" are one tap.
+const asOptions = (years: readonly number[]) =>
+  years.map((y) => ({ value: String(y), label: String(y) }));
+
+// One chip that reads as the range, and opens its two ends, "from" and "until", each a menu
+// of the course's years, with the common ranges one tap away under them.
 export default function YearRangeFilter({ years, from, to, setFrom, setTo, clear }: Props) {
   const { open, setOpen, root, button } = usePopover<HTMLDivElement>();
-  // After a first pick in the grid, the next one ends the range.
-  const [second, setSecond] = useState(false);
   const panelId = useId();
 
   const first = years[0];
@@ -32,14 +40,14 @@ export default function YearRangeFilter({ years, from, to, setFrom, setTo, clear
   const active = Boolean(from || to);
   const start = from || String(first);
   const end = to || String(last);
-  const apply = (next: YearRange, close: boolean) => {
+  const choices = yearChoices(range, years);
+  const apply = (next: YearRange) => {
     setFrom(next.from);
     setTo(next.to);
-    setSecond(!close);
-    if (close) {
-      setOpen(false);
-      button.current?.focus();
-    }
+  };
+  const close = () => {
+    setOpen(false);
+    button.current?.focus();
   };
   const isPreset = (next: YearRange) => next.from === from && next.to === to;
 
@@ -52,10 +60,7 @@ export default function YearRangeFilter({ years, from, to, setFrom, setTo, clear
           className="year-filter-button"
           aria-expanded={open}
           aria-controls={panelId}
-          onClick={() => {
-            setSecond(false);
-            setOpen(!open);
-          }}
+          onClick={() => setOpen(!open)}
         >
           <Icon name="calendar" size={15} />
           <span className="filter-chip-label">{STRINGS.yearsLabel}</span>
@@ -75,19 +80,33 @@ export default function YearRangeFilter({ years, from, to, setFrom, setTo, clear
       </div>
       {open && (
         <div className="year-panel" id={panelId} role="group" aria-label={STRINGS.yearsLabel}>
-          <p>{STRINGS.yearsHint}</p>
-          <div className="year-grid">
-            {years.map((y) => (
-              <button
-                key={y}
-                type="button"
-                className={`year-cell is-${yearPlace(range, years, y)}`}
-                aria-pressed={yearPlace(range, years, y) !== 'out'}
-                onClick={() => apply(pickYear(range, y, second), second)}
-              >
-                {y}
-              </button>
-            ))}
+          <p className="year-panel-title">{STRINGS.yearsQuestion}</p>
+          <div className="year-ends">
+            <div className="year-end">
+              <span aria-hidden="true">{STRINGS.yearsFrom}</span>
+              <SelectMenu
+                label={STRINGS.yearsFrom}
+                value={start}
+                options={asOptions(choices.from)}
+                choose={(y) => apply(chooseFrom(range, years, Number(y)))}
+                className="year-select"
+                align="stretch"
+              />
+            </div>
+            <span className="year-dash" aria-hidden="true">
+              –
+            </span>
+            <div className="year-end">
+              <span aria-hidden="true">{STRINGS.yearsTo}</span>
+              <SelectMenu
+                label={STRINGS.yearsTo}
+                value={end}
+                options={asOptions(choices.to)}
+                choose={(y) => apply(chooseTo(range, years, Number(y)))}
+                className="year-select"
+                align="stretch"
+              />
+            </div>
           </div>
           <div className="year-presets">
             {PRESETS.filter((n) => n < years.length).map((n) => (
@@ -95,7 +114,10 @@ export default function YearRangeFilter({ years, from, to, setFrom, setTo, clear
                 key={n}
                 type="button"
                 aria-pressed={isPreset(lastYears(years, n))}
-                onClick={() => apply(lastYears(years, n), true)}
+                onClick={() => {
+                  apply(lastYears(years, n));
+                  close();
+                }}
               >
                 {lastYearsText(n)}
               </button>
@@ -105,7 +127,7 @@ export default function YearRangeFilter({ years, from, to, setFrom, setTo, clear
               aria-pressed={!active}
               onClick={() => {
                 clear();
-                setOpen(false);
+                close();
               }}
             >
               {STRINGS.yearsEvery}

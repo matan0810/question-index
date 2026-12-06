@@ -283,27 +283,34 @@ async function main() {
   await page.waitForFunction(() => /[?&]chapter=/.test(location.hash));
   step('filters: a choice keeps every value in place; a chapter is picked from its first box');
 
-  // The year range: a grid opens from the chip; two picks make a range; Escape closes it.
+  // The year range: "from" and "until" menus open from the chip; Escape closes the innermost.
   await page.goto(`${url}#/course/discrete`);
   await page.locator('.format-card .format-row').first().waitFor();
   const yearButton = page.locator('.year-filter-button');
   await yearButton.click();
-  const cells = page.locator('.year-cell');
-  const cellYears = (await cells.allInnerTexts()).map(Number);
-  assert.equal(new Set(cellYears).size, cellYears.length, 'each year once in the grid');
-  await cells.nth(1).click();
-  await cells.nth(2).click();
-  await page.locator('.year-panel').waitFor({ state: 'detached' });
+  const fromMenu = page.getByRole('button', { name: /^משנת/ });
+  await fromMenu.click();
+  const fromYears = (await page.getByRole('option').allInnerTexts()).map(Number);
+  assert.equal(new Set(fromYears).size, fromYears.length, 'each year once in the menu');
+  await page.keyboard.press('Escape');
+  await page.getByRole('listbox').waitFor({ state: 'detached' });
+  assert.ok(await page.locator('.year-panel').isVisible(), 'Escape in the menu keeps the panel');
+  const [, newer, older] = fromYears.map(String);
+  await fromMenu.click();
+  await page.getByRole('option', { name: older, exact: true }).click();
+  await page.getByRole('button', { name: /^עד שנת/ }).click();
+  await page.getByRole('option', { name: newer, exact: true }).click();
   assert.equal(
     (await yearButton.locator('b').innerText()).replace(/\s/g, ''),
-    `${cellYears[1]}–${cellYears[2]}`,
-    'two picks make the range',
+    `${older}–${newer}`,
+    'the two ends make the range',
   );
-  await yearButton.click();
   await page.keyboard.press('Escape');
   await page.locator('.year-panel').waitFor({ state: 'detached' });
   await page.getByRole('button', { name: 'הסרת סינון השנים' }).click();
-  step('header: the exam format card, the year grid picks a range and closes on Escape');
+  step(
+    'header: the exam format card, the years picked from and until, Escape closes the innermost',
+  );
 
   // Another course opens on the same tab; the menu closes on a tap outside it.
   await page.goto(`${url}#/course/discrete?tab=heatmap`);

@@ -383,37 +383,58 @@ button.filter-chip[aria-expanded='true'] {
   background: var(--card-bg);
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
 }
-.year-panel p {
+.year-panel .year-panel-title {
   margin: 0 0 10px;
-  font-size: 13px;
-  color: var(--subdued);
-}
-.year-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-}
-.year-cell {
-  padding: 8px 0;
-  border: 0;
-  border-radius: 10px;
-  background: var(--well);
-  font: inherit;
   font-size: 14px;
   font-weight: 700;
   color: var(--dark);
+}
+.year-ends {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+}
+.year-end {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-inline-size: 0;
+}
+.year-end > span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--subdued);
+}
+.year-dash {
+  padding-block-end: 9px;
+  color: var(--subdued);
+}
+.year-select {
+  display: flex;
+  inline-size: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-bg);
+  font: inherit;
+  font-size: 15px;
+  color: var(--dark);
   cursor: pointer;
 }
-.year-cell.is-in {
-  background: color-mix(in oklab, var(--course) 18%, var(--card-bg));
+.year-select:hover {
+  border-color: var(--course);
 }
-.year-cell.is-end {
-  background: var(--course);
-  color: var(--card-bg);
+.year-end .select-menu {
+  display: flex;
 }
-.year-cell:hover {
-  outline: 2px solid var(--course);
-  outline-offset: -2px;
+.year-ends .select-menu-list {
+  min-inline-size: 0;
+  max-block-size: 240px;
+  overflow-y: auto;
 }
 .year-presets {
   display: flex;

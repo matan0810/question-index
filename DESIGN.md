@@ -71,10 +71,11 @@ The year range is saved per course on the device; on a first visit it starts 10 
 (`DEFAULT_LOOKBACK`), since older exams follow older syllabi. The lecturer is in the address;
 its list holds only lecturers with an exam in the chosen years, and the one chosen.
 
-- **The year range** is one chip that reads as the range and opens a grid of the course's years
-  with exams, each once: a first pick starts a range open to the latest year ("from 2016 on",
-  the common case), a second ends it on either side; "5 / 10 latest" (offered when the course
-  has more years) and "all" are one tap (`src/utils/yearRange.ts`).
+- **The year range** is one chip that reads as the range and opens its two ends, "משנת" and
+  "עד שנת", each a menu of the course's years with exams, newest first, never past the other
+  end. The course's first and latest years are open ends, so next year's exams join a range
+  that ends now; "5 / 10 latest" (offered when the course has more years) and "all" are one
+  tap and close it (`src/utils/yearRange.ts`). Escape closes the menu open inside it first.
 - **The course switcher** lists every course, the open one checked, and the home page as a
   quieter link under them. Another course opens on the tab open now; filters and the open exam
   stay behind, since they belong to the course they were chosen in (`courseAddress`).
