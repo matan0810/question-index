@@ -6,6 +6,7 @@ import { topicChapters } from '../../utils/insights';
 import { chapterShares, topicRanking, typeRanking } from '../../utils/overview';
 import ChapterCard from './ChapterCard';
 import ExamFormatCard from './ExamFormatCard';
+import PlanCard, { type PlanCardProps } from './Plan';
 import TopicRanking from './TopicRanking';
 import TypeCard from './TypeCard';
 
@@ -22,6 +23,7 @@ export interface OverviewProps {
   format: ExamFormat;
   /** Where to start, shown here when the header has no room for it. */
   start: StartHereProps | null;
+  plan: PlanCardProps;
 }
 
 // What the course asks most: its topics ranked, and the split by chapter and by question type.
@@ -41,6 +43,7 @@ export default function Overview(props: OverviewProps) {
           <StartHere {...props.start} />
         </div>
       )}
+      <PlanCard {...props.plan} />
       <ExamFormatCard chapters={chapters} format={props.format} />
       <div className="overview">
         <TopicRanking

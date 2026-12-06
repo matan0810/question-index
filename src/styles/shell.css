@@ -872,3 +872,23 @@ button.filter-chip[aria-expanded='true'] {
     border-radius: 24px 24px 0 0;
   }
 }
+
+/* With a study plan: the days left and today's topics, in place of where to start. */
+.plan-countdown {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+  font-size: 13px;
+}
+.plan-countdown-days {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--course) 14%, transparent);
+  font-weight: 800;
+  color: var(--course);
+}

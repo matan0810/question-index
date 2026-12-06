@@ -261,6 +261,27 @@ course header shows the progress and the way back to them, Questions filters by 
 Insights shows the study standing. Everything stays on the device, per course. The key `studyMode_<course>` of the old
 switch is no longer read.
 
+### Study plan
+
+On top of Overview (`src/utils/studyPlan.ts`, `useStudyPlan`). It asks one thing, the exam's
+day (from tomorrow to a year ahead), and decides the rest: no settings, no reminders. It is
+built over all the course's exams, not the header's filters, so it stays put while the student
+looks around.
+
+- **Topics:** every syllabus topic, the most asked first (by exams, then points). A topic is
+  done after 3 of its questions are solved, or all of them if it has fewer.
+- **Days:** the topics not done are split evenly over the days before the last 2, which are
+  review: the questions marked hard and one full exam (the newest with nothing solved). When
+  nothing was started, every day goes to topics. Recomputed from today on every visit, so a
+  missed day is spread over the days left.
+- **Today:** its topics are kept for the rest of the day, done ones struck through, so solving
+  one does not pull in another. Each opens its questions not solved yet.
+- **The card:** the days left and the exam's day (changeable), today's topics with how far the
+  student got and how often each is asked, the topics done of all, the next 2 days and the
+  whole plan on request. The header shows the days left and up to 2 of today's topics, in
+  place of where to start and what is next. The settings delete the plan.
+- After the exam day the card asks for the next exam.
+
 ## 4. Offline copy and installing
 
 `public/sw.js` saves the page, its scripts, its stylesheets, the icons and the woff2 fonts the

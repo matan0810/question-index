@@ -5,19 +5,20 @@ Update it whenever any of these change (CLAUDE.md, section 4).
 
 ## What the site stores on a device
 
-| Key                                    | What                                            |
-| -------------------------------------- | ----------------------------------------------- |
-| `progress_<course>`                    | Questions marked done (a list of question keys) |
-| `labels_<course>`                      | Questions marked hard or for later              |
-| `yearFrom:<course>`, `yearTo:<course>` | The header's year range                         |
-| `theme`                                | `dark` or `light`                               |
-| `lastCourse`                           | The course last opened, for the home page       |
+| Key                                    | What                                              |
+| -------------------------------------- | ------------------------------------------------- |
+| `progress_<course>`                    | Questions marked done (a list of question keys)   |
+| `labels_<course>`                      | Questions marked hard or for later                |
+| `plan_<course>`                        | The study plan: the exam's day and today's topics |
+| `yearFrom:<course>`, `yearTo:<course>` | The header's year range                           |
+| `theme`                                | `dark` or `light`                                 |
+| `lastCourse`                           | The course last opened, for the home page         |
 
 The service worker also keeps a copy of the site's own files in the browser's cache storage
 (`question-index-v1`) for offline use; nothing personal is in it.
 
 Every value read back is parsed and checked (`src/hooks/storage.ts`, `useProgress`,
-`useLabels`, `useGlobalFilters`, `useLastCourse`: only a course that exists), never cast; a bad value means the default.
+`useLabels`, `useStudyPlan`, `useGlobalFilters`, `useLastCourse`: only a course that exists), never cast; a bad value means the default.
 
 ## Hosts
 

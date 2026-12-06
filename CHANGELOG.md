@@ -9,6 +9,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- A study plan on top of Overview: give the exam's date and every topic is spread over the days
+  left, the most asked first, with the last two days for review. Today's topics open their
+  unsolved questions, and the header counts down the days.
+
 ## [1.5.0] - 2026-12-06
 
 ### Changed

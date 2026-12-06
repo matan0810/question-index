@@ -20,6 +20,7 @@ import { useRememberCourse } from '../hooks/useLastCourse';
 import { useProgress } from '../hooks/useProgress';
 import { useSearchFilters } from '../hooks/useSearchFilters';
 import { useStudyGuide } from '../hooks/useStudyGuide';
+import { useStudyPlan } from '../hooks/useStudyPlan';
 import { useTabNavigation } from '../hooks/useTabNavigation';
 import { courseTitle } from '../strings';
 import { countQuestions } from '../utils/aggregate';
@@ -58,9 +59,17 @@ export default function CourseApp({ course }: { course: CourseData }) {
   const marked = progress.doneCount + labels.labelCount > 0;
   const isHard = useCallback((key: string) => hasLabel(key, 'hard'), [hasLabel]);
   const guide = useStudyGuide(course, exams, isDone, isHard);
+  const plan = useStudyPlan(course, isDone);
+  const planned = plan.plan !== null && plan.plan.kind !== 'over';
+  const { goToQuestions } = navigation;
+  const openUnsolved = useCallback(
+    (topic: string) => goToQuestions({ topic, progress: 'undone' }),
+    [goToQuestions],
+  );
   // On a phone the header stays short: where to start opens Overview instead.
   const phone = useMediaQuery(PHONE_QUERY);
-  const start = { topics: guide.start, open: navigation.goToTopic };
+  const start = planned ? null : { topics: guide.start, open: navigation.goToTopic };
+  const today = plan.plan?.kind === 'study' ? plan.plan.today.map(plan.topic) : [];
   // Insights compares recent years with earlier ones; when the years chosen leave too few
   // exams on a side, it offers every year, if every year holds enough.
   const { activeYearFrom, activeYearTo, activeLecturer, clearYearFilter } = global;
@@ -85,6 +94,8 @@ export default function CourseApp({ course }: { course: CourseData }) {
     later: labels.countOf('later'),
     resetDone: progress.resetProgress,
     clearMarks: labels.resetLabels,
+    exam: plan.exam,
+    clearPlan: plan.clearPlan,
   };
 
   return (
@@ -103,13 +114,22 @@ export default function CourseApp({ course }: { course: CourseData }) {
                   total,
                   hard: labels.countOf('hard'),
                   later: labels.countOf('later'),
-                  next: guide.next,
+                  next: planned ? null : guide.next,
                   openMarked: (label) => navigation.goToQuestions({ progress: label }),
                   openTopic: navigation.goToTopic,
                 }
               : null
           }
           start={phone ? null : start}
+          plan={
+            plan.plan && plan.plan.kind !== 'over'
+              ? {
+                  daysLeft: plan.plan.daysLeft,
+                  today: today.filter((t) => t.solved < t.needed),
+                  open: openUnsolved,
+                }
+              : null
+          }
         />
         <TabBar tab={navigation.activeTab} setTab={navigation.setActiveTab} />
         <CourseTabs
@@ -125,6 +145,13 @@ export default function CourseApp({ course }: { course: CourseData }) {
           study={study}
           marked={marked}
           start={phone && !marked ? start : null}
+          plan={{
+            state: plan,
+            hard: labels.countOf('hard'),
+            openTopic: openUnsolved,
+            openHard: () => goToQuestions({ progress: 'hard' }),
+            openExam: navigation.goToExam,
+          }}
           widenYears={widenYears}
         />
         <Footer />

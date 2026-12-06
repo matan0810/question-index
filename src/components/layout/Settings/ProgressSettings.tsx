@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { STRINGS, settingsDone, settingsMarks, settingsProgress } from '../../../strings';
+import {
+  STRINGS,
+  planExamOn,
+  settingsDone,
+  settingsMarks,
+  settingsProgress,
+} from '../../../strings';
 import ConfirmDialog from '../../ui/ConfirmDialog';
 
 export interface SettingsProgress {
@@ -9,6 +15,9 @@ export interface SettingsProgress {
   later: number;
   resetDone: () => void;
   clearMarks: () => void;
+  /** The study plan's exam day, if there is a plan. */
+  exam: string | null;
+  clearPlan: () => void;
 }
 
 type Erase = 'done' | 'marks';
@@ -37,7 +46,16 @@ export default function ProgressSettings({ progress }: { progress: SettingsProgr
     <section className="settings-section">
       <h3>{settingsProgress(course)}</h3>
       <p className="settings-note">{STRINGS.settingsProgressNote}</p>
-      {done + hard + later === 0 && <p>{STRINGS.settingsNothing}</p>}
+      {done + hard + later === 0 && !progress.exam && <p>{STRINGS.settingsNothing}</p>}
+      {progress.exam && (
+        <div className="settings-row">
+          <span>{planExamOn(progress.exam)}</span>
+          {/* Only a date is lost, and it is asked again in a tap: no confirmation. */}
+          <button type="button" className="settings-erase" onClick={progress.clearPlan}>
+            {STRINGS.planDelete}
+          </button>
+        </div>
+      )}
       {done > 0 && (
         <div className="settings-row">
           <span>{settingsDone(done)}</span>

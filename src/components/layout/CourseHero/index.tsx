@@ -4,6 +4,7 @@ import Icon from '../../ui/Icon';
 import { FILTERS_ID } from '../ids';
 import HeroStats from './HeroStats';
 import LecturerFilter from './LecturerFilter';
+import PlanCountdown, { type PlanCountdownProps } from './PlanCountdown';
 import StartHere, { type StartHereProps } from './StartHere';
 import StudyProgress, { type StudyProgressProps } from './StudyProgress';
 import YearRangeFilter from './YearRangeFilter';
@@ -27,12 +28,14 @@ interface Props {
   filters: HeroFilters;
   /** Once something is marked: the student's progress. Before: where to start. */
   progress: StudyProgressProps | null;
-  /** Null on a phone, where Overview shows it. */
+  /** Null on a phone, where Overview shows it, and once there is a study plan. */
   start: StartHereProps | null;
+  /** With a study plan: the days left and today's topics. */
+  plan: PlanCountdownProps | null;
 }
 
 // The course, its numbers, and the two filters that narrow every tab at once.
-export default function CourseHero({ course, exams, filters, progress, start }: Props) {
+export default function CourseHero({ course, exams, filters, progress, start, plan }: Props) {
   return (
     <section className="course-hero">
       <div className="course-hero-row">
@@ -65,6 +68,7 @@ export default function CourseHero({ course, exams, filters, progress, start }: 
           value={filters.activeLecturer}
           setValue={filters.setActiveLecturer}
         />
+        {plan && <PlanCountdown {...plan} />}
         {progress ? <StudyProgress {...progress} /> : start && <StartHere {...start} />}
       </div>
     </section>

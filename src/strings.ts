@@ -96,6 +96,26 @@ export const STRINGS = {
   standingPractised: 'מהנושאים החשובים תרגלתם',
   standingNext: 'הבא בתור',
   startHere: 'מאיפה להתחיל',
+  // The study plan.
+  planTitle: 'התוכנית שלי',
+  planAsk: 'מתי המבחן? נחלק את כל הנושאים על הימים שנשארו, השכיחים קודם, וכל יום תדעו מה לתרגל.',
+  planOver: 'המבחן עבר. יש עוד מבחן בקורס?',
+  planDate: 'תאריך המבחן',
+  planBuild: 'בניית התוכנית',
+  planToday: 'היום',
+  planTodayDone: 'סיימתם את נושאי היום.',
+  planGo: 'לשאלות',
+  planChange: 'שינוי',
+  planCancel: 'ביטול',
+  planSave: 'שמירה',
+  planTomorrow: 'מחר',
+  planReview: 'חזרה: השאלות שסימנתם קשות ומבחן שלם',
+  planReviewTitle: 'חזרה אחרונה',
+  planNotStarted: 'עוד לא התחלתם',
+  planAlmostAll: 'כמעט בכל מבחן',
+  planFew: 'במבחנים מעטים',
+  planHide: 'פחות',
+  planDelete: 'מחיקת התוכנית',
   shareCourse: 'שיתוף הקורס',
   shareCopied: 'הקישור הועתק',
   infoLabel: 'איך לקרוא את זה',
@@ -280,3 +300,29 @@ export const progressText = (done: number, total: number) => `פתרתם ${done}
 
 /** "מועד ב", and "מועד מיוחד" for a session that is not numbered. */
 export const sessionName = (moed: string) => `מועד ${moed}`;
+
+// The study plan.
+const WEEKDAYS = ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳', 'יום ו׳', 'שבת'];
+export const weekdayName = (day: number) => WEEKDAYS[day] ?? '';
+/** dd.mm of a YYYY-MM-DD day. */
+export const shortDate = (day: string) => {
+  const [, m = '', d = ''] = day.split('-');
+  return `${Number(d)}.${Number(m)}`;
+};
+export const planDaysLeft = (days: number) => (days === 1 ? 'המבחן מחר' : `עוד ${days} ימים למבחן`);
+export const planWhen = (days: number, exam: string) =>
+  `${planDaysLeft(days)} · ${shortDate(exam)}`;
+export const planTopics = (done: number, total: number) => `${done} מתוך ${total} נושאים`;
+export const planSolved = (solved: number, needed: number) =>
+  solved ? `פתרתם ${solved} מתוך ${needed}` : STRINGS.planNotStarted;
+export const planShare = (share: number) => {
+  const tenths = Math.round(share * 10);
+  if (tenths >= 9) return STRINGS.planAlmostAll;
+  return tenths < 1 ? STRINGS.planFew : `ב־${tenths} מכל 10 מבחנים`;
+};
+export const planAll = (days: number) => `כל התוכנית · ${days} ימים`;
+export const planReviewBody = (done: number, total: number) =>
+  `עברתם על ${done} מתוך ${total} נושאים. בימים האחרונים: השאלות שסימנתם קשות, ומבחן שלם אחד בזמן אמת.`;
+export const planHard = (n: number) => `${n} שאלות שסימנתם קשות`;
+export const planFullExam = (title: string) => `מבחן שלם: ${title}`;
+export const planExamOn = (exam: string) => `המבחן ב־${shortDate(exam)}`;

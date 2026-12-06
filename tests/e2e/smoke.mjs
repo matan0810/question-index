@@ -422,6 +422,38 @@ async function main() {
   await page.locator('.start-here').waitFor();
   step('guide: a new student starts from a topic; a question marked hard is one tap away');
 
+  // The study plan: one date, then today's topics, in Overview and in the header.
+  await page.goto(`${url}#/course/discrete`);
+  const plan = page.getByRole('region', { name: 'התוכנית שלי' });
+  const examDay = await page.evaluate(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 12);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  });
+  await plan.getByLabel('תאריך המבחן').fill(examDay);
+  await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
+  await plan.locator('.plan-topic').first().waitFor();
+  await page.locator('.plan-countdown').getByText('עוד 12 ימים למבחן').waitFor();
+  assert.equal(await page.locator('.start-here').count(), 0, 'the plan replaces where to start');
+  await page.reload();
+  const todayTopic = plan.locator('button.plan-topic').first();
+  await todayTopic.waitFor();
+  await todayTopic.click();
+  await page.waitForFunction(
+    () => /[?&]topic=/.test(location.hash) && /[?&]progress=undone/.test(location.hash),
+  );
+  await page.locator('.question-row').first().waitFor();
+  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
+  await page.locator('.plan-countdown').waitFor({ state: 'detached' });
+  await page.goto(`${url}#/course/discrete`);
+  await plan.getByRole('button', { name: 'בניית התוכנית' }).waitFor();
+  step(
+    'plan: a date builds it, it survives a reload, a topic opens its unsolved questions, the settings delete it',
+  );
+
   await page.goto(`${url}#/course/discrete?tab=insights`);
   const info = page.getByRole('button', { name: 'איך לקרוא את זה' }).first();
   await info.click();

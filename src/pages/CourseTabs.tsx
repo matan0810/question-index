@@ -8,6 +8,7 @@ import ExamsTab from '../tabs/Exams';
 import Heatmap from '../tabs/Heatmap';
 import Insights from '../tabs/Insights';
 import Overview from '../tabs/Overview';
+import type { PlanCardProps } from '../tabs/Overview/Plan';
 import QuestionsTab from '../tabs/Questions';
 
 interface Props {
@@ -29,11 +30,14 @@ interface Props {
   start: StartHereProps | null;
   /** For Insights: shows every year, when the years chosen are too few to compare. */
   widenYears: (() => void) | null;
+  /** The study plan, on top of Overview. */
+  plan: PlanCardProps;
 }
 
 // The open tab, given what it needs of the course and the page's state.
 export default function CourseTabs(props: Props) {
-  const { course, exams, tab, navigation, study, marked, start, widenYears, ...state } = props;
+  const { course, exams, tab, navigation, study, marked, start, widenYears, plan, ...state } =
+    props;
   const data = {
     exams,
     topicHe: course.TOPIC_HE,
@@ -95,6 +99,7 @@ export default function CourseTabs(props: Props) {
           {...data}
           format={state.examFormat}
           start={start}
+          plan={plan}
           goToTopic={goToTopic}
           goToChapter={navigation.goToChapter}
           goToType={goToType}
