@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { STRINGS, examCountText, yearSpanText } from './strings';
+import { STRINGS, examCountText, planDayName, yearSpanText } from './strings';
 
 describe('STRINGS', () => {
   it.each(Object.entries(STRINGS))('%s has a text', (_key, text) => {
@@ -19,5 +19,13 @@ describe('yearSpanText', () => {
     expect(yearSpanText(2006, 2025)).toBe('\u20662006–2025\u2069');
     expect(yearSpanText(2020, 2020)).toBe('2020');
     expect(yearSpanText(null, null)).toBe('');
+  });
+});
+
+describe('planDayName', () => {
+  it('names tomorrow by its date, not by its place in a list', () => {
+    expect(planDayName('2026-12-08', '2026-12-07')).toBe('מחר');
+    // 2026-12-17 is a Thursday: a review day ten days off is not "tomorrow".
+    expect(planDayName('2026-12-17', '2026-12-07')).toBe('יום ה׳ 17.12');
   });
 });

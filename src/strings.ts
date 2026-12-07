@@ -1,3 +1,5 @@
+import { daysBetween, weekday } from './utils/studyPlan';
+
 /**
  * Every text the interface shows, in one place.
  */
@@ -309,6 +311,11 @@ export const shortDate = (day: string) => {
   const [, m = '', d = ''] = day.split('-');
   return `${Number(d)}.${Number(m)}`;
 };
+/** A day of the plan: "tomorrow", else its weekday and date. */
+export const planDayName = (day: string, today: string) =>
+  daysBetween(today, day) === 1
+    ? STRINGS.planTomorrow
+    : `${weekdayName(weekday(day))} ${shortDate(day)}`;
 export const planDaysLeft = (days: number) => (days === 1 ? 'המבחן מחר' : `עוד ${days} ימים למבחן`);
 export const planWhen = (days: number, exam: string) =>
   `${planDaysLeft(days)} · ${shortDate(exam)}`;

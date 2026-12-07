@@ -100,6 +100,7 @@ export default function PlanCard({ state, hard, openTopic, openHard, openExam }:
         days={plan.next}
         reviewFrom={plan.reviewFrom}
         daysLeft={plan.daysLeft}
+        today={today}
         name={(t) => state.topic(t).name}
       />
     </>,
