@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE_LIST } from '../../courses';
 import { questionKeysByTopic, topTopics } from '../insights';
+import { questionKey } from '../keys';
 import {
   addDays,
   buildPlan,
   dayOf,
   daysBetween,
+  examForReview,
   examDayValid,
   isDay,
   parsePlan,
@@ -201,4 +203,29 @@ describe('buildPlan, on every course', () => {
         expect(topicStanding(keys.get(t) ?? [], none).needed).toBeGreaterThan(0);
     });
   }
+});
+
+describe('examForReview, on every course', () => {
+  for (const course of COURSE_LIST.filter((c) => c.EXAMS.length)) {
+    const { EXAMS } = course;
+    const last = EXAMS[EXAMS.length - 1];
+    const maxYear = Math.max(...EXAMS.map((e) => e.year));
+
+    it(`${course.id}: the newest exam, its later session first, skipping one already started`, () => {
+      expect(last?.year).toBe(maxYear);
+      expect(examForReview(EXAMS, none)).toBe(last);
+      if (!last) return;
+      const started = new Set(last.questions.slice(0, 1).map((q) => questionKey(last, q)));
+      const next = examForReview(EXAMS, (k) => started.has(k));
+      expect(next).not.toBe(last);
+      expect(next?.year).toBeLessThanOrEqual(maxYear);
+    });
+  }
+
+  it('falls back to the newest when every exam was started, and to nothing without exams', () => {
+    expect(examForReview(COURSE_LIST[0]?.EXAMS ?? [], () => true)).toBe(
+      COURSE_LIST[0]?.EXAMS.at(-1) ?? null,
+    );
+    expect(examForReview([], none)).toBeNull();
+  });
 });

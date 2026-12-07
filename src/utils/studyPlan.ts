@@ -1,3 +1,6 @@
+import type { Exam } from '../courses/types';
+import { questionKey } from './keys';
+
 /**
  * The study plan: the course's topics spread over the days left before the exam, the most
  * asked first. It asks for nothing but the date and is recomputed from today on every visit,
@@ -166,4 +169,20 @@ export function buildPlan({ saved, today, topics, isTopicDone }: PlanInput): Pla
     done,
     total,
   };
+}
+
+/**
+ * The full exam for the last days: the newest with nothing solved in it, else the newest.
+ * Within a year, the later in the course's list (its later session) is the newer.
+ */
+export function examForReview(
+  exams: readonly Exam[],
+  isDone: (key: string) => boolean,
+): Exam | null {
+  const newest = exams
+    .map((exam, i) => ({ exam, i }))
+    .sort((a, b) => b.exam.year - a.exam.year || b.i - a.i)
+    .map((e) => e.exam);
+  const fresh = newest.find((e) => !e.questions.some((q) => isDone(questionKey(e, q))));
+  return fresh ?? newest[0] ?? null;
 }

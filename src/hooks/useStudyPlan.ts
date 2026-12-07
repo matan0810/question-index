@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { CourseData, Exam } from '../courses/types';
 import { questionKeysByTopic, topicChapters, topTopics } from '../utils/insights';
-import { questionKey } from '../utils/keys';
 import {
   buildPlan,
   dayOf,
+  examForReview,
   examDayValid,
   parsePlan,
   topicStanding,
@@ -101,11 +101,7 @@ export function useStudyPlan(course: CourseData, isDone: (key: string) => boolea
     [TOPIC_HE, CHAPTERS, EXAMS, data, standing],
   );
 
-  const fullExam = useMemo(() => {
-    const newest = [...EXAMS].sort((a, b) => b.year - a.year);
-    const fresh = newest.find((e) => !e.questions.some((q) => isDone(questionKey(e, q))));
-    return fresh ?? newest[0] ?? null;
-  }, [EXAMS, isDone]);
+  const fullExam = useMemo(() => examForReview(EXAMS, isDone), [EXAMS, isDone]);
 
   const setExam = useCallback((day: Day) => {
     if (!examDayValid(day, dayOf(new Date()))) return;
