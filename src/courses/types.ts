@@ -70,6 +70,8 @@ export interface Exam {
   lecturers?: string[];
   duration_hours?: number;
   total_points?: number;
+  /** Its file in the HUJI exam library, without `.pdf`, such as `80181_2024_2_1_1`. */
+  source?: string;
   /** Checked page by page against the source PDF. */
   verified?: boolean;
   chapter_structure?: string;

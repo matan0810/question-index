@@ -40,7 +40,9 @@ Live at https://matan0810.github.io/question-index/
    writes `src/courses/<id>/config.ts`, `topics.ts` and an empty `exams.ts`, and adds the
    course to `src/courses/index.ts`. With `"hidden": true` in the spec's `course`, the course
    stays off the home page (its address still opens it) until it is removed from `config.ts`.
-2. Fill `exams.ts` from the source PDFs. The shape of an exam, a question and a part is
+2. Fill `exams.ts` from the source PDFs. Exams from the HUJI exam library are fetched and
+   drafted by `matan0810/huji_tests_loader` (its CLAUDE.md has the steps); each keeps its
+   library file name as `source`. The shape of an exam, a question and a part is
    `Exam` in `src/courses/types.ts`.
 3. `npm run check` validates the new data, and `npm run data:report` lists what it still
    lacks. What is required and what is recommended: `DESIGN.md`, "Course data".

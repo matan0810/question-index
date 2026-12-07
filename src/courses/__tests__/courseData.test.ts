@@ -24,6 +24,15 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
     expect(new Set(codes).size).toBe(codes.length);
   });
 
+  // `source` ties an exam to its file in the HUJI exam library, for the exam loader
+  // (matan0810/huji_tests_loader): `<course>_<year>_<semester>_<session>_<form>`, of this course.
+  it('names a library file of this course as an exam source, once', () => {
+    const sources = EXAMS.flatMap((e) => (e.source === undefined ? [] : [e.source]));
+    expect(new Set(sources).size).toBe(sources.length);
+    for (const s of sources)
+      expect(s).toMatch(new RegExp(`^${course.COURSE.number}_\\d{4}_[1-3]_[1-3]_\\d{1,2}$`));
+  });
+
   // The required fields of the data standard (DESIGN.md, "Course data"); the recommended ones
   // are reported by completeness.test.ts (`npm run data:report`) without failing.
   it('has questions in every exam, and a plausible year', () => {
