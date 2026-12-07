@@ -263,7 +263,8 @@ told. Tools pinned to the cloud sessions' versions (Playwright) are never upgrad
   every course (`src/courses/__tests__/courseData.test.ts`): known topics, types and chapters,
   unique ids, parts that point at real questions. A new course starts with
   `npm run scaffold:course`. New exams or corrections are a `patch` release; a new course is
-  a `minor` one.
+  a `minor` one. Exams from the HUJI library are added and completed by the procedure in
+  `CLAUDE.md` of the private repository `matan0810/huji_tests_loader`.
 - **Rules only this project has:**
   - All filters a user may want to share live in the address (`useUrlParam`); several params
     that change together change in one `setSearchParams` call, or the first is lost.
