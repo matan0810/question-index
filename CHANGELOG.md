@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-07
+
 ### Added
 
 - A study plan on top of Overview: give the exam's date and every topic is spread over the days
