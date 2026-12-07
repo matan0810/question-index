@@ -16,30 +16,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
-      - name: Search and fetch samples
+      - name: Reachability
         run: |
-          set -u
           mkdir out
-          for c in 80181 80135 80132; do
-            curl -sS -m 60 -A "Mozilla/5.0" -o "out/$c.html" \
-              --data "action=mode2&coursenum=$c&coursename=&teachername=&keywords=&year1=2000&year2=2026&moed=0&semester=0&Submit=%D7%A9%D7%9C%D7%97" \
-              https://www4.huji.ac.il/htbin/exams/exams.cgi || echo "search $c failed" > "out/$c.html"
+          for u in https://www4.huji.ac.il/ http://www4.huji.ac.il/ https://www.huji.ac.il/ https://shnaton.huji.ac.il/; do
+            echo "== $u" >> out/reach.txt
+            curl -4 -sS -o /dev/null -m 25 -w "%{http_code} %{remote_ip} %{time_connect}\n" "$u" >> out/reach.txt 2>&1 || true
           done
-          grep -oE 'https://www4\.huji\.ac\.il/exams/[0-9_]+\.pdf' out/80181.html | sort -u > out/links.txt || true
-          for f in $(head -1 out/links.txt) $(tail -1 out/links.txt); do
-            n=$(basename "$f")
-            curl -sS -m 60 -A "Mozilla/5.0" -o "out/$n" "$f" && pdftotext -layout "out/$n" "out/$n.txt" || true
-          done
+          getent hosts www4.huji.ac.il >> out/reach.txt || true
+          curl -sS -m 10 https://ipinfo.io/json >> out/reach.txt 2>&1 || true
       - name: Post as comments
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           post() { printf '%s\n\n```\n%s\n```\n' "$1" "$(head -c 60000 "$2")" > body.md; gh api "repos/${{ github.repository }}/issues/16/comments" -F body=@body.md >/dev/null; }
-          for c in 80181 80135 80132; do
+          post "Probe: reachability from a GitHub runner" out/reach.txt
+          for c in; do
             iconv -f utf-8 -t utf-8 -c "out/$c.html" | sed 's/></>\n</g' > "out/$c.lines"
             post "Probe: library page for $c ($(wc -c < out/$c.html) bytes, $(grep -c '\.pdf' out/$c.html) pdf links)" "out/$c.lines"
           done
-          for t in out/*.pdf.txt; do post "Probe: text of $(basename "$t" .txt)" "$t"; done
+          for t in; do post "Probe: text of $(basename "$t" .txt)" "$t"; done
       - uses: actions/upload-artifact@v4
         with:
           name: probe
