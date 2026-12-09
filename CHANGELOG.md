@@ -19,6 +19,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
+- The study plan and "where to start" put first the topics the recent exams ask, an exam three
+  years older counting half as much. Checked against every past exam, this order would have
+  covered a little more of the next exam than counting every year alike.
 - "Hide the latest year" in Exams and Questions is now "without the reserved exams", at the
   top of the filters. Old links that hid the latest year hide the reserved exams.
 

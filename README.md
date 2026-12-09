@@ -30,6 +30,8 @@ Live at https://matan0810.github.io/question-index/
 - `npm run bump -- patch|minor|major`: prepare a release (`CLAUDE.md`, section 9).
 - `npm run scaffold:course -- scripts/course-specs/<id>.json`: start a new course.
 - `npm run data:report`: what each course's data still lacks (`DESIGN.md`, "Course data").
+- `npm run backtest`: how much of each past exam the study plan's order would have covered
+  (`DESIGN.md`, "Study plan").
 - `node scripts/families.ts <course> [threshold]`: suggest families of recurring questions
   (`DESIGN.md`).
 

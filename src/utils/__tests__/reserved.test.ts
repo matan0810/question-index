@@ -1,36 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE_REGISTRY } from '../../courses';
-import type { Exam } from '../../courses/types';
 import {
   examOfKey,
-  examsNewestFirst,
   MAX_RESERVED,
   parseReservedSetting,
   RESERVED_DEFAULT,
   reservedCodes,
 } from '../reserved';
-
-const exam = (code: string, year: number, date?: string): Exam => ({
-  code,
-  year,
-  moed: 'א',
-  ...(date === undefined ? {} : { date }),
-  questions: [],
-});
-
-describe('examsNewestFirst', () => {
-  it('orders by date, then by year, then the later in the list', () => {
-    const exams = [
-      exam('a', 2024, '21.08.24'),
-      exam('b', 2025, '13.03.25'),
-      exam('c', 2025, '29.07.25'),
-      exam('d', 2023),
-      exam('e', 2023),
-      exam('f', 2025, '2.9.25'),
-    ];
-    expect(examsNewestFirst(exams).map((e) => e.code)).toEqual(['f', 'c', 'b', 'a', 'e', 'd']);
-  });
-});
 
 describe('reservedCodes, on the real courses', () => {
   // The newest two of each course, read off its source PDFs' dates.

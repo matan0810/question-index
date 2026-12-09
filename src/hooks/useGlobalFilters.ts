@@ -7,7 +7,7 @@ import { examMatchesLecturer, lecturersInYears } from '../utils/lecturers';
 
 // localStorage sentinel: user explicitly chose no lower bound (distinguishes "never set" from "cleared").
 const ALL_YEARS = '0';
-const DEFAULT_LOOKBACK = 10;
+export const DEFAULT_LOOKBACK = 10;
 
 const storageKeys = (courseId: string) => ({
   from: `yearFrom:${courseId}`,

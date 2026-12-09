@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { CourseData, Exam } from '../courses/types';
-import { questionKeysByTopic, topicChapters, topTopics } from '../utils/insights';
+import { questionKeysByTopic, topicChapters } from '../utils/insights';
+import { topicPriority } from '../utils/priority';
 import {
   buildPlan,
   dayOf,
@@ -22,7 +23,7 @@ const storageKey = (courseId: string) => `plan_${courseId}`;
 export interface PlanTopic extends TopicLink {
   solved: number;
   needed: number;
-  /** The share of the course's exams that asked it. */
+  /** The share of the course's exams that asked it, the recent ones counting more. */
   examShare: number;
 }
 
@@ -61,7 +62,7 @@ export function useStudyPlan(
 
   const data = useMemo(() => {
     // How often a topic is asked counts every exam; what it may give leaves the reserved out.
-    const ranked = topTopics(EXAMS, isExcluded, Infinity);
+    const ranked = topicPriority(EXAMS, isExcluded);
     const practice = practiceTopics(
       ranked.map((t) => t.topic),
       questionKeysByTopic(EXAMS),
@@ -69,7 +70,7 @@ export function useStudyPlan(
     );
     return {
       ...practice,
-      exams: new Map(ranked.map((t) => [t.topic, t.exams])),
+      shares: new Map(ranked.map((t) => [t.topic, t.share])),
       chapterOf: topicChapters(EXAMS),
     };
   }, [EXAMS, isExcluded, reserved]);
@@ -107,9 +108,9 @@ export function useStudyPlan(
       name: TOPIC_HE[key] ?? key,
       color: CHAPTERS.find((c) => c.key === data.chapterOf.get(key))?.color ?? 'var(--dark)',
       ...standing(key),
-      examShare: EXAMS.length ? (data.exams.get(key) ?? 0) / EXAMS.length : 0,
+      examShare: data.shares.get(key) ?? 0,
     }),
-    [TOPIC_HE, CHAPTERS, EXAMS, data, standing],
+    [TOPIC_HE, CHAPTERS, data, standing],
   );
 
   const fullExam = useMemo(() => examForReview(EXAMS, isDone, reserved), [EXAMS, isDone, reserved]);

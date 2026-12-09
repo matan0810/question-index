@@ -3,12 +3,8 @@ import type { SettingsReserved } from '../components/layout/Settings';
 import type { Exam } from '../courses/types';
 import { examTitle, sessionName } from '../strings';
 import { examSemesterLabel } from '../utils/sessions';
-import {
-  examsNewestFirst,
-  parseReservedSetting,
-  reservedCodes,
-  type ReservedSetting,
-} from '../utils/reserved';
+import { examsNewestFirst } from '../utils/examTime';
+import { parseReservedSetting, reservedCodes, type ReservedSetting } from '../utils/reserved';
 import { readStored } from './storage';
 
 const storageKey = (courseId: string) => `reserved_${courseId}`;

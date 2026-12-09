@@ -17,6 +17,7 @@
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test",
     "e2e": "node tests/e2e/smoke.mjs",
     "data:report": "vitest run --silent=false --reporter=dot src/courses/__tests__/completeness.test.ts",
+    "backtest": "vitest run --silent=false --reporter=dot src/utils/__tests__/backtest.test.ts",
     "bump": "node scripts/bump.ts",
     "scaffold:course": "node scripts/scaffold-course.ts"
   },

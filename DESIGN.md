@@ -84,10 +84,11 @@ its list holds only lecturers with an exam in the chosen years, and the one chos
 - The tab's title is the course's name, then the site's: a tab shows only its start.
 
 Under the filters, the student's way in (`src/utils/studyGuide.ts`). Before any mark: "where to
-start", the course's 3 most asked topics, by the rule of Insights' top topics; a topic, not an
-exam, since practising by topic is what the site is for. Once something is marked: how many
+start", the first 3 topics in the study plan's order (see Study plan), over the exams in view;
+a topic, not an exam, since practising by topic is what the site is for. Over the header's
+default years it starts on the plan's first topic, so the two point the same way. Once something is marked: how many
 questions are solved, a link to the questions marked hard and one to those for later (each
-only when there are any), and the next topic by the rule of Insights' study standing.
+only when there are any), and the next topic: the first of the top 8 in that order neither solved nor marked hard.
 On a phone the bar goes, so the tabs stay on the first screen.
 
 The gear in the top bar opens the settings, at the side of a wide screen and from the bottom of
@@ -270,8 +271,22 @@ day (from tomorrow to a year ahead), and decides the rest: no settings, no remin
 built over all the course's exams, not the header's filters, so it stays put while the student
 looks around.
 
-- **Topics:** every syllabus topic, the most asked first (by exams, then points). A topic is
-  done after 3 of its questions are solved, or all of them if it has fewer.
+- **Topics:** every syllabus topic, the most worth studying first (`src/utils/priority.ts`):
+  the exams it appears in, each weighing half as much for every 3 years it is older than the
+  newest exam (by the exam's date, else the start of its year), ties broken by points.
+  Counting every exam alike was the rule before; the backtest (`npm run backtest`,
+  `src/utils/backtest.ts`) chose the recent weighting. For each past exam with at least 8
+  before it, the topics are ranked from those before it alone, and the measure is how much of
+  it a student who studied the first 5, 10, 15 or 20 could answer: a question counts by the
+  share of its topics studied, by points, and where the exam lets the student choose, the best
+  questions are taken. On the data of December 2026, mean over the four counts: Discrete 43.8%
+  counting alike, 46.1% weighted (40 exams); Linear Algebra 2 62.6%, 64.1% (39); Calculus 2
+  83.5%, 83.6% (9, too few to decide by). A test keeps the weighted order from falling more
+  than a point behind on a course with 20 exams or more to predict. The same backtest shows
+  why the plan covers the whole syllabus: the first 10 topics answer only about 42% of a
+  Discrete exam. "Most asked" in Overview and Insights stays a plain count, being a statistic.
+- **Done:** a topic is done after 3 of its questions are solved, or all of them if it has
+  fewer.
 - **Reserved exams** are left out: their questions neither count towards a topic nor are
   opened by it, and a topic whose every question is reserved drops out of the plan. The order
   of topics still counts every exam, since it is a statistic. A topic opens its questions with
@@ -284,7 +299,8 @@ looks around.
 - **Today:** its topics are kept for the rest of the day, done ones struck through, so solving
   one does not pull in another. Each opens its questions not solved yet.
 - **The card:** the days left and the exam's day (changeable), today's topics with how far the
-  student got and how often each is asked, the topics done of all, the next 2 days and the
+  student got and how often each is asked (its weighted share of the exams, so the number
+  follows the order), the topics done of all, the next 2 days and the
   whole plan on request, and a line naming how many exams are reserved, with a link to change
   it. The header shows the days left and up to 2 of today's topics, in
   place of where to start and what is next. The settings delete the plan.

@@ -1,4 +1,5 @@
 import type { Exam } from '../courses/types';
+import { examsNewestFirst } from './examTime';
 
 /**
  * Exams kept clean for a real practice exam: the study plan never picks a question from them,
@@ -15,23 +16,6 @@ export const MAX_RESERVED = 50;
 
 /** What is saved: how many of the newest, or the exams chosen by hand. */
 export type ReservedSetting = { count: number } | { codes: string[] };
-
-const DATE = /^(\d{1,2})\.(\d{1,2})\.(\d{2})$/;
-
-/** When an exam sat, as a number that sorts: its date (dd.mm.yy), else the start of its year. */
-function sitting(exam: Exam): number {
-  const m = DATE.exec(exam.date ?? '');
-  if (!m) return exam.year * 10_000;
-  return (2000 + Number(m[3])) * 10_000 + Number(m[2]) * 100 + Number(m[1]);
-}
-
-/** The exams from the newest: by date, else by year, then the later in the course's list. */
-export function examsNewestFirst(exams: readonly Exam[]): Exam[] {
-  return exams
-    .map((exam, i) => ({ exam, i, at: sitting(exam) }))
-    .sort((a, b) => b.at - a.at || b.i - a.i)
-    .map((e) => e.exam);
-}
 
 /** The codes kept clean under a setting; codes the course no longer has are dropped. */
 export function reservedCodes(exams: readonly Exam[], setting: ReservedSetting | null): string[] {

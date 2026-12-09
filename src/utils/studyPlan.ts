@@ -1,6 +1,7 @@
 import type { Exam } from '../courses/types';
 import { questionKey } from './keys';
-import { examOfKey, examsNewestFirst } from './reserved';
+import { examsNewestFirst } from './examTime';
+import { examOfKey } from './reserved';
 
 /**
  * The study plan: the course's topics spread over the days left before the exam, the most

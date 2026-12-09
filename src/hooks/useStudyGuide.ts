@@ -18,7 +18,7 @@ export function useStudyGuide(
   isDone: (key: string) => boolean,
   isHard: (key: string) => boolean,
 ) {
-  const { CHAPTERS, TOPIC_HE, isExcluded, RECENT_FROM_YEAR } = course;
+  const { CHAPTERS, TOPIC_HE, isExcluded } = course;
   return useMemo(() => {
     const chapterOf = topicChapters(exams);
     const link = (key: string): TopicLink => ({
@@ -26,7 +26,7 @@ export function useStudyGuide(
       name: TOPIC_HE[key] ?? key,
       color: CHAPTERS.find((c) => c.key === chapterOf.get(key))?.color ?? 'var(--dark)',
     });
-    const guide = studyGuide(exams, isExcluded, isDone, isHard, RECENT_FROM_YEAR);
+    const guide = studyGuide(exams, isExcluded, isDone, isHard);
     return { start: guide.start.map(link), next: guide.next === null ? null : link(guide.next) };
-  }, [exams, CHAPTERS, TOPIC_HE, isExcluded, RECENT_FROM_YEAR, isDone, isHard]);
+  }, [exams, CHAPTERS, TOPIC_HE, isExcluded, isDone, isHard]);
 }

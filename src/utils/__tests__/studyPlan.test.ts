@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { COURSE_LIST } from '../../courses';
 import { questionKeysByTopic, topTopics } from '../insights';
 import { questionKey } from '../keys';
-import { examsNewestFirst, reservedCodes } from '../reserved';
+import { examsNewestFirst } from '../examTime';
+import { reservedCodes } from '../reserved';
 import {
   addDays,
   buildPlan,
