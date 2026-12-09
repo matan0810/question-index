@@ -5,6 +5,7 @@ const TOP_GAP = 72;
 const PAD = 6;
 
 interface Box {
+  id: string;
   top: number;
   left: number;
   width: number;
@@ -18,8 +19,8 @@ export default function GuideSpotlight({ targetId }: { targetId: string | null }
 
   useLayoutEffect(() => {
     const el = targetId ? document.getElementById(targetId) : null;
-    // Without a part, the render dims the whole page; nothing to measure.
-    if (!el) return;
+    // Without a part (another tab is open), the render dims the whole page.
+    if (!targetId || !el) return;
     window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - TOP_GAP });
     let frame = 0;
     const measure = () => {
@@ -27,6 +28,7 @@ export default function GuideSpotlight({ targetId }: { targetId: string | null }
       frame = requestAnimationFrame(() => {
         const r = el.getBoundingClientRect();
         setBox({
+          id: targetId,
           top: r.top - PAD,
           left: r.left - PAD,
           width: r.width + 2 * PAD,
@@ -44,7 +46,7 @@ export default function GuideSpotlight({ targetId }: { targetId: string | null }
     };
   }, [targetId]);
 
-  if (!targetId || !box) return <div className="guide-dim" aria-hidden="true" />;
+  if (!targetId || box?.id !== targetId) return <div className="guide-dim" aria-hidden="true" />;
   const style: CSSProperties = {
     top: box.top,
     left: box.left,

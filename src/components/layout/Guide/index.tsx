@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { guideStep, STRINGS } from '../../../strings';
 import Icon, { type IconName } from '../../ui/Icon';
-import { FILTERS_ID, TABS_ID } from '../ids';
+import { FILTERS_ID, PLAN_ID, TABS_ID } from '../ids';
 import GuideMarks from './GuideMarks';
 import GuideSpotlight from './GuideSpotlight';
 
@@ -21,6 +21,7 @@ const STEPS: readonly Step[] = [
     title: STRINGS.guideFiltersTitle,
     body: STRINGS.guideFiltersBody,
   },
+  { target: PLAN_ID, icon: 'calendar', title: STRINGS.guidePlanTitle, body: STRINGS.guidePlanBody },
   { target: null, icon: 'check', title: STRINGS.guideMarksTitle, body: STRINGS.guideMarksBody },
 ];
 
@@ -28,7 +29,7 @@ interface Props {
   onClose: () => void;
 }
 
-// Three short steps, each lighting up what it speaks of. A native modal dialog: the focus
+// Four short steps, each lighting up what it speaks of. A native modal dialog: the focus
 // stays inside and Escape skips. Closing it any way remembers it (useGuide).
 export default function Guide({ onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);

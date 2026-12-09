@@ -6,6 +6,7 @@ import PlanDateForm from './PlanDateForm';
 import PlanDays from './PlanDays';
 import PlanReview from './PlanReview';
 import PlanTopics from './PlanTopics';
+import { PLAN_ID } from '../../../components/layout/ids';
 
 export interface PlanCardProps {
   state: StudyPlanState;
@@ -23,7 +24,7 @@ export default function PlanCard({ state, hard, openTopic, openHard, openExam }:
   const [editing, setEditing] = useState(false);
   const { plan, exam, today } = state;
   const card = (title: string, aside: ReactNode, body: ReactNode) => (
-    <section className="plan" aria-label={title}>
+    <section className="plan" id={PLAN_ID} aria-label={title}>
       <div className="plan-head">
         <span className="plan-icon">
           <Icon name="calendar" size={19} />

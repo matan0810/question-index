@@ -284,11 +284,12 @@ looks around.
 
 ### First-visit guide
 
-Three short steps over the course page (`src/components/layout/Guide`, `useGuide`), each
+Four short steps over the course page (`src/components/layout/Guide`, `useGuide`), each
 lighting up what it speaks of while the rest of the page is dimmed, with its card at the
 bottom so it never covers the lit part: what the site holds and its tabs (the tab bar), the
-two header filters that narrow every tab (the filters), and the marks of a question (a picture
-of them). Next, skip, or Escape; the last step's button starts.
+two header filters that narrow every tab (the filters), the study plan in Overview (the plan
+card; on another tab the page is only dimmed), and the marks of a question (a picture of
+them). A step is added only for a big feature a new student would not find alone. Next, skip, or Escape; the last step's button starts.
 
 It opens by itself only on a first visit: never closed on this device (`guideSeen`) and no
 course opened before (`lastCourse`), so students from before it do not meet it. Closing it in

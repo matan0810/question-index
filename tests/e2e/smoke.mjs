@@ -103,12 +103,13 @@ async function main() {
   for (const [title, lit] of [
     ['כל שאלה מכל מבחן', '#course-tabs'],
     ['מסננים פעם אחת', '#course-filters'],
+    ['תוכנית עד המבחן', '#study-plan'],
     ['מסמנים תוך כדי', null],
   ]) {
     const guide = page.getByRole('dialog', { name: title });
     await guide.waitFor();
-    assert.equal(await page.locator('.guide-hole').count(), lit ? 1 : 0, `${title}: lit part`);
-    if (lit)
+    if (!lit) assert.equal(await page.locator('.guide-hole').count(), 0, `${title}: all dimmed`);
+    else
       await page.waitForFunction(
         (sel) => {
           const hole = document.querySelector('.guide-hole')?.getBoundingClientRect();
@@ -135,7 +136,7 @@ async function main() {
   await page.keyboard.press('Escape');
   await page.locator('.guide').waitFor({ state: 'detached' });
   assert.doesNotMatch(page.url(), /guide=1/, 'Escape closes it and its address');
-  step('guide: three lit steps on a first visit, never again, back from the settings');
+  step('guide: four steps on a first visit, never again, back from the settings');
 
   await page.getByRole('button', { name: 'שיתוף הקורס' }).click();
   await page.getByRole('status').filter({ hasText: 'הקישור הועתק' }).waitFor();
