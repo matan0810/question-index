@@ -88,6 +88,51 @@
 .question-stem {
   margin: 0;
 }
+/* A reserved question's text, blurred until shown. The text and its cover share one grid cell,
+   so a one-line question still leaves room for the cover. */
+.covered {
+  display: grid;
+}
+.covered > * {
+  grid-area: 1 / 1;
+}
+.covered-text {
+  filter: blur(7px);
+  opacity: 0.75;
+  user-select: none;
+}
+.covered-over {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  padding-block: 8px;
+  text-align: center;
+}
+.covered-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--reserved);
+  font-size: 14px;
+  font-weight: 600;
+}
+.covered-show {
+  padding: 7px 16px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--card-bg);
+  color: var(--dark);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--card-shadow-soft);
+}
+.covered-show:hover {
+  border-color: var(--reserved);
+}
 .question-parts,
 .question-subs {
   display: flex;

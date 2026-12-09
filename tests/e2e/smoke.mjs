@@ -510,6 +510,23 @@ async function main() {
   assert.equal(await tags('.exam-item').count(), 2, 'the newest two exams are kept');
   await page.goto(`${url}#/course/discrete?tab=search`);
   await tags('.question-row').first().waitFor();
+  // Their questions are listed with the text covered, each shown by its own button.
+  const kept = page.locator('.question-row', { has: page.locator('.reserved-tag') }).first();
+  await kept.locator('.covered-text[inert]').waitFor();
+  assert.equal(
+    await page.locator('.question-row:not(:has(.reserved-tag)) .covered').count(),
+    0,
+    'only the kept questions are covered',
+  );
+  const covered = await page.locator('.question-row .covered').count();
+  await kept.getByRole('button', { name: 'הצגת השאלה' }).click();
+  await kept.locator('.covered').waitFor({ state: 'detached' });
+  await kept.locator('.question-text').waitFor();
+  assert.equal(
+    await page.locator('.question-row .covered').count(),
+    covered - 1,
+    'showing one question shows only that one',
+  );
   assert.equal(
     await page
       .locator('.facet-panel')
@@ -543,8 +560,24 @@ async function main() {
   await closeSettings();
   await tags('.exam-item').first().waitFor({ state: 'detached' });
   await page.locator('.exams-order').getByText('בלי מבחני הסימולציה').waitFor();
+  await page.locator('.exam-item').first().click();
+  await page.locator('.paper-head').waitFor();
+  assert.equal(await page.locator('.exam-paper .covered').count(), 0, 'other exams are open');
+  // An exam kept for a simulation still opens by its address, covered under one button.
   await page.goto(`${url}#/course/discrete?tab=exams&exam=${encodeURIComponent('2025_קיץ_ב_I')}`);
   await tags('.paper-head').waitFor();
+  const paperCover = page.locator('.paper-covered');
+  await paperCover.getByText('המבחן שמור לסימולציה').waitFor();
+  assert.equal(
+    await page.locator('.exam-paper .covered').count(),
+    await page.locator('.paper-question:not(.is-missing)').count(),
+    'every question on the paper is covered',
+  );
+  await paperCover.getByRole('button', { name: 'הצגת השאלות' }).click();
+  await paperCover.waitFor({ state: 'detached' });
+  assert.equal(await page.locator('.exam-paper .covered').count(), 0, 'one button shows them all');
+  await page.reload();
+  await paperCover.waitFor();
   await page.goto(`${url}#/course/discrete?tab=search`);
   await page.locator('.question-row').first().waitFor();
   assert.equal(await tags('.question-row').count(), 0, 'left out of the questions too');
@@ -557,7 +590,7 @@ async function main() {
   await settings.getByRole('group', { name: 'לשמור את האחרונים' }).waitFor();
   await closeSettings();
   step(
-    'reserved: the newest exams tagged, how many and whether listed set in the settings alone, still opened by address',
+    'reserved: the newest exams tagged and covered until shown, how many and whether listed set in the settings alone, still opened by address',
   );
 
   await page.goto(`${url}#/course/discrete?tab=insights`);

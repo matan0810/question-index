@@ -17,11 +17,14 @@ export interface PaperContext extends QuestionLinks {
 interface Props extends PaperContext {
   exam: Exam;
   question: Question;
+  /** Kept for a practice exam, and the paper's questions are not shown yet. */
+  covered: boolean;
 }
 
 // One question as it stood on the paper: its topic and type, its text and subparts, and in
 // study mode the student's marks.
-export default function PaperQuestion({ exam, question: q, chapterColor, study, ...links }: Props) {
+export default function PaperQuestion(props: Props) {
+  const { exam, question: q, chapterColor, study, covered, ...links } = props;
   if (q.missing)
     return (
       <li className="paper-question is-missing">
@@ -42,7 +45,13 @@ export default function PaperQuestion({ exam, question: q, chapterColor, study, 
         {done ? <Icon name="check" size={16} /> : questionDisplayNumber(q)}
       </span>
       <div className="paper-body">
-        <QuestionContent questionKey={key} question={q} study={study} {...links} />
+        <QuestionContent
+          questionKey={key}
+          question={q}
+          study={study}
+          cover={covered ? { onShow: null } : null}
+          {...links}
+        />
       </div>
       <div className="paper-side">
         {q.points !== undefined && <span className="paper-points">{pointsText(q.points)}</span>}

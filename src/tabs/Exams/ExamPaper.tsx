@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import Icon from '../../components/ui/Icon';
 import ReservedTag from '../../components/ui/ReservedTag';
 import type { Exam } from '../../courses/types';
@@ -38,6 +38,9 @@ export default function ExamPaper(props: Props) {
   const { exam, neighbours, onOpen, onBack, reserved, ...ctx } = props;
   const sections = useMemo(() => paperSections(exam), [exam]);
   const ref = useRef<HTMLElement>(null);
+  // The last reserved exam whose questions were shown. Not saved: a reload covers it again.
+  const [shown, setShown] = useState<string | null>(null);
+  const covered = reserved && shown !== exam.code;
   // A newly opened exam starts at its top, when the page had been scrolled past it.
   useEffect(() => {
     const top = ref.current?.getBoundingClientRect().top ?? 0;
@@ -80,6 +83,17 @@ export default function ExamPaper(props: Props) {
         </div>
         <PaperPager {...neighbours} onOpen={onOpen} compact />
       </header>
+      {covered && (
+        <div className="paper-covered">
+          <span className="covered-note">
+            <Icon name="lock" size={15} />
+            {STRINGS.coveredExam}
+          </span>
+          <button type="button" className="pill-button" onClick={() => setShown(exam.code)}>
+            {STRINGS.coveredShowAll}
+          </button>
+        </div>
+      )}
       {weights.length > 1 && (
         <ul className="paper-chapters">
           {weights.map(([chapter, w]) => (
@@ -119,7 +133,7 @@ export default function ExamPaper(props: Props) {
           )}
           <ol className="paper-questions">
             {section.questions.map((q) => (
-              <PaperQuestion key={q.id} exam={exam} question={q} {...ctx} />
+              <PaperQuestion key={q.id} exam={exam} question={q} covered={covered} {...ctx} />
             ))}
           </ol>
         </section>

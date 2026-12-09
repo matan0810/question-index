@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import QuestionContent from '../../components/question/QuestionContent';
 import type { QuestionLinks } from '../../components/question/QuestionTags';
 import StudyMenu, { type StudyMarks } from '../../components/question/StudyMenu';
@@ -23,6 +23,8 @@ export default function QuestionRow(props: Props) {
   const { found, color, goToExam, study, reserved, ...links } = props;
   const { exam, question: q, key } = found;
   const done = study?.isDone(key) ?? false;
+  // Shown until the list is left: a reserved question is covered again the next time.
+  const [shown, setShown] = useState(false);
   const number = questionDisplayNumber(q);
   const source = [
     examTitle(exam.year, sessionName(exam.moed), examSemesterLabel(exam)),
@@ -53,7 +55,13 @@ export default function QuestionRow(props: Props) {
             <span className="question-source-points"> · {pointsText(q.points)}</span>
           )}
         </p>
-        <QuestionContent questionKey={key} question={q} study={study} {...links} />
+        <QuestionContent
+          questionKey={key}
+          question={q}
+          study={study}
+          cover={reserved && !shown ? { onShow: () => setShown(true) } : null}
+          {...links}
+        />
       </div>
       <div className="question-row-side">
         {q.points !== undefined && <span className="paper-points">{pointsText(q.points)}</span>}

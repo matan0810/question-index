@@ -318,10 +318,13 @@ itself; a hand-picked list stays as picked, minus exams the course no longer has
 - The study plan never uses them (see Study plan). Its link to a topic's questions leaves
   them out (`hideReserved=1`, cleared with the other filters).
 - By default they are listed, with a "לסימולציה" tag and a lock, in the exams list, on the
-  exam's paper and by each question's source, and their questions' text is covered: what a
-  question asks stays out of sight until the student shows it, one question at a time in
-  Questions, the whole exam at once on its paper. Its topics, type, points and source stay
-  in view. Shown text is not remembered: a reload covers it again.
+  exam's paper and by each question's source, and their questions' text is covered: blurred,
+  and out of reach of the keyboard, screen readers and text selection (`inert`), until the
+  student shows it: one question at a time in Questions ("הצגת השאלה"), the whole exam at once
+  from a line under its paper's title ("הצגת השאלות"). Its topics, type, points and source
+  stay in view. Shown text is not remembered: a reload covers it again. The blurred text is
+  still in the page, which keeps a question's length in view: it guards against a glance, not
+  against a student who sets out to read it.
 - "להסתיר אותם מהמבחנים ומהשאלות" leaves them out of both lists; an exam's own address still
   opens it, covered. Wherever they are left out, the count above the list says so ("בלי
   מבחני הסימולציה").
