@@ -489,8 +489,9 @@ async function main() {
   assert.equal(
     await page.locator('.question-row .reserved-tag').count(),
     0,
-    'the plan never opens a question kept for a practice exam',
+    'the plan never opens a question kept for a simulation',
   );
+  await page.locator('.questions-count').getByText('בלי מבחני הסימולציה').waitFor();
   await page.getByRole('button', { name: 'הגדרות' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
@@ -501,43 +502,62 @@ async function main() {
     'plan: a date builds it, it survives a reload, a topic opens its unsolved questions, the settings delete it',
   );
 
-  // Exams kept clean for a practice exam: the newest 2 by default, tagged everywhere, hidden on
-  // demand (an old "hide the latest year" address too), and chosen in the settings.
+  // Exams kept for a simulation: the newest 2 by default, tagged in the lists, managed only in
+  // the settings: how many, and whether to leave them out of the lists.
   const tags = (where) => page.locator(`${where} .reserved-tag`);
   await page.goto(`${url}#/course/discrete?tab=exams`);
   await tags('.exam-item').nth(1).waitFor();
-  assert.equal(await tags('.exam-item').count(), 2, 'the newest two exams are kept clean');
+  assert.equal(await tags('.exam-item').count(), 2, 'the newest two exams are kept');
   await page.goto(`${url}#/course/discrete?tab=search`);
   await tags('.question-row').first().waitFor();
-  // A click, not check(): the box follows the address, which settles a moment after the click.
-  await page.getByLabel('בלי 2 המבחנים השמורים לתרגול').click();
-  await page.waitForFunction(() => /[?&]hideReserved=1/.test(location.hash));
-  await tags('.question-row').first().waitFor({ state: 'detached' });
-  await page.goto(`${url}#/course/discrete?tab=search&hideLatest=1`);
-  await page.locator('.question-row').first().waitFor();
-  assert.ok(await page.getByLabel('בלי 2 המבחנים השמורים לתרגול').isChecked(), 'old address');
-  assert.equal(await tags('.question-row').count(), 0, 'an old address hides them too');
+  assert.equal(
+    await page
+      .locator('.facet-panel')
+      .getByText(/סימולציה|שמור/)
+      .count(),
+    0,
+    'the filters say nothing of them: the settings manage them',
+  );
   await page.goto(`${url}#/course/discrete?tab=exams`);
-  const keep = async (n) => {
-    await page.getByRole('button', { name: 'הגדרות' }).click();
-    const count = page.getByRole('dialog').getByRole('group', { name: 'כמה מהאחרונים' });
-    await count.getByRole('button', { name: n, exact: true }).click();
-    await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
+  const settings = page.getByRole('dialog');
+  const openSettings = () => page.getByRole('button', { name: 'הגדרות' }).click();
+  const closeSettings = async () => {
+    await settings.getByRole('button', { name: 'סגירת ההגדרות' }).click();
     await page.waitForFunction(() => !/[?&]settings=/.test(location.hash));
   };
-  await keep('בלי');
+  const keep = async (n) => {
+    await openSettings();
+    const count = settings.getByRole('group', { name: 'לשמור את האחרונים' });
+    await count.getByRole('button', { name: n, exact: true }).click();
+    await closeSettings();
+  };
+  await keep('אף אחד');
   await tags('.exam-item').first().waitFor({ state: 'detached' });
-  assert.equal(await page.getByLabel(/המבחנים? השמור/).count(), 0, 'no filter without any');
   await keep('3');
   await tags('.exam-item').nth(2).waitFor();
   assert.equal(await tags('.exam-item').count(), 3, 'three when asked');
   await keep('2');
+  await openSettings();
+  const hide = settings.getByLabel('להסתיר אותם מהמבחנים ומהשאלות');
+  await hide.check();
+  await closeSettings();
+  await tags('.exam-item').first().waitFor({ state: 'detached' });
+  await page.locator('.exams-order').getByText('בלי מבחני הסימולציה').waitFor();
+  await page.goto(`${url}#/course/discrete?tab=exams&exam=${encodeURIComponent('2025_קיץ_ב_I')}`);
+  await tags('.paper-head').waitFor();
+  await page.goto(`${url}#/course/discrete?tab=search`);
+  await page.locator('.question-row').first().waitFor();
+  assert.equal(await tags('.question-row').count(), 0, 'left out of the questions too');
+  await openSettings();
+  await hide.uncheck();
+  await closeSettings();
+  await tags('.question-row').first().waitFor();
   await page.goto(`${url}#/course/discrete`);
   await page.locator('.plan-reserved').getByRole('button', { name: 'שינוי' }).click();
-  await page.getByRole('dialog').getByRole('group', { name: 'כמה מהאחרונים' }).waitFor();
-  await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
+  await settings.getByRole('group', { name: 'לשמור את האחרונים' }).waitFor();
+  await closeSettings();
   step(
-    'reserved: the newest exams tagged, hidden on demand and by an old address, set in the settings',
+    'reserved: the newest exams tagged, how many and whether listed set in the settings alone, still opened by address',
   );
 
   await page.goto(`${url}#/course/discrete?tab=insights`);

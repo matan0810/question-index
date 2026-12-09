@@ -145,6 +145,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
           searchFilters={searchFilters}
           activeLecturer={global.activeLecturer}
           reserved={reserved.set}
+          hidden={reserved.hidden}
           examFormat={derivedExamFormat}
           study={study}
           marked={marked}

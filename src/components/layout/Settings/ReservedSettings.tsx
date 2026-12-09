@@ -8,14 +8,18 @@ export interface SettingsReserved {
   codes: readonly string[];
   /** How many of the newest are kept, or null when they were chosen by hand. */
   count: number | null;
+  /** Whether they are left out of the exams and the questions, not only covered. */
+  hide: boolean;
   setCount: (count: number) => void;
   setCodes: (codes: readonly string[]) => void;
+  setHide: (on: boolean) => void;
 }
 
 /** A hand-picked list starts with this many of the newest exams. */
 const SHOWN = 8;
 
-// The exams kept clean for a practice exam: how many of the newest, in a tap, or which ones.
+// The exams kept for a simulation: how many of the newest, in a tap, or which ones, and
+// whether to leave them out of the lists. The one place they are managed.
 export default function ReservedSettings({ reserved }: { reserved: SettingsReserved }) {
   const { exams, codes, count } = reserved;
   const [picking, setPicking] = useState(count === null);
@@ -70,6 +74,16 @@ export default function ReservedSettings({ reserved }: { reserved: SettingsReser
         <button type="button" className="text-button" onClick={() => setPicking(true)}>
           {STRINGS.reservedOther}
         </button>
+      )}
+      {codes.length > 0 && (
+        <label className="reserved-hide">
+          <input
+            type="checkbox"
+            checked={reserved.hide}
+            onChange={(e) => reserved.setHide(e.target.checked)}
+          />
+          {STRINGS.reservedHide}
+        </label>
       )}
     </section>
   );

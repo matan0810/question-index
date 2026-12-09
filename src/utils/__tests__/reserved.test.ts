@@ -28,6 +28,7 @@ describe('reservedCodes, on the real courses', () => {
     expect(reservedCodes(exams, { count: 0 })).toEqual([]);
     expect(reservedCodes(exams, { count: 3 })).toHaveLength(3);
     expect(reservedCodes(exams, { codes: ['2024_א_I', 'gone'] })).toEqual(['2024_א_I']);
+    expect(reservedCodes(exams, { hide: true })).toEqual(reservedCodes(exams, null));
   });
 });
 
@@ -36,6 +37,17 @@ describe('parseReservedSetting', () => {
     expect(parseReservedSetting({ count: 3 })).toEqual({ count: 3 });
     expect(parseReservedSetting({ codes: ['a', 4, 'b', 'a'] })).toEqual({ codes: ['a', 'b'] });
     expect(parseReservedSetting({ codes: [] })).toEqual({ codes: [] });
+  });
+
+  it('reads the choice to leave them out, alone or with the rest', () => {
+    expect(parseReservedSetting({ count: 1, hide: true })).toEqual({ count: 1, hide: true });
+    expect(parseReservedSetting({ codes: ['a'], hide: true })).toEqual({
+      codes: ['a'],
+      hide: true,
+    });
+    expect(parseReservedSetting({ hide: true })).toEqual({ hide: true });
+    expect(parseReservedSetting({ count: 2, hide: 'yes' })).toEqual({ count: 2 });
+    expect(parseReservedSetting({ hide: 1 })).toBeUndefined();
   });
 
   it('refuses what it does not know', () => {

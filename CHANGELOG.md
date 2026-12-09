@@ -13,17 +13,21 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 - A short guide on a first visit: four steps that light up the tabs, the filters, the study
   plan and the marks of a question. It shows once; the settings show it again.
-- Exams reserved for a clean practice run: the 2 newest by default, changeable in the settings
-  (none, 1, 2, 3, or any exams you pick). The study plan never uses them; elsewhere they show
-  as before, tagged "שמור לתרגול", and a box in the filters hides them.
+- Exams kept for a simulation, to sit at the end like the real one: the 2 newest by default,
+  changeable in the settings (none, 1, 2, 3, or any exams you pick). The study plan never uses
+  them. They stay listed, tagged "לסימולציה", with their questions covered until you show
+  them; the settings can leave them out of the lists altogether.
 
 ### Changed
 
 - The study plan and "where to start" put first the topics the recent exams ask, an exam three
   years older counting half as much. Checked against every past exam, this order would have
   covered a little more of the next exam than counting every year alike.
-- "Hide the latest year" in Exams and Questions is now "without the reserved exams", at the
-  top of the filters. Old links that hid the latest year hide the reserved exams.
+
+### Removed
+
+- "Hide the latest year" in Exams and Questions: the exams kept for a simulation take its
+  place, managed in the settings. Old links that hid the latest year show it.
 
 ## [1.6.0] - 2026-12-07
 

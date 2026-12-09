@@ -25,8 +25,10 @@ export interface QuestionData {
   chapters: readonly Chapter[];
   questionTypes: Readonly<Record<string, QuestionType>>;
   isExcluded: (topic: string) => boolean;
-  /** The exams kept clean for a practice exam, whatever the header's filters. */
+  /** The exams kept for a simulation, whatever the header's filters. */
   reserved: ReadonlySet<string>;
+  /** The same, when the student chose to leave them out; else null. */
+  hidden: ReadonlySet<string> | null;
 }
 
 // The Questions tab's state turned into results: the address's values checked against what
@@ -64,7 +66,8 @@ export function useQuestionSearch(
     progress: study && isProgress(filters.progress) ? filters.progress : '',
     family: family ? new Set(family.trap.questions ?? []) : null,
     hideExcluded: filters.hideExcluded,
-    hiddenExams: filters.hideReserved && data.reserved.size ? data.reserved : null,
+    // Left out by the settings, or by the study plan's link, which never counts them.
+    hiddenExams: data.hidden ?? (filters.hideReserved && data.reserved.size ? data.reserved : null),
   };
   const ctx = {
     topicName: (t: string) => topicHe[t] ?? t,
@@ -104,6 +107,8 @@ export function useQuestionSearch(
     topicCounts,
     topicGroups: topicGroups.filter((g) => g.topics.length),
     label,
+    /** Whether the exams kept for a simulation are left out. */
+    reservedLeftOut: query.hiddenExams !== null,
     activeCount:
       FACETS.reduce((n, f) => n + chosen[f].length, 0) +
       (query.progress ? 1 : 0) +

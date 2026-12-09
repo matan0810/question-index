@@ -128,13 +128,6 @@
 .exam-filter-button[aria-expanded='true'] {
   border-color: color-mix(in srgb, var(--course) 45%, var(--border));
 }
-.exam-filter-check {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12.5px;
-  color: var(--text);
-}
 .exam-list section h3 {
   margin: 16px 10px 4px;
   font-size: 13px;

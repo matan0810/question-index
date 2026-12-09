@@ -109,16 +109,18 @@ export const STRINGS = {
   planGo: 'לשאלות',
   planChange: 'שינוי',
 
-  // Exams kept clean for a practice exam.
-  reservedTag: 'שמור לתרגול',
-  reservedTitle: 'מבחנים לתרגול נקי',
+  // Exams kept for a simulation.
+  reservedTag: 'לסימולציה',
+  reservedTitle: 'מבחנים לסימולציה',
   reservedNote:
-    'התוכנית לא בוחרת מהם שאלות, כדי שיישארו למבחן תרגול אמיתי. בשאר האתר הם מוצגים כרגיל.',
-  reservedCount: 'כמה מהאחרונים',
-  reservedNone: 'בלי',
-  reservedNoneLeft: 'אין מבחנים שמורים.',
-  reservedOther: 'בחירה אחרת',
-  reservedPick: 'המבחנים השמורים',
+    'כדאי לשמור כמה מבחנים אחרונים ולפתור אותם בסוף, עם שעון ובלי עזרה, כמו במבחן האמיתי. תוכנית הלימוד לא תשתמש בהם, והשאלות שלהם מכוסות עד שתבחרו להציג אותן.',
+  reservedCount: 'לשמור את האחרונים',
+  reservedNone: 'אף אחד',
+  reservedNoneLeft: 'אין מבחנים לסימולציה.',
+  reservedOther: 'לבחור מבחנים אחרים',
+  reservedPick: 'המבחנים לסימולציה',
+  reservedHide: 'להסתיר אותם מהמבחנים ומהשאלות',
+  reservedLeftOut: 'בלי מבחני הסימולציה',
   planCancel: 'ביטול',
   planSave: 'שמירה',
   planTomorrow: 'מחר',
@@ -300,12 +302,9 @@ export const courseTitle = (name: string) => `${name} · ${STRINGS.brandName}`;
 export const lastYearsText = (n: number) => `${n} אחרונות`;
 export const moreTopics = (n: number) => `עוד ${n} נושאים`;
 export const moreValues = (n: number) => `עוד ${n}`;
-/** The filter that hides the exams kept clean: "בלי 2 המבחנים השמורים לתרגול". */
-export const reservedHide = (n: number) =>
-  n === 1 ? 'בלי המבחן השמור לתרגול' : `בלי ${n} המבחנים השמורים לתרגול`;
-/** The plan card's line about them. */
+/** The plan card's line about the exams kept for a simulation. */
 export const reservedLine = (n: number) =>
-  n === 1 ? 'מבחן אחד שמור לתרגול נקי' : `${n} מבחנים שמורים לתרגול נקי`;
+  n === 1 ? 'מבחן אחד נשמר לסימולציה' : `${n} מבחנים נשמרים לסימולציה`;
 export const showQuestions = (n: number) => `הצגת ${questionCount(n)}`;
 export const showMore = (n: number) => `הצגת עוד ${n}`;
 export const questionNumber = (n: number | string) => `שאלה ${n}`;

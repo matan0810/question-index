@@ -20,8 +20,10 @@ interface Props {
   examFilters: ReturnType<typeof useExamFilters>;
   searchFilters: SearchFilterState;
   activeLecturer: string;
-  /** The exams kept clean for a practice exam. */
+  /** The exams kept for a simulation. */
   reserved: ReadonlySet<string>;
+  /** The same, when the student chose to leave them out of the lists; else null. */
+  hidden: ReadonlySet<string> | null;
   /** The latest exam's shape, for Overview. */
   examFormat: ExamFormat;
   study: StudyMarks;
@@ -62,6 +64,7 @@ export default function CourseTabs(props: Props) {
           {...state.examFilters}
           {...data}
           reserved={state.reserved}
+          hidden={state.hidden}
           goToTopic={goToTopic}
           goToType={goToType}
           study={study}
@@ -73,6 +76,7 @@ export default function CourseTabs(props: Props) {
           {...data}
           filters={state.searchFilters}
           reserved={state.reserved}
+          hidden={state.hidden}
           goToTopic={goToTopic}
           goToType={goToType}
           goToExam={navigation.goToExam}

@@ -6,12 +6,13 @@ import { FACETS, byFacet, type Facet } from '../utils/questionSearch';
 // The address keys of the Questions tab's filters, cleared together by "ניקוי הכול" and
 // when another tab opens the tab on one filter. Sort and view toggles persist. A facet holds
 // its values comma-separated: `topic=trees,graphs`.
-export const SEARCH_KEYS = [...FACETS, 'q', 'progress', 'family'];
+export const SEARCH_KEYS = [...FACETS, 'q', 'progress', 'family', 'hideReserved'];
 
-/** Hides the questions of the exams kept clean for a practice exam. */
+/**
+ * Leaves out the exams kept for a simulation. Only the study plan sets it, since the plan never
+ * counts them; the student's own choice lives in the settings.
+ */
 export const HIDE_RESERVED = 'hideReserved';
-// Addresses from before it said "hide the latest year"; they now hide the reserved exams.
-const OLD_HIDE = 'hideLatest';
 
 export function useSearchFilters(params: Params, setParams: SetParams) {
   const [query, setQuery] = useUrlParam(params, setParams, 'q');
@@ -62,16 +63,6 @@ export function useSearchFilters(params: Params, setParams: SetParams) {
     [edit],
   );
 
-  const setHideReserved = useCallback(
-    (on: boolean) =>
-      edit((next) => {
-        next.delete(OLD_HIDE);
-        if (on) next.set(HIDE_RESERVED, '1');
-        else next.delete(HIDE_RESERVED);
-      }),
-    [edit],
-  );
-
   const clearAll = useCallback(
     () => edit((next) => SEARCH_KEYS.forEach((k) => next.delete(k))),
     [edit],
@@ -89,8 +80,7 @@ export function useSearchFilters(params: Params, setParams: SetParams) {
     sortBy,
     sortDir,
     setSort,
-    hideReserved: params.get(HIDE_RESERVED) === '1' || params.get(OLD_HIDE) === '1',
-    setHideReserved,
+    hideReserved: params.get(HIDE_RESERVED) === '1',
     hideExcluded: showExcluded !== '1',
     setHideExcluded: (hide: boolean) => setShowExcluded(hide ? '' : '1'),
     clearAll,

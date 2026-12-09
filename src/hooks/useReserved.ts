@@ -15,6 +15,8 @@ export interface ReservedState {
   /** How many of the newest are kept, or null when they were chosen by hand. */
   count: number | null;
   set: ReadonlySet<string>;
+  /** The reserved exams when the student chose to leave them out of the lists, else null. */
+  hidden: ReadonlySet<string> | null;
   setCount: (count: number) => void;
   setCodes: (codes: readonly string[]) => void;
   /** What the settings show and change. */
@@ -22,8 +24,8 @@ export interface ReservedState {
 }
 
 /**
- * The course's exams kept clean for a practice exam. Nothing is saved until the student
- * changes it, so by default the newest stay reserved as new exams join the site.
+ * The course's exams kept for a simulation. Nothing is saved until the student changes it, so
+ * by default the newest stay reserved as new exams join the site.
  */
 export function useReserved(courseId: string, exams: readonly Exam[]): ReservedState {
   const [setting, setSetting] = useState(() =>
@@ -44,9 +46,28 @@ export function useReserved(courseId: string, exams: readonly Exam[]): ReservedS
 
   const codes = useMemo(() => reservedCodes(exams, setting), [exams, setting]);
   const set = useMemo(() => new Set(codes), [codes]);
-  const setCount = useCallback((count: number) => save({ count }), [save]);
-  const setCodes = useCallback((list: readonly string[]) => save({ codes: [...list] }), [save]);
-  const count = setting === null ? codes.length : 'count' in setting ? setting.count : null;
+  const hide = setting?.hide === true;
+  const hidden = hide && set.size ? set : null;
+  // Choosing other exams keeps the choice to leave them out.
+  const setCount = useCallback(
+    (count: number) => save({ count, ...(hide ? { hide } : {}) }),
+    [save, hide],
+  );
+  const setCodes = useCallback(
+    (list: readonly string[]) => save({ codes: [...list], ...(hide ? { hide } : {}) }),
+    [save, hide],
+  );
+  const setHide = useCallback(
+    (on: boolean) => {
+      const { count, codes: chosen } = setting ?? {};
+      save({
+        ...(chosen ? { codes: chosen } : count === undefined ? {} : { count }),
+        ...(on ? { hide: true } : {}),
+      });
+    },
+    [save, setting],
+  );
+  const count = setting?.codes ? null : (setting?.count ?? codes.length);
   const named = useMemo(
     () =>
       examsNewestFirst(exams).map((e) => ({
@@ -56,9 +77,9 @@ export function useReserved(courseId: string, exams: readonly Exam[]): ReservedS
     [exams],
   );
   const settings = useMemo(
-    () => ({ exams: named, codes, count, setCount, setCodes }),
-    [named, codes, count, setCount, setCodes],
+    () => ({ exams: named, codes, count, hide, setCount, setCodes, setHide }),
+    [named, codes, count, hide, setCount, setCodes, setHide],
   );
 
-  return { codes, count, set, setCount, setCodes, settings };
+  return { codes, count, set, hidden, setCount, setCodes, settings };
 }

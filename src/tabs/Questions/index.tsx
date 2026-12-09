@@ -39,14 +39,7 @@ export default function QuestionsTab({ filters, study, marked, ...props }: Props
     resetKey: JSON.stringify([filters.query, filters.facets, filters.progress, filters.family]),
   });
 
-  const panel = (
-    <FacetPanel
-      search={search}
-      filters={filters}
-      showMarks={marked}
-      reservedCount={props.reserved.size}
-    />
-  );
+  const panel = <FacetPanel search={search} filters={filters} showMarks={marked} />;
   const chapterColor = (key: string) =>
     props.chapters.find((c) => c.key === key)?.color ?? 'var(--dark)';
   const links = {
@@ -78,7 +71,11 @@ export default function QuestionsTab({ filters, study, marked, ...props }: Props
       <section className="questions-main">
         {family && <FamilyBanner family={family} onClear={() => filters.setFamily('')} />}
         <h2 className="questions-count" aria-live="polite">
-          {questionCount(results.length)} <small>{fromExams(search.examCount)}</small>
+          {questionCount(results.length)}{' '}
+          <small>
+            {fromExams(search.examCount)}
+            {search.reservedLeftOut && ` · ${STRINGS.reservedLeftOut}`}
+          </small>
         </h2>
         {results.length ? (
           <ol className="questions-list">

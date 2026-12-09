@@ -19,8 +19,10 @@ export interface ExamsProps extends ExamFilterState {
   examCode: string;
   openExam: (code: string, push: boolean) => void;
   exams: readonly Exam[];
-  /** The exams kept clean for a practice exam, whatever the header's filters. */
+  /** The exams kept for a simulation, whatever the header's filters. */
   reserved: ReadonlySet<string>;
+  /** The same, when the student chose to leave them out of the list; else null. */
+  hidden: ReadonlySet<string> | null;
   topicHe: Readonly<Record<string, string>>;
   chapters: readonly Chapter[];
   questionTypes: Readonly<Record<string, QuestionType>>;
@@ -38,7 +40,7 @@ export default function ExamsTab(props: ExamsProps) {
   const sortBy = props.sortBy || 'date';
   const sortDir = props.sortDir || 'desc';
   const query = props.queryFilter.trim().toLowerCase();
-  const hidden = props.hideReserved && props.reserved.size ? props.reserved : null;
+  const { hidden } = props;
 
   const listed = useMemo(
     () =>
@@ -78,7 +80,6 @@ export default function ExamsTab(props: ExamsProps) {
     props.moedFilter,
     props.semesterFilter,
     props.lecturerFilter,
-    hidden,
   ].filter(Boolean).length;
 
   const chapterColor = (key: string) =>
@@ -121,15 +122,12 @@ export default function ExamsTab(props: ExamsProps) {
             aria-label={STRINGS.examsSearch}
           />
         </label>
-        <ExamFilters
-          {...props}
-          years={years}
-          lecturers={lecturers}
-          active={active}
-          reservedCount={props.reserved.size}
-        />
+        <ExamFilters {...props} years={years} lecturers={lecturers} active={active} />
         <div className="exams-order">
-          <span>{examCountLine(listed.length)}</span>
+          <span>
+            {examCountLine(listed.length)}
+            {hidden && ` · ${STRINGS.reservedLeftOut}`}
+          </span>
           <SortSelect
             by={props.sortBy}
             dir={props.sortDir}

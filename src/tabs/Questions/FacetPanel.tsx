@@ -1,6 +1,6 @@
 import type { QuestionSearch } from '../../hooks/useQuestionSearch';
 import type { SearchFilterState } from '../../hooks/useSearchFilters';
-import { STRINGS, reservedHide } from '../../strings';
+import { STRINGS } from '../../strings';
 import { PROGRESS, isProgress, type Progress } from '../../utils/questionSearch';
 import ChipFacet from './ChipFacet';
 import TopicFacet from './TopicFacet';
@@ -9,8 +9,6 @@ interface Props {
   search: QuestionSearch;
   filters: SearchFilterState;
   showMarks: boolean;
-  /** How many exams are kept clean for a practice exam; none hides their filter. */
-  reservedCount: number;
 }
 
 const PROGRESS_LABEL: Record<Progress, string> = {
@@ -21,7 +19,7 @@ const PROGRESS_LABEL: Record<Progress, string> = {
 };
 
 // Every filter of the questions: on a wide screen beside them, on a phone in a sheet.
-export default function FacetPanel({ search, filters, showMarks, reservedCount }: Props) {
+export default function FacetPanel({ search, filters, showMarks }: Props) {
   const { chosen, values, counts, label } = search;
   return (
     <div className="facet-panel">
@@ -33,16 +31,6 @@ export default function FacetPanel({ search, filters, showMarks, reservedCount }
           </button>
         )}
       </header>
-      {reservedCount > 0 && (
-        <label className="facet-reserved">
-          <input
-            type="checkbox"
-            checked={filters.hideReserved}
-            onChange={(e) => filters.setHideReserved(e.target.checked)}
-          />
-          {reservedHide(reservedCount)}
-        </label>
-      )}
       <TopicFacet
         groups={search.topicGroups}
         chosen={chosen.topic}
