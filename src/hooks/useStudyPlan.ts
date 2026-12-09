@@ -7,6 +7,7 @@ import {
   examForReview,
   examDayValid,
   parsePlan,
+  practiceTopics,
   topicStanding,
   type Day,
   type Plan,
@@ -43,9 +44,14 @@ const save = (courseId: string, plan: SavedPlan | null) => {
 
 /**
  * The course's study plan, over all its exams rather than the header's filters, so it stays
- * put while the student looks around. Only the exam's day and today's topics are saved.
+ * put while the student looks around. It never gives a question of an exam kept clean for a
+ * practice exam (`reserved`). Only the exam's day and today's topics are saved.
  */
-export function useStudyPlan(course: CourseData, isDone: (key: string) => boolean) {
+export function useStudyPlan(
+  course: CourseData,
+  isDone: (key: string) => boolean,
+  reserved: ReadonlySet<string>,
+) {
   const { EXAMS, CHAPTERS, TOPIC_HE, isExcluded } = course;
   const id = course.COURSE.number;
   const [saved, setSaved] = useState(() =>
@@ -54,14 +60,19 @@ export function useStudyPlan(course: CourseData, isDone: (key: string) => boolea
   const today = dayOf(new Date());
 
   const data = useMemo(() => {
+    // How often a topic is asked counts every exam; what it may give leaves the reserved out.
     const ranked = topTopics(EXAMS, isExcluded, Infinity);
+    const practice = practiceTopics(
+      ranked.map((t) => t.topic),
+      questionKeysByTopic(EXAMS),
+      reserved,
+    );
     return {
-      topics: ranked.map((t) => t.topic),
+      ...practice,
       exams: new Map(ranked.map((t) => [t.topic, t.exams])),
-      keys: questionKeysByTopic(EXAMS),
       chapterOf: topicChapters(EXAMS),
     };
-  }, [EXAMS, isExcluded]);
+  }, [EXAMS, isExcluded, reserved]);
 
   const standing = useCallback(
     (key: string) => topicStanding(data.keys.get(key) ?? [], isDone),
@@ -101,7 +112,7 @@ export function useStudyPlan(course: CourseData, isDone: (key: string) => boolea
     [TOPIC_HE, CHAPTERS, EXAMS, data, standing],
   );
 
-  const fullExam = useMemo(() => examForReview(EXAMS, isDone), [EXAMS, isDone]);
+  const fullExam = useMemo(() => examForReview(EXAMS, isDone, reserved), [EXAMS, isDone, reserved]);
 
   const setExam = useCallback((day: Day) => {
     if (!examDayValid(day, dayOf(new Date()))) return;

@@ -168,7 +168,8 @@ its own, an exam opens over it, and the back button returns to the list.
 - Marks: three on each question, each on or off by itself (done, hard, later), behind one
   small ⋯ button that opens a menu, so they take no room and are never set by a stray tap. Once
   the student has marked anything, the paper shows how many are done, hard and for later.
-- "Hide the latest year" hides that year's exams, to practise on them blind.
+- Reserved exams carry a "שמור לתרגול" tag here and on their paper; a box in the filters
+  hides them (see Reserved exams).
 
 ### Questions
 
@@ -188,8 +189,9 @@ unknown values are ignored.
 - Years and lecturer appear twice, on purpose. The header's range is the standing choice,
   saved on the device and applied to every tab ("I study from 2016 on"). The facets are a quick
   look inside it ("only 2023", "only this lecturer"), held in the address and gone when cleared.
-- Questions whose every topic left the syllabus are hidden unless asked for; the latest year
-  can be hidden to practise on it blind.
+- Questions whose every topic left the syllabus are hidden unless asked for. A question from a
+  reserved exam carries the tag by its source; a box at the top of the facets hides them all
+  (see Reserved exams).
 - A question is a card of its own, its chapter's colour along its start edge, so questions
   read apart. A card: where it comes from (year, session, semester, question number, which opens the exam's
   paper), its tags, its text, its points, and the ⋯ menu of marks. The text lists each part
@@ -270,17 +272,41 @@ looks around.
 
 - **Topics:** every syllabus topic, the most asked first (by exams, then points). A topic is
   done after 3 of its questions are solved, or all of them if it has fewer.
+- **Reserved exams** are left out: their questions neither count towards a topic nor are
+  opened by it, and a topic whose every question is reserved drops out of the plan. The order
+  of topics still counts every exam, since it is a statistic. A topic opens its questions with
+  the reserved ones hidden.
 - **Days:** the topics not done are split evenly over the days before the last 2, which are
-  review: the questions marked hard and one full exam (the newest with nothing solved). When
+  review: the questions marked hard and one full exam (a reserved one with nothing solved,
+  else the newest with nothing solved; newest by the exam's date). When
   nothing was started, every day goes to topics. Recomputed from today on every visit, so a
   missed day is spread over the days left.
 - **Today:** its topics are kept for the rest of the day, done ones struck through, so solving
   one does not pull in another. Each opens its questions not solved yet.
 - **The card:** the days left and the exam's day (changeable), today's topics with how far the
   student got and how often each is asked, the topics done of all, the next 2 days and the
-  whole plan on request. The header shows the days left and up to 2 of today's topics, in
+  whole plan on request, and a line naming how many exams are reserved, with a link to change
+  it. The header shows the days left and up to 2 of today's topics, in
   place of where to start and what is next. The settings delete the plan.
 - After the exam day the card asks for the next exam.
+
+### Reserved exams
+
+Exams kept clean for a real, timed practice run (`src/utils/reserved.ts`, `useReserved`), one
+choice per course, in the settings: "how many of the newest", none, 1, 2 or 3, or a hand-picked
+list of the course's exams, newest first (8 shown, then "עוד N"). The default is the 2 newest
+by the exam's date (`dd.mm.yy`; with none, by year, then by place in the list). Until the
+student changes it nothing is saved, so a new exam added to the site becomes reserved by
+itself; a hand-picked list stays as picked, minus exams the course no longer has.
+
+- The study plan never uses them (see Study plan).
+- Everywhere else they show as before, with a "שמור לתרגול" tag and a lock, in the exams list,
+  on the exam's paper and by each question's source. A box, "בלי N המבחנים השמורים לתרגול",
+  hides them on purpose: at the top of the facets in Questions (`hideReserved=1`) and in the
+  Exams filters (`examHideReserved=1`). It replaced "hide the latest year"; the old addresses
+  (`hideLatest=1`, `examHideLatest=1`) still work. With nothing reserved the box and the
+  plan's line are gone.
+- The heatmap, Insights and the header's numbers count every exam.
 
 ### First-visit guide
 
@@ -318,6 +344,8 @@ Hash addresses, so GitHub Pages serves every one of them.
 | `…&topic=&chapter=&type=&q=…` | Questions filters, values comma-separated  |
 | `…&family=<id>`               | Questions, one family of recurring ones    |
 | `…&examYear=&examMoed=…`      | Exams filters                              |
+| `…&hideReserved=1`            | Questions, reserved exams hidden           |
+| `…&examHideReserved=1`        | Exams, reserved exams hidden               |
 | `…&exam=<code>`               | Exams, the open exam                       |
 | `…&activeLecturer=`           | The header's lecturer filter               |
 | `…&guide=1`                   | The first-visit guide, open                |

@@ -23,6 +23,7 @@ import { useProgress } from '../hooks/useProgress';
 import { useSearchFilters } from '../hooks/useSearchFilters';
 import { useStudyGuide } from '../hooks/useStudyGuide';
 import { usePlanViews } from '../hooks/usePlanViews';
+import { useReserved } from '../hooks/useReserved';
 import { useStudyPlan } from '../hooks/useStudyPlan';
 import { useTabNavigation } from '../hooks/useTabNavigation';
 import { courseTitle } from '../strings';
@@ -43,7 +44,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
   const searchFilters = useSearchFilters(params, setParams);
   const exams = global.displayExams;
   const families = useFamilyIndex(course.TRAPS, exams, navigation.goToFamily);
-  const { globalLatestYear, derivedExamFormat } = useExamFormat(EXAMS, course.EXAM_FORMAT);
+  const { derivedExamFormat } = useExamFormat(EXAMS, course.EXAM_FORMAT);
   const total = useMemo(() => countQuestions(exams), [exams]);
   const guideState = useGuide(params, setParams);
   useRememberCourse(course.id);
@@ -63,8 +64,15 @@ export default function CourseApp({ course }: { course: CourseData }) {
   const marked = progress.doneCount + labels.labelCount > 0;
   const isHard = useCallback((key: string) => hasLabel(key, 'hard'), [hasLabel]);
   const guide = useStudyGuide(course, exams, isDone, isHard);
-  const plan = useStudyPlan(course, isDone);
-  const { planned, countdown, card } = usePlanViews(plan, navigation, labels.countOf('hard'));
+  const reserved = useReserved(id, EXAMS);
+  const plan = useStudyPlan(course, isDone, reserved.set);
+  const { planned, countdown, card } = usePlanViews(
+    plan,
+    navigation,
+    labels.countOf('hard'),
+    reserved.codes.length,
+  );
+
   // On a phone the header stays short: where to start opens Overview instead.
   const phone = useMediaQuery(PHONE_QUERY);
   const start = planned ? null : { topics: guide.start, open: navigation.goToTopic };
@@ -105,6 +113,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
           courseId={course.id}
           progress={settingsProgress}
           showGuide={guideState.show}
+          reserved={reserved.settings}
         />
         <CourseHero
           course={COURSE}
@@ -135,7 +144,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
           examFilters={examFilters}
           searchFilters={searchFilters}
           activeLecturer={global.activeLecturer}
-          globalLatestYear={globalLatestYear}
+          reserved={reserved.set}
           examFormat={derivedExamFormat}
           study={study}
           marked={marked}

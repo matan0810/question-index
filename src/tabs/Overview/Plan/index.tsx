@@ -4,6 +4,7 @@ import type { StudyPlanState } from '../../../hooks/useStudyPlan';
 import { STRINGS, planTopics, planWhen } from '../../../strings';
 import PlanDateForm from './PlanDateForm';
 import PlanDays from './PlanDays';
+import PlanReserved from './PlanReserved';
 import PlanReview from './PlanReview';
 import PlanTopics from './PlanTopics';
 import { PLAN_ID } from '../../../components/layout/ids';
@@ -12,6 +13,8 @@ export interface PlanCardProps {
   state: StudyPlanState;
   /** Questions marked hard, for the last days. */
   hard: number;
+  /** How many exams are kept clean for a practice exam. */
+  reserved: number;
   /** Opens a topic's questions not solved yet. */
   openTopic: (topic: string) => void;
   openHard: () => void;
@@ -20,7 +23,8 @@ export interface PlanCardProps {
 
 // The study plan on top of Overview: one date, then today's topics, the next days and, at the
 // end, the review. It asks nothing else and never nags.
-export default function PlanCard({ state, hard, openTopic, openHard, openExam }: PlanCardProps) {
+export default function PlanCard(props: PlanCardProps) {
+  const { state, hard, reserved, openTopic, openHard, openExam } = props;
   const [editing, setEditing] = useState(false);
   const { plan, exam, today } = state;
   const card = (title: string, aside: ReactNode, body: ReactNode) => (
@@ -33,6 +37,7 @@ export default function PlanCard({ state, hard, openTopic, openHard, openExam }:
         {aside}
       </div>
       {body}
+      <PlanReserved count={reserved} />
     </section>
   );
 

@@ -819,6 +819,38 @@ button.filter-chip[aria-expanded='true'] {
   gap: 12px;
   padding: 6px 0;
 }
+.reserved-names {
+  font-size: 13px;
+  color: var(--subdued);
+}
+.reserved-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+}
+.reserved-pick label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--row-divider);
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+}
+.reserved-pick input {
+  inline-size: 18px;
+  block-size: 18px;
+  margin: 0;
+  accent-color: var(--reserved);
+}
+.reserved-pick .text-button {
+  align-self: flex-start;
+  margin-block-start: 8px;
+}
 .theme-choice {
   display: inline-flex;
   padding: 3px;
@@ -1050,4 +1082,21 @@ button.filter-chip[aria-expanded='true'] {
     transition: none;
     animation: none;
   }
+}
+
+/* Marks an exam, or a question of one, kept clean for a practice exam. */
+.reserved-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: 8px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--reserved) 12%, transparent);
+  color: var(--reserved);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: middle;
 }

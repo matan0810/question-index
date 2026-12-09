@@ -3,7 +3,7 @@ import type { Course } from '../../../courses/types';
 import { STRINGS } from '../../../strings';
 import CourseSwitcher from './CourseSwitcher';
 import ShareButton from './ShareButton';
-import Settings, { type SettingsProgress } from '../Settings';
+import Settings, { type SettingsProgress, type SettingsReserved } from '../Settings';
 
 interface Props {
   /** Absent on the course picker: the bar then has the brand and the settings only. */
@@ -12,12 +12,13 @@ interface Props {
   progress?: SettingsProgress;
   /** In a course: opens the first-visit guide again. */
   showGuide?: () => void;
+  reserved?: SettingsReserved;
 }
 
 // The mark is the site's own favicon, so the bar and the tab can never show two marks.
 const MARK = `${import.meta.env.BASE_URL}favicon.svg`;
 
-export default function TopBar({ course, courseId, progress, showGuide }: Props) {
+export default function TopBar({ course, courseId, progress, showGuide, reserved }: Props) {
   return (
     <header className="top-bar">
       <nav className="top-bar-start" aria-label={STRINGS.brandName}>
@@ -29,7 +30,11 @@ export default function TopBar({ course, courseId, progress, showGuide }: Props)
       </nav>
       <div className="top-bar-tools">
         {course && courseId && <ShareButton courseId={courseId} title={course.name} />}
-        <Settings {...(progress ? { progress } : {})} {...(showGuide ? { showGuide } : {})} />
+        <Settings
+          {...(progress ? { progress } : {})}
+          {...(showGuide ? { showGuide } : {})}
+          {...(reserved ? { reserved } : {})}
+        />
       </div>
     </header>
   );

@@ -4,21 +4,24 @@ import { STRINGS } from '../../../strings';
 import Icon from '../../ui/Icon';
 import About from './About';
 import ProgressSettings, { type SettingsProgress } from './ProgressSettings';
+import ReservedSettings, { type SettingsReserved } from './ReservedSettings';
 import ThemeChoice from './ThemeChoice';
 
-export type { SettingsProgress };
+export type { SettingsProgress, SettingsReserved };
 
 interface Props {
   /** In a course: what the student marked in it. Absent on the course picker. */
   progress?: SettingsProgress;
   /** In a course: opens the first-visit guide again. */
   showGuide?: () => void;
+  /** In a course: the exams kept clean for a practice exam. */
+  reserved?: SettingsReserved;
 }
 
 // The gear in the top bar and what it opens: a native modal dialog, so the focus stays inside,
 // Escape closes it and the page behind is inert. It rises from the bottom of a phone and
 // stands at the side of a wider screen.
-export default function Settings({ progress, showGuide }: Props) {
+export default function Settings({ progress, showGuide, reserved }: Props) {
   const { open, show, close } = useSettingsAddress();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -65,6 +68,7 @@ export default function Settings({ progress, showGuide }: Props) {
               <h3>{STRINGS.settingsLook}</h3>
               <ThemeChoice />
             </section>
+            {reserved && <ReservedSettings reserved={reserved} />}
             {progress && <ProgressSettings progress={progress} />}
             <About {...(showGuide ? { showGuide } : {})} />
           </>

@@ -246,7 +246,7 @@ async function main() {
   step('insights: when the years are too few to compare, one click shows them all');
 
   await page.goto(`${url}#/course/discrete?tab=exams`);
-  const firstTitle = await page.locator('.exam-paper h2').innerText();
+  const firstTitle = await page.locator('.exam-paper h2').evaluate((h) => h.textContent ?? '');
   // Newest first, the first exam is the latest: there is no next one, and previous is older.
   assert.equal(
     await page
@@ -480,9 +480,17 @@ async function main() {
   await todayTopic.waitFor();
   await todayTopic.click();
   await page.waitForFunction(
-    () => /[?&]topic=/.test(location.hash) && /[?&]progress=undone/.test(location.hash),
+    () =>
+      /[?&]topic=/.test(location.hash) &&
+      /[?&]progress=undone/.test(location.hash) &&
+      /[?&]hideReserved=1/.test(location.hash),
   );
   await page.locator('.question-row').first().waitFor();
+  assert.equal(
+    await page.locator('.question-row .reserved-tag').count(),
+    0,
+    'the plan never opens a question kept for a practice exam',
+  );
   await page.getByRole('button', { name: 'הגדרות' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
@@ -491,6 +499,45 @@ async function main() {
   await plan.getByRole('button', { name: 'בניית התוכנית' }).waitFor();
   step(
     'plan: a date builds it, it survives a reload, a topic opens its unsolved questions, the settings delete it',
+  );
+
+  // Exams kept clean for a practice exam: the newest 2 by default, tagged everywhere, hidden on
+  // demand (an old "hide the latest year" address too), and chosen in the settings.
+  const tags = (where) => page.locator(`${where} .reserved-tag`);
+  await page.goto(`${url}#/course/discrete?tab=exams`);
+  await tags('.exam-item').nth(1).waitFor();
+  assert.equal(await tags('.exam-item').count(), 2, 'the newest two exams are kept clean');
+  await page.goto(`${url}#/course/discrete?tab=search`);
+  await tags('.question-row').first().waitFor();
+  // A click, not check(): the box follows the address, which settles a moment after the click.
+  await page.getByLabel('בלי 2 המבחנים השמורים לתרגול').click();
+  await page.waitForFunction(() => /[?&]hideReserved=1/.test(location.hash));
+  await tags('.question-row').first().waitFor({ state: 'detached' });
+  await page.goto(`${url}#/course/discrete?tab=search&hideLatest=1`);
+  await page.locator('.question-row').first().waitFor();
+  assert.ok(await page.getByLabel('בלי 2 המבחנים השמורים לתרגול').isChecked(), 'old address');
+  assert.equal(await tags('.question-row').count(), 0, 'an old address hides them too');
+  await page.goto(`${url}#/course/discrete?tab=exams`);
+  const keep = async (n) => {
+    await page.getByRole('button', { name: 'הגדרות' }).click();
+    const count = page.getByRole('dialog').getByRole('group', { name: 'כמה מהאחרונים' });
+    await count.getByRole('button', { name: n, exact: true }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
+    await page.waitForFunction(() => !/[?&]settings=/.test(location.hash));
+  };
+  await keep('בלי');
+  await tags('.exam-item').first().waitFor({ state: 'detached' });
+  assert.equal(await page.getByLabel(/המבחנים? השמור/).count(), 0, 'no filter without any');
+  await keep('3');
+  await tags('.exam-item').nth(2).waitFor();
+  assert.equal(await tags('.exam-item').count(), 3, 'three when asked');
+  await keep('2');
+  await page.goto(`${url}#/course/discrete`);
+  await page.locator('.plan-reserved').getByRole('button', { name: 'שינוי' }).click();
+  await page.getByRole('dialog').getByRole('group', { name: 'כמה מהאחרונים' }).waitFor();
+  await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
+  step(
+    'reserved: the newest exams tagged, hidden on demand and by an old address, set in the settings',
   );
 
   await page.goto(`${url}#/course/discrete?tab=insights`);

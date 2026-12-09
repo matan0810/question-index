@@ -3,6 +3,7 @@ import QuestionContent from '../../components/question/QuestionContent';
 import type { QuestionLinks } from '../../components/question/QuestionTags';
 import StudyMenu, { type StudyMarks } from '../../components/question/StudyMenu';
 import Icon from '../../components/ui/Icon';
+import ReservedTag from '../../components/ui/ReservedTag';
 import type { Found } from '../../utils/questionSearch';
 import { STRINGS, examTitle, pointsText, questionNumber, sessionName } from '../../strings';
 import { questionDisplayNumber } from '../../utils/questions';
@@ -13,10 +14,13 @@ interface Props extends QuestionLinks {
   color: string;
   goToExam: (code: string) => void;
   study: StudyMarks | null;
+  /** Its exam is kept clean for a practice exam. */
+  reserved: boolean;
 }
 
 // A question found: where it comes from (which opens its exam), its tags, text and subparts.
-export default function QuestionRow({ found, color, goToExam, study, ...links }: Props) {
+export default function QuestionRow(props: Props) {
+  const { found, color, goToExam, study, reserved, ...links } = props;
   const { exam, question: q, key } = found;
   const done = study?.isDone(key) ?? false;
   const number = questionDisplayNumber(q);
@@ -44,6 +48,7 @@ export default function QuestionRow({ found, color, goToExam, study, ...links }:
             <Icon name="document" size={14} />
             {source}
           </button>
+          {reserved && <ReservedTag />}
           {q.points !== undefined && (
             <span className="question-source-points"> · {pointsText(q.points)}</span>
           )}

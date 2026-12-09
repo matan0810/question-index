@@ -1,4 +1,5 @@
 import Icon from '../../components/ui/Icon';
+import ReservedTag from '../../components/ui/ReservedTag';
 import type { Exam } from '../../courses/types';
 import type { ExamGroup } from '../../utils/examPaper';
 import { examTitle, sessionName } from '../../strings';
@@ -15,10 +16,13 @@ interface Props {
   roomy: boolean;
   /** Year headings repeat the year in each title only when grouped otherwise. */
   byYear: boolean;
+  /** The exams kept clean for a practice exam, tagged. */
+  reserved: ReadonlySet<string>;
 }
 
 // Every exam in view, grouped under a heading; one opens the paper.
-export default function ExamList({ groups, current, onOpen, progress, roomy, byYear }: Props) {
+export default function ExamList(props: Props) {
+  const { groups, current, onOpen, progress, roomy, byYear, reserved } = props;
   return (
     <div className="exam-list">
       {groups.map((g) => (
@@ -41,7 +45,10 @@ export default function ExamList({ groups, current, onOpen, progress, roomy, byY
                     onClick={() => onOpen(exam.code)}
                   >
                     <span className="exam-item-main">
-                      <b>{title}</b>
+                      <b>
+                        {title}
+                        {reserved.has(exam.code) && <ReservedTag />}
+                      </b>
                       <small>{exam.date}</small>
                     </span>
                     {p && p.done > 0 && (

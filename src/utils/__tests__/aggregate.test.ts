@@ -1,21 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { latestExamYear, examYears, countQuestions, examTotals, countTopics } from '../aggregate';
+import { examYears, countQuestions, examTotals, countTopics } from '../aggregate';
 import { exam, question } from '../../test/fixtures';
-
-describe('latestExamYear', () => {
-  it('returns the most recent year', () => {
-    const exams = [
-      exam({ year: 2019, moed: 'א' }),
-      exam({ year: 2021, moed: 'ב' }),
-      exam({ year: 2020, moed: 'א' }),
-    ];
-    expect(latestExamYear(exams)).toBe(2021);
-  });
-
-  it('returns null for an empty list', () => {
-    expect(latestExamYear([])).toBeNull();
-  });
-});
 
 describe('examYears', () => {
   it('returns distinct years sorted oldest → newest', () => {

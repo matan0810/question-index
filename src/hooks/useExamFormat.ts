@@ -1,14 +1,10 @@
 import { useMemo } from 'react';
 import type { Exam, ExamFormat } from '../courses/types';
 import { sessionName } from '../strings';
-import { latestExamYear } from '../utils/aggregate';
 
-// What belongs to the course's latest exam whatever the filters: its year (for "hide the
-// latest year") and the exam format, stamped with that exam's session, date and lecturer, so
-// "what the exam looks like" always shows the current format.
+// The exam format of the course's latest exam whatever the filters, stamped with that exam's
+// session, date and lecturer, so "what the exam looks like" always shows the current format.
 export function useExamFormat(exams: readonly Exam[], examFormat: ExamFormat) {
-  const globalLatestYear = useMemo(() => latestExamYear(exams), [exams]);
-
   const latestExam = useMemo(() => {
     return (
       [...exams].sort((a, b) =>
@@ -27,5 +23,5 @@ export function useExamFormat(exams: readonly Exam[], examFormat: ExamFormat) {
     };
   }, [examFormat, latestExam]);
 
-  return { globalLatestYear, derivedExamFormat };
+  return { derivedExamFormat };
 }

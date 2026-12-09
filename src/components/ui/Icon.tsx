@@ -70,6 +70,7 @@ const ICONS = {
   check: [{ path: 'M5 12l5 5 9-10' }],
   hard: [{ path: 'M12 3l9 16H3z' }, { path: 'M12 10v4M12 17h.01' }],
   later: [{ path: 'M6 3h12v18l-6-4-6 4z' }],
+  lock: [{ rect: [5, 11, 14, 10, 2.5] }, { path: 'M8 11V8a4 4 0 0 1 8 0v3' }],
   circle: [{ circle: [12, 12, 8] }],
   repeat: [{ path: 'M20 12a8 8 0 1 1-3-6.2M20 4v5h-5' }],
   reset: [{ path: 'M4 12a8 8 0 1 0 3-6.2M4 4v5h5' }],

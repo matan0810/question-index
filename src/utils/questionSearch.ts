@@ -39,8 +39,8 @@ export interface QuestionQuery {
   /** The questions of one family of recurring questions, when the search shows one. */
   family: ReadonlySet<string> | null;
   hideExcluded: boolean;
-  /** The year whose exams are hidden, to practise on them blind; null shows all. */
-  hiddenYear: number | null;
+  /** Exams hidden by code (those kept clean for a practice exam); null shows all. */
+  hiddenExams: ReadonlySet<string> | null;
 }
 
 export interface SearchContext {
@@ -89,7 +89,7 @@ function progressMatches(key: string, progress: Progress | '', ctx: SearchContex
 /** Whether a question passes every filter, leaving out one facet when counting it. */
 export function matches(found: Found, query: QuestionQuery, ctx: SearchContext, skip?: Facet) {
   const { exam, question: q, key } = found;
-  if (query.hiddenYear !== null && exam.year === query.hiddenYear) return false;
+  if (query.hiddenExams?.has(exam.code)) return false;
   if (query.hideExcluded && !questionInSyllabus(q, ctx.isExcluded)) return false;
   if (query.family && !query.family.has(key)) return false;
   if (!progressMatches(key, query.progress, ctx)) return false;

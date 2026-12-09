@@ -8,6 +8,11 @@ import { FACETS, byFacet, type Facet } from '../utils/questionSearch';
 // its values comma-separated: `topic=trees,graphs`.
 export const SEARCH_KEYS = [...FACETS, 'q', 'progress', 'family'];
 
+/** Hides the questions of the exams kept clean for a practice exam. */
+export const HIDE_RESERVED = 'hideReserved';
+// Addresses from before it said "hide the latest year"; they now hide the reserved exams.
+const OLD_HIDE = 'hideLatest';
+
 export function useSearchFilters(params: Params, setParams: SetParams) {
   const [query, setQuery] = useUrlParam(params, setParams, 'q');
   const [progress, setProgress] = useUrlParam(params, setParams, 'progress');
@@ -15,7 +20,6 @@ export function useSearchFilters(params: Params, setParams: SetParams) {
   const [family, setFamily] = useUrlParam(params, setParams, 'family');
   const sortBy = params.get('sort') ?? '';
   const sortDir = params.get('dir') ?? '';
-  const [hideLatest, setHideLatest] = useUrlParam(params, setParams, 'hideLatest');
   // Out-of-syllabus ("לא בחומר") questions are hidden by default; the address records only
   // the other state, so "showExcl=1" means "show them".
   const [showExcluded, setShowExcluded] = useUrlParam(params, setParams, 'showExcl');
@@ -58,6 +62,16 @@ export function useSearchFilters(params: Params, setParams: SetParams) {
     [edit],
   );
 
+  const setHideReserved = useCallback(
+    (on: boolean) =>
+      edit((next) => {
+        next.delete(OLD_HIDE);
+        if (on) next.set(HIDE_RESERVED, '1');
+        else next.delete(HIDE_RESERVED);
+      }),
+    [edit],
+  );
+
   const clearAll = useCallback(
     () => edit((next) => SEARCH_KEYS.forEach((k) => next.delete(k))),
     [edit],
@@ -75,8 +89,8 @@ export function useSearchFilters(params: Params, setParams: SetParams) {
     sortBy,
     sortDir,
     setSort,
-    hideLatest: hideLatest === '1',
-    setHideLatest: (on: boolean) => setHideLatest(on ? '1' : ''),
+    hideReserved: params.get(HIDE_RESERVED) === '1' || params.get(OLD_HIDE) === '1',
+    setHideReserved,
     hideExcluded: showExcluded !== '1',
     setHideExcluded: (hide: boolean) => setShowExcluded(hide ? '' : '1'),
     clearAll,

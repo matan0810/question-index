@@ -2,8 +2,12 @@ import { useCallback } from 'react';
 import { useUrlParam } from './useUrlParam';
 import type { Params, SetParams } from './params';
 
-// Keys cleared by "ניקוי" (STRINGS.examsClear); the order and "hide the latest" stay.
+// Keys cleared by "ניקוי" (STRINGS.examsClear); the order and "hide the reserved" stay.
 const EXAM_FILTER_KEYS = ['examYear', 'examMoed', 'examSemester', 'examLecturer', 'examQuery'];
+/** Hides the exams kept clean for a practice exam. */
+const HIDE_RESERVED = 'examHideReserved';
+// Addresses from before it said "hide the latest year"; they now hide the reserved exams.
+const OLD_HIDE = 'examHideLatest';
 
 // ExamsTab's filters + sort state, bundled and keyed to the tab's prop names so
 // the result can be spread straight onto <ExamsTab {...examFilters} />.
@@ -15,7 +19,6 @@ export function useExamFilters(params: Params, setParams: SetParams) {
   const [queryFilter, setQueryFilter] = useUrlParam(params, setParams, 'examQuery');
   const sortBy = params.get('examSort') ?? '';
   const sortDir = params.get('examDir') ?? '';
-  const [hideLatest, setHideLatest] = useUrlParam(params, setParams, 'examHideLatest');
   const examCode = params.get('exam') ?? '';
 
   // Opening an exam on a phone is a new page, so the back button returns to the list; on a
@@ -42,6 +45,21 @@ export function useExamFilters(params: Params, setParams: SetParams) {
           const next = new URLSearchParams(prev);
           next.set('examSort', by);
           next.set('examDir', dir);
+          return next;
+        },
+        { replace: true },
+      ),
+    [setParams],
+  );
+
+  const setHideReserved = useCallback(
+    (on: boolean) =>
+      setParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete(OLD_HIDE);
+          if (on) next.set(HIDE_RESERVED, '1');
+          else next.delete(HIDE_RESERVED);
           return next;
         },
         { replace: true },
@@ -76,8 +94,8 @@ export function useExamFilters(params: Params, setParams: SetParams) {
     sortBy,
     sortDir,
     setSort,
-    hideLatest: hideLatest === '1',
-    setHideLatest: (on: boolean) => setHideLatest(on ? '1' : ''),
+    hideReserved: params.get(HIDE_RESERVED) === '1' || params.get(OLD_HIDE) === '1',
+    setHideReserved,
     clearAll,
     examCode,
     openExam,

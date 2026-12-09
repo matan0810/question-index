@@ -57,7 +57,7 @@ describe('on the real data', () => {
         progress: '' as const,
         family: null,
         hideExcluded: false,
-        hiddenYear: null,
+        hiddenExams: null,
       };
       const ctx = { topicName: (t: string) => t, isExcluded: () => false };
       const topics = facetCounts(found, query, ctx, 'topic');

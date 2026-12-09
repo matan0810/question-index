@@ -5,7 +5,7 @@ import type { Chapter, Exam, QuestionType } from '../../courses/types';
 import { PHONE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
 import { STRINGS, examCountLine } from '../../strings';
 import { examProgress, groupExams } from '../../utils/examPaper';
-import { examYears, latestExamYear } from '../../utils/aggregate';
+import { examYears } from '../../utils/aggregate';
 import { filterAndSortExams } from '../../utils/filter';
 import { buildLecturersList } from '../../utils/lecturers';
 import ExamFilters, { type ExamFilterState } from './ExamFilters';
@@ -19,8 +19,8 @@ export interface ExamsProps extends ExamFilterState {
   examCode: string;
   openExam: (code: string, push: boolean) => void;
   exams: readonly Exam[];
-  /** The latest year of the course, whatever the header's filters: "hide latest" hides it. */
-  globalLatestYear: number | null;
+  /** The exams kept clean for a practice exam, whatever the header's filters. */
+  reserved: ReadonlySet<string>;
   topicHe: Readonly<Record<string, string>>;
   chapters: readonly Chapter[];
   questionTypes: Readonly<Record<string, QuestionType>>;
@@ -38,7 +38,7 @@ export default function ExamsTab(props: ExamsProps) {
   const sortBy = props.sortBy || 'date';
   const sortDir = props.sortDir || 'desc';
   const query = props.queryFilter.trim().toLowerCase();
-  const latestYear = props.globalLatestYear ?? latestExamYear(exams);
+  const hidden = props.hideReserved && props.reserved.size ? props.reserved : null;
 
   const listed = useMemo(
     () =>
@@ -48,8 +48,7 @@ export default function ExamsTab(props: ExamsProps) {
         semesterFilter: props.semesterFilter,
         lecturerFilter: props.lecturerFilter,
         query,
-        hideLatest: props.hideLatest,
-        latestYear,
+        hidden,
         sortBy,
         sortDir,
       }),
@@ -60,8 +59,7 @@ export default function ExamsTab(props: ExamsProps) {
       props.semesterFilter,
       props.lecturerFilter,
       query,
-      props.hideLatest,
-      latestYear,
+      hidden,
       sortBy,
       sortDir,
     ],
@@ -80,7 +78,7 @@ export default function ExamsTab(props: ExamsProps) {
     props.moedFilter,
     props.semesterFilter,
     props.lecturerFilter,
-    props.hideLatest,
+    hidden,
   ].filter(Boolean).length;
 
   const chapterColor = (key: string) =>
@@ -123,7 +121,13 @@ export default function ExamsTab(props: ExamsProps) {
             aria-label={STRINGS.examsSearch}
           />
         </label>
-        <ExamFilters {...props} years={years} lecturers={lecturers} active={active} />
+        <ExamFilters
+          {...props}
+          years={years}
+          lecturers={lecturers}
+          active={active}
+          reservedCount={props.reserved.size}
+        />
         <div className="exams-order">
           <span>{examCountLine(listed.length)}</span>
           <SortSelect
@@ -142,6 +146,7 @@ export default function ExamsTab(props: ExamsProps) {
             progress={study && ((e) => examProgress(e, study.isDone, study.hasLabel))}
             roomy={phone}
             byYear={byYear}
+            reserved={props.reserved}
           />
         ) : (
           <p className="empty-state">{STRINGS.noData}</p>

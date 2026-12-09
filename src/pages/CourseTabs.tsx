@@ -20,7 +20,8 @@ interface Props {
   examFilters: ReturnType<typeof useExamFilters>;
   searchFilters: SearchFilterState;
   activeLecturer: string;
-  globalLatestYear: number | null;
+  /** The exams kept clean for a practice exam. */
+  reserved: ReadonlySet<string>;
   /** The latest exam's shape, for Overview. */
   examFormat: ExamFormat;
   study: StudyMarks;
@@ -60,7 +61,7 @@ export default function CourseTabs(props: Props) {
         <ExamsTab
           {...state.examFilters}
           {...data}
-          globalLatestYear={state.globalLatestYear}
+          reserved={state.reserved}
           goToTopic={goToTopic}
           goToType={goToType}
           study={study}
@@ -71,7 +72,7 @@ export default function CourseTabs(props: Props) {
         <QuestionsTab
           {...data}
           filters={state.searchFilters}
-          globalLatestYear={state.globalLatestYear}
+          reserved={state.reserved}
           goToTopic={goToTopic}
           goToType={goToType}
           goToExam={navigation.goToExam}

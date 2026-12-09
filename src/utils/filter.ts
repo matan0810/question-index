@@ -19,38 +19,28 @@ function examHaystack(exam: Exam): string {
 
 // Applies every active filter to the exam list, then sorts the survivors.
 // `query` is expected pre-normalized (trimmed + lowercased); empty means no
-// text filter. `latestYear` drives the "hide latest" toggle.
+// text filter. `hidden` holds the exams kept clean for a practice exam, when they are hidden.
 export interface ExamFilters {
   yearFilter?: string;
   moedFilter?: string;
   semesterFilter?: string;
   lecturerFilter?: string;
   query?: string;
-  hideLatest?: boolean;
-  latestYear?: number | null;
+  hidden?: ReadonlySet<string> | null;
   sortBy?: string;
   sortDir?: string;
 }
 
 export function filterAndSortExams(exams: readonly Exam[], filters: ExamFilters): Exam[] {
-  const {
-    yearFilter,
-    moedFilter,
-    semesterFilter,
-    lecturerFilter,
-    query,
-    hideLatest,
-    latestYear,
-    sortBy,
-    sortDir,
-  } = filters;
+  const { yearFilter, moedFilter, semesterFilter, lecturerFilter, query, hidden, sortBy, sortDir } =
+    filters;
 
   const pool = exams.filter((exam) => {
     if (yearFilter && String(exam.year) !== yearFilter) return false;
     if (moedFilter && exam.moed !== moedFilter) return false;
     if (semesterFilter && exam.semester !== semesterFilter) return false;
     if (lecturerFilter && !examMatchesLecturer(exam, lecturerFilter)) return false;
-    if (hideLatest && exam.year === latestYear) return false;
+    if (hidden?.has(exam.code)) return false;
     if (query && !examHaystack(exam).includes(query)) return false;
     return true;
   });

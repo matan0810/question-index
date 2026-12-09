@@ -16,6 +16,8 @@
   --hard: #a0461b;
   --later: #b7871f;
   --recurring: #7a4fa0;
+  /* Exams kept clean for a practice exam. */
+  --reserved: #4a7aab;
   /* Categorical series, in rank order, for a mix of kinds (Insights, "how they ask") */
   --series-1: #2b4162;
   --series-2: #c9962a;
@@ -54,6 +56,7 @@
   --hard: #e0906a;
   --later: #dcb45e;
   --recurring: #b99ad6;
+  --reserved: #8fb3d9;
   --series-1: #8fa8d4;
   --series-2: #d9ad4f;
   --series-3: #b18bd6;

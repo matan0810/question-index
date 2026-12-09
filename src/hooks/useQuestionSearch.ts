@@ -3,7 +3,6 @@ import type { Chapter, Exam, QuestionType } from '../courses/types';
 import type { StudyMarks } from '../components/question/StudyMenu';
 import type { FamilySummary } from '../utils/families';
 import { topicChapters } from '../utils/insights';
-import { latestExamYear } from '../utils/aggregate';
 import { sessionName } from '../strings';
 import { SEMESTER_HE } from '../utils/sessions';
 import {
@@ -26,8 +25,8 @@ export interface QuestionData {
   chapters: readonly Chapter[];
   questionTypes: Readonly<Record<string, QuestionType>>;
   isExcluded: (topic: string) => boolean;
-  /** The course's latest year, whatever the header's filters: "hide latest" hides it. */
-  globalLatestYear: number | null;
+  /** The exams kept clean for a practice exam, whatever the header's filters. */
+  reserved: ReadonlySet<string>;
 }
 
 // The Questions tab's state turned into results: the address's values checked against what
@@ -65,7 +64,7 @@ export function useQuestionSearch(
     progress: study && isProgress(filters.progress) ? filters.progress : '',
     family: family ? new Set(family.trap.questions ?? []) : null,
     hideExcluded: filters.hideExcluded,
-    hiddenYear: filters.hideLatest ? (data.globalLatestYear ?? latestExamYear(exams)) : null,
+    hiddenExams: filters.hideReserved && data.reserved.size ? data.reserved : null,
   };
   const ctx = {
     topicName: (t: string) => topicHe[t] ?? t,

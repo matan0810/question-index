@@ -276,7 +276,8 @@ told. Tools pinned to the cloud sessions' versions (Playwright) are never upgrad
   - All filters a user may want to share live in the address (`useUrlParam`); several params
     that change together change in one `setSearchParams` call, or the first is lost.
   - Saved on the device, per course: progress (`progress_<course>`), labels
-    (`labels_<course>`), the study plan (`plan_<course>`) and the year range
+    (`labels_<course>`), the study plan (`plan_<course>`), the reserved exams
+    (`reserved_<course>`) and the year range
     (`yearFrom:<course>`, `yearTo:<course>`); the theme under `theme`, the course last
     opened under `lastCourse` and the closed first-visit guide under `guideSeen`. Every value is parsed
     and checked when read (`SECURITY.md`). Renaming a key loses users' progress: never do it

@@ -1,5 +1,5 @@
 import SelectMenu, { type MenuOption } from '../../components/ui/SelectMenu';
-import { STRINGS } from '../../strings';
+import { STRINGS, reservedHide } from '../../strings';
 import { MOED_OPTIONS, SEMESTER_OPTIONS } from '../../utils/sessions';
 
 export interface ExamFilterState {
@@ -14,8 +14,8 @@ export interface ExamFilterState {
   sortBy: string;
   sortDir: string;
   setSort: (by: string, dir: string) => void;
-  hideLatest: boolean;
-  setHideLatest: (on: boolean) => void;
+  hideReserved: boolean;
+  setHideReserved: (on: boolean) => void;
   clearAll: () => void;
 }
 
@@ -24,6 +24,8 @@ interface Props extends ExamFilterState {
   lecturers: readonly string[];
   /** How many filters are on, for the button's badge. */
   active: number;
+  /** How many exams are kept clean for a practice exam; none hides their filter. */
+  reservedCount: number;
 }
 
 function Select(props: {
@@ -90,14 +92,16 @@ export default function ExamFilters(p: Props) {
             options={asOptions(p.lecturers)}
           />
         )}
-        <label className="exam-filter-check">
-          <input
-            type="checkbox"
-            checked={p.hideLatest}
-            onChange={(e) => p.setHideLatest(e.target.checked)}
-          />
-          {STRINGS.examsHideLatest}
-        </label>
+        {p.reservedCount > 0 && (
+          <label className="exam-filter-check">
+            <input
+              type="checkbox"
+              checked={p.hideReserved}
+              onChange={(e) => p.setHideReserved(e.target.checked)}
+            />
+            {reservedHide(p.reservedCount)}
+          </label>
+        )}
         {p.active > 0 && (
           <button type="button" className="text-button" onClick={p.clearAll}>
             {STRINGS.examsClear}

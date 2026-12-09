@@ -1,0 +1,68 @@
+import { useCallback, useMemo, useState } from 'react';
+import type { SettingsReserved } from '../components/layout/Settings';
+import type { Exam } from '../courses/types';
+import { examTitle, sessionName } from '../strings';
+import { examSemesterLabel } from '../utils/sessions';
+import {
+  examsNewestFirst,
+  parseReservedSetting,
+  reservedCodes,
+  type ReservedSetting,
+} from '../utils/reserved';
+import { readStored } from './storage';
+
+const storageKey = (courseId: string) => `reserved_${courseId}`;
+
+export interface ReservedState {
+  /** The codes kept clean, the newest first when they are the newest. */
+  codes: readonly string[];
+  /** How many of the newest are kept, or null when they were chosen by hand. */
+  count: number | null;
+  set: ReadonlySet<string>;
+  setCount: (count: number) => void;
+  setCodes: (codes: readonly string[]) => void;
+  /** What the settings show and change. */
+  settings: SettingsReserved;
+}
+
+/**
+ * The course's exams kept clean for a practice exam. Nothing is saved until the student
+ * changes it, so by default the newest stay reserved as new exams join the site.
+ */
+export function useReserved(courseId: string, exams: readonly Exam[]): ReservedState {
+  const [setting, setSetting] = useState(() =>
+    readStored<ReservedSetting | null>(
+      localStorage.getItem(storageKey(courseId)),
+      null,
+      parseReservedSetting,
+    ),
+  );
+
+  const save = useCallback(
+    (next: ReservedSetting) => {
+      setSetting(next);
+      localStorage.setItem(storageKey(courseId), JSON.stringify(next));
+    },
+    [courseId],
+  );
+
+  const codes = useMemo(() => reservedCodes(exams, setting), [exams, setting]);
+  const set = useMemo(() => new Set(codes), [codes]);
+  const setCount = useCallback((count: number) => save({ count }), [save]);
+  const setCodes = useCallback((list: readonly string[]) => save({ codes: [...list] }), [save]);
+  const count = setting === null ? codes.length : 'count' in setting ? setting.count : null;
+  const named = useMemo(
+    () =>
+      examsNewestFirst(exams).map((e) => ({
+        code: e.code,
+        name: examTitle(e.year, sessionName(e.moed), examSemesterLabel(e)),
+      })),
+    [exams],
+  );
+  const settings = useMemo(
+    () => ({ exams: named, codes, count, setCount, setCodes }),
+    [named, codes, count, setCount, setCodes],
+  );
+
+  return { codes, count, set, setCount, setCodes, settings };
+}

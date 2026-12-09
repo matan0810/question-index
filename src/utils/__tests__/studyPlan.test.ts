@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { COURSE_LIST } from '../../courses';
 import { questionKeysByTopic, topTopics } from '../insights';
 import { questionKey } from '../keys';
+import { examsNewestFirst, reservedCodes } from '../reserved';
 import {
   addDays,
   buildPlan,
@@ -11,6 +12,7 @@ import {
   examDayValid,
   isDay,
   parsePlan,
+  practiceTopics,
   REVIEW_DAYS,
   topicStanding,
   weekday,
@@ -208,7 +210,7 @@ describe('buildPlan, on every course', () => {
 describe('examForReview, on every course', () => {
   for (const course of COURSE_LIST.filter((c) => c.EXAMS.length)) {
     const { EXAMS } = course;
-    const last = EXAMS[EXAMS.length - 1];
+    const last = examsNewestFirst(EXAMS)[0];
     const maxYear = Math.max(...EXAMS.map((e) => e.year));
 
     it(`${course.id}: the newest exam, its later session first, skipping one already started`, () => {
@@ -223,9 +225,55 @@ describe('examForReview, on every course', () => {
   }
 
   it('falls back to the newest when every exam was started, and to nothing without exams', () => {
-    expect(examForReview(COURSE_LIST[0]?.EXAMS ?? [], () => true)).toBe(
-      COURSE_LIST[0]?.EXAMS.at(-1) ?? null,
-    );
+    const exams = COURSE_LIST[0]?.EXAMS ?? [];
+    expect(examForReview(exams, () => true)).toBe(examsNewestFirst(exams)[0]);
     expect(examForReview([], none)).toBeNull();
   });
+
+  it('takes an exam kept clean first, while it is untouched', () => {
+    const exams = COURSE_LIST[0]?.EXAMS ?? [];
+    const [first, second] = reservedCodes(exams, null);
+    const kept = new Set([second ?? '']);
+    expect(examForReview(exams, none, kept)?.code).toBe(second);
+    const touched = exams.find((e) => e.code === second);
+    const started = new Set(touched?.questions.slice(0, 1).map((q) => questionKey(touched, q)));
+    expect(examForReview(exams, (k) => started.has(k), kept)?.code).toBe(first);
+  });
+});
+
+describe('practiceTopics', () => {
+  const keys = new Map([
+    ['a', ['old__1', 'new__1']],
+    ['b', ['new__2', 'new__3']],
+    ['c', ['old__2']],
+  ]);
+
+  it('leaves out the questions of reserved exams, and a topic left with none', () => {
+    const { topics, keys: left } = practiceTopics(['a', 'b', 'c'], keys, new Set(['new']));
+    expect(topics).toEqual(['a', 'c']);
+    expect(left.get('a')).toEqual(['old__1']);
+    expect(left.has('b')).toBe(false);
+  });
+
+  it('keeps every topic in order when nothing is reserved', () => {
+    expect(practiceTopics(['c', 'b', 'a'], keys, new Set()).topics).toEqual(['c', 'b', 'a']);
+  });
+
+  for (const course of COURSE_LIST.filter((c) => c.EXAMS.length)) {
+    it(`${course.id}: no topic of the plan points at a reserved question`, () => {
+      const reserved = new Set(reservedCodes(course.EXAMS, null));
+      const ranked = topTopics(course.EXAMS, course.isExcluded, Infinity).map((t) => t.topic);
+      const { topics, keys: left } = practiceTopics(
+        ranked,
+        questionKeysByTopic(course.EXAMS),
+        reserved,
+      );
+      expect(topics.length).toBeGreaterThan(0);
+      for (const t of topics) {
+        const ks = left.get(t) ?? [];
+        expect(ks.length).toBeGreaterThan(0);
+        expect(ks.some((k) => reserved.has(k.slice(0, k.indexOf('__'))))).toBe(false);
+      }
+    });
+  }
 });

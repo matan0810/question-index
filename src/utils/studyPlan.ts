@@ -1,5 +1,6 @@
 import type { Exam } from '../courses/types';
 import { questionKey } from './keys';
+import { examOfKey, examsNewestFirst } from './reserved';
 
 /**
  * The study plan: the course's topics spread over the days left before the exam, the most
@@ -172,17 +173,38 @@ export function buildPlan({ saved, today, topics, isTopicDone }: PlanInput): Pla
 }
 
 /**
- * The full exam for the last days: the newest with nothing solved in it, else the newest.
- * Within a year, the later in the course's list (its later session) is the newer.
+ * The plan's topics and the questions it may give for each: none from the exams kept clean
+ * for a practice exam. A topic left with no question to practise leaves the plan, or it
+ * would wait there forever with nothing to open.
+ */
+export function practiceTopics(
+  ranked: readonly string[],
+  keys: ReadonlyMap<string, readonly string[]>,
+  reserved: ReadonlySet<string>,
+): { topics: string[]; keys: Map<string, string[]> } {
+  const practice = new Map<string, string[]>();
+  for (const topic of ranked) {
+    const left = (keys.get(topic) ?? []).filter((k) => !reserved.has(examOfKey(k)));
+    if (left.length) practice.set(topic, left);
+  }
+  return { topics: [...practice.keys()], keys: practice };
+}
+
+/**
+ * The full exam for the last days: one kept clean for it if one is still untouched, else the
+ * newest with nothing solved in it, else the newest.
  */
 export function examForReview(
   exams: readonly Exam[],
   isDone: (key: string) => boolean,
+  reserved: ReadonlySet<string> = new Set(),
 ): Exam | null {
-  const newest = exams
-    .map((exam, i) => ({ exam, i }))
-    .sort((a, b) => b.exam.year - a.exam.year || b.i - a.i)
-    .map((e) => e.exam);
-  const fresh = newest.find((e) => !e.questions.some((q) => isDone(questionKey(e, q))));
-  return fresh ?? newest[0] ?? null;
+  const newest = examsNewestFirst(exams);
+  const untouched = (e: Exam) => !e.questions.some((q) => isDone(questionKey(e, q)));
+  return (
+    newest.find((e) => reserved.has(e.code) && untouched(e)) ??
+    newest.find(untouched) ??
+    newest[0] ??
+    null
+  );
 }

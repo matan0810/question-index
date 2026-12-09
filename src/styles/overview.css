@@ -361,6 +361,18 @@
   font-size: 14px;
   color: var(--subdued);
 }
+.plan-reserved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--subdued);
+}
+.plan-reserved .plan-link {
+  font-size: 13px;
+}
 .plan-link {
   padding: 0;
   border: 0;

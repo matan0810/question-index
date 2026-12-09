@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 import Icon from '../../components/ui/Icon';
+import ReservedTag from '../../components/ui/ReservedTag';
 import type { Exam } from '../../courses/types';
 import {
   STRINGS,
@@ -27,11 +28,14 @@ interface Props extends PaperContext {
   onOpen: (code: string) => void;
   /** On a phone: back to the list. */
   onBack: (() => void) | null;
+  /** Kept clean for a practice exam. */
+  reserved: boolean;
 }
 
 // One exam as it was handed out: its sections and questions, what each chapter was worth,
 // and in study mode how far the student got.
-export default function ExamPaper({ exam, neighbours, onOpen, onBack, ...ctx }: Props) {
+export default function ExamPaper(props: Props) {
+  const { exam, neighbours, onOpen, onBack, reserved, ...ctx } = props;
   const sections = useMemo(() => paperSections(exam), [exam]);
   const ref = useRef<HTMLElement>(null);
   // A newly opened exam starts at its top, when the page had been scrolled past it.
@@ -70,6 +74,7 @@ export default function ExamPaper({ exam, neighbours, onOpen, onBack, ...ctx }: 
                 <Icon name="check" size={14} />
               </span>
             )}
+            {reserved && <ReservedTag />}
           </h2>
           <p className="paper-meta">{meta.join(' · ')}</p>
         </div>

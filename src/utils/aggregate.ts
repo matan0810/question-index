@@ -3,9 +3,6 @@ import { questionTopics } from './questions';
 
 // Aggregates over a list of exams — for headers, footers, badges and dropdowns.
 
-export const latestExamYear = (exams: readonly Exam[]): number | null =>
-  exams.length ? Math.max(...exams.map((e) => e.year)) : null;
-
 // Distinct exam years, oldest → newest — for the year-filter dropdowns.
 export const examYears = (exams: readonly Exam[]): number[] =>
   [...new Set(exams.map((e) => e.year))].sort((a, b) => a - b);

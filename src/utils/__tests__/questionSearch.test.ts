@@ -50,7 +50,7 @@ const query = (fields: Partial<QuestionQuery> = {}): QuestionQuery => ({
   progress: '',
   family: null,
   hideExcluded: false,
-  hiddenYear: null,
+  hiddenExams: null,
   ...fields,
 });
 const ctx: SearchContext = {
@@ -86,8 +86,8 @@ describe('matches', () => {
     expect(keys(query({ text: 'עצים' }))).toEqual(['e2__1', 'e1__1']);
   });
 
-  it('hides a year, a family’s outsiders and questions out of the syllabus', () => {
-    expect(keys(query({ hiddenYear: 2021 }))).toEqual(['e1__1', 'e1__2']);
+  it('hides reserved exams, a family’s outsiders and questions out of the syllabus', () => {
+    expect(keys(query({ hiddenExams: new Set(['e2']) }))).toEqual(['e1__1', 'e1__2']);
     expect(keys(query({ family: new Set(['e1__2']) }))).toEqual(['e1__2']);
     const onlySets = { ...ctx, isExcluded: (t: string) => t === 'sets' };
     expect(keys(query({ hideExcluded: true }), onlySets)).toEqual(['e2__1', 'e1__1']);

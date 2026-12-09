@@ -38,8 +38,7 @@ const base = {
   semesterFilter: '',
   lecturerFilter: '',
   query: '',
-  hideLatest: false,
-  latestYear: null,
+  hidden: null,
   sortBy: 'date',
   sortDir: 'desc',
 };
@@ -75,8 +74,8 @@ describe('filterAndSortExams', () => {
     ]);
   });
 
-  it('hides the latest year when hideLatest is on', () => {
-    const r = filterAndSortExams(exams, { ...base, hideLatest: true, latestYear: 2021 });
+  it('hides the exams kept clean for a practice exam', () => {
+    const r = filterAndSortExams(exams, { ...base, hidden: new Set(['2021a', '2021b']) });
     expect(codes(r)).toEqual(['2019a']);
   });
 

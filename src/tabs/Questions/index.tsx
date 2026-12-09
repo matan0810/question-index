@@ -39,7 +39,14 @@ export default function QuestionsTab({ filters, study, marked, ...props }: Props
     resetKey: JSON.stringify([filters.query, filters.facets, filters.progress, filters.family]),
   });
 
-  const panel = <FacetPanel search={search} filters={filters} showMarks={marked} />;
+  const panel = (
+    <FacetPanel
+      search={search}
+      filters={filters}
+      showMarks={marked}
+      reservedCount={props.reserved.size}
+    />
+  );
   const chapterColor = (key: string) =>
     props.chapters.find((c) => c.key === key)?.color ?? 'var(--dark)';
   const links = {
@@ -82,6 +89,7 @@ export default function QuestionsTab({ filters, study, marked, ...props }: Props
                 color={chapterColor(found.question.chapter)}
                 goToExam={props.goToExam}
                 study={study}
+                reserved={props.reserved.has(found.exam.code)}
                 {...links}
               />
             ))}

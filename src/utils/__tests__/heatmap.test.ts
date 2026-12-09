@@ -101,7 +101,7 @@ describe('on the real data', () => {
               progress: '' as const,
               family: null,
               hideExcluded: false,
-              hiddenYear: null,
+              hiddenExams: null,
             };
             const shown = found.filter((f) => matches(f, query, ctx)).length;
             expect(topic.counts[i], `${topic.key} ${col.year}`).toBe(shown);

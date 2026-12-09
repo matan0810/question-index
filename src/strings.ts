@@ -108,6 +108,17 @@ export const STRINGS = {
   planTodayDone: 'סיימתם את נושאי היום.',
   planGo: 'לשאלות',
   planChange: 'שינוי',
+
+  // Exams kept clean for a practice exam.
+  reservedTag: 'שמור לתרגול',
+  reservedTitle: 'מבחנים לתרגול נקי',
+  reservedNote:
+    'התוכנית לא בוחרת מהם שאלות, כדי שיישארו למבחן תרגול אמיתי. בשאר האתר הם מוצגים כרגיל.',
+  reservedCount: 'כמה מהאחרונים',
+  reservedNone: 'בלי',
+  reservedNoneLeft: 'אין מבחנים שמורים.',
+  reservedOther: 'בחירה אחרת',
+  reservedPick: 'המבחנים השמורים',
   planCancel: 'ביטול',
   planSave: 'שמירה',
   planTomorrow: 'מחר',
@@ -161,7 +172,6 @@ export const STRINGS = {
   examsSemester: 'סמסטר',
   examsNewestFirst: 'מהחדש לישן',
   examsOldestFirst: 'מהישן לחדש',
-  examsHideLatest: 'הסתרת השנה האחרונה, לתרגול עיוור',
   examsClear: 'ניקוי',
   examsListLabel: 'המבחנים',
   examsBack: 'כל המבחנים',
@@ -290,6 +300,12 @@ export const courseTitle = (name: string) => `${name} · ${STRINGS.brandName}`;
 export const lastYearsText = (n: number) => `${n} אחרונות`;
 export const moreTopics = (n: number) => `עוד ${n} נושאים`;
 export const moreValues = (n: number) => `עוד ${n}`;
+/** The filter that hides the exams kept clean: "בלי 2 המבחנים השמורים לתרגול". */
+export const reservedHide = (n: number) =>
+  n === 1 ? 'בלי המבחן השמור לתרגול' : `בלי ${n} המבחנים השמורים לתרגול`;
+/** The plan card's line about them. */
+export const reservedLine = (n: number) =>
+  n === 1 ? 'מבחן אחד שמור לתרגול נקי' : `${n} מבחנים שמורים לתרגול נקי`;
 export const showQuestions = (n: number) => `הצגת ${questionCount(n)}`;
 export const showMore = (n: number) => `הצגת עוד ${n}`;
 export const questionNumber = (n: number | string) => `שאלה ${n}`;
