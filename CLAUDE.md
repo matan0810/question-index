@@ -270,8 +270,8 @@ told. Tools pinned to the cloud sessions' versions (Playwright) are never upgrad
     that change together change in one `setSearchParams` call, or the first is lost.
   - Saved on the device, per course: progress (`progress_<course>`), labels
     (`labels_<course>`), the study plan (`plan_<course>`) and the year range
-    (`yearFrom:<course>`, `yearTo:<course>`); the theme under `theme` and the course last
-    opened under `lastCourse`. Every value is parsed
+    (`yearFrom:<course>`, `yearTo:<course>`); the theme under `theme`, the course last
+    opened under `lastCourse` and the closed first-visit guide under `guideSeen`. Every value is parsed
     and checked when read (`SECURITY.md`). Renaming a key loses users' progress: never do it
     without a migration.
   - The interface is Hebrew only and right to left. Formulas are LTR islands inside it

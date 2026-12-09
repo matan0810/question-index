@@ -13,12 +13,13 @@ Update it whenever any of these change (CLAUDE.md, section 4).
 | `yearFrom:<course>`, `yearTo:<course>` | The header's year range                           |
 | `theme`                                | `dark` or `light`                                 |
 | `lastCourse`                           | The course last opened, for the home page         |
+| `guideSeen`                            | `1` once the first-visit guide was closed         |
 
 The service worker also keeps a copy of the site's own files in the browser's cache storage
 (`question-index-v1`) for offline use; nothing personal is in it.
 
 Every value read back is parsed and checked (`src/hooks/storage.ts`, `useProgress`,
-`useLabels`, `useStudyPlan`, `useGlobalFilters`, `useLastCourse`: only a course that exists), never cast; a bad value means the default.
+`useLabels`, `useStudyPlan`, `useGlobalFilters`, `useLastCourse`: only a course that exists, `useGuide`: only `1`), never cast; a bad value means the default.
 
 ## Hosts
 

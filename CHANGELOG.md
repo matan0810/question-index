@@ -9,6 +9,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- A short guide on a first visit: three steps that light up the tabs, the filters and the
+  marks of a question. It shows once; the settings show it again.
+
 ## [1.6.0] - 2026-12-07
 
 ### Added

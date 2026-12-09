@@ -99,6 +99,44 @@ async function main() {
   await page.goto(`${url}c/discrete/`);
   await page.waitForFunction(() => location.hash.startsWith('#/course/discrete'));
   await page.getByRole('heading', { level: 1, name: 'מתמטיקה דיסקרטית' }).waitFor();
+  // The first course a student opens shows the guide, once.
+  for (const [title, lit] of [
+    ['כל שאלה מכל מבחן', '#course-tabs'],
+    ['מסננים פעם אחת', '#course-filters'],
+    ['מסמנים תוך כדי', null],
+  ]) {
+    const guide = page.getByRole('dialog', { name: title });
+    await guide.waitFor();
+    assert.equal(await page.locator('.guide-hole').count(), lit ? 1 : 0, `${title}: lit part`);
+    if (lit)
+      await page.waitForFunction(
+        (sel) => {
+          const hole = document.querySelector('.guide-hole')?.getBoundingClientRect();
+          const part = document.querySelector(sel)?.getBoundingClientRect();
+          return (
+            hole && part && part.top >= 0 && hole.top <= part.top && hole.bottom >= part.bottom
+          );
+        },
+        lit,
+        { timeout: 3000 },
+      );
+    await guide.getByRole('button', { name: lit ? 'הבא' : 'מתחילים' }).click();
+  }
+  await page.locator('.guide').waitFor({ state: 'detached' });
+  assert.equal(await page.evaluate(() => localStorage.getItem('guideSeen')), '1');
+  await page.reload();
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  assert.equal(await page.locator('.guide').count(), 0, 'the guide does not come back');
+  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('button', { name: 'הצגת המדריך שוב' }).click();
+  await page.getByRole('dialog', { name: 'כל שאלה מכל מבחן' }).waitFor();
+  assert.match(page.url(), /guide=1/, 'the guide has an address');
+  assert.doesNotMatch(page.url(), /settings=1/, 'and the settings closed');
+  await page.keyboard.press('Escape');
+  await page.locator('.guide').waitFor({ state: 'detached' });
+  assert.doesNotMatch(page.url(), /guide=1/, 'Escape closes it and its address');
+  step('guide: three lit steps on a first visit, never again, back from the settings');
+
   await page.getByRole('button', { name: 'שיתוף הקורס' }).click();
   await page.getByRole('status').filter({ hasText: 'הקישור הועתק' }).waitFor();
   assert.equal(
@@ -507,6 +545,22 @@ async function main() {
   await phone.goto(url);
   await phone.getByRole('heading', { level: 1 }).waitFor();
   await noOverflow(phone, 'phone home');
+  await phone.goto(`${url}#/course/discrete`);
+  const phoneGuide = phone.getByRole('dialog', { name: 'כל שאלה מכל מבחן' });
+  await phoneGuide.waitFor();
+  await noOverflow(phone, 'phone guide');
+  const guideCard = await phone.locator('.guide-card').boundingBox();
+  const lit = await phone.locator('.guide-hole').boundingBox();
+  const screen = phone.viewportSize();
+  assert.ok(guideCard && lit && screen, 'the guide has its card and its light');
+  assert.ok(
+    guideCard.y + guideCard.height <= screen.height && guideCard.x >= 0,
+    'the card fits the phone',
+  );
+  assert.ok(lit.y + lit.height <= guideCard.y, 'the card does not hide the lit part');
+  await phoneGuide.getByRole('button', { name: 'דלגו' }).click();
+  await phone.locator('.guide').waitFor({ state: 'detached' });
+  step('phone: the guide fits, its card below the lit part, and skips');
   for (const [id, label] of TABS) {
     await phone.goto(`${url}#/course/discrete?tab=${id}`);
     await phone.getByRole('heading', { level: 1 }).waitFor();

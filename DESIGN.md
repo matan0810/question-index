@@ -282,6 +282,18 @@ looks around.
   place of where to start and what is next. The settings delete the plan.
 - After the exam day the card asks for the next exam.
 
+### First-visit guide
+
+Three short steps over the course page (`src/components/layout/Guide`, `useGuide`), each
+lighting up what it speaks of while the rest of the page is dimmed, with its card at the
+bottom so it never covers the lit part: what the site holds and its tabs (the tab bar), the
+two header filters that narrow every tab (the filters), and the marks of a question (a picture
+of them). Next, skip, or Escape; the last step's button starts.
+
+It opens by itself only on a first visit: never closed on this device (`guideSeen`) and no
+course opened before (`lastCourse`), so students from before it do not meet it. Closing it in
+any way remembers it. The settings show it again ("הצגת המדריך שוב"), through its address.
+
 ## 4. Offline copy and installing
 
 `public/sw.js` saves the page, its scripts, its stylesheets, the icons and the woff2 fonts the
@@ -307,6 +319,7 @@ Hash addresses, so GitHub Pages serves every one of them.
 | `…&examYear=&examMoed=…`      | Exams filters                              |
 | `…&exam=<code>`               | Exams, the open exam                       |
 | `…&activeLecturer=`           | The header's lecturer filter               |
+| `…&guide=1`                   | The first-visit guide, open                |
 
 ## 6. Course data
 

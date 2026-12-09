@@ -1,6 +1,7 @@
 import { STRINGS } from '../../strings';
 import type { TabId } from '../../utils/coursePage';
 import Icon, { type IconName } from '../ui/Icon';
+import { TABS_ID } from './ids';
 
 // The order a student works in: the picture, the exams, the questions, then the analysis.
 // The ids are the addresses' `tab=` values; `search` keeps its old id so shared links work.
@@ -19,7 +20,7 @@ interface Props {
 
 export default function TabBar({ tab, setTab }: Props) {
   return (
-    <div className="tab-bar" role="tablist" aria-label={STRINGS.tabsLabel}>
+    <div id={TABS_ID} className="tab-bar" role="tablist" aria-label={STRINGS.tabsLabel}>
       {TABS.map((t) => (
         <button
           key={t.id}

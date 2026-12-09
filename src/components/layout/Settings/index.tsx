@@ -11,12 +11,14 @@ export type { SettingsProgress };
 interface Props {
   /** In a course: what the student marked in it. Absent on the course picker. */
   progress?: SettingsProgress;
+  /** In a course: opens the first-visit guide again. */
+  showGuide?: () => void;
 }
 
 // The gear in the top bar and what it opens: a native modal dialog, so the focus stays inside,
 // Escape closes it and the page behind is inert. It rises from the bottom of a phone and
 // stands at the side of a wider screen.
-export default function Settings({ progress }: Props) {
+export default function Settings({ progress, showGuide }: Props) {
   const { open, show, close } = useSettingsAddress();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -64,7 +66,7 @@ export default function Settings({ progress }: Props) {
               <ThemeChoice />
             </section>
             {progress && <ProgressSettings progress={progress} />}
-            <About />
+            <About {...(showGuide ? { showGuide } : {})} />
           </>
         )}
       </dialog>

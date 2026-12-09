@@ -10,12 +10,14 @@ interface Props {
   course?: Course;
   courseId?: string;
   progress?: SettingsProgress;
+  /** In a course: opens the first-visit guide again. */
+  showGuide?: () => void;
 }
 
 // The mark is the site's own favicon, so the bar and the tab can never show two marks.
 const MARK = `${import.meta.env.BASE_URL}favicon.svg`;
 
-export default function TopBar({ course, courseId, progress }: Props) {
+export default function TopBar({ course, courseId, progress, showGuide }: Props) {
   return (
     <header className="top-bar">
       <nav className="top-bar-start" aria-label={STRINGS.brandName}>
@@ -27,7 +29,7 @@ export default function TopBar({ course, courseId, progress }: Props) {
       </nav>
       <div className="top-bar-tools">
         {course && courseId && <ShareButton courseId={courseId} title={course.name} />}
-        <Settings {...(progress ? { progress } : {})} />
+        <Settings {...(progress ? { progress } : {})} {...(showGuide ? { showGuide } : {})} />
       </div>
     </header>
   );

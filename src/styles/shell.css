@@ -801,6 +801,17 @@ button.filter-chip[aria-expanded='true'] {
   font-size: 13px;
   color: var(--subdued);
 }
+.settings-link {
+  margin-block-end: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--info);
+  text-decoration: underline;
+  cursor: pointer;
+}
 .settings-row {
   display: flex;
   align-items: center;
@@ -891,4 +902,152 @@ button.filter-chip[aria-expanded='true'] {
   background: color-mix(in srgb, var(--course) 14%, transparent);
   font-weight: 800;
   color: var(--course);
+}
+
+/* ---------- First-visit guide ---------- */
+/* A modal dialog over the whole page, itself transparent: the lit hole's shadow dims the rest,
+   and the card sits at the bottom, below what it points at. */
+.guide {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+.guide::backdrop {
+  background: transparent;
+}
+.guide-hole,
+.guide-dim {
+  position: fixed;
+  pointer-events: none;
+}
+.guide-hole {
+  border-radius: var(--radius-card);
+  box-shadow: 0 0 0 9999px rgb(20 14 8 / 55%);
+  transition:
+    top 0.2s ease,
+    left 0.2s ease,
+    width 0.2s ease,
+    height 0.2s ease;
+}
+.guide-dim {
+  inset: 0;
+  background: rgb(20 14 8 / 55%);
+}
+.guide-card {
+  position: fixed;
+  inset-inline: 12px;
+  inset-block-end: 12px;
+  margin-inline: auto;
+  max-inline-size: 420px;
+  padding: 22px 22px 18px;
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 50px -20px #0008;
+  color: var(--text);
+  animation: dialog-in 0.2s ease;
+}
+.guide-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  margin-block-end: 12px;
+  border-radius: var(--radius-control);
+  background: var(--well);
+  color: var(--course, var(--dark));
+}
+.guide-card h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  color: var(--dark);
+}
+.guide-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.guide-marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 14px;
+}
+.guide-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--well);
+}
+.guide-mark.is-done {
+  color: var(--done-text);
+}
+.guide-mark.is-hard {
+  color: var(--hard);
+}
+.guide-mark.is-later {
+  color: var(--later);
+}
+.guide-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-start: 18px;
+}
+.guide-skip {
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  color: var(--subdued);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.guide-next {
+  padding: 9px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dark);
+  color: var(--card-bg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.guide-dots {
+  display: flex;
+  gap: 6px;
+}
+.guide-dots i {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 4px;
+  background: var(--border);
+  transition: inline-size 0.2s ease;
+}
+.guide-dots i.is-on {
+  inline-size: 18px;
+  background: var(--dark);
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-hole,
+  .guide-card,
+  .guide-dots i {
+    transition: none;
+    animation: none;
+  }
 }

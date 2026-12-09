@@ -175,6 +175,19 @@ export const STRINGS = {
   studyHard: 'קשה',
   studyLater: 'להמשך',
   studyMarks: 'סימון השאלה',
+  guideLabel: 'מדריך קצר',
+  guideSkip: 'דלגו',
+  guideNext: 'הבא',
+  guideDone: 'מתחילים',
+  guideTabsTitle: 'כל שאלה מכל מבחן',
+  guideTabsBody:
+    'כאן כל השאלות שהופיעו במבחני הקורס, לפי נושא, שנה וסוג. כל לשונית מסדרת אותן אחרת: סקירה, המבחנים עצמם, השאלות, מפת חום ותובנות.',
+  guideFiltersTitle: 'מסננים פעם אחת',
+  guideFiltersBody: 'טווח השנים והמרצה חלים על כל הלשוניות יחד. השנים שבחרתם נשמרות לפעם הבאה.',
+  guideMarksTitle: 'מסמנים תוך כדי',
+  guideMarksBody:
+    'בכפתור שליד כל שאלה מסמנים: פתרתי, קשה או להמשך. הכל נשמר רק בדפדפן הזה, בלי הרשמה.',
+  settingsGuide: 'הצגת המדריך שוב',
 
   questionsSearch: 'חיפוש שאלה או נוסחה',
   questionsSort: 'מיון',
@@ -263,6 +276,8 @@ export const heatCellTitle = (name: string, when: string, n: number) =>
 export const examsOf = (n: number, of: number) => `${n}/${of} מבחנים`;
 export const percent = (share: number) => `${Math.round(share * 100)}%`;
 /** A course's tab title: its name first, since a tab shows only its start. */
+/** The guide's place, for screen readers: "שלב 1 מתוך 3". */
+export const guideStep = (n: number, of: number) => `שלב ${n} מתוך ${of}`;
 export const settingsProgress = (course: string) => `ההתקדמות שלי · ${course}`;
 export const settingsDone = (n: number) => (n === 1 ? 'פתרתי שאלה אחת' : `פתרתי ${n} שאלות`);
 export const settingsMarks = (hard: number, later: number) =>

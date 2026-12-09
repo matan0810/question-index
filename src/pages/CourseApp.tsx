@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, type CSSProperties } from 'react';
 import { useSearchParams } from 'react-router';
 import CourseHero from '../components/layout/CourseHero';
 import Footer from '../components/layout/Footer';
+import Guide from '../components/layout/Guide';
 import ScrollProgress from '../components/layout/ScrollProgress';
 import TabBar from '../components/layout/TabBar';
 import TopBar from '../components/layout/TopBar';
@@ -14,6 +15,7 @@ import { useExamFilters } from '../hooks/useExamFilters';
 import { useExamFormat } from '../hooks/useExamFormat';
 import { useFamilyIndex } from '../hooks/useFamilyIndex';
 import { useGlobalFilters } from '../hooks/useGlobalFilters';
+import { useGuide } from '../hooks/useGuide';
 import { useLabels } from '../hooks/useLabels';
 import { PHONE_QUERY, useMediaQuery } from '../hooks/useMediaQuery';
 import { useRememberCourse } from '../hooks/useLastCourse';
@@ -43,6 +45,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
   const families = useFamilyIndex(course.TRAPS, exams, navigation.goToFamily);
   const { globalLatestYear, derivedExamFormat } = useExamFormat(EXAMS, course.EXAM_FORMAT);
   const total = useMemo(() => countQuestions(exams), [exams]);
+  const guideState = useGuide(params, setParams);
   useRememberCourse(course.id);
 
   useEffect(() => {
@@ -97,7 +100,12 @@ export default function CourseApp({ course }: { course: CourseData }) {
     <FamiliesContext.Provider value={families}>
       <div className="course-page" style={{ '--course': courseColor(course) } as CSSProperties}>
         <ScrollProgress />
-        <TopBar course={COURSE} courseId={course.id} progress={settingsProgress} />
+        <TopBar
+          course={COURSE}
+          courseId={course.id}
+          progress={settingsProgress}
+          showGuide={guideState.show}
+        />
         <CourseHero
           course={COURSE}
           exams={exams}
@@ -136,6 +144,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
           widenYears={widenYears}
         />
         <Footer />
+        {guideState.open && <Guide onClose={guideState.close} />}
       </div>
     </FamiliesContext.Provider>
   );
