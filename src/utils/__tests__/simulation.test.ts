@@ -63,6 +63,19 @@ const compose = (
   );
 
 describe('composing an exam', () => {
+  it('asks to answer no more questions than the chapters could give', () => {
+    const [part] = composeExam(
+      one(10, 8),
+      exams,
+      none,
+      () => false,
+      () => false,
+      none,
+    );
+    expect(part?.questions).toHaveLength(6);
+    expect(part?.choose).toBe(6);
+  });
+
   it('asks the most likely topics first, each once, the newest question of each', () => {
     expect(compose(one(3))).toEqual(['new__1', 'mid__2', 'old__3']);
   });

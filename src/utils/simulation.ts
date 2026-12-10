@@ -89,11 +89,8 @@ export function composeExam(
   isDone: (key: string) => boolean,
   used: ReadonlySet<string>,
 ): SimPart[] {
-  const ranked = topicPriority(exams, isExcluded).map((t) => t.topic);
-  const rank = (topic: string) => {
-    const i = ranked.indexOf(topic);
-    return i < 0 ? ranked.length : i;
-  };
+  const ranked = new Map(topicPriority(exams, isExcluded).map((t, i) => [t.topic, i]));
+  const rank = (topic: string) => ranked.get(topic) ?? ranked.size;
   const pool = drawable(exams, reserved).filter((f) => !isExcluded(f.question.topic));
   const tiers = [(k: string) => !isDone(k) && !used.has(k), (k: string) => !isDone(k), () => true];
   const taken = new Set<string>();
@@ -121,7 +118,9 @@ export function composeExam(
         questionTopics(found.question).forEach((t) => asked.add(t));
         questions.push({ key: found.key, points });
       }
-    return { ...(part.choose === undefined ? {} : { choose: part.choose }), questions };
+    // A chapter short of questions leaves fewer to choose from.
+    const choose = part.choose === undefined ? undefined : Math.min(part.choose, questions.length);
+    return { ...(choose === undefined ? {} : { choose }), questions };
   });
 }
 
