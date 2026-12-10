@@ -3,6 +3,7 @@ import type { StudyMarks } from '../../components/question/StudyMenu';
 import Icon from '../../components/ui/Icon';
 import { STRINGS } from '../../strings';
 import type { Found } from '../../utils/questionSearch';
+import FinishButton, { type FinishMark } from './FinishButton';
 import QuestionRow from './QuestionRow';
 
 interface Props extends QuestionLinks {
@@ -11,7 +12,7 @@ interface Props extends QuestionLinks {
   /** One more question of the topic, while it has more to give. */
   more: (() => void) | null;
   /** The student's mark that the topic is finished, while a study plan runs. */
-  finished: { on: boolean; toggle: () => void } | null;
+  finished: FinishMark | null;
   chapterColor: (chapter: string) => string;
   goToExam: (code: string) => void;
   study: StudyMarks;
@@ -54,19 +55,7 @@ export default function LadderView(props: Props) {
           </button>
         </div>
       )}
-      {finished && (
-        <div className="ladder-finish">
-          <button
-            type="button"
-            className="pill-button"
-            aria-pressed={finished.on}
-            onClick={finished.toggle}
-          >
-            <Icon name="check" size={16} />
-            {STRINGS.planFinish}
-          </button>
-        </div>
-      )}
+      {finished && <FinishButton {...finished} />}
     </section>
   );
 }

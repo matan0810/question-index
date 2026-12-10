@@ -47,6 +47,8 @@ export interface SavedPlan {
   reviewed: string[];
   /** Questions the student added to a topic's ladder, by topic. */
   more: Record<string, number>;
+  /** Where the walk through today's questions stopped: a question's key, for this day only. */
+  at: string;
 }
 
 const DAY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -120,6 +122,7 @@ export function parsePlan(value: unknown): SavedPlan | undefined {
   const exam: unknown = Reflect.get(value, 'exam');
   const day: unknown = Reflect.get(value, 'day');
   const review: unknown = Reflect.get(value, 'review');
+  const at: unknown = Reflect.get(value, 'at');
   if (!isDay(exam)) return undefined;
   return {
     exam,
@@ -130,6 +133,7 @@ export function parsePlan(value: unknown): SavedPlan | undefined {
     review: isName(review) ? review : '',
     reviewed: topicList(Reflect.get(value, 'reviewed'), MAX_LIST),
     more: moreCounts(Reflect.get(value, 'more')),
+    at: isName(at) ? at : '',
   };
 }
 
@@ -150,7 +154,7 @@ export function reviewedBefore(saved: SavedPlan, today: Day): string[] {
  * the student finished; a new exam, after the last one passed, starts over.
  */
 export function planFor(exam: Day, previous: SavedPlan | null, today: Day): SavedPlan {
-  const fresh = { exam, day: '', today: [], review: '' };
+  const fresh = { exam, day: '', today: [], review: '', at: '' };
   if (previous === null || daysBetween(today, previous.exam) < 1)
     return { ...fresh, given: [], finished: [], reviewed: [], more: {} };
   return {
@@ -175,6 +179,12 @@ export function addQuestion(saved: SavedPlan, topic: string): SavedPlan {
 export function addTopic(saved: SavedPlan, topic: string, today: Day): SavedPlan {
   if (saved.day !== today || saved.today.includes(topic)) return saved;
   return { ...saved, today: [...saved.today, topic].slice(0, MAX_LIST) };
+}
+
+/** Where the walk through today's questions stopped, kept for the rest of today only. */
+export function walkAt(saved: SavedPlan, key: string, today: Day): SavedPlan {
+  if (saved.day !== today || saved.at === key || !isName(key)) return saved;
+  return { ...saved, at: key };
 }
 
 /** Marks a topic finished, or not any more. Only the student decides. */

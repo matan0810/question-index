@@ -58,6 +58,8 @@ const ICONS = {
   chevronEnd: [{ path: 'M15 6l-6 6 6 6' }],
   close: [{ path: 'M6 6l12 12M18 6L6 18' }],
   plus: [{ path: 'M12 5v14M5 12h14' }],
+  // Points toward the end of the line, as forward reads right to left.
+  play: [{ path: 'M16 5.5v13L6.5 12z', soft: true }],
   moon: [{ path: 'M20 14a8 8 0 1 1-10-10 7 7 0 0 0 10 10z' }],
   sun: [
     { circle: [12, 12, 4] },

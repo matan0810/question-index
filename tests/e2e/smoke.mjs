@@ -582,10 +582,56 @@ async function main() {
   await page.locator('.question-row').first().waitFor();
   assert.equal(await page.locator('.question-row').count(), 1, 'a review is one question');
   assert.equal(await page.locator('.ladder-finish').count(), 0, 'no finishing from a review');
+  step('plan: from its middle, a finished topic brings one review question, alone on its screen');
+
+  // The day's questions one at a time: next and back, the finish mark at a topic's last
+  // question, resumed where it stopped, and more at the end.
+  await page.goto(`${url}#/course/discrete`);
+  await plan.getByRole('button', { name: 'להתחיל את היום' }).click();
+  await page.waitForFunction(() => /[?&]walk=/.test(location.hash));
+  const walkCount = page.locator('.walk-count');
+  const total = Number(/מתוך (\d+)/.exec(await walkCount.innerText())?.[1]);
+  assert.ok(total > 3, `a day of several questions, not ${total}`);
+  assert.equal(await page.locator('.question-row').count(), 1, 'one question at a time');
+  assert.equal(await page.getByRole('button', { name: 'הקודמת' }).count(), 0, 'no back at first');
+  for (let i = 0; i < 6 && !(await page.locator('.walk .ladder-finish').count()); i++) {
+    await page.locator('.walk-next').click();
+    await walkCount.getByText(`שאלה ${i + 2} מתוך`).waitFor();
+  }
+  await page.locator('.walk .ladder-finish').waitFor();
+  const at = await walkCount.innerText();
+  await page.getByRole('button', { name: 'לנושא הבא' }).click();
+  await page.getByRole('button', { name: 'הקודמת' }).click();
+  await walkCount.getByText(at, { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'לתוכנית' }).click();
+  await plan.getByText(at, { exact: true }).waitFor();
+  await plan.getByRole('button', { name: 'להמשיך' }).click();
+  await walkCount.getByText(at, { exact: true }).waitFor();
+  await page.goto(`${url}#/course/discrete?tab=search&walk=end`);
+  await page.getByRole('heading', { name: 'סיימתם את שאלות היום' }).waitFor();
+  const mark = page.locator('.walk-end-topics button').last();
+  await mark.click();
+  await page.waitForFunction(
+    () =>
+      [...document.querySelectorAll('.walk-end-topics button')]
+        .at(-1)
+        ?.getAttribute('aria-pressed') === 'true',
+  );
+  await page.getByRole('button', { name: 'עוד נושא להיום' }).click();
+  await walkCount.getByText(`מתוך`).waitFor();
+  // It joins today before the review question, so the walk grows and goes on from there.
+  const [, now, of] = /שאלה (\d+) מתוך (\d+)/.exec(await walkCount.innerText()) ?? [];
+  assert.ok(
+    Number(of) > total && Number(now) >= total - 1,
+    'a topic added at the end walks on to its questions',
+  );
+
   await page.getByRole('button', { name: 'הגדרות' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
-  step('plan: from its middle, a finished topic brings one review question, alone on its screen');
+  step(
+    "plan: today's questions one at a time, the finish mark at a topic's end, resumed, more at the end",
+  );
 
   // Exams kept for a simulation: the newest 2 by default, tagged in the lists, managed only in
   // the settings: how many, and whether to leave them out of the lists.

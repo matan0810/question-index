@@ -3,6 +3,7 @@ import type { CourseData, Exam } from '../courses/types';
 import { topicChapters } from '../utils/insights';
 import { withMore, type Rung } from '../utils/ladder';
 import { pickReview } from '../utils/planReview';
+import { walkSteps, type WalkStep } from '../utils/planWalk';
 import type { Found } from '../utils/questionSearch';
 import { topicPriority } from '../utils/priority';
 import {
@@ -18,6 +19,7 @@ import {
   planLadders,
   reviewedBefore,
   toggleFinished,
+  walkAt,
   type Day,
   type Plan,
   type SavedPlan,
@@ -54,6 +56,11 @@ export interface StudyPlanState {
   /** A plan is running, so a topic can be marked finished. */
   canFinish: boolean;
   toggleFinished: (topic: string) => void;
+  /** Today's questions one at a time: today's topics, then the review question. */
+  walk: readonly WalkStep<Found>[];
+  /** Where the walk stopped today: a question's key, or none. */
+  walkAt: string;
+  setWalkAt: (key: string) => void;
   /** For the last days: the newest exam with nothing solved in it, else the newest. */
   fullExam: Exam | null;
   setExam: (day: Day) => void;
@@ -146,6 +153,7 @@ export function useStudyPlan(
       given: givenBefore(saved, today),
       review: reviewKey,
       reviewed: reviewedBefore(saved, today),
+      at: saved.day === today ? saved.at : '',
     });
   useEffect(() => save(id, saved), [id, saved]);
 
@@ -158,6 +166,16 @@ export function useStudyPlan(
       examShare: data.shares.get(key) ?? 0,
     }),
     [TOPIC_HE, CHAPTERS, data, saved],
+  );
+
+  const walk = useMemo(() => {
+    if (plan?.kind !== 'study') return [];
+    const found = review && reviewQuestion(review.topic, review.key);
+    return walkSteps(plan.today, ladder, review && found ? { topic: review.topic, found } : null);
+  }, [plan, ladder, review, reviewQuestion]);
+  const setWalkAt = useCallback(
+    (key: string) => setSaved((s) => s && walkAt(s, key, dayOf(new Date()))),
+    [],
   );
 
   const fullExam = useMemo(() => examForReview(EXAMS, isDone, reserved), [EXAMS, isDone, reserved]);
@@ -200,6 +218,9 @@ export function useStudyPlan(
     reviewQuestion,
     canFinish: plan !== null && plan.kind !== 'over',
     toggleFinished: toggle,
+    walk,
+    walkAt: saved?.at ?? '',
+    setWalkAt,
     fullExam,
     setExam,
     clearPlan,

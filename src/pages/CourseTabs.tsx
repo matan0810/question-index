@@ -80,6 +80,7 @@ export default function CourseTabs(props: Props) {
           goToTopic={goToTopic}
           goToType={goToType}
           goToExam={navigation.goToExam}
+          goToPlan={navigation.goToPlan}
           study={study}
           marked={marked}
           plan={plan.state}

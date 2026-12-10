@@ -22,6 +22,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   one review question from a topic you finished.
 - More when you want it in the study plan: "עוד שאלה בנושא" under a topic's questions adds its
   next question, and is remembered; "עוד נושא להיום" and "בחירת נושא" add a topic to today.
+- "להתחיל את היום" in the study plan walks through the day's questions one at a time, with
+  back and next, the topic's finish mark at its last question, and the day's topics to mark at
+  the end. It picks up where you stopped today.
 
 ### Changed
 

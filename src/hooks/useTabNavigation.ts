@@ -60,8 +60,24 @@ export function useTabNavigation(
     [setParamsRef],
   );
 
+  // Back to Overview, where the study plan is, leaving the Questions tab's filters behind.
+  const goToPlan = useCallback(
+    () =>
+      setParamsRef.current(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete('tab');
+          SEARCH_KEYS.forEach((k) => next.delete(k));
+          return next;
+        },
+        { replace: true },
+      ),
+    [setParamsRef],
+  );
+
   return {
     activeTab,
+    goToPlan,
     setActiveTab,
     goToQuestions,
     goToTopic,

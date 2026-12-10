@@ -5,16 +5,16 @@ Update it whenever any of these change (CLAUDE.md, section 4).
 
 ## What the site stores on a device
 
-| Key                                    | What                                                                                                            |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `progress_<course>`                    | Questions marked done (a list of question keys)                                                                 |
-| `labels_<course>`                      | Questions marked hard or for later                                                                              |
-| `plan_<course>`                        | The study plan: the exam's day, the topics given and finished, review questions, the questions added to a topic |
-| `reserved_<course>`                    | Simulation exams: how many, or which; listed or not                                                             |
-| `yearFrom:<course>`, `yearTo:<course>` | The header's year range                                                                                         |
-| `theme`                                | `dark` or `light`                                                                                               |
-| `lastCourse`                           | The course last opened, for the home page                                                                       |
-| `guideSeen`                            | `1` once the first-visit guide was closed                                                                       |
+| Key                                    | What                                                                                                                                        |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `progress_<course>`                    | Questions marked done (a list of question keys)                                                                                             |
+| `labels_<course>`                      | Questions marked hard or for later                                                                                                          |
+| `plan_<course>`                        | The study plan: the exam's day, the topics given and finished, review questions, the questions added to a topic, where today's walk stopped |
+| `reserved_<course>`                    | Simulation exams: how many, or which; listed or not                                                                                         |
+| `yearFrom:<course>`, `yearTo:<course>` | The header's year range                                                                                                                     |
+| `theme`                                | `dark` or `light`                                                                                                                           |
+| `lastCourse`                           | The course last opened, for the home page                                                                                                   |
+| `guideSeen`                            | `1` once the first-visit guide was closed                                                                                                   |
 
 The service worker also keeps a copy of the site's own files in the browser's cache storage
 (`question-index-v1`) for offline use; nothing personal is in it.

@@ -307,6 +307,15 @@ looks around.
   "עוד נושא להיום" adds the next topic of the plan to today, and "בחירת נושא" opens the list of
   the plan's later topics to pick one. An added topic counts as given today, like the others.
   Both are links, not buttons, so the day still reads as the plan's.
+- **Today's questions one at a time** (`src/utils/planWalk.ts`; the owner's choices): "להתחיל
+  את היום" above today's topics opens a walk through every question the day gives, today's
+  topics in order with their ladders (added questions included), then the review question; a
+  question two topics share is walked once. The screen shows only "שאלה N מתוך M", the topic,
+  the question with its marks, and back and next; no time estimates. Next moves only when
+  pressed, never on a mark. At a topic's last question "סיימתי את הנושא" appears, and next reads
+  "לנושא הבא". After the last question, the end lists the day's topics to mark finished, with
+  "עוד נושא להיום" and "בחירת נושא", which walk on to the topic added. Where the walk stopped is
+  saved for the day, and the card then offers "להמשיך" at that question.
 - **Reserved exams** are left out: no ladder holds their questions, and a topic left with no
   question to give drops out of the plan. The order of topics still counts every exam, since
   it is a statistic.
@@ -413,20 +422,21 @@ ours. The approach is the Pantheon's, shared across projects.
 
 Hash addresses, so GitHub Pages serves every one of them.
 
-| Address                         | Screen                                      |
-| ------------------------------- | ------------------------------------------- |
-| `#/`                            | Course picker                               |
-| `#/course/<id>`                 | A course, Overview                          |
-| `#/course/<id>?tab=<tab>`       | `heatmap`, `exams`, `search` or `insights`  |
-| `…&topic=&chapter=&type=&q=…`   | Questions filters, values comma-separated   |
-| `…&family=<id>`                 | Questions, one family of recurring ones     |
-| `…&examYear=&examMoed=…`        | Exams filters                               |
-| `…&hideReserved=1`              | Questions, reserved exams left out (plan)   |
-| `…&ladder=<topic>`              | Questions, a topic's ladder (plan)          |
-| `…&ladder=<topic>&review=<key>` | Questions, the day's review question (plan) |
-| `…&exam=<code>`                 | Exams, the open exam                        |
-| `…&activeLecturer=`             | The header's lecturer filter                |
-| `…&guide=1`                     | The first-visit guide, open                 |
+| Address                         | Screen                                       |
+| ------------------------------- | -------------------------------------------- |
+| `#/`                            | Course picker                                |
+| `#/course/<id>`                 | A course, Overview                           |
+| `#/course/<id>?tab=<tab>`       | `heatmap`, `exams`, `search` or `insights`   |
+| `…&topic=&chapter=&type=&q=…`   | Questions filters, values comma-separated    |
+| `…&family=<id>`                 | Questions, one family of recurring ones      |
+| `…&examYear=&examMoed=…`        | Exams filters                                |
+| `…&hideReserved=1`              | Questions, reserved exams left out (plan)    |
+| `…&ladder=<topic>`              | Questions, a topic's ladder (plan)           |
+| `…&walk=<key>` or `…&walk=end`  | Questions, today's walk, one question (plan) |
+| `…&ladder=<topic>&review=<key>` | Questions, the day's review question (plan)  |
+| `…&exam=<code>`                 | Exams, the open exam                         |
+| `…&activeLecturer=`             | The header's lecturer filter                 |
+| `…&guide=1`                     | The first-visit guide, open                  |
 
 ## 6. Course data
 

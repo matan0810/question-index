@@ -112,6 +112,16 @@ export const STRINGS = {
   planMoreTopic: 'עוד נושא להיום',
   planPickTopic: 'בחירת נושא',
   ladderMore: 'עוד שאלה בנושא',
+  planStart: 'להתחיל את היום',
+  planContinue: 'להמשיך',
+  walkPrev: 'הקודמת',
+  walkNext: 'הבאה',
+  walkNextTopic: 'לנושא הבא',
+  walkDone: 'לסיום',
+  walkToPlan: 'לתוכנית',
+  walkEndTitle: 'סיימתם את שאלות היום',
+  walkEndBody: 'אפשר לסמן נושאים שסיימתם, או להמשיך עוד.',
+  walkFinished: 'סיימתי',
   planChange: 'שינוי',
 
   // Exams kept for a simulation.
@@ -370,4 +380,7 @@ export const planShare = (share: number) => {
 export const planAll = (days: number) => `כל התוכנית · ${days} ימים`;
 export const planHard = (n: number) => `${n} שאלות שסימנתם קשות`;
 export const planFullExam = (title: string) => `מבחן שלם: ${title}`;
+export const planStartMeta = (n: number) => (n === 1 ? 'שאלה אחת' : `${n} שאלות, אחת אחרי השנייה`);
+export const walkCount = (at: number, of: number) => `שאלה ${at} מתוך ${of}`;
+export const walkFinishTopic = (topic: string) => `${STRINGS.planFinish}: ${topic}`;
 export const planExamOn = (exam: string) => `המבחן ב־${shortDate(exam)}`;

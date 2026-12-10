@@ -7,6 +7,8 @@ import PlanDays from './PlanDays';
 import PlanMore from './PlanMore';
 import PlanReserved from './PlanReserved';
 import PlanReview from './PlanReview';
+import PlanStart from './PlanStart';
+import { walkResume } from '../../../utils/planWalk';
 import PlanTopics from './PlanTopics';
 import { PLAN_ID } from '../../../components/layout/ids';
 
@@ -20,6 +22,8 @@ export interface PlanCardProps {
   openTopic: (topic: string) => void;
   /** Opens the day's review question. */
   openReview: (topic: string, key: string) => void;
+  /** Opens today's questions one at a time, at a question by its key. */
+  openWalk: (key: string) => void;
   openHard: () => void;
   openExam: (code: string) => void;
 }
@@ -27,7 +31,7 @@ export interface PlanCardProps {
 // The study plan on top of Overview: one date, then today's topics, the next days and, at the
 // end, the review. It asks nothing else and never nags.
 export default function PlanCard(props: PlanCardProps) {
-  const { state, hard, reserved, openTopic, openReview, openHard, openExam } = props;
+  const { state, hard, reserved, openTopic, openReview, openWalk, openHard, openExam } = props;
   const [editing, setEditing] = useState(false);
   const { plan, exam, today } = state;
   const card = (title: string, aside: ReactNode, body: ReactNode) => (
@@ -82,11 +86,16 @@ export default function PlanCard(props: PlanCardProps) {
       <PlanReview hard={hard} exam={state.fullExam} openHard={openHard} openExam={openExam} />,
     );
 
+  const from = walkResume(state.walk, state.walkAt);
+  const resume = from === null ? undefined : state.walk[from];
   return card(
     STRINGS.planTitle,
     when,
     <>
       <h3 className="plan-sub">{STRINGS.planToday}</h3>
+      {from !== null && resume && (
+        <PlanStart total={state.walk.length} from={from} open={() => openWalk(resume.found.key)} />
+      )}
       <PlanTopics
         topics={plan.today.map(state.topic)}
         open={openTopic}

@@ -23,6 +23,7 @@ import {
   REVIEW_DAYS,
   reviewedBefore,
   toggleFinished,
+  walkAt,
   weekday,
   type Plan,
   type SavedPlan,
@@ -30,7 +31,7 @@ import {
 
 const TODAY = '2026-12-06';
 const TOPICS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'];
-const NOTHING_DONE = { given: [], finished: [], review: '', reviewed: [], more: {} };
+const NOTHING_DONE = { given: [], finished: [], review: '', reviewed: [], more: {}, at: '' };
 const fresh = (exam: string): SavedPlan => ({ exam, day: '', today: [], ...NOTHING_DONE });
 /** A plan last opened on `day`, with today's topics and the topics given before it. */
 const savedOn = (day: string, today: string[], given: string[] = []): SavedPlan => ({
@@ -82,6 +83,7 @@ describe('parsePlan', () => {
         review: 'e__1',
         reviewed: ['e__0'],
         more: { a: 2, b: 0, c: 1.5, d: 'x', e: 101 },
+        at: 'e__1',
       }),
     ).toEqual({
       exam: '2026-12-18',
@@ -92,10 +94,11 @@ describe('parsePlan', () => {
       review: 'e__1',
       reviewed: ['e__0'],
       more: { a: 2 },
+      at: 'e__1',
     });
-    expect(parsePlan({ exam: '2026-12-18', day: 'x', today: 'a', given: 'c', review: 3 })).toEqual(
-      fresh('2026-12-18'),
-    );
+    expect(
+      parsePlan({ exam: '2026-12-18', day: 'x', today: 'a', given: 'c', review: 3, at: 4 }),
+    ).toEqual(fresh('2026-12-18'));
   });
 
   it('reads a plan saved by an older version with nothing given, finished or reviewed', () => {
@@ -135,6 +138,7 @@ describe('givenBefore, reviewedBefore and planFor', () => {
     review: 'e__2',
     reviewed: ['e__1'],
     more: { a: 1 },
+    at: 'b__3',
   };
 
   it("adds the last day's topics and review question on a new day, nothing the same day", () => {
@@ -155,6 +159,7 @@ describe('givenBefore, reviewedBefore and planFor', () => {
       review: '',
       reviewed: ['e__1', 'e__2'],
       more: { a: 1 },
+      at: '',
     });
   });
 
@@ -162,6 +167,17 @@ describe('givenBefore, reviewedBefore and planFor', () => {
     const over = { ...saved, exam: '2026-12-01' };
     expect(planFor('2027-02-01', over, TODAY)).toEqual(fresh('2027-02-01'));
     expect(planFor('2027-02-01', null, TODAY)).toEqual(fresh('2027-02-01'));
+  });
+});
+
+describe('walkAt', () => {
+  it('keeps where the walk stopped, for the day the plan was saved on only', () => {
+    const saved = savedOn(TODAY, ['a']);
+    expect(walkAt(saved, 'a__2', TODAY).at).toBe('a__2');
+    expect(walkAt(saved, 'a__2', '2026-12-07')).toBe(saved);
+    expect(walkAt(saved, '', TODAY)).toBe(saved);
+    const there = walkAt(saved, 'a__2', TODAY);
+    expect(walkAt(there, 'a__2', TODAY)).toBe(there);
   });
 });
 

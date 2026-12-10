@@ -13,6 +13,7 @@ import FilterSheet from './FilterSheet';
 import LadderView from './LadderView';
 import QuestionRow from './QuestionRow';
 import SearchBar from './SearchBar';
+import TodayWalk from './TodayWalk';
 
 const PAGE = 50;
 
@@ -21,13 +22,24 @@ interface Props extends QuestionData {
   goToTopic: (topic: string) => void;
   goToType: (type: string) => void;
   goToExam: (code: string) => void;
+  /** Back to the study plan, from its walk. */
+  goToPlan: () => void;
   study: StudyMarks;
   /** The student has marked a question: the filter by marks appears. */
   marked: boolean;
   /** A topic's ladder and the day's review question, from the study plan. */
   plan: Pick<
     StudyPlanState,
-    'ladder' | 'moreQuestion' | 'reviewQuestion' | 'canFinish' | 'topic' | 'toggleFinished'
+    | 'ladder'
+    | 'moreQuestion'
+    | 'reviewQuestion'
+    | 'canFinish'
+    | 'topic'
+    | 'toggleFinished'
+    | 'walk'
+    | 'setWalkAt'
+    | 'upcoming'
+    | 'addTopic'
   >;
 }
 
@@ -56,6 +68,23 @@ export default function QuestionsTab({ filters, study, marked, plan, ...props }:
     goToTopic: props.goToTopic,
     goToType: props.goToType,
   };
+
+  // The walk through today's questions, one at a time, while a plan gives them.
+  if (filters.walk && plan.walk.length)
+    return (
+      <div className="questions is-ladder">
+        <TodayWalk
+          at={filters.walk}
+          go={filters.setWalk}
+          plan={plan}
+          toPlan={props.goToPlan}
+          chapterColor={chapterColor}
+          goToExam={props.goToExam}
+          study={study}
+          {...links}
+        />
+      </div>
+    );
 
   // A ladder in the address shows it in place of the search, or with a review question that
   // question alone; an unknown topic or question is ignored.
