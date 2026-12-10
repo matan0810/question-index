@@ -437,8 +437,7 @@ itself; a hand-picked list stays as picked, minus exams the course no longer has
   still in the page, which keeps a question's length in view: it guards against a glance, not
   against a student who sets out to read it.
 - "גלויים" lists them as any exam, with the tag but nothing covered (`open: true`; with
-  `hide` too, leaving them out wins). Covered, the Questions list says so above the
-  questions, with "להציג את כולן", which shows every one until the list is left.
+  `hide` too, leaving them out wins).
 - "מוסתרים" leaves them out of both lists; an exam's own address still
   opens it, covered. Wherever they are left out, the count above the list says so ("בלי
   מבחני הסימולציה").

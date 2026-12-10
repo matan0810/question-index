@@ -171,8 +171,6 @@ export const STRINGS = {
   reservedCovered: 'מכוסים',
   reservedHidden: 'מוסתרים',
   reservedOpen: 'גלויים',
-  coveredCount: 'השאלות מהמבחנים לסימולציה מכוסות',
-  coveredShowEvery: 'להציג את כולן',
   reservedLeftOut: 'בלי מבחני הסימולציה',
   coveredQuestion: 'השאלה שמורה לסימולציה',
   coveredShow: 'הצגת השאלה',

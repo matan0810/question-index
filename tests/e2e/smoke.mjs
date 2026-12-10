@@ -905,11 +905,6 @@ async function main() {
   await kept.getByRole('button', { name: 'להסתיר שוב' }).click();
   await kept.locator('.covered').waitFor();
   assert.equal(await page.locator('.question-row .covered').count(), covered, 'covered again');
-  // All at once, from the line above the list.
-  await page.getByRole('button', { name: 'להציג את כולן' }).click();
-  await page.locator('.question-row .covered').first().waitFor({ state: 'detached' });
-  await page.reload();
-  await page.locator('.question-row .covered').first().waitFor();
   assert.equal(
     await page
       .locator('.facet-panel')

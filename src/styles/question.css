@@ -148,19 +148,6 @@
   color: var(--reserved);
   cursor: pointer;
 }
-.covered-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 12px;
-  font-size: 13.5px;
-  color: var(--reserved);
-}
-.covered-line .text-button {
-  font-weight: 700;
-  color: var(--reserved);
-}
 .exam-paper > .covered-hide {
   margin: 0 0 12px;
 }

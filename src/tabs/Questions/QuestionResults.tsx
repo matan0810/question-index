@@ -1,5 +1,4 @@
-import { useContext, useState } from 'react';
-import Icon from '../../components/ui/Icon';
+import { useContext } from 'react';
 import { CoveringContext } from '../../context/covering';
 import type { QuestionLinks } from '../../components/question/QuestionTags';
 import type { StudyMarks } from '../../components/question/StudyMenu';
@@ -25,10 +24,7 @@ export default function QuestionResults(props: Props) {
   const { search, resetKey, chapterColor, goToExam, study, reserved, ...links } = props;
   const { results } = search;
   const page = usePagination(results.length, { pageSize: PAGE, resetKey });
-  // Every reserved question at once, until the list is left; the settings can make it lasting.
-  const [allShown, setAllShown] = useState(false);
-  const covering = useContext(CoveringContext) && !allShown;
-  const anyCovered = covering && results.some((f) => reserved.has(f.exam.code));
+  const covering = useContext(CoveringContext);
   return (
     <>
       <h2 className="questions-count" aria-live="polite">
@@ -38,15 +34,6 @@ export default function QuestionResults(props: Props) {
           {search.reservedLeftOut && ` · ${STRINGS.reservedLeftOut}`}
         </small>
       </h2>
-      {anyCovered && (
-        <p className="covered-line">
-          <Icon name="lock" size={14} />
-          {STRINGS.coveredCount}
-          <button type="button" className="text-button" onClick={() => setAllShown(true)}>
-            {STRINGS.coveredShowEvery}
-          </button>
-        </p>
-      )}
       {results.length ? (
         <ol className="questions-list">
           {results.slice(0, page.visible).map((found) => (

@@ -12,8 +12,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 ### Added
 
 - The questions of the exams kept for a simulation can be seen openly: "גלויים" in the
-  settings (beside "מכוסים" and "מוסתרים") keeps only their tag, and "להציג את כולן" above the
-  questions shows every covered one at once.
+  settings (beside "מכוסים" and "מוסתרים") keeps only their tag.
 - A simulation can be cancelled, during the exam or the check, without marking any question,
   and the check has "חזרה למבחן" for a "סיימתי" pressed too soon.
 
