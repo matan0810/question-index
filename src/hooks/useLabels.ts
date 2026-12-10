@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { STRINGS } from '../strings';
 import { readStored } from './storage';
 
@@ -80,12 +80,18 @@ export function useLabels(courseId: string) {
   );
 
   const resetLabels = useCallback(() => save({}), [save]);
+  const hardKeys = useMemo(
+    () => Object.keys(labels).filter((k) => labels[k]?.includes('hard')),
+    [labels],
+  );
 
   return {
     hasLabel,
     getLabels,
     toggleLabel,
     resetLabels,
+    /** The questions marked hard, which the study plan brings back. */
+    hardKeys,
     labelCount: Object.keys(labels).length,
     /** How many questions carry each label. */
     countOf: (labelKey: LabelKey) =>

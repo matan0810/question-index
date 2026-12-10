@@ -633,6 +633,46 @@ async function main() {
     "plan: today's questions one at a time, the finish mark at a topic's end, resumed, more at the end",
   );
 
+  // A question marked hard comes back the next day, as a row of today's list and in the walk.
+  await page.goto(`${url}#/course/discrete`);
+  await plan.getByLabel('תאריך המבחן').fill(await inDays(12));
+  await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
+  await plan.locator('button.plan-topic').first().click();
+  await page.locator('.question-row').first().getByRole('button', { name: 'סימון השאלה' }).click();
+  await page.getByRole('menuitemcheckbox', { name: 'קשה' }).click();
+  await page.goto(`${url}#/course/discrete`);
+  await plan.locator('button.plan-topic').first().waitFor();
+  assert.equal(await plan.locator('.plan-review-tag.is-hard').count(), 0, 'not on the day marked');
+  await page.evaluate((day) => {
+    const saved = JSON.parse(localStorage.getItem('plan_80181') ?? '{}');
+    const hard = Object.fromEntries(
+      Object.keys(saved.hard ?? {}).map((k) => [k, { since: day, times: 0 }]),
+    );
+    localStorage.setItem('plan_80181', JSON.stringify({ ...saved, day, hard }));
+  }, yesterday);
+  await page.reload();
+  await plan.locator('.plan-review-tag.is-hard').waitFor();
+  await plan.getByRole('button', { name: 'להתחיל את היום' }).click();
+  await page.locator('.walk-next').waitFor();
+  for (let i = 0; i < 40 && !(await page.locator('.walk-topic .is-hard').count()); i++) {
+    const before = await page.locator('.walk-count').innerText();
+    await page.locator('.walk-next').click();
+    await page.waitForFunction(
+      (b) => document.querySelector('.walk-count')?.textContent !== b,
+      before,
+      { timeout: 3000 },
+    );
+  }
+  await page.locator('.walk-topic .is-hard').waitFor();
+  // Taking the mark off stops it coming back; it is also how this test leaves no mark behind.
+  await page.getByRole('button', { name: 'סימון השאלה' }).click();
+  await page.getByRole('menuitemcheckbox', { name: 'קשה' }).click();
+  await page.waitForFunction(() => !localStorage.getItem('labels_80181'));
+  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
+  step('plan: a question marked hard comes back the next day, in the list and in the walk');
+
   // Exams kept for a simulation: the newest 2 by default, tagged in the lists, managed only in
   // the settings: how many, and whether to leave them out of the lists.
   const tags = (where) => page.locator(`${where} .reserved-tag`);

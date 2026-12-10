@@ -65,7 +65,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
   const isHard = useCallback((key: string) => hasLabel(key, 'hard'), [hasLabel]);
   const guide = useStudyGuide(course, exams, isDone, isHard);
   const reserved = useReserved(id, EXAMS);
-  const plan = useStudyPlan(course, isDone, reserved.set);
+  const plan = useStudyPlan(course, isDone, reserved.set, labels.hardKeys);
   const { planned, countdown, card } = usePlanViews(
     plan,
     navigation,

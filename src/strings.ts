@@ -108,6 +108,7 @@ export const STRINGS = {
   planGo: 'לשאלות',
   planGoQuestion: 'לשאלה',
   planReviewTag: 'חזרה',
+  planHardTag: 'קשה',
   planFinish: 'סיימתי את הנושא',
   planMoreTopic: 'עוד נושא להיום',
   planPickTopic: 'בחירת נושא',

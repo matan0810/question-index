@@ -25,6 +25,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - "להתחיל את היום" in the study plan walks through the day's questions one at a time, with
   back and next, the topic's finish mark at its last question, and the day's topics to mark at
   the end. It picks up where you stopped today.
+- A question you marked hard comes back in the study plan: the next day, then after 3, 7 and 14
+  days, at most 3 a day, as a row of today's list tagged "קשה" and in the walk. Taking the
+  mark off stops it.
 
 ### Changed
 

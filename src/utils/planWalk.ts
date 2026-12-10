@@ -1,17 +1,19 @@
 /**
  * A walk through the day's questions, one at a time: each of today's topics with the questions
- * its ladder gives (those the student added included), then the day's review question. A
- * question two topics share is walked once, under the first.
+ * its ladder gives (those the student added included), then the day's review question and the
+ * hard questions that come back today. A question is walked once, where it comes first.
  */
 
 /** The address of the screen after the last question. */
 export const WALK_END = 'end';
 
+export type WalkTag = 'review' | 'hard';
+
 export interface WalkStep<Q extends { key: string }> {
   topic: string;
   found: Q;
-  /** The day's review question. */
-  review: boolean;
+  /** A question beyond today's topics: the day's review question, or a hard one come back. */
+  tag: WalkTag | null;
   /** The last question of its topic in the walk, where the topic can be marked finished. */
   lastOfTopic: boolean;
 }
@@ -19,7 +21,7 @@ export interface WalkStep<Q extends { key: string }> {
 export function walkSteps<Q extends { key: string }>(
   topics: readonly string[],
   ladder: (topic: string) => readonly Q[],
-  review: { topic: string; found: Q } | null,
+  extras: readonly { topic: string; found: Q; tag: WalkTag }[],
 ): WalkStep<Q>[] {
   const seen = new Set<string>();
   const steps: WalkStep<Q>[] = [];
@@ -27,11 +29,14 @@ export function walkSteps<Q extends { key: string }>(
     const own = ladder(topic).filter((found) => !seen.has(found.key));
     own.forEach((found, i) => {
       seen.add(found.key);
-      steps.push({ topic, found, review: false, lastOfTopic: i === own.length - 1 });
+      steps.push({ topic, found, tag: null, lastOfTopic: i === own.length - 1 });
     });
   }
-  if (review && !seen.has(review.found.key))
-    steps.push({ topic: review.topic, found: review.found, review: true, lastOfTopic: false });
+  for (const { topic, found, tag } of extras)
+    if (!seen.has(found.key)) {
+      seen.add(found.key);
+      steps.push({ topic, found, tag, lastOfTopic: false });
+    }
   return steps;
 }
 

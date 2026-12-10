@@ -316,6 +316,15 @@ looks around.
   "לנושא הבא". After the last question, the end lists the day's topics to mark finished, with
   "עוד נושא להיום" and "בחירת נושא", which walk on to the topic added. Where the walk stopped is
   saved for the day, and the card then offers "להמשיך" at that question.
+- **Hard comes back** (`src/utils/planHard.ts`; the owner chose a row in today's list and left
+  the rules to the student's comfort): a question marked hard returns 1, 3, 7 and 14 days after
+  the plan first saw the mark, each gap counted from its last return, and then no more. A return
+  that would fall on or after the last 2 days comes on the last day of study instead, since
+  those days give every hard question anyway. At most 3 a day, the longest waiting first; the
+  rest wait. Taking the mark off stops it. A return counts once the day passes with it given
+  (the plan opened that day), like a topic. In the card each is a row tagged "קשה", opening
+  the question alone; in the walk they come after the review question. A question not in the
+  plan's topics or from a reserved exam never comes back.
 - **Reserved exams** are left out: no ladder holds their questions, and a topic left with no
   question to give drops out of the plan. The order of topics still counts every exam, since
   it is a statistic.

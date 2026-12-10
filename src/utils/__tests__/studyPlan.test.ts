@@ -31,7 +31,16 @@ import {
 
 const TODAY = '2026-12-06';
 const TOPICS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'];
-const NOTHING_DONE = { given: [], finished: [], review: '', reviewed: [], more: {}, at: '' };
+const NOTHING_DONE = {
+  given: [],
+  finished: [],
+  review: '',
+  reviewed: [],
+  more: {},
+  at: '',
+  hard: {},
+  hardToday: [],
+};
 const fresh = (exam: string): SavedPlan => ({ exam, day: '', today: [], ...NOTHING_DONE });
 /** A plan last opened on `day`, with today's topics and the topics given before it. */
 const savedOn = (day: string, today: string[], given: string[] = []): SavedPlan => ({
@@ -84,6 +93,12 @@ describe('parsePlan', () => {
         reviewed: ['e__0'],
         more: { a: 2, b: 0, c: 1.5, d: 'x', e: 101 },
         at: 'e__1',
+        hard: {
+          e__2: { since: TODAY, times: 1 },
+          e__3: { since: 'x', times: 1 },
+          e__4: { since: TODAY, times: 9 },
+        },
+        hardToday: ['e__2'],
       }),
     ).toEqual({
       exam: '2026-12-18',
@@ -95,6 +110,8 @@ describe('parsePlan', () => {
       reviewed: ['e__0'],
       more: { a: 2 },
       at: 'e__1',
+      hard: { e__2: { since: TODAY, times: 1 } },
+      hardToday: ['e__2'],
     });
     expect(
       parsePlan({ exam: '2026-12-18', day: 'x', today: 'a', given: 'c', review: 3, at: 4 }),
@@ -139,6 +156,8 @@ describe('givenBefore, reviewedBefore and planFor', () => {
     reviewed: ['e__1'],
     more: { a: 1 },
     at: 'b__3',
+    hard: { e__5: { since: '2026-12-04', times: 1 } },
+    hardToday: ['e__5'],
   };
 
   it("adds the last day's topics and review question on a new day, nothing the same day", () => {
@@ -160,6 +179,8 @@ describe('givenBefore, reviewedBefore and planFor', () => {
       reviewed: ['e__1', 'e__2'],
       more: { a: 1 },
       at: '',
+      hard: { e__5: { since: '2026-12-04', times: 1 } },
+      hardToday: [],
     });
   });
 

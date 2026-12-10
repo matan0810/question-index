@@ -6,6 +6,7 @@ import { STRINGS, walkCount } from '../../strings';
 import { WALK_END, type WalkStep } from '../../utils/planWalk';
 import type { Found } from '../../utils/questionSearch';
 import FinishButton, { type FinishMark } from './FinishButton';
+import PlanTag from '../../components/ui/PlanTag';
 import QuestionRow from './QuestionRow';
 
 interface Props extends QuestionLinks {
@@ -41,7 +42,7 @@ export default function WalkView(props: Props) {
   const next = steps[index + 1];
   const nextLabel = !next
     ? STRINGS.walkDone
-    : step.lastOfTopic && !next.review
+    : step.lastOfTopic && !next.tag
       ? STRINGS.walkNextTopic
       : STRINGS.walkNext;
   return (
@@ -53,7 +54,7 @@ export default function WalkView(props: Props) {
         </button>
       </div>
       <h2 className="questions-count walk-topic">
-        {step.review && <span className="plan-review-tag">{STRINGS.planReviewTag}</span>}
+        {step.tag && <PlanTag tag={step.tag} />}
         {links.topicName(step.topic)}
       </h2>
       <ol className="questions-list">

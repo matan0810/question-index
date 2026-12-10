@@ -30,7 +30,7 @@ interface Props extends QuestionLinks {
 export default function TodayWalk({ at, go, plan, toPlan, ...rest }: Props) {
   const steps = plan.walk;
   if (at === WALK_END) {
-    const topics = [...new Set(steps.filter((s) => !s.review).map((s) => s.topic))];
+    const topics = [...new Set(steps.filter((s) => !s.tag).map((s) => s.topic))];
     // A topic added here joins today, and the walk goes on to its first question not walked.
     const add = (topic: string) => {
       const first = plan.ladder(topic).find((r) => !steps.some((s) => s.found.key === r.key));

@@ -457,6 +457,10 @@ button.plan-topic:hover {
   font-size: 12px;
   font-weight: 700;
 }
+.plan-review-tag.is-hard {
+  background: color-mix(in srgb, var(--hard) 14%, transparent);
+  color: var(--hard);
+}
 .plan-more {
   margin-block-start: 10px;
 }

@@ -99,12 +99,14 @@ export default function PlanCard(props: PlanCardProps) {
       <PlanTopics
         topics={plan.today.map(state.topic)}
         open={openTopic}
-        review={
-          state.review && {
-            topic: state.topic(state.review.topic),
-            open: () => state.review && openReview(state.review.topic, state.review.key),
-          }
-        }
+        extras={[
+          ...(state.review ? [{ ...state.review, tag: 'review' as const }] : []),
+          ...state.hardToday.map((h) => ({ ...h, tag: 'hard' as const })),
+        ].map((x) => ({
+          ...x,
+          topic: state.topic(x.topic),
+          open: () => openReview(x.topic, x.key),
+        }))}
       />
       <PlanMore upcoming={state.upcoming.map(state.topic)} add={state.addTopic} />
       <PlanDays

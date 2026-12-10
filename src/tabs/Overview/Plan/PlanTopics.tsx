@@ -2,17 +2,20 @@ import type { CSSProperties } from 'react';
 import type { PlanTopic } from '../../../hooks/useStudyPlan';
 import { STRINGS, planShare } from '../../../strings';
 import Icon from '../../../components/ui/Icon';
+import PlanTag from '../../../components/ui/PlanTag';
+import type { WalkTag } from '../../../utils/planWalk';
 
 interface Props {
   topics: readonly PlanTopic[];
   open: (topic: string) => void;
-  /** The day's review question, from the middle of the plan on. */
-  review: { topic: PlanTopic; open: () => void } | null;
+  /** The questions beyond today's topics: the review question and the hard ones come back. */
+  extras: readonly { key: string; tag: WalkTag; topic: PlanTopic; open: () => void }[];
 }
 
 // Today's topics, each opening its ladder; a topic the student marked finished stays, checked
-// and struck through. Then, from the middle of the plan, one review question.
-export default function PlanTopics({ topics, open, review }: Props) {
+// and struck through. Then, from the middle of the plan, one review question, and the
+// questions marked hard that come back today.
+export default function PlanTopics({ topics, open, extras }: Props) {
   return (
     <ul className="plan-topics">
       {topics.map((t) => (
@@ -36,13 +39,17 @@ export default function PlanTopics({ topics, open, review }: Props) {
           </button>
         </li>
       ))}
-      {review && (
-        <li className="plan-review" style={{ '--c': 'var(--recurring)' } as CSSProperties}>
-          <button type="button" className="plan-topic" onClick={review.open}>
+      {extras.map((x) => (
+        <li
+          key={x.key}
+          className="plan-review"
+          style={{ '--c': x.tag === 'hard' ? 'var(--hard)' : 'var(--recurring)' } as CSSProperties}
+        >
+          <button type="button" className="plan-topic" onClick={x.open}>
             <span>
               <span className="plan-topic-name">
-                <span className="plan-review-tag">{STRINGS.planReviewTag}</span>
-                {review.topic.name}
+                <PlanTag tag={x.tag} />
+                {x.topic.name}
               </span>
             </span>
             <span className="plan-topic-go">
@@ -51,7 +58,7 @@ export default function PlanTopics({ topics, open, review }: Props) {
             </span>
           </button>
         </li>
-      )}
+      ))}
     </ul>
   );
 }

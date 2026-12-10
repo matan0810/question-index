@@ -4,6 +4,10 @@ import { examsNewestFirst } from './examTime';
 import { questionKeysByTopic } from './insights';
 import { laddersOf, topicQuestions, type Candidate, type Rung } from './ladder';
 import { examOfKey } from './reserved';
+import { addDays, daysBetween, isDay, type Day } from './days';
+import { parseHard, type HardRecords } from './planHard';
+
+export { addDays, dayOf, daysBetween, isDay, weekday, type Day } from './days';
 
 /**
  * The study plan: the course's topics spread over the days left before the exam, the most
@@ -28,9 +32,6 @@ const MAX_NAME = 100;
 /** At most this many questions are added to one topic's ladder; none has nearly as many. */
 export const MAX_MORE = 100;
 
-/** A calendar day on the device's clock, as YYYY-MM-DD. */
-export type Day = string;
-
 /** What is saved on the device: the exam's day, the topics given and what the student did. */
 export interface SavedPlan {
   exam: Day;
@@ -49,49 +50,11 @@ export interface SavedPlan {
   more: Record<string, number>;
   /** Where the walk through today's questions stopped: a question's key, for this day only. */
   at: string;
+  /** The questions marked hard that the plan follows, to bring them back spaced out. */
+  hard: HardRecords;
+  /** The hard questions that came back on `day`. */
+  hardToday: string[];
 }
-
-const DAY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
-
-const dayNumber = (day: Day): number | null => {
-  const m = DAY_PATTERN.exec(day);
-  if (!m) return null;
-  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  const ms = Date.UTC(y, mo - 1, d);
-  const back = new Date(ms);
-  // Rejects days that do not exist, such as 2026-02-30.
-  if (back.getUTCFullYear() !== y || back.getUTCMonth() !== mo - 1 || back.getUTCDate() !== d)
-    return null;
-  return ms / 86_400_000;
-};
-
-export const isDay = (value: unknown): value is Day =>
-  typeof value === 'string' && dayNumber(value) !== null;
-
-/** The day a date falls on, on the device's clock. */
-export function dayOf(date: Date): Day {
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
-
-/** Days from `from` to `to`; negative when `to` is earlier, 0 for bad input. */
-export function daysBetween(from: Day, to: Day): number {
-  const a = dayNumber(from);
-  const b = dayNumber(to);
-  return a === null || b === null ? 0 : b - a;
-}
-
-/** The day `n` days after `day`. */
-export function addDays(day: Day, n: number): Day {
-  const base = dayNumber(day) ?? 0;
-  const d = new Date((base + n) * 86_400_000);
-  const pad = (v: number) => String(v).padStart(2, '0');
-  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
-}
-
-/** The weekday of a day, 0 for Sunday. */
-export const weekday = (day: Day): number =>
-  new Date((dayNumber(day) ?? 0) * 86_400_000).getUTCDay();
 
 /** Whether `exam` is a date the plan can be built for, seen from `today`. */
 export function examDayValid(exam: Day, today: Day): boolean {
@@ -134,6 +97,8 @@ export function parsePlan(value: unknown): SavedPlan | undefined {
     reviewed: topicList(Reflect.get(value, 'reviewed'), MAX_LIST),
     more: moreCounts(Reflect.get(value, 'more')),
     at: isName(at) ? at : '',
+    hard: parseHard(Reflect.get(value, 'hard')),
+    hardToday: topicList(Reflect.get(value, 'hardToday'), MAX_LIST),
   };
 }
 
@@ -154,15 +119,16 @@ export function reviewedBefore(saved: SavedPlan, today: Day): string[] {
  * the student finished; a new exam, after the last one passed, starts over.
  */
 export function planFor(exam: Day, previous: SavedPlan | null, today: Day): SavedPlan {
-  const fresh = { exam, day: '', today: [], review: '', at: '' };
+  const fresh = { exam, day: '', today: [], review: '', at: '', hardToday: [] };
   if (previous === null || daysBetween(today, previous.exam) < 1)
-    return { ...fresh, given: [], finished: [], reviewed: [], more: {} };
+    return { ...fresh, given: [], finished: [], reviewed: [], more: {}, hard: {} };
   return {
     ...fresh,
     given: givenBefore(previous, today),
     finished: previous.finished,
     reviewed: reviewedBefore(previous, today),
     more: previous.more,
+    hard: previous.hard,
   };
 }
 

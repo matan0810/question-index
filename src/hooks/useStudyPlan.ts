@@ -3,7 +3,9 @@ import type { CourseData, Exam } from '../courses/types';
 import { topicChapters } from '../utils/insights';
 import { withMore, type Rung } from '../utils/ladder';
 import { pickReview } from '../utils/planReview';
-import { walkSteps, type WalkStep } from '../utils/planWalk';
+import { walkSteps, type WalkStep, type WalkTag } from '../utils/planWalk';
+import { hardDue, hardRecords } from '../utils/planHard';
+import { addDays } from '../utils/days';
 import type { Found } from '../utils/questionSearch';
 import { topicPriority } from '../utils/priority';
 import {
@@ -51,6 +53,8 @@ export interface StudyPlanState {
   addTopic: (topic: string) => void;
   /** The day's review question and its topic, from the middle of the plan on. */
   review: { topic: string; key: string } | null;
+  /** The questions marked hard that come back today, each with its topic. */
+  hardToday: readonly { topic: string; key: string }[];
   /** One question the plan may give for a topic, or null for one it may not. */
   reviewQuestion: (topic: string, key: string) => Found | null;
   /** A plan is running, so a topic can be marked finished. */
@@ -81,6 +85,8 @@ export function useStudyPlan(
   course: CourseData,
   isDone: (key: string) => boolean,
   reserved: ReadonlySet<string>,
+  /** The questions marked hard, which come back spaced out. */
+  hardKeys: readonly string[],
 ) {
   const { EXAMS, CHAPTERS, TOPIC_HE, TRAPS, isExcluded } = course;
   const id = course.COURSE.number;
@@ -121,6 +127,28 @@ export function useStudyPlan(
     [saved, today, data],
   );
 
+  // The topic a question comes back under: its own when the plan has it, else the first.
+  const topicOf = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const [topic, questions] of data.questions)
+      for (const q of questions)
+        if (!map.has(q.key) || q.question.topic === topic) map.set(q.key, topic);
+    return map;
+  }, [data]);
+
+  // The hard questions followed, and those that come back today, kept through the day.
+  const hard = useMemo(() => {
+    if (!saved || plan?.kind !== 'study') return null;
+    const records = hardRecords(saved.hard, hardKeys, saved.hardToday, saved.day, today);
+    const marked = new Set(hardKeys);
+    const lastDay = plan.reviewFrom ? addDays(plan.reviewFrom, -1) : addDays(saved.exam, -1);
+    const todays =
+      saved.day === today
+        ? saved.hardToday.filter((k) => marked.has(k))
+        : hardDue(records, today, lastDay, (k) => topicOf.has(k));
+    return { records, today: todays };
+  }, [saved, plan, hardKeys, today, topicOf]);
+
   // The day's review question: kept through the day once given, else picked afresh.
   const review = useMemo(() => {
     if (!saved || plan?.kind !== 'study' || !plan.mix) return null;
@@ -143,8 +171,15 @@ export function useStudyPlan(
   const reviewKey = review?.key ?? '';
   if (
     saved &&
+    hard &&
     plan?.kind === 'study' &&
-    !(saved.day === today && saved.today.join() === plan.today.join() && saved.review === reviewKey)
+    !(
+      saved.day === today &&
+      saved.today.join() === plan.today.join() &&
+      saved.review === reviewKey &&
+      saved.hardToday.join() === hard.today.join() &&
+      JSON.stringify(saved.hard) === JSON.stringify(hard.records)
+    )
   )
     setSaved({
       ...saved,
@@ -154,6 +189,8 @@ export function useStudyPlan(
       review: reviewKey,
       reviewed: reviewedBefore(saved, today),
       at: saved.day === today ? saved.at : '',
+      hard: hard.records,
+      hardToday: hard.today,
     });
   useEffect(() => save(id, saved), [id, saved]);
 
@@ -168,11 +205,25 @@ export function useStudyPlan(
     [TOPIC_HE, CHAPTERS, data, saved],
   );
 
+  const hardToday = useMemo(
+    () =>
+      (hard?.today ?? []).flatMap((key) => {
+        const topic = topicOf.get(key);
+        return topic ? [{ topic, key }] : [];
+      }),
+    [hard, topicOf],
+  );
   const walk = useMemo(() => {
     if (plan?.kind !== 'study') return [];
-    const found = review && reviewQuestion(review.topic, review.key);
-    return walkSteps(plan.today, ladder, review && found ? { topic: review.topic, found } : null);
-  }, [plan, ladder, review, reviewQuestion]);
+    const extras = [
+      ...(review ? [{ ...review, tag: 'review' as WalkTag }] : []),
+      ...hardToday.map((h) => ({ ...h, tag: 'hard' as WalkTag })),
+    ].flatMap(({ topic, key, tag }) => {
+      const found = reviewQuestion(topic, key);
+      return found ? [{ topic, found, tag }] : [];
+    });
+    return walkSteps(plan.today, ladder, extras);
+  }, [plan, ladder, review, hardToday, reviewQuestion]);
   const setWalkAt = useCallback(
     (key: string) => setSaved((s) => s && walkAt(s, key, dayOf(new Date()))),
     [],
@@ -215,6 +266,7 @@ export function useStudyPlan(
     upcoming,
     addTopic: bringTopic,
     review,
+    hardToday,
     reviewQuestion,
     canFinish: plan !== null && plan.kind !== 'over',
     toggleFinished: toggle,
