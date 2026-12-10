@@ -20,6 +20,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - "סיימתי את הנושא" under a topic's questions in the study plan: only you decide a topic is
   finished, and the plan shows it checked. From the middle of the plan, each day also brings
   one review question from a topic you finished.
+- More when you want it in the study plan: "עוד שאלה בנושא" under a topic's questions adds its
+  next question, and is remembered; "עוד נושא להיום" and "בחירת נושא" add a topic to today.
 
 ### Changed
 

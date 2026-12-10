@@ -4,7 +4,7 @@ import type { Exam, Trap } from '../../courses/types';
 import { exam, question } from '../../test/fixtures';
 import { questionKeysByTopic } from '../insights';
 import { questionKey } from '../keys';
-import { courseLadders, LADDER_SIZE, type Rung } from '../ladder';
+import { courseLadders, LADDER_SIZE, topicQuestions, withMore, type Rung } from '../ladder';
 import { topicPriority } from '../priority';
 import { examOfKey, reservedCodes } from '../reserved';
 import { practiceTopics } from '../studyPlan';
@@ -91,6 +91,21 @@ describe('courseLadders', () => {
     ];
     const ladder = courseLadders(twins, [], new Map([['t', ['a__1', 'b__1']]])).get('t');
     expect(ladder?.map((r) => r.key)).toEqual(['b__1', 'a__1']);
+  });
+});
+
+describe('withMore', () => {
+  it('adds the next questions in ladder order that are not on the ladder, as many as there are', () => {
+    const { keys } = practiceTopics(['sum'], questionKeysByTopic(EXAMS), new Set());
+    const all = topicQuestions(EXAMS, keys).get('sum') ?? [];
+    const ladder = ladderFor('sum');
+    const one = withMore(ladder, all, 1);
+    expect(one).toHaveLength(ladder.length + 1);
+    expect(one.slice(0, ladder.length)).toEqual(ladder);
+    expect(new Set(one.map((r) => r.key)).size).toBe(one.length);
+    expect(one.at(-1)?.role).toBe('more');
+    expect(withMore(ladder, all, 99)).toHaveLength(all.length);
+    expect(withMore(ladder, all, 0)).toEqual(ladder);
   });
 });
 

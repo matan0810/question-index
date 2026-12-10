@@ -8,6 +8,8 @@ import QuestionRow from './QuestionRow';
 interface Props extends QuestionLinks {
   topic: string;
   rungs: readonly Found[];
+  /** One more question of the topic, while it has more to give. */
+  more: (() => void) | null;
   /** The student's mark that the topic is finished, while a study plan runs. */
   finished: { on: boolean; toggle: () => void } | null;
   chapterColor: (chapter: string) => string;
@@ -20,7 +22,7 @@ interface Props extends QuestionLinks {
 // A topic's ladder, opened by the study plan: the topic's name and its few questions in order,
 // then the student's own mark that the topic is finished. No search and no filters.
 export default function LadderView(props: Props) {
-  const { topic, rungs, finished, chapterColor, showAll, ...rest } = props;
+  const { topic, rungs, more, finished, chapterColor, showAll, ...rest } = props;
   const { goToExam, study, ...links } = rest;
   return (
     <section className="questions-main">
@@ -44,6 +46,14 @@ export default function LadderView(props: Props) {
           />
         ))}
       </ol>
+      {more && (
+        <div className="ladder-more">
+          <button type="button" className="text-button" onClick={more}>
+            <Icon name="plus" size={15} />
+            {STRINGS.ladderMore}
+          </button>
+        </div>
+      )}
       {finished && (
         <div className="ladder-finish">
           <button

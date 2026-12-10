@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { CourseData, Exam } from '../courses/types';
 import { topicChapters } from '../utils/insights';
-import type { Rung } from '../utils/ladder';
+import { withMore, type Rung } from '../utils/ladder';
 import { pickReview } from '../utils/planReview';
 import type { Found } from '../utils/questionSearch';
 import { topicPriority } from '../utils/priority';
 import {
+  addQuestion,
+  addTopic,
   buildPlan,
   dayOf,
   examForReview,
@@ -38,8 +40,13 @@ export interface StudyPlanState {
   exam: Day | null;
   today: Day;
   topic: (key: string) => PlanTopic;
-  /** The questions a topic gives, in order; none for a topic outside the plan. */
+  /** The questions a topic gives, in order, with those the student added; none outside the plan. */
   ladder: (key: string) => readonly Rung[];
+  /** One more question on a topic's ladder, while it has more to give; null when it has not. */
+  moreQuestion: (topic: string) => (() => void) | null;
+  /** The topics of the days after today, which the student may bring into today. */
+  upcoming: readonly string[];
+  addTopic: (topic: string) => void;
   /** The day's review question and its topic, from the middle of the plan on. */
   review: { topic: string; key: string } | null;
   /** One question the plan may give for a topic, or null for one it may not. */
@@ -90,7 +97,12 @@ export function useStudyPlan(
     };
   }, [EXAMS, TRAPS, isExcluded, reserved]);
 
-  const ladder = useCallback((key: string) => data.ladders.get(key) ?? [], [data]);
+  const more = saved?.more;
+  const ladder = useCallback(
+    (key: string) =>
+      withMore(data.ladders.get(key) ?? [], data.questions.get(key) ?? [], more?.[key] ?? 0),
+    [data, more],
+  );
   const reviewQuestion = useCallback(
     (topic: string, key: string): Found | null =>
       data.questions.get(topic)?.find((q) => q.key === key) ?? null,
@@ -114,10 +126,10 @@ export function useStudyPlan(
       saved.finished,
       reviewedBefore(saved, today),
       data.questions,
-      data.ladders,
+      new Map(saved.finished.map((t) => [t, ladder(t)])),
     );
     return picked && { topic: picked.topic, key: picked.found.key };
-  }, [saved, plan, today, data, reviewQuestion]);
+  }, [saved, plan, today, data, reviewQuestion, ladder]);
 
   // Today's topics and review question are kept for the rest of the day; on a new day they
   // count as given. Set while rendering, as React advises for state that follows other state.
@@ -156,6 +168,23 @@ export function useStudyPlan(
     setSaved((previous) => planFor(day, previous, now));
   }, []);
   const clearPlan = useCallback(() => setSaved(null), []);
+  const moreQuestion = useCallback(
+    (topic: string) =>
+      plan &&
+      plan.kind !== 'over' &&
+      ladder(topic).length < (data.questions.get(topic)?.length ?? 0)
+        ? () => setSaved((s) => s && addQuestion(s, topic))
+        : null,
+    [plan, ladder, data],
+  );
+  const upcoming = useMemo(
+    () => (plan?.kind === 'study' ? plan.next.flatMap((d) => d.topics) : []),
+    [plan],
+  );
+  const bringTopic = useCallback(
+    (topic: string) => setSaved((s) => s && addTopic(s, topic, dayOf(new Date()))),
+    [],
+  );
   const toggle = useCallback((topic: string) => setSaved((s) => s && toggleFinished(s, topic)), []);
 
   return {
@@ -164,6 +193,9 @@ export function useStudyPlan(
     today,
     topic,
     ladder,
+    moreQuestion,
+    upcoming,
+    addTopic: bringTopic,
     review,
     reviewQuestion,
     canFinish: plan !== null && plan.kind !== 'over',

@@ -400,6 +400,19 @@
   color: var(--course);
 }
 
+/* One more question of the topic, quietly, for a student who wants it. */
+.ladder-more {
+  display: flex;
+  justify-content: center;
+  margin-block-start: 14px;
+}
+.ladder-more .text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--course);
+}
 /* The student's own mark that the topic is finished; pressed, it steps back. */
 .ladder-finish {
   display: flex;

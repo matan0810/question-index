@@ -25,6 +25,8 @@ export const MAX_DAYS_AHEAD = 365;
 export const MAX_LIST = 300;
 /** A topic name or a question key is never longer than this. */
 const MAX_NAME = 100;
+/** At most this many questions are added to one topic's ladder; none has nearly as many. */
+export const MAX_MORE = 100;
 
 /** A calendar day on the device's clock, as YYYY-MM-DD. */
 export type Day = string;
@@ -43,6 +45,8 @@ export interface SavedPlan {
   review: string;
   /** The review questions of earlier days, which are not given again. */
   reviewed: string[];
+  /** Questions the student added to a topic's ladder, by topic. */
+  more: Record<string, number>;
 }
 
 const DAY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -99,6 +103,17 @@ const isName = (value: unknown): value is string =>
 const topicList = (value: unknown, cap: number): string[] =>
   Array.isArray(value) ? [...new Set(value.filter(isName))].slice(0, cap) : [];
 
+const moreCounts = (value: unknown): Record<string, number> => {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return {};
+  const counts = Object.entries(value)
+    .filter(
+      (e): e is [string, number] =>
+        isName(e[0]) && Number.isInteger(e[1]) && e[1] >= 1 && e[1] <= MAX_MORE,
+    )
+    .slice(0, MAX_LIST);
+  return Object.fromEntries(counts);
+};
+
 /** Reads a saved plan back; anything else means no plan. A plan saved before `given` has none. */
 export function parsePlan(value: unknown): SavedPlan | undefined {
   if (typeof value !== 'object' || value === null) return undefined;
@@ -114,6 +129,7 @@ export function parsePlan(value: unknown): SavedPlan | undefined {
     finished: topicList(Reflect.get(value, 'finished'), MAX_LIST),
     review: isName(review) ? review : '',
     reviewed: topicList(Reflect.get(value, 'reviewed'), MAX_LIST),
+    more: moreCounts(Reflect.get(value, 'more')),
   };
 }
 
@@ -136,13 +152,29 @@ export function reviewedBefore(saved: SavedPlan, today: Day): string[] {
 export function planFor(exam: Day, previous: SavedPlan | null, today: Day): SavedPlan {
   const fresh = { exam, day: '', today: [], review: '' };
   if (previous === null || daysBetween(today, previous.exam) < 1)
-    return { ...fresh, given: [], finished: [], reviewed: [] };
+    return { ...fresh, given: [], finished: [], reviewed: [], more: {} };
   return {
     ...fresh,
     given: givenBefore(previous, today),
     finished: previous.finished,
     reviewed: reviewedBefore(previous, today),
+    more: previous.more,
   };
+}
+
+/** One more question on a topic's ladder, kept for the rest of the plan. */
+export function addQuestion(saved: SavedPlan, topic: string): SavedPlan {
+  const count = Math.min(MAX_MORE, (saved.more[topic] ?? 0) + 1);
+  return { ...saved, more: { ...saved.more, [topic]: count } };
+}
+
+/**
+ * One more topic for today, as the student asks: it joins today's topics and leaves the days
+ * after, which get lighter. Only once today's topics were saved for today.
+ */
+export function addTopic(saved: SavedPlan, topic: string, today: Day): SavedPlan {
+  if (saved.day !== today || saved.today.includes(topic)) return saved;
+  return { ...saved, today: [...saved.today, topic].slice(0, MAX_LIST) };
 }
 
 /** Marks a topic finished, or not any more. Only the student decides. */

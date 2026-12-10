@@ -121,6 +121,24 @@ export function laddersOf(
   return ladders;
 }
 
+/**
+ * A ladder with `count` more questions, as the student asked: the next ones in ladder order
+ * that are not on it yet.
+ */
+export function withMore(
+  ladder: readonly Rung[],
+  questions: readonly Candidate[],
+  count: number,
+): Rung[] {
+  if (count < 1) return [...ladder];
+  const on = new Set(ladder.map((r) => r.key));
+  const more = questions
+    .filter((q) => !on.has(q.key))
+    .slice(0, count)
+    .map((q): Rung => ({ exam: q.exam, question: q.question, key: q.key, role: 'more' }));
+  return [...ladder, ...more];
+}
+
 /** Every topic's ladder, from the questions the plan may give for it. */
 export function courseLadders(
   exams: readonly Exam[],

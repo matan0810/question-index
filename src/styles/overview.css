@@ -457,6 +457,30 @@ button.plan-topic:hover {
   font-size: 12px;
   font-weight: 700;
 }
+.plan-more {
+  margin-block-start: 10px;
+}
+.plan-more-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.plan-more-actions .text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 0;
+  font-weight: 700;
+  color: var(--course);
+}
+.plan-more-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
 .plan-days {
   margin-block-start: 12px;
   padding-block-start: 12px;

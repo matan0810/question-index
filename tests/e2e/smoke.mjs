@@ -500,6 +500,13 @@ async function main() {
   await steps.first().getByRole('button', { name: 'סימון השאלה' }).click();
   await page.getByRole('menuitemcheckbox', { name: 'פתרתי' }).click();
   await page.locator('.question-row.is-done').first().waitFor();
+  // More, as the student asks: one more question of the topic, kept on its ladder.
+  await page.getByRole('button', { name: 'עוד שאלה בנושא' }).click();
+  await page.waitForFunction(
+    (n) => document.querySelectorAll('.question-row').length === n,
+    stepCount + 1,
+    { timeout: 3000 },
+  );
   // Only the student says a topic is finished, on its ladder; a second tap takes it back.
   const finish = page.getByRole('button', { name: 'סיימתי את הנושא' });
   await finish.click();
@@ -520,6 +527,17 @@ async function main() {
     .locator('button.plan-topic.is-finished')
     .getByText(topicName, { exact: true })
     .waitFor();
+  // More topics today: the next one in a tap, or one picked from those to come.
+  const todayCount = await plan.locator('button.plan-topic').count();
+  await plan.getByRole('button', { name: 'עוד נושא להיום' }).click();
+  await plan.locator('button.plan-topic').nth(todayCount).waitFor();
+  await plan.getByRole('button', { name: 'בחירת נושא' }).click();
+  await plan.locator('.plan-more-list .topic-link').last().click();
+  await plan
+    .locator('button.plan-topic')
+    .nth(todayCount + 1)
+    .waitFor();
+  assert.equal(await plan.locator('.plan-more-list').count(), 0, 'the list closes once picked');
   await page.getByRole('button', { name: 'הגדרות' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'איפוס ההתקדמות' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'איפוס', exact: true }).click();
@@ -529,7 +547,7 @@ async function main() {
   await page.goto(`${url}#/course/discrete`);
   await plan.getByRole('button', { name: 'בניית התוכנית' }).waitFor();
   step(
-    'plan: a date builds it, it survives a reload, a topic opens its ladder and stays when marked finished, the settings delete it',
+    'plan: a date builds it, it survives a reload, a topic opens its ladder, takes more questions and stays when marked finished, more topics join today, the settings delete it',
   );
 
   // From the middle of the plan, a finished topic brings one review question a day. An exam in

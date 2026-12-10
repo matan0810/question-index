@@ -4,6 +4,7 @@ import type { StudyPlanState } from '../../../hooks/useStudyPlan';
 import { STRINGS, planWhen } from '../../../strings';
 import PlanDateForm from './PlanDateForm';
 import PlanDays from './PlanDays';
+import PlanMore from './PlanMore';
 import PlanReserved from './PlanReserved';
 import PlanReview from './PlanReview';
 import PlanTopics from './PlanTopics';
@@ -96,6 +97,7 @@ export default function PlanCard(props: PlanCardProps) {
           }
         }
       />
+      <PlanMore upcoming={state.upcoming.map(state.topic)} add={state.addTopic} />
       <PlanDays
         days={plan.next}
         reviewFrom={plan.reviewFrom}

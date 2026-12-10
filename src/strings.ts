@@ -109,6 +109,9 @@ export const STRINGS = {
   planGoQuestion: 'לשאלה',
   planReviewTag: 'חזרה',
   planFinish: 'סיימתי את הנושא',
+  planMoreTopic: 'עוד נושא להיום',
+  planPickTopic: 'בחירת נושא',
+  ladderMore: 'עוד שאלה בנושא',
   planChange: 'שינוי',
 
   // Exams kept for a simulation.

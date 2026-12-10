@@ -27,7 +27,7 @@ interface Props extends QuestionData {
   /** A topic's ladder and the day's review question, from the study plan. */
   plan: Pick<
     StudyPlanState,
-    'ladder' | 'reviewQuestion' | 'canFinish' | 'topic' | 'toggleFinished'
+    'ladder' | 'moreQuestion' | 'reviewQuestion' | 'canFinish' | 'topic' | 'toggleFinished'
   >;
 }
 
@@ -68,6 +68,7 @@ export default function QuestionsTab({ filters, study, marked, plan, ...props }:
         <LadderView
           topic={topic}
           rungs={rungs}
+          more={review ? null : plan.moreQuestion(topic)}
           finished={
             plan.canFinish && !review
               ? { on: plan.topic(topic).finished, toggle: () => plan.toggleFinished(topic) }

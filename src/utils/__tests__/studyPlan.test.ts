@@ -6,6 +6,8 @@ import { examsNewestFirst } from '../examTime';
 import { reservedCodes } from '../reserved';
 import {
   addDays,
+  addQuestion,
+  addTopic,
   buildPlan,
   dayOf,
   daysBetween,
@@ -28,7 +30,7 @@ import {
 
 const TODAY = '2026-12-06';
 const TOPICS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'];
-const NOTHING_DONE = { given: [], finished: [], review: '', reviewed: [] };
+const NOTHING_DONE = { given: [], finished: [], review: '', reviewed: [], more: {} };
 const fresh = (exam: string): SavedPlan => ({ exam, day: '', today: [], ...NOTHING_DONE });
 /** A plan last opened on `day`, with today's topics and the topics given before it. */
 const savedOn = (day: string, today: string[], given: string[] = []): SavedPlan => ({
@@ -79,6 +81,7 @@ describe('parsePlan', () => {
         finished: ['a', '', 'x'.repeat(101)],
         review: 'e__1',
         reviewed: ['e__0'],
+        more: { a: 2, b: 0, c: 1.5, d: 'x', e: 101 },
       }),
     ).toEqual({
       exam: '2026-12-18',
@@ -88,6 +91,7 @@ describe('parsePlan', () => {
       finished: ['a'],
       review: 'e__1',
       reviewed: ['e__0'],
+      more: { a: 2 },
     });
     expect(parsePlan({ exam: '2026-12-18', day: 'x', today: 'a', given: 'c', review: 3 })).toEqual(
       fresh('2026-12-18'),
@@ -130,6 +134,7 @@ describe('givenBefore, reviewedBefore and planFor', () => {
     finished: ['a'],
     review: 'e__2',
     reviewed: ['e__1'],
+    more: { a: 1 },
   };
 
   it("adds the last day's topics and review question on a new day, nothing the same day", () => {
@@ -149,6 +154,7 @@ describe('givenBefore, reviewedBefore and planFor', () => {
       finished: ['a'],
       review: '',
       reviewed: ['e__1', 'e__2'],
+      more: { a: 1 },
     });
   });
 
@@ -156,6 +162,29 @@ describe('givenBefore, reviewedBefore and planFor', () => {
     const over = { ...saved, exam: '2026-12-01' };
     expect(planFor('2027-02-01', over, TODAY)).toEqual(fresh('2027-02-01'));
     expect(planFor('2027-02-01', null, TODAY)).toEqual(fresh('2027-02-01'));
+  });
+});
+
+describe('more, as the student asks', () => {
+  it('adds questions to a topic, one at a time, kept in the plan', () => {
+    const once = addQuestion(fresh('2026-12-18'), 'a');
+    expect(addQuestion(once, 'a').more).toEqual({ a: 2 });
+  });
+
+  it("brings a topic of a later day into today's, and the later days get lighter", () => {
+    const saved = savedOn(TODAY, ['a']);
+    const more = addTopic(saved, 'e', TODAY);
+    const plan = study(buildPlan({ saved: more, today: TODAY, topics: TOPICS }));
+    expect(plan.today).toEqual(['a', 'e']);
+    expect(plan.next.flatMap((d) => d.topics)).not.toContain('e');
+    expect(plan.next.flatMap((d) => d.topics)).toHaveLength(TOPICS.length - 2);
+  });
+
+  it("adds nothing before today's topics were saved, or a topic already today's", () => {
+    const saved = savedOn('2026-12-05', ['a']);
+    expect(addTopic(saved, 'e', TODAY)).toBe(saved);
+    const todays = savedOn(TODAY, ['a']);
+    expect(addTopic(todays, 'a', TODAY)).toBe(todays);
   });
 });
 

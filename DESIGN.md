@@ -300,6 +300,13 @@ looks around.
   new day joins those given. In the card it is one more row of today's list, tagged "חזרה",
   opening the question alone (`…&ladder=<topic>&review=<key>`): the topic's name, the link to
   all its questions, the question, and no "finished" button.
+- **More, when the student wants it** (the owner's choice: as much freedom as the student
+  asks for). Under a topic's questions a quiet link, "עוד שאלה בנושא", adds the topic's next
+  question in ladder order that is not on its ladder yet; the count is saved per topic and
+  kept while the exam stays the same, so the added questions stay. Under today's topics,
+  "עוד נושא להיום" adds the next topic of the plan to today, and "בחירת נושא" opens the list of
+  the plan's later topics to pick one. An added topic counts as given today, like the others.
+  Both are links, not buttons, so the day still reads as the plan's.
 - **Reserved exams** are left out: no ladder holds their questions, and a topic left with no
   question to give drops out of the plan. The order of topics still counts every exam, since
   it is a statistic.
