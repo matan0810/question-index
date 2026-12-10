@@ -2,20 +2,17 @@ import { useState } from 'react';
 import type { StudyMarks } from '../../components/question/StudyMenu';
 import { useFamilies } from '../../context/families';
 import { PHONE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
-import { usePagination } from '../../hooks/usePagination';
 import { useQuestionSearch, type QuestionData } from '../../hooks/useQuestionSearch';
 import type { SearchFilterState } from '../../hooks/useSearchFilters';
-import { STRINGS, fromExams, questionCount, showMore, showQuestions } from '../../strings';
+import { showQuestions } from '../../strings';
 import type { StudyPlanState } from '../../hooks/useStudyPlan';
 import FacetPanel from './FacetPanel';
 import FamilyBanner from './FamilyBanner';
 import FilterSheet from './FilterSheet';
 import LadderView from './LadderView';
-import QuestionRow from './QuestionRow';
+import QuestionResults from './QuestionResults';
 import SearchBar from './SearchBar';
 import TodayWalk from './TodayWalk';
-
-const PAGE = 50;
 
 interface Props extends QuestionData {
   filters: SearchFilterState;
@@ -53,10 +50,6 @@ export default function QuestionsTab({ filters, study, marked, plan, ...props }:
   const family = filters.family ? summary(filters.family) : undefined;
   const search = useQuestionSearch(filters, props, study, family);
   const { results } = search;
-  const page = usePagination(results.length, {
-    pageSize: PAGE,
-    resetKey: JSON.stringify([filters.query, filters.facets, filters.progress, filters.family]),
-  });
 
   const panel = <FacetPanel search={search} filters={filters} showMarks={marked} />;
   const chapterColor = (key: string) =>
@@ -132,35 +125,20 @@ export default function QuestionsTab({ filters, study, marked, plan, ...props }:
       )}
       <section className="questions-main">
         {family && <FamilyBanner family={family} onClear={() => filters.setFamily('')} />}
-        <h2 className="questions-count" aria-live="polite">
-          {questionCount(results.length)}{' '}
-          <small>
-            {fromExams(search.examCount)}
-            {search.reservedLeftOut && ` · ${STRINGS.reservedLeftOut}`}
-          </small>
-        </h2>
-        {results.length ? (
-          <ol className="questions-list">
-            {results.slice(0, page.visible).map((found) => (
-              <QuestionRow
-                key={found.key}
-                found={found}
-                color={chapterColor(found.question.chapter)}
-                goToExam={props.goToExam}
-                study={study}
-                reserved={props.reserved.has(found.exam.code)}
-                {...links}
-              />
-            ))}
-          </ol>
-        ) : (
-          <p className="empty-state">{STRINGS.questionsNone}</p>
-        )}
-        {page.hasMore && (
-          <button type="button" className="recurring-more" onClick={page.showMore}>
-            {showMore(Math.min(PAGE, page.remaining))}
-          </button>
-        )}
+        <QuestionResults
+          search={search}
+          resetKey={JSON.stringify([
+            filters.query,
+            filters.facets,
+            filters.progress,
+            filters.family,
+          ])}
+          chapterColor={chapterColor}
+          goToExam={props.goToExam}
+          study={study}
+          reserved={props.reserved}
+          {...links}
+        />
       </section>
     </div>
   );

@@ -105,3 +105,5 @@ export function useGlobalFilters(
     years,
   };
 }
+
+export type GlobalFilters = ReturnType<typeof useGlobalFilters>;

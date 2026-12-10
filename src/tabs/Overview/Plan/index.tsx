@@ -2,7 +2,6 @@ import { useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { StudyPlanState } from '../../../hooks/useStudyPlan';
 import { STRINGS, planWhen } from '../../../strings';
-import PlanDateForm from './PlanDateForm';
 import PlanDays from './PlanDays';
 import PlanMore from './PlanMore';
 import PlanReserved from './PlanReserved';
@@ -11,7 +10,7 @@ import PlanStart from './PlanStart';
 import { walkResume } from '../../../utils/planWalk';
 import PlanTopics from './PlanTopics';
 import TopicMenu from './TopicMenu';
-import PlanTuning, { type TuningState } from './PlanTuning';
+import PlanSetup from './PlanSetup';
 import { PLAN_ID } from '../../../components/layout/ids';
 
 export interface PlanCardProps {
@@ -37,8 +36,6 @@ export interface PlanCardProps {
 export default function PlanCard(props: PlanCardProps) {
   const { state, hard, reserved, openTopic, openReview, openWalk, openHard } = props;
   const [editing, setEditing] = useState(false);
-  // The settings as the form holds them, from the plan's own when it opens.
-  const [tuning, setTuning] = useState<TuningState | null>(null);
   const { plan, exam, today } = state;
   const card = (title: string, aside: ReactNode, body: ReactNode) => (
     <section className="plan" id={PLAN_ID} aria-label={title}>
@@ -54,49 +51,12 @@ export default function PlanCard(props: PlanCardProps) {
     </section>
   );
 
-  if (!plan || !exam || plan.kind === 'over' || editing) {
-    const held = tuning ?? { tuning: state.tuning, known: state.dropped };
-    const submit = (day: string) => {
-      state.setExam(day, held.tuning, held.known);
-      setEditing(false);
-      setTuning(null);
-    };
+  if (!plan || !exam || plan.kind === 'over' || editing)
     return card(
       STRINGS.planTitle,
       null,
-      <>
-        <p className="plan-text">
-          {plan?.kind === 'over' && !editing ? STRINGS.planOver : STRINGS.planAsk}
-        </p>
-        <PlanDateForm
-          today={today}
-          initial={editing ? exam : null}
-          submitLabel={editing ? STRINGS.planSave : STRINGS.planBuild}
-          submit={submit}
-          cancel={
-            editing
-              ? () => {
-                  setEditing(false);
-                  setTuning(null);
-                }
-              : undefined
-          }
-        >
-          {(day) => (
-            <PlanTuning
-              {...held}
-              change={setTuning}
-              today={today}
-              exam={day}
-              groups={state.groups}
-              name={(t) => state.topic(t).name}
-              passCost={state.passCost}
-            />
-          )}
-        </PlanDateForm>
-      </>,
+      <PlanSetup state={state} editing={editing} close={() => setEditing(false)} />,
     );
-  }
 
   const when = (
     <span className="plan-when">

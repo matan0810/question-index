@@ -1,0 +1,82 @@
+import type { StudyMarks } from '../../components/question/StudyMenu';
+import Icon from '../../components/ui/Icon';
+import SortSelect from '../../components/ui/SortSelect';
+import type { Exam } from '../../courses/types';
+import { STRINGS, examCountLine } from '../../strings';
+import { examProgress, type ExamGroup } from '../../utils/examPaper';
+import ExamFilters, { type ExamFilterState } from './ExamFilters';
+import ExamList from './ExamList';
+
+interface Props extends ExamFilterState {
+  queryFilter: string;
+  setQueryFilter: (v: string) => void;
+  listed: readonly Exam[];
+  groups: readonly ExamGroup[];
+  byYear: boolean;
+  years: readonly number[];
+  lecturers: readonly string[];
+  open: Exam | null;
+  onOpen: (code: string) => void;
+  phone: boolean;
+  reserved: ReadonlySet<string>;
+  hidden: ReadonlySet<string> | null;
+  study: StudyMarks | null;
+  simRunning: boolean;
+  openSim: () => void;
+}
+
+// The side of the exams tab: a simulation to start, the search, the filters and the list.
+export default function ExamsAside(props: Props) {
+  const { listed, study } = props;
+  const active = [
+    props.yearFilter,
+    props.moedFilter,
+    props.semesterFilter,
+    props.lecturerFilter,
+  ].filter(Boolean).length;
+  return (
+    <nav className="exams-aside" aria-label={STRINGS.examsListLabel}>
+      <button type="button" className="pill-button exams-sim-open" onClick={props.openSim}>
+        <Icon name="play" size={15} />
+        {props.simRunning ? STRINGS.simContinue : STRINGS.simOpen}
+      </button>
+      <label className="exams-search">
+        <Icon name="search" size={16} />
+        <input
+          type="search"
+          value={props.queryFilter}
+          onChange={(e) => props.setQueryFilter(e.target.value)}
+          placeholder={STRINGS.examsSearch}
+          aria-label={STRINGS.examsSearch}
+        />
+      </label>
+      <ExamFilters {...props} active={active} />
+      <div className="exams-order">
+        <span>
+          {examCountLine(listed.length)}
+          {props.hidden && ` · ${STRINGS.reservedLeftOut}`}
+        </span>
+        <SortSelect
+          by={props.sortBy}
+          dir={props.sortDir}
+          setSort={props.setSort}
+          newest={STRINGS.examsNewestFirst}
+          oldest={STRINGS.examsOldestFirst}
+        />
+      </div>
+      {listed.length ? (
+        <ExamList
+          groups={props.groups}
+          current={props.open?.code ?? null}
+          onOpen={props.onOpen}
+          progress={study && ((e) => examProgress(e, study.isDone, study.hasLabel))}
+          roomy={props.phone}
+          byYear={props.byYear}
+          reserved={props.reserved}
+        />
+      ) : (
+        <p className="empty-state">{STRINGS.noData}</p>
+      )}
+    </nav>
+  );
+}
