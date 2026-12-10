@@ -1,6 +1,8 @@
-import type { Exam } from '../courses/types';
+import type { Exam, Trap } from '../courses/types';
 import { questionKey } from './keys';
 import { examsNewestFirst } from './examTime';
+import { questionKeysByTopic } from './insights';
+import { courseLadders, type Rung } from './ladder';
 import { examOfKey } from './reserved';
 
 /**
@@ -9,8 +11,6 @@ import { examOfKey } from './reserved';
  * so a missed day is spread over the days left instead of piling up.
  */
 
-/** A topic counts as done after this many of its questions are solved (all, if it has fewer). */
-export const SOLVED_FOR_DONE = 3;
 /** The last days before the exam go to review: what was marked hard, and one full exam. */
 export const REVIEW_DAYS = 2;
 /** How far ahead an exam date may be. */
@@ -93,15 +93,18 @@ export function parsePlan(value: unknown): SavedPlan | undefined {
   };
 }
 
-/** How many of a topic's questions are solved, and how many make it done. */
+/** How many of a topic's ladder questions are solved, and how many make it done. */
 export interface TopicStanding {
   solved: number;
   needed: number;
 }
 
-export function topicStanding(keys: readonly string[], isDone: (key: string) => boolean) {
-  const needed = Math.min(SOLVED_FOR_DONE, keys.length);
-  return { solved: Math.min(needed, keys.filter(isDone).length), needed };
+/** A topic is done when every question of its ladder (`src/utils/ladder.ts`) is solved. */
+export function topicStanding(
+  ladder: readonly string[],
+  isDone: (key: string) => boolean,
+): TopicStanding {
+  return { solved: ladder.filter(isDone).length, needed: ladder.length };
 }
 
 export interface PlanDay {
@@ -189,6 +192,21 @@ export function practiceTopics(
     if (left.length) practice.set(topic, left);
   }
   return { topics: [...practice.keys()], keys: practice };
+}
+
+/**
+ * The plan's topics, in order, and the ladder each one gives (`src/utils/ladder.ts`), never
+ * from a reserved exam. A topic left with no question to give drops out.
+ */
+export function planLadders(
+  ranked: readonly string[],
+  exams: readonly Exam[],
+  traps: readonly Trap[],
+  reserved: ReadonlySet<string>,
+): { topics: string[]; ladders: Map<string, Rung[]> } {
+  const { keys } = practiceTopics(ranked, questionKeysByTopic(exams), reserved);
+  const ladders = courseLadders(exams, traps, keys);
+  return { topics: ranked.filter((t) => ladders.has(t)), ladders };
 }
 
 /**

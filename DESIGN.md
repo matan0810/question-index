@@ -284,19 +284,18 @@ looks around.
   than a point behind on a course with 20 exams or more to predict. The same backtest shows
   why the plan covers the whole syllabus: the first 10 topics answer only about 42% of a
   Discrete exam. "Most asked" in Overview and Insights stays a plain count, being a statistic.
-- **Done:** a topic is done after 3 of its questions are solved, or all of them if it has
-  fewer.
-- **Reserved exams** are left out: their questions neither count towards a topic nor are
-  opened by it, and a topic whose every question is reserved drops out of the plan. The order
-  of topics still counts every exam, since it is a statistic. A topic opens its questions with
-  the reserved ones hidden.
+- **Done:** a topic is done when every question of its ladder is solved (see Topic ladder);
+  questions of the topic solved outside it do not count.
+- **Reserved exams** are left out: no ladder holds their questions, and a topic left with no
+  question to give drops out of the plan. The order of topics still counts every exam, since
+  it is a statistic.
 - **Days:** the topics not done are split evenly over the days before the last 2, which are
   review: the questions marked hard and one full exam (a reserved one with nothing solved,
   else the newest with nothing solved; newest by the exam's date). When
   nothing was started, every day goes to topics. Recomputed from today on every visit, so a
   missed day is spread over the days left.
 - **Today:** its topics are kept for the rest of the day, done ones struck through, so solving
-  one does not pull in another. Each opens its questions not solved yet.
+  one does not pull in another. Each opens its ladder.
 - **The card:** the days left and the exam's day (changeable), today's topics with how far the
   student got and how often each is asked (its weighted share of the exams, so the number
   follows the order), the topics done of all, the next 2 days and the
@@ -304,6 +303,33 @@ looks around.
   it. The header shows the days left and up to 2 of today's topics, in
   place of where to start and what is next. The settings delete the plan.
 - After the exam day the card asks for the next exam.
+
+### Topic ladder
+
+What the study plan gives for a topic: up to 3 of its questions, solved in order
+(`src/utils/ladder.ts`), at the address `?tab=search&ladder=<topic>`. They come from all the
+course's exams, whatever the header's filters, never from a reserved exam, and never a question
+whose text is missing. Questions mainly about the topic (its `topic`) come before those that
+touch it in a part, the newest first (by the exam's date, then the later in the course's list).
+
+1. "השאלה הטיפוסית": the newest question of the topic's recurring family, when at least 2 of
+   the family's questions are mainly about the topic (of several, the one with the most such,
+   then the one with the most questions).
+2. "החדשה ביותר בנושא": the next question in that order. Not "from a recent exam": a quarter
+   of Linear Algebra 2's topics have no question from the last 3 years.
+3. "בסוג אחר: …": the next question of a type not on the ladder yet.
+
+Steps left empty are filled with the next questions ("עוד שאלה בנושא"); a topic with fewer
+questions has a shorter ladder. On the data of December 2026, the ladders start from a
+recurring question in 29 of Discrete's 46 topics (71% of their weight), 16 of Linear
+Algebra 2's 39 (60%) and 12 of Calculus 2's 17 (91%); 45, 36 and 15 have 3 questions; 44, 35
+and 13 mix two types or more.
+
+The screen shows the ladder in place of the search: no search bar and no filters, a banner with
+the topic and how many questions, each question under its step with its marks menu, and a link
+to all the topic's questions (`topic=<topic>&hideReserved=1`). The family's "how to solve" is
+not shown there (the owner's choice), so the student tries first. An unknown topic in the
+address shows the usual list.
 
 ### Reserved exams
 
@@ -371,6 +397,7 @@ Hash addresses, so GitHub Pages serves every one of them.
 | `…&family=<id>`               | Questions, one family of recurring ones    |
 | `…&examYear=&examMoed=…`      | Exams filters                              |
 | `…&hideReserved=1`            | Questions, reserved exams left out (plan)  |
+| `…&ladder=<topic>`            | Questions, a topic's ladder (plan)         |
 | `…&exam=<code>`               | Exams, the open exam                       |
 | `…&activeLecturer=`           | The header's lecturer filter               |
 | `…&guide=1`                   | The first-visit guide, open                |

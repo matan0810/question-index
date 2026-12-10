@@ -6,9 +6,11 @@ import { usePagination } from '../../hooks/usePagination';
 import { useQuestionSearch, type QuestionData } from '../../hooks/useQuestionSearch';
 import type { SearchFilterState } from '../../hooks/useSearchFilters';
 import { STRINGS, fromExams, questionCount, showMore, showQuestions } from '../../strings';
+import type { Rung } from '../../utils/ladder';
 import FacetPanel from './FacetPanel';
 import FamilyBanner from './FamilyBanner';
 import FilterSheet from './FilterSheet';
+import LadderView from './LadderView';
 import QuestionRow from './QuestionRow';
 import SearchBar from './SearchBar';
 
@@ -22,11 +24,13 @@ interface Props extends QuestionData {
   study: StudyMarks;
   /** The student has marked a question: the filter by marks appears. */
   marked: boolean;
+  /** A topic's ladder, from the study plan; none for an unknown topic. */
+  ladder: (topic: string) => readonly Rung[];
 }
 
 // Every question in view, searched and filtered by facets: beside them on a wide screen,
 // in a sheet from the bottom on a phone.
-export default function QuestionsTab({ filters, study, marked, ...props }: Props) {
+export default function QuestionsTab({ filters, study, marked, ladder, ...props }: Props) {
   const phone = useMediaQuery(PHONE_QUERY);
   const [sheet, setSheet] = useState(false);
   const { summary } = useFamilies();
@@ -49,6 +53,23 @@ export default function QuestionsTab({ filters, study, marked, ...props }: Props
     goToTopic: props.goToTopic,
     goToType: props.goToType,
   };
+
+  // A ladder in the address shows it in place of the search; an unknown topic is ignored.
+  const rungs = filters.ladder ? ladder(filters.ladder) : [];
+  if (rungs.length)
+    return (
+      <div className="questions is-ladder">
+        <LadderView
+          topic={filters.ladder}
+          rungs={rungs}
+          chapterColor={chapterColor}
+          goToExam={props.goToExam}
+          study={study}
+          showAll={() => filters.showTopic(filters.ladder)}
+          {...links}
+        />
+      </div>
+    );
 
   return (
     <div className="questions">

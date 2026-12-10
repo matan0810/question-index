@@ -3,7 +3,7 @@ import type { PlanCountdownProps } from '../components/layout/CourseHero/PlanCou
 import type { PlanCardProps } from '../tabs/Overview/Plan';
 import type { StudyPlanState } from './useStudyPlan';
 import type { useTabNavigation } from './useTabNavigation';
-import { HIDE_RESERVED } from './useSearchFilters';
+import { LADDER } from './useSearchFilters';
 
 /** What the course page shows of the study plan: the header's countdown and Overview's card. */
 export function usePlanViews(
@@ -15,8 +15,8 @@ export function usePlanViews(
 ) {
   const { goToQuestions, goToExam } = navigation;
   const openTopic = useCallback(
-    // Never into an exam kept clean for a practice exam.
-    (topic: string) => goToQuestions({ topic, progress: 'undone', [HIDE_RESERVED]: '1' }),
+    // A topic's ladder, which never holds a question of an exam kept for a simulation.
+    (topic: string) => goToQuestions({ [LADDER]: topic }),
     [goToQuestions],
   );
   const openHard = useCallback(() => goToQuestions({ progress: 'hard' }), [goToQuestions]);

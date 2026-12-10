@@ -125,6 +125,11 @@ export const STRINGS = {
   coveredShow: 'הצגת השאלה',
   coveredExam: 'המבחן שמור לסימולציה, והשאלות מכוסות',
   coveredShowAll: 'הצגת השאלות',
+  ladderNote: 'פותרים לפי הסדר ומסמנים כל שאלה בתפריט שלה. כשכולן פתורות, הנושא גמור בתוכנית.',
+  ladderAll: 'לכל השאלות בנושא',
+  ladderTypical: 'השאלה הטיפוסית',
+  ladderNewest: 'החדשה ביותר בנושא',
+  ladderMore: 'עוד שאלה בנושא',
   planCancel: 'ביטול',
   planSave: 'שמירה',
   planTomorrow: 'מחר',
@@ -364,6 +369,10 @@ export const planShare = (share: number) => {
   if (tenths >= 9) return STRINGS.planAlmostAll;
   return tenths < 1 ? STRINGS.planFew : `ב־${tenths} מכל 10 מבחנים`;
 };
+/** A topic's ladder: its name and how many questions it gives. */
+export const ladderTitle = (topic: string, n: number) =>
+  n === 1 ? `${topic}: שאלה אחת` : `${topic}: ${n} שאלות, לפי הסדר`;
+export const ladderOtherType = (type: string) => `בסוג אחר: ${type}`;
 export const planAll = (days: number) => `כל התוכנית · ${days} ימים`;
 export const planReviewBody = (done: number, total: number) =>
   `עברתם על ${done} מתוך ${total} נושאים. בימים האחרונים: השאלות שסימנתם קשות, ומבחן שלם אחד בזמן אמת.`;

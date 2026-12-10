@@ -13,6 +13,7 @@ import {
   examDayValid,
   isDay,
   parsePlan,
+  planLadders,
   practiceTopics,
   REVIEW_DAYS,
   topicStanding,
@@ -77,10 +78,10 @@ describe('parsePlan', () => {
 });
 
 describe('topicStanding', () => {
-  it('needs 3 solved questions, or all of a smaller topic', () => {
+  it('needs every question of the ladder solved', () => {
     const done = (k: string) => k !== 'q2';
-    expect(topicStanding(['q1', 'q2', 'q3', 'q4'], done)).toEqual({ solved: 3, needed: 3 });
-    expect(topicStanding(['q1', 'q2'], done)).toEqual({ solved: 1, needed: 2 });
+    expect(topicStanding(['q1', 'q2', 'q3'], done)).toEqual({ solved: 2, needed: 3 });
+    expect(topicStanding(['q1', 'q3'], done)).toEqual({ solved: 2, needed: 2 });
     expect(topicStanding([], done)).toEqual({ solved: 0, needed: 0 });
   });
 });
@@ -201,9 +202,16 @@ describe('buildPlan, on every course', () => {
       }
     });
 
-    it(`${course.id}: every topic has questions to solve`, () => {
-      for (const t of topics)
-        expect(topicStanding(keys.get(t) ?? [], none).needed).toBeGreaterThan(0);
+    it(`${course.id}: every topic of the plan has a ladder to solve, none from a reserved exam`, () => {
+      const reserved = new Set(reservedCodes(EXAMS, null));
+      const plan = planLadders(topics, EXAMS, course.TRAPS, reserved);
+      expect(plan.topics.length).toBeGreaterThan(topics.length / 2);
+      for (const t of plan.topics) {
+        const ladder = (plan.ladders.get(t) ?? []).map((r) => r.key);
+        expect(topicStanding(ladder, none).needed).toBeGreaterThan(0);
+        expect(ladder.some((k) => reserved.has(k.split('__')[0] ?? ''))).toBe(false);
+        expect(keys.get(t)).toEqual(expect.arrayContaining(ladder));
+      }
     });
   }
 });

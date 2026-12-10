@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { CourseData, Exam } from '../courses/types';
-import { questionKeysByTopic, topicChapters } from '../utils/insights';
+import { topicChapters } from '../utils/insights';
+import type { Rung } from '../utils/ladder';
 import { topicPriority } from '../utils/priority';
 import {
   buildPlan,
@@ -8,7 +9,7 @@ import {
   examForReview,
   examDayValid,
   parsePlan,
-  practiceTopics,
+  planLadders,
   topicStanding,
   type Day,
   type Plan,
@@ -32,6 +33,8 @@ export interface StudyPlanState {
   exam: Day | null;
   today: Day;
   topic: (key: string) => PlanTopic;
+  /** The questions a topic gives, in order; none for a topic outside the plan. */
+  ladder: (key: string) => readonly Rung[];
   /** For the last days: the newest exam with nothing solved in it, else the newest. */
   fullExam: Exam | null;
   setExam: (day: Day) => void;
@@ -53,7 +56,7 @@ export function useStudyPlan(
   isDone: (key: string) => boolean,
   reserved: ReadonlySet<string>,
 ) {
-  const { EXAMS, CHAPTERS, TOPIC_HE, isExcluded } = course;
+  const { EXAMS, CHAPTERS, TOPIC_HE, TRAPS, isExcluded } = course;
   const id = course.COURSE.number;
   const [saved, setSaved] = useState(() =>
     readStored<SavedPlan | null>(localStorage.getItem(storageKey(id)), null, parsePlan),
@@ -63,21 +66,26 @@ export function useStudyPlan(
   const data = useMemo(() => {
     // How often a topic is asked counts every exam; what it may give leaves the reserved out.
     const ranked = topicPriority(EXAMS, isExcluded);
-    const practice = practiceTopics(
-      ranked.map((t) => t.topic),
-      questionKeysByTopic(EXAMS),
-      reserved,
-    );
     return {
-      ...practice,
+      ...planLadders(
+        ranked.map((t) => t.topic),
+        EXAMS,
+        TRAPS,
+        reserved,
+      ),
       shares: new Map(ranked.map((t) => [t.topic, t.share])),
       chapterOf: topicChapters(EXAMS),
     };
-  }, [EXAMS, isExcluded, reserved]);
+  }, [EXAMS, TRAPS, isExcluded, reserved]);
 
+  const ladder = useCallback((key: string) => data.ladders.get(key) ?? [], [data]);
   const standing = useCallback(
-    (key: string) => topicStanding(data.keys.get(key) ?? [], isDone),
-    [data, isDone],
+    (key: string) =>
+      topicStanding(
+        ladder(key).map((r) => r.key),
+        isDone,
+      ),
+    [ladder, isDone],
   );
   const isTopicDone = useCallback(
     (key: string) => {
@@ -126,6 +134,7 @@ export function useStudyPlan(
     exam: saved?.exam ?? null,
     today,
     topic,
+    ladder,
     fullExam,
     setExam,
     clearPlan,
