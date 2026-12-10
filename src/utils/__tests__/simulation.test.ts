@@ -14,6 +14,7 @@ import {
   simScore,
   withCounts,
   withUsed,
+  withoutUsed,
 } from '../simulation';
 
 // Topic "a" is asked in every exam, "b" in two, "c" in one: the order to draw them in.
@@ -257,6 +258,10 @@ describe('what is saved', () => {
 
   it('keeps the questions used, the newest last', () => {
     expect(withUsed(['a', 'b'], ['b', 'c'])).toEqual(['a', 'b', 'c']);
+  });
+
+  it('gives back the questions of a simulation cancelled', () => {
+    expect(withoutUsed(['a', 'b', 'c'], ['b', 'c', 'd'])).toEqual(['a']);
   });
 });
 

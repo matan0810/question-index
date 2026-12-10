@@ -817,6 +817,10 @@ async function main() {
   await page.getByRole('button', { name: 'עוד קצת' }).click();
   await page.getByText('הזמן נגמר.').waitFor({ state: 'detached' });
   await page.getByRole('button', { name: 'סיימתי' }).click();
+  // Back to the exam from the check, by mistake or not, and on to the check again.
+  await page.getByRole('button', { name: 'חזרה למבחן' }).click();
+  await page.locator('.sim-clock').waitFor();
+  await page.getByRole('button', { name: 'סיימתי' }).click();
   const results = page.locator('.sim-result [role=group]');
   await results.nth(0).getByRole('button', { name: 'פתרתי' }).click();
   await results.nth(1).getByRole('button', { name: 'לא' }).click();
@@ -831,6 +835,22 @@ async function main() {
   assert.ok(marks[0].includes(simKeys[0]), 'solved is marked done');
   assert.ok(marks[1][simKeys[1]]?.includes('hard'), 'not solved is marked hard');
   assert.ok(marks[1][simKeys[2]]?.includes('hard'), 'not checked is marked hard');
+  // Cancelled: asked once, nothing marked, and its questions free for the next one.
+  await page.getByRole('button', { name: 'סימולציה', exact: true }).click();
+  await page.getByRole('button', { name: 'להתחיל' }).click();
+  await page.locator('.sim-clock').waitFor();
+  await page.getByRole('button', { name: 'לבטל את הסימולציה' }).click();
+  await page.getByRole('button', { name: 'לא', exact: true }).click();
+  await page.getByRole('button', { name: 'לבטל את הסימולציה' }).click();
+  await page.getByRole('button', { name: 'כן, לבטל' }).click();
+  await page.getByRole('button', { name: 'סימולציה', exact: true }).waitFor();
+  const afterCancel = await page.evaluate(() => [
+    JSON.parse(localStorage.getItem('sim_80181') ?? '{}'),
+    JSON.parse(localStorage.getItem('progress_80181') ?? '[]'),
+  ]);
+  assert.equal(afterCancel[0].current, null, 'the cancelled simulation is gone');
+  assert.deepEqual(afterCancel[0].used, simKeys, 'its questions are given back');
+  assert.deepEqual(afterCancel[1], marks[0], 'nothing marked');
   // From the plan, in its last days.
   await page.goto(`${url}#/course/discrete`);
   await plan.getByLabel('תאריך המבחן').fill(await inDays(5));

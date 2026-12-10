@@ -269,3 +269,7 @@ export const simKeys = (parts: readonly SimPart[]): string[] =>
 /** Questions given join those used, the oldest dropping off past the cap. */
 export const withUsed = (used: readonly string[], keys: readonly string[]): string[] =>
   [...used.filter((k) => !keys.includes(k)), ...keys].slice(-MAX_USED);
+
+/** The questions used, less those of a simulation cancelled, so the next one may draw them. */
+export const withoutUsed = (used: readonly string[], keys: readonly string[]): string[] =>
+  used.filter((k) => !keys.includes(k));

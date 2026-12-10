@@ -1,6 +1,7 @@
 import type { SimulationState } from '../../../hooks/useSimulation';
 import { STRINGS } from '../../../strings';
 import type { RunningSim } from '../../../utils/simulation';
+import SimCancel from './SimCancel';
 import SimClock from './SimClock';
 import SimPaper from './SimPaper';
 
@@ -31,9 +32,12 @@ export default function SimRun({ sim, state }: Props) {
         }
       </SimClock>
       <SimPaper parts={sim.parts} found={state.found} />
-      <button type="button" className="pill-button sim-finish" onClick={state.finish}>
-        {STRINGS.simFinish}
-      </button>
+      <div className="sim-actions">
+        <button type="button" className="pill-button sim-finish" onClick={state.finish}>
+          {STRINGS.simFinish}
+        </button>
+        <SimCancel cancel={state.cancel} />
+      </div>
     </section>
   );
 }

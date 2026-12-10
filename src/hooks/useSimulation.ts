@@ -9,6 +9,7 @@ import {
   parseSim,
   simKeys,
   withUsed,
+  withoutUsed,
   type SavedSim,
   type SimResult,
 } from '../utils/simulation';
@@ -111,6 +112,8 @@ export function useSimulation(
     [saved, store],
   );
   const finish = useCallback(() => update((s) => ({ ...s, endedAt: Date.now() })), [update]);
+  // Back to the exam from the check: the clock runs on from the same start.
+  const resume = useCallback(() => update((s) => ({ ...s, endedAt: 0 })), [update]);
   const goOn = useCallback(() => update((s) => ({ ...s, overtime: true })), [update]);
   const grade = useCallback(
     (key: string, result: SimResult) =>
@@ -127,7 +130,16 @@ export function useSimulation(
     store({ ...saved, current: null });
   }, [current, marks, saved, store]);
 
-  return { current, found, start, finish, goOn, grade, close };
+  // Cancelled: nothing is marked, and a composed exam gives its questions back for the next.
+  const cancel = useCallback(() => {
+    const { current: sim, used } = saved;
+    store({
+      current: null,
+      used: sim?.source === MIX ? withoutUsed(used, simKeys(sim.parts)) : used,
+    });
+  }, [saved, store]);
+
+  return { current, found, start, finish, resume, goOn, grade, close, cancel };
 }
 
 export type SimulationState = ReturnType<typeof useSimulation>;

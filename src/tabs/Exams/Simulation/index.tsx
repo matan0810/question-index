@@ -19,11 +19,15 @@ export interface SimulationProps {
 
 // The simulation's own address shows where it stands: before, during, or checking.
 export default function Simulation(props: SimulationProps & { back: () => void }) {
-  // Closing the check marks the questions and goes back to the exams.
+  // Closing the check marks the questions and goes back to the exams; cancelling goes back too.
   const state = {
     ...props.state,
     close: () => {
       props.state.close();
+      props.back();
+    },
+    cancel: () => {
+      props.state.cancel();
       props.back();
     },
   };

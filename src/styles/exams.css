@@ -721,3 +721,17 @@
     border-radius: 20px;
   }
 }
+.sim-actions,
+.sim-cancel-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0;
+}
+.sim-actions {
+  justify-self: start;
+}
+.sim-cancel-ask span {
+  font-size: 14px;
+}

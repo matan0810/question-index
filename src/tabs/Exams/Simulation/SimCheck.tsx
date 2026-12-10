@@ -1,6 +1,7 @@
 import type { SimulationState } from '../../../hooks/useSimulation';
 import { STRINGS, simQuestionResult, simScoreText, simTook } from '../../../strings';
 import { simKeys, simScore, type RunningSim, type SimResult } from '../../../utils/simulation';
+import SimCancel from './SimCancel';
 import SimPaper from './SimPaper';
 
 export interface PlanLink {
@@ -94,9 +95,15 @@ export default function SimCheck({ sim, state, topicName, goToTopic, plan }: Pro
         </div>
       )}
       <p className="sim-intro">{STRINGS.simCloseHint}</p>
-      <button type="button" className="pill-button" onClick={state.close}>
-        {STRINGS.simClose}
-      </button>
+      <div className="sim-actions">
+        <button type="button" className="pill-button" onClick={state.close}>
+          {STRINGS.simClose}
+        </button>
+        <button type="button" className="pill-button is-ghost" onClick={state.resume}>
+          {STRINGS.simResume}
+        </button>
+        <SimCancel cancel={state.cancel} />
+      </div>
     </section>
   );
 }

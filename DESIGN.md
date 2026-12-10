@@ -483,6 +483,10 @@ address, and shows one of three screens by what is saved.
   the topics of the questions not fully solved, each opening its questions, with "להוסיף
   להיום" while the plan is studying. "לסיים" marks the questions solved done and the rest hard,
   so the plan brings them back (Study plan, "Hard comes back"), and returns to the exams.
+  "חזרה למבחן" goes back to the exam, the clock running on from the same start.
+- **Cancelling:** "לבטל את הסימולציה", during the exam or the check, asks once in place
+  ("לבטל בלי לסמן אף שאלה?") and then throws the simulation away: nothing is marked, and a
+  composed exam gives its questions back, so the next one may draw them again.
 
 ### First-visit guide
 
