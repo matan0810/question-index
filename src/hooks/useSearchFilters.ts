@@ -10,11 +10,13 @@ import { FACETS, byFacet, type Facet } from '../utils/questionSearch';
 export const HIDE_RESERVED = 'hideReserved';
 /** A topic's ladder (`src/utils/ladder.ts`) in place of the search, opened by the study plan. */
 export const LADDER = 'ladder';
+/** With a ladder: one review question of its topic in place of the ladder (`planReview.ts`). */
+export const REVIEW = 'review';
 
 // The address keys of the Questions tab's filters, cleared together by "ניקוי הכול" and
 // when another tab opens the tab on one filter. Sort and view toggles persist. A facet holds
 // its values comma-separated: `topic=trees,graphs`.
-export const SEARCH_KEYS = [...FACETS, 'q', 'progress', 'family', HIDE_RESERVED, LADDER];
+export const SEARCH_KEYS = [...FACETS, 'q', 'progress', 'family', HIDE_RESERVED, LADDER, REVIEW];
 
 export function useSearchFilters(params: Params, setParams: SetParams) {
   const [query, setQuery] = useUrlParam(params, setParams, 'q');
@@ -70,6 +72,7 @@ export function useSearchFilters(params: Params, setParams: SetParams) {
     (topic: string) =>
       edit((next) => {
         next.delete(LADDER);
+        next.delete(REVIEW);
         next.set('topic', topic);
         next.set(HIDE_RESERVED, '1');
       }),
@@ -95,6 +98,7 @@ export function useSearchFilters(params: Params, setParams: SetParams) {
     setSort,
     hideReserved: params.get(HIDE_RESERVED) === '1',
     ladder: params.get(LADDER) ?? '',
+    review: params.get(REVIEW) ?? '',
     showTopic,
     hideExcluded: showExcluded !== '1',
     setHideExcluded: (hide: boolean) => setShowExcluded(hide ? '' : '1'),

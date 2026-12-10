@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { CourseData, Exam } from '../courses/types';
 import { topicChapters } from '../utils/insights';
 import type { Rung } from '../utils/ladder';
+import { pickReview } from '../utils/planReview';
+import type { Found } from '../utils/questionSearch';
 import { topicPriority } from '../utils/priority';
 import {
   buildPlan,
@@ -12,6 +14,8 @@ import {
   parsePlan,
   planFor,
   planLadders,
+  reviewedBefore,
+  toggleFinished,
   type Day,
   type Plan,
   type SavedPlan,
@@ -23,6 +27,8 @@ const storageKey = (courseId: string) => `plan_${courseId}`;
 
 /** A topic of the plan, ready to show, with how often it is asked. */
 export interface PlanTopic extends TopicLink {
+  /** The student marked it finished. */
+  finished: boolean;
   /** The share of the course's exams that asked it, the recent ones counting more. */
   examShare: number;
 }
@@ -34,6 +40,13 @@ export interface StudyPlanState {
   topic: (key: string) => PlanTopic;
   /** The questions a topic gives, in order; none for a topic outside the plan. */
   ladder: (key: string) => readonly Rung[];
+  /** The day's review question and its topic, from the middle of the plan on. */
+  review: { topic: string; key: string } | null;
+  /** One question the plan may give for a topic, or null for one it may not. */
+  reviewQuestion: (topic: string, key: string) => Found | null;
+  /** A plan is running, so a topic can be marked finished. */
+  canFinish: boolean;
+  toggleFinished: (topic: string) => void;
   /** For the last days: the newest exam with nothing solved in it, else the newest. */
   fullExam: Exam | null;
   setExam: (day: Day) => void;
@@ -78,20 +91,50 @@ export function useStudyPlan(
   }, [EXAMS, TRAPS, isExcluded, reserved]);
 
   const ladder = useCallback((key: string) => data.ladders.get(key) ?? [], [data]);
+  const reviewQuestion = useCallback(
+    (topic: string, key: string): Found | null =>
+      data.questions.get(topic)?.find((q) => q.key === key) ?? null,
+    [data],
+  );
 
   const plan = useMemo(
     () => saved && buildPlan({ saved, today, topics: data.topics }),
     [saved, today, data],
   );
 
-  // Today's topics are kept for the rest of the day; on a new day they count as given.
-  // Set while rendering, as React advises for state that follows other state.
+  // The day's review question: kept through the day once given, else picked afresh.
+  const review = useMemo(() => {
+    if (!saved || plan?.kind !== 'study' || !plan.mix) return null;
+    if (saved.day === today && saved.review) {
+      const owners = [...saved.finished, ...data.topics];
+      const topic = owners.find((t) => reviewQuestion(t, saved.review));
+      if (topic) return { topic, key: saved.review };
+    }
+    const picked = pickReview(
+      saved.finished,
+      reviewedBefore(saved, today),
+      data.questions,
+      data.ladders,
+    );
+    return picked && { topic: picked.topic, key: picked.found.key };
+  }, [saved, plan, today, data, reviewQuestion]);
+
+  // Today's topics and review question are kept for the rest of the day; on a new day they
+  // count as given. Set while rendering, as React advises for state that follows other state.
+  const reviewKey = review?.key ?? '';
   if (
     saved &&
     plan?.kind === 'study' &&
-    !(saved.day === today && saved.today.join() === plan.today.join())
+    !(saved.day === today && saved.today.join() === plan.today.join() && saved.review === reviewKey)
   )
-    setSaved({ ...saved, day: today, today: plan.today, given: givenBefore(saved, today) });
+    setSaved({
+      ...saved,
+      day: today,
+      today: plan.today,
+      given: givenBefore(saved, today),
+      review: reviewKey,
+      reviewed: reviewedBefore(saved, today),
+    });
   useEffect(() => save(id, saved), [id, saved]);
 
   const topic = useCallback(
@@ -99,9 +142,10 @@ export function useStudyPlan(
       key,
       name: TOPIC_HE[key] ?? key,
       color: CHAPTERS.find((c) => c.key === data.chapterOf.get(key))?.color ?? 'var(--dark)',
+      finished: saved?.finished.includes(key) ?? false,
       examShare: data.shares.get(key) ?? 0,
     }),
-    [TOPIC_HE, CHAPTERS, data],
+    [TOPIC_HE, CHAPTERS, data, saved],
   );
 
   const fullExam = useMemo(() => examForReview(EXAMS, isDone, reserved), [EXAMS, isDone, reserved]);
@@ -112,6 +156,7 @@ export function useStudyPlan(
     setSaved((previous) => planFor(day, previous, now));
   }, []);
   const clearPlan = useCallback(() => setSaved(null), []);
+  const toggle = useCallback((topic: string) => setSaved((s) => s && toggleFinished(s, topic)), []);
 
   return {
     plan,
@@ -119,6 +164,10 @@ export function useStudyPlan(
     today,
     topic,
     ladder,
+    review,
+    reviewQuestion,
+    canFinish: plan !== null && plan.kind !== 'over',
+    toggleFinished: toggle,
     fullExam,
     setExam,
     clearPlan,

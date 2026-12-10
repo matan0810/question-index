@@ -3,7 +3,7 @@ import type { PlanCountdownProps } from '../components/layout/CourseHero/PlanCou
 import type { PlanCardProps } from '../tabs/Overview/Plan';
 import type { StudyPlanState } from './useStudyPlan';
 import type { useTabNavigation } from './useTabNavigation';
-import { LADDER } from './useSearchFilters';
+import { LADDER, REVIEW } from './useSearchFilters';
 
 /** What the course page shows of the study plan: the header's countdown and Overview's card. */
 export function usePlanViews(
@@ -19,6 +19,10 @@ export function usePlanViews(
     (topic: string) => goToQuestions({ [LADDER]: topic }),
     [goToQuestions],
   );
+  const openReview = useCallback(
+    (topic: string, key: string) => goToQuestions({ [LADDER]: topic, [REVIEW]: key }),
+    [goToQuestions],
+  );
   const openHard = useCallback(() => goToQuestions({ progress: 'hard' }), [goToQuestions]);
   const { plan, topic } = state;
 
@@ -31,6 +35,14 @@ export function usePlanViews(
     };
   }, [plan, topic, openTopic]);
 
-  const card: PlanCardProps = { state, hard, reserved, openTopic, openHard, openExam: goToExam };
+  const card: PlanCardProps = {
+    state,
+    hard,
+    reserved,
+    openTopic,
+    openReview,
+    openHard,
+    openExam: goToExam,
+  };
   return { planned: countdown !== null, countdown, card };
 }

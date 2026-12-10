@@ -82,7 +82,7 @@ export default function CourseTabs(props: Props) {
           goToExam={navigation.goToExam}
           study={study}
           marked={marked}
-          ladder={plan.state.ladder}
+          plan={plan.state}
         />
       );
     case 'insights':

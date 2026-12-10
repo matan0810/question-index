@@ -500,6 +500,12 @@ async function main() {
   await steps.first().getByRole('button', { name: 'סימון השאלה' }).click();
   await page.getByRole('menuitemcheckbox', { name: 'פתרתי' }).click();
   await page.locator('.question-row.is-done').first().waitFor();
+  // Only the student says a topic is finished, on its ladder; a second tap takes it back.
+  const finish = page.getByRole('button', { name: 'סיימתי את הנושא' });
+  await finish.click();
+  await page.waitForFunction(
+    () => document.querySelector('.ladder-finish button')?.getAttribute('aria-pressed') === 'true',
+  );
   await page.locator('.ladder-head').getByRole('button', { name: 'לכל השאלות בנושא' }).click();
   await page.waitForFunction(
     () =>
@@ -508,9 +514,12 @@ async function main() {
       !/[?&]ladder=/.test(location.hash),
   );
   await page.locator('.questions-count').getByText('בלי מבחני הסימולציה').waitFor();
-  // A topic is never done: solving its questions leaves it in today's topics.
+  // A finished topic stays in today's topics, checked: the mark never moves the plan.
   await page.goto(`${url}#/course/discrete`);
-  await plan.locator('button.plan-topic').getByText(topicName, { exact: true }).waitFor();
+  await plan
+    .locator('button.plan-topic.is-finished')
+    .getByText(topicName, { exact: true })
+    .waitFor();
   await page.getByRole('button', { name: 'הגדרות' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'איפוס ההתקדמות' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'איפוס', exact: true }).click();
@@ -520,8 +529,45 @@ async function main() {
   await page.goto(`${url}#/course/discrete`);
   await plan.getByRole('button', { name: 'בניית התוכנית' }).waitFor();
   step(
-    'plan: a date builds it, it survives a reload, a topic opens its ladder and stays when solved, the settings delete it',
+    'plan: a date builds it, it survives a reload, a topic opens its ladder and stays when marked finished, the settings delete it',
   );
+
+  // From the middle of the plan, a finished topic brings one review question a day. An exam in
+  // 4 days gives half the topics today; seen from tomorrow, half were given.
+  const inDays = (n) =>
+    page.evaluate((n) => {
+      const d = new Date();
+      d.setDate(d.getDate() + n);
+      const pad = (v) => String(v).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }, n);
+  await plan.getByLabel('תאריך המבחן').fill(await inDays(4));
+  await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
+  assert.equal(await plan.locator('.plan-review').count(), 0, 'no review on the first day');
+  await plan.locator('button.plan-topic').first().click();
+  await page.getByRole('button', { name: 'סיימתי את הנושא' }).click();
+  await page.waitForFunction(
+    () => document.querySelector('.ladder-finish button')?.getAttribute('aria-pressed') === 'true',
+  );
+  const yesterday = await inDays(-1);
+  await page.evaluate((day) => {
+    const saved = JSON.parse(localStorage.getItem('plan_80181') ?? '{}');
+    localStorage.setItem('plan_80181', JSON.stringify({ ...saved, day }));
+  }, yesterday);
+  // A new hash alone keeps the page; the plan is read again only on a load.
+  await page.goto(`${url}#/course/discrete`);
+  await page.reload();
+  await plan.locator('.plan-review button').click();
+  await page.waitForFunction(
+    () => /[?&]review=/.test(location.hash) && /[?&]ladder=/.test(location.hash),
+  );
+  await page.locator('.question-row').first().waitFor();
+  assert.equal(await page.locator('.question-row').count(), 1, 'a review is one question');
+  assert.equal(await page.locator('.ladder-finish').count(), 0, 'no finishing from a review');
+  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
+  step('plan: from its middle, a finished topic brings one review question, alone on its screen');
 
   // Exams kept for a simulation: the newest 2 by default, tagged in the lists, managed only in
   // the settings: how many, and whether to leave them out of the lists.

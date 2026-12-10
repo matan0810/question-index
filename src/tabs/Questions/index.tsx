@@ -6,7 +6,7 @@ import { usePagination } from '../../hooks/usePagination';
 import { useQuestionSearch, type QuestionData } from '../../hooks/useQuestionSearch';
 import type { SearchFilterState } from '../../hooks/useSearchFilters';
 import { STRINGS, fromExams, questionCount, showMore, showQuestions } from '../../strings';
-import type { Rung } from '../../utils/ladder';
+import type { StudyPlanState } from '../../hooks/useStudyPlan';
 import FacetPanel from './FacetPanel';
 import FamilyBanner from './FamilyBanner';
 import FilterSheet from './FilterSheet';
@@ -24,13 +24,16 @@ interface Props extends QuestionData {
   study: StudyMarks;
   /** The student has marked a question: the filter by marks appears. */
   marked: boolean;
-  /** A topic's ladder, from the study plan; none for an unknown topic. */
-  ladder: (topic: string) => readonly Rung[];
+  /** A topic's ladder and the day's review question, from the study plan. */
+  plan: Pick<
+    StudyPlanState,
+    'ladder' | 'reviewQuestion' | 'canFinish' | 'topic' | 'toggleFinished'
+  >;
 }
 
 // Every question in view, searched and filtered by facets: beside them on a wide screen,
 // in a sheet from the bottom on a phone.
-export default function QuestionsTab({ filters, study, marked, ladder, ...props }: Props) {
+export default function QuestionsTab({ filters, study, marked, plan, ...props }: Props) {
   const phone = useMediaQuery(PHONE_QUERY);
   const [sheet, setSheet] = useState(false);
   const { summary } = useFamilies();
@@ -54,18 +57,26 @@ export default function QuestionsTab({ filters, study, marked, ladder, ...props 
     goToType: props.goToType,
   };
 
-  // A ladder in the address shows it in place of the search; an unknown topic is ignored.
-  const rungs = filters.ladder ? ladder(filters.ladder) : [];
+  // A ladder in the address shows it in place of the search, or with a review question that
+  // question alone; an unknown topic or question is ignored.
+  const topic = filters.ladder;
+  const review = topic && filters.review ? plan.reviewQuestion(topic, filters.review) : null;
+  const rungs = review ? [review] : topic ? plan.ladder(topic) : [];
   if (rungs.length)
     return (
       <div className="questions is-ladder">
         <LadderView
-          topic={filters.ladder}
+          topic={topic}
           rungs={rungs}
+          finished={
+            plan.canFinish && !review
+              ? { on: plan.topic(topic).finished, toggle: () => plan.toggleFinished(topic) }
+              : null
+          }
           chapterColor={chapterColor}
           goToExam={props.goToExam}
           study={study}
-          showAll={() => filters.showTopic(filters.ladder)}
+          showAll={() => filters.showTopic(topic)}
           {...links}
         />
       </div>

@@ -17,6 +17,8 @@ export interface PlanCardProps {
   reserved: number;
   /** Opens a topic's ladder of questions. */
   openTopic: (topic: string) => void;
+  /** Opens the day's review question. */
+  openReview: (topic: string, key: string) => void;
   openHard: () => void;
   openExam: (code: string) => void;
 }
@@ -24,7 +26,7 @@ export interface PlanCardProps {
 // The study plan on top of Overview: one date, then today's topics, the next days and, at the
 // end, the review. It asks nothing else and never nags.
 export default function PlanCard(props: PlanCardProps) {
-  const { state, hard, reserved, openTopic, openHard, openExam } = props;
+  const { state, hard, reserved, openTopic, openReview, openHard, openExam } = props;
   const [editing, setEditing] = useState(false);
   const { plan, exam, today } = state;
   const card = (title: string, aside: ReactNode, body: ReactNode) => (
@@ -84,7 +86,16 @@ export default function PlanCard(props: PlanCardProps) {
     when,
     <>
       <h3 className="plan-sub">{STRINGS.planToday}</h3>
-      <PlanTopics topics={plan.today.map(state.topic)} open={openTopic} />
+      <PlanTopics
+        topics={plan.today.map(state.topic)}
+        open={openTopic}
+        review={
+          state.review && {
+            topic: state.topic(state.review.topic),
+            open: () => state.review && openReview(state.review.topic, state.review.key),
+          }
+        }
+      />
       <PlanDays
         days={plan.next}
         reviewFrom={plan.reviewFrom}

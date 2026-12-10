@@ -20,7 +20,8 @@ export interface Rung extends Found {
   role: RungRole;
 }
 
-interface Candidate extends Found {
+/** A question the plan may give for a topic, with what puts it in ladder order. */
+export interface Candidate extends Found {
   /** The question is mainly about the topic, rather than touching it in a part. */
   own: boolean;
   at: number;
@@ -76,15 +77,14 @@ function ladderOf(candidates: readonly Candidate[], traps: readonly Trap[]): Run
 }
 
 /**
- * Every topic's ladder, from the questions the plan may give for it (`practiceKeys`: the
- * reserved exams already left out). A question known to be missing is never given, since it
- * cannot be solved; a topic left with none has no ladder.
+ * Every topic's questions the plan may give (`practiceKeys`: the reserved exams already left
+ * out), in ladder order. A question known to be missing is never given, since it cannot be
+ * solved; a topic left with none is left out.
  */
-export function courseLadders(
+export function topicQuestions(
   exams: readonly Exam[],
-  traps: readonly Trap[],
   practiceKeys: ReadonlyMap<string, readonly string[]>,
-): Map<string, Rung[]> {
+): Map<string, Candidate[]> {
   const index = new Map<string, Omit<Candidate, 'own'>>();
   exams.forEach((exam, place) => {
     const at = examTime(exam);
@@ -95,7 +95,7 @@ export function courseLadders(
       index.set(key, { exam, question: q, key, at, place, number: q.number ?? 0 });
     }
   });
-  const ladders = new Map<string, Rung[]>();
+  const byTopic = new Map<string, Candidate[]>();
   for (const [topic, keys] of practiceKeys) {
     const candidates = [...new Set(keys)]
       .flatMap((key) => {
@@ -103,8 +103,29 @@ export function courseLadders(
         return found ? [{ ...found, own: found.question.topic === topic }] : [];
       })
       .sort(byLadderOrder);
+    if (candidates.length) byTopic.set(topic, candidates);
+  }
+  return byTopic;
+}
+
+/** Every topic's ladder, from its questions in ladder order (`topicQuestions`). */
+export function laddersOf(
+  byTopic: ReadonlyMap<string, readonly Candidate[]>,
+  traps: readonly Trap[],
+): Map<string, Rung[]> {
+  const ladders = new Map<string, Rung[]>();
+  for (const [topic, candidates] of byTopic) {
     const ladder = ladderOf(candidates, traps);
     if (ladder.length) ladders.set(topic, ladder);
   }
   return ladders;
+}
+
+/** Every topic's ladder, from the questions the plan may give for it. */
+export function courseLadders(
+  exams: readonly Exam[],
+  traps: readonly Trap[],
+  practiceKeys: ReadonlyMap<string, readonly string[]>,
+): Map<string, Rung[]> {
+  return laddersOf(topicQuestions(exams, practiceKeys), traps);
 }

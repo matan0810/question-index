@@ -2,36 +2,47 @@ import type { Exam, Trap } from '../courses/types';
 import { questionKey } from './keys';
 import { examsNewestFirst } from './examTime';
 import { questionKeysByTopic } from './insights';
-import { courseLadders, type Rung } from './ladder';
+import { laddersOf, topicQuestions, type Candidate, type Rung } from './ladder';
 import { examOfKey } from './reserved';
 
 /**
  * The study plan: the course's topics spread over the days left before the exam, the most
- * asked first. It asks for nothing but the date. A topic is never done: it is given once, on
- * a day the student opened the plan, and the topics not given yet are spread again from today
- * on every visit, so a missed day is spread over the days left instead of piling up.
+ * asked first. It asks for nothing but the date. A topic is given once, on a day the student
+ * opened the plan, and the topics not given yet are spread again from today on every visit, so
+ * a missed day is spread over the days left instead of piling up. Only the student marks a
+ * topic finished: that never moves the plan, but from its middle on it gives the day's review
+ * question (`planReview.ts`).
  */
 
 /** The last days before the exam go to review: what was marked hard, and one full exam. */
 export const REVIEW_DAYS = 2;
 /** How far ahead an exam date may be. */
 export const MAX_DAYS_AHEAD = 365;
-/** At most this many topics are remembered for a day. */
-export const MAX_TODAY = 20;
-/** At most this many topics are remembered as given; no course has nearly as many. */
-export const MAX_GIVEN = 300;
+/**
+ * At most this many topics or questions are remembered in a list, today's topics included: a
+ * late plan may give a whole syllabus in a day, and no course has nearly as many.
+ */
+export const MAX_LIST = 300;
+/** A topic name or a question key is never longer than this. */
+const MAX_NAME = 100;
 
 /** A calendar day on the device's clock, as YYYY-MM-DD. */
 export type Day = string;
 
-/** What is saved on the device: the exam's day and the topics given, today's and before. */
+/** What is saved on the device: the exam's day, the topics given and what the student did. */
 export interface SavedPlan {
   exam: Day;
-  /** The day `today` was given on: the topics stay the same through that day. */
+  /** The day `today` and `review` were given on: they stay the same through that day. */
   day: Day;
   today: string[];
   /** The topics given on earlier days, which are not given again. */
   given: string[];
+  /** The topics the student marked finished, in the order marked. */
+  finished: string[];
+  /** The day's review question, or none. */
+  review: string;
+  /** The review questions of earlier days, which are not given again. */
+  reviewed: string[];
 }
 
 const DAY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -82,35 +93,64 @@ export function examDayValid(exam: Day, today: Day): boolean {
   return isDay(exam) && left >= 1 && left <= MAX_DAYS_AHEAD;
 }
 
+const isName = (value: unknown): value is string =>
+  typeof value === 'string' && value.length > 0 && value.length <= MAX_NAME;
+
 const topicList = (value: unknown, cap: number): string[] =>
-  Array.isArray(value)
-    ? [...new Set(value.filter((t): t is string => typeof t === 'string'))].slice(0, cap)
-    : [];
+  Array.isArray(value) ? [...new Set(value.filter(isName))].slice(0, cap) : [];
 
 /** Reads a saved plan back; anything else means no plan. A plan saved before `given` has none. */
 export function parsePlan(value: unknown): SavedPlan | undefined {
   if (typeof value !== 'object' || value === null) return undefined;
   const exam: unknown = Reflect.get(value, 'exam');
   const day: unknown = Reflect.get(value, 'day');
+  const review: unknown = Reflect.get(value, 'review');
   if (!isDay(exam)) return undefined;
   return {
     exam,
     day: isDay(day) ? day : '',
-    today: topicList(Reflect.get(value, 'today'), MAX_TODAY),
-    given: topicList(Reflect.get(value, 'given'), MAX_GIVEN),
+    today: topicList(Reflect.get(value, 'today'), MAX_LIST),
+    given: topicList(Reflect.get(value, 'given'), MAX_LIST),
+    finished: topicList(Reflect.get(value, 'finished'), MAX_LIST),
+    review: isName(review) ? review : '',
+    reviewed: topicList(Reflect.get(value, 'reviewed'), MAX_LIST),
   };
 }
 
 /** The topics given before `today`: on a new day, the last day's topics join them. */
 export function givenBefore(saved: SavedPlan, today: Day): string[] {
   if (saved.day === today) return saved.given;
-  return [...new Set([...saved.given, ...saved.today])].slice(0, MAX_GIVEN);
+  return [...new Set([...saved.given, ...saved.today])].slice(0, MAX_LIST);
 }
 
-/** A plan for a new exam day. Changing the day of the same exam keeps what was given. */
+/** The review questions given before `today`: on a new day, the last day's joins them. */
+export function reviewedBefore(saved: SavedPlan, today: Day): string[] {
+  if (saved.day === today || !saved.review) return saved.reviewed;
+  return [...new Set([...saved.reviewed, saved.review])].slice(0, MAX_LIST);
+}
+
+/**
+ * A plan for a new exam day. Changing the day of the same exam keeps what was given and what
+ * the student finished; a new exam, after the last one passed, starts over.
+ */
 export function planFor(exam: Day, previous: SavedPlan | null, today: Day): SavedPlan {
-  const same = previous !== null && daysBetween(today, previous.exam) >= 1;
-  return { exam, day: '', today: [], given: same ? givenBefore(previous, today) : [] };
+  const fresh = { exam, day: '', today: [], review: '' };
+  if (previous === null || daysBetween(today, previous.exam) < 1)
+    return { ...fresh, given: [], finished: [], reviewed: [] };
+  return {
+    ...fresh,
+    given: givenBefore(previous, today),
+    finished: previous.finished,
+    reviewed: reviewedBefore(previous, today),
+  };
+}
+
+/** Marks a topic finished, or not any more. Only the student decides. */
+export function toggleFinished(saved: SavedPlan, topic: string): SavedPlan {
+  const finished = saved.finished.includes(topic)
+    ? saved.finished.filter((t) => t !== topic)
+    : [...saved.finished, topic].slice(0, MAX_LIST);
+  return { ...saved, finished };
 }
 
 export interface PlanDay {
@@ -129,6 +169,8 @@ export type Plan =
       next: PlanDay[];
       /** The first review day, or null when there is no time for one. */
       reviewFrom: Day | null;
+      /** From the middle of the plan: each day also brings a review question. */
+      mix: boolean;
     }
   | { kind: 'review'; daysLeft: number };
 
@@ -173,6 +215,9 @@ export function buildPlan({ saved, today, topics }: PlanInput): Plan {
     today: todays,
     next,
     reviewFrom: review ? addDays(today, studyDays) : null,
+    // The middle: half the topics given on earlier days. By topics rather than by date, so it
+    // follows the plan when a missed day spread its topics over the days left.
+    mix: topics.filter((t) => given.has(t)).length * 2 >= topics.length,
   };
 }
 
@@ -195,18 +240,20 @@ export function practiceTopics(
 }
 
 /**
- * The plan's topics, in order, and the ladder each one gives (`src/utils/ladder.ts`), never
- * from a reserved exam. A topic left with no question to give drops out.
+ * The plan's topics, in order, the ladder each one gives (`src/utils/ladder.ts`) and all the
+ * questions it may give, in ladder order, never from a reserved exam. A topic left with no
+ * question to give drops out.
  */
 export function planLadders(
   ranked: readonly string[],
   exams: readonly Exam[],
   traps: readonly Trap[],
   reserved: ReadonlySet<string>,
-): { topics: string[]; ladders: Map<string, Rung[]> } {
+): { topics: string[]; ladders: Map<string, Rung[]>; questions: Map<string, Candidate[]> } {
   const { keys } = practiceTopics(ranked, questionKeysByTopic(exams), reserved);
-  const ladders = courseLadders(exams, traps, keys);
-  return { topics: ranked.filter((t) => ladders.has(t)), ladders };
+  const questions = topicQuestions(exams, keys);
+  const ladders = laddersOf(questions, traps);
+  return { topics: ranked.filter((t) => ladders.has(t)), ladders, questions };
 }
 
 /**

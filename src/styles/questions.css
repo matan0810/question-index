@@ -400,6 +400,18 @@
   color: var(--course);
 }
 
+/* The student's own mark that the topic is finished; pressed, it steps back. */
+.ladder-finish {
+  display: flex;
+  justify-content: center;
+  margin-block-start: 20px;
+}
+.ladder-finish .pill-button[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--well);
+  color: var(--course);
+}
+
 /* ---------- The phone's sheet ---------- */
 .filter-sheet {
   inline-size: 100%;

@@ -106,6 +106,9 @@ export const STRINGS = {
   planBuild: 'בניית התוכנית',
   planToday: 'היום',
   planGo: 'לשאלות',
+  planGoQuestion: 'לשאלה',
+  planReviewTag: 'חזרה',
+  planFinish: 'סיימתי את הנושא',
   planChange: 'שינוי',
 
   // Exams kept for a simulation.

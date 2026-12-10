@@ -17,6 +17,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   changeable in the settings (none, 1, 2, 3, or any exams you pick). The study plan never uses
   them. They stay listed, tagged "לסימולציה", with their questions covered until you show
   them; the settings can leave them out of the lists altogether.
+- "סיימתי את הנושא" under a topic's questions in the study plan: only you decide a topic is
+  finished, and the plan shows it checked. From the middle of the plan, each day also brings
+  one review question from a topic you finished.
 
 ### Changed
 
@@ -28,6 +31,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - The study plan and "where to start" put first the topics the recent exams ask, an exam three
   years older counting half as much. Checked against every past exam, this order would have
   covered a little more of the next exam than counting every year alike.
+
+### Fixed
+
+- A study plan made late, with more than 20 topics in a day, moved some of today's topics to
+  later days after a reload. It keeps them all now.
 
 ### Removed
 

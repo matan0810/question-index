@@ -284,9 +284,22 @@ looks around.
   than a point behind on a course with 20 exams or more to predict. The same backtest shows
   why the plan covers the whole syllabus: the first 10 topics answer only about 42% of a
   Discrete exam. "Most asked" in Overview and Insights stays a plain count, being a statistic.
-- **No "done":** a topic is never marked done, whatever was solved in it (the owner's choice:
-  preparing for an exam has no finished topics). The plan moves on by days instead: a topic is
-  given once, on a day the student opened the plan, and is not given again.
+- **Finished is the student's call:** the plan never decides a topic is done, whatever was
+  solved in it. The student marks it with "סיימתי את הנושא" under its questions (a toggle; the
+  card then shows it checked and struck through, still opening its ladder). The mark never
+  moves the plan, which moves on by days: a topic is given once, on a day the student opened
+  the plan, and is not given again (the owner's choice, "both"). It feeds the review question.
+- **Phases,** never named on screen (the owner's choice): build, then mix from the middle of
+  the plan, then the last 2 days of review. The middle is when half the plan's topics were
+  given on earlier days: by topics rather than by date, so it follows a plan whose missed days
+  were spread over the days left. From then on each day also brings one **review question**
+  (`src/utils/planReview.ts`): of the topics marked finished, the one given the fewest review
+  questions so far, then the one marked first; its first question in ladder order that is not
+  on its ladder and was not given for review before (never from a reserved exam, never a
+  missing one). None when no finished topic has one left. It is kept through the day, and on a
+  new day joins those given. In the card it is one more row of today's list, tagged "חזרה",
+  opening the question alone (`…&ladder=<topic>&review=<key>`): the topic's name, the link to
+  all its questions, the question, and no "finished" button.
 - **Reserved exams** are left out: no ladder holds their questions, and a topic left with no
   question to give drops out of the plan. The order of topics still counts every exam, since
   it is a statistic.
@@ -299,7 +312,8 @@ looks around.
 - **Today:** its topics are kept for the rest of the day; on the next visit on a later day they
   count as given. Each opens its ladder. Changing the day of the same exam keeps what was
   given and spreads the rest again; a plan for a new exam, after the last one passed, starts
-  over. A plan saved before topics were given (version 1.6.0) starts with none given.
+  over, finished topics included. A plan saved before topics were given (version 1.6.0)
+  starts with none given.
 - **The card:** the days left and the exam's day (changeable), today's topics with how often
   each is asked (its weighted share of the exams, so the number follows the order), the next
   2 days and the whole plan on request, and a line naming how many exams are reserved, with a
@@ -392,19 +406,20 @@ ours. The approach is the Pantheon's, shared across projects.
 
 Hash addresses, so GitHub Pages serves every one of them.
 
-| Address                       | Screen                                     |
-| ----------------------------- | ------------------------------------------ |
-| `#/`                          | Course picker                              |
-| `#/course/<id>`               | A course, Overview                         |
-| `#/course/<id>?tab=<tab>`     | `heatmap`, `exams`, `search` or `insights` |
-| `…&topic=&chapter=&type=&q=…` | Questions filters, values comma-separated  |
-| `…&family=<id>`               | Questions, one family of recurring ones    |
-| `…&examYear=&examMoed=…`      | Exams filters                              |
-| `…&hideReserved=1`            | Questions, reserved exams left out (plan)  |
-| `…&ladder=<topic>`            | Questions, a topic's ladder (plan)         |
-| `…&exam=<code>`               | Exams, the open exam                       |
-| `…&activeLecturer=`           | The header's lecturer filter               |
-| `…&guide=1`                   | The first-visit guide, open                |
+| Address                         | Screen                                      |
+| ------------------------------- | ------------------------------------------- |
+| `#/`                            | Course picker                               |
+| `#/course/<id>`                 | A course, Overview                          |
+| `#/course/<id>?tab=<tab>`       | `heatmap`, `exams`, `search` or `insights`  |
+| `…&topic=&chapter=&type=&q=…`   | Questions filters, values comma-separated   |
+| `…&family=<id>`                 | Questions, one family of recurring ones     |
+| `…&examYear=&examMoed=…`        | Exams filters                               |
+| `…&hideReserved=1`              | Questions, reserved exams left out (plan)   |
+| `…&ladder=<topic>`              | Questions, a topic's ladder (plan)          |
+| `…&ladder=<topic>&review=<key>` | Questions, the day's review question (plan) |
+| `…&exam=<code>`                 | Exams, the open exam                        |
+| `…&activeLecturer=`             | The header's lecturer filter                |
+| `…&guide=1`                     | The first-visit guide, open                 |
 
 ## 6. Course data
 

@@ -2,12 +2,14 @@ import type { QuestionLinks } from '../../components/question/QuestionTags';
 import type { StudyMarks } from '../../components/question/StudyMenu';
 import Icon from '../../components/ui/Icon';
 import { STRINGS } from '../../strings';
-import type { Rung } from '../../utils/ladder';
+import type { Found } from '../../utils/questionSearch';
 import QuestionRow from './QuestionRow';
 
 interface Props extends QuestionLinks {
   topic: string;
-  rungs: readonly Rung[];
+  rungs: readonly Found[];
+  /** The student's mark that the topic is finished, while a study plan runs. */
+  finished: { on: boolean; toggle: () => void } | null;
   chapterColor: (chapter: string) => string;
   goToExam: (code: string) => void;
   study: StudyMarks;
@@ -16,9 +18,10 @@ interface Props extends QuestionLinks {
 }
 
 // A topic's ladder, opened by the study plan: the topic's name and its few questions in order,
-// nothing else. No search and no filters.
-export default function LadderView({ topic, rungs, chapterColor, showAll, ...props }: Props) {
-  const { goToExam, study, ...links } = props;
+// then the student's own mark that the topic is finished. No search and no filters.
+export default function LadderView(props: Props) {
+  const { topic, rungs, finished, chapterColor, showAll, ...rest } = props;
+  const { goToExam, study, ...links } = rest;
   return (
     <section className="questions-main">
       <header className="ladder-head">
@@ -41,6 +44,19 @@ export default function LadderView({ topic, rungs, chapterColor, showAll, ...pro
           />
         ))}
       </ol>
+      {finished && (
+        <div className="ladder-finish">
+          <button
+            type="button"
+            className="pill-button"
+            aria-pressed={finished.on}
+            onClick={finished.toggle}
+          >
+            <Icon name="check" size={16} />
+            {STRINGS.planFinish}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

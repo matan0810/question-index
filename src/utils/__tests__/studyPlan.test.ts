@@ -13,12 +13,14 @@ import {
   examDayValid,
   givenBefore,
   isDay,
-  MAX_GIVEN,
+  MAX_LIST,
   parsePlan,
   planFor,
   planLadders,
   practiceTopics,
   REVIEW_DAYS,
+  reviewedBefore,
+  toggleFinished,
   weekday,
   type Plan,
   type SavedPlan,
@@ -26,7 +28,15 @@ import {
 
 const TODAY = '2026-12-06';
 const TOPICS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'];
-const fresh = (exam: string): SavedPlan => ({ exam, day: '', today: [], given: [] });
+const NOTHING_DONE = { given: [], finished: [], review: '', reviewed: [] };
+const fresh = (exam: string): SavedPlan => ({ exam, day: '', today: [], ...NOTHING_DONE });
+/** A plan last opened on `day`, with today's topics and the topics given before it. */
+const savedOn = (day: string, today: string[], given: string[] = []): SavedPlan => ({
+  ...fresh('2026-12-18'),
+  day,
+  today,
+  given,
+});
 const none = () => false;
 
 function study(plan: Plan) {
@@ -61,15 +71,38 @@ describe('days', () => {
 describe('parsePlan', () => {
   it('reads a saved plan and drops what does not belong', () => {
     expect(
-      parsePlan({ exam: '2026-12-18', day: TODAY, today: ['a', 3, 'b'], given: ['c', 'c', {}] }),
-    ).toEqual({ exam: '2026-12-18', day: TODAY, today: ['a', 'b'], given: ['c'] });
-    expect(parsePlan({ exam: '2026-12-18', day: 'x', today: 'a', given: 'c' })).toEqual(
+      parsePlan({
+        exam: '2026-12-18',
+        day: TODAY,
+        today: ['a', 3, 'b'],
+        given: ['c', 'c', {}],
+        finished: ['a', '', 'x'.repeat(101)],
+        review: 'e__1',
+        reviewed: ['e__0'],
+      }),
+    ).toEqual({
+      exam: '2026-12-18',
+      day: TODAY,
+      today: ['a', 'b'],
+      given: ['c'],
+      finished: ['a'],
+      review: 'e__1',
+      reviewed: ['e__0'],
+    });
+    expect(parsePlan({ exam: '2026-12-18', day: 'x', today: 'a', given: 'c', review: 3 })).toEqual(
       fresh('2026-12-18'),
     );
   });
 
-  it('reads a plan saved before topics were given as one with none given', () => {
-    expect(parsePlan({ exam: '2026-12-18', day: TODAY, today: ['a'] })?.given).toEqual([]);
+  it('reads a plan saved by an older version with nothing given, finished or reviewed', () => {
+    expect(parsePlan({ exam: '2026-12-18', day: TODAY, today: ['a'] })).toEqual(
+      savedOn(TODAY, ['a']),
+    );
+  });
+
+  it('keeps every topic of a full day: a late plan gives more than 20', () => {
+    const day = Array.from({ length: 46 }, (_, i) => `t${i}`);
+    expect(parsePlan({ exam: '2026-12-18', day: TODAY, today: day })?.today).toEqual(day);
   });
 
   it('rejects anything without a real exam day', () => {
@@ -77,37 +110,69 @@ describe('parsePlan', () => {
       expect(parsePlan(bad)).toBeUndefined();
   });
 
-  it('caps the topics kept for a day and the topics given', () => {
+  it('caps every list', () => {
     const many = Array.from({ length: 500 }, (_, i) => `t${i}`);
-    const plan = parsePlan({ exam: '2026-12-18', today: many, given: many });
-    expect(plan?.today.length).toBe(20);
-    expect(plan?.given.length).toBe(MAX_GIVEN);
+    const plan = parsePlan({
+      exam: '2026-12-18',
+      today: many,
+      given: many,
+      finished: many,
+      reviewed: many,
+    });
+    for (const list of [plan?.today, plan?.given, plan?.finished, plan?.reviewed])
+      expect(list?.length).toBe(MAX_LIST);
   });
 });
 
-describe('givenBefore and planFor', () => {
+describe('givenBefore, reviewedBefore and planFor', () => {
   const saved: SavedPlan = {
-    exam: '2026-12-18',
-    day: '2026-12-05',
-    today: ['b', 'c'],
-    given: ['a'],
+    ...savedOn('2026-12-05', ['b', 'c'], ['a']),
+    finished: ['a'],
+    review: 'e__2',
+    reviewed: ['e__1'],
   };
 
-  it("adds the last day's topics on a new day, and nothing during the same day", () => {
+  it("adds the last day's topics and review question on a new day, nothing the same day", () => {
     expect(givenBefore(saved, TODAY)).toEqual(['a', 'b', 'c']);
     expect(givenBefore({ ...saved, day: TODAY }, TODAY)).toEqual(['a']);
+    expect(reviewedBefore(saved, TODAY)).toEqual(['e__1', 'e__2']);
+    expect(reviewedBefore({ ...saved, day: TODAY }, TODAY)).toEqual(['e__1']);
+    expect(reviewedBefore({ ...saved, review: '' }, TODAY)).toEqual(['e__1']);
   });
 
-  it('keeps what was given when the day of the same exam changes, not for a new exam', () => {
+  it('keeps what was given and finished when the day of the same exam changes', () => {
     expect(planFor('2026-12-20', saved, TODAY)).toEqual({
       exam: '2026-12-20',
       day: '',
       today: [],
       given: ['a', 'b', 'c'],
+      finished: ['a'],
+      review: '',
+      reviewed: ['e__1', 'e__2'],
     });
+  });
+
+  it('starts a new exam over, after the last one passed', () => {
     const over = { ...saved, exam: '2026-12-01' };
-    expect(planFor('2027-02-01', over, TODAY).given).toEqual([]);
+    expect(planFor('2027-02-01', over, TODAY)).toEqual(fresh('2027-02-01'));
     expect(planFor('2027-02-01', null, TODAY)).toEqual(fresh('2027-02-01'));
+  });
+});
+
+describe('toggleFinished', () => {
+  it('marks a topic finished in the order marked, and takes the mark back', () => {
+    const one = toggleFinished(fresh('2026-12-18'), 'b');
+    const two = toggleFinished(one, 'a');
+    expect(two.finished).toEqual(['b', 'a']);
+    expect(toggleFinished(two, 'b').finished).toEqual(['a']);
+  });
+
+  it('never moves the plan: the same topics, today and after', () => {
+    const saved = savedOn(TODAY, ['a'], []);
+    const marked = toggleFinished(saved, 'a');
+    expect(buildPlan({ saved: marked, today: TODAY, topics: TOPICS })).toEqual(
+      buildPlan({ saved, today: TODAY, topics: TOPICS }),
+    );
   });
 });
 
@@ -139,14 +204,14 @@ describe('buildPlan', () => {
   });
 
   it("keeps today's topics through the day", () => {
-    const saved = { exam: '2026-12-18', day: TODAY, today: ['a', 'b'], given: [] };
+    const saved = savedOn(TODAY, ['a', 'b']);
     const plan = study(buildPlan({ saved, today: TODAY, topics: TOPICS }));
     expect(plan.today).toEqual(['a', 'b']);
     expect(plan.next.flatMap((d) => d.topics)).not.toContain('b');
   });
 
   it('never gives a topic twice: a new day goes on from the topics not given yet', () => {
-    const saved = { exam: '2026-12-18', day: '2026-12-05', today: ['b'], given: ['a'] };
+    const saved = savedOn('2026-12-05', ['b'], ['a']);
     const plan = study(buildPlan({ saved, today: TODAY, topics: TOPICS }));
     expect(plan.today).toEqual(['c']);
     expect(plan.next.flatMap((d) => d.topics)).toEqual(TOPICS.slice(3));
@@ -154,15 +219,30 @@ describe('buildPlan', () => {
 
   it('spreads the topics of a day the plan was not opened over the days left', () => {
     // Given on the 3rd, opened again on the 6th: the 4th and the 5th gave nothing.
-    const saved = { exam: '2026-12-18', day: '2026-12-03', today: ['a'], given: [] };
+    const saved = savedOn('2026-12-03', ['a']);
     const plan = study(buildPlan({ saved, today: TODAY, topics: TOPICS }));
     expect(plan.today).toEqual(['b']);
     expect([...plan.today, ...plan.next.flatMap((d) => d.topics)]).toEqual(TOPICS.slice(1));
   });
 
   it('forgets saved topics the course no longer has', () => {
-    const saved = { exam: '2026-12-18', day: TODAY, today: ['gone'], given: [] };
+    const saved = savedOn(TODAY, ['gone']);
     expect(study(buildPlan({ saved, today: TODAY, topics: TOPICS })).today).toEqual(['a']);
+  });
+
+  it('mixes in review from the middle: once half the topics were given on earlier days', () => {
+    const on = (given: string[]) =>
+      study(buildPlan({ saved: savedOn('2026-12-05', [], given), today: TODAY, topics: TOPICS }));
+    expect(study(buildPlan({ saved: fresh('2026-12-18'), today: TODAY, topics: TOPICS })).mix).toBe(
+      false,
+    );
+    expect(on(TOPICS.slice(0, 4)).mix).toBe(false);
+    expect(on(TOPICS.slice(0, 5)).mix).toBe(true);
+    // Today's own topics do not count: they are not given before today.
+    expect(
+      study(buildPlan({ saved: savedOn(TODAY, TOPICS.slice(0, 6)), today: TODAY, topics: TOPICS }))
+        .mix,
+    ).toBe(false);
   });
 
   it('turns to review in the last 2 days, or when every topic was given; a late start studies', () => {

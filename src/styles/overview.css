@@ -443,6 +443,20 @@ button.plan-topic:hover {
   white-space: nowrap;
   color: var(--course);
 }
+.plan-topic.is-finished > span:first-child {
+  opacity: 0.6;
+}
+.plan-topic.is-finished .plan-topic-name {
+  text-decoration: line-through;
+}
+.plan-review-tag {
+  padding: 1px 8px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--recurring) 14%, transparent);
+  color: var(--recurring);
+  font-size: 12px;
+  font-weight: 700;
+}
 .plan-days {
   margin-block-start: 12px;
   padding-block-start: 12px;
