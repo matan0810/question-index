@@ -207,6 +207,14 @@ export const EXAM_FORMAT: ExamFormat = {
     { label: '102 נק׳ אפשריות', variant: 'accent' },
     { label: 'מקסימום 100', variant: 'accent' },
     { label: 'חומר סגור', variant: 'neutral' },
-    { label: '3 שעות', variant: 'neutral' },
   ],
+  // The exam of 02.02.26: one of 2 proofs, one of 2 computations, and 10 true-or-false.
+  shape: {
+    hours: 3,
+    parts: [
+      { choose: 1, points: 26, chapters: [{ chapter: 'א', questions: 2 }] },
+      { choose: 1, points: 26, chapters: [{ chapter: 'ב', questions: 2 }] },
+      { points: 50, chapters: [{ chapter: 'ג', questions: 10 }] },
+    ],
+  },
 };

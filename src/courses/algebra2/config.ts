@@ -280,6 +280,19 @@ export const EXAM_FORMAT: ExamFormat = {
     { label: '10 שאלות, ענו על 7', variant: 'accent' },
     { label: 'מקסימום 100 נקודות', variant: 'accent' },
     { label: 'ללא חומר עזר', variant: 'neutral' },
-    { label: '3 שעות', variant: 'neutral' },
   ],
+  // The exam of 19.03.26: 10 questions, 7 answered, 100 points.
+  shape: {
+    hours: 3,
+    parts: [
+      {
+        choose: 7,
+        points: 100,
+        chapters: [
+          { chapter: 'א', questions: 4 },
+          { chapter: 'ג', questions: 6 },
+        ],
+      },
+    ],
+  },
 };

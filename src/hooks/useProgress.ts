@@ -36,11 +36,19 @@ export function useProgress(courseId: string) {
   );
 
   const resetProgress = useCallback(() => save(new Set()), [save]);
+  const markDone = useCallback(
+    (keys: readonly string[]) => {
+      if (keys.some((k) => !done.has(k))) save(new Set([...done, ...keys]));
+    },
+    [done, save],
+  );
 
   return {
     isDone,
     toggleDone,
     resetProgress,
+    /** Marks these questions done, as a simulation checked them. */
+    markDone,
     doneCount: done.size,
   };
 }

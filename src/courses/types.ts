@@ -127,12 +127,32 @@ export interface FormatBadge {
   variant: 'accent' | 'neutral';
 }
 
+/** One part of the exam's shape: its questions by chapter, and how many to answer. */
+export interface ShapePart {
+  /** How many of the part's questions are answered; all of them when unset. */
+  choose?: number;
+  /** What the part is worth: each question is worth this over `choose` (or over all). */
+  points: number;
+  chapters: { chapter: string; questions: number }[];
+}
+
+/**
+ * The exam as it is set now, for a simulation: written once per course, and the only place
+ * to change when the format changes (README, "A new exam format").
+ */
+export interface ExamShape {
+  hours: number;
+  parts: ShapePart[];
+}
+
 export interface ExamFormat {
   latestSession?: string;
   latestDate?: string;
   lecturer?: string;
   chapters: FormatChapter[];
+  /** The rules of the exam; its length comes from `shape`. */
   badges: FormatBadge[];
+  shape: ExamShape;
 }
 
 export interface CourseData {

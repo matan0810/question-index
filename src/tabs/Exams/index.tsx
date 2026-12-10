@@ -12,6 +12,7 @@ import ExamFilters, { type ExamFilterState } from './ExamFilters';
 import ExamList from './ExamList';
 import OpenExam from './OpenExam';
 import Icon from '../../components/ui/Icon';
+import Simulation, { type SimulationProps } from './Simulation';
 
 export interface ExamsProps extends ExamFilterState {
   queryFilter: string;
@@ -30,6 +31,9 @@ export interface ExamsProps extends ExamFilterState {
   goToTopic: (topic: string) => void;
   goToType: (type: string) => void;
   study: StudyMarks | null;
+  simulation: SimulationProps;
+  sim: boolean;
+  openSim: (on: boolean) => void;
 }
 
 // The exams: a list on one side and the open exam as a paper on the other. On a phone the
@@ -85,6 +89,13 @@ export default function ExamsTab(props: ExamsProps) {
   const chapterColor = (key: string) =>
     props.chapters.find((c) => c.key === key)?.color ?? 'var(--dark)';
 
+  if (props.sim)
+    return (
+      <div className="exams exams-sim">
+        <Simulation {...props.simulation} back={() => props.openSim(false)} />
+      </div>
+    );
+
   if (phone && open)
     return (
       <div className="exams">
@@ -112,6 +123,14 @@ export default function ExamsTab(props: ExamsProps) {
         />
       )}
       <nav className="exams-aside" aria-label={STRINGS.examsListLabel}>
+        <button
+          type="button"
+          className="pill-button exams-sim-open"
+          onClick={() => props.openSim(true)}
+        >
+          <Icon name="play" size={15} />
+          {props.simulation.state.current ? STRINGS.simContinue : STRINGS.simOpen}
+        </button>
         <label className="exams-search">
           <Icon name="search" size={16} />
           <input

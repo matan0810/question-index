@@ -10,6 +10,7 @@ import Insights from '../tabs/Insights';
 import Overview from '../tabs/Overview';
 import type { PlanCardProps } from '../tabs/Overview/Plan';
 import QuestionsTab from '../tabs/Questions';
+import type { SimulationProps } from '../tabs/Exams/Simulation';
 
 interface Props {
   course: CourseData;
@@ -35,12 +36,25 @@ interface Props {
   widenYears: (() => void) | null;
   /** The study plan, on top of Overview. */
   plan: PlanCardProps;
+  /** The simulation, in the exams tab. */
+  simulation: SimulationProps;
 }
 
 // The open tab, given what it needs of the course and the page's state.
 export default function CourseTabs(props: Props) {
-  const { course, exams, tab, navigation, study, marked, start, widenYears, plan, ...state } =
-    props;
+  const {
+    course,
+    exams,
+    tab,
+    navigation,
+    study,
+    marked,
+    start,
+    widenYears,
+    plan,
+    simulation,
+    ...state
+  } = props;
   const data = {
     exams,
     topicHe: course.TOPIC_HE,
@@ -68,6 +82,7 @@ export default function CourseTabs(props: Props) {
           goToTopic={goToTopic}
           goToType={goToType}
           study={study}
+          simulation={simulation}
         />
       );
     case 'search':

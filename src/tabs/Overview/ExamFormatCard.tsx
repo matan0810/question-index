@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Chapter, ExamFormat } from '../../courses/types';
-import { STRINGS, formatSource } from '../../strings';
+import { STRINGS, formatSource, hoursText } from '../../strings';
 import { chapterShortName } from '../../utils/chapters';
 
 interface Props {
@@ -42,15 +42,14 @@ export default function ExamFormatCard({ chapters, format }: Props) {
           );
         })}
       </ul>
-      {format.badges.length > 0 && (
-        <ul className="format-rules">
-          {format.badges.map((b) => (
-            <li key={b.label} className={b.variant === 'accent' ? 'is-accent' : undefined}>
-              {b.label}
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul className="format-rules">
+        {format.badges.map((b) => (
+          <li key={b.label} className={b.variant === 'accent' ? 'is-accent' : undefined}>
+            {b.label}
+          </li>
+        ))}
+        <li>{hoursText(format.shape.hours)}</li>
+      </ul>
     </section>
   );
 }

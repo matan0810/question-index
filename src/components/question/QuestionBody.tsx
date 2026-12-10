@@ -9,10 +9,12 @@ interface Props extends Pick<QuestionLinks, 'topicName' | 'isExcluded' | 'goToTo
   topic: string;
   /** The parts differ in topic: each names its own. Otherwise none does. */
   perPart: boolean;
+  /** Text only, no topic at all: in a simulation the topic gives the way away. */
+  bare?: boolean;
 }
 
 // A question's text: its opening, then each part once, with its own subparts under it.
-export default function QuestionBody({ layout, topic, perPart, ...links }: Props) {
+export default function QuestionBody({ layout, topic, perPart, bare, ...links }: Props) {
   const { stem, parts } = layout;
   // A part names its topic when the parts differ; a subpart, when it differs from its part's.
   const line = (p: LaidSubpart, shown: string | null) => (
@@ -21,7 +23,7 @@ export default function QuestionBody({ layout, topic, perPart, ...links }: Props
       <span className="question-part-text">
         <MathText>{p.text}</MathText>
       </span>
-      {shown && (
+      {shown && !bare && (
         <span className="question-part-topic">
           <button type="button" onClick={() => links.goToTopic(shown)}>
             {links.topicName(shown)}

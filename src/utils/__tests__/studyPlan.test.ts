@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE_LIST } from '../../courses';
 import { questionKeysByTopic, topTopics } from '../insights';
-import { questionKey } from '../keys';
-import { examsNewestFirst } from '../examTime';
 import { reservedCodes } from '../reserved';
 import {
   addDays,
@@ -11,7 +9,6 @@ import {
   buildPlan,
   dayOf,
   daysBetween,
-  examForReview,
   examDayValid,
   givenBefore,
   isDay,
@@ -59,7 +56,6 @@ const savedOn = (day: string, today: string[], given: string[] = []): SavedPlan 
   today,
   given,
 });
-const none = () => false;
 
 function study(plan: Plan) {
   if (plan.kind !== 'study') throw new Error(`expected a study plan, got ${plan.kind}`);
@@ -526,40 +522,6 @@ describe('buildPlan, on every course', () => {
       }
     });
   }
-});
-
-describe('examForReview, on every course', () => {
-  for (const course of COURSE_LIST.filter((c) => c.EXAMS.length)) {
-    const { EXAMS } = course;
-    const last = examsNewestFirst(EXAMS)[0];
-    const maxYear = Math.max(...EXAMS.map((e) => e.year));
-
-    it(`${course.id}: the newest exam, its later session first, skipping one already started`, () => {
-      expect(last?.year).toBe(maxYear);
-      expect(examForReview(EXAMS, none)).toBe(last);
-      if (!last) return;
-      const started = new Set(last.questions.slice(0, 1).map((q) => questionKey(last, q)));
-      const next = examForReview(EXAMS, (k) => started.has(k));
-      expect(next).not.toBe(last);
-      expect(next?.year).toBeLessThanOrEqual(maxYear);
-    });
-  }
-
-  it('falls back to the newest when every exam was started, and to nothing without exams', () => {
-    const exams = COURSE_LIST[0]?.EXAMS ?? [];
-    expect(examForReview(exams, () => true)).toBe(examsNewestFirst(exams)[0]);
-    expect(examForReview([], none)).toBeNull();
-  });
-
-  it('takes an exam kept clean first, while it is untouched', () => {
-    const exams = COURSE_LIST[0]?.EXAMS ?? [];
-    const [first, second] = reservedCodes(exams, null);
-    const kept = new Set([second ?? '']);
-    expect(examForReview(exams, none, kept)?.code).toBe(second);
-    const touched = exams.find((e) => e.code === second);
-    const started = new Set(touched?.questions.slice(0, 1).map((q) => questionKey(touched, q)));
-    expect(examForReview(exams, (k) => started.has(k), kept)?.code).toBe(first);
-  });
 });
 
 describe('practiceTopics', () => {

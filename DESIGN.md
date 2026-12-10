@@ -362,8 +362,8 @@ looks around.
   question to give drops out of the plan. The order of topics still counts every exam, since
   it is a statistic.
 - **Days:** the topics not given yet are split evenly over the days before the last 2, which
-  are review: the questions marked hard and one full exam (a reserved one with nothing solved,
-  else the newest with nothing solved; newest by the exam's date). When the plan is made in
+  are review: the questions marked hard and a simulation ("להתחיל סימולציה", or "להמשיך
+  סימולציה" while one runs; see Simulation). When the plan is made in
   those last days, they go to topics. Recomputed from today on every visit: a day the plan was
   not opened gave nothing, so its topics are spread over the days left. Once every topic was
   given, the rest is review.
@@ -436,6 +436,40 @@ itself; a hand-picked list stays as picked, minus exams the course no longer has
 - The heatmap, Insights and the header's numbers count every exam; they show no question's
   text.
 
+### Simulation
+
+A whole exam in real time (`src/utils/simulation.ts`, `useSimulation`; the owner's choices).
+It opens from "סימולציה" above the exams list and from the plan's last days, at its own
+address, and shows one of three screens by what is saved.
+
+- **The exam's shape** is written once per course, in `EXAM_FORMAT.shape` of its `config.ts`:
+  its length in hours and its parts, each with its questions by chapter, how many are answered
+  (`choose`) and what the part is worth. When the format changes, only it changes; the
+  Overview's exam card takes its length from it. `courseData.test.ts` checks every chapter is
+  the course's, every count is above 0, `choose` is no more than the part's questions and the
+  parts are worth 100 or more. The shapes now follow each course's newest exam.
+- **Before:** the exam to sit, "מבחן מורכב" by default or one of the reserved exams as it was
+  set; for the composed one, its shape, which the student may change for this time only (−/+
+  per chapter, up to what the chapter can give; "לצורה הרגילה" restores it; a part answers no
+  more than it holds, and a question keeps its worth); and the time, the shape's by default.
+- **Composing:** for each place of the shape, a whole question in that chapter alone, from an
+  exam not reserved: of the topic most likely to be asked (`topicPriority`) that this exam has
+  not asked yet, the newest. First a question not solved and not in an earlier simulation,
+  across the chapter's topics; then one not solved; then any. A chapter with more places than
+  topics asks a topic again. The questions given are saved (up to 300), so the next
+  simulation gives others, with no chance involved.
+- **During:** only each question's number, text and points, by part with "ענו על N מתוך M";
+  no topic, type, mark or link. A clock above counts on from the saved start, so closing the
+  page does not stop it, as in a real exam; there is no pause. When the set time is up: "הזמן
+  נגמר." with "לבדיקה" and "עוד קצת", which hides the notice while the clock runs on.
+  "סיימתי" ends it early.
+- **Checking:** each question now with its topic, and "פתרתי", "חלקית" or "לא". The estimated
+  grade counts a question solved at its points and half solved at half, the best `choose` of a
+  part, out of 100, or out of what a smaller shape can give, and the time it took. Under them,
+  the topics of the questions not fully solved, each opening its questions, with "להוסיף
+  להיום" while the plan is studying. "לסיים" marks the questions solved done and the rest hard,
+  so the plan brings them back (Study plan, "Hard comes back"), and returns to the exams.
+
 ### First-visit guide
 
 Four short steps over the course page (`src/components/layout/Guide`, `useGuide`), each
@@ -477,6 +511,7 @@ Hash addresses, so GitHub Pages serves every one of them.
 | `…&walk=<key>` or `…&walk=end`  | Questions, today's walk, one question (plan) |
 | `…&ladder=<topic>&review=<key>` | Questions, the day's review question (plan)  |
 | `…&exam=<code>`                 | Exams, the open exam                         |
+| `…&tab=exams&sim=1`             | Exams, the simulation                        |
 | `…&activeLecturer=`             | The header's lecturer filter                 |
 | `…&guide=1`                     | The first-visit guide, open                  |
 

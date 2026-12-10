@@ -83,6 +83,18 @@ describe('the spec', () => {
     expect(parsed.course.university).not.toBe('');
     expect(Object.keys(parsed.questionTypes).length).toBeGreaterThan(0);
     expect(parsed.examFormat.chapters).toEqual([{ key: 'א', points: 0, description: '' }]);
+    expect(parsed.examFormat.shape).toEqual({
+      hours: 3,
+      parts: [{ points: 100, chapters: [{ chapter: 'א', questions: 1 }] }],
+    });
+  });
+
+  it('refuses a shape with a count that is not above 0', () => {
+    const shape = {
+      hours: 3,
+      parts: [{ points: 100, chapters: [{ chapter: 'א', questions: 0 }] }],
+    };
+    expect(() => parseSpec({ ...base, examFormat: { shape } })).toThrow(/questions/);
   });
 
   it('may keep the course off the home page while its exams are entered', () => {

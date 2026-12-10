@@ -209,6 +209,37 @@ export const STRINGS = {
   rareTitle: 'נדירים',
   rareSub: 'במבחן אחד או שניים',
 
+  // A practice exam in real time.
+  simOpen: 'סימולציה',
+  planSimStart: 'להתחיל סימולציה',
+  simContinue: 'להמשיך סימולציה',
+  simTitle: 'סימולציה של מבחן',
+  simIntro: 'מבחן שלם בזמן אמת. בזמן המבחן רואים רק את השאלות והניקוד, ובסוף בודקים לבד.',
+  simWhich: 'איזה מבחן',
+  simMix: 'מבחן מורכב',
+  simReservedHint: 'מבחן שנשמר לסימולציה, כמו שהוא.',
+  simShape: 'צורת המבחן',
+  simShapeReset: 'לצורה הרגילה',
+  simTime: 'זמן',
+  simHours: 'שעות',
+  simMinutes: 'דקות',
+  simStart: 'להתחיל',
+  simBack: 'למבחנים',
+  simClock: 'הזמן שעבר מתוך הזמן שהוגדר',
+  simTimeUp: 'הזמן נגמר.',
+  simToCheck: 'לבדיקה',
+  simGoOn: 'עוד קצת',
+  simFinish: 'סיימתי',
+  simCheckTitle: 'בדיקה',
+  simCheckIntro: 'לכל שאלה: עד כמה פתרתם אותה?',
+  simFull: 'פתרתי',
+  simPartly: 'חלקית',
+  simNone: 'לא',
+  simWeak: 'נושאים לחזור אליהם',
+  simAddToday: 'להוסיף להיום',
+  simAdded: 'נוסף להיום',
+  simClose: 'לסיים',
+  simCloseHint: 'שאלות שפתרתם יסומנו "פתרתי", והשאר יסומנו "קשה" ויחזרו בתוכנית.',
   examsSearch: 'חיפוש במבחנים',
   examsFilters: 'סינון',
   examsAllYears: 'כל השנים',
@@ -309,6 +340,25 @@ export const changesShort = (from: number, min: number, narrowed: boolean) =>
 export const changesVersus = (earlier: number, of: number) => `לעומת ${earlier} מתוך ${of}`;
 export const examTitle = (year: number, session: string, semester: string) =>
   [year, session, semester].filter(Boolean).join(' · ');
+/** A length of time as h:mm, or h:mm:ss with seconds. */
+export const clockText = (seconds: number, withSeconds = false) => {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  return withSeconds ? `${h}:${pad(m)}:${pad(seconds % 60)}` : `${h}:${pad(m)}`;
+};
+export const simMixHint = (questions: number) =>
+  `${questions} שאלות במבנה של המבחן האחרון, מהנושאים הצפויים, קודם כאלה שעוד לא פתרתם.`;
+export const simPartText = (choose: number | undefined, questions: number) =>
+  choose !== undefined && choose < questions
+    ? `ענו על ${choose} מתוך ${questions}`
+    : `${questions} שאלות`;
+export const simFewer = (chapter: string) => `פחות שאלות: ${chapter}`;
+export const simMoreOf = (chapter: string) => `עוד שאלה: ${chapter}`;
+export const simPartName = (n: number) => `חלק ${n}`;
+export const simScoreText = (score: number) => `ציון משוער: ${score}`;
+export const simTook = (seconds: number) => `לקח ${clockText(seconds)} שעות`;
+export const simQuestionResult = (n: string) => `שאלה ${n}: עד כמה פתרתם?`;
 export const hoursText = (hours: number) => (hours === 1 ? 'שעה' : `${hours} שעות`);
 export const pointsText = (points: number) => `${points} ${STRINGS.topPoints}`;
 export const sectionText = (choose: number | undefined, of: number, points: number | undefined) =>
@@ -404,7 +454,6 @@ export const planShare = (share: number) => {
 };
 export const planAll = (days: number) => `כל התוכנית · ${days} ימים`;
 export const planHard = (n: number) => `${n} שאלות שסימנתם קשות`;
-export const planFullExam = (title: string) => `מבחן שלם: ${title}`;
 export const planStartMeta = (n: number) => (n === 1 ? 'שאלה אחת' : `${n} שאלות, אחת אחרי השנייה`);
 export const weekdayShort = (day: number) => weekdayName(day).replace('יום ', '');
 export const planOffDay = (day: string) => `${weekdayName(weekday(day))} ${shortDate(day)}`;

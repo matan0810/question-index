@@ -2,6 +2,7 @@ import { useCallback } from 'react';
 import { useLatest } from './useLatest';
 import { useUrlParam } from './useUrlParam';
 import { SEARCH_KEYS } from './useSearchFilters';
+import { SIM } from './useExamFilters';
 import type { Params, SetParams } from './params';
 
 export function useTabNavigation(
@@ -60,6 +61,19 @@ export function useTabNavigation(
     [setParamsRef],
   );
 
+  // The simulation, in the exams tab, with its own address.
+  const goToSim = useCallback(
+    () =>
+      setParamsRef.current((prev) => {
+        const next = new URLSearchParams(prev);
+        next.set('tab', 'exams');
+        next.delete('exam');
+        next.set(SIM, '1');
+        return next;
+      }),
+    [setParamsRef],
+  );
+
   // Back to Overview, where the study plan is, leaving the Questions tab's filters behind.
   const goToPlan = useCallback(
     () =>
@@ -77,6 +91,7 @@ export function useTabNavigation(
 
   return {
     activeTab,
+    goToSim,
     goToPlan,
     setActiveTab,
     goToQuestions,

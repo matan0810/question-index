@@ -1,0 +1,284 @@
+import { describe, expect, it } from 'vitest';
+import { COURSE_LIST } from '../../courses';
+import type { ExamShape } from '../../courses/types';
+import { exam, question } from '../../test/fixtures';
+import { questionKey } from '../keys';
+import {
+  chapterSupply,
+  composeExam,
+  examSim,
+  parseSim,
+  pointsEach,
+  simClock,
+  simKeys,
+  simScore,
+  withCounts,
+  withUsed,
+} from '../simulation';
+
+// Topic "a" is asked in every exam, "b" in two, "c" in one: the order to draw them in.
+const exams = [
+  exam({
+    code: 'old',
+    year: 2020,
+    questions: [
+      question({ id: '1', topic: 'a' }),
+      question({ id: '2', topic: 'b' }),
+      question({ id: '3', topic: 'c' }),
+    ],
+  }),
+  exam({
+    code: 'mid',
+    year: 2022,
+    questions: [question({ id: '1', topic: 'a' }), question({ id: '2', topic: 'b' })],
+  }),
+  exam({
+    code: 'new',
+    year: 2024,
+    questions: [
+      question({ id: '1', topic: 'a' }),
+      question({ id: '2', topic: 'x', chapter: 'ב' }),
+      question({ id: '3', topic: 'y', missing: true }),
+    ],
+  }),
+];
+const one = (questions: number, choose?: number): ExamShape => ({
+  hours: 3,
+  parts: [{ ...(choose ? { choose } : {}), points: 100, chapters: [{ chapter: 'א', questions }] }],
+});
+const none = new Set<string>();
+const compose = (
+  shape: ExamShape,
+  opts: { reserved?: string[]; done?: string[]; used?: string[] } = {},
+) =>
+  simKeys(
+    composeExam(
+      shape,
+      exams,
+      new Set(opts.reserved),
+      () => false,
+      (k) => (opts.done ?? []).includes(k),
+      new Set(opts.used),
+    ),
+  );
+
+describe('composing an exam', () => {
+  it('asks the most likely topics first, each once, the newest question of each', () => {
+    expect(compose(one(3))).toEqual(['new__1', 'mid__2', 'old__3']);
+  });
+
+  it('keeps to the chapter, and never gives a missing question', () => {
+    const shape: ExamShape = {
+      hours: 3,
+      parts: [{ points: 100, chapters: [{ chapter: 'ב', questions: 3 }] }],
+    };
+    expect(compose(shape)).toEqual(['new__2']);
+  });
+
+  it('leaves out the reserved exams', () => {
+    expect(compose(one(1), { reserved: ['new'] })).toEqual(['mid__1']);
+  });
+
+  it('gives a question not solved first, then one not in an earlier simulation', () => {
+    expect(compose(one(1), { done: ['new__1'] })).toEqual(['mid__1']);
+    expect(compose(one(1), { used: ['new__1'] })).toEqual(['mid__1']);
+    expect(compose(one(1), { done: ['new__1', 'mid__1', 'old__1'] })).toEqual(['mid__2']);
+  });
+
+  it('asks a topic again only when the chapter has no other, and never a question twice', () => {
+    const keys = compose(one(6));
+    expect(keys.slice(0, 3)).toEqual(['new__1', 'mid__2', 'old__3']);
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(keys).toHaveLength(6);
+  });
+
+  it('a second simulation gives other questions', () => {
+    const first = compose(one(2));
+    const second = compose(one(2), { used: first });
+    expect(second.some((k) => first.includes(k))).toBe(false);
+  });
+
+  it('counts what each chapter can give', () => {
+    expect(chapterSupply(exams, none)).toEqual(
+      new Map([
+        ['א', 6],
+        ['ב', 1],
+      ]),
+    );
+  });
+});
+
+describe('the student’s own shape', () => {
+  const shape: ExamShape = {
+    hours: 3,
+    parts: [
+      {
+        choose: 8,
+        points: 104,
+        chapters: [
+          { chapter: 'א', questions: 3 },
+          { chapter: 'ב', questions: 5 },
+          { chapter: 'ג', questions: 1 },
+        ],
+      },
+    ],
+  };
+
+  it('keeps a question’s worth, and answers no more than the part has', () => {
+    expect(pointsEach(shape.parts[0] ?? { points: 0, chapters: [] })).toBe(13);
+    const less = withCounts(shape, [[1, 2, 0]]);
+    expect(less.parts).toEqual([
+      {
+        choose: 3,
+        points: 39,
+        chapters: [
+          { chapter: 'א', questions: 1 },
+          { chapter: 'ב', questions: 2 },
+        ],
+      },
+    ]);
+    expect(withCounts(shape, [[0, 0, 0]]).parts).toEqual([]);
+    expect(withCounts(shape, [[3, 6, 1]]).parts[0]?.choose).toBe(8);
+  });
+});
+
+describe('a reserved exam as it was set', () => {
+  it('keeps its parts, choices and points, without a missing question', () => {
+    const e = exam({
+      code: 'r',
+      parts: [
+        { name: 'חלק א', choose: 1, points: 20, from: ['1', '2'] },
+        { name: 'חלק ב', points: 80, from: ['3', '4'] },
+      ],
+      questions: [
+        question({ id: '1', points: 20 }),
+        question({ id: '2' }),
+        question({ id: '3', points: 40 }),
+        question({ id: '4', missing: true }),
+      ],
+    });
+    expect(examSim(e)).toEqual([
+      {
+        choose: 1,
+        questions: [
+          { key: 'r__1', points: 20 },
+          { key: 'r__2', points: 20 },
+        ],
+      },
+      { questions: [{ key: 'r__3', points: 40 }] },
+    ]);
+  });
+});
+
+describe('the grade', () => {
+  const parts = [
+    {
+      choose: 2,
+      questions: [
+        { key: 'a', points: 30 },
+        { key: 'b', points: 30 },
+        { key: 'c', points: 30 },
+      ],
+    },
+    { questions: [{ key: 'd', points: 50 }] },
+  ];
+
+  it('counts the best answered questions, half for half solved, up to 100', () => {
+    expect(simScore(parts, {})).toBe(0);
+    expect(simScore(parts, { a: 'full', b: 'none', c: 'part' })).toBe(45);
+    expect(simScore(parts, { a: 'full', b: 'full', c: 'full', d: 'full' })).toBe(100);
+  });
+
+  it('is out of what a smaller shape can give', () => {
+    expect(simScore([{ questions: [{ key: 'a', points: 13 }] }], { a: 'part' })).toBe(50);
+  });
+});
+
+describe('the clock', () => {
+  it('counts on from the start and says when the time is up', () => {
+    expect(simClock(1000, 61_000, 1)).toEqual({ elapsed: 60, over: true });
+    expect(simClock(1000, 31_000, 1)).toEqual({ elapsed: 30, over: false });
+    expect(simClock(5000, 1000, 1).elapsed).toBe(0);
+  });
+});
+
+describe('what is saved', () => {
+  const running = {
+    source: 'mix',
+    parts: [
+      {
+        choose: 1,
+        questions: [
+          { key: 'a', points: 50 },
+          { key: 'b', points: 50 },
+        ],
+      },
+    ],
+    minutes: 180,
+    startedAt: 1000,
+    endedAt: 0,
+    overtime: false,
+    results: { a: 'full', b: 'great', c: 'full' },
+  };
+
+  it('reads a good simulation back, dropping what it does not know', () => {
+    expect(parseSim({ current: running, used: ['a', 'a', 7] })).toEqual({
+      current: { ...running, results: { a: 'full' } },
+      used: ['a'],
+    });
+  });
+
+  it('drops a simulation with a bad time, no questions or a bad choice', () => {
+    expect(parseSim({ current: { ...running, minutes: 0 } })?.current).toBeNull();
+    expect(parseSim({ current: { ...running, minutes: 1e6 } })?.current).toBeNull();
+    expect(parseSim({ current: { ...running, startedAt: 'x' } })?.current).toBeNull();
+    expect(parseSim({ current: { ...running, parts: [] } })?.current).toBeNull();
+    expect(
+      parseSim({
+        current: { ...running, parts: [{ choose: 9, questions: [{ key: 'a', points: 1 }] }] },
+      })?.current?.parts[0]?.choose,
+    ).toBe(1);
+    expect(parseSim('x')).toBeUndefined();
+    expect(parseSim({})).toEqual({ current: null, used: [] });
+  });
+
+  it('keeps the questions used, the newest last', () => {
+    expect(withUsed(['a', 'b'], ['b', 'c'])).toEqual(['a', 'b', 'c']);
+  });
+});
+
+describe.each(COURSE_LIST.map((c) => [c.COURSE.number, c] as const))('course %s', (_, c) => {
+  const { shape } = c.EXAM_FORMAT;
+  const reserved = new Set(c.EXAMS.slice(-2).map((e) => e.code));
+  const byKey = new Map(
+    c.EXAMS.flatMap((e) => e.questions.map((q) => [questionKey(e, q), { e, q }] as const)),
+  );
+  const parts = composeExam(shape, c.EXAMS, reserved, c.isExcluded, () => false, new Set());
+
+  it('fills every place of its shape from the right chapter, never from a reserved exam', () => {
+    shape.parts.forEach((part, i) => {
+      const chapters = part.chapters.flatMap((ch) => Array<string>(ch.questions).fill(ch.chapter));
+      const got = parts[i]?.questions ?? [];
+      expect(got.map((q) => byKey.get(q.key)?.q.chapter)).toEqual(chapters);
+      for (const q of got) expect(reserved.has(byKey.get(q.key)?.e.code ?? '')).toBe(false);
+    });
+    const keys = simKeys(parts);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it('is worth 100 or more, as its exam is', () => {
+    expect(simScore(parts, Object.fromEntries(simKeys(parts).map((k) => [k, 'full'])))).toBe(100);
+    const worth = parts.reduce(
+      (n, p) =>
+        n + p.questions.slice(0, p.choose ?? p.questions.length).reduce((m, q) => m + q.points, 0),
+      0,
+    );
+    expect(worth).toBeGreaterThanOrEqual(100);
+  });
+
+  it('a second simulation gives other questions', () => {
+    const used = new Set(simKeys(parts));
+    const next = simKeys(composeExam(shape, c.EXAMS, reserved, c.isExcluded, () => false, used));
+    expect(next.filter((k) => used.has(k))).toEqual([]);
+  });
+});

@@ -1,6 +1,4 @@
 import type { Exam, Trap } from '../courses/types';
-import { questionKey } from './keys';
-import { examsNewestFirst } from './examTime';
 import { questionKeysByTopic } from './insights';
 import { laddersOf, topicQuestions, type Candidate, type Rung } from './ladder';
 import { examOfKey } from './reserved';
@@ -426,23 +424,4 @@ export function planLadders(
   const questions = topicQuestions(exams, keys);
   const ladders = laddersOf(questions, traps);
   return { topics: ranked.filter((t) => ladders.has(t)), ladders, questions };
-}
-
-/**
- * The full exam for the last days: one kept clean for it if one is still untouched, else the
- * newest with nothing solved in it, else the newest.
- */
-export function examForReview(
-  exams: readonly Exam[],
-  isDone: (key: string) => boolean,
-  reserved: ReadonlySet<string> = new Set(),
-): Exam | null {
-  const newest = examsNewestFirst(exams);
-  const untouched = (e: Exam) => !e.questions.some((q) => isDone(questionKey(e, q)));
-  return (
-    newest.find((e) => reserved.has(e.code) && untouched(e)) ??
-    newest.find(untouched) ??
-    newest[0] ??
-    null
-  );
 }

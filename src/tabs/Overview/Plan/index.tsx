@@ -27,13 +27,15 @@ export interface PlanCardProps {
   /** Opens today's questions one at a time, at a question by its key. */
   openWalk: (key: string) => void;
   openHard: () => void;
-  openExam: (code: string) => void;
+  /** A simulation is under way. */
+  simRunning: boolean;
+  openSim: () => void;
 }
 
 // The study plan on top of Overview: one date, then today's topics, the next days and, at the
 // end, the review. It asks nothing else and never nags.
 export default function PlanCard(props: PlanCardProps) {
-  const { state, hard, reserved, openTopic, openReview, openWalk, openHard, openExam } = props;
+  const { state, hard, reserved, openTopic, openReview, openWalk, openHard } = props;
   const [editing, setEditing] = useState(false);
   // The settings as the form holds them, from the plan's own when it opens.
   const [tuning, setTuning] = useState<TuningState | null>(null);
@@ -108,7 +110,12 @@ export default function PlanCard(props: PlanCardProps) {
     return card(
       STRINGS.planReviewTitle,
       when,
-      <PlanReview hard={hard} exam={state.fullExam} openHard={openHard} openExam={openExam} />,
+      <PlanReview
+        hard={hard}
+        simRunning={props.simRunning}
+        openHard={openHard}
+        openSim={props.openSim}
+      />,
     );
 
   const actions = (topic: string, on: string) => (

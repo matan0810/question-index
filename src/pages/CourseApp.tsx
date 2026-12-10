@@ -24,6 +24,8 @@ import { useSearchFilters } from '../hooks/useSearchFilters';
 import { useStudyGuide } from '../hooks/useStudyGuide';
 import { usePlanViews } from '../hooks/usePlanViews';
 import { useReserved } from '../hooks/useReserved';
+import { useSimulation } from '../hooks/useSimulation';
+import { useSimulationView } from '../hooks/useSimulationView';
 import { useStudyPlan } from '../hooks/useStudyPlan';
 import { useTabNavigation } from '../hooks/useTabNavigation';
 import { courseTitle } from '../strings';
@@ -65,12 +67,18 @@ export default function CourseApp({ course }: { course: CourseData }) {
   const isHard = useCallback((key: string) => hasLabel(key, 'hard'), [hasLabel]);
   const guide = useStudyGuide(course, exams, isDone, isHard);
   const reserved = useReserved(id, EXAMS);
-  const plan = useStudyPlan(course, isDone, reserved.set, labels.hardKeys);
+  const plan = useStudyPlan(course, reserved.set, labels.hardKeys);
+  const { markDone } = progress;
+  const { markHard } = labels;
+  const marks = useMemo(() => ({ markDone, markHard }), [markDone, markHard]);
+  const sim = useSimulation(course, reserved.set, isDone, marks);
+  const simulation = useSimulationView(course, sim, reserved.set, plan, navigation.goToTopic);
   const { planned, countdown, card } = usePlanViews(
     plan,
     navigation,
     labels.countOf('hard'),
     reserved.codes.length,
+    sim.current !== null,
   );
 
   // On a phone the header stays short: where to start opens Overview instead.
@@ -151,6 +159,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
           marked={marked}
           start={phone && !marked ? start : null}
           plan={card}
+          simulation={simulation}
           widenYears={widenYears}
         />
         <Footer />

@@ -8,6 +8,7 @@ import type {
   Course,
   ExamFormat,
   FormatBadge,
+  ExamShape,
   FormatChapter,
   QuestionKind,
   QuestionType,
@@ -98,6 +99,39 @@ function trap(raw: unknown, i: number): Trap {
   };
 }
 
+const count = (v: unknown, path: string): number => {
+  if (typeof v !== 'number' || !(v > 0)) throw new SpecError(`${path}: a number above 0`);
+  return v;
+};
+
+// The exam's shape for a simulation; without one, a question from each chapter for 100 points.
+function examShape(v: unknown, chapters: FormatChapter[]): ExamShape {
+  if (v === undefined)
+    return {
+      hours: 3,
+      parts: [{ points: 100, chapters: chapters.map((c) => ({ chapter: c.key, questions: 1 })) }],
+    };
+  const s = record(v, 'examFormat.shape');
+  return {
+    hours: count(s.hours, 'examFormat.shape.hours'),
+    parts: list(s.parts, 'examFormat.shape.parts').map((raw, i) => {
+      const p = record(raw, `examFormat.shape.parts[${i}]`);
+      const path = `examFormat.shape.parts[${i}]`;
+      return {
+        ...(p.choose === undefined ? {} : { choose: count(p.choose, `${path}.choose`) }),
+        points: count(p.points, `${path}.points`),
+        chapters: list(p.chapters, `${path}.chapters`).map((c, j) => {
+          const ch = record(c, `${path}.chapters[${j}]`);
+          return {
+            chapter: text(ch.chapter, `${path}.chapters[${j}].chapter`),
+            questions: count(ch.questions, `${path}.chapters[${j}].questions`),
+          };
+        }),
+      };
+    }),
+  };
+}
+
 function examFormat(v: unknown, chapters: Chapter[]): ExamFormat {
   const f = v === undefined ? {} : record(v, 'examFormat');
   const formatChapters: FormatChapter[] =
@@ -123,6 +157,7 @@ function examFormat(v: unknown, chapters: Chapter[]): ExamFormat {
     latestDate: text(f.latestDate, 'examFormat.latestDate', ''),
     chapters: formatChapters,
     badges,
+    shape: examShape(f.shape, formatChapters),
   };
 }
 

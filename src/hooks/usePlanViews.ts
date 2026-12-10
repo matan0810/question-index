@@ -12,8 +12,10 @@ export function usePlanViews(
   hard: number,
   /** How many exams are kept clean for a practice exam. */
   reserved: number,
+  /** A simulation is under way. */
+  simRunning: boolean,
 ) {
-  const { goToQuestions, goToExam } = navigation;
+  const { goToQuestions, goToSim } = navigation;
   const openTopic = useCallback(
     // A topic's ladder, which never holds a question of an exam kept for a simulation.
     (topic: string) => goToQuestions({ [LADDER]: topic }),
@@ -44,7 +46,8 @@ export function usePlanViews(
     openReview,
     openWalk,
     openHard,
-    openExam: goToExam,
+    simRunning,
+    openSim: goToSim,
   };
   return { planned: countdown !== null, countdown, card };
 }

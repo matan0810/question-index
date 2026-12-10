@@ -503,6 +503,20 @@ export const EXAM_FORMAT: ExamFormat = {
     { label: '9 שאלות, ענו על 8', variant: 'accent' },
     { label: "13 נק' לשאלה · מקס' 100", variant: 'accent' },
     { label: 'מחשבון בלבד', variant: 'neutral' },
-    { label: '3 שעות', variant: 'neutral' },
   ],
+  // The exam of 20.08.25: 9 questions of 13 points, 8 answered.
+  shape: {
+    hours: 3,
+    parts: [
+      {
+        choose: 8,
+        points: 104,
+        chapters: [
+          { chapter: 'א', questions: 3 },
+          { chapter: 'ב', questions: 5 },
+          { chapter: 'ג', questions: 1 },
+        ],
+      },
+    ],
+  },
 };

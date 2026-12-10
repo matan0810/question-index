@@ -765,6 +765,74 @@ async function main() {
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   step('plan: its settings keep days free, aim to pass and leave out known topics, and change');
 
+  // The simulation: composed to the course's shape, which the student may change; the clock
+  // runs from the saved start; only the questions show; checking marks them.
+  await page.goto(`${url}#/course/discrete?tab=exams`);
+  await page.getByRole('button', { name: 'סימולציה', exact: true }).click();
+  await page.getByText(/^9 שאלות במבנה של המבחן האחרון/).waitFor();
+  await page.getByRole('button', { name: /^פחות שאלות: פרק ב/ }).click();
+  await page.getByText(/^8 שאלות במבנה של המבחן האחרון/).waitFor();
+  await page.getByLabel('שעות').fill('0');
+  await page.getByLabel('דקות').fill('1');
+  await page.getByRole('button', { name: 'להתחיל' }).click();
+  await page.locator('.sim-clock').waitFor();
+  assert.match(page.url(), /sim=1/, 'the simulation has its own address');
+  assert.equal(await page.locator('.sim-run .paper-question').count(), 8, 'the shape as changed');
+  assert.equal(
+    await page.locator('.sim-run :is(.question-tags, .question-part-topic, .study-menu)').count(),
+    0,
+    'no topic, type or mark during the exam',
+  );
+  const simKeys = await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('sim_80181'));
+    saved.current.startedAt -= 2 * 60 * 1000;
+    localStorage.setItem('sim_80181', JSON.stringify(saved));
+    return saved.current.parts.flatMap((p) => p.questions.map((q) => q.key));
+  });
+  await page.reload();
+  await page.getByText('הזמן נגמר.').waitFor();
+  await page.getByRole('button', { name: 'עוד קצת' }).click();
+  await page.getByText('הזמן נגמר.').waitFor({ state: 'detached' });
+  await page.getByRole('button', { name: 'סיימתי' }).click();
+  const results = page.locator('.sim-result [role=group]');
+  await results.nth(0).getByRole('button', { name: 'פתרתי' }).click();
+  await results.nth(1).getByRole('button', { name: 'לא' }).click();
+  await page.getByText('ציון משוער: 13', { exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'נושאים לחזור אליהם' }).waitFor();
+  await page.getByRole('button', { name: 'לסיים' }).click();
+  await page.getByRole('button', { name: 'סימולציה', exact: true }).waitFor();
+  const marks = await page.evaluate(() => [
+    JSON.parse(localStorage.getItem('progress_80181') ?? '[]'),
+    JSON.parse(localStorage.getItem('labels_80181') ?? '{}'),
+  ]);
+  assert.ok(marks[0].includes(simKeys[0]), 'solved is marked done');
+  assert.ok(marks[1][simKeys[1]]?.includes('hard'), 'not solved is marked hard');
+  assert.ok(marks[1][simKeys[2]]?.includes('hard'), 'not checked is marked hard');
+  // From the plan, in its last days.
+  await page.goto(`${url}#/course/discrete`);
+  await plan.getByLabel('תאריך המבחן').fill(await inDays(5));
+  await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
+  await plan.locator('.plan-topics > li.has-menu').first().waitFor();
+  const two = await inDays(2);
+  const dayBefore = await inDays(-1);
+  await page.evaluate(
+    ([exam, day]) => {
+      const saved = JSON.parse(localStorage.getItem('plan_80181'));
+      localStorage.setItem('plan_80181', JSON.stringify({ ...saved, exam, day }));
+    },
+    [two, dayBefore],
+  );
+  await page.reload();
+  await page.getByRole('button', { name: 'להתחיל סימולציה' }).click();
+  await page.locator('.sim-start').waitFor();
+  assert.match(page.url(), /tab=exams.*sim=1|sim=1.*tab=exams/, 'the plan opens the simulation');
+  await page.evaluate(() =>
+    ['plan_80181', 'sim_80181', 'progress_80181', 'labels_80181'].forEach((k) =>
+      localStorage.removeItem(k),
+    ),
+  );
+  step('simulation: a shape to change, a clock that runs on, bare questions, a check that marks');
+
   // Exams kept for a simulation: the newest 2 by default, tagged in the lists, managed only in
   // the settings: how many, and whether to leave them out of the lists.
   const tags = (where) => page.locator(`${where} .reserved-tag`);

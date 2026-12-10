@@ -46,9 +46,12 @@ Live at https://matan0810.github.io/question-index/
    drafted by `matan0810/huji_tests_loader` (its CLAUDE.md has the steps); each keeps its
    library file name as `source`. The shape of an exam, a question and a part is
    `Exam` in `src/courses/types.ts`.
-3. `npm run check` validates the new data, and `npm run data:report` lists what it still
+3. Set the exam's shape for a simulation in `EXAM_FORMAT.shape` of `config.ts` (the spec's
+   `examFormat.shape`): its hours and its parts, each with its questions by chapter, how many
+   are answered and what the part is worth. When the exam's format changes, change only that.
+4. `npm run check` validates the new data, and `npm run data:report` lists what it still
    lacks. What is required and what is recommended: `DESIGN.md`, "Course data".
-4. Run `node scripts/brand.ts` once the course is on the home page, and again after new
+5. Run `node scripts/brand.ts` once the course is on the home page, and again after new
    exams: each course's link card shows its numbers, and `npm run check` fails while a card
    is missing or out of date.
 

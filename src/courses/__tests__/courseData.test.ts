@@ -19,6 +19,28 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
     exam.questions.filter((q) => !q.missing).map((q) => [`${exam.code}/${q.id}`, q] as const),
   );
 
+  it('sets a shape for a simulation that its chapters can fill', () => {
+    const { hours, parts } = course.EXAM_FORMAT.shape;
+    expect(hours).toBeGreaterThan(0);
+    expect(parts.length).toBeGreaterThan(0);
+    const chapters = new Set(course.CHAPTERS.map((c) => c.key));
+    let total = 0;
+    for (const part of parts) {
+      const questions = part.chapters.reduce((n, c) => n + c.questions, 0);
+      for (const c of part.chapters) {
+        expect(chapters.has(c.chapter), c.chapter).toBe(true);
+        expect(Number.isInteger(c.questions) && c.questions > 0).toBe(true);
+      }
+      if (part.choose !== undefined) {
+        expect(Number.isInteger(part.choose) && part.choose > 0).toBe(true);
+        expect(part.choose).toBeLessThanOrEqual(questions);
+      }
+      expect(part.points).toBeGreaterThan(0);
+      total += part.points;
+    }
+    expect(total).toBeGreaterThanOrEqual(100);
+  });
+
   it('has a unique code per exam', () => {
     const codes = EXAMS.map((e) => e.code);
     expect(new Set(codes).size).toBe(codes.length);

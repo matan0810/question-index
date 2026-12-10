@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { CourseData, Exam } from '../courses/types';
+import type { CourseData } from '../courses/types';
 import { topicChapters } from '../utils/insights';
 import { chapterGroups, type ChapterGroup } from '../utils/planTuning';
 import { withMore, type Rung } from '../utils/ladder';
@@ -18,7 +18,6 @@ import {
   moveTopic,
   restoreTopic,
   dayOf,
-  examForReview,
   examDayValid,
   givenBefore,
   parsePlan,
@@ -82,7 +81,6 @@ export interface StudyPlanState {
   walkAt: string;
   setWalkAt: (key: string) => void;
   /** For the last days: the newest exam with nothing solved in it, else the newest. */
-  fullExam: Exam | null;
   /** Builds the plan, or changes it, with the student's settings and the topics they know. */
   setExam: (day: Day, tuning: Tuning, known: readonly string[]) => void;
   /** The settings now, the defaults before a plan. */
@@ -106,7 +104,6 @@ const save = (courseId: string, plan: SavedPlan | null) => {
  */
 export function useStudyPlan(
   course: CourseData,
-  isDone: (key: string) => boolean,
   reserved: ReadonlySet<string>,
   /** The questions marked hard, which come back spaced out. */
   hardKeys: readonly string[],
@@ -260,8 +257,6 @@ export function useStudyPlan(
     [],
   );
 
-  const fullExam = useMemo(() => examForReview(EXAMS, isDone, reserved), [EXAMS, isDone, reserved]);
-
   const setExam = useCallback((day: Day, tuning: Tuning, known: readonly string[]) => {
     const now = dayOf(new Date());
     if (!examDayValid(day, now)) return;
@@ -324,7 +319,6 @@ export function useStudyPlan(
     walk,
     walkAt: saved?.at ?? '',
     setWalkAt,
-    fullExam,
     setExam,
     tuning: saved ? { off: saved.off, offDates: saved.offDates, goal: saved.goal } : NO_TUNING,
     groups,

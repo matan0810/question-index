@@ -36,9 +36,17 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   goal, "ציון 100" by default or "לעבור את המבחן", which leaves out the least asked 30% of the
   topics and says what that would have left on past exams; and the topics you already know,
   by chapter, which leave the plan marked finished.
+- A simulation: a whole exam in real time, from "סימולציה" in Exams or the study plan's last
+  days. By default it is composed from past exams to the shape of the newest one, from the
+  topics most likely to be asked and questions not solved yet, and the shape and the time can
+  be changed before starting; a reserved exam can be sat as it was set instead. During it only
+  the questions and their points show, and the clock runs on while the page is closed. At the
+  end you say how each question went, and see an estimated grade and the topics to go back to;
+  closing it marks the questions solved, and the rest hard so the plan brings them back.
 
 ### Changed
 
+- The study plan's last days offer a simulation in place of one full past exam.
 - A topic of the study plan opens up to three of its questions in order, in place of all those
   not solved yet: the one that keeps coming back, the newest, and one asked another way.
 - The study plan no longer marks a topic done after three solved questions, and no longer

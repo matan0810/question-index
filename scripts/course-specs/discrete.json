@@ -140,11 +140,30 @@
       {
         "label": "מחשבון בלבד",
         "variant": "neutral"
-      },
-      {
-        "label": "3 שעות",
-        "variant": "neutral"
       }
-    ]
+    ],
+    "shape": {
+      "hours": 3,
+      "parts": [
+        {
+          "choose": 8,
+          "points": 104,
+          "chapters": [
+            {
+              "chapter": "א",
+              "questions": 3
+            },
+            {
+              "chapter": "ב",
+              "questions": 5
+            },
+            {
+              "chapter": "ג",
+              "questions": 1
+            }
+          ]
+        }
+      ]
+    }
   }
 }
