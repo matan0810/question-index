@@ -588,9 +588,9 @@
 }
 /* In a list, unmarked stays quiet and marked stands out, so the eye finds what is finished. */
 .walk-end-topics .pill-button[aria-pressed='false'] {
-  border: 1px solid var(--done-text);
+  border: 1px solid var(--action-ink);
   background: none;
-  color: var(--done-text);
+  color: var(--action-ink);
 }
 .walk-end .walk-back {
   margin-block-start: 14px;

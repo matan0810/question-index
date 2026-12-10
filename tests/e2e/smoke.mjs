@@ -721,12 +721,13 @@ async function main() {
   await page.goto(`${url}#/course/discrete`);
   await plan.getByLabel('תאריך המבחן').fill(await inDays(12));
   await plan.getByText('להתאים את התוכנית', { exact: true }).click();
-  const [todayName, todayCell, weekLater] = await page.evaluate(() => {
+  const [todayName, todayCell, weekLater, examEve] = await page.evaluate(() => {
     const names = ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳', 'יום ו׳', 'שבת'];
     const label = (d) =>
       `${names[d.getDay()]} ${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
     const now = new Date();
-    return [names[now.getDay()], label(now), label(new Date(now.getTime() + 7 * 864e5))];
+    const ahead = (n) => label(new Date(now.getTime() + n * 864e5));
+    return [names[now.getDay()], label(now), ahead(7), ahead(11)];
   });
   const dayCell = (name) => plan.getByRole('button', { name, exact: true });
   const pressed = async (name) => (await dayCell(name).getAttribute('aria-pressed')) === 'true';
@@ -735,6 +736,11 @@ async function main() {
   assert.ok((await pressed(todayCell)) && (await pressed(weekLater)), 'the weekday is free');
   await dayCell(weekLater).click();
   assert.ok((await pressed(todayCell)) && !(await pressed(weekLater)), 'one day came back');
+  await plan.getByText(/^\d+ ימי לימוד ו־2 ימי חזרה עד המבחן$/).waitFor();
+  // A day of the last review is freed by its own tap, and comes back.
+  await dayCell(examEve).click();
+  await plan.getByText(/^\d+ ימי לימוד ו־יום חזרה אחד עד המבחן$/).waitFor();
+  await dayCell(examEve).click();
   await plan.getByText(/^\d+ ימי לימוד ו־2 ימי חזרה עד המבחן$/).waitFor();
   await plan.getByRole('radio', { name: /^לעבור את המבחן/ }).check();
   await plan.getByText(/במבחנים קודמים מה שנשאר כיסה בממוצע \d+%/).waitFor();
@@ -875,19 +881,19 @@ async function main() {
   };
   const keep = async (n) => {
     await openSettings();
-    const count = settings.getByRole('group', { name: 'לשמור את האחרונים' });
+    const count = settings.getByRole('group', { name: 'כמה מהאחרונים' });
     await count.getByRole('button', { name: n, exact: true }).click();
     await closeSettings();
   };
-  await keep('אף אחד');
+  await keep('בלי');
   await tags('.exam-item').first().waitFor({ state: 'detached' });
   await keep('3');
   await tags('.exam-item').nth(2).waitFor();
   assert.equal(await tags('.exam-item').count(), 3, 'three when asked');
   await keep('2');
   await openSettings();
-  const hide = settings.getByLabel('להסתיר אותם מהמבחנים ומהשאלות');
-  await hide.check();
+  const listing = settings.getByRole('group', { name: 'בלשוניות מבחנים ושאלות' });
+  await listing.getByRole('button', { name: 'מוסתרים' }).click();
   await closeSettings();
   await tags('.exam-item').first().waitFor({ state: 'detached' });
   await page.locator('.exams-order').getByText('בלי מבחני הסימולציה').waitFor();
@@ -913,12 +919,12 @@ async function main() {
   await page.locator('.question-row').first().waitFor();
   assert.equal(await tags('.question-row').count(), 0, 'left out of the questions too');
   await openSettings();
-  await hide.uncheck();
+  await listing.getByRole('button', { name: 'מכוסים' }).click();
   await closeSettings();
   await tags('.question-row').first().waitFor();
   await page.goto(`${url}#/course/discrete`);
   await page.locator('.plan-reserved').getByRole('button', { name: 'שינוי' }).click();
-  await settings.getByRole('group', { name: 'לשמור את האחרונים' }).waitFor();
+  await settings.getByRole('group', { name: 'כמה מהאחרונים' }).waitFor();
   await closeSettings();
   step(
     'reserved: the newest exams tagged and covered until shown, how many and whether listed set in the settings alone, still opened by address',

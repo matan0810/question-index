@@ -9,6 +9,16 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- A day of the study plan's last review can be freed in the calendar too, with a tap of its
+  own.
+- The main buttons take the course's colour, like the rest of its page, and the study plan's
+  date field has a visible label.
+- The settings' exams for a simulation: how many of the newest in one row, with "בחירה" to
+  pick them by hand (each with its date), and a clear choice between covered and hidden in
+  the lists. The settings' title and close button stay in view while it scrolls.
+
 ## [1.7.0] - 2026-12-10
 
 ### Added

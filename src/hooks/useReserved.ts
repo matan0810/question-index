@@ -73,6 +73,8 @@ export function useReserved(courseId: string, exams: readonly Exam[]): ReservedS
       examsNewestFirst(exams).map((e) => ({
         code: e.code,
         name: examTitle(e.year, sessionName(e.moed), examSemesterLabel(e)),
+        // A day, when the exam has one; some carry only their year.
+        date: e.date?.includes('.') ? e.date : '',
       })),
     [exams],
   );

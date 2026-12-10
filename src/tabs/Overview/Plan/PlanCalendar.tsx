@@ -22,7 +22,7 @@ interface Props {
 const WEEK = [0, 1, 2, 3, 4, 5, 6];
 
 // The days to the exam, to keep some free: a tap frees a day, a weekday's name frees it in
-// every week. The last days of review and the exam show, but are not for freeing.
+// every week. A day of the last review is freed only on its own; the exam is not.
 export default function PlanCalendar({ days, change, today, exam }: Props) {
   const [all, setAll] = useState(false);
   const weeks = calendar(days, today, exam);
@@ -47,10 +47,10 @@ export default function PlanCalendar({ days, change, today, exam }: Props) {
           if (c.kind === 'blank') return <span key={i} />;
           const cls = `plan-cal-day is-${c.kind}${c.today ? ' is-today' : ''}`;
           const date = Number(c.day.slice(8));
-          if (c.kind === 'exam' || c.kind === 'review')
+          if (c.kind === 'exam')
             return (
               <span key={c.day} className={cls} title={planOffDay(c.day)}>
-                {c.kind === 'exam' ? STRINGS.planOffExam : date}
+                {STRINGS.planOffExam}
               </span>
             );
           return (

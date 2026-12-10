@@ -22,7 +22,7 @@ The design tokens are in `src/styles/global.css`, light (`:root`) and dark (`:ro
 The direction is editorial, like a printed study booklet: warm paper (`--bg`), black rules,
 Frank Ruhl Libre for numbers and Heebo for text, square cards with a hard 2px offset shadow.
 Each course has its own colour, the colour of its first chapter, carried by the title, the
-course card, the active tab and the bars.
+course card, the active tab, the bars and the main buttons (`--action`; green outside a course).
 Switching between light and dark cross-fades the whole page in about a quarter of a second
 (a view transition), and every colour changes in the same frame, so no control lags behind;
 with reduced motion, or in a browser without view transitions, it changes at once.
@@ -343,8 +343,9 @@ looks around.
     המבחן"). A tap on a day frees it; a tap on a weekday's name frees it in every week, and
     a day of a free weekday can then be tapped back to study. One saved list of days that
     break the weekly rule serves both ways; a weekday tapped again drops its days from that
-    list, so the whole column follows it. The last 2 days and the exam show but cannot be
-    freed. Under it: the days of study and of review left. The topics spread over the days of
+    list, so the whole column follows it. The exam cannot be freed; a day of the last 2 is freed
+    only by a tap of its own, never by its weekday, and on it the review card says the day is
+    free and still offers the review. Under it: the days of study and of review left. The topics spread over the days of
     study only; a topic moved to a free day stays there. When today is free, the card says so
     and offers "עוד נושא להיום", and the day brings no review question and no hard returns. If
     every day is free, every day counts as a day of study.
@@ -410,9 +411,10 @@ address shows the usual list.
 ### Reserved exams
 
 Exams kept for a simulation, a real, timed practice exam at the end (`src/utils/reserved.ts`,
-`useReserved`). They are managed in one place, the settings, per course: "לשמור את האחרונים",
-none ("אף אחד"), 1, 2 or 3 of the newest, or a hand-picked list of the course's exams, newest
-first (8 shown, then "עוד N"), and whether to leave them out of the lists. The default is the 2 newest
+`useReserved`). They are managed in one place, the settings, per course, in one row "כמה
+מהאחרונים": none ("בלי"), 1, 2 or 3 of the newest, or "בחירה", a hand-picked list of the
+course's exams, newest first, each with its date when known (8 shown, then "עוד N"); and
+"בלשוניות מבחנים ושאלות": "מכוסים" or "מוסתרים". The default is the 2 newest
 by the exam's date (`dd.mm.yy`; with none, by year, then by place in the list). Until the
 student changes it nothing is saved, so a new exam added to the site becomes reserved by
 itself; a hand-picked list stays as picked, minus exams the course no longer has.
@@ -427,7 +429,7 @@ itself; a hand-picked list stays as picked, minus exams the course no longer has
   stay in view. Shown text is not remembered: a reload covers it again. The blurred text is
   still in the page, which keeps a question's length in view: it guards against a glance, not
   against a student who sets out to read it.
-- "להסתיר אותם מהמבחנים ומהשאלות" leaves them out of both lists; an exam's own address still
+- "מוסתרים" leaves them out of both lists; an exam's own address still
   opens it, covered. Wherever they are left out, the count above the list says so ("בלי
   מבחני הסימולציה").
 - There is no box for them in the filters: it replaced "hide the latest year", and the old

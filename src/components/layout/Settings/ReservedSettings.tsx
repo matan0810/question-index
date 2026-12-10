@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { STRINGS, moreValues } from '../../../strings';
+import { STRINGS, moreValues, reservedKept } from '../../../strings';
 import { RESERVED_CHOICES } from '../../../utils/reserved';
 
 export interface SettingsReserved {
-  /** Every exam of the course, the newest first, with its name. */
-  exams: readonly { code: string; name: string }[];
+  /** Every exam of the course, the newest first, with its name and its day if known. */
+  exams: readonly { code: string; name: string; date: string }[];
   codes: readonly string[];
   /** How many of the newest are kept, or null when they were chosen by hand. */
   count: number | null;
@@ -18,8 +18,23 @@ export interface SettingsReserved {
 /** A hand-picked list starts with this many of the newest exams. */
 const SHOWN = 8;
 
-// The exams kept for a simulation: how many of the newest, in a tap, or which ones, and
-// whether to leave them out of the lists. The one place they are managed.
+function Choice(props: {
+  label: string;
+  options: { key: string; text: string; on: boolean; pick: () => void }[];
+}) {
+  return (
+    <span className="theme-choice is-wide" role="group" aria-label={props.label}>
+      {props.options.map((o) => (
+        <button key={o.key} type="button" aria-pressed={o.on} onClick={o.pick}>
+          {o.text}
+        </button>
+      ))}
+    </span>
+  );
+}
+
+// The exams kept for a simulation: how many of the newest, or which ones by hand, and whether
+// the lists show them covered or leave them out. The one place they are managed.
 export default function ReservedSettings({ reserved }: { reserved: SettingsReserved }) {
   const { exams, codes, count } = reserved;
   const [picking, setPicking] = useState(count === null);
@@ -36,32 +51,30 @@ export default function ReservedSettings({ reserved }: { reserved: SettingsReser
     <section className="settings-section">
       <h3>{STRINGS.reservedTitle}</h3>
       <p className="settings-note">{STRINGS.reservedNote}</p>
-      <div className="settings-row">
-        <span>{STRINGS.reservedCount}</span>
-        <span className="theme-choice" role="group" aria-label={STRINGS.reservedCount}>
-          {RESERVED_CHOICES.map((n) => (
-            <button
-              key={n}
-              type="button"
-              aria-pressed={count === n}
-              onClick={() => {
-                reserved.setCount(n);
-                setPicking(false);
-              }}
-            >
-              {n === 0 ? STRINGS.reservedNone : n}
-            </button>
-          ))}
-        </span>
-      </div>
-      <p className="reserved-names">{names.length ? names.join(', ') : STRINGS.reservedNoneLeft}</p>
+      <h4 className="settings-label">{STRINGS.reservedCount}</h4>
+      <Choice
+        label={STRINGS.reservedCount}
+        options={[
+          ...RESERVED_CHOICES.map((n) => ({
+            key: String(n),
+            text: n === 0 ? STRINGS.reservedNone : String(n),
+            on: !picking && count === n,
+            pick: () => {
+              reserved.setCount(n);
+              setPicking(false);
+            },
+          })),
+          { key: 'pick', text: STRINGS.reservedOther, on: picking, pick: () => setPicking(true) },
+        ]}
+      />
       {picking ? (
         <fieldset className="reserved-pick">
           <legend className="visually-hidden">{STRINGS.reservedPick}</legend>
           {shown.map((e) => (
             <label key={e.code}>
               <input type="checkbox" checked={chosen.has(e.code)} onChange={() => toggle(e.code)} />
-              {e.name}
+              <span>{e.name}</span>
+              {e.date && <small>{e.date}</small>}
             </label>
           ))}
           {exams.length > SHOWN && (
@@ -71,19 +84,32 @@ export default function ReservedSettings({ reserved }: { reserved: SettingsReser
           )}
         </fieldset>
       ) : (
-        <button type="button" className="text-button" onClick={() => setPicking(true)}>
-          {STRINGS.reservedOther}
-        </button>
+        <p className="reserved-names">
+          {names.length ? reservedKept(names) : STRINGS.reservedNoneLeft}
+        </p>
       )}
       {codes.length > 0 && (
-        <label className="reserved-hide">
-          <input
-            type="checkbox"
-            checked={reserved.hide}
-            onChange={(e) => reserved.setHide(e.target.checked)}
+        <>
+          <h4 className="settings-label">{STRINGS.reservedShown}</h4>
+          <p className="settings-note">{STRINGS.reservedShownNote}</p>
+          <Choice
+            label={STRINGS.reservedShown}
+            options={[
+              {
+                key: 'covered',
+                text: STRINGS.reservedCovered,
+                on: !reserved.hide,
+                pick: () => reserved.setHide(false),
+              },
+              {
+                key: 'hidden',
+                text: STRINGS.reservedHidden,
+                on: reserved.hide,
+                pick: () => reserved.setHide(true),
+              },
+            ]}
           />
-          {STRINGS.reservedHide}
-        </label>
+        </>
       )}
     </section>
   );

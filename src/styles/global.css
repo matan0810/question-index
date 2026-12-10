@@ -43,6 +43,10 @@
   --done-bg: #e8f2ec;
   --done-border: #cfe6d7;
   --done-text: #1f5a38;
+  /* The main buttons: the course's colour inside a course, green outside one. */
+  --action: var(--done-text);
+  --action-text: var(--card-bg);
+  --action-ink: var(--done-text);
   --hard-bg: #fbeee6;
   --hard-border: #f3d6c4;
 
@@ -135,7 +139,15 @@ textarea {
 /* ============================================================
    PAGES
    ============================================================ */
+/* Dark keeps the button's colour; its outline and text are lightened to read on dark. */
+:root[data-dark] .course-page {
+  --action-ink: color-mix(in oklab, var(--course) 55%, #fff);
+}
 .course-page {
+  --action: var(--course);
+  --action-text: #fff;
+  --action-ink: var(--course);
+
   min-height: 100vh;
   direction: rtl;
   max-width: 1280px;

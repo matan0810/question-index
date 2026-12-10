@@ -120,6 +120,9 @@ export function parseTuning(value: object): Tuning {
  */
 export const isOffDay = (tuning: Pick<Tuning, 'off' | 'offDates'>, day: Day): boolean =>
   tuning.off.includes(weekday(day)) !== tuning.offDates.includes(day);
+/** A review day is freed only on its own, never by its weekday. */
+export const isReviewOff = (tuning: Pick<Tuning, 'offDates'>, day: Day): boolean =>
+  tuning.offDates.includes(day);
 
 /** What the student may set beyond the date, all optional. */
 export type Tuning = Pick<SavedPlan, 'off' | 'offDates' | 'goal'>;
@@ -304,7 +307,12 @@ export type Plan =
       /** How many topics the goal leaves out. */
       outOfGoal: number;
     }
-  | { kind: 'review'; daysLeft: number };
+  | {
+      kind: 'review';
+      daysLeft: number;
+      /** Today is a review day the student keeps free. */
+      off: boolean;
+    };
 
 export interface PlanInput {
   saved: SavedPlan;
@@ -329,7 +337,7 @@ export function buildPlan({ saved, today, topics: all }: PlanInput): Plan {
   const left = topics.filter((t) => !given.has(t));
   // The last days are review, unless the plan was made in them: then they go to topics.
   const inReview = daysLeft <= REVIEW_DAYS && topics.some((t) => given.has(t));
-  if (inReview || !left.length) return { kind: 'review', daysLeft };
+  if (inReview || !left.length) return { kind: 'review', daysLeft, off: isReviewOff(saved, today) };
   const studyDays = Math.max(1, daysLeft - REVIEW_DAYS);
   const review = daysLeft > REVIEW_DAYS;
 

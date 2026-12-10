@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { STRINGS } from '../../../strings';
 import { addDays, examDayValid, MAX_DAYS_AHEAD, type Day } from '../../../utils/studyPlan';
 
@@ -16,6 +16,7 @@ interface Props {
 export default function PlanDateForm(props: Props) {
   const { today, initial, submitLabel, submit, cancel, children } = props;
   const [value, setValue] = useState(initial ?? '');
+  const id = useId();
   const valid = examDayValid(value, today);
   return (
     <form
@@ -25,10 +26,14 @@ export default function PlanDateForm(props: Props) {
         if (valid) submit(value);
       }}
     >
+      {/* Seen, not only read out: a phone shows an empty date field with no hint in it. */}
+      <label className="plan-date-label" htmlFor={id}>
+        {STRINGS.planDate}
+      </label>
       <input
+        id={id}
         type="date"
         className="plan-date-input"
-        aria-label={STRINGS.planDate}
         min={addDays(today, 1)}
         max={addDays(today, MAX_DAYS_AHEAD)}
         value={value}

@@ -5,6 +5,7 @@ import {
   addDays,
   daysBetween,
   isOffDay,
+  isReviewOff,
   weekday,
   type Day,
   type Tuning,
@@ -29,7 +30,14 @@ export function toggleDay(tuning: Days, day: Day): Days {
 }
 
 export type CalendarDay =
-  { kind: 'blank' } | { kind: 'study' | 'off' | 'review' | 'exam'; day: Day; today: boolean };
+  | { kind: 'blank' }
+  | {
+      kind: 'study' | 'off' | 'review' | 'exam';
+      day: Day;
+      today: boolean;
+      /** One of the last days of review, studied or freed. */
+      review?: true;
+    };
 
 /** Weeks shown before the rest of a long calendar is asked for. */
 export const CALENDAR_WEEKS = 6;
@@ -45,15 +53,16 @@ export function calendar(tuning: Days, today: Day, exam: Day | null): CalendarDa
   const review = exam ? addDays(exam, -REVIEW_DAYS) : null;
   const cells: CalendarDay[] = Array.from({ length: weekday(today) }, () => ({ kind: 'blank' }));
   for (let day = today; daysBetween(day, last) >= 0; day = addDays(day, 1)) {
-    const kind =
-      day === exam
-        ? 'exam'
-        : review !== null && day >= review
-          ? 'review'
-          : isOffDay(tuning, day)
-            ? 'off'
-            : 'study';
-    cells.push({ kind, day, today: day === today });
+    const isToday = day === today;
+    if (day === exam) cells.push({ kind: 'exam', day, today: isToday });
+    else if (review !== null && day >= review)
+      cells.push({
+        kind: isReviewOff(tuning, day) ? 'off' : 'review',
+        day,
+        today: isToday,
+        review: true,
+      });
+    else cells.push({ kind: isOffDay(tuning, day) ? 'off' : 'study', day, today: isToday });
   }
   const weeks: CalendarDay[][] = [];
   for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
@@ -64,7 +73,7 @@ export function calendar(tuning: Days, today: Day, exam: Day | null): CalendarDa
 export function dayCount(weeks: readonly CalendarDay[][]): { study: number; review: number } {
   const cells = weeks.flat();
   const study = cells.filter((c) => c.kind === 'study').length;
-  const off = cells.filter((c) => c.kind === 'off').length;
+  const off = cells.filter((c) => c.kind === 'off' && !c.review).length;
   // Every day kept free means none is: the topics still need a day.
   return {
     study: study || off,

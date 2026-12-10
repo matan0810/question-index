@@ -1,6 +1,8 @@
 import { STRINGS, planHard } from '../../../strings';
 
 interface Props {
+  /** Today is a review day kept free. */
+  off: boolean;
   hard: number;
   /** A simulation is under way. */
   simRunning: boolean;
@@ -9,10 +11,10 @@ interface Props {
 }
 
 // The last days: what the student marked hard, and one full exam in real time.
-export default function PlanReview({ hard, simRunning, openHard, openSim }: Props) {
+export default function PlanReview({ off, hard, simRunning, openHard, openSim }: Props) {
   return (
     <>
-      <p className="plan-text">{STRINGS.planReviewBody}</p>
+      <p className="plan-text">{off ? STRINGS.planReviewOff : STRINGS.planReviewBody}</p>
       <div className="plan-actions">
         {hard > 0 && (
           <button type="button" className="pill-button" onClick={openHard}>

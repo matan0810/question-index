@@ -71,6 +71,7 @@ export default function PlanCard(props: PlanCardProps) {
       STRINGS.planReviewTitle,
       when,
       <PlanReview
+        off={plan.off}
         hard={hard}
         simRunning={props.simRunning}
         openHard={openHard}

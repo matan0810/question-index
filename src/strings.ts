@@ -153,13 +153,16 @@ export const STRINGS = {
   reservedTag: 'לסימולציה',
   reservedTitle: 'מבחנים לסימולציה',
   reservedNote:
-    'כדאי לשמור כמה מבחנים אחרונים ולפתור אותם בסוף, עם שעון ובלי עזרה, כמו במבחן האמיתי. תוכנית הלימוד לא תשתמש בהם, והשאלות שלהם מכוסות עד שתבחרו להציג אותן.',
-  reservedCount: 'לשמור את האחרונים',
-  reservedNone: 'אף אחד',
+    'מבחנים שנשמרים נקיים לסימולציה בסוף, עם שעון ובלי עזרה, כמו במבחן האמיתי. תוכנית הלימוד לא משתמשת בהם.',
+  reservedCount: 'כמה מהאחרונים',
+  reservedNone: 'בלי',
   reservedNoneLeft: 'אין מבחנים לסימולציה.',
-  reservedOther: 'לבחור מבחנים אחרים',
+  reservedOther: 'בחירה',
   reservedPick: 'המבחנים לסימולציה',
-  reservedHide: 'להסתיר אותם מהמבחנים ומהשאלות',
+  reservedShown: 'בלשוניות מבחנים ושאלות',
+  reservedShownNote: 'מכוסים: מופיעים, והתוכן מוסתר עד שלוחצים. מוסתרים: לא מופיעים בכלל.',
+  reservedCovered: 'מכוסים',
+  reservedHidden: 'מוסתרים',
   reservedLeftOut: 'בלי מבחני הסימולציה',
   coveredQuestion: 'השאלה שמורה לסימולציה',
   coveredShow: 'הצגת השאלה',
@@ -171,6 +174,7 @@ export const STRINGS = {
   planTomorrow: 'מחר',
   planReview: 'חזרה: השאלות שסימנתם קשות ומבחן שלם',
   planReviewTitle: 'חזרה אחרונה',
+  planReviewOff: 'היום יום חופש. אם בא לך, החזרה כאן.',
   planReviewBody: 'בימים האחרונים: השאלות שסימנתם קשות, ומבחן שלם אחד בזמן אמת.',
   planAlmostAll: 'כמעט בכל מבחן',
   planFew: 'במבחנים מעטים',
@@ -456,6 +460,7 @@ export const planHard = (n: number) => `${n} שאלות שסימנתם קשות`
 export const planStartMeta = (n: number) => (n === 1 ? 'שאלה אחת' : `${n} שאלות, אחת אחרי השנייה`);
 export const weekdayShort = (day: number) => weekdayName(day).replace('יום ', '');
 export const planOffDay = (day: string) => `${weekdayName(weekday(day))} ${shortDate(day)}`;
+export const reservedKept = (names: readonly string[]) => `נשמרים: ${names.join(', ')}`;
 export const planOffCount = (study: number, review: number) =>
   `${study === 1 ? 'יום לימוד אחד' : `${study} ימי לימוד`}${review ? ` ו־${review === 1 ? 'יום חזרה אחד' : `${review} ימי חזרה`}` : ''} עד המבחן`;
 export const planPassCost = (left: number, cost: { mean: number; worst: number } | null) =>

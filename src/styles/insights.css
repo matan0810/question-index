@@ -158,8 +158,8 @@
   padding: 10px 20px;
   border: 0;
   border-radius: 99px;
-  background: var(--done-text);
-  color: var(--card-bg);
+  background: var(--action);
+  color: var(--action-text);
   font: inherit;
   font-weight: 700;
   cursor: pointer;

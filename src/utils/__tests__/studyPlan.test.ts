@@ -463,7 +463,7 @@ describe('buildPlan', () => {
       today: '2026-12-16',
       topics: TOPICS,
     });
-    expect(inReview).toEqual({ kind: 'review', daysLeft: 2 });
+    expect(inReview).toEqual({ kind: 'review', daysLeft: 2, off: false });
     const allGiven = buildPlan({
       saved: { ...fresh('2026-12-18'), given: TOPICS },
       today: TODAY,

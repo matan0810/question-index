@@ -8,6 +8,7 @@ import { topicPriority } from '../priority';
 // 2026-12-10 is a Thursday.
 const TODAY = '2026-12-10';
 const EXAM = '2026-12-22';
+const EXAM_EVE = '2026-12-21';
 
 describe('days off', () => {
   it('a weekday is off every week, and one of its days can be set back to study', () => {
@@ -61,6 +62,25 @@ describe('calendar', () => {
     expect(calendar(toggleWeekday(NO_TUNING, 0), TODAY, EXAM).flat().at(-3)).toMatchObject({
       kind: 'review',
     });
+  });
+
+  it('a review day is freed by a tap of its own, and a second tap brings it back', () => {
+    const freed = toggleDay(t, '2026-12-21');
+    const day = calendar(freed, TODAY, EXAM)
+      .flat()
+      .find((c) => c.kind !== 'blank' && c.day === '2026-12-21');
+    expect(day).toMatchObject({ kind: 'off', review: true });
+    expect(dayCount(calendar(freed, TODAY, EXAM))).toEqual({ study: 7, review: 1 });
+    expect(kind('2026-12-21')).toBe('review');
+  });
+
+  it('a freed review day frees the plan on it', () => {
+    const saved = { ...planFor(EXAM, null, TODAY), ...toggleDay(NO_TUNING, EXAM_EVE) };
+    expect(buildPlan({ saved, today: EXAM_EVE, topics: [] })).toMatchObject({
+      kind: 'review',
+      off: true,
+    });
+    expect(buildPlan({ saved, today: '2026-12-20', topics: [] })).toMatchObject({ off: false });
   });
 
   it('every day free counts every day', () => {
