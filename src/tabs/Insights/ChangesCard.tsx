@@ -59,7 +59,7 @@ export default function ChangesCard(props: Props) {
         <div>
           <Column {...props} kind="up" rows={props.ups} />
           {rare.length > 0 && (
-            <>
+            <div className="changes-rare">
               <h3 className="changes-head">
                 {STRINGS.rareTitle} <small>{STRINGS.rareSub}</small>
               </h3>
@@ -72,7 +72,7 @@ export default function ChangesCard(props: Props) {
                   </li>
                 ))}
               </ul>
-            </>
+            </div>
           )}
         </div>
         <Column {...props} kind="down" rows={props.downs} />

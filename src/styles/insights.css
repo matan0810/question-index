@@ -532,7 +532,7 @@ button.ask-part:focus-visible {
   font-size: 13px;
   color: var(--muted);
 }
-.changes > div > .changes-head:not(:first-child) {
+.changes-rare {
   margin-top: 22px;
 }
 .rare-chips {
@@ -573,6 +573,14 @@ button.ask-part:focus-visible {
   .changes {
     gap: 20px;
   }
+  /* One column: rising, falling, then the rare ones, not the rare between the two. */
+  .changes > div:first-child {
+    display: contents;
+  }
+  .changes-rare {
+    order: 1;
+    margin-top: 0;
+  }
   .study-standing {
     flex-direction: column;
     align-items: stretch;
@@ -599,8 +607,10 @@ button.ask-part:focus-visible {
   .recurring-detail {
     margin: 0 0 14px;
   }
+  /* Stacked: the name and its numbers both start at the row's start (baseline would centre). */
   .change-row {
     flex-direction: column;
+    align-items: stretch;
     gap: 2px;
   }
   .change-values {

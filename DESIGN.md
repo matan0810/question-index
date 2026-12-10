@@ -233,7 +233,8 @@ line on top that says so, with "שינוי" leading to the filters. The numbers 
   point (a real button, for the keyboard) or a click on the curve opens exactly those topics'
   questions. No slider: the drawing is the control. Hidden below 12 topics with points.
 - **What changed:** up to 6 rising and 6 falling topics, each "N of recent against M of
-  earlier", and up to 6 rare topics (in 1 or 2 exams).
+  earlier", and up to 6 rare topics (in 1 or 2 exams), none of them already rising or falling; on a phone
+  the rare ones come last.
 
 ### Questions that keep coming back
 

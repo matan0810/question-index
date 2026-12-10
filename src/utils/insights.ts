@@ -196,11 +196,18 @@ export function topTopics(
     .slice(0, limit);
 }
 
-/** The topics in at most RARE_MAX_EXAMS exams, the rarest first. */
-export function rareTopics(exams: readonly Exam[], isExcluded: IsExcluded) {
+/**
+ * The topics in at most RARE_MAX_EXAMS exams, the rarest first, but those already listed as
+ * rising or falling: a topic is said once, and one on the rise is not one to skip.
+ */
+export function rareTopics(
+  exams: readonly Exam[],
+  isExcluded: IsExcluded,
+  listed: ReadonlySet<string> = new Set(),
+) {
   return [...examsByTopic(exams, isExcluded)]
     .map(([topic, codes]) => ({ topic, exams: codes.size }))
-    .filter((t) => t.exams <= RARE_MAX_EXAMS)
+    .filter((t) => t.exams <= RARE_MAX_EXAMS && !listed.has(t.topic))
     .sort((a, b) => a.exams - b.exams);
 }
 

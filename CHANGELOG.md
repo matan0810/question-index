@@ -9,6 +9,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Fixed
+
+- "מה השתנה לאחרונה" on a phone: each topic's name and numbers line up at the start, the rare
+  topics come after the falling ones, and a topic listed as rising or falling is not listed
+  again as rare.
+
 ## [1.7.1] - 2026-12-10
 
 ### Added

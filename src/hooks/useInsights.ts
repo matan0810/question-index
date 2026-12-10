@@ -24,19 +24,20 @@ export function useInsights(
   isExcluded: (topic: string) => boolean,
   recentFrom: number | undefined,
 ) {
-  return useMemo(
-    () => ({
+  return useMemo(() => {
+    const changes = topicChanges(exams, isExcluded, CHANGES, recentFrom);
+    const listed = new Set([...changes.ups, ...changes.downs].map((t) => t.topic));
+    return {
       periods: splitPeriods(exams, recentFrom),
       top: topTopics(exams, isExcluded, TOP_TOPICS, recentFrom),
-      ...topicChanges(exams, isExcluded, CHANGES, recentFrom),
-      rare: rareTopics(exams, isExcluded)
+      ...changes,
+      rare: rareTopics(exams, isExcluded, listed)
         .slice(0, RARE)
         .map((t) => t.topic),
       curve: pointsCoverage(exams, isExcluded),
       mix: typeMix(exams, TYPES, recentFrom),
       chapterOf: topicChapters(exams),
       keys: questionKeysByTopic(exams),
-    }),
-    [exams, isExcluded, recentFrom],
-  );
+    };
+  }, [exams, isExcluded, recentFrom]);
 }

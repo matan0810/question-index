@@ -140,6 +140,8 @@ describe('rareTopics', () => {
       exam({ code: '3', questions: [question({ topic: 'x' })] }),
     ];
     expect(rareTopics(e, none)).toEqual([{ topic: 'y', exams: 1 }]);
+    // One already listed as rising or falling is not said again.
+    expect(rareTopics(e, none, new Set(['y']))).toEqual([]);
   });
 });
 
