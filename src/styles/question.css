@@ -133,6 +133,24 @@
 .covered-show:hover {
   border-color: var(--reserved);
 }
+/* Shown again on request: a quiet way back to covered, beside the tag or under the paper's head. */
+.covered-hide {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--reserved);
+  cursor: pointer;
+}
+.exam-paper > .covered-hide {
+  margin: 0 0 12px;
+}
 .question-parts,
 .question-subs {
   display: flex;

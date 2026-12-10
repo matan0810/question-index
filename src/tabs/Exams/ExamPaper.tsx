@@ -94,6 +94,12 @@ export default function ExamPaper(props: Props) {
           </button>
         </div>
       )}
+      {reserved && !covered && (
+        <button type="button" className="covered-hide" onClick={() => setShown(null)}>
+          <Icon name="lock" size={13} />
+          {STRINGS.coveredHideAll}
+        </button>
+      )}
       {weights.length > 1 && (
         <ul className="paper-chapters">
           {weights.map(([chapter, w]) => (

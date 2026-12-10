@@ -51,6 +51,12 @@ export default function QuestionRow(props: Props) {
             {source}
           </button>
           {reserved && <ReservedTag />}
+          {reserved && shown && (
+            <button type="button" className="covered-hide" onClick={() => setShown(false)}>
+              <Icon name="lock" size={13} />
+              {STRINGS.coveredHide}
+            </button>
+          )}
           {q.points !== undefined && (
             <span className="question-source-points"> · {pointsText(q.points)}</span>
           )}
