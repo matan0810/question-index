@@ -479,17 +479,14 @@ async function main() {
   const todayTopic = plan.locator('button.plan-topic').first();
   await todayTopic.waitFor();
   await todayTopic.click();
-  // A topic opens its ladder: a few questions in order, in place of the search.
+  // A topic opens its ladder: its name and a few questions in order, in place of the search.
+  const topicName = await todayTopic.locator('.plan-topic-name').innerText();
   await page.waitForFunction(() => /[?&]ladder=/.test(location.hash));
-  const steps = page.locator('.ladder-step');
+  await page.locator('.ladder-head h2').getByText(topicName, { exact: true }).waitFor();
+  const steps = page.locator('.question-row');
   await steps.first().waitFor();
   const stepCount = await steps.count();
   assert.ok(stepCount >= 1 && stepCount <= 3, `a ladder of 1 to 3 questions, not ${stepCount}`);
-  assert.equal(
-    await page.locator('.ladder-step .question-row').count(),
-    stepCount,
-    'a question under every step',
-  );
   assert.equal(
     await page.locator('.question-row .reserved-tag').count(),
     0,
@@ -502,8 +499,8 @@ async function main() {
   );
   await steps.first().getByRole('button', { name: 'סימון השאלה' }).click();
   await page.getByRole('menuitemcheckbox', { name: 'פתרתי' }).click();
-  await steps.first().locator('.question-row.is-done').waitFor();
-  await page.locator('.ladder-banner').getByRole('button', { name: 'לכל השאלות בנושא' }).click();
+  await page.locator('.question-row.is-done').first().waitFor();
+  await page.locator('.ladder-head').getByRole('button', { name: 'לכל השאלות בנושא' }).click();
   await page.waitForFunction(
     () =>
       /[?&]topic=/.test(location.hash) &&
@@ -511,8 +508,9 @@ async function main() {
       !/[?&]ladder=/.test(location.hash),
   );
   await page.locator('.questions-count').getByText('בלי מבחני הסימולציה').waitFor();
+  // A topic is never done: solving its questions leaves it in today's topics.
   await page.goto(`${url}#/course/discrete`);
-  await plan.locator('.plan-topic-meta').first().getByText(`פתרתם 1 מתוך ${stepCount}`).waitFor();
+  await plan.locator('button.plan-topic').getByText(topicName, { exact: true }).waitFor();
   await page.getByRole('button', { name: 'הגדרות' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'איפוס ההתקדמות' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'איפוס', exact: true }).click();
@@ -522,7 +520,7 @@ async function main() {
   await page.goto(`${url}#/course/discrete`);
   await plan.getByRole('button', { name: 'בניית התוכנית' }).waitFor();
   step(
-    'plan: a date builds it, it survives a reload, a topic opens its ladder and a solved step counts, the settings delete it',
+    'plan: a date builds it, it survives a reload, a topic opens its ladder and stays when solved, the settings delete it',
   );
 
   // Exams kept for a simulation: the newest 2 by default, tagged in the lists, managed only in

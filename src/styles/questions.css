@@ -387,54 +387,17 @@
   grid-template-areas: 'main';
   justify-content: center;
 }
-.ladder-banner {
-  padding: 18px 22px;
-  border: 1px solid var(--border);
-  border-inline-start: 4px solid var(--course);
-  border-radius: var(--radius-card);
-  background: var(--card-bg);
+.ladder-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
 }
-.ladder-banner h2 {
-  margin: 0 0 4px;
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--dark);
-}
-.ladder-banner p {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.7;
-  color: var(--text);
-}
-.ladder-banner .ladder-all {
-  margin-block-start: 8px;
+.ladder-head .ladder-all {
+  margin-inline-end: 6px;
   padding-inline: 0;
   color: var(--course);
-}
-.ladder {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.ladder-step-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 20px 4px 10px;
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--dark);
-}
-.ladder-step-number {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  inline-size: 26px;
-  block-size: 26px;
-  border-radius: 50%;
-  background: var(--course);
-  color: var(--card-bg);
-  font-size: 13px;
 }
 
 /* ---------- The phone's sheet ---------- */

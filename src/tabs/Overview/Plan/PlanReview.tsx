@@ -1,10 +1,8 @@
 import type { Exam } from '../../../courses/types';
-import { examTitle, planFullExam, planHard, planReviewBody, sessionName } from '../../../strings';
+import { STRINGS, examTitle, planFullExam, planHard, sessionName } from '../../../strings';
 import { examSemesterLabel } from '../../../utils/sessions';
 
 interface Props {
-  done: number;
-  total: number;
   hard: number;
   exam: Exam | null;
   openHard: () => void;
@@ -12,10 +10,10 @@ interface Props {
 }
 
 // The last days: what the student marked hard, and one full exam in real time.
-export default function PlanReview({ done, total, hard, exam, openHard, openExam }: Props) {
+export default function PlanReview({ hard, exam, openHard, openExam }: Props) {
   return (
     <>
-      <p className="plan-text">{planReviewBody(done, total)}</p>
+      <p className="plan-text">{STRINGS.planReviewBody}</p>
       <div className="plan-actions">
         {hard > 0 && (
           <button type="button" className="pill-button" onClick={openHard}>

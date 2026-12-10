@@ -443,34 +443,6 @@ button.plan-topic:hover {
   white-space: nowrap;
   color: var(--course);
 }
-.plan-topic.is-done {
-  opacity: 0.6;
-  cursor: default;
-}
-.plan-topic.is-done .plan-topic-name {
-  text-decoration: line-through;
-}
-.plan-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-block-start: 16px;
-  font-size: 13px;
-  color: var(--subdued);
-}
-.plan-bar-track {
-  flex: 1;
-  block-size: 6px;
-  border-radius: 9px;
-  background: var(--well);
-  overflow: hidden;
-}
-.plan-bar-track i {
-  display: block;
-  block-size: 100%;
-  border-radius: 9px;
-  background: var(--course);
-}
 .plan-days {
   margin-block-start: 12px;
   padding-block-start: 12px;

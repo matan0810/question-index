@@ -105,7 +105,6 @@ export const STRINGS = {
   planDate: 'תאריך המבחן',
   planBuild: 'בניית התוכנית',
   planToday: 'היום',
-  planTodayDone: 'סיימתם את נושאי היום.',
   planGo: 'לשאלות',
   planChange: 'שינוי',
 
@@ -125,17 +124,13 @@ export const STRINGS = {
   coveredShow: 'הצגת השאלה',
   coveredExam: 'המבחן שמור לסימולציה, והשאלות מכוסות',
   coveredShowAll: 'הצגת השאלות',
-  ladderNote: 'פותרים לפי הסדר ומסמנים כל שאלה בתפריט שלה. כשכולן פתורות, הנושא גמור בתוכנית.',
   ladderAll: 'לכל השאלות בנושא',
-  ladderTypical: 'השאלה הטיפוסית',
-  ladderNewest: 'החדשה ביותר בנושא',
-  ladderMore: 'עוד שאלה בנושא',
   planCancel: 'ביטול',
   planSave: 'שמירה',
   planTomorrow: 'מחר',
   planReview: 'חזרה: השאלות שסימנתם קשות ומבחן שלם',
   planReviewTitle: 'חזרה אחרונה',
-  planNotStarted: 'עוד לא התחלתם',
+  planReviewBody: 'בימים האחרונים: השאלות שסימנתם קשות, ומבחן שלם אחד בזמן אמת.',
   planAlmostAll: 'כמעט בכל מבחן',
   planFew: 'במבחנים מעטים',
   planHide: 'פחות',
@@ -361,21 +356,12 @@ export const planDayName = (day: string, today: string) =>
 export const planDaysLeft = (days: number) => (days === 1 ? 'המבחן מחר' : `עוד ${days} ימים למבחן`);
 export const planWhen = (days: number, exam: string) =>
   `${planDaysLeft(days)} · ${shortDate(exam)}`;
-export const planTopics = (done: number, total: number) => `${done} מתוך ${total} נושאים`;
-export const planSolved = (solved: number, needed: number) =>
-  solved ? `פתרתם ${solved} מתוך ${needed}` : STRINGS.planNotStarted;
 export const planShare = (share: number) => {
   const tenths = Math.round(share * 10);
   if (tenths >= 9) return STRINGS.planAlmostAll;
   return tenths < 1 ? STRINGS.planFew : `ב־${tenths} מכל 10 מבחנים`;
 };
-/** A topic's ladder: its name and how many questions it gives. */
-export const ladderTitle = (topic: string, n: number) =>
-  n === 1 ? `${topic}: שאלה אחת` : `${topic}: ${n} שאלות, לפי הסדר`;
-export const ladderOtherType = (type: string) => `בסוג אחר: ${type}`;
 export const planAll = (days: number) => `כל התוכנית · ${days} ימים`;
-export const planReviewBody = (done: number, total: number) =>
-  `עברתם על ${done} מתוך ${total} נושאים. בימים האחרונים: השאלות שסימנתם קשות, ומבחן שלם אחד בזמן אמת.`;
 export const planHard = (n: number) => `${n} שאלות שסימנתם קשות`;
 export const planFullExam = (title: string) => `מבחן שלם: ${title}`;
 export const planExamOn = (exam: string) => `המבחן ב־${shortDate(exam)}`;

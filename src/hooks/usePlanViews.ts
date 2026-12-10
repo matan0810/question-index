@@ -24,10 +24,9 @@ export function usePlanViews(
 
   const countdown = useMemo((): PlanCountdownProps | null => {
     if (!plan || plan.kind === 'over') return null;
-    const today = plan.kind === 'study' ? plan.today.map(topic) : [];
     return {
       daysLeft: plan.daysLeft,
-      today: today.filter((t) => t.solved < t.needed),
+      today: plan.kind === 'study' ? plan.today.map(topic) : [],
       open: openTopic,
     };
   }, [plan, topic, openTopic]);

@@ -8,7 +8,7 @@ const SHOWN = 2;
 
 export interface PlanCountdownProps {
   daysLeft: number;
-  /** Today's topics not done yet. */
+  /** Today's topics. */
   today: readonly TopicLink[];
   open: (topic: string) => void;
 }

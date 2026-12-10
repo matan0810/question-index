@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { StudyPlanState } from '../../../hooks/useStudyPlan';
-import { STRINGS, planTopics, planWhen } from '../../../strings';
+import { STRINGS, planWhen } from '../../../strings';
 import PlanDateForm from './PlanDateForm';
 import PlanDays from './PlanDays';
 import PlanReserved from './PlanReserved';
@@ -15,7 +15,7 @@ export interface PlanCardProps {
   hard: number;
   /** How many exams are kept clean for a practice exam. */
   reserved: number;
-  /** Opens a topic's questions not solved yet. */
+  /** Opens a topic's ladder of questions. */
   openTopic: (topic: string) => void;
   openHard: () => void;
   openExam: (code: string) => void;
@@ -76,32 +76,15 @@ export default function PlanCard(props: PlanCardProps) {
     return card(
       STRINGS.planReviewTitle,
       when,
-      <PlanReview
-        done={plan.done}
-        total={plan.total}
-        hard={hard}
-        exam={state.fullExam}
-        openHard={openHard}
-        openExam={openExam}
-      />,
+      <PlanReview hard={hard} exam={state.fullExam} openHard={openHard} openExam={openExam} />,
     );
 
-  const topics = plan.today.map(state.topic);
-  const allDone = topics.every((t) => t.solved >= t.needed);
-  const share = plan.total ? (plan.done / plan.total) * 100 : 0;
   return card(
     STRINGS.planTitle,
     when,
     <>
       <h3 className="plan-sub">{STRINGS.planToday}</h3>
-      <PlanTopics topics={topics} open={openTopic} />
-      {allDone && <p className="plan-text">{STRINGS.planTodayDone}</p>}
-      <div className="plan-bar">
-        <span>{planTopics(plan.done, plan.total)}</span>
-        <span className="plan-bar-track" aria-hidden="true">
-          <i style={{ inlineSize: `${share}%` }} />
-        </span>
-      </div>
+      <PlanTopics topics={plan.today.map(state.topic)} open={openTopic} />
       <PlanDays
         days={plan.next}
         reviewFrom={plan.reviewFrom}

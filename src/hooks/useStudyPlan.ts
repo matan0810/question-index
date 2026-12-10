@@ -8,9 +8,10 @@ import {
   dayOf,
   examForReview,
   examDayValid,
+  givenBefore,
   parsePlan,
+  planFor,
   planLadders,
-  topicStanding,
   type Day,
   type Plan,
   type SavedPlan,
@@ -20,10 +21,8 @@ import type { TopicLink } from './useStudyGuide';
 
 const storageKey = (courseId: string) => `plan_${courseId}`;
 
-/** A topic of the plan, ready to show: how far the student got in it and how often it is asked. */
+/** A topic of the plan, ready to show, with how often it is asked. */
 export interface PlanTopic extends TopicLink {
-  solved: number;
-  needed: number;
   /** The share of the course's exams that asked it, the recent ones counting more. */
   examShare: number;
 }
@@ -49,7 +48,7 @@ const save = (courseId: string, plan: SavedPlan | null) => {
 /**
  * The course's study plan, over all its exams rather than the header's filters, so it stays
  * put while the student looks around. It never gives a question of an exam kept clean for a
- * practice exam (`reserved`). Only the exam's day and today's topics are saved.
+ * practice exam (`reserved`). Only the exam's day and the topics given are saved.
  */
 export function useStudyPlan(
   course: CourseData,
@@ -79,35 +78,20 @@ export function useStudyPlan(
   }, [EXAMS, TRAPS, isExcluded, reserved]);
 
   const ladder = useCallback((key: string) => data.ladders.get(key) ?? [], [data]);
-  const standing = useCallback(
-    (key: string) =>
-      topicStanding(
-        ladder(key).map((r) => r.key),
-        isDone,
-      ),
-    [ladder, isDone],
-  );
-  const isTopicDone = useCallback(
-    (key: string) => {
-      const s = standing(key);
-      return s.needed > 0 && s.solved >= s.needed;
-    },
-    [standing],
-  );
 
   const plan = useMemo(
-    () => saved && buildPlan({ saved, today, topics: data.topics, isTopicDone }),
-    [saved, today, data, isTopicDone],
+    () => saved && buildPlan({ saved, today, topics: data.topics }),
+    [saved, today, data],
   );
 
-  // Today's topics are kept for the rest of the day, so solving one does not pull in another.
+  // Today's topics are kept for the rest of the day; on a new day they count as given.
   // Set while rendering, as React advises for state that follows other state.
   if (
     saved &&
     plan?.kind === 'study' &&
     !(saved.day === today && saved.today.join() === plan.today.join())
   )
-    setSaved({ ...saved, day: today, today: plan.today });
+    setSaved({ ...saved, day: today, today: plan.today, given: givenBefore(saved, today) });
   useEffect(() => save(id, saved), [id, saved]);
 
   const topic = useCallback(
@@ -115,17 +99,17 @@ export function useStudyPlan(
       key,
       name: TOPIC_HE[key] ?? key,
       color: CHAPTERS.find((c) => c.key === data.chapterOf.get(key))?.color ?? 'var(--dark)',
-      ...standing(key),
       examShare: data.shares.get(key) ?? 0,
     }),
-    [TOPIC_HE, CHAPTERS, data, standing],
+    [TOPIC_HE, CHAPTERS, data],
   );
 
   const fullExam = useMemo(() => examForReview(EXAMS, isDone, reserved), [EXAMS, isDone, reserved]);
 
   const setExam = useCallback((day: Day) => {
-    if (!examDayValid(day, dayOf(new Date()))) return;
-    setSaved({ exam: day, day: '', today: [] });
+    const now = dayOf(new Date());
+    if (!examDayValid(day, now)) return;
+    setSaved((previous) => planFor(day, previous, now));
   }, []);
   const clearPlan = useCallback(() => setSaved(null), []);
 

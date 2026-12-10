@@ -21,8 +21,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 ### Changed
 
 - A topic of the study plan opens up to three of its questions in order, in place of all those
-  not solved yet: the one that keeps coming back, the newest, and one asked another way. The
-  topic is done when those are solved, rather than after any three of its questions.
+  not solved yet: the one that keeps coming back, the newest, and one asked another way.
+- The study plan no longer marks a topic done after three solved questions, and no longer
+  counts topics done. It moves on by days: a topic given on a day you opened the plan is not
+  given again, and the topics of a day you did not open it are spread over the days left.
 - The study plan and "where to start" put first the topics the recent exams ask, an exam three
   years older counting half as much. Checked against every past exam, this order would have
   covered a little more of the next exam than counting every year alike.

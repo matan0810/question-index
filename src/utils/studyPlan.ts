@@ -7,8 +7,9 @@ import { examOfKey } from './reserved';
 
 /**
  * The study plan: the course's topics spread over the days left before the exam, the most
- * asked first. It asks for nothing but the date and is recomputed from today on every visit,
- * so a missed day is spread over the days left instead of piling up.
+ * asked first. It asks for nothing but the date. A topic is never done: it is given once, on
+ * a day the student opened the plan, and the topics not given yet are spread again from today
+ * on every visit, so a missed day is spread over the days left instead of piling up.
  */
 
 /** The last days before the exam go to review: what was marked hard, and one full exam. */
@@ -17,16 +18,20 @@ export const REVIEW_DAYS = 2;
 export const MAX_DAYS_AHEAD = 365;
 /** At most this many topics are remembered for a day. */
 export const MAX_TODAY = 20;
+/** At most this many topics are remembered as given; no course has nearly as many. */
+export const MAX_GIVEN = 300;
 
 /** A calendar day on the device's clock, as YYYY-MM-DD. */
 export type Day = string;
 
-/** What is saved on the device: the exam's day, and the topics given for the day they were. */
+/** What is saved on the device: the exam's day and the topics given, today's and before. */
 export interface SavedPlan {
   exam: Day;
-  /** Today's topics stay today's when one of them is done, so the day has an end. */
+  /** The day `today` was given on: the topics stay the same through that day. */
   day: Day;
   today: string[];
+  /** The topics given on earlier days, which are not given again. */
+  given: string[];
 }
 
 const DAY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -77,34 +82,35 @@ export function examDayValid(exam: Day, today: Day): boolean {
   return isDay(exam) && left >= 1 && left <= MAX_DAYS_AHEAD;
 }
 
-/** Reads a saved plan back; anything else means no plan. */
+const topicList = (value: unknown, cap: number): string[] =>
+  Array.isArray(value)
+    ? [...new Set(value.filter((t): t is string => typeof t === 'string'))].slice(0, cap)
+    : [];
+
+/** Reads a saved plan back; anything else means no plan. A plan saved before `given` has none. */
 export function parsePlan(value: unknown): SavedPlan | undefined {
   if (typeof value !== 'object' || value === null) return undefined;
   const exam: unknown = Reflect.get(value, 'exam');
   const day: unknown = Reflect.get(value, 'day');
-  const today: unknown = Reflect.get(value, 'today');
   if (!isDay(exam)) return undefined;
   return {
     exam,
     day: isDay(day) ? day : '',
-    today: Array.isArray(today)
-      ? today.filter((t): t is string => typeof t === 'string').slice(0, MAX_TODAY)
-      : [],
+    today: topicList(Reflect.get(value, 'today'), MAX_TODAY),
+    given: topicList(Reflect.get(value, 'given'), MAX_GIVEN),
   };
 }
 
-/** How many of a topic's ladder questions are solved, and how many make it done. */
-export interface TopicStanding {
-  solved: number;
-  needed: number;
+/** The topics given before `today`: on a new day, the last day's topics join them. */
+export function givenBefore(saved: SavedPlan, today: Day): string[] {
+  if (saved.day === today) return saved.given;
+  return [...new Set([...saved.given, ...saved.today])].slice(0, MAX_GIVEN);
 }
 
-/** A topic is done when every question of its ladder (`src/utils/ladder.ts`) is solved. */
-export function topicStanding(
-  ladder: readonly string[],
-  isDone: (key: string) => boolean,
-): TopicStanding {
-  return { solved: ladder.filter(isDone).length, needed: ladder.length };
+/** A plan for a new exam day. Changing the day of the same exam keeps what was given. */
+export function planFor(exam: Day, previous: SavedPlan | null, today: Day): SavedPlan {
+  const same = previous !== null && daysBetween(today, previous.exam) >= 1;
+  return { exam, day: '', today: [], given: same ? givenBefore(previous, today) : [] };
 }
 
 export interface PlanDay {
@@ -117,43 +123,39 @@ export type Plan =
   | {
       kind: 'study';
       daysLeft: number;
-      /** Today's topics, done ones included. */
+      /** Today's topics. */
       today: string[];
       /** The days after today that still have topics. */
       next: PlanDay[];
       /** The first review day, or null when there is no time for one. */
       reviewFrom: Day | null;
-      done: number;
-      total: number;
     }
-  | { kind: 'review'; daysLeft: number; done: number; total: number };
+  | { kind: 'review'; daysLeft: number };
 
 export interface PlanInput {
   saved: SavedPlan;
   today: Day;
   /** Every topic of the syllabus, the most asked first. */
   topics: readonly string[];
-  isTopicDone: (topic: string) => boolean;
 }
 
 /**
- * The plan from today: the topics not done yet, in order, split evenly over the days before
- * the review days. Today's topics are the saved ones when they were saved today.
+ * The plan from today: the topics not given on an earlier day, in order, split evenly over
+ * the days before the review days. Today's topics are the saved ones when they were saved
+ * today.
  */
-export function buildPlan({ saved, today, topics, isTopicDone }: PlanInput): Plan {
+export function buildPlan({ saved, today, topics }: PlanInput): Plan {
   const daysLeft = daysBetween(today, saved.exam);
-  const done = topics.filter(isTopicDone).length;
-  const total = topics.length;
   if (daysLeft < 1) return { kind: 'over' };
-  const left = topics.filter((t) => !isTopicDone(t));
-  // The last days are review, unless nothing was started: then every day goes to topics.
-  const inReview = daysLeft <= REVIEW_DAYS && done > 0;
-  if (inReview || !left.length) return { kind: 'review', daysLeft, done, total };
+  const given = new Set(givenBefore(saved, today));
+  const left = topics.filter((t) => !given.has(t));
+  // The last days are review, unless the plan was made in them: then they go to topics.
+  const inReview = daysLeft <= REVIEW_DAYS && topics.some((t) => given.has(t));
+  if (inReview || !left.length) return { kind: 'review', daysLeft };
   const studyDays = Math.max(1, daysLeft - REVIEW_DAYS);
   const review = daysLeft > REVIEW_DAYS;
 
-  const known = new Set(topics);
-  const kept = saved.day === today ? saved.today.filter((t) => known.has(t)) : [];
+  const kept = saved.day === today ? saved.today.filter((t) => left.includes(t)) : [];
   const perDay = Math.ceil(left.length / studyDays);
   // On the last study day everything left is today's.
   const fresh = studyDays === 1 ? left : left.slice(0, perDay);
@@ -171,8 +173,6 @@ export function buildPlan({ saved, today, topics, isTopicDone }: PlanInput): Pla
     today: todays,
     next,
     reviewFrom: review ? addDays(today, studyDays) : null,
-    done,
-    total,
   };
 }
 

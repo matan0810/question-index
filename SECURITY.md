@@ -9,7 +9,7 @@ Update it whenever any of these change (CLAUDE.md, section 4).
 | -------------------------------------- | --------------------------------------------------- |
 | `progress_<course>`                    | Questions marked done (a list of question keys)     |
 | `labels_<course>`                      | Questions marked hard or for later                  |
-| `plan_<course>`                        | The study plan: the exam's day and today's topics   |
+| `plan_<course>`                        | The study plan: the exam's day, the topics given    |
 | `reserved_<course>`                    | Simulation exams: how many, or which; listed or not |
 | `yearFrom:<course>`, `yearTo:<course>` | The header's year range                             |
 | `theme`                                | `dark` or `light`                                   |
@@ -20,7 +20,8 @@ The service worker also keeps a copy of the site's own files in the browser's ca
 (`question-index-v1`) for offline use; nothing personal is in it.
 
 Every value read back is parsed and checked (`src/hooks/storage.ts`, `useProgress`,
-`useLabels`, `useStudyPlan`, `useReserved`: a count of 0 to 3 or up to 50 exam codes of the
+`useLabels`, `useStudyPlan`: a day that exists, up to 20 topics for the day and 300 given,
+`useReserved`: a count of 0 to 3 or up to 50 exam codes of the
 course, and `hide` only when `true`, `useGlobalFilters`, `useLastCourse`: only a course that exists, `useGuide`: only `1`), never cast; a bad value means the default.
 
 ## Hosts
