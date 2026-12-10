@@ -24,6 +24,9 @@ import {
   reviewedBefore,
   toggleFinished,
   walkAt,
+  moveTopic,
+  dropTopic,
+  restoreTopic,
   weekday,
   type Plan,
   type SavedPlan,
@@ -40,6 +43,8 @@ const NOTHING_DONE = {
   at: '',
   hard: {},
   hardToday: [],
+  dropped: [],
+  pinned: {},
 };
 const fresh = (exam: string): SavedPlan => ({ exam, day: '', today: [], ...NOTHING_DONE });
 /** A plan last opened on `day`, with today's topics and the topics given before it. */
@@ -99,6 +104,8 @@ describe('parsePlan', () => {
           e__4: { since: TODAY, times: 9 },
         },
         hardToday: ['e__2'],
+        dropped: ['f', 3],
+        pinned: { g: '2026-12-09', h: 'x' },
       }),
     ).toEqual({
       exam: '2026-12-18',
@@ -112,6 +119,8 @@ describe('parsePlan', () => {
       at: 'e__1',
       hard: { e__2: { since: TODAY, times: 1 } },
       hardToday: ['e__2'],
+      dropped: ['f'],
+      pinned: { g: '2026-12-09' },
     });
     expect(
       parsePlan({ exam: '2026-12-18', day: 'x', today: 'a', given: 'c', review: 3, at: 4 }),
@@ -158,6 +167,8 @@ describe('givenBefore, reviewedBefore and planFor', () => {
     at: 'b__3',
     hard: { e__5: { since: '2026-12-04', times: 1 } },
     hardToday: ['e__5'],
+    dropped: ['j'],
+    pinned: { d: '2026-12-09' },
   };
 
   it("adds the last day's topics and review question on a new day, nothing the same day", () => {
@@ -181,6 +192,8 @@ describe('givenBefore, reviewedBefore and planFor', () => {
       at: '',
       hard: { e__5: { since: '2026-12-04', times: 1 } },
       hardToday: [],
+      dropped: ['j'],
+      pinned: { d: '2026-12-09' },
     });
   });
 
@@ -222,6 +235,64 @@ describe('more, as the student asks', () => {
     expect(addTopic(saved, 'e', TODAY)).toBe(saved);
     const todays = savedOn(TODAY, ['a']);
     expect(addTopic(todays, 'a', TODAY)).toBe(todays);
+  });
+});
+
+describe('editing the plan', () => {
+  const plan = (saved: SavedPlan) => study(buildPlan({ saved, today: TODAY, topics: TOPICS }));
+  const dayOfTopic = (p: ReturnType<typeof plan>, t: string) =>
+    p.today.includes(t) ? TODAY : p.next.find((d) => d.topics.includes(t))?.day;
+
+  it('moves a topic of today to tomorrow, and today gets lighter', () => {
+    const saved = moveTopic(savedOn(TODAY, ['a', 'b']), 'a', '2026-12-07', TODAY);
+    expect(plan(saved).today).toEqual(['b']);
+    expect(dayOfTopic(plan(saved), 'a')).toBe('2026-12-07');
+  });
+
+  it('keeps an emptied day empty, rather than filling it again', () => {
+    const saved = moveTopic(savedOn(TODAY, ['a']), 'a', '2026-12-07', TODAY);
+    expect(plan(saved).today).toEqual([]);
+  });
+
+  it('puts a topic on any day, a passed day meaning today, a day past the study days the last', () => {
+    const base = savedOn(TODAY, ['a']);
+    expect(dayOfTopic(plan(moveTopic(base, 'h', '2026-12-09', TODAY)), 'h')).toBe('2026-12-09');
+    const late = moveTopic(base, 'h', '2026-12-17', TODAY);
+    expect(dayOfTopic(plan(late), 'h')).toBe(addDays('2026-12-18', -REVIEW_DAYS - 1));
+    // Put on the 5th from the 4th, and the plan not opened on the 5th: it is today's.
+    const missed = moveTopic(savedOn('2026-12-04', ['a']), 'h', '2026-12-05', '2026-12-04');
+    expect(plan(missed).today).toContain('h');
+  });
+
+  it('brings a topic to today, out of the day it was put on', () => {
+    const put = moveTopic(savedOn(TODAY, ['a']), 'h', '2026-12-09', TODAY);
+    const back = moveTopic(put, 'h', TODAY, TODAY);
+    expect(back.pinned).toEqual({});
+    expect(plan(back).today).toEqual(['a', 'h']);
+  });
+
+  it('drops a topic from every day and brings it back where its order puts it', () => {
+    const dropped = dropTopic(savedOn(TODAY, ['a', 'b']), 'a');
+    const p = plan(dropped);
+    expect(p.today).toEqual(['b']);
+    expect(p.next.flatMap((d) => d.topics)).not.toContain('a');
+    expect(dropTopic(dropped, 'a')).toBe(dropped);
+    // Today's topics stay as they are; it comes back on the next day its order gives.
+    expect(dayOfTopic(plan(restoreTopic(dropped, 'a')), 'a')).toBe('2026-12-07');
+    expect(dayOfTopic(plan(restoreTopic(dropTopic(savedOn(TODAY, ['a']), 'e'), 'e')), 'e')).toBe(
+      '2026-12-10',
+    );
+  });
+
+  it('turns to review when every topic left was dropped', () => {
+    const saved = TOPICS.reduce((s, t) => dropTopic(s, t), fresh('2026-12-18'));
+    expect(buildPlan({ saved, today: TODAY, topics: TOPICS }).kind).toBe('review');
+  });
+
+  it('refuses a day that is not a day or is before today', () => {
+    const saved = savedOn(TODAY, ['a']);
+    expect(moveTopic(saved, 'a', 'x', TODAY)).toBe(saved);
+    expect(moveTopic(saved, 'a', '2026-12-05', TODAY)).toBe(saved);
   });
 });
 
@@ -360,6 +431,20 @@ describe('buildPlan, on every course', () => {
         expect(placed.some(isExcluded)).toBe(false);
         expect(plan.today[0]).toBe(topics[0]);
       }
+    });
+
+    it(`${course.id}: places every topic left once when topics are dropped and moved`, () => {
+      let saved = savedOn(TODAY, []);
+      saved = { ...saved, day: '' };
+      topics.forEach((t, i) => {
+        if (i % 5 === 1) saved = dropTopic(saved, t);
+        else if (i % 5 === 2) saved = moveTopic(saved, t, addDays(TODAY, i % 9), TODAY);
+      });
+      const plan = study(
+        buildPlan({ saved: { ...saved, exam: '2026-12-27' }, today: TODAY, topics }),
+      );
+      const placed = [...plan.today, ...plan.next.flatMap((d) => d.topics)];
+      expect([...placed].sort()).toEqual(topics.filter((t) => !saved.dropped.includes(t)).sort());
     });
 
     it(`${course.id}: every topic of the plan has a ladder to solve, none from a reserved exam`, () => {

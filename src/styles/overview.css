@@ -560,3 +560,32 @@ button.plan-topic:hover {
   color: var(--subdued);
   font-size: 14px;
 }
+
+/* A topic of the plan with its ⋯ beside it, to move it or take it out. */
+.plan-topics > li.has-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.plan-topics > li.has-menu > .plan-topic {
+  flex: 1;
+  min-inline-size: 0;
+}
+.plan-days-all > li + li {
+  margin-block-start: 8px;
+}
+.plan-days-all ul li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 2px;
+  border-block-end: 1px solid var(--border);
+}
+.plan-days-all .study-menu-button {
+  inline-size: 30px;
+  block-size: 30px;
+}
+.plan-dropped s {
+  color: var(--subdued);
+}

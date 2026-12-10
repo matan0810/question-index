@@ -10,6 +10,7 @@ import PlanReview from './PlanReview';
 import PlanStart from './PlanStart';
 import { walkResume } from '../../../utils/planWalk';
 import PlanTopics from './PlanTopics';
+import TopicMenu from './TopicMenu';
 import { PLAN_ID } from '../../../components/layout/ids';
 
 export interface PlanCardProps {
@@ -86,6 +87,16 @@ export default function PlanCard(props: PlanCardProps) {
       <PlanReview hard={hard} exam={state.fullExam} openHard={openHard} openExam={openExam} />,
     );
 
+  const actions = (topic: string, on: string) => (
+    <TopicMenu
+      name={state.topic(topic).name}
+      on={on}
+      today={today}
+      days={state.studyDays}
+      move={(day) => state.moveTopic(topic, day)}
+      drop={() => state.dropTopic(topic)}
+    />
+  );
   const from = walkResume(state.walk, state.walkAt);
   const resume = from === null ? undefined : state.walk[from];
   return card(
@@ -96,9 +107,11 @@ export default function PlanCard(props: PlanCardProps) {
       {from !== null && resume && (
         <PlanStart total={state.walk.length} from={from} open={() => openWalk(resume.found.key)} />
       )}
+      {!plan.today.length && <p className="plan-text">{STRINGS.planTodayEmpty}</p>}
       <PlanTopics
         topics={plan.today.map(state.topic)}
         open={openTopic}
+        actions={(t) => actions(t.key, today)}
         extras={[
           ...(state.review ? [{ ...state.review, tag: 'review' as const }] : []),
           ...state.hardToday.map((h) => ({ ...h, tag: 'hard' as const })),
@@ -115,6 +128,9 @@ export default function PlanCard(props: PlanCardProps) {
         daysLeft={plan.daysLeft}
         today={today}
         name={(t) => state.topic(t).name}
+        actions={actions}
+        dropped={state.dropped}
+        restore={state.restoreTopic}
       />
     </>,
   );

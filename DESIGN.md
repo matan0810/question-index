@@ -325,6 +325,16 @@ looks around.
   (the plan opened that day), like a topic. In the card each is a row tagged "קשה", opening
   the question alone; in the walk they come after the review question. A question not in the
   plan's topics or from a reserved exam never comes back.
+- **Editing the plan** (the owner chose all four, behind a ⋯ beside each topic): a topic of
+  today moves to tomorrow in one tap, a topic of another day comes to today, any topic goes
+  to a day picked from a list of the days of study, and any topic leaves the plan. Moving a
+  topic pins it to its day: the other topics still spread evenly around it, a pinned day that
+  passed unopened means today, and a day past the study days means the last of them. Today
+  keeps the topics it was given, so moving them all away leaves it empty rather than filling
+  it again. A topic taken out leaves every day and the plan's middle; "כל התוכנית" lists each
+  day's topics with their ⋯, then the topics taken out, each with "להחזיר", which puts it
+  back where its order gives it. Changing the exam's day keeps the pins and the topics taken
+  out; a new exam starts without them.
 - **Reserved exams** are left out: no ladder holds their questions, and a topic left with no
   question to give drops out of the plan. The order of topics still counts every exam, since
   it is a statistic.

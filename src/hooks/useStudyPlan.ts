@@ -12,6 +12,9 @@ import {
   addQuestion,
   addTopic,
   buildPlan,
+  dropTopic,
+  moveTopic,
+  restoreTopic,
   dayOf,
   examForReview,
   examDayValid,
@@ -51,6 +54,14 @@ export interface StudyPlanState {
   /** The topics of the days after today, which the student may bring into today. */
   upcoming: readonly string[];
   addTopic: (topic: string) => void;
+  /** The days a topic may be put on: today to the last day of study. */
+  studyDays: readonly Day[];
+  /** Puts a topic on a day of the student's choosing; today brings it into today's. */
+  moveTopic: (topic: string, day: Day) => void;
+  /** The topics the student took out of the plan. */
+  dropped: readonly string[];
+  dropTopic: (topic: string) => void;
+  restoreTopic: (topic: string) => void;
   /** The day's review question and its topic, from the middle of the plan on. */
   review: { topic: string; key: string } | null;
   /** The questions marked hard that come back today, each with its topic. */
@@ -254,6 +265,19 @@ export function useStudyPlan(
     (topic: string) => setSaved((s) => s && addTopic(s, topic, dayOf(new Date()))),
     [],
   );
+  const studyDays = useMemo(() => {
+    if (!saved || plan?.kind !== 'study') return [];
+    const last = plan.reviewFrom ? addDays(plan.reviewFrom, -1) : addDays(saved.exam, -1);
+    const days: Day[] = [];
+    for (let d = today; d <= last; d = addDays(d, 1)) days.push(d);
+    return days;
+  }, [saved, plan, today]);
+  const move = useCallback(
+    (topic: string, day: Day) => setSaved((s) => s && moveTopic(s, topic, day, dayOf(new Date()))),
+    [],
+  );
+  const drop = useCallback((topic: string) => setSaved((s) => s && dropTopic(s, topic)), []);
+  const restore = useCallback((topic: string) => setSaved((s) => s && restoreTopic(s, topic)), []);
   const toggle = useCallback((topic: string) => setSaved((s) => s && toggleFinished(s, topic)), []);
 
   return {
@@ -265,6 +289,11 @@ export function useStudyPlan(
     moreQuestion,
     upcoming,
     addTopic: bringTopic,
+    studyDays,
+    moveTopic: move,
+    dropped: saved?.dropped ?? [],
+    dropTopic: drop,
+    restoreTopic: restore,
     review,
     hardToday,
     reviewQuestion,

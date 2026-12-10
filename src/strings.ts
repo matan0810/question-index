@@ -123,6 +123,13 @@ export const STRINGS = {
   walkEndTitle: 'סיימתם את שאלות היום',
   walkEndBody: 'אפשר לסמן נושאים שסיימתם, או להמשיך עוד.',
   walkFinished: 'סיימתי',
+  planMoveTomorrow: 'להעביר למחר',
+  planMoveToday: 'להעביר להיום',
+  planMoveDay: 'ליום אחר',
+  planDrop: 'להוריד מהתוכנית',
+  planDropped: 'הורדו מהתוכנית',
+  planRestore: 'להחזיר',
+  planTodayEmpty: 'אין נושאים להיום. אפשר להוסיף, או לנוח.',
   planChange: 'שינוי',
 
   // Exams kept for a simulation.
@@ -382,6 +389,8 @@ export const planAll = (days: number) => `כל התוכנית · ${days} ימי�
 export const planHard = (n: number) => `${n} שאלות שסימנתם קשות`;
 export const planFullExam = (title: string) => `מבחן שלם: ${title}`;
 export const planStartMeta = (n: number) => (n === 1 ? 'שאלה אחת' : `${n} שאלות, אחת אחרי השנייה`);
+export const planTopicActions = (topic: string) => `פעולות על הנושא: ${topic}`;
+export const planRestoreTopic = (topic: string) => `${STRINGS.planRestore}: ${topic}`;
 export const walkCount = (at: number, of: number) => `שאלה ${at} מתוך ${of}`;
 export const walkFinishTopic = (topic: string) => `${STRINGS.planFinish}: ${topic}`;
 export const planExamOn = (exam: string) => `המבחן ב־${shortDate(exam)}`;

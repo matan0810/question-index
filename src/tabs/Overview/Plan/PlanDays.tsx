@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { STRINGS, planAll, planDayName } from '../../../strings';
+import { useState, type ReactNode } from 'react';
+import { STRINGS, planAll, planDayName, planRestoreTopic } from '../../../strings';
 import type { Day, PlanDay } from '../../../utils/studyPlan';
 
 interface Props {
@@ -8,32 +8,76 @@ interface Props {
   daysLeft: number;
   today: Day;
   name: (topic: string) => string;
+  /** A topic's ⋯, to move it or take it out, in the whole plan. */
+  actions: (topic: string, day: Day) => ReactNode;
+  /** The topics taken out of the plan, which the whole plan lists to bring back. */
+  dropped: readonly string[];
+  restore: (topic: string) => void;
 }
 
 /** Days shown before the whole plan is opened. */
 const SHOWN = 2;
 
-// The days after today, the next two at first and the whole plan on request.
-export default function PlanDays({ days, reviewFrom, daysLeft, today, name }: Props) {
+// The days after today, the next two at first. The whole plan, on request, lists each day's
+// topics to move or take out, and the topics taken out, to bring back.
+export default function PlanDays(props: Props) {
+  const { days, reviewFrom, daysLeft, today, name, actions, dropped, restore } = props;
   const [all, setAll] = useState(false);
-  const shown = all ? days : days.slice(0, SHOWN);
-  const more = days.length > SHOWN || reviewFrom !== null;
+  const more = days.length > SHOWN || reviewFrom !== null || dropped.length > 0;
   return (
     <div className="plan-days">
-      <ul>
-        {shown.map((d) => (
-          <li key={d.day}>
-            <b>{planDayName(d.day, today)}</b>
-            {d.topics.map(name).join(' · ')}
-          </li>
-        ))}
-        {all && reviewFrom && (
-          <li>
-            <b>{planDayName(reviewFrom, today)}</b>
-            {STRINGS.planReview}
-          </li>
-        )}
-      </ul>
+      {all ? (
+        <ul className="plan-days-all">
+          {days.map((d) => (
+            <li key={d.day}>
+              <b>{planDayName(d.day, today)}</b>
+              <ul>
+                {d.topics.map((t) => (
+                  <li key={t}>
+                    <span>{name(t)}</span>
+                    {actions(t, d.day)}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+          {reviewFrom && (
+            <li>
+              <b>{planDayName(reviewFrom, today)}</b>
+              {STRINGS.planReview}
+            </li>
+          )}
+          {dropped.length > 0 && (
+            <li className="plan-dropped">
+              <b>{STRINGS.planDropped}</b>
+              <ul>
+                {dropped.map((t) => (
+                  <li key={t}>
+                    <s>{name(t)}</s>
+                    <button
+                      type="button"
+                      className="plan-link"
+                      aria-label={planRestoreTopic(name(t))}
+                      onClick={() => restore(t)}
+                    >
+                      {STRINGS.planRestore}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          )}
+        </ul>
+      ) : (
+        <ul>
+          {days.slice(0, SHOWN).map((d) => (
+            <li key={d.day}>
+              <b>{planDayName(d.day, today)}</b>
+              {d.topics.map(name).join(' · ')}
+            </li>
+          ))}
+        </ul>
+      )}
       {more && (
         <button
           type="button"

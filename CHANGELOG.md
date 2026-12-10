@@ -28,6 +28,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - A question you marked hard comes back in the study plan: the next day, then after 3, 7 and 14
   days, at most 3 a day, as a row of today's list tagged "קשה" and in the walk. Taking the
   mark off stops it.
+- Edit the study plan from a ⋯ beside each topic: move it to tomorrow, to today or to any day,
+  or take it out of the plan. "כל התוכנית" lists every day's topics to edit, and the topics
+  taken out, to bring back.
 
 ### Changed
 

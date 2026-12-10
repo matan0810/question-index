@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { PlanTopic } from '../../../hooks/useStudyPlan';
 import { STRINGS, planShare } from '../../../strings';
 import Icon from '../../../components/ui/Icon';
@@ -8,6 +8,8 @@ import type { WalkTag } from '../../../utils/planWalk';
 interface Props {
   topics: readonly PlanTopic[];
   open: (topic: string) => void;
+  /** A topic's ⋯, to move it or take it out. */
+  actions: (topic: PlanTopic) => ReactNode;
   /** The questions beyond today's topics: the review question and the hard ones come back. */
   extras: readonly { key: string; tag: WalkTag; topic: PlanTopic; open: () => void }[];
 }
@@ -15,11 +17,11 @@ interface Props {
 // Today's topics, each opening its ladder; a topic the student marked finished stays, checked
 // and struck through. Then, from the middle of the plan, one review question, and the
 // questions marked hard that come back today.
-export default function PlanTopics({ topics, open, extras }: Props) {
+export default function PlanTopics({ topics, open, actions, extras }: Props) {
   return (
     <ul className="plan-topics">
       {topics.map((t) => (
-        <li key={t.key} style={{ '--c': t.color } as CSSProperties}>
+        <li key={t.key} className="has-menu" style={{ '--c': t.color } as CSSProperties}>
           <button
             type="button"
             className={t.finished ? 'plan-topic is-finished' : 'plan-topic'}
@@ -37,6 +39,7 @@ export default function PlanTopics({ topics, open, extras }: Props) {
               <Icon name="chevronEnd" size={14} />
             </span>
           </button>
+          {actions(t)}
         </li>
       ))}
       {extras.map((x) => (

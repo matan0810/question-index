@@ -673,6 +673,50 @@ async function main() {
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   step('plan: a question marked hard comes back the next day, in the list and in the walk');
 
+  // Editing the plan: a topic to tomorrow, to another day, out of the plan and back, to today.
+  await page.goto(`${url}#/course/discrete`);
+  await plan.getByLabel('תאריך המבחן').fill(await inDays(12));
+  await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
+  const todayNames = () =>
+    plan.locator('.plan-topics > li.has-menu .plan-topic-name').allInnerTexts();
+  const planned = await todayNames();
+  const topicMenu = (name) => plan.getByRole('button', { name: `פעולות על הנושא: ${name}` });
+  await topicMenu(planned[0]).click();
+  await page.getByRole('menuitem', { name: 'להעביר למחר' }).click();
+  await page.waitForFunction(
+    (n) => document.querySelectorAll('.plan-topics > li.has-menu').length === n,
+    planned.length - 1,
+  );
+  await plan.locator('.plan-days li').first().getByText(planned[0]).waitFor();
+  await topicMenu(planned[1]).click();
+  await page.getByRole('menuitem', { name: 'ליום אחר' }).click();
+  await page.getByRole('menuitem').last().click();
+  await page.waitForFunction(
+    (n) => document.querySelectorAll('.plan-topics > li.has-menu').length === n,
+    planned.length - 2,
+  );
+  await topicMenu(planned[2]).click();
+  await page.getByRole('menuitem', { name: 'להוריד מהתוכנית' }).click();
+  await plan.getByRole('button', { name: /^כל התוכנית/ }).click();
+  await plan.getByRole('button', { name: `להחזיר: ${planned[2]}` }).click();
+  await plan.locator('.plan-dropped').waitFor({ state: 'detached' });
+  assert.ok(
+    (await plan.locator('.plan-days-all').innerText()).includes(planned[2]),
+    'a topic brought back is in the plan again',
+  );
+  await topicMenu(planned[0]).click();
+  await page.getByRole('menuitem', { name: 'להעביר להיום' }).click();
+  await plan
+    .locator('.plan-topics .plan-topic-name')
+    .getByText(planned[0], { exact: true })
+    .waitFor();
+  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
+  step(
+    'plan: a topic moves to tomorrow, to another day or back to today, and leaves the plan and returns',
+  );
+
   // Exams kept for a simulation: the newest 2 by default, tagged in the lists, managed only in
   // the settings: how many, and whether to leave them out of the lists.
   const tags = (where) => page.locator(`${where} .reserved-tag`);
