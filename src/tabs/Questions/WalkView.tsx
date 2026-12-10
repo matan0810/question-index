@@ -65,6 +65,7 @@ export default function WalkView(props: Props) {
           goToExam={goToExam}
           study={study}
           reserved={false}
+          covering={false}
           {...links}
         />
       </ol>

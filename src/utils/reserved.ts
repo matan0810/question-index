@@ -23,7 +23,20 @@ export interface ReservedSetting {
   codes?: string[];
   /** Leave them out of the exams and the questions, not only covered. */
   hide?: boolean;
+  /** List them openly, only tagged, their questions not covered. Never with `hide`. */
+  open?: boolean;
 }
+
+/** How the lists show the reserved exams. */
+export type ReservedView = 'covered' | 'hidden' | 'open';
+
+/** The view a setting asks for: covered unless it says otherwise. */
+export const reservedView = (setting: ReservedSetting | null): ReservedView =>
+  setting?.hide ? 'hidden' : setting?.open ? 'open' : 'covered';
+
+/** The setting's part that keeps a view, to carry over when the exams kept change. */
+export const viewSetting = (view: ReservedView): Pick<ReservedSetting, 'hide' | 'open'> =>
+  view === 'hidden' ? { hide: true } : view === 'open' ? { open: true } : {};
 
 /** The codes kept clean under a setting; codes the course no longer has are dropped. */
 export function reservedCodes(exams: readonly Exam[], setting: ReservedSetting | null): string[] {
@@ -43,7 +56,12 @@ const isChoice = (value: unknown): value is number =>
 /** Reads a saved setting back; anything else means the default. */
 export function parseReservedSetting(value: unknown): ReservedSetting | undefined {
   if (typeof value !== 'object' || value === null) return undefined;
-  const hide = Reflect.get(value, 'hide') === true ? { hide: true } : {};
+  const hide =
+    Reflect.get(value, 'hide') === true
+      ? { hide: true }
+      : Reflect.get(value, 'open') === true
+        ? { open: true }
+        : {};
   const count: unknown = Reflect.get(value, 'count');
   if (isChoice(count)) return { count, ...hide };
   const codes: unknown = Reflect.get(value, 'codes');
@@ -51,7 +69,7 @@ export function parseReservedSetting(value: unknown): ReservedSetting | undefine
     const valid = codes.filter((c): c is string => typeof c === 'string' && c.length <= 64);
     return { codes: [...new Set(valid)].slice(0, MAX_RESERVED), ...hide };
   }
-  return 'hide' in hide ? hide : undefined;
+  return Object.keys(hide).length ? hide : undefined;
 }
 
 /** The exam code a question key starts with (`<exam code>__<question id>`). */

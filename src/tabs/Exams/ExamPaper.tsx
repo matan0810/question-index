@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, useContext } from 'react';
 import Icon from '../../components/ui/Icon';
+import { CoveringContext } from '../../context/covering';
 import ReservedTag from '../../components/ui/ReservedTag';
 import type { Exam } from '../../courses/types';
 import {
@@ -40,7 +41,8 @@ export default function ExamPaper(props: Props) {
   const ref = useRef<HTMLElement>(null);
   // The last reserved exam whose questions were shown. Not saved: a reload covers it again.
   const [shown, setShown] = useState<string | null>(null);
-  const covered = reserved && shown !== exam.code;
+  const covered = useContext(CoveringContext) && reserved && shown !== exam.code;
+  const coverable = useContext(CoveringContext) && reserved;
   // A newly opened exam starts at its top, when the page had been scrolled past it.
   useEffect(() => {
     const top = ref.current?.getBoundingClientRect().top ?? 0;
@@ -94,7 +96,7 @@ export default function ExamPaper(props: Props) {
           </button>
         </div>
       )}
-      {reserved && !covered && (
+      {coverable && !covered && (
         <button type="button" className="covered-hide" onClick={() => setShown(null)}>
           <Icon name="lock" size={13} />
           {STRINGS.coveredHideAll}

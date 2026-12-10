@@ -4,7 +4,14 @@ import type { Exam } from '../courses/types';
 import { examTitle, sessionName } from '../strings';
 import { examSemesterLabel } from '../utils/sessions';
 import { examsNewestFirst } from '../utils/examTime';
-import { parseReservedSetting, reservedCodes, type ReservedSetting } from '../utils/reserved';
+import {
+  parseReservedSetting,
+  reservedCodes,
+  reservedView,
+  viewSetting,
+  type ReservedSetting,
+  type ReservedView,
+} from '../utils/reserved';
 import { readStored } from './storage';
 
 const storageKey = (courseId: string) => `reserved_${courseId}`;
@@ -17,6 +24,8 @@ export interface ReservedState {
   set: ReadonlySet<string>;
   /** The reserved exams when the student chose to leave them out of the lists, else null. */
   hidden: ReadonlySet<string> | null;
+  /** The student chose to see them openly, only tagged. */
+  open: boolean;
   setCount: (count: number) => void;
   setCodes: (codes: readonly string[]) => void;
   /** What the settings show and change. */
@@ -46,23 +55,23 @@ export function useReserved(courseId: string, exams: readonly Exam[]): ReservedS
 
   const codes = useMemo(() => reservedCodes(exams, setting), [exams, setting]);
   const set = useMemo(() => new Set(codes), [codes]);
-  const hide = setting?.hide === true;
-  const hidden = hide && set.size ? set : null;
-  // Choosing other exams keeps the choice to leave them out.
+  const view = reservedView(setting);
+  const hidden = view === 'hidden' && set.size ? set : null;
+  // Choosing other exams keeps how they are shown.
   const setCount = useCallback(
-    (count: number) => save({ count, ...(hide ? { hide } : {}) }),
-    [save, hide],
+    (count: number) => save({ count, ...viewSetting(view) }),
+    [save, view],
   );
   const setCodes = useCallback(
-    (list: readonly string[]) => save({ codes: [...list], ...(hide ? { hide } : {}) }),
-    [save, hide],
+    (list: readonly string[]) => save({ codes: [...list], ...viewSetting(view) }),
+    [save, view],
   );
-  const setHide = useCallback(
-    (on: boolean) => {
+  const setView = useCallback(
+    (next: ReservedView) => {
       const { count, codes: chosen } = setting ?? {};
       save({
         ...(chosen ? { codes: chosen } : count === undefined ? {} : { count }),
-        ...(on ? { hide: true } : {}),
+        ...viewSetting(next),
       });
     },
     [save, setting],
@@ -79,9 +88,9 @@ export function useReserved(courseId: string, exams: readonly Exam[]): ReservedS
     [exams],
   );
   const settings = useMemo(
-    () => ({ exams: named, codes, count, hide, setCount, setCodes, setHide }),
-    [named, codes, count, hide, setCount, setCodes, setHide],
+    () => ({ exams: named, codes, count, view, setCount, setCodes, setView }),
+    [named, codes, count, view, setCount, setCodes, setView],
   );
 
-  return { codes, count, set, hidden, setCount, setCodes, settings };
+  return { codes, count, set, hidden, open: view === 'open', setCount, setCodes, settings };
 }

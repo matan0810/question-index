@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { STRINGS, moreValues, reservedKept } from '../../../strings';
-import { RESERVED_CHOICES } from '../../../utils/reserved';
+import { RESERVED_CHOICES, type ReservedView } from '../../../utils/reserved';
 
 export interface SettingsReserved {
   /** Every exam of the course, the newest first, with its name and its day if known. */
@@ -8,11 +8,11 @@ export interface SettingsReserved {
   codes: readonly string[];
   /** How many of the newest are kept, or null when they were chosen by hand. */
   count: number | null;
-  /** Whether they are left out of the exams and the questions, not only covered. */
-  hide: boolean;
+  /** How the exams and the questions show them: covered, openly, or left out. */
+  view: ReservedView;
   setCount: (count: number) => void;
   setCodes: (codes: readonly string[]) => void;
-  setHide: (on: boolean) => void;
+  setView: (view: ReservedView) => void;
 }
 
 /** A hand-picked list starts with this many of the newest exams. */
@@ -94,20 +94,18 @@ export default function ReservedSettings({ reserved }: { reserved: SettingsReser
           <p className="settings-note">{STRINGS.reservedShownNote}</p>
           <Choice
             label={STRINGS.reservedShown}
-            options={[
-              {
-                key: 'covered',
-                text: STRINGS.reservedCovered,
-                on: !reserved.hide,
-                pick: () => reserved.setHide(false),
-              },
-              {
-                key: 'hidden',
-                text: STRINGS.reservedHidden,
-                on: reserved.hide,
-                pick: () => reserved.setHide(true),
-              },
-            ]}
+            options={(
+              [
+                ['covered', STRINGS.reservedCovered],
+                ['open', STRINGS.reservedOpen],
+                ['hidden', STRINGS.reservedHidden],
+              ] as const
+            ).map(([view, text]) => ({
+              key: view,
+              text,
+              on: reserved.view === view,
+              pick: () => reserved.setView(view),
+            }))}
           />
         </>
       )}

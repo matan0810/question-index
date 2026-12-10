@@ -43,6 +43,7 @@ export default function LadderView(props: Props) {
             goToExam={goToExam}
             study={study}
             reserved={false}
+            covering={false}
             {...links}
           />
         ))}

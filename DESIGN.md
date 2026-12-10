@@ -420,7 +420,7 @@ Exams kept for a simulation, a real, timed practice exam at the end (`src/utils/
 `useReserved`). They are managed in one place, the settings, per course, in one row "כמה
 מהאחרונים": none ("בלי"), 1, 2 or 3 of the newest, or "בחירה", a hand-picked list of the
 course's exams, newest first, each with its date when known (8 shown, then "עוד N"); and
-"בלשוניות מבחנים ושאלות": "מכוסים" or "מוסתרים". The default is the 2 newest
+"בלשוניות מבחנים ושאלות": "מכוסים", "גלויים" or "מוסתרים". The default is the 2 newest
 by the exam's date (`dd.mm.yy`; with none, by year, then by place in the list). Until the
 student changes it nothing is saved, so a new exam added to the site becomes reserved by
 itself; a hand-picked list stays as picked, minus exams the course no longer has.
@@ -436,6 +436,9 @@ itself; a hand-picked list stays as picked, minus exams the course no longer has
   paper's head (an exam) covers it again. Shown text is not remembered: a reload covers it again. The blurred text is
   still in the page, which keeps a question's length in view: it guards against a glance, not
   against a student who sets out to read it.
+- "גלויים" lists them as any exam, with the tag but nothing covered (`open: true`; with
+  `hide` too, leaving them out wins). Covered, the Questions list says so above the
+  questions, with "להציג את כולן", which shows every one until the list is left.
 - "מוסתרים" leaves them out of both lists; an exam's own address still
   opens it, covered. Wherever they are left out, the count above the list says so ("בלי
   מבחני הסימולציה").

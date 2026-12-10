@@ -16,15 +16,18 @@ interface Props extends QuestionLinks {
   study: StudyMarks | null;
   /** Its exam is kept clean for a practice exam. */
   reserved: boolean;
+  /** Whether a reserved question starts covered. */
+  covering: boolean;
 }
 
 // A question found: where it comes from (which opens its exam), its tags, text and subparts.
 export default function QuestionRow(props: Props) {
-  const { found, color, goToExam, study, reserved, ...links } = props;
+  const { found, color, goToExam, study, reserved, covering, ...links } = props;
   const { exam, question: q, key } = found;
   const done = study?.isDone(key) ?? false;
   // Shown until the list is left: a reserved question is covered again the next time.
   const [shown, setShown] = useState(false);
+  const covered = reserved && covering && !shown;
   const number = questionDisplayNumber(q);
   const source = [
     examTitle(exam.year, sessionName(exam.moed), examSemesterLabel(exam)),
@@ -51,7 +54,7 @@ export default function QuestionRow(props: Props) {
             {source}
           </button>
           {reserved && <ReservedTag />}
-          {reserved && shown && (
+          {reserved && covering && shown && (
             <button type="button" className="covered-hide" onClick={() => setShown(false)}>
               <Icon name="lock" size={13} />
               {STRINGS.coveredHide}
@@ -65,7 +68,7 @@ export default function QuestionRow(props: Props) {
           questionKey={key}
           question={q}
           study={study}
-          cover={reserved && !shown ? { onShow: () => setShown(true) } : null}
+          cover={covered ? { onShow: () => setShown(true) } : null}
           {...links}
         />
       </div>

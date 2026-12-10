@@ -9,6 +9,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- The questions of the exams kept for a simulation can be seen openly: "גלויים" in the
+  settings (beside "מכוסים" and "מוסתרים") keeps only their tag, and "להציג את כולן" above the
+  questions shows every covered one at once.
+
 ### Fixed
 
 - "מה השתנה לאחרונה" on a phone: each topic's name and numbers line up at the start, the rare

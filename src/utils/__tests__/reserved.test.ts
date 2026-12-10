@@ -6,6 +6,8 @@ import {
   parseReservedSetting,
   RESERVED_DEFAULT,
   reservedCodes,
+  reservedView,
+  viewSetting,
 } from '../reserved';
 
 describe('reservedCodes, on the real courses', () => {
@@ -48,6 +50,18 @@ describe('parseReservedSetting', () => {
     expect(parseReservedSetting({ hide: true })).toEqual({ hide: true });
     expect(parseReservedSetting({ count: 2, hide: 'yes' })).toEqual({ count: 2 });
     expect(parseReservedSetting({ hide: 1 })).toBeUndefined();
+  });
+
+  it('reads the choice to see them openly; leaving them out wins over it', () => {
+    expect(parseReservedSetting({ count: 1, open: true })).toEqual({ count: 1, open: true });
+    expect(parseReservedSetting({ open: true })).toEqual({ open: true });
+    expect(parseReservedSetting({ hide: true, open: true })).toEqual({ hide: true });
+    expect(parseReservedSetting({ open: 'yes' })).toBeUndefined();
+    expect(reservedView(null)).toBe('covered');
+    expect(reservedView({ open: true })).toBe('open');
+    expect(reservedView({ hide: true })).toBe('hidden');
+    for (const view of ['covered', 'open', 'hidden'] as const)
+      expect(reservedView(viewSetting(view))).toBe(view);
   });
 
   it('refuses what it does not know', () => {

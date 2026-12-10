@@ -885,6 +885,11 @@ async function main() {
   await kept.getByRole('button', { name: 'להסתיר שוב' }).click();
   await kept.locator('.covered').waitFor();
   assert.equal(await page.locator('.question-row .covered').count(), covered, 'covered again');
+  // All at once, from the line above the list.
+  await page.getByRole('button', { name: 'להציג את כולן' }).click();
+  await page.locator('.question-row .covered').first().waitFor({ state: 'detached' });
+  await page.reload();
+  await page.locator('.question-row .covered').first().waitFor();
   assert.equal(
     await page
       .locator('.facet-panel')
@@ -941,10 +946,18 @@ async function main() {
   await page.goto(`${url}#/course/discrete?tab=search`);
   await page.locator('.question-row').first().waitFor();
   assert.equal(await tags('.question-row').count(), 0, 'left out of the questions too');
+  // Openly: tagged, never covered, and it lasts.
+  await openSettings();
+  await listing.getByRole('button', { name: 'גלויים' }).click();
+  await closeSettings();
+  await tags('.question-row').first().waitFor();
+  await page.reload();
+  await tags('.question-row').first().waitFor();
+  assert.equal(await page.locator('.question-row .covered').count(), 0, 'openly, nothing covered');
   await openSettings();
   await listing.getByRole('button', { name: 'מכוסים' }).click();
   await closeSettings();
-  await tags('.question-row').first().waitFor();
+  await page.locator('.question-row .covered').first().waitFor();
   await page.goto(`${url}#/course/discrete`);
   await page.locator('.plan-reserved').getByRole('button', { name: 'שינוי' }).click();
   await settings.getByRole('group', { name: 'כמה מהאחרונים' }).waitFor();
