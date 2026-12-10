@@ -717,6 +717,42 @@ async function main() {
     'plan: a topic moves to tomorrow, to another day or back to today, and leaves the plan and returns',
   );
 
+  // Settings, folded under the date: today kept free, the goal to pass, a topic already known.
+  await page.goto(`${url}#/course/discrete`);
+  await plan.getByLabel('תאריך המבחן').fill(await inDays(12));
+  await plan.getByText('התאמות', { exact: true }).click();
+  const todayName = await page.evaluate(
+    () => ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳', 'יום ו׳', 'שבת'][new Date().getDay()],
+  );
+  await plan.getByRole('button', { name: todayName, exact: true }).click();
+  await plan.getByRole('radio', { name: 'לעבור' }).click();
+  await plan.getByText(/במבחנים שעברו זה השאיר בממוצע \d+%/).waitFor();
+  const known = plan.locator('.plan-tuning fieldset').last().locator('.plan-chip').first();
+  const knownName = await known.innerText();
+  await known.click();
+  await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
+  await plan.getByText('היום יום חופש').waitFor();
+  assert.equal(
+    await plan.locator('.plan-topics > li.has-menu').count(),
+    0,
+    'a free day has no topics',
+  );
+  await plan.getByRole('button', { name: /^כל התוכנית/ }).click();
+  await plan.getByRole('button', { name: `להחזיר: ${knownName}` }).waitFor();
+  // The settings open again as they were, and change.
+  await plan.getByRole('button', { name: 'שינוי' }).first().click();
+  await plan.getByText('התאמות', { exact: true }).click();
+  const again = plan.getByRole('button', { name: knownName, exact: true });
+  assert.equal(await again.getAttribute('aria-pressed'), 'true', 'the known topic stays ticked');
+  await again.click();
+  await plan.getByRole('button', { name: todayName, exact: true }).click();
+  await plan.getByRole('button', { name: 'שמירה' }).click();
+  await plan.locator('.plan-topics > li.has-menu').first().waitFor();
+  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
+  step('plan: its settings keep days free, aim to pass and leave out known topics, and change');
+
   // Exams kept for a simulation: the newest 2 by default, tagged in the lists, managed only in
   // the settings: how many, and whether to leave them out of the lists.
   const tags = (where) => page.locator(`${where} .reserved-tag`);

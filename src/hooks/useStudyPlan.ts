@@ -6,6 +6,7 @@ import { pickReview } from '../utils/planReview';
 import { walkSteps, type WalkStep, type WalkTag } from '../utils/planWalk';
 import { hardDue, hardRecords } from '../utils/planHard';
 import { addDays } from '../utils/days';
+import { passCost } from '../utils/passCost';
 import type { Found } from '../utils/questionSearch';
 import { topicPriority } from '../utils/priority';
 import {
@@ -24,7 +25,10 @@ import {
   planLadders,
   reviewedBefore,
   toggleFinished,
+  tunePlan,
   walkAt,
+  NO_TUNING,
+  type Tuning,
   type Day,
   type Plan,
   type SavedPlan,
@@ -78,7 +82,14 @@ export interface StudyPlanState {
   setWalkAt: (key: string) => void;
   /** For the last days: the newest exam with nothing solved in it, else the newest. */
   fullExam: Exam | null;
-  setExam: (day: Day) => void;
+  /** Builds the plan, or changes it, with the student's settings and the topics they know. */
+  setExam: (day: Day, tuning: Tuning, known: readonly string[]) => void;
+  /** The settings now, the defaults before a plan. */
+  tuning: Tuning;
+  /** Every topic of the plan, the most asked first, for the student to say which they know. */
+  allTopics: readonly string[];
+  /** What aiming to pass would have cost on past exams, or null with too few. */
+  passCost: { mean: number; worst: number } | null;
   clearPlan: () => void;
 }
 
@@ -153,8 +164,10 @@ export function useStudyPlan(
     const records = hardRecords(saved.hard, hardKeys, saved.hardToday, saved.day, today);
     const marked = new Set(hardKeys);
     const lastDay = plan.reviewFrom ? addDays(plan.reviewFrom, -1) : addDays(saved.exam, -1);
-    const todays =
-      saved.day === today
+    // A free day brings none back; they wait for the next day of study.
+    const todays = plan.off
+      ? []
+      : saved.day === today
         ? saved.hardToday.filter((k) => marked.has(k))
         : hardDue(records, today, lastDay, (k) => topicOf.has(k));
     return { records, today: todays };
@@ -162,7 +175,7 @@ export function useStudyPlan(
 
   // The day's review question: kept through the day once given, else picked afresh.
   const review = useMemo(() => {
-    if (!saved || plan?.kind !== 'study' || !plan.mix) return null;
+    if (!saved || plan?.kind !== 'study' || !plan.mix || plan.off) return null;
     if (saved.day === today && saved.review) {
       const owners = [...saved.finished, ...data.topics];
       const topic = owners.find((t) => reviewQuestion(t, saved.review));
@@ -242,11 +255,13 @@ export function useStudyPlan(
 
   const fullExam = useMemo(() => examForReview(EXAMS, isDone, reserved), [EXAMS, isDone, reserved]);
 
-  const setExam = useCallback((day: Day) => {
+  const setExam = useCallback((day: Day, tuning: Tuning, known: readonly string[]) => {
     const now = dayOf(new Date());
     if (!examDayValid(day, now)) return;
-    setSaved((previous) => planFor(day, previous, now));
+    setSaved((previous) => tunePlan(planFor(day, previous, now), tuning, known));
   }, []);
+  // What aiming to pass would have cost on past exams, for the settings to say.
+  const cost = useMemo(() => passCost(EXAMS, isExcluded), [EXAMS, isExcluded]);
   const clearPlan = useCallback(() => setSaved(null), []);
   const moreQuestion = useCallback(
     (topic: string) =>
@@ -304,6 +319,9 @@ export function useStudyPlan(
     setWalkAt,
     fullExam,
     setExam,
+    tuning: saved ? { off: saved.off, offDates: saved.offDates, goal: saved.goal } : NO_TUNING,
+    allTopics: data.topics,
+    passCost: cost,
     clearPlan,
   } satisfies StudyPlanState;
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { STRINGS } from '../../../strings';
 import { addDays, examDayValid, MAX_DAYS_AHEAD, type Day } from '../../../utils/studyPlan';
 
@@ -8,10 +8,13 @@ interface Props {
   submitLabel: string;
   submit: (day: Day) => void;
   cancel?: () => void;
+  /** The optional settings, folded away under the date. */
+  children?: ReactNode;
 }
 
 // The one thing the plan asks: the exam's day. The browser's own date picker, from tomorrow on.
-export default function PlanDateForm({ today, initial, submitLabel, submit, cancel }: Props) {
+export default function PlanDateForm(props: Props) {
+  const { today, initial, submitLabel, submit, cancel, children } = props;
   const [value, setValue] = useState(initial ?? '');
   const valid = examDayValid(value, today);
   return (
@@ -40,6 +43,7 @@ export default function PlanDateForm({ today, initial, submitLabel, submit, canc
           {STRINGS.planCancel}
         </button>
       )}
+      {children}
     </form>
   );
 }

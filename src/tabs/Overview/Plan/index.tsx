@@ -11,6 +11,7 @@ import PlanStart from './PlanStart';
 import { walkResume } from '../../../utils/planWalk';
 import PlanTopics from './PlanTopics';
 import TopicMenu from './TopicMenu';
+import PlanTuning, { type TuningState } from './PlanTuning';
 import { PLAN_ID } from '../../../components/layout/ids';
 
 export interface PlanCardProps {
@@ -34,6 +35,8 @@ export interface PlanCardProps {
 export default function PlanCard(props: PlanCardProps) {
   const { state, hard, reserved, openTopic, openReview, openWalk, openHard, openExam } = props;
   const [editing, setEditing] = useState(false);
+  // The settings as the form holds them, from the plan's own when it opens.
+  const [tuning, setTuning] = useState<TuningState | null>(null);
   const { plan, exam, today } = state;
   const card = (title: string, aside: ReactNode, body: ReactNode) => (
     <section className="plan" id={PLAN_ID} aria-label={title}>
@@ -50,9 +53,11 @@ export default function PlanCard(props: PlanCardProps) {
   );
 
   if (!plan || !exam || plan.kind === 'over' || editing) {
+    const held = tuning ?? { tuning: state.tuning, known: state.dropped };
     const submit = (day: string) => {
-      state.setExam(day);
+      state.setExam(day, held.tuning, held.known);
       setEditing(false);
+      setTuning(null);
     };
     return card(
       STRINGS.planTitle,
@@ -66,8 +71,23 @@ export default function PlanCard(props: PlanCardProps) {
           initial={editing ? exam : null}
           submitLabel={editing ? STRINGS.planSave : STRINGS.planBuild}
           submit={submit}
-          cancel={editing ? () => setEditing(false) : undefined}
-        />
+          cancel={
+            editing
+              ? () => {
+                  setEditing(false);
+                  setTuning(null);
+                }
+              : undefined
+          }
+        >
+          <PlanTuning
+            {...held}
+            change={setTuning}
+            today={today}
+            topics={state.allTopics.map(state.topic)}
+            passCost={state.passCost}
+          />
+        </PlanDateForm>
       </>,
     );
   }
@@ -107,7 +127,9 @@ export default function PlanCard(props: PlanCardProps) {
       {from !== null && resume && (
         <PlanStart total={state.walk.length} from={from} open={() => openWalk(resume.found.key)} />
       )}
-      {!plan.today.length && <p className="plan-text">{STRINGS.planTodayEmpty}</p>}
+      {!plan.today.length && (
+        <p className="plan-text">{plan.off ? STRINGS.planTodayOff : STRINGS.planTodayEmpty}</p>
+      )}
       <PlanTopics
         topics={plan.today.map(state.topic)}
         open={openTopic}

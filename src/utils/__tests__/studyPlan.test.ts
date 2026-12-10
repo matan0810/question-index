@@ -24,6 +24,8 @@ import {
   reviewedBefore,
   toggleFinished,
   walkAt,
+  tunePlan,
+  NO_TUNING,
   moveTopic,
   dropTopic,
   restoreTopic,
@@ -45,6 +47,9 @@ const NOTHING_DONE = {
   hardToday: [],
   dropped: [],
   pinned: {},
+  off: [],
+  offDates: [],
+  goal: 'full' as const,
 };
 const fresh = (exam: string): SavedPlan => ({ exam, day: '', today: [], ...NOTHING_DONE });
 /** A plan last opened on `day`, with today's topics and the topics given before it. */
@@ -106,6 +111,9 @@ describe('parsePlan', () => {
         hardToday: ['e__2'],
         dropped: ['f', 3],
         pinned: { g: '2026-12-09', h: 'x' },
+        off: [6, 6, 7, 1.5, 0],
+        offDates: ['2026-12-10', 'x'],
+        goal: 'pass',
       }),
     ).toEqual({
       exam: '2026-12-18',
@@ -121,6 +129,9 @@ describe('parsePlan', () => {
       hardToday: ['e__2'],
       dropped: ['f'],
       pinned: { g: '2026-12-09' },
+      off: [6, 0],
+      offDates: ['2026-12-10'],
+      goal: 'pass',
     });
     expect(
       parsePlan({ exam: '2026-12-18', day: 'x', today: 'a', given: 'c', review: 3, at: 4 }),
@@ -169,6 +180,9 @@ describe('givenBefore, reviewedBefore and planFor', () => {
     hardToday: ['e__5'],
     dropped: ['j'],
     pinned: { d: '2026-12-09' },
+    off: [6],
+    offDates: [],
+    goal: 'pass',
   };
 
   it("adds the last day's topics and review question on a new day, nothing the same day", () => {
@@ -194,6 +208,9 @@ describe('givenBefore, reviewedBefore and planFor', () => {
       hardToday: [],
       dropped: ['j'],
       pinned: { d: '2026-12-09' },
+      off: [6],
+      offDates: [],
+      goal: 'pass',
     });
   });
 
@@ -293,6 +310,56 @@ describe('editing the plan', () => {
     const saved = savedOn(TODAY, ['a']);
     expect(moveTopic(saved, 'a', 'x', TODAY)).toBe(saved);
     expect(moveTopic(saved, 'a', '2026-12-05', TODAY)).toBe(saved);
+  });
+});
+
+describe('tuning', () => {
+  const plan = (saved: SavedPlan) => study(buildPlan({ saved, today: TODAY, topics: TOPICS }));
+  const daysOf = (p: ReturnType<typeof plan>) => p.next.map((d) => d.day);
+
+  it('keeps the weekdays and the days the student chose free, and spreads over the rest', () => {
+    // TODAY is a Sunday; 12 days left, 10 of study. Saturdays and the 9th are free.
+    const p = plan({ ...fresh('2026-12-18'), off: [6], offDates: ['2026-12-09'] });
+    expect(daysOf(p)).not.toContain('2026-12-12');
+    expect(daysOf(p)).not.toContain('2026-12-09');
+    expect([...p.today, ...p.next.flatMap((d) => d.topics)]).toEqual(TOPICS);
+    expect(p.off).toBe(false);
+  });
+
+  it('gives a free today nothing, and says so', () => {
+    const p = plan({ ...fresh('2026-12-18'), off: [0] });
+    expect(p.today).toEqual([]);
+    expect(p.off).toBe(true);
+    expect(p.next.flatMap((d) => d.topics)).toEqual(TOPICS);
+  });
+
+  it('still gives the topics a day when every day is free', () => {
+    const p = plan({ ...fresh('2026-12-18'), off: [0, 1, 2, 3, 4, 5, 6] });
+    expect(p.off).toBe(false);
+    expect([...p.today, ...p.next.flatMap((d) => d.topics)]).toEqual(TOPICS);
+  });
+
+  it('keeps a topic the student put on a free day there', () => {
+    const saved = moveTopic(savedOn(TODAY, ['a']), 'h', '2026-12-12', TODAY);
+    expect(plan({ ...saved, off: [6] }).next.find((d) => d.day === '2026-12-12')?.topics).toEqual([
+      'h',
+    ]);
+  });
+
+  it('leaves out the topics asked least, to pass', () => {
+    const p = plan({ ...fresh('2026-12-18'), goal: 'pass' });
+    expect(p.outOfGoal).toBe(3);
+    expect([...p.today, ...p.next.flatMap((d) => d.topics)]).toEqual(TOPICS.slice(0, 7));
+  });
+
+  it('takes the topics the student knows out of the plan, as finished, and back', () => {
+    const saved = { ...savedOn(TODAY, ['a', 'b']), finished: ['c'] };
+    const tuned = tunePlan(saved, { off: [6], offDates: [], goal: 'pass' }, ['a', 'c', 'a']);
+    expect(tuned.dropped).toEqual(['a', 'c']);
+    expect(tuned.finished).toEqual(['c', 'a']);
+    expect(tuned.today).toEqual(['b']);
+    expect(tuned.off).toEqual([6]);
+    expect(tunePlan(tuned, NO_TUNING, []).dropped).toEqual([]);
   });
 });
 

@@ -31,6 +31,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - Edit the study plan from a ⋯ beside each topic: move it to tomorrow, to today or to any day,
   or take it out of the plan. "כל התוכנית" lists every day's topics to edit, and the topics
   taken out, to bring back.
+- "התאמות", folded under the study plan's date: days off by weekday or by date, which get
+  no topics; the goal, "ציון 100" by default or "לעבור", which leaves out the least asked 30%
+  of the topics and says what that would have left on past exams; and the topics you already
+  know, which leave the plan marked finished.
 
 ### Changed
 

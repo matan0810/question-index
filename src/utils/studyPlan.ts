@@ -4,7 +4,7 @@ import { examsNewestFirst } from './examTime';
 import { questionKeysByTopic } from './insights';
 import { laddersOf, topicQuestions, type Candidate, type Rung } from './ladder';
 import { examOfKey } from './reserved';
-import { addDays, daysBetween, isDay, type Day } from './days';
+import { addDays, daysBetween, isDay, weekday, type Day } from './days';
 import { parseHard, type HardRecords } from './planHard';
 
 export { addDays, dayOf, daysBetween, isDay, weekday, type Day } from './days';
@@ -29,6 +29,10 @@ export const MAX_DAYS_AHEAD = 365;
 export const MAX_LIST = 300;
 /** A topic name or a question key is never longer than this. */
 const MAX_NAME = 100;
+/** To pass, the plan keeps this share of the syllabus, the topics asked most. */
+export const PASS_SHARE = 0.7;
+/** What the student aims for; the whole syllabus by default. */
+export type Goal = 'full' | 'pass';
 /** At most this many questions are added to one topic's ladder; none has nearly as many. */
 export const MAX_MORE = 100;
 
@@ -58,6 +62,11 @@ export interface SavedPlan {
   dropped: string[];
   /** Topics the student put on a day of their choosing, by topic. */
   pinned: Record<string, Day>;
+  /** The weekdays the student keeps free, 0 for Sunday. */
+  off: number[];
+  /** The days the student keeps free. */
+  offDates: Day[];
+  goal: Goal;
 }
 
 /** Whether `exam` is a date the plan can be built for, seen from `today`. */
@@ -91,6 +100,26 @@ const moreCounts = (value: unknown): Record<string, number> => {
   return Object.fromEntries(counts);
 };
 
+const weekdayList = (value: unknown): number[] =>
+  Array.isArray(value)
+    ? [...new Set(value.filter((d): d is number => Number.isInteger(d) && d >= 0 && d <= 6))]
+    : [];
+
+/** The student's own settings of a plan, read back; anything else means the default. */
+export function parseTuning(value: object): Tuning {
+  const dates: unknown = Reflect.get(value, 'offDates');
+  const goal: unknown = Reflect.get(value, 'goal');
+  return {
+    off: weekdayList(Reflect.get(value, 'off')),
+    offDates: Array.isArray(dates) ? [...new Set(dates.filter(isDay))].slice(0, MAX_LIST) : [],
+    goal: goal === 'pass' ? 'pass' : 'full',
+  };
+}
+
+/** What the student may set beyond the date, all optional. */
+export type Tuning = Pick<SavedPlan, 'off' | 'offDates' | 'goal'>;
+export const NO_TUNING: Tuning = { off: [], offDates: [], goal: 'full' };
+
 /** Reads a saved plan back; anything else means no plan. A plan saved before `given` has none. */
 export function parsePlan(value: unknown): SavedPlan | undefined {
   if (typeof value !== 'object' || value === null) return undefined;
@@ -113,6 +142,7 @@ export function parsePlan(value: unknown): SavedPlan | undefined {
     hardToday: topicList(Reflect.get(value, 'hardToday'), MAX_LIST),
     dropped: topicList(Reflect.get(value, 'dropped'), MAX_LIST),
     pinned: pinnedDays(Reflect.get(value, 'pinned')),
+    ...parseTuning(value),
   };
 }
 
@@ -144,6 +174,7 @@ export function planFor(exam: Day, previous: SavedPlan | null, today: Day): Save
       hard: {},
       dropped: [],
       pinned: {},
+      ...NO_TUNING,
     };
   return {
     ...fresh,
@@ -154,6 +185,9 @@ export function planFor(exam: Day, previous: SavedPlan | null, today: Day): Save
     hard: previous.hard,
     dropped: previous.dropped,
     pinned: previous.pinned,
+    off: previous.off,
+    offDates: previous.offDates,
+    goal: previous.goal,
   };
 }
 
@@ -205,6 +239,24 @@ export function dropTopic(saved: SavedPlan, topic: string): SavedPlan {
   };
 }
 
+/**
+ * The student's settings: the days kept free, the goal, and the topics they already know or
+ * leave out, which leave the plan. A topic newly known counts as finished, so the plan's
+ * review may come back to it.
+ */
+export function tunePlan(saved: SavedPlan, tuning: Tuning, known: readonly string[]): SavedPlan {
+  const out = [...new Set(known.filter(isName))].slice(0, MAX_LIST);
+  const fresh = out.filter((t) => !saved.dropped.includes(t) && !saved.finished.includes(t));
+  return {
+    ...saved,
+    ...parseTuning(tuning),
+    dropped: out,
+    today: saved.today.filter((t) => !out.includes(t)),
+    finished: [...saved.finished, ...fresh].slice(0, MAX_LIST),
+    pinned: Object.fromEntries(Object.entries(saved.pinned).filter(([t]) => !out.includes(t))),
+  };
+}
+
 /** A dropped topic back in the plan, wherever its order puts it. */
 export function restoreTopic(saved: SavedPlan, topic: string): SavedPlan {
   return { ...saved, dropped: saved.dropped.filter((t) => t !== topic) };
@@ -242,6 +294,10 @@ export type Plan =
       reviewFrom: Day | null;
       /** From the middle of the plan: each day also brings a review question. */
       mix: boolean;
+      /** Today is a day the student keeps free: no topics, review or hard questions. */
+      off: boolean;
+      /** How many topics the goal leaves out. */
+      outOfGoal: number;
     }
   | { kind: 'review'; daysLeft: number };
 
@@ -261,7 +317,9 @@ export function buildPlan({ saved, today, topics: all }: PlanInput): Plan {
   const daysLeft = daysBetween(today, saved.exam);
   if (daysLeft < 1) return { kind: 'over' };
   const dropped = new Set(saved.dropped);
-  const topics = all.filter((t) => !dropped.has(t));
+  // To pass, the topics asked least stay out: a share of the syllabus, not of the exam.
+  const aimed = saved.goal === 'pass' ? all.slice(0, Math.ceil(all.length * PASS_SHARE)) : all;
+  const topics = aimed.filter((t) => !dropped.has(t));
   const given = new Set(givenBefore(saved, today));
   const left = topics.filter((t) => !given.has(t));
   // The last days are review, unless the plan was made in them: then they go to topics.
@@ -270,8 +328,22 @@ export function buildPlan({ saved, today, topics: all }: PlanInput): Plan {
   const studyDays = Math.max(1, daysLeft - REVIEW_DAYS);
   const review = daysLeft > REVIEW_DAYS;
 
-  // A topic the student put on a day goes there: a day passed means today, a day past the
-  // study days means the last of them.
+  // The days of study, by their distance from today, and those the student keeps free. When
+  // every one is off, none is: the topics still need a day.
+  const offDates = new Set(saved.offDates);
+  const isOff = (i: number) => {
+    const day = addDays(today, i);
+    return saved.off.includes(weekday(day)) || offDates.has(day);
+  };
+  const indexes = Array.from({ length: studyDays }, (_, i) => i);
+  const kept = indexes.filter((i) => !isOff(i));
+  const open = kept.length ? kept : indexes;
+  const later = open.filter((i) => i > 0);
+  // No open day after today: everything left is today's.
+  const allToday = !later.length;
+
+  // A topic the student put on a day goes there, off or not: a day passed means today, a day
+  // past the study days means the last of them.
   const pinOf = (t: string): number | null => {
     const day = saved.pinned[t];
     return day === undefined ? null : Math.min(studyDays - 1, Math.max(0, daysBetween(today, day)));
@@ -283,22 +355,25 @@ export function buildPlan({ saved, today, topics: all }: PlanInput): Plan {
   // topics the course no longer has are not a day, so today starts afresh.
   const keepSaved =
     saved.day === today && (!saved.today.length || saved.today.some((t) => all.includes(t)));
-  const perDay = Math.ceil(free.length / studyDays);
-  // On the last study day everything left is today's.
-  const fresh = studyDays === 1 ? left : [...free.slice(0, perDay), ...pinnedOn(0)];
+  const freshToday = allToday
+    ? free
+    : open[0] === 0
+      ? free.slice(0, Math.ceil(free.length / open.length))
+      : [];
   const todays = keepSaved
     ? [
-        ...saved.today.filter(
-          (t) => left.includes(t) && (studyDays === 1 || (pinOf(t) ?? 0) === 0),
-        ),
-        ...(studyDays === 1 ? left : pinnedOn(0)).filter((t) => !saved.today.includes(t)),
-      ]
-    : fresh;
+        ...saved.today.filter((t) => left.includes(t) && (pinOf(t) ?? 0) === 0),
+        ...(allToday ? free : []),
+        ...pinnedOn(0),
+      ].filter((t, i, list) => list.indexOf(t) === i)
+    : [...freshToday, ...pinnedOn(0)];
   const rest = free.filter((t) => !todays.includes(t));
-  const restPerDay = studyDays > 1 ? Math.ceil(rest.length / (studyDays - 1)) : 0;
+  const perDay = later.length ? Math.ceil(rest.length / later.length) : 0;
   const next: PlanDay[] = [];
   for (let i = 1; i < studyDays; i++) {
-    const day = [...rest.slice((i - 1) * restPerDay, i * restPerDay), ...pinnedOn(i)];
+    const j = later.indexOf(i);
+    const spread = j < 0 ? [] : rest.slice(j * perDay, (j + 1) * perDay);
+    const day = [...spread, ...pinnedOn(i)];
     if (day.length) next.push({ day: addDays(today, i), topics: day });
   }
   return {
@@ -310,6 +385,8 @@ export function buildPlan({ saved, today, topics: all }: PlanInput): Plan {
     // The middle: half the topics given on earlier days. By topics rather than by date, so it
     // follows the plan when a missed day spread its topics over the days left.
     mix: topics.filter((t) => given.has(t)).length * 2 >= topics.length,
+    off: kept.length > 0 && isOff(0),
+    outOfGoal: all.length - aimed.length,
   };
 }
 

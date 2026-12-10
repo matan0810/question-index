@@ -130,6 +130,16 @@ export const STRINGS = {
   planDropped: 'הורדו מהתוכנית',
   planRestore: 'להחזיר',
   planTodayEmpty: 'אין נושאים להיום. אפשר להוסיף, או לנוח.',
+  planTodayOff: 'היום יום חופש. אפשר להוסיף נושא, אם בא לך.',
+  planTuning: 'התאמות',
+  planOff: 'ימי חופש',
+  planOffDate: 'יום חופש',
+  planOffAdd: 'הוספה',
+  planGoal: 'המטרה',
+  planGoalFull: 'ציון 100',
+  planGoalPass: 'לעבור',
+  planKnown: 'נושאים שכבר יודעים',
+  planKnownHint: 'הם יוצאים מהתוכנית, ואפשר להחזיר אותם.',
   planChange: 'שינוי',
 
   // Exams kept for a simulation.
@@ -389,6 +399,10 @@ export const planAll = (days: number) => `כל התוכנית · ${days} ימי�
 export const planHard = (n: number) => `${n} שאלות שסימנתם קשות`;
 export const planFullExam = (title: string) => `מבחן שלם: ${title}`;
 export const planStartMeta = (n: number) => (n === 1 ? 'שאלה אחת' : `${n} שאלות, אחת אחרי השנייה`);
+export const weekdayShort = (day: number) => weekdayName(day).replace('יום ', '');
+export const planOffRemove = (day: string) => `להסיר את ${shortDate(day)}`;
+export const planPassCost = (left: number, mean: number, worst: number) =>
+  `בלי ${left} הנושאים שנשאלים הכי מעט. במבחנים שעברו זה השאיר בממוצע ${Math.round(mean * 100)}% מהמבחן, ובמבחן הגרוע ${Math.round(worst * 100)}%.`;
 export const planTopicActions = (topic: string) => `פעולות על הנושא: ${topic}`;
 export const planRestoreTopic = (topic: string) => `${STRINGS.planRestore}: ${topic}`;
 export const walkCount = (at: number, of: number) => `שאלה ${at} מתוך ${of}`;
