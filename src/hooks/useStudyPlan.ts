@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { CourseData, Exam } from '../courses/types';
 import { topicChapters } from '../utils/insights';
+import { chapterGroups, type ChapterGroup } from '../utils/planTuning';
 import { withMore, type Rung } from '../utils/ladder';
 import { pickReview } from '../utils/planReview';
 import { walkSteps, type WalkStep, type WalkTag } from '../utils/planWalk';
@@ -86,8 +87,8 @@ export interface StudyPlanState {
   setExam: (day: Day, tuning: Tuning, known: readonly string[]) => void;
   /** The settings now, the defaults before a plan. */
   tuning: Tuning;
-  /** Every topic of the plan, the most asked first, for the student to say which they know. */
-  allTopics: readonly string[];
+  /** The plan's topics by chapter, in syllabus order. */
+  groups: readonly ChapterGroup[];
   /** What aiming to pass would have cost on past exams, or null with too few. */
   passCost: { mean: number; worst: number } | null;
   clearPlan: () => void;
@@ -218,6 +219,12 @@ export function useStudyPlan(
     });
   useEffect(() => save(id, saved), [id, saved]);
 
+  // The settings list the topics by chapter, as the syllabus does.
+  const groups = useMemo(
+    () => chapterGroups(data.topics, Object.keys(TOPIC_HE), data.chapterOf, CHAPTERS),
+    [data, TOPIC_HE, CHAPTERS],
+  );
+
   const topic = useCallback(
     (key: string): PlanTopic => ({
       key,
@@ -320,7 +327,7 @@ export function useStudyPlan(
     fullExam,
     setExam,
     tuning: saved ? { off: saved.off, offDates: saved.offDates, goal: saved.goal } : NO_TUNING,
-    allTopics: data.topics,
+    groups,
     passCost: cost,
     clearPlan,
   } satisfies StudyPlanState;

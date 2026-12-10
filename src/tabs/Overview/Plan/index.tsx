@@ -80,13 +80,17 @@ export default function PlanCard(props: PlanCardProps) {
               : undefined
           }
         >
-          <PlanTuning
-            {...held}
-            change={setTuning}
-            today={today}
-            topics={state.allTopics.map(state.topic)}
-            passCost={state.passCost}
-          />
+          {(day) => (
+            <PlanTuning
+              {...held}
+              change={setTuning}
+              today={today}
+              exam={day}
+              groups={state.groups}
+              name={(t) => state.topic(t).name}
+              passCost={state.passCost}
+            />
+          )}
         </PlanDateForm>
       </>,
     );

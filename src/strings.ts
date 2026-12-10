@@ -131,15 +131,22 @@ export const STRINGS = {
   planRestore: 'להחזיר',
   planTodayEmpty: 'אין נושאים להיום. אפשר להוסיף, או לנוח.',
   planTodayOff: 'היום יום חופש. אפשר להוסיף נושא, אם בא לך.',
-  planTuning: 'התאמות',
-  planOff: 'ימי חופש',
-  planOffDate: 'יום חופש',
-  planOffAdd: 'הוספה',
-  planGoal: 'המטרה',
+  planTuning: 'להתאים את התוכנית',
+  planOff: 'ימים בלי לימוד',
+  planOffHint: 'לחיצה על יום מפנה אותו. לחיצה על שם של יום בשבוע מפנה אותו בכל השבועות.',
+  planOffAll: 'כל הימים עד המבחן',
+  planOffLegendOff: 'בלי לימוד',
+  planOffLegendReview: 'חזרה אחרונה',
+  planOffLegendToday: 'היום',
+  planOffExam: 'מבחן',
+  planGoal: 'מה המטרה?',
   planGoalFull: 'ציון 100',
-  planGoalPass: 'לעבור',
-  planKnown: 'נושאים שכבר יודעים',
-  planKnownHint: 'הם יוצאים מהתוכנית, ואפשר להחזיר אותם.',
+  planGoalFullHint: 'כל הנושאים של הקורס.',
+  planGoalPass: 'לעבור את המבחן',
+  planKnown: 'מה כבר יש לי ביד',
+  planKnownHint: 'נושאים שאתם כבר שולטים בהם לא ייכנסו לימים, אבל ייתכן שתקבלו מהם שאלת חזרה.',
+  planKnownChapter: 'כל הפרק',
+  planKnownOther: 'נושאים נוספים',
   planChange: 'שינוי',
 
   // Exams kept for a simulation.
@@ -400,9 +407,13 @@ export const planHard = (n: number) => `${n} שאלות שסימנתם קשות`
 export const planFullExam = (title: string) => `מבחן שלם: ${title}`;
 export const planStartMeta = (n: number) => (n === 1 ? 'שאלה אחת' : `${n} שאלות, אחת אחרי השנייה`);
 export const weekdayShort = (day: number) => weekdayName(day).replace('יום ', '');
-export const planOffRemove = (day: string) => `להסיר את ${shortDate(day)}`;
-export const planPassCost = (left: number, mean: number, worst: number) =>
-  `בלי ${left} הנושאים שנשאלים הכי מעט. במבחנים שעברו זה השאיר בממוצע ${Math.round(mean * 100)}% מהמבחן, ובמבחן הגרוע ${Math.round(worst * 100)}%.`;
+export const planOffDay = (day: string) => `${weekdayName(weekday(day))} ${shortDate(day)}`;
+export const planOffCount = (study: number, review: number) =>
+  `${study === 1 ? 'יום לימוד אחד' : `${study} ימי לימוד`}${review ? ` ו־${review === 1 ? 'יום חזרה אחד' : `${review} ימי חזרה`}` : ''} עד המבחן`;
+export const planPassCost = (left: number, cost: { mean: number; worst: number } | null) =>
+  `מדלגים על ${left} הנושאים שנשאלים הכי מעט.${cost ? ` במבחנים קודמים מה שנשאר כיסה בממוצע ${Math.round(cost.mean * 100)}% מהמבחן, ובמבחן הכי פחות נוח ${Math.round(cost.worst * 100)}%.` : ''}`;
+export const planKnownCount = (known: number, total: number) =>
+  known ? `${known} מתוך ${total}` : `${total} נושאים`;
 export const planTopicActions = (topic: string) => `פעולות על הנושא: ${topic}`;
 export const planRestoreTopic = (topic: string) => `${STRINGS.planRestore}: ${topic}`;
 export const walkCount = (at: number, of: number) => `שאלה ${at} מתוך ${of}`;

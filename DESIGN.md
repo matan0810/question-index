@@ -335,20 +335,28 @@ looks around.
   day's topics with their ⋯, then the topics taken out, each with "להחזיר", which puts it
   back where its order gives it. Changing the exam's day keeps the pins and the topics taken
   out; a new exam starts without them.
-- **Settings** ("התאמות", the owner's choices): a fold under the exam's date, closed by
-  default, shown when building the plan and on "שינוי". Three things, kept while the exam stays
-  the same:
-  - **Days off,** by weekday and by date. The topics spread over the other days only; a topic
-    the student moved to a day off stays there. When today is off, the card says so and offers
-    "עוד נושא להיום", and the day brings no review question and no hard returns. If every day
-    is off, every day counts as a day of study.
-  - **The goal,** "ציון 100" by default. "לעבור" keeps the 70% most asked topics
+- **Settings** ("להתאים את התוכנית", the owner's choices): a fold under the exam's date, closed
+  by default, shown when building the plan and on "שינוי". Three things, kept while the exam
+  stays the same:
+  - **Days without study** (`src/utils/planTuning.ts`), on a calendar from this week's Sunday
+    to the exam (the next two weeks before a date is chosen; six weeks, then "כל הימים עד
+    המבחן"). A tap on a day frees it; a tap on a weekday's name frees it in every week, and
+    a day of a free weekday can then be tapped back to study. One saved list of days that
+    break the weekly rule serves both ways; a weekday tapped again drops its days from that
+    list, so the whole column follows it. The last 2 days and the exam show but cannot be
+    freed. Under it: the days of study and of review left. The topics spread over the days of
+    study only; a topic moved to a free day stays there. When today is free, the card says so
+    and offers "עוד נושא להיום", and the day brings no review question and no hard returns. If
+    every day is free, every day counts as a day of study.
+  - **The goal** ("מה המטרה?"), two choices each with a line on what it means: "ציון 100", the
+    default, and "לעבור את המבחן", which keeps the 70% most asked topics
     (`PASS_SHARE`) and leaves the rest out of the days. Under the choice, a line says what it
     would have left on past exams (`src/utils/passCost.ts`): each exam against a ranking from
     the exams before it only, the mean and the worst share of the exam its kept topics answer.
     On the real data 70% leaves 87–92% on average and 44–77% on the worst exam; 50% would
     leave 21% on the worst exam of one course, so 70% it is.
-  - **Topics already known,** ticked from the plan's topics. They leave the plan like a topic
+  - **Topics already known** ("מה כבר יש לי ביד"), by chapter in syllabus order, the first
+    chapter open, each with its count ticked and "כל הפרק". They leave the plan like a topic
     taken out, and are marked finished, so they feed the review question.
 - **Reserved exams** are left out: no ladder holds their questions, and a topic left with no
   question to give drops out of the plan. The order of topics still counts every exam, since

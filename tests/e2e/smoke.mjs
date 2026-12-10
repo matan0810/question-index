@@ -720,13 +720,24 @@ async function main() {
   // Settings, folded under the date: today kept free, the goal to pass, a topic already known.
   await page.goto(`${url}#/course/discrete`);
   await plan.getByLabel('תאריך המבחן').fill(await inDays(12));
-  await plan.getByText('התאמות', { exact: true }).click();
-  const todayName = await page.evaluate(
-    () => ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳', 'יום ו׳', 'שבת'][new Date().getDay()],
-  );
-  await plan.getByRole('button', { name: todayName, exact: true }).click();
-  await plan.getByRole('radio', { name: 'לעבור' }).click();
-  await plan.getByText(/במבחנים שעברו זה השאיר בממוצע \d+%/).waitFor();
+  await plan.getByText('להתאים את התוכנית', { exact: true }).click();
+  const [todayName, todayCell, weekLater] = await page.evaluate(() => {
+    const names = ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳', 'יום ו׳', 'שבת'];
+    const label = (d) =>
+      `${names[d.getDay()]} ${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
+    const now = new Date();
+    return [names[now.getDay()], label(now), label(new Date(now.getTime() + 7 * 864e5))];
+  });
+  const dayCell = (name) => plan.getByRole('button', { name, exact: true });
+  const pressed = async (name) => (await dayCell(name).getAttribute('aria-pressed')) === 'true';
+  // A weekday's name frees it every week; one of its days can come back to study.
+  await dayCell(todayName).click();
+  assert.ok((await pressed(todayCell)) && (await pressed(weekLater)), 'the weekday is free');
+  await dayCell(weekLater).click();
+  assert.ok((await pressed(todayCell)) && !(await pressed(weekLater)), 'one day came back');
+  await plan.getByText(/^\d+ ימי לימוד ו־2 ימי חזרה עד המבחן$/).waitFor();
+  await plan.getByRole('radio', { name: /^לעבור את המבחן/ }).check();
+  await plan.getByText(/במבחנים קודמים מה שנשאר כיסה בממוצע \d+%/).waitFor();
   const known = plan.locator('.plan-tuning fieldset').last().locator('.plan-chip').first();
   const knownName = await known.innerText();
   await known.click();
@@ -741,11 +752,12 @@ async function main() {
   await plan.getByRole('button', { name: `להחזיר: ${knownName}` }).waitFor();
   // The settings open again as they were, and change.
   await plan.getByRole('button', { name: 'שינוי' }).first().click();
-  await plan.getByText('התאמות', { exact: true }).click();
+  await plan.getByText('להתאים את התוכנית', { exact: true }).click();
   const again = plan.getByRole('button', { name: knownName, exact: true });
   assert.equal(await again.getAttribute('aria-pressed'), 'true', 'the known topic stays ticked');
   await again.click();
-  await plan.getByRole('button', { name: todayName, exact: true }).click();
+  await dayCell(todayName).click();
+  assert.ok(!(await pressed(todayCell)) && !(await pressed(weekLater)), 'the weekday is back');
   await plan.getByRole('button', { name: 'שמירה' }).click();
   await plan.locator('.plan-topics > li.has-menu').first().waitFor();
   await page.getByRole('button', { name: 'הגדרות' }).click();

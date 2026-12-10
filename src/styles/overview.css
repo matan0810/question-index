@@ -606,12 +606,14 @@ button.plan-topic:hover {
   padding: 0;
   border: 0;
 }
+.plan-tuning fieldset + fieldset {
+  margin-block-start: 20px;
+}
 .plan-tuning legend {
-  margin-block-end: 6px;
   padding: 0;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
-  color: var(--subdued);
+  color: var(--text);
 }
 .plan-chips {
   display: flex;
@@ -637,8 +639,7 @@ button.plan-topic:hover {
   color: var(--text);
   cursor: pointer;
 }
-.plan-chip[aria-pressed='true'],
-.plan-chip[aria-checked='true'] {
+.plan-chip[aria-pressed='true'] {
   border-color: transparent;
   background: var(--course);
   color: var(--card-bg);
@@ -648,4 +649,160 @@ button.plan-topic:hover {
   font-size: 13px;
   line-height: 1.6;
   color: var(--subdued);
+}
+
+/* Days to the exam, from Sunday: a tap keeps a day free, a weekday's name every one of it. */
+.plan-cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  max-inline-size: 360px;
+  margin-block-start: 10px;
+}
+.plan-cal-weekday {
+  padding: 4px 0;
+  border: 0;
+  border-block-end: 1px solid var(--border);
+  background: none;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--subdued);
+  cursor: pointer;
+}
+.plan-cal-weekday[aria-pressed='true'] {
+  border-color: var(--course);
+  font-weight: 700;
+  color: var(--course);
+}
+.plan-cal-day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--text);
+}
+button.plan-cal-day {
+  cursor: pointer;
+}
+.plan-cal-day.is-off,
+.plan-cal-legend .is-off::before {
+  background: repeating-linear-gradient(135deg, transparent 0 5px, var(--border) 5px 6px);
+}
+.plan-cal-day.is-off {
+  color: var(--subdued);
+  text-decoration: line-through;
+}
+.plan-cal-day.is-review,
+.plan-cal-legend .is-review::before {
+  border-style: dashed;
+}
+.plan-cal-day.is-review {
+  color: var(--subdued);
+}
+.plan-cal-day.is-today,
+.plan-cal-legend .is-today::before {
+  outline: 2px solid var(--course);
+  outline-offset: 1px;
+}
+.plan-cal-day.is-exam {
+  border-color: var(--course);
+  background: var(--course);
+  font-weight: 700;
+  color: var(--card-bg);
+}
+.plan-cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-block-start: 8px;
+  font-size: 12px;
+  color: var(--subdued);
+}
+.plan-cal-legend span::before {
+  content: '';
+  display: inline-block;
+  inline-size: 11px;
+  block-size: 11px;
+  margin-inline-end: 5px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+.plan-cal-count {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--course);
+}
+
+/* The goal: two choices, each saying what it means. */
+.plan-goals {
+  display: grid;
+  gap: 8px;
+  margin-block-start: 8px;
+}
+.plan-goal {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.plan-goal:has(input:checked) {
+  border-color: var(--course);
+  box-shadow: inset 0 0 0 1px var(--course);
+}
+.plan-goal input {
+  margin-block-start: 4px;
+  accent-color: var(--course);
+}
+.plan-goal b {
+  display: block;
+}
+.plan-goal small {
+  display: block;
+  margin-block-start: 2px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--subdued);
+}
+
+/* Topics already known, by chapter. */
+.plan-chapter {
+  padding-block: 8px;
+  border-block-start: 1px solid var(--border);
+}
+.plan-chapter:first-of-type {
+  margin-block-start: 8px;
+}
+.plan-chapter summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.plan-chapter summary::before {
+  content: '';
+  flex: none;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.plan-chapter-count {
+  margin-inline-start: auto;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--subdued);
+}
+.plan-chapter .plan-chips {
+  margin-block: 8px 6px;
 }

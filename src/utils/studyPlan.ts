@@ -64,7 +64,7 @@ export interface SavedPlan {
   pinned: Record<string, Day>;
   /** The weekdays the student keeps free, 0 for Sunday. */
   off: number[];
-  /** The days the student keeps free. */
+  /** Days that break the weekly rule: free on a study weekday, or study on a free one. */
   offDates: Day[];
   goal: Goal;
 }
@@ -115,6 +115,13 @@ export function parseTuning(value: object): Tuning {
     goal: goal === 'pass' ? 'pass' : 'full',
   };
 }
+
+/**
+ * A day the student keeps free: its weekday is off, unless the day itself was flipped back to
+ * study; or the day itself was flipped off. One list of flipped days serves both ways.
+ */
+export const isOffDay = (tuning: Pick<Tuning, 'off' | 'offDates'>, day: Day): boolean =>
+  tuning.off.includes(weekday(day)) !== tuning.offDates.includes(day);
 
 /** What the student may set beyond the date, all optional. */
 export type Tuning = Pick<SavedPlan, 'off' | 'offDates' | 'goal'>;
@@ -330,11 +337,7 @@ export function buildPlan({ saved, today, topics: all }: PlanInput): Plan {
 
   // The days of study, by their distance from today, and those the student keeps free. When
   // every one is off, none is: the topics still need a day.
-  const offDates = new Set(saved.offDates);
-  const isOff = (i: number) => {
-    const day = addDays(today, i);
-    return saved.off.includes(weekday(day)) || offDates.has(day);
-  };
+  const isOff = (i: number) => isOffDay(saved, addDays(today, i));
   const indexes = Array.from({ length: studyDays }, (_, i) => i);
   const kept = indexes.filter((i) => !isOff(i));
   const open = kept.length ? kept : indexes;

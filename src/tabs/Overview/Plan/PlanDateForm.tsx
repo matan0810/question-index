@@ -8,8 +8,8 @@ interface Props {
   submitLabel: string;
   submit: (day: Day) => void;
   cancel?: () => void;
-  /** The optional settings, folded away under the date. */
-  children?: ReactNode;
+  /** The optional settings, folded away under the date, given the exam's day once it is good. */
+  children?: (exam: Day | null) => ReactNode;
 }
 
 // The one thing the plan asks: the exam's day. The browser's own date picker, from tomorrow on.
@@ -43,7 +43,7 @@ export default function PlanDateForm(props: Props) {
           {STRINGS.planCancel}
         </button>
       )}
-      {children}
+      {children?.(valid ? value : null)}
     </form>
   );
 }
