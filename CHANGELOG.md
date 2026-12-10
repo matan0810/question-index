@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-10
+
 ### Added
 
 - A short guide on a first visit: four steps that light up the tabs, the filters, the study
