@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-10
+
 ### Added
 
 - "על מה המבחן?" in the study plan's settings: the whole course, or up to a topic, as for a
