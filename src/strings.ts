@@ -263,7 +263,6 @@ export const STRINGS = {
   studyHard: 'קשה',
   studyLater: 'להמשך',
   studyMarks: 'סימון השאלה',
-  guideLabel: 'מדריך קצר',
   guideSkip: 'דלגו',
   guideNext: 'הבא',
   guideDone: 'מתחילים',
