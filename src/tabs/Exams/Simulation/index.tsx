@@ -13,6 +13,8 @@ export interface SimulationProps {
   topicName: (topic: string) => string;
   goToTopic: (topic: string) => void;
   plan: PlanLink;
+  /** The study plan's exam up to a topic: its name and the topics it covers; else null. */
+  scope: { name: string; covered: ReadonlySet<string> } | null;
 }
 
 // The simulation's own address shows where it stands: before, during, or checking.
@@ -33,7 +35,10 @@ export default function Simulation(props: SimulationProps & { back: () => void }
         reserved={props.reserved}
         supply={props.supply}
         chapterName={props.chapterName}
-        start={state.start}
+        scope={props.scope?.name ?? null}
+        start={(source, shape, minutes, scoped) =>
+          state.start(source, shape, minutes, scoped ? (props.scope?.covered ?? null) : null)
+        }
         back={props.back}
       />
     );

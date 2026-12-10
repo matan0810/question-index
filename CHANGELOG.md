@@ -9,6 +9,13 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- "על מה המבחן?" in the study plan's settings: the whole course, or up to a topic, as for a
+  midterm; the plan then gives only the topics up to it. A simulation can follow it too ("עד
+  …" before starting); by default it covers the whole course.
+- A question or exam kept for a simulation that was shown can be covered again: "להסתיר שוב".
+
 ### Changed
 
 - A day of the study plan's last review can be freed in the calendar too, with a tap of its

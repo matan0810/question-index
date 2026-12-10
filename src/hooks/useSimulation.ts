@@ -73,11 +73,19 @@ export function useSimulation(
   }, [saved, index]);
 
   const start = useCallback(
-    (source: string, shape: ExamShape, minutes: number) => {
+    (source: string, shape: ExamShape, minutes: number, only: ReadonlySet<string> | null) => {
       const exam = EXAMS.find((e) => e.code === source && reserved.has(e.code));
       const parts = exam
         ? examSim(exam)
-        : composeExam(shape, EXAMS, reserved, isExcluded, isDone, new Set(saved.used));
+        : composeExam(
+            shape,
+            EXAMS,
+            reserved,
+            // A part of the course asked for: the topics past it are left out like excluded ones.
+            (t) => isExcluded(t) || (only !== null && !only.has(t)),
+            isDone,
+            new Set(saved.used),
+          );
       const keys = simKeys(parts);
       if (!keys.length) return;
       store({

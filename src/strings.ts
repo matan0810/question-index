@@ -141,7 +141,13 @@ export const STRINGS = {
   planOffExam: 'מבחן',
   planGoal: 'מה המטרה?',
   planGoalFull: 'ציון 100',
-  planGoalFullHint: 'כל הנושאים של הקורס.',
+  planGoalFullHint: 'כל הנושאים של המבחן.',
+  planScope: 'על מה המבחן?',
+  planScopeHint:
+    'למבחן על חלק מהקורס, כמו בוחן אמצע: התוכנית תכלול רק את הנושאים עד הנושא שבוחרים, לפי סדר הסילבוס.',
+  planScopeAll: 'כל הקורס',
+  simScope: 'על מה?',
+  simScopeHint: 'כמו בתוכנית הלימוד: רק הנושאים עד אליו.',
   planGoalPass: 'לעבור את המבחן',
   planKnown: 'מה כבר יש לי ביד',
   planKnownHint: 'נושאים שאתם כבר שולטים בהם לא ייכנסו לימים, אבל ייתכן שתקבלו מהם שאלת חזרה.',
@@ -168,6 +174,8 @@ export const STRINGS = {
   coveredShow: 'הצגת השאלה',
   coveredExam: 'המבחן שמור לסימולציה, והשאלות מכוסות',
   coveredShowAll: 'הצגת השאלות',
+  coveredHide: 'להסתיר שוב',
+  coveredHideAll: 'להסתיר את השאלות שוב',
   ladderAll: 'לכל השאלות בנושא',
   planCancel: 'ביטול',
   planSave: 'שמירה',
@@ -461,6 +469,7 @@ export const planStartMeta = (n: number) => (n === 1 ? 'שאלה אחת' : `${n}
 export const weekdayShort = (day: number) => weekdayName(day).replace('יום ', '');
 export const planOffDay = (day: string) => `${weekdayName(weekday(day))} ${shortDate(day)}`;
 export const reservedKept = (names: readonly string[]) => `נשמרים: ${names.join(', ')}`;
+export const planScopeUpTo = (topic: string) => `עד ${topic}`;
 export const planOffCount = (study: number, review: number) =>
   `${study === 1 ? 'יום לימוד אחד' : `${study} ימי לימוד`}${review ? ` ו־${review === 1 ? 'יום חזרה אחד' : `${review} ימי חזרה`}` : ''} עד המבחן`;
 export const planPassCost = (left: number, cost: { mean: number; worst: number } | null) =>

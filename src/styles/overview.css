@@ -509,6 +509,17 @@ button.plan-topic:hover {
   align-items: center;
   gap: 10px;
 }
+.plan-scope {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-bg);
+  font: inherit;
+  font-weight: 700;
+  color: var(--dark);
+}
 .plan-date-label {
   flex-basis: 100%;
   margin-block-end: -4px;
@@ -612,6 +623,8 @@ button.plan-topic:hover {
   margin: 12px 0 0;
   padding: 0;
   border: 0;
+  /* A fieldset grows to its widest content by default; a long topic name must not widen the card. */
+  min-inline-size: 0;
 }
 .plan-tuning fieldset + fieldset {
   margin-block-start: 20px;

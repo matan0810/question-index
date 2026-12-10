@@ -5,6 +5,7 @@ import type { SimulationProps } from '../tabs/Exams/Simulation';
 import { chapterShortName } from '../utils/chapters';
 import { examSemesterLabel } from '../utils/sessions';
 import { chapterSupply } from '../utils/simulation';
+import { topicsUpTo } from '../utils/studyPlan';
 import type { SimulationState } from './useSimulation';
 import type { StudyPlanState } from './useStudyPlan';
 
@@ -26,6 +27,15 @@ export function useSimulationView(
       })),
     [EXAMS, reserved],
   );
+  const { upTo } = plan.tuning;
+  const { syllabus } = plan;
+  const scope = useMemo(
+    () =>
+      upTo && syllabus.includes(upTo)
+        ? { name: TOPIC_HE[upTo] ?? upTo, covered: new Set(topicsUpTo(syllabus, syllabus, upTo)) }
+        : null,
+    [upTo, syllabus, TOPIC_HE],
+  );
   return {
     state,
     shape: course.EXAM_FORMAT.shape,
@@ -37,6 +47,7 @@ export function useSimulationView(
     },
     topicName: (t) => TOPIC_HE[t] ?? t,
     goToTopic,
+    scope,
     plan: {
       today: plan.plan?.kind === 'study' ? plan.plan.today : null,
       add: plan.addTopic,

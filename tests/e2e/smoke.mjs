@@ -329,7 +329,9 @@ async function main() {
   await yearButton.click();
   const fromMenu = page.getByRole('button', { name: /^משנת/ });
   await fromMenu.click();
-  const fromYears = (await page.getByRole('option').allInnerTexts()).map(Number);
+  const fromYears = (await page.getByRole('listbox').getByRole('option').allInnerTexts()).map(
+    Number,
+  );
   assert.equal(new Set(fromYears).size, fromYears.length, 'each year once in the menu');
   await page.keyboard.press('Escape');
   await page.getByRole('listbox').waitFor({ state: 'detached' });
@@ -744,6 +746,10 @@ async function main() {
   await plan.getByText(/^\d+ ימי לימוד ו־2 ימי חזרה עד המבחן$/).waitFor();
   await plan.getByRole('radio', { name: /^לעבור את המבחן/ }).check();
   await plan.getByText(/במבחנים קודמים מה שנשאר כיסה בממוצע \d+%/).waitFor();
+  // A midterm: the plan up to a topic, and the simulation may follow it.
+  const scope = plan.getByRole('combobox', { name: 'על מה המבחן?' });
+  const upTo = await scope.locator('option').nth(6).getAttribute('value');
+  await scope.selectOption(upTo ?? '');
   const known = plan.locator('.plan-tuning fieldset').last().locator('.plan-chip').first();
   const knownName = await known.innerText();
   await known.click();
@@ -761,15 +767,26 @@ async function main() {
   await plan.getByText('להתאים את התוכנית', { exact: true }).click();
   const again = plan.getByRole('button', { name: knownName, exact: true });
   assert.equal(await again.getAttribute('aria-pressed'), 'true', 'the known topic stays ticked');
+  assert.equal(await scope.inputValue(), upTo, 'the exam stays up to its topic');
   await again.click();
   await dayCell(todayName).click();
   assert.ok(!(await pressed(todayCell)) && !(await pressed(weekLater)), 'the weekday is back');
   await plan.getByRole('button', { name: 'שמירה' }).click();
   await plan.locator('.plan-topics > li.has-menu').first().waitFor();
+  await page.goto(`${url}#/course/discrete?tab=exams`);
+  await page.getByRole('button', { name: 'סימולציה', exact: true }).click();
+  await page.getByRole('radio', { name: /^עד / }).waitFor();
+  assert.ok(
+    await page.getByRole('radio', { name: 'כל הקורס' }).isChecked(),
+    'the simulation is on the whole course unless asked',
+  );
+  await page.goto(`${url}#/course/discrete`);
   await page.getByRole('button', { name: 'הגדרות' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
-  step('plan: its settings keep days free, aim to pass and leave out known topics, and change');
+  step(
+    'plan: its settings keep days free, cover up to a topic, aim to pass and leave out known topics, and change',
+  );
 
   // The simulation: composed to the course's shape, which the student may change; the clock
   // runs from the saved start; only the questions show; checking marks them.
@@ -864,6 +881,10 @@ async function main() {
     covered - 1,
     'showing one question shows only that one',
   );
+  // A question shown can be covered again.
+  await kept.getByRole('button', { name: 'להסתיר שוב' }).click();
+  await kept.locator('.covered').waitFor();
+  assert.equal(await page.locator('.question-row .covered').count(), covered, 'covered again');
   assert.equal(
     await page
       .locator('.facet-panel')
@@ -913,6 +934,8 @@ async function main() {
   await paperCover.getByRole('button', { name: 'הצגת השאלות' }).click();
   await paperCover.waitFor({ state: 'detached' });
   assert.equal(await page.locator('.exam-paper .covered').count(), 0, 'one button shows them all');
+  await page.getByRole('button', { name: 'להסתיר את השאלות שוב' }).click();
+  await paperCover.waitFor();
   await page.reload();
   await paperCover.waitFor();
   await page.goto(`${url}#/course/discrete?tab=search`);

@@ -14,6 +14,7 @@ import {
   addQuestion,
   addTopic,
   buildPlan,
+  topicsUpTo,
   dropTopic,
   moveTopic,
   restoreTopic,
@@ -87,6 +88,8 @@ export interface StudyPlanState {
   tuning: Tuning;
   /** The plan's topics by chapter, in syllabus order. */
   groups: readonly ChapterGroup[];
+  /** Every topic in syllabus order: what "up to a topic" counts in. */
+  syllabus: readonly string[];
   /** What aiming to pass would have cost on past exams, or null with too few. */
   passCost: { mean: number; worst: number } | null;
   clearPlan: () => void;
@@ -142,9 +145,11 @@ export function useStudyPlan(
     [data],
   );
 
+  const syllabus = useMemo(() => Object.keys(TOPIC_HE), [TOPIC_HE]);
   const plan = useMemo(
-    () => saved && buildPlan({ saved, today, topics: data.topics }),
-    [saved, today, data],
+    () =>
+      saved && buildPlan({ saved, today, topics: topicsUpTo(data.topics, syllabus, saved.upTo) }),
+    [saved, today, data, syllabus],
   );
 
   // The topic a question comes back under: its own when the plan has it, else the first.
@@ -218,8 +223,8 @@ export function useStudyPlan(
 
   // The settings list the topics by chapter, as the syllabus does.
   const groups = useMemo(
-    () => chapterGroups(data.topics, Object.keys(TOPIC_HE), data.chapterOf, CHAPTERS),
-    [data, TOPIC_HE, CHAPTERS],
+    () => chapterGroups(data.topics, syllabus, data.chapterOf, CHAPTERS),
+    [data, syllabus, CHAPTERS],
   );
 
   const topic = useCallback(
@@ -320,8 +325,11 @@ export function useStudyPlan(
     walkAt: saved?.at ?? '',
     setWalkAt,
     setExam,
-    tuning: saved ? { off: saved.off, offDates: saved.offDates, goal: saved.goal } : NO_TUNING,
+    tuning: saved
+      ? { off: saved.off, offDates: saved.offDates, goal: saved.goal, upTo: saved.upTo }
+      : NO_TUNING,
     groups,
+    syllabus,
     passCost: cost,
     clearPlan,
   } satisfies StudyPlanState;

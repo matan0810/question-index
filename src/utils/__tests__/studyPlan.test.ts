@@ -14,7 +14,9 @@ import {
   isDay,
   MAX_LIST,
   parsePlan,
+  parseTuning,
   planFor,
+  topicsUpTo,
   planLadders,
   practiceTopics,
   REVIEW_DAYS,
@@ -47,6 +49,7 @@ const NOTHING_DONE = {
   off: [],
   offDates: [],
   goal: 'full' as const,
+  upTo: '',
 };
 const fresh = (exam: string): SavedPlan => ({ exam, day: '', today: [], ...NOTHING_DONE });
 /** A plan last opened on `day`, with today's topics and the topics given before it. */
@@ -128,6 +131,7 @@ describe('parsePlan', () => {
       off: [6, 0],
       offDates: ['2026-12-10'],
       goal: 'pass',
+      upTo: '',
     });
     expect(
       parsePlan({ exam: '2026-12-18', day: 'x', today: 'a', given: 'c', review: 3, at: 4 }),
@@ -207,6 +211,7 @@ describe('givenBefore, reviewedBefore and planFor', () => {
       off: [6],
       offDates: [],
       goal: 'pass',
+      upTo: '',
     });
   });
 
@@ -350,7 +355,11 @@ describe('tuning', () => {
 
   it('takes the topics the student knows out of the plan, as finished, and back', () => {
     const saved = { ...savedOn(TODAY, ['a', 'b']), finished: ['c'] };
-    const tuned = tunePlan(saved, { off: [6], offDates: [], goal: 'pass' }, ['a', 'c', 'a']);
+    const tuned = tunePlan(saved, { off: [6], offDates: [], goal: 'pass', upTo: '' }, [
+      'a',
+      'c',
+      'a',
+    ]);
     expect(tuned.dropped).toEqual(['a', 'c']);
     expect(tuned.finished).toEqual(['c', 'a']);
     expect(tuned.today).toEqual(['b']);
@@ -559,4 +568,26 @@ describe('practiceTopics', () => {
       }
     });
   }
+});
+
+describe('an exam up to a topic', () => {
+  const syllabus = ['a', 'b', 'c', 'd'];
+  const ranked = ['d', 'b', 'a', 'c', 'x'];
+
+  it('keeps the topics up to it in the syllabus, in their own order', () => {
+    expect(topicsUpTo(ranked, syllabus, 'b')).toEqual(['b', 'a']);
+  });
+
+  it('keeps every topic with no limit, or one the syllabus no longer has', () => {
+    expect(topicsUpTo(ranked, syllabus, '')).toEqual(ranked);
+    expect(topicsUpTo(ranked, syllabus, 'gone')).toEqual(ranked);
+  });
+
+  it('is read back from the device and checked, and kept when the exam day changes', () => {
+    expect(parseTuning({ upTo: 'b' }).upTo).toBe('b');
+    expect(parseTuning({ upTo: 7 }).upTo).toBe('');
+    expect(parseTuning({ upTo: 'x'.repeat(101) }).upTo).toBe('');
+    const saved = { ...planFor('2026-12-20', null, '2026-12-10'), upTo: 'b' };
+    expect(planFor('2026-12-22', saved, '2026-12-10').upTo).toBe('b');
+  });
 });

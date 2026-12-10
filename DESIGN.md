@@ -349,6 +349,11 @@ looks around.
     study only; a topic moved to a free day stays there. When today is free, the card says so
     and offers "עוד נושא להיום", and the day brings no review question and no hard returns. If
     every day is free, every day counts as a day of study.
+  - **What the exam covers** ("על מה המבחן?"), for a midterm: "כל הקורס" by default, or
+    "עד <topic>", a list of the topics in syllabus order (not by chapter: a course's chapters may
+    be the exam's parts). The plan then holds only
+    the topics up to it in the syllabus (`topicsUpTo`); the goal's count and the topics known
+    list only those. Saved as `upTo`; a topic the syllabus no longer has means the whole course.
   - **The goal** ("מה המטרה?"), two choices each with a line on what it means: "ציון 100", the
     default, and "לעבור את המבחן", which keeps the 70% most asked topics
     (`PASS_SHARE`) and leaves the rest out of the days. Under the choice, a line says what it
@@ -426,7 +431,8 @@ itself; a hand-picked list stays as picked, minus exams the course no longer has
   and out of reach of the keyboard, screen readers and text selection (`inert`), until the
   student shows it: one question at a time in Questions ("הצגת השאלה"), the whole exam at once
   from a line under its paper's title ("הצגת השאלות"). Its topics, type, points and source
-  stay in view. Shown text is not remembered: a reload covers it again. The blurred text is
+  stay in view. "להסתיר שוב" beside the tag (a question) or "להסתיר את השאלות שוב" under the
+  paper's head (an exam) covers it again. Shown text is not remembered: a reload covers it again. The blurred text is
   still in the page, which keeps a question's length in view: it guards against a glance, not
   against a student who sets out to read it.
 - "מוסתרים" leaves them out of both lists; an exam's own address still
@@ -453,7 +459,9 @@ address, and shows one of three screens by what is saved.
 - **Before:** the exam to sit, "מבחן מורכב" by default or one of the reserved exams as it was
   set; for the composed one, its shape, which the student may change for this time only (−/+
   per chapter, up to what the chapter can give; "לצורה הרגילה" restores it; a part answers no
-  more than it holds, and a question keeps its worth); and the time, the shape's by default.
+  more than it holds, and a question keeps its worth); when the plan's exam runs up to a topic,
+  "על מה?": "כל הקורס" by default (the shape is the whole exam's), or "עד <topic>", which leaves
+  the topics past it out of the composing; and the time, the shape's by default.
 - **Composing:** for each place of the shape, a whole question in that chapter alone, from an
   exam not reserved: of the topic most likely to be asked (`topicPriority`) that this exam has
   not asked yet, the newest. First a question not solved and not in an earlier simulation,

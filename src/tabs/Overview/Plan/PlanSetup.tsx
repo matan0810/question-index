@@ -40,6 +40,7 @@ export default function PlanSetup({ state, editing, close }: Props) {
             today={today}
             exam={day}
             groups={state.groups}
+            syllabus={state.syllabus}
             name={(t) => state.topic(t).name}
             passCost={state.passCost}
           />

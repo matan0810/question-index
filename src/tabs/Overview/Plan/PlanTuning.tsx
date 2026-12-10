@@ -1,8 +1,9 @@
 import { STRINGS, planPassCost } from '../../../strings';
 import type { ChapterGroup } from '../../../utils/planTuning';
-import { PASS_SHARE, type Day, type Goal, type Tuning } from '../../../utils/studyPlan';
+import { PASS_SHARE, topicsUpTo, type Day, type Goal, type Tuning } from '../../../utils/studyPlan';
 import PlanCalendar from './PlanCalendar';
 import PlanKnown from './PlanKnown';
+import PlanScope from './PlanScope';
 
 export interface TuningState {
   tuning: Tuning;
@@ -15,6 +16,8 @@ interface Props extends TuningState {
   /** The exam's day chosen in the form, if it is a good one yet. */
   exam: Day | null;
   groups: readonly ChapterGroup[];
+  /** Every topic in syllabus order. */
+  syllabus: readonly string[];
   name: (topic: string) => string;
   passCost: { mean: number; worst: number } | null;
 }
@@ -23,7 +26,14 @@ interface Props extends TuningState {
 export default function PlanTuning(props: Props) {
   const { tuning, known, change, today, exam, groups, name, passCost } = props;
   const set = (next: Partial<Tuning>) => change({ tuning: { ...tuning, ...next }, known });
-  const count = groups.reduce((n, g) => n + g.topics.length, 0);
+  // The goal and the topics known speak of the topics the exam covers.
+  const covered = new Set(topicsUpTo(props.syllabus, props.syllabus, tuning.upTo));
+  const inScope = groups
+    .map((g) => ({ ...g, topics: g.topics.filter((t) => covered.has(t)) }))
+    .filter((g) => g.topics.length);
+  const count = inScope.reduce((n, g) => n + g.topics.length, 0);
+  const planned = new Set(groups.flatMap((g) => g.topics));
+  const ordered = props.syllabus.filter((t) => planned.has(t));
   const goals: [Goal, string, string][] = [
     ['full', STRINGS.planGoalFull, STRINGS.planGoalFullHint],
     ['pass', STRINGS.planGoalPass, planPassCost(count - Math.ceil(count * PASS_SHARE), passCost)],
@@ -35,6 +45,16 @@ export default function PlanTuning(props: Props) {
         <legend>{STRINGS.planOff}</legend>
         <p className="plan-tuning-note">{STRINGS.planOffHint}</p>
         <PlanCalendar days={tuning} change={set} today={today} exam={exam} />
+      </fieldset>
+      <fieldset>
+        <legend>{STRINGS.planScope}</legend>
+        <p className="plan-tuning-note">{STRINGS.planScopeHint}</p>
+        <PlanScope
+          topics={ordered}
+          name={name}
+          upTo={tuning.upTo}
+          change={(upTo) => set({ upTo })}
+        />
       </fieldset>
       <fieldset>
         <legend>{STRINGS.planGoal}</legend>
@@ -59,7 +79,7 @@ export default function PlanTuning(props: Props) {
         <legend>{STRINGS.planKnown}</legend>
         <p className="plan-tuning-note">{STRINGS.planKnownHint}</p>
         <PlanKnown
-          groups={groups}
+          groups={inScope}
           name={name}
           known={known}
           change={(next) => change({ tuning, known: next })}

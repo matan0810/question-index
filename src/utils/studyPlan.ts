@@ -65,6 +65,8 @@ export interface SavedPlan {
   /** Days that break the weekly rule: free on a study weekday, or study on a free one. */
   offDates: Day[];
   goal: Goal;
+  /** The last topic of the syllabus the exam covers, as for a midterm; '' for all of it. */
+  upTo: string;
 }
 
 /** Whether `exam` is a date the plan can be built for, seen from `today`. */
@@ -107,10 +109,12 @@ const weekdayList = (value: unknown): number[] =>
 export function parseTuning(value: object): Tuning {
   const dates: unknown = Reflect.get(value, 'offDates');
   const goal: unknown = Reflect.get(value, 'goal');
+  const upTo: unknown = Reflect.get(value, 'upTo');
   return {
     off: weekdayList(Reflect.get(value, 'off')),
     offDates: Array.isArray(dates) ? [...new Set(dates.filter(isDay))].slice(0, MAX_LIST) : [],
     goal: goal === 'pass' ? 'pass' : 'full',
+    upTo: isName(upTo) ? upTo : '',
   };
 }
 
@@ -125,8 +129,23 @@ export const isReviewOff = (tuning: Pick<Tuning, 'offDates'>, day: Day): boolean
   tuning.offDates.includes(day);
 
 /** What the student may set beyond the date, all optional. */
-export type Tuning = Pick<SavedPlan, 'off' | 'offDates' | 'goal'>;
-export const NO_TUNING: Tuning = { off: [], offDates: [], goal: 'full' };
+export type Tuning = Pick<SavedPlan, 'off' | 'offDates' | 'goal' | 'upTo'>;
+export const NO_TUNING: Tuning = { off: [], offDates: [], goal: 'full', upTo: '' };
+
+/**
+ * The topics an exam up to `upTo` covers: those up to it in the syllabus, in their own order.
+ * All of them when `upTo` is '' or a topic the syllabus no longer has.
+ */
+export function topicsUpTo(
+  topics: readonly string[],
+  syllabus: readonly string[],
+  upTo: string,
+): readonly string[] {
+  const last = syllabus.indexOf(upTo);
+  if (last < 0) return topics;
+  const covered = new Set(syllabus.slice(0, last + 1));
+  return topics.filter((t) => covered.has(t));
+}
 
 /** Reads a saved plan back; anything else means no plan. A plan saved before `given` has none. */
 export function parsePlan(value: unknown): SavedPlan | undefined {
@@ -196,6 +215,7 @@ export function planFor(exam: Day, previous: SavedPlan | null, today: Day): Save
     off: previous.off,
     offDates: previous.offDates,
     goal: previous.goal,
+    upTo: previous.upTo,
   };
 }
 
