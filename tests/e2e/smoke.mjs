@@ -905,14 +905,20 @@ async function main() {
   await kept.getByRole('button', { name: 'להסתיר שוב' }).click();
   await kept.locator('.covered').waitFor();
   assert.equal(await page.locator('.question-row .covered').count(), covered, 'covered again');
-  assert.equal(
-    await page
-      .locator('.facet-panel')
-      .getByText(/סימולציה|שמור/)
-      .count(),
-    0,
-    'the filters say nothing of them: the settings manage them',
-  );
+  // Beside the questions, the same choice as in the settings: blurred, open or left out.
+  const view = page
+    .locator('.facet-panel')
+    .getByRole('group', { name: 'שאלות מהמבחנים לסימולציה' });
+  await view.getByRole('button', { name: 'גלויות' }).click();
+  await page.locator('.question-row .covered').first().waitFor({ state: 'detached' });
+  assert.equal((await tags('.question-row').count()) > 0, true, 'open, they keep their tag');
+  await view.getByRole('button', { name: 'מוסתרות' }).click();
+  await tags('.question-row').first().waitFor({ state: 'detached' });
+  await page.reload();
+  await view.getByRole('button', { name: 'מוסתרות', pressed: true }).waitFor();
+  await view.getByRole('button', { name: 'מטושטשות' }).click();
+  await kept.locator('.covered').waitFor();
+  await page.evaluate(() => localStorage.removeItem('reserved_80181'));
   await page.goto(`${url}#/course/discrete?tab=exams`);
   const settings = page.getByRole('dialog');
   const openSettings = () => page.getByRole('button', { name: 'הגדרות' }).click();

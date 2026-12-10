@@ -417,7 +417,7 @@ address shows the usual list.
 ### Reserved exams
 
 Exams kept for a simulation, a real, timed practice exam at the end (`src/utils/reserved.ts`,
-`useReserved`). They are managed in one place, the settings, per course, in one row "כמה
+`useReserved`). They are managed in the settings, per course, in one row "כמה
 מהאחרונים": none ("בלי"), 1, 2 or 3 of the newest, or "בחירה", a hand-picked list of the
 course's exams, newest first, each with its date when known (8 shown, then "עוד N"); and
 "בלשוניות מבחנים ושאלות": "מכוסים", "גלויים" or "מוסתרים". The default is the 2 newest
@@ -441,8 +441,10 @@ itself; a hand-picked list stays as picked, minus exams the course no longer has
 - "מוסתרים" leaves them out of both lists; an exam's own address still
   opens it, covered. Wherever they are left out, the count above the list says so ("בלי
   מבחני הסימולציה").
-- There is no box for them in the filters: it replaced "hide the latest year", and the old
-  addresses (`hideLatest=1`, `examHideLatest=1`) are ignored. With nothing reserved the
+- The Questions filters end with "שאלות מהמבחנים לסימולציה": "מטושטשות", "גלויות" or
+  "מוסתרות", the same saved choice as the settings' row, so a change in one shows in the other
+  and lasts; it is not a filter in the address and "ניקוי" leaves it. It replaced "hide the
+  latest year", and the old addresses (`hideLatest=1`, `examHideLatest=1`) are ignored. With nothing reserved the
   settings' switch and the plan's line are gone.
 - The heatmap, Insights and the header's numbers count every exam; they show no question's
   text.

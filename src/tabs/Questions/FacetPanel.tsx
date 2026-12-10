@@ -3,6 +3,7 @@ import type { SearchFilterState } from '../../hooks/useSearchFilters';
 import { STRINGS } from '../../strings';
 import { PROGRESS, isProgress, type Progress } from '../../utils/questionSearch';
 import ChipFacet from './ChipFacet';
+import ReservedFacet from './ReservedFacet';
 import TopicFacet from './TopicFacet';
 
 interface Props {
@@ -95,6 +96,7 @@ export default function FacetPanel({ search, filters, showMarks }: Props) {
           toggle={(v) => filters.setProgress(search.progress === v ? '' : v)}
         />
       )}
+      <ReservedFacet />
       <label className="facet-toggle">
         <input
           type="checkbox"

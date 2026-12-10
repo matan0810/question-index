@@ -6,7 +6,7 @@ import Guide from '../components/layout/Guide';
 import ScrollProgress from '../components/layout/ScrollProgress';
 import TabBar from '../components/layout/TabBar';
 import TopBar from '../components/layout/TopBar';
-import { CoveringContext } from '../context/covering';
+import { CoveringContext, ReservedViewContext } from '../context/covering';
 import { FamiliesContext } from '../context/families';
 import { courseColor } from '../courses';
 import type { CourseData } from '../courses/types';
@@ -97,57 +97,59 @@ export default function CourseApp({ course }: { course: CourseData }) {
   return (
     <FamiliesContext.Provider value={families}>
       <CoveringContext.Provider value={!reserved.open}>
-        <div className="course-page" style={{ '--course': courseColor(course) } as CSSProperties}>
-          <ScrollProgress />
-          <TopBar
-            course={COURSE}
-            courseId={course.id}
-            progress={settingsProgress}
-            showGuide={guideState.show}
-            reserved={reserved.settings}
-          />
-          <CourseHero
-            course={COURSE}
-            exams={exams}
-            filters={global}
-            progress={
-              marked
-                ? {
-                    done: progress.doneCount,
-                    total,
-                    hard: labels.countOf('hard'),
-                    later: labels.countOf('later'),
-                    next: planned ? null : guide.next,
-                    openMarked: (label) => navigation.goToQuestions({ progress: label }),
-                    openTopic: navigation.goToTopic,
-                  }
-                : null
-            }
-            start={phone ? null : start}
-            plan={countdown}
-          />
-          <TabBar tab={navigation.activeTab} setTab={navigation.setActiveTab} />
-          <CourseTabs
-            course={course}
-            exams={exams}
-            tab={navigation.activeTab}
-            navigation={navigation}
-            examFilters={examFilters}
-            searchFilters={searchFilters}
-            activeLecturer={global.activeLecturer}
-            reserved={reserved.set}
-            hidden={reserved.hidden}
-            examFormat={derivedExamFormat}
-            study={study}
-            marked={marked}
-            start={phone && !marked ? start : null}
-            plan={card}
-            simulation={simulation}
-            widenYears={widenYears}
-          />
-          <Footer />
-          {guideState.open && <Guide onClose={guideState.close} />}
-        </div>
+        <ReservedViewContext.Provider value={reserved.codes.length ? reserved.settings : null}>
+          <div className="course-page" style={{ '--course': courseColor(course) } as CSSProperties}>
+            <ScrollProgress />
+            <TopBar
+              course={COURSE}
+              courseId={course.id}
+              progress={settingsProgress}
+              showGuide={guideState.show}
+              reserved={reserved.settings}
+            />
+            <CourseHero
+              course={COURSE}
+              exams={exams}
+              filters={global}
+              progress={
+                marked
+                  ? {
+                      done: progress.doneCount,
+                      total,
+                      hard: labels.countOf('hard'),
+                      later: labels.countOf('later'),
+                      next: planned ? null : guide.next,
+                      openMarked: (label) => navigation.goToQuestions({ progress: label }),
+                      openTopic: navigation.goToTopic,
+                    }
+                  : null
+              }
+              start={phone ? null : start}
+              plan={countdown}
+            />
+            <TabBar tab={navigation.activeTab} setTab={navigation.setActiveTab} />
+            <CourseTabs
+              course={course}
+              exams={exams}
+              tab={navigation.activeTab}
+              navigation={navigation}
+              examFilters={examFilters}
+              searchFilters={searchFilters}
+              activeLecturer={global.activeLecturer}
+              reserved={reserved.set}
+              hidden={reserved.hidden}
+              examFormat={derivedExamFormat}
+              study={study}
+              marked={marked}
+              start={phone && !marked ? start : null}
+              plan={card}
+              simulation={simulation}
+              widenYears={widenYears}
+            />
+            <Footer />
+            {guideState.open && <Guide onClose={guideState.close} />}
+          </div>
+        </ReservedViewContext.Provider>
       </CoveringContext.Provider>
     </FamiliesContext.Provider>
   );
