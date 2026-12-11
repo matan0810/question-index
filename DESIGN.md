@@ -539,7 +539,7 @@ and shows one of three screens by what is saved.
   Its card on the Practice home has one topic chosen already (the plan's first topic today,
   else the topic most likely to be asked; `quizDefaultTopic`) and "להתחיל": four questions on
   it, untimed. The hard questions' card ("בוחן") and a topic's ladder end ("בוחן על הנושא")
-  start one at once too. "עוד אפשרויות" opens the quiz's own screen (`sim=1&simOn=<topics,…>`,
+  start one at once too. "להתאים את הבוחן" opens the quiz's own screen (`sim=1&simOn=<topics,…>`,
   `quiz` for all, `hard`), kept short: topics as chips by chapter (`TopicChips`, shared with the
   plan's known topics; the chapter of a chosen topic opens, and "כל הפרק" takes it whole); with
   none chosen it is on every topic, the most likely first, and a line says so. "רק שאלות קשות

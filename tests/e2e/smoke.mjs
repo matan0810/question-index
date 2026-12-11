@@ -955,7 +955,7 @@ async function main() {
   await page.locator('.practice-home').waitFor();
   // More: its own screen, the topic picked, others by chapter, only the hard ones, a time.
   await quizCard.getByRole('combobox').selectOption({ label: quizTopic });
-  await quizCard.getByRole('button', { name: 'עוד אפשרויות' }).click();
+  await quizCard.getByRole('button', { name: 'להתאים את הבוחן' }).click();
   await page.getByRole('heading', { name: 'בוחן', exact: true }).waitFor();
   assert.equal(
     await page

@@ -20,7 +20,6 @@ export default function QuizCard({ topics, initial, start, adjust }: Props) {
   return (
     <section className="practice-card" aria-labelledby="practice-quiz">
       <h2 id="practice-quiz">{STRINGS.simQuiz}</h2>
-      <p className="plan-text">{STRINGS.simQuizHint}</p>
       <div className="practice-pick">
         <label htmlFor={id} className="visually-hidden">
           {STRINGS.simQuizTopic}
