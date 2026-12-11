@@ -255,8 +255,8 @@ export const EXAMS: Exam[] = [];
 `;
 }
 
-export const IMPORTS_MARKER = '// @scaffold:imports';
-export const REGISTRY_MARKER = '  // @scaffold:registry';
+const IMPORTS_MARKER = '// @scaffold:imports';
+const REGISTRY_MARKER = '  // @scaffold:registry';
 
 /** The registry with the course added, or unchanged when it is already there. */
 export function registrySource(registry: string, id: string): string {

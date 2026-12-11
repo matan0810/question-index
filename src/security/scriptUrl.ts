@@ -7,7 +7,7 @@ export function allowedScriptUrl(input: string, base: string): string {
 }
 
 /** The service worker's address, trusted where the browser enforces Trusted Types. */
-export function serviceWorkerUrl(base: string): string {
+function serviceWorkerUrl(base: string): string {
   const url = `${base}sw.js`;
   const policy = createPolicy('sw', { createScriptURL: (input) => allowedScriptUrl(input, base) });
   // A TrustedScriptURL is accepted wherever the address string is.

@@ -42,7 +42,7 @@ export type CalendarDay =
 /** Weeks shown before the rest of a long calendar is asked for. */
 export const CALENDAR_WEEKS = 6;
 /** Days shown when no exam day is chosen yet. */
-export const CALENDAR_NO_EXAM = 14;
+const CALENDAR_NO_EXAM = 14;
 
 /**
  * The days from today to the exam as weeks from Sunday: the days of study, those kept free,

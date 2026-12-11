@@ -32,7 +32,7 @@ export const PASS_SHARE = 0.7;
 /** What the student aims for; the whole syllabus by default. */
 export type Goal = 'full' | 'pass';
 /** At most this many questions are added to one topic's ladder; none has nearly as many. */
-export const MAX_MORE = 100;
+const MAX_MORE = 100;
 
 /** What is saved on the device: the exam's day, the topics given and what the student did. */
 export interface SavedPlan {

@@ -15,7 +15,7 @@ export const SIM_ON = 'simOn';
 /** The questions the student marked hard, to practise again. */
 export const HARD = 'hard';
 /** In a ladder or the hard questions: the key of the question shown, or `end`. */
-export const AT = 'at';
+const AT = 'at';
 
 /** The Practice tab's own address keys: what is open in it. With none, its home. */
 export const PRACTICE_KEYS = [LADDER, REVIEW, WALK, SIM, SIM_ON, HARD, AT];

@@ -4,7 +4,7 @@ import { SAVED } from '../utils/savedKeys';
 
 const storageKey = SAVED.progress;
 
-export const parseDone = (value: unknown): Set<string> | undefined =>
+const parseDone = (value: unknown): Set<string> | undefined =>
   Array.isArray(value)
     ? new Set(value.filter((key): key is string => typeof key === 'string'))
     : undefined;

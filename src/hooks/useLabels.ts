@@ -6,7 +6,7 @@ import { SAVED } from '../utils/savedKeys';
 export type LabelKey = 'hard' | 'later';
 type Labels = Record<string, LabelKey[]>;
 
-export const LABEL_DEFS = [
+const LABEL_DEFS = [
   {
     key: 'hard',
     label: STRINGS.labelHard,
@@ -32,7 +32,7 @@ export const LABEL_DEFS = [
 const isLabelKey = (value: unknown): value is LabelKey =>
   LABEL_DEFS.some((def) => def.key === value);
 
-export function parseLabels(value: unknown): Labels | undefined {
+function parseLabels(value: unknown): Labels | undefined {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return undefined;
   const labels: Labels = {};
   for (const [questionKey, keys] of Object.entries(value)) {

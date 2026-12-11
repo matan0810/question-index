@@ -16,7 +16,7 @@ const storageKeys = (courseId: string) => ({
 });
 
 // Saved as a plain year ("2016"), or the ALL_YEARS sentinel; anything else is ignored.
-export const parseStoredYear = (raw: string | null): string | null =>
+const parseStoredYear = (raw: string | null): string | null =>
   raw !== null && (raw === ALL_YEARS || /^(19|20)\d{2}$/.test(raw)) ? raw : null;
 
 const readStorage = (key: string) => parseStoredYear(localStorage.getItem(key));

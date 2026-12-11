@@ -19,11 +19,11 @@ export interface SimPart {
 }
 
 export type SimResult = 'full' | 'part' | 'none';
-export const SIM_RESULTS: readonly SimResult[] = ['full', 'part', 'none'];
+const SIM_RESULTS: readonly SimResult[] = ['full', 'part', 'none'];
 const GAIN: Record<SimResult, number> = { full: 1, part: 0.5, none: 0 };
 
 /** The most questions a simulation holds, and the longest it may run. */
-export const MAX_SIM_QUESTIONS = 60;
+const MAX_SIM_QUESTIONS = 60;
 export const MAX_SIM_MINUTES = 600;
 
 /** What a question of a part is worth: the part's points over those answered. */

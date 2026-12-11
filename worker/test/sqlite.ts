@@ -27,10 +27,6 @@ class Prepared implements Statement {
     return this.db.prepare(this.query).get(...this.params()) ?? null;
   }
 
-  async all(): Promise<{ results: unknown[] }> {
-    return { results: this.db.prepare(this.query).all(...this.params()) };
-  }
-
   async run(): Promise<unknown> {
     return this.db.prepare(this.query).run(...this.params());
   }

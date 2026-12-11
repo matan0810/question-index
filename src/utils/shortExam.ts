@@ -12,7 +12,7 @@ import type { SimPart } from './simulation';
 export const SHORT_DEFAULT = 4;
 export const SHORT_MAX = 10;
 /** How many topics a quiz may be asked for, in the address or saved. */
-export const MAX_QUIZ_TOPICS = 60;
+const MAX_QUIZ_TOPICS = 60;
 
 /** What a quiz draws from: these topics (all when empty), and only the hard ones if asked. */
 export interface QuizFocus {

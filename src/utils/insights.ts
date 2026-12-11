@@ -15,14 +15,14 @@ export const TOP_TOPICS = 8;
  * The most recent years, compared with the years before them for trends and formats, in a
  * course that does not say from which year it took its present form (RECENT_FROM_YEAR).
  */
-export const RECENT_YEARS = 3;
+const RECENT_YEARS = 3;
 /** A topic rises when its share of exams grew by this much, and falls when it shrank by FALL. */
-export const RISE = 0.25;
-export const FALL = 0.3;
+const RISE = 0.25;
+const FALL = 0.3;
 /** Below this many exams on either side, a comparison says nothing and none is made. */
 export const MIN_EXAMS_PER_PERIOD = 4;
 /** A topic seen in this many exams or fewer is rare. */
-export const RARE_MAX_EXAMS = 2;
+const RARE_MAX_EXAMS = 2;
 
 export interface Periods {
   recent: readonly Exam[];
@@ -227,7 +227,7 @@ export function pointsCoverage(exams: readonly Exam[], isExcluded: IsExcluded): 
 }
 
 /** Share of questions of each main type in a set of exams; missing questions are skipped. */
-export function typeShares(exams: readonly Exam[]): Map<string, number> {
+function typeShares(exams: readonly Exam[]): Map<string, number> {
   const counts = new Map<string, number>();
   let total = 0;
   for (const exam of exams)

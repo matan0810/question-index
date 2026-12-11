@@ -3,7 +3,7 @@ import { corsHeaders, guard, HttpError, json } from './http';
 import { createReport } from './reports';
 
 /** The service's name, as the health address reports it. */
-export const SERVICE = 'pastpaper-api';
+const SERVICE = 'pastpaper-api';
 
 type Handler = (request: Request, env: Env) => Promise<Response>;
 

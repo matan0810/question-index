@@ -238,7 +238,6 @@ export const STRINGS = {
   rareSub: 'במבחן אחד או שניים',
 
   // A practice exam in real time.
-  simOpen: 'סימולציה',
   planSimStart: 'להתחיל סימולציה',
   simContinue: 'להמשיך סימולציה',
   simTitle: 'סימולציה של מבחן',
@@ -510,7 +509,7 @@ export const sessionName = (moed: string) => `מועד ${moed}`;
 const WEEKDAYS = ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳', 'יום ו׳', 'שבת'];
 export const weekdayName = (day: number) => WEEKDAYS[day] ?? '';
 /** dd.mm of a YYYY-MM-DD day. */
-export const shortDate = (day: string) => {
+const shortDate = (day: string) => {
   const [, m = '', d = ''] = day.split('-');
   return `${Number(d)}.${Number(m)}`;
 };

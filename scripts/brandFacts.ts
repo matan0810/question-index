@@ -87,7 +87,7 @@ export function readBrand(): Brand {
 }
 
 /** One course's card, checked: from the registry when drawn, from the file when built. */
-export function parseCourseCard(c: unknown, i: number): CourseCard {
+function parseCourseCard(c: unknown, i: number): CourseCard {
   const where = `${COURSE_CARDS}[${i}]`;
   if (!isRecord(c)) throw new Error(`${where}: expected an object`);
   const id = text(c.id, `${where}.id`, 40);
