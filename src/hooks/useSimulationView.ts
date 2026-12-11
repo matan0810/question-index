@@ -53,6 +53,7 @@ export function useSimulationView(
   );
   return {
     state,
+    courseName: course.COURSE.name,
     topics,
     hard,
     shape: course.EXAM_FORMAT.shape,

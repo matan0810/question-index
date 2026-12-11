@@ -82,6 +82,7 @@ export default function CourseTabs(props: Props) {
         <ExamsTab
           {...state.examFilters}
           {...data}
+          courseName={course.COURSE.name}
           reserved={state.reserved}
           hidden={state.hidden}
           goToTopic={goToTopic}

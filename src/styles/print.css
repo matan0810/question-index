@@ -1,0 +1,90 @@
+/* Printing: when the page holds a print sheet (an exam's paper, a running simulation), only it
+   is printed, as a clean paper: its title, its questions and their points, with the formulas.
+   Everything else, and every control and tag inside it, is left out. The colours are the
+   light theme's: ThemeProvider drops the dark one while printing. Without a print sheet the
+   page prints as the browser would. */
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  /* Everything that is neither the sheet, inside it, nor on the way to it. */
+  body :not(:has(.print-sheet), .print-sheet, .print-sheet *) {
+    display: none !important;
+  }
+
+  /* The way to it gives no frame, layout or colour of its own. */
+  html:has(.print-sheet),
+  body:has(.print-sheet),
+  body :has(.print-sheet) {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+    background: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .print-sheet {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: #000;
+  }
+
+  .print-sheet .print-only {
+    display: block;
+  }
+
+  .print-sheet .paper-course {
+    margin: 0 0 0.3em;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  /* Inside the sheet: no controls, tags, marks or progress; the question alone. */
+  .print-sheet
+    :is(
+      button,
+      .print-hide,
+      .question-tags,
+      .question-part-topic,
+      .question-excluded,
+      .study-menu,
+      .paper-progress,
+      .paper-chapters,
+      .paper-verified,
+      .reserved-tag,
+      .sim-clock,
+      .sim-time-up
+    ) {
+    display: none !important;
+  }
+
+  .print-sheet .paper-question,
+  .print-sheet .paper-question * {
+    opacity: 1 !important;
+  }
+
+  .print-sheet .paper-question {
+    break-inside: avoid;
+    border-color: #999 !important;
+  }
+
+  .print-sheet .paper-section h3 {
+    break-after: avoid;
+  }
+}

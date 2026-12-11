@@ -19,6 +19,8 @@ export interface SimulationProps {
   /** The topics a short exam may be on, and how many hard questions it may draw. */
   topics: readonly ShortTopic[];
   hard: number;
+  /** The course's name, on top of a printed simulation. */
+  courseName: string;
 }
 
 // The simulation's own address shows where it stands: before, during, or checking.
@@ -68,7 +70,7 @@ export default function Simulation(
         back={props.back}
       />
     );
-  if (!sim.endedAt) return <SimRun sim={sim} state={state} />;
+  if (!sim.endedAt) return <SimRun sim={sim} state={state} courseName={props.courseName} />;
   return (
     <SimCheck
       sim={sim}

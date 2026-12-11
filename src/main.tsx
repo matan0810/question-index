@@ -28,6 +28,7 @@ import './styles/heatmap.css';
 import './styles/overview.css';
 import './styles/practice.css';
 import './styles/home.css';
+import './styles/print.css';
 import App from './App';
 import { ThemeProvider } from './context/ThemeContext';
 import { registerServiceWorker } from './security/scriptUrl';

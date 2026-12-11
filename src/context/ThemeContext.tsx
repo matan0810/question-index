@@ -34,6 +34,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(STORAGE_KEY, isDark ? 'dark' : 'light');
   }, [isDark]);
 
+  // A page is printed in the light theme, whatever is shown, and returns to it after.
+  useEffect(() => {
+    const root = document.documentElement;
+    const light = () => root.removeAttribute('data-dark');
+    const back = () => root.toggleAttribute('data-dark', isDark);
+    window.addEventListener('beforeprint', light);
+    window.addEventListener('afterprint', back);
+    return () => {
+      window.removeEventListener('beforeprint', light);
+      window.removeEventListener('afterprint', back);
+    };
+  }, [isDark]);
+
   const toggle = () =>
     switchTheme(() => {
       document.documentElement.toggleAttribute('data-dark', !isDark);

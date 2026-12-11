@@ -201,6 +201,14 @@ its own, an exam opens over it, and the back button returns to the list.
   chapter with what it was worth (points, or the count of questions in an exam without points);
   once a question is marked, a dot per question (solved, hard, later) and the counts; then its parts in order, each with "answer N
   of M" and its points, and the questions that belong to no part last.
+- Printing (the owner, 2026-12-11, option א: no room to write): "להדפסה" beside the title
+  prints the paper alone, as a clean exam: the course's name, the title, date, lecturers and
+  duration, the parts and every question with its points and formulas; no tags, marks,
+  chapters, progress or controls, and a solved question keeps its number. A covered reserved
+  exam has no button until it is shown. A running simulation prints the same way from its own
+  "להדפסה", without its clock (`src/styles/print.css`: whatever page holds a `.print-sheet`
+  prints it alone; without one, the page prints as the browser would). Always in the light
+  theme: the dark one is set aside while printing and comes back after.
 - Previous and next: two small arrows beside the title, and two cards at the paper's end that
   name their exams. When the list runs by date they go through time, whichever way the list is
   sorted: previous is the older exam, next the newer. Sorted by lecturer, they follow the list.

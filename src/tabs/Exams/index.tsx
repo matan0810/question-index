@@ -22,6 +22,8 @@ export interface ExamsProps extends ExamFilterState {
   /** The same, when the student chose to leave them out of the list; else null. */
   hidden: ReadonlySet<string> | null;
   topicHe: Readonly<Record<string, string>>;
+  /** The course's name, on top of a printed exam. */
+  courseName: string;
   chapters: readonly Chapter[];
   questionTypes: Readonly<Record<string, QuestionType>>;
   isExcluded: (topic: string) => boolean;

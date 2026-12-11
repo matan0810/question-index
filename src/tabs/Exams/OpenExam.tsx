@@ -22,6 +22,7 @@ export default function OpenExam(
       onOpen={(code) => openExam(code, false)}
       onBack={phone ? () => openExam('', false) : null}
       reserved={props.reserved.has(exam.code)}
+      courseName={props.courseName}
       topicName={(t) => props.topicHe[t] ?? t}
       typeName={(t) => props.questionTypes[t]?.label ?? t}
       chapterColor={props.chapterColor}

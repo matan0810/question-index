@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, useContext } from 'react';
 import CoverToggle from '../../components/question/CoverToggle';
 import Icon from '../../components/ui/Icon';
+import PrintButton from '../../components/ui/PrintButton';
 import { CoveringContext } from '../../context/covering';
 import ReservedTag from '../../components/ui/ReservedTag';
 import type { Exam } from '../../courses/types';
@@ -32,12 +33,14 @@ interface Props extends PaperContext {
   onBack: (() => void) | null;
   /** Kept clean for a practice exam. */
   reserved: boolean;
+  /** The course's name, on top of the printed paper. */
+  courseName: string;
 }
 
 // One exam as it was handed out: its sections and questions, what each chapter was worth,
 // and in study mode how far the student got.
 export default function ExamPaper(props: Props) {
-  const { exam, neighbours, onOpen, onBack, reserved, ...ctx } = props;
+  const { exam, neighbours, onOpen, onBack, reserved, courseName, ...ctx } = props;
   const sections = useMemo(() => paperSections(exam), [exam]);
   const ref = useRef<HTMLElement>(null);
   // The last reserved exam whose questions were shown. Not saved: a reload covers it again.
@@ -59,7 +62,7 @@ export default function ExamPaper(props: Props) {
   ].filter(Boolean);
 
   return (
-    <article ref={ref} className="exam-paper" aria-labelledby={`paper-${exam.code}`}>
+    <article ref={ref} className="exam-paper print-sheet" aria-labelledby={`paper-${exam.code}`}>
       {onBack && (
         <button type="button" className="text-button paper-back" onClick={onBack}>
           <Icon name="chevronStart" size={15} />
@@ -68,6 +71,7 @@ export default function ExamPaper(props: Props) {
       )}
       <header className="paper-head">
         <div>
+          <p className="print-only paper-course">{courseName}</p>
           <h2 id={`paper-${exam.code}`}>
             {examTitle(exam.year, sessionName(exam.moed), examSemesterLabel(exam))}
             {exam.verified && (
@@ -92,6 +96,7 @@ export default function ExamPaper(props: Props) {
               all
             />
           )}
+          {!covered && <PrintButton />}
           <PaperPager {...neighbours} onOpen={onOpen} compact />
         </div>
       </header>

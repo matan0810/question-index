@@ -43,7 +43,16 @@ export default function PaperQuestion(props: Props) {
       style={{ '--c': chapterColor(q.chapter) } as CSSProperties}
     >
       <span className="paper-number ink-c">
-        {done ? <Icon name="check" size={16} /> : questionDisplayNumber(q)}
+        {done ? (
+          <>
+            <span className="print-hide">
+              <Icon name="check" size={16} />
+            </span>
+            <span className="print-only">{questionDisplayNumber(q)}</span>
+          </>
+        ) : (
+          questionDisplayNumber(q)
+        )}
       </span>
       <div className="paper-body">
         <QuestionContent questionKey={key} question={q} study={study} cover={cover} {...links} />

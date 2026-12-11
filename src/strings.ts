@@ -247,6 +247,7 @@ export const STRINGS = {
   simReservedHint: 'מבחן שנשמר לסימולציה, כמו שהוא.',
   simShape: 'צורת המבחן',
   simShapeReset: 'לצורה הרגילה',
+  print: 'להדפסה',
   simFocusTopic: 'נושא אחד',
   simCount: 'כמה שאלות',
   simCountFewer: 'פחות שאלות',

@@ -431,6 +431,32 @@ async function main() {
   await page.getByRole('menuitemcheckbox', { name: 'פתרתי' }).click();
   await page.locator('.exam-paper .paper-question.is-done').first().waitFor();
   await page.locator('.exam-item[aria-current="page"] .exam-item-done').waitFor();
+  // Printed, the exam is a clean paper: its title, questions and points, nothing else.
+  await page.evaluate(() => {
+    window.printed = 0;
+    window.print = () => window.printed++;
+  });
+  // The newest exams are kept for a simulation and covered, so nothing to print: an older one.
+  assert.equal(
+    await page.locator('.exam-paper').getByRole('button', { name: 'להדפסה' }).count(),
+    0,
+    'a covered exam has nothing to print',
+  );
+  await page.locator('.exam-item').nth(4).click();
+  await page.locator('.exam-paper').getByRole('button', { name: 'סימון השאלה' }).first().click();
+  await page.getByRole('menuitemcheckbox', { name: 'פתרתי' }).click();
+  await page.locator('.exam-paper').getByRole('button', { name: 'להדפסה' }).click();
+  assert.equal(await page.evaluate(() => window.printed), 1, 'the button prints');
+  await page.emulateMedia({ media: 'print' });
+  for (const hidden of ['.top-bar', '.tab-bar', '.exam-item', '.site-footer', '.question-tags'])
+    assert.equal(await page.locator(hidden).first().isVisible(), false, `${hidden} not printed`);
+  assert.equal(await page.locator('.exam-paper button:visible').count(), 0, 'no control printed');
+  assert.ok(await page.locator('.exam-paper h2').isVisible(), 'the title printed');
+  assert.ok(
+    /\d/.test(await page.locator('.paper-question.is-done .paper-number').first().innerText()),
+    'a question solved prints its number',
+  );
+  await page.emulateMedia({ media: 'screen' });
   // Erasing is in the settings, which have an address of their own; Escape keeps the sheet
   // open while the question is asked, then closes it.
   await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
@@ -897,6 +923,11 @@ async function main() {
   await page.getByRole('button', { name: 'להתחיל' }).click();
   await page.locator('.sim-clock').waitFor();
   assert.equal(await page.locator('.sim-run .paper-question').count(), 5, 'five questions');
+  await page.emulateMedia({ media: 'print' });
+  assert.ok(await page.locator('.sim-run h2').isVisible(), 'a running simulation prints titled');
+  assert.equal(await page.locator('.sim-clock').isVisible(), false, 'without its clock');
+  assert.equal(await page.locator('.sim-run button:visible').count(), 0, 'or its controls');
+  await page.emulateMedia({ media: 'screen' });
   const shortKeys = await page.evaluate(() =>
     JSON.parse(localStorage.getItem('sim_80181')).current.parts.flatMap((p) =>
       p.questions.map((q) => q.key),
