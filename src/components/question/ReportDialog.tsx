@@ -57,7 +57,6 @@ export default function ReportDialog({ course, exams, questionKey, onClose }: Pr
         {stage === 'sent' ? (
           <>
             <h2 id={titleId}>{STRINGS.reportThanks}</h2>
-            <p>{STRINGS.reportThanksBody}</p>
             <div className="dialog-actions">
               <button type="button" ref={first} className="pill-button" onClick={onClose}>
                 {STRINGS.reportClose}

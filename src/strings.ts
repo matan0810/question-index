@@ -309,16 +309,15 @@ export const STRINGS = {
   studyLater: 'להמשך',
   studyMarks: 'סימון השאלה',
   report: 'דיווח על טעות',
-  reportText: 'מה לא נכון?',
-  reportTextOptional: 'מה לא נכון? (לא חובה)',
-  reportNote: 'נשלח בלי שם. נבדוק מול המבחן המקורי.',
+  reportText: 'פירוט',
+  reportTextOptional: 'פירוט (לא חובה)',
+  reportNote: 'נשלח בלי שם.',
   reportSend: 'שליחה',
   reportSending: 'שולחים…',
-  reportThanks: 'תודה! הדיווח נשלח',
-  reportThanksBody: 'נבדוק ונתקן אם צריך.',
+  reportThanks: 'נשלח, תודה',
   reportClose: 'סגירה',
-  reportLimited: 'נשלחו הרבה דיווחים בזמן קצר. נסו שוב בעוד שעה.',
-  reportFailed: 'הדיווח לא נשלח. בדקו את החיבור ונסו שוב.',
+  reportLimited: 'יותר מדי דיווחים. נסו שוב בעוד שעה.',
+  reportFailed: 'לא נשלח. נסו שוב.',
   guideSkip: 'דלגו',
   guideNext: 'הבא',
   guideDone: 'מתחילים',
@@ -395,9 +394,9 @@ export const changesShort = (from: number, min: number, narrowed: boolean) =>
 export const changesVersus = (earlier: number, of: number) => `לעומת ${earlier} מתוך ${of}`;
 /** What can be wrong in a question, as the report dialog offers it (`shared/report.ts`). */
 export const REPORT_KIND_NAMES = {
-  topic: 'הנושא או הסיווג',
-  typo: 'הקלדה או העתקה',
-  answer: 'התשובה או הפתרון',
+  topic: 'נושא',
+  typo: 'הקלדה',
+  answer: 'פתרון',
   other: 'אחר',
 } satisfies Record<ReportKind, string>;
 export const reportQuestion = (n: number | string) => `שאלה ${n}`;

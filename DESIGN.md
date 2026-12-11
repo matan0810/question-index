@@ -326,9 +326,9 @@ switch is no longer read.
 The ⋯ menu ends, below a line, with "דיווח על טעות" (the owner, 2026-12-11, option א: no room
 taken on the question), only when the build has the Worker's address (`API_URL`, SERVER.md).
 It opens a dialog naming the exam and the question: what is wrong in one tap, from a closed
-list ("הנושא או הסיווג", "הקלדה או העתקה", "התשובה או הפתרון", "אחר"), and the student's words,
-up to 500 characters, optional except for "אחר". "שליחה" waits for a kind; then "תודה! הדיווח
-נשלח", or, at the hourly limit or with no connection, a line that says so and the form kept for
+list of one word each ("נושא", "הקלדה", "פתרון", "אחר"; the owner, 2026-12-11: short, no pairs),
+and the student's words, up to 500 characters, optional except for "אחר". "שליחה" waits for a
+kind; then "נשלח, תודה", or, at the hourly limit or with no connection, a line that says so and the form kept for
 another try. Anonymous until sign-in exists (issue #9, stage B); then signing in will be asked
 first. The rules both ends check are in `shared/report.ts`; once a day the new reports become an
 issue (SERVER.md).

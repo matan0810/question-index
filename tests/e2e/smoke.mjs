@@ -1454,7 +1454,7 @@ async function main() {
   assert.ok(await sendButton.isDisabled(), '"other" needs words');
   await dialog.getByRole('textbox').fill('בדיקה');
   await sendButton.click();
-  await rp.getByRole('heading', { name: 'תודה! הדיווח נשלח' }).waitFor();
+  await rp.getByRole('heading', { name: 'נשלח, תודה' }).waitFor();
   assert.equal(sent.length, 1);
   assert.equal(sent[0].course, 'discrete');
   assert.equal(sent[0].kind, 'other');
@@ -1464,7 +1464,7 @@ async function main() {
   await dialog.waitFor({ state: 'detached' });
   await rp.locator('.study-menu-button:visible').first().click();
   await rp.getByRole('menuitem', { name: 'דיווח על טעות' }).click();
-  await dialog.getByRole('button', { name: 'הקלדה או העתקה' }).click();
+  await dialog.getByRole('button', { name: 'הקלדה' }).click();
   await dialog.getByRole('button', { name: 'שליחה' }).click();
   await dialog.getByText('נסו שוב בעוד שעה').waitFor();
   await rp.keyboard.press('Escape');
