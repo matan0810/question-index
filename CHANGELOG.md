@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-11
+
 ### Security
 
 - What the site saves on the device is kept under its own name (`pastpaper:`), so another
