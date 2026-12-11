@@ -1,4 +1,12 @@
-import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react';
 import { usePopover } from '../../hooks/usePopover';
 import { nextIndex } from '../../utils/listKeys';
 import Icon from './Icon';
@@ -32,6 +40,17 @@ export default function SelectMenu(props: Props) {
   const list = useRef<HTMLUListElement>(null);
   const id = useId();
   const current = options.find((o) => o.value === value) ?? options[0];
+
+  // A button that wrapped to the start of its row (a long name, a phone) would push the list
+  // off the screen: it then opens from the button's other side, before it is painted.
+  const [flip, setFlip] = useState(false);
+  useLayoutEffect(() => {
+    const el = list.current;
+    if (!open || !el || props.align !== 'end') return;
+    const { left, right } = el.getBoundingClientRect();
+    setFlip(left < 0 || right > document.documentElement.clientWidth);
+    return () => setFlip(false);
+  }, [open, props.align]);
 
   // The list opens on the choice it holds, so arrows start from there.
   useEffect(() => {
@@ -75,7 +94,7 @@ export default function SelectMenu(props: Props) {
           id={id}
           role="listbox"
           aria-label={label}
-          className={`select-menu-list is-${props.align}`}
+          className={`select-menu-list is-${flip ? 'start' : props.align}`}
           onKeyDown={onKey}
         >
           {options.map((o) => (

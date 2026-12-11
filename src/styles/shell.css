@@ -330,6 +330,9 @@ button.filter-chip[aria-expanded='true'] {
 .select-menu-list.is-end {
   inset-inline-end: 0;
 }
+.select-menu-list.is-start {
+  inset-inline-start: 0;
+}
 .select-menu-list.is-stretch {
   inset-inline: 0;
   min-inline-size: 0;
