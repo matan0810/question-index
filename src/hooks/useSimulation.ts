@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import type { CourseData, ExamShape } from '../courses/types';
 import { questionKey } from '../utils/keys';
 import { composeShort, shortPool, type QuizFocus } from '../utils/shortExam';
@@ -14,10 +14,11 @@ import {
   type SavedSim,
   type SimResult,
 } from '../utils/simulation';
-import { readStored } from './storage';
+import { useStored } from './storage';
 import { SAVED } from '../utils/savedKeys';
 
 const storageKey = SAVED.sim;
+const toSaved = (sim: SavedSim) => (sim.current || sim.used.length ? sim : undefined);
 /** A simulation's source when it is composed from past exams, not a reserved one. */
 export const MIX = 'mix';
 
@@ -46,18 +47,7 @@ export function useSimulation(
 ) {
   const { EXAMS, isExcluded } = course;
   const id = course.COURSE.number;
-  const [saved, setSaved] = useState(() =>
-    readStored<SavedSim>(localStorage.getItem(storageKey(id)), NO_SIM, parseSim),
-  );
-  const store = useCallback(
-    (next: SavedSim) => {
-      setSaved(next);
-      if (next.current || next.used.length)
-        localStorage.setItem(storageKey(id), JSON.stringify(next));
-      else localStorage.removeItem(storageKey(id));
-    },
-    [id],
-  );
+  const [saved, store] = useStored(storageKey(id), NO_SIM, parseSim, toSaved);
 
   const index = useMemo(
     () =>

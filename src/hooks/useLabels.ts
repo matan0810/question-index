@@ -1,6 +1,6 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { STRINGS } from '../strings';
-import { readStored } from './storage';
+import { useStored } from './storage';
 import { SAVED } from '../utils/savedKeys';
 
 export type LabelKey = 'hard' | 'later';
@@ -45,21 +45,11 @@ function parseLabels(value: unknown): Labels | undefined {
 
 const storageKey = SAVED.labels;
 
-const loadLabels = (courseId: string): Labels =>
-  readStored(localStorage.getItem(storageKey(courseId)), {}, parseLabels);
+const NO_LABELS: Labels = {};
+const toSaved = (labels: Labels) => (Object.keys(labels).length ? labels : undefined);
 
 export function useLabels(courseId: string) {
-  const [labels, setLabels] = useState(() => loadLabels(courseId));
-
-  const save = useCallback(
-    (next: Labels) => {
-      setLabels(next);
-      if (Object.keys(next).length)
-        localStorage.setItem(storageKey(courseId), JSON.stringify(next));
-      else localStorage.removeItem(storageKey(courseId));
-    },
-    [courseId],
-  );
+  const [labels, save] = useStored(storageKey(courseId), NO_LABELS, parseLabels, toSaved);
 
   const hasLabel = useCallback(
     (questionKey: string, labelKey: LabelKey) => (labels[questionKey] ?? []).includes(labelKey),

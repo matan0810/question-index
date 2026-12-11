@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react';
-import { readStored } from './storage';
+import { useCallback } from 'react';
+import { useStored } from './storage';
 import { SAVED } from '../utils/savedKeys';
 
 const storageKey = SAVED.progress;
@@ -9,22 +9,12 @@ const parseDone = (value: unknown): Set<string> | undefined =>
     ? new Set(value.filter((key): key is string => typeof key === 'string'))
     : undefined;
 
-const loadDone = (courseId: string) =>
-  readStored(localStorage.getItem(storageKey(courseId)), new Set<string>(), parseDone);
+const toSaved = (done: Set<string>) => (done.size ? [...done] : undefined);
 
 export function useProgress(courseId: string) {
-  const [done, setDone] = useState(() => loadDone(courseId));
+  const [done, save] = useStored(storageKey(courseId), new Set<string>(), parseDone, toSaved);
 
   const isDone = useCallback((key: string) => done.has(key), [done]);
-
-  const save = useCallback(
-    (next: Set<string>) => {
-      setDone(next);
-      if (next.size) localStorage.setItem(storageKey(courseId), JSON.stringify([...next]));
-      else localStorage.removeItem(storageKey(courseId));
-    },
-    [courseId],
-  );
 
   const toggleDone = useCallback(
     (key: string) => {

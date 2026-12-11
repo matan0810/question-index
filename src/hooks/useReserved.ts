@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import type { SettingsReserved } from '../components/layout/Settings';
 import type { Exam } from '../courses/types';
 import { examTitle, sessionName } from '../strings';
@@ -12,10 +12,11 @@ import {
   type ReservedSetting,
   type ReservedView,
 } from '../utils/reserved';
-import { readStored } from './storage';
+import { useStored } from './storage';
 import { SAVED } from '../utils/savedKeys';
 
 const storageKey = SAVED.reserved;
+const toSaved = (setting: ReservedSetting | null) => setting ?? undefined;
 
 export interface ReservedState {
   /** The codes kept clean, the newest first when they are the newest. */
@@ -38,20 +39,11 @@ export interface ReservedState {
  * by default the newest stay reserved as new exams join the site.
  */
 export function useReserved(courseId: string, exams: readonly Exam[]): ReservedState {
-  const [setting, setSetting] = useState(() =>
-    readStored<ReservedSetting | null>(
-      localStorage.getItem(storageKey(courseId)),
-      null,
-      parseReservedSetting,
-    ),
-  );
-
-  const save = useCallback(
-    (next: ReservedSetting) => {
-      setSetting(next);
-      localStorage.setItem(storageKey(courseId), JSON.stringify(next));
-    },
-    [courseId],
+  const [setting, save] = useStored<ReservedSetting | null>(
+    storageKey(courseId),
+    null,
+    parseReservedSetting,
+    toSaved,
   );
 
   const codes = useMemo(() => reservedCodes(exams, setting), [exams, setting]);
