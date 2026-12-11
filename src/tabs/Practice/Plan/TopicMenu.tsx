@@ -2,7 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import Icon from '../../../components/ui/Icon';
 import { usePopover } from '../../../hooks/usePopover';
 import { STRINGS, planDayName, planTopicActions } from '../../../strings';
-import type { Day } from '../../../utils/studyPlan';
+import type { Day } from '../../../utils/days';
 
 interface Props {
   name: string;

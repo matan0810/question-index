@@ -1,3 +1,4 @@
+import { bump } from './aggregate';
 import type { Exam } from '../courses/types';
 import { questionKey } from './keys';
 import { questionTopics } from './questions';
@@ -157,7 +158,7 @@ export function topicChapters(exams: readonly Exam[]): Map<string, string> {
   const add = (tally: typeof main, topic: string, chapter: string) => {
     let byChapter = tally.get(topic);
     if (!byChapter) tally.set(topic, (byChapter = new Map()));
-    byChapter.set(chapter, (byChapter.get(chapter) ?? 0) + 1);
+    bump(byChapter, chapter);
   };
   for (const exam of exams)
     for (const q of exam.questions) {
@@ -233,7 +234,7 @@ function typeShares(exams: readonly Exam[]): Map<string, number> {
   for (const exam of exams)
     for (const q of exam.questions) {
       if (q.missing || !q.type) continue;
-      counts.set(q.type, (counts.get(q.type) ?? 0) + 1);
+      bump(counts, q.type);
       total++;
     }
   return new Map([...counts].map(([type, n]) => [type, n / total]));

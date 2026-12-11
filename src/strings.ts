@@ -1,4 +1,4 @@
-import { daysBetween, weekday } from './utils/studyPlan';
+import { daysBetween, weekday } from './utils/days';
 import type { ReportKind } from '../shared/report';
 
 /**

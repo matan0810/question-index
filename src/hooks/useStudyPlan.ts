@@ -10,30 +10,27 @@ import { addDays } from '../utils/days';
 import { passCost } from '../utils/passCost';
 import type { Found } from '../utils/questionSearch';
 import { topicPriority } from '../utils/priority';
+import { dayOf, type Day } from '../utils/days';
 import {
   addQuestion,
   addTopic,
-  buildPlan,
   topicsUpTo,
   dropTopic,
   moveTopic,
   restoreTopic,
-  dayOf,
   examDayValid,
   givenBefore,
   parsePlan,
   planFor,
-  planLadders,
   reviewedBefore,
   toggleFinished,
   tunePlan,
   walkAt,
   NO_TUNING,
   type Tuning,
-  type Day,
-  type Plan,
   type SavedPlan,
-} from '../utils/studyPlan';
+} from '../utils/planSaved';
+import { buildPlan, planLadders, type Plan } from '../utils/studyPlan';
 import { useStored } from './storage';
 import type { TopicLink } from './useStudyGuide';
 import { SAVED } from '../utils/savedKeys';

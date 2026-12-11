@@ -1,8 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import type { CourseData, ExamShape } from '../courses/types';
-import { questionKey } from '../utils/keys';
 import { composeShort, shortPool, type QuizFocus } from '../utils/shortExam';
-import type { Found } from '../utils/questionSearch';
+import { presentQuestions, type Found } from '../utils/questionSearch';
 import {
   NO_SIM,
   composeExam,
@@ -49,24 +48,8 @@ export function useSimulation(
   const id = course.COURSE.number;
   const [saved, store] = useStored(storageKey(id), NO_SIM, parseSim, toSaved);
 
-  const index = useMemo(
-    () =>
-      new Map(
-        EXAMS.flatMap((exam) =>
-          exam.questions.flatMap((question) =>
-            question.missing ? [] : [[questionKey(exam, question), { exam, question }] as const],
-          ),
-        ),
-      ),
-    [EXAMS],
-  );
-  const found = useCallback(
-    (key: string): Found | null => {
-      const f = index.get(key);
-      return f ? { ...f, key } : null;
-    },
-    [index],
-  );
+  const index = useMemo(() => new Map(presentQuestions(EXAMS).map((f) => [f.key, f])), [EXAMS]);
+  const found = useCallback((key: string): Found | null => index.get(key) ?? null, [index]);
   // A question the course no longer has leaves the simulation, which ends with none left.
   const current = useMemo(() => {
     const sim = saved.current;

@@ -337,7 +337,7 @@ issue (SERVER.md).
 
 ### Study plan
 
-On top of Practice (`src/utils/studyPlan.ts`, `useStudyPlan`). It asks one thing, the exam's
+On top of Practice (`src/utils/studyPlan.ts`, what it saves in `planSaved.ts`, `useStudyPlan`). It asks one thing, the exam's
 day (from tomorrow to a year ahead), and decides the rest: no settings, no reminders. It is
 built over all the course's exams, not the header's filters, so it stays put while the student
 looks around.

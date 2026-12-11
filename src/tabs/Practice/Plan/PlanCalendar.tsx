@@ -7,7 +7,8 @@ import {
   toggleDay,
   toggleWeekday,
 } from '../../../utils/planTuning';
-import type { Day, Tuning } from '../../../utils/studyPlan';
+import type { Day } from '../../../utils/days';
+import type { Tuning } from '../../../utils/planSaved';
 
 type Days = Pick<Tuning, 'off' | 'offDates'>;
 

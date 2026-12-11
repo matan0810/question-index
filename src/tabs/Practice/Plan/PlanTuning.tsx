@@ -1,6 +1,7 @@
 import { STRINGS, planPassCost } from '../../../strings';
 import type { ChapterGroup } from '../../../utils/planTuning';
-import { PASS_SHARE, topicsUpTo, type Day, type Goal, type Tuning } from '../../../utils/studyPlan';
+import { type Day } from '../../../utils/days';
+import { PASS_SHARE, topicsUpTo, type Goal, type Tuning } from '../../../utils/planSaved';
 import PlanCalendar from './PlanCalendar';
 import TopicChips from '../TopicChips';
 import PlanScope from './PlanScope';

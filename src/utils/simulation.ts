@@ -1,11 +1,13 @@
 // A practice exam in real time: composed from past exams to the course's shape, or one kept
 // clean for it. Pure, so the screens only display. Rules: DESIGN.md, "Simulation".
+import { bump } from './aggregate';
 import type { Exam, ExamShape } from '../courses/types';
 import { paperSections } from './examPaper';
 import { examsNewestFirst } from './examTime';
 import { questionKey } from './keys';
 import { topicPriority } from './priority';
 import { questionTopics } from './questions';
+import { presentQuestions } from './questionSearch';
 
 export interface SimQuestion {
   key: string;
@@ -55,13 +57,8 @@ export function withCounts(shape: ExamShape, counts: readonly (readonly number[]
 
 /** The questions a simulation may draw from a chapter: whole, in one chapter, in no reserved exam. */
 function drawable(exams: readonly Exam[], reserved: ReadonlySet<string>) {
-  return examsNewestFirst(exams)
-    .filter((e) => !reserved.has(e.code))
-    .flatMap((exam) =>
-      exam.questions.flatMap((q) =>
-        q.missing || q.chapters ? [] : [{ exam, question: q, key: questionKey(exam, q) }],
-      ),
-    );
+  const open = examsNewestFirst(exams).filter((e) => !reserved.has(e.code));
+  return presentQuestions(open).filter((f) => !f.question.chapters);
 }
 
 /** How many questions each chapter can give a simulation. */
@@ -70,8 +67,7 @@ export function chapterSupply(
   reserved: ReadonlySet<string>,
 ): Map<string, number> {
   const supply = new Map<string, number>();
-  for (const f of drawable(exams, reserved))
-    supply.set(f.question.chapter, (supply.get(f.question.chapter) ?? 0) + 1);
+  for (const f of drawable(exams, reserved)) bump(supply, f.question.chapter);
   return supply;
 }
 

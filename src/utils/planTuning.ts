@@ -1,15 +1,7 @@
 // The plan's settings as the student sees them: a calendar of the days to the exam, and the
 // topics grouped by chapter. Pure, so the screen only displays.
-import {
-  REVIEW_DAYS,
-  addDays,
-  daysBetween,
-  isOffDay,
-  isReviewOff,
-  weekday,
-  type Day,
-  type Tuning,
-} from './studyPlan';
+import { addDays, daysBetween, weekday, type Day } from './days';
+import { REVIEW_DAYS, isOffDay, isReviewOff, type Tuning } from './planSaved';
 
 type Days = Pick<Tuning, 'off' | 'offDates'>;
 

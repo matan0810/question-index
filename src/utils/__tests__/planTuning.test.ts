@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { COURSE_LIST } from '../../courses';
 import { topicChapters } from '../insights';
 import { calendar, chapterGroups, dayCount, toggleDay, toggleWeekday } from '../planTuning';
-import { buildPlan, isOffDay, NO_TUNING, planFor } from '../studyPlan';
+import { isOffDay, NO_TUNING, planFor } from '../planSaved';
+import { buildPlan } from '../studyPlan';
 import { topicPriority } from '../priority';
 
 // 2026-12-10 is a Thursday.

@@ -1,6 +1,7 @@
 import type { Exam, FullQuestion, Trap } from '../courses/types';
 import { examDateCompare } from './sorting';
 import { FAMILY_ID, questionKey } from './keys';
+import { presentQuestions } from './questionSearch';
 
 /** The key a question is saved and linked under: its exam's code and its own id. */
 export { FAMILY_ID, questionKey };
@@ -14,13 +15,7 @@ export interface FamilyMember {
 export function familyMembers(trap: Trap, exams: readonly Exam[]): FamilyMember[] {
   const wanted = new Set(trap.questions ?? []);
   if (!wanted.size) return [];
-  return [...exams]
-    .sort(examDateCompare)
-    .flatMap((exam) =>
-      exam.questions.flatMap((question) =>
-        !question.missing && wanted.has(questionKey(exam, question)) ? [{ exam, question }] : [],
-      ),
-    );
+  return presentQuestions([...exams].sort(examDateCompare)).filter((f) => wanted.has(f.key));
 }
 
 export interface FamilySummary {

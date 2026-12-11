@@ -29,3 +29,8 @@ export const examTotals = (exams: readonly Exam[]) => {
 // Distinct topics the exams touch, every topic of a question counted (questionTopics).
 export const countTopics = (exams: readonly Exam[]): number =>
   new Set(exams.flatMap((exam) => exam.questions.flatMap(questionTopics))).size;
+
+/** Adds one to a key's count. */
+export const bump = <K>(counts: Map<K, number>, key: K): void => {
+  counts.set(key, (counts.get(key) ?? 0) + 1);
+};

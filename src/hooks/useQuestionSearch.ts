@@ -1,3 +1,4 @@
+import { bump } from '../utils/aggregate';
 import { useMemo } from 'react';
 import type { Chapter, Exam, QuestionType } from '../courses/types';
 import type { StudyMarks } from '../components/question/StudyMenu';
@@ -50,7 +51,7 @@ export function useQuestionSearch(
     const tally = byFacet(() => new Map<string, number>());
     for (const { exam, question } of all) {
       const v = facetValues(exam, question);
-      for (const f of FACETS) for (const x of v[f]) tally[f].set(x, (tally[f].get(x) ?? 0) + 1);
+      for (const f of FACETS) for (const x of v[f]) bump(tally[f], x);
     }
     return byFacet((f) =>
       [...tally[f]]

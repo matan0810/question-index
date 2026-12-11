@@ -6,7 +6,7 @@ import { chapterShortName } from '../utils/chapters';
 import { examSemesterLabel } from '../utils/sessions';
 import { quizDefaultTopic, shortPool, type QuizFocus } from '../utils/shortExam';
 import { chapterSupply } from '../utils/simulation';
-import { topicsUpTo } from '../utils/studyPlan';
+import { topicsUpTo } from '../utils/planSaved';
 import type { SimulationState } from './useSimulation';
 import type { StudyPlanState } from './useStudyPlan';
 

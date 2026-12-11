@@ -6,6 +6,7 @@ import {
   isProgress,
   matches,
   parseList,
+  presentQuestions,
   type QuestionQuery,
   type SearchContext,
 } from '../questionSearch';
@@ -146,4 +147,15 @@ describe('on the real data', () => {
       expect(sum(lecturers)).toBeGreaterThanOrEqual(found.length);
     });
   }
+});
+
+describe('presentQuestions', () => {
+  it('keys every question but the ones lost from the source, exam by exam', () => {
+    const a = exam({
+      code: 'a',
+      questions: [question({ id: '1' }), question({ id: '2', missing: true })],
+    });
+    const b = exam({ code: 'b', questions: [question({ id: '1' })] });
+    expect(presentQuestions([a, b]).map((f) => f.key)).toEqual(['a__1', 'b__1']);
+  });
 });

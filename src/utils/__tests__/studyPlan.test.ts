@@ -2,23 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { COURSE_LIST } from '../../courses';
 import { questionKeysByTopic, topTopics } from '../insights';
 import { reservedCodes } from '../reserved';
+import { addDays, dayOf, daysBetween, isDay, weekday } from '../days';
 import {
-  addDays,
   addQuestion,
   addTopic,
-  buildPlan,
-  dayOf,
-  daysBetween,
   examDayValid,
   givenBefore,
-  isDay,
   MAX_LIST,
   parsePlan,
   parseTuning,
   planFor,
   topicsUpTo,
-  planLadders,
-  practiceTopics,
   REVIEW_DAYS,
   reviewedBefore,
   toggleFinished,
@@ -28,10 +22,9 @@ import {
   moveTopic,
   dropTopic,
   restoreTopic,
-  weekday,
-  type Plan,
   type SavedPlan,
-} from '../studyPlan';
+} from '../planSaved';
+import { buildPlan, planLadders, practiceTopics, type Plan } from '../studyPlan';
 
 const TODAY = '2026-12-06';
 const TOPICS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'];

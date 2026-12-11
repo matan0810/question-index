@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { examYears, countQuestions, examTotals, countTopics } from '../aggregate';
+import { bump, examYears, countQuestions, examTotals, countTopics } from '../aggregate';
 import { exam, question } from '../../test/fixtures';
 
 describe('examYears', () => {
@@ -72,5 +72,18 @@ describe('countTopics', () => {
 
   it('is zero for no exams', () => {
     expect(countTopics([])).toBe(0);
+  });
+});
+
+describe('bump', () => {
+  it('starts a key at one and adds one each time', () => {
+    const counts = new Map<string, number>();
+    bump(counts, 'a');
+    bump(counts, 'a');
+    bump(counts, 'b');
+    expect([...counts]).toEqual([
+      ['a', 2],
+      ['b', 1],
+    ]);
   });
 });

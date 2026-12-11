@@ -1,5 +1,7 @@
+import { bump } from './aggregate';
 import type { Chapter, Exam, FullQuestion } from '../courses/types';
 import { questionTopics, questionTypes } from './questions';
+import { presentQuestions } from './questionSearch';
 
 // The Overview tab's counts. A question counts under every topic and type it touches, so those
 // can add up to more than the questions; under one chapter only, its own, so the chapters'
@@ -12,17 +14,12 @@ export interface Ranked {
   exams: number;
 }
 
-const full = (exams: readonly Exam[]) =>
-  exams.flatMap((exam) =>
-    exam.questions.filter((q): q is FullQuestion => !q.missing).map((q) => ({ exam, q })),
-  );
-
 function rank(exams: readonly Exam[], keysOf: (q: FullQuestion) => string[]): Ranked[] {
   const questions = new Map<string, number>();
   const inExams = new Map<string, Set<string>>();
-  for (const { exam, q } of full(exams))
-    for (const key of keysOf(q)) {
-      questions.set(key, (questions.get(key) ?? 0) + 1);
+  for (const { exam, question } of presentQuestions(exams))
+    for (const key of keysOf(question)) {
+      bump(questions, key);
       let codes = inExams.get(key);
       if (!codes) inExams.set(key, (codes = new Set()));
       codes.add(exam.code);
@@ -50,9 +47,11 @@ export function chapterShares(
   exams: readonly Exam[],
   chapters: readonly Chapter[],
 ): ChapterShare[] {
-  const all = full(exams);
+  const all = presentQuestions(exams);
+  const counts = new Map<string, number>();
+  for (const { question } of all) bump(counts, question.chapter);
   return chapters.map((chapter) => {
-    const questions = all.filter(({ q }) => q.chapter === chapter.key).length;
+    const questions = counts.get(chapter.key) ?? 0;
     return { chapter, questions, share: all.length ? questions / all.length : 0 };
   });
 }

@@ -1,3 +1,4 @@
+import { bump } from './aggregate';
 import type { Exam, FullQuestion } from '../courses/types';
 import type { LabelKey } from '../hooks/useLabels';
 import { questionKey } from './keys';
@@ -55,6 +56,14 @@ export interface Found {
   question: FullQuestion;
   key: string;
 }
+
+/** Every question the exams have in full (not lost from the source), with its key, in order. */
+export const presentQuestions = (exams: readonly Exam[]): Found[] =>
+  exams.flatMap((exam) =>
+    exam.questions.flatMap((question) =>
+      question.missing ? [] : [{ exam, question, key: questionKey(exam, question) }],
+    ),
+  );
 
 /** The values a question has in each facet. */
 export function facetValues(exam: Exam, q: FullQuestion): Record<Facet, string[]> {
@@ -120,8 +129,7 @@ export function facetCounts(
   const counts = new Map<string, number>();
   for (const found of all) {
     if (!matches(found, query, ctx, facet)) continue;
-    for (const v of facetValues(found.exam, found.question)[facet])
-      counts.set(v, (counts.get(v) ?? 0) + 1);
+    for (const v of facetValues(found.exam, found.question)[facet]) bump(counts, v);
   }
   return counts;
 }

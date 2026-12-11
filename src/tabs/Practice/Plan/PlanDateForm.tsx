@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from 'react';
 import { STRINGS } from '../../../strings';
-import { addDays, examDayValid, MAX_DAYS_AHEAD, type Day } from '../../../utils/studyPlan';
+import { addDays, type Day } from '../../../utils/days';
+import { examDayValid, MAX_DAYS_AHEAD } from '../../../utils/planSaved';
 
 interface Props {
   today: Day;

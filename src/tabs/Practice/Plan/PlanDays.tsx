@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { STRINGS, planAll, planDayName, planRestoreTopic } from '../../../strings';
-import type { Day, PlanDay } from '../../../utils/studyPlan';
+import type { Day } from '../../../utils/days';
+import type { PlanDay } from '../../../utils/studyPlan';
 
 interface Props {
   days: readonly PlanDay[];

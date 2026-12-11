@@ -1,3 +1,4 @@
+import { bump } from './aggregate';
 import type { Chapter, Exam } from '../courses/types';
 import { topicChapters, topicTrends, type TopicTrend } from './insights';
 import { makeTopicOrder, questionChapters, questionTopics } from './questions';
@@ -58,7 +59,7 @@ function tally(exams: readonly Exam[], keysOf: (exam: Exam) => string[][]): Tall
   const result: Tally = new Map();
   for (const exam of exams) {
     const counts = new Map<string, number>();
-    for (const keys of keysOf(exam)) for (const k of keys) counts.set(k, (counts.get(k) ?? 0) + 1);
+    for (const keys of keysOf(exam)) for (const k of keys) bump(counts, k);
     result.set(exam.code, counts);
   }
   return result;

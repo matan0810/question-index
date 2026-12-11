@@ -2,7 +2,7 @@ import type { Exam } from '../courses/types';
 import { answerableShare, MIN_HISTORY } from './backtest';
 import { examTime } from './examTime';
 import { topicPriority } from './priority';
-import { PASS_SHARE } from './studyPlan';
+import { PASS_SHARE } from './planSaved';
 
 /**
  * What aiming to pass would have cost on the course's past exams: for each exam with enough
