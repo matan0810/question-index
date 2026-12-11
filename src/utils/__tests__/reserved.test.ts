@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { COURSE_REGISTRY } from '../../courses';
 import {
   examOfKey,
+  reservedViewParam,
   MAX_RESERVED,
   parseReservedSetting,
   RESERVED_DEFAULT,
@@ -82,5 +83,19 @@ describe('examOfKey', () => {
   it('reads the exam out of a question key', () => {
     expect(examOfKey('2025_קיץ_ב_I__q3')).toBe('2025_קיץ_ב_I');
     expect(examOfKey('no-key')).toBe('no-key');
+  });
+});
+
+describe('reservedViewParam', () => {
+  it("reads this view's own choice, else the old plan link, else follows the settings", () => {
+    expect(reservedViewParam('open', false)).toBe('open');
+    expect(reservedViewParam('covered', true)).toBe('covered');
+    expect(reservedViewParam(null, true)).toBe('hidden');
+    expect(reservedViewParam(null, false)).toBe('');
+  });
+
+  it('ignores a value it does not know', () => {
+    expect(reservedViewParam('everything', false)).toBe('');
+    expect(reservedViewParam('constructor', false)).toBe('');
   });
 });

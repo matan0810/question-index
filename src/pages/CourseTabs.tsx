@@ -14,7 +14,9 @@ import QuestionsTab from '../tabs/Questions';
 import Practice from '../tabs/Practice';
 import type { SimulationProps } from '../tabs/Practice/Simulation';
 import type { PracticeAddress } from '../hooks/usePracticeAddress';
-import { HIDE_RESERVED } from '../hooks/useSearchFilters';
+import { RESERVED } from '../hooks/useSearchFilters';
+import { CoveringContext, ReservedViewContext } from '../context/covering';
+import type { ReservedView } from '../utils/reserved';
 
 interface Props {
   course: CourseData;
@@ -29,6 +31,8 @@ interface Props {
   reserved: ReadonlySet<string>;
   /** The same, when the student chose to leave them out of the lists; else null. */
   hidden: ReadonlySet<string> | null;
+  /** How the settings show them, the default of every tab. */
+  reservedView: ReservedView;
   /** The latest exam's shape, for Overview. */
   examFormat: ExamFormat;
   study: StudyMarks;
@@ -98,7 +102,7 @@ export default function CourseTabs(props: Props) {
           goToExam={navigation.goToExam}
           goToPractice={navigation.goToPractice}
           // From a ladder to all the topic's questions, the reserved left out as the plan does.
-          showTopic={(topic) => navigation.goToQuestions({ topic, [HIDE_RESERVED]: '1' })}
+          showTopic={(topic) => navigation.goToQuestions({ topic, [RESERVED]: 'hidden' })}
           topicName={(t) => course.TOPIC_HE[t] ?? t}
           typeName={(t) => course.QUESTION_TYPES[t]?.label ?? t}
           isExcluded={course.isExcluded}
@@ -106,20 +110,29 @@ export default function CourseTabs(props: Props) {
           goToType={goToType}
         />
       );
-    case 'search':
+    case 'search': {
+      // The settings' view, unless this view chose its own for the moment.
+      const { reservedView, setReservedView } = state.searchFilters;
+      const view = reservedView || state.reservedView;
+      const control = { view, setting: state.reservedView, setView: setReservedView };
       return (
-        <QuestionsTab
-          {...data}
-          filters={state.searchFilters}
-          reserved={state.reserved}
-          hidden={state.hidden}
-          goToTopic={goToTopic}
-          goToType={goToType}
-          goToExam={navigation.goToExam}
-          study={study}
-          marked={marked}
-        />
+        <ReservedViewContext.Provider value={state.reserved.size ? control : null}>
+          <CoveringContext.Provider value={view !== 'open'}>
+            <QuestionsTab
+              {...data}
+              filters={state.searchFilters}
+              reserved={state.reserved}
+              hidden={view === 'hidden' && state.reserved.size ? state.reserved : null}
+              goToTopic={goToTopic}
+              goToType={goToType}
+              goToExam={navigation.goToExam}
+              study={study}
+              marked={marked}
+            />
+          </CoveringContext.Provider>
+        </ReservedViewContext.Provider>
       );
+    }
     case 'insights':
       return (
         <Insights

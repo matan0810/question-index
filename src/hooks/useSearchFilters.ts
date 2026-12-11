@@ -2,17 +2,20 @@ import { useCallback } from 'react';
 import { useUrlParam } from './useUrlParam';
 import type { Params, SetParams } from './params';
 import { FACETS, byFacet, type Facet } from '../utils/questionSearch';
+import { reservedViewParam, type ReservedView } from '../utils/reserved';
 
 /**
- * Leaves out the exams kept for a simulation. Only the study plan sets it, since the plan never
- * counts them; the student's own choice lives in the settings.
+ * How this view shows the exams kept for a simulation, for this view alone: the settings hold
+ * the student's default, and this adjusts it on the spot (`reserved=covered|open|hidden`).
  */
-export const HIDE_RESERVED = 'hideReserved';
+export const RESERVED = 'reserved';
+/** The study plan's links of before, which left the reserved exams out: read as `hidden`. */
+const HIDE_RESERVED = 'hideReserved';
 
 // The address keys of the Questions tab's filters, cleared together by "ניקוי הכול" and
 // when another tab opens the tab on one filter. Sort and view toggles persist. A facet holds
 // its values comma-separated: `topic=trees,graphs`.
-export const SEARCH_KEYS = [...FACETS, 'q', 'progress', 'family', HIDE_RESERVED];
+export const SEARCH_KEYS = [...FACETS, 'q', 'progress', 'family', RESERVED, HIDE_RESERVED];
 
 export function useSearchFilters(params: Params, setParams: SetParams) {
   const [query, setQuery] = useUrlParam(params, setParams, 'q');
@@ -68,6 +71,16 @@ export function useSearchFilters(params: Params, setParams: SetParams) {
     [edit],
   );
 
+  const setReservedView = useCallback(
+    (view: ReservedView | '') =>
+      edit((next) => {
+        next.delete(HIDE_RESERVED);
+        if (view) next.set(RESERVED, view);
+        else next.delete(RESERVED);
+      }),
+    [edit],
+  );
+
   return {
     query,
     setQuery,
@@ -80,7 +93,8 @@ export function useSearchFilters(params: Params, setParams: SetParams) {
     sortBy,
     sortDir,
     setSort,
-    hideReserved: params.get(HIDE_RESERVED) === '1',
+    reservedView: reservedViewParam(params.get(RESERVED), params.get(HIDE_RESERVED) === '1'),
+    setReservedView,
     hideExcluded: showExcluded !== '1',
     setHideExcluded: (hide: boolean) => setShowExcluded(hide ? '' : '1'),
     clearAll,

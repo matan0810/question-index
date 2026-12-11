@@ -66,8 +66,8 @@ export function useQuestionSearch(
     progress: study && isProgress(filters.progress) ? filters.progress : '',
     family: family ? new Set(family.trap.questions ?? []) : null,
     hideExcluded: filters.hideExcluded,
-    // Left out by the settings, or by the study plan's link, which never counts them.
-    hiddenExams: data.hidden ?? (filters.hideReserved && data.reserved.size ? data.reserved : null),
+    // Left out by the settings, or by this view's own choice (`reserved=hidden`).
+    hiddenExams: data.hidden,
   };
   const ctx = {
     topicName: (t: string) => topicHe[t] ?? t,

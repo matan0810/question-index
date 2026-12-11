@@ -8,10 +8,11 @@ import type { ReservedView } from '../utils/reserved';
 export const CoveringContext = createContext(true);
 
 /**
- * How the reserved exams are shown, and its change, for a control beside the questions as well
- * as in the settings; null when no exam is reserved.
+ * How the Questions tab shows the reserved exams: the view in force, the settings' default, and
+ * the change for this view alone ('' back to the default); null when no exam is reserved.
  */
 export const ReservedViewContext = createContext<{
   view: ReservedView;
-  setView: (view: ReservedView) => void;
+  setting: ReservedView;
+  setView: (view: ReservedView | '') => void;
 } | null>(null);

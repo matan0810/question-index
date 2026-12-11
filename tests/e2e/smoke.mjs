@@ -128,7 +128,7 @@ async function main() {
   await page.reload();
   await page.getByRole('heading', { level: 1 }).waitFor();
   assert.equal(await page.locator('.guide').count(), 0, 'the guide does not come back');
-  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
   await page.getByRole('button', { name: 'הצגת המדריך שוב' }).click();
   await page.getByRole('dialog', { name: 'כל שאלה מכל מבחן' }).waitFor();
   assert.match(page.url(), /guide=1/, 'the guide has an address');
@@ -433,7 +433,7 @@ async function main() {
   await page.locator('.exam-item[aria-current="page"] .exam-item-done').waitFor();
   // Erasing is in the settings, which have an address of their own; Escape keeps the sheet
   // open while the question is asked, then closes it.
-  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
   await page.waitForFunction(() => /[?&]settings=1/.test(location.hash));
   const sheet = page.getByRole('dialog', { name: 'הגדרות' });
   await sheet.getByRole('button', { name: 'איפוס ההתקדמות' }).click();
@@ -474,7 +474,7 @@ async function main() {
   await page.waitForFunction(() => document.querySelectorAll('.question-row').length === 1, null, {
     timeout: 3000,
   });
-  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'ניקוי הסימונים' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'ניקוי', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
@@ -500,9 +500,9 @@ async function main() {
   await page.reload();
   const todayTopic = plan.locator('button.plan-topic').first();
   await todayTopic.waitFor();
-  await todayTopic.click();
   // A topic opens its ladder as a session: its name, one question at a time, then its end.
   const topicName = await todayTopic.locator('.plan-topic-name').innerText();
+  await todayTopic.click();
   await page.waitForFunction(() => /[?&]ladder=/.test(location.hash));
   await page.locator('.session-head h2').getByText(topicName, { exact: true }).waitFor();
   const sessionCount = page.locator('.walk-count');
@@ -543,7 +543,7 @@ async function main() {
   await page.waitForFunction(
     () =>
       /[?&]topic=/.test(location.hash) &&
-      /[?&]hideReserved=1/.test(location.hash) &&
+      /[?&]reserved=hidden/.test(location.hash) &&
       !/[?&]ladder=/.test(location.hash),
   );
   await page.locator('.questions-count').getByText('בלי מבחני הסימולציה').waitFor();
@@ -564,7 +564,7 @@ async function main() {
     .nth(todayCount + 1)
     .waitFor();
   assert.equal(await plan.locator('.plan-more-list').count(), 0, 'the list closes once picked');
-  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'איפוס ההתקדמות' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'איפוס', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
@@ -656,7 +656,7 @@ async function main() {
     'a topic added at the end walks on to its questions',
   );
 
-  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   step(
@@ -698,7 +698,7 @@ async function main() {
   await page.getByRole('button', { name: 'סימון השאלה' }).click();
   await page.getByRole('menuitemcheckbox', { name: 'קשה' }).click();
   await page.waitForFunction(() => !localStorage.getItem('labels_80181'));
-  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   step('plan: a question marked hard comes back the next day, in the list and in the walk');
@@ -740,7 +740,7 @@ async function main() {
     .locator('.plan-topics .plan-topic-name')
     .getByText(planned[0], { exact: true })
     .waitFor();
-  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   step(
@@ -809,7 +809,7 @@ async function main() {
     'the simulation is on the whole course unless asked',
   );
   await page.goto(`${url}#/course/discrete?tab=practice`);
-  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   step(
@@ -985,23 +985,34 @@ async function main() {
   await kept.getByRole('button', { name: 'הסתרת השאלה' }).click();
   await kept.locator('.covered').waitFor();
   assert.equal(await page.locator('.question-row .covered').count(), covered, 'covered again');
-  // Beside the questions, the same choice as in the settings: blurred, open or left out.
+  // Beside the questions, the settings' choice adjusted for this view alone: the default is
+  // marked, a change is in the address, and the settings stay as they were.
   const view = page
     .locator('.facet-panel')
     .getByRole('group', { name: 'שאלות מהמבחנים לסימולציה' });
+  await view.getByRole('button', { name: 'מטושטשות · כמו בהגדרות', pressed: true }).waitFor();
+  const savedView = await page.evaluate(() => localStorage.getItem('reserved_80181'));
   await view.getByRole('button', { name: 'גלויות' }).click();
+  await page.waitForFunction(() => /[?&]reserved=open/.test(location.hash));
   await page.locator('.question-row .covered').first().waitFor({ state: 'detached' });
   assert.equal((await tags('.question-row').count()) > 0, true, 'open, they keep their tag');
   await view.getByRole('button', { name: 'מוסתרות' }).click();
   await tags('.question-row').first().waitFor({ state: 'detached' });
+  assert.equal(
+    await page.evaluate(() => localStorage.getItem('reserved_80181')),
+    savedView,
+    'the filter never changes the settings',
+  );
   await page.reload();
   await view.getByRole('button', { name: 'מוסתרות', pressed: true }).waitFor();
-  await view.getByRole('button', { name: 'מטושטשות' }).click();
+  // Back to the default, which leaves the address.
+  await view.getByRole('button', { name: 'מטושטשות · כמו בהגדרות' }).click();
+  await page.waitForFunction(() => !/[?&]reserved=/.test(location.hash));
   await kept.locator('.covered').waitFor();
   await page.evaluate(() => localStorage.removeItem('reserved_80181'));
   await page.goto(`${url}#/course/discrete?tab=exams`);
   const settings = page.getByRole('dialog');
-  const openSettings = () => page.getByRole('button', { name: 'הגדרות' }).click();
+  const openSettings = () => page.getByRole('button', { name: 'הגדרות', exact: true }).click();
   const closeSettings = async () => {
     await settings.getByRole('button', { name: 'סגירת ההגדרות' }).click();
     await page.waitForFunction(() => !/[?&]settings=/.test(location.hash));
@@ -1084,7 +1095,7 @@ async function main() {
   await page.locator('.insight-info').waitFor({ state: 'detached' });
   step('info: a card explains how to read it, and folds the explanation away');
 
-  await page.getByRole('button', { name: 'הגדרות' }).click();
+  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'כהה' }).click();
   await page.waitForFunction(() => document.documentElement.hasAttribute('data-dark'));
   await page.keyboard.press('Escape');

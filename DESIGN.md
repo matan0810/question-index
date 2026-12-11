@@ -457,7 +457,7 @@ and 13 mix two types or more.
 
 The screen is a session (see Practice) and says nothing around it (the owner's choice): the
 topic's name and its questions in order, one at a time, as cards like any list's, each with its
-marks menu; its end has a link to all its questions (`topic=<topic>&hideReserved=1`). The steps above
+marks menu; its end has a link to all its questions (`topic=<topic>&reserved=hidden`). The steps above
 are how the questions are picked; their names are not shown. No search bar and no filters. The family's "how to solve" is
 not shown there (the owner's choice), so the student tries first. An unknown topic in the
 address shows Practice's home.
@@ -474,7 +474,7 @@ student changes it nothing is saved, so a new exam added to the site becomes res
 itself; a hand-picked list stays as picked, minus exams the course no longer has.
 
 - The study plan never uses them (see Study plan). Its link to a topic's questions leaves
-  them out (`hideReserved=1`, cleared with the other filters).
+  them out (`reserved=hidden`, the Questions filter below).
 - By default they are listed, with a "לסימולציה" tag and a lock, in the exams list, on the
   exam's paper and by each question's source, and their questions' text is covered: blurred,
   and out of reach of the keyboard, screen readers and text selection (`inert`), until the
@@ -490,9 +490,15 @@ itself; a hand-picked list stays as picked, minus exams the course no longer has
 - "מוסתרים" leaves them out of both lists; an exam's own address still
   opens it, covered. Wherever they are left out, the count above the list says so ("בלי
   מבחני הסימולציה").
-- The Questions filters end with "שאלות מהמבחנים לסימולציה": "מטושטשות", "גלויות" or
-  "מוסתרות", the same saved choice as the settings' row, so a change in one shows in the other
-  and lasts; it is not a filter in the address and "ניקוי" leaves it. It replaced "hide the
+- **The settings decide, the filter adjusts on the spot** (the owner's rule: one stored
+  choice, never two places that change it). The settings' row is the default for both tabs
+  and the only one saved. The Questions filters end with "שאלות מהמבחנים לסימולציה":
+  "מטושטשות", "גלויות" or "מוסתרות", the settings' one marked "כמו בהגדרות". A change there is
+  for this view alone: it is in the address (`reserved=covered|open|hidden`), so Back and
+  "ניקוי" undo it and a shared link shows the same; the settings never change. Choosing the
+  marked one again follows the settings. The study plan's old `hideReserved=1` reads as
+  `reserved=hidden`. Exams has no such filter (the owner's choice): the settings and the
+  paper's eye are enough there. It replaced "hide the
   latest year", and the old addresses (`hideLatest=1`, `examHideLatest=1`) are ignored. With nothing reserved the
   settings' switch and the plan's line are gone.
 - The heat map, Insights and the header's numbers count every exam; they show no question's
@@ -566,24 +572,24 @@ ours. The approach is the Pantheon's, shared across projects.
 
 Hash addresses, so GitHub Pages serves every one of them.
 
-| Address                         | Screen                                      |
-| ------------------------------- | ------------------------------------------- |
-| `#/`                            | Course picker                               |
-| `#/course/<id>`                 | A course, Overview                          |
-| `#/course/<id>?tab=<tab>`       | `practice`, `exams`, `search`, `insights`   |
-| `…&topic=&chapter=&type=&q=…`   | Questions filters, values comma-separated   |
-| `…&family=<id>`                 | Questions, one family of recurring ones     |
-| `…&examYear=&examMoed=…`        | Exams filters                               |
-| `…&hideReserved=1`              | Questions, reserved exams left out (plan)   |
-| `…&ladder=<topic>`              | Practice, a topic's ladder                  |
-| `…&at=<key>` or `…&at=end`      | Practice, a session's question, or its end  |
-| `…&walk=<key>` or `…&walk=end`  | Practice, today's walk, one question (plan) |
-| `…&ladder=<topic>&review=<key>` | Practice, the day's review question (plan)  |
-| `…&exam=<code>`                 | Exams, the open exam                        |
-| `…&tab=practice&sim=1`          | Practice, the simulation                    |
-| `…&tab=practice&hard=1`         | Practice, the questions marked hard         |
-| `…&activeLecturer=`             | The header's lecturer filter                |
-| `…&guide=1`                     | The first-visit guide, open                 |
+| Address                            | Screen                                      |
+| ---------------------------------- | ------------------------------------------- |
+| `#/`                               | Course picker                               |
+| `#/course/<id>`                    | A course, Overview                          |
+| `#/course/<id>?tab=<tab>`          | `practice`, `exams`, `search`, `insights`   |
+| `…&topic=&chapter=&type=&q=…`      | Questions filters, values comma-separated   |
+| `…&family=<id>`                    | Questions, one family of recurring ones     |
+| `…&examYear=&examMoed=…`           | Exams filters                               |
+| `…&reserved=covered\|open\|hidden` | Questions, the reserved exams for this view |
+| `…&ladder=<topic>`                 | Practice, a topic's ladder                  |
+| `…&at=<key>` or `…&at=end`         | Practice, a session's question, or its end  |
+| `…&walk=<key>` or `…&walk=end`     | Practice, today's walk, one question (plan) |
+| `…&ladder=<topic>&review=<key>`    | Practice, the day's review question (plan)  |
+| `…&exam=<code>`                    | Exams, the open exam                        |
+| `…&tab=practice&sim=1`             | Practice, the simulation                    |
+| `…&tab=practice&hard=1`            | Practice, the questions marked hard         |
+| `…&activeLecturer=`                | The header's lecturer filter                |
+| `…&guide=1`                        | The first-visit guide, open                 |
 
 ## 6. Course data
 

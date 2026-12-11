@@ -183,6 +183,7 @@ export const STRINGS = {
   reservedFacetCovered: 'מטושטשות',
   reservedFacetOpen: 'גלויות',
   reservedFacetHidden: 'מוסתרות',
+  reservedFacetSetting: 'כמו בהגדרות',
   reservedLeftOut: 'בלי מבחני הסימולציה',
   coveredTap: 'לחיצה להצגה',
   coveredShow: 'הצגת השאלה',
@@ -497,6 +498,7 @@ export const planKnownCount = (known: number, total: number) =>
 export const planTopicActions = (topic: string) => `פעולות על הנושא: ${topic}`;
 export const planRestoreTopic = (topic: string) => `${STRINGS.planRestore}: ${topic}`;
 export const walkCount = (at: number, of: number) => `שאלה ${at} מתוך ${of}`;
+export const reservedFacetDefault = (view: string) => `${view} · ${STRINGS.reservedFacetSetting}`;
 export const sessionDone = (n: number) => (n === 1 ? 'סיימתם שאלה אחת' : `סיימתם ${n} שאלות`);
 /** The marks over a session's questions, those there are: solved, hard, for later. */
 export const sessionTally = (t: { done: number; hard: number; later: number }) =>

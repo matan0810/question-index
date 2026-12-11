@@ -30,6 +30,16 @@ export interface ReservedSetting {
 /** How the lists show the reserved exams. */
 export type ReservedView = 'covered' | 'hidden' | 'open';
 
+const VIEWS: readonly ReservedView[] = ['covered', 'open', 'hidden'];
+
+/**
+ * The Questions tab's own view of the reserved exams, from its address (`reserved=<view>`, or
+ * the old `hideReserved=1` of the study plan's links), for this view alone; '' follows the
+ * settings, which stay the default.
+ */
+export const reservedViewParam = (value: string | null, hideOld: boolean): ReservedView | '' =>
+  VIEWS.find((v) => v === value) ?? (hideOld ? 'hidden' : '');
+
 /** The view a setting asks for: covered unless it says otherwise. */
 export const reservedView = (setting: ReservedSetting | null): ReservedView =>
   setting?.hide ? 'hidden' : setting?.open ? 'open' : 'covered';

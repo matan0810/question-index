@@ -17,6 +17,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
+- The settings alone keep how the exams for a simulation are shown; the filter beside the
+  questions now adjusts it for that view only (Back or "ניקוי" undo it), marks the settings'
+  choice, and no longer changes the settings.
+- The Practice tab's icon is a dumbbell.
 - The header's years and lecturer are left out of Practice, which uses every exam whatever
   they say, so they can no longer be tapped there by mistake.
 
