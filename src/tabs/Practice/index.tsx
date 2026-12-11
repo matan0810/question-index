@@ -2,7 +2,7 @@ import type { StartHereProps } from '../../components/layout/CourseHero/StartHer
 import type { QuestionLinks } from '../../components/question/QuestionTags';
 import type { StudyMarks } from '../../components/question/StudyMenu';
 import { HARD, LADDER, SIM, SIM_ON, type PracticeAddress } from '../../hooks/usePracticeAddress';
-import { QUIZ_ALL, QUIZ_HARD } from '../../utils/shortExam';
+import { SHORT_DEFAULT, type QuizFocus } from '../../utils/shortExam';
 import type { Found } from '../../utils/questionSearch';
 import { nextTopic } from '../../utils/session';
 import type { PlanCardProps } from './Plan';
@@ -40,10 +40,17 @@ export default function Practice(props: Props) {
   const openTopic = (t: string) => goToPractice({ ladder: t });
   const topics = state.syllabus.filter((t) => state.ladder(t).length > 0);
   const shared = { chapterColor, goToExam, study, back: home, ...questionLinks };
-  // A quiz opens the simulation's start with it chosen; not while one already runs.
+  // A quiz starts at once on what it was asked for, untimed, and shows; not while a simulation
+  // already runs. Its own screen adjusts it first.
   const running = simulation.state.current !== null;
-  const shortExam = (focus: string) =>
-    running ? null : () => goToPractice({ [SIM]: '1', [SIM_ON]: focus });
+  const quizNow = (focus: QuizFocus) => {
+    simulation.state.start({ kind: 'short', focus, count: SHORT_DEFAULT }, 0);
+    goToPractice({ [SIM]: '1' });
+  };
+  const quizOn = (topic: string) =>
+    running || !simulation.quizGroups.some((g) => g.topics.includes(topic))
+      ? null
+      : () => quizNow({ topics: [topic], hard: false });
 
   if (address.sim)
     return (
@@ -96,9 +103,7 @@ export default function Practice(props: Props) {
           next={next === null ? null : { key: next, name: state.topic(next).name }}
           openTopic={openTopic}
           showAll={() => showTopic(topic)}
-          shortExam={
-            simulation.quizGroups.some((g) => g.topics.includes(topic)) ? shortExam(topic) : null
-          }
+          shortExam={quizOn(topic)}
           at={address.at || (source && address.lastAt(source))}
           go={address.setAt}
           shown={(key) => source && address.remember(source, key)}
@@ -117,8 +122,19 @@ export default function Practice(props: Props) {
       simRunning={running}
       openTopic={openTopic}
       openHard={() => goToPractice({ [HARD]: '1' })}
-      shortHard={simulation.hard > 0 ? shortExam(QUIZ_HARD) : null}
-      openQuiz={simulation.quizGroups.length ? shortExam(QUIZ_ALL) : null}
+      shortHard={simulation.hard > 0 && !running ? () => quizNow({ topics: [], hard: true }) : null}
+      quiz={
+        running || !simulation.quizGroups.length
+          ? null
+          : {
+              topics: simulation.quizGroups.flatMap((g) =>
+                g.topics.map((key) => ({ key, name: simulation.topicName(key) })),
+              ),
+              initial: simulation.quizTopic,
+              start: (topic) => quizNow({ topics: [topic], hard: false }),
+              adjust: (topic) => goToPractice({ [SIM]: '1', [SIM_ON]: topic }),
+            }
+      }
       openSim={() => goToPractice({ sim: '1' })}
     />
   );

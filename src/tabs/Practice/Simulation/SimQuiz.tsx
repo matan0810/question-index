@@ -1,4 +1,4 @@
-import { STRINGS, simQuizChosen, simQuizHardOnly } from '../../../strings';
+import { STRINGS, simQuizHardOnly } from '../../../strings';
 import type { ChapterGroup } from '../../../utils/planTuning';
 import type { QuizFocus } from '../../../utils/shortExam';
 import TopicChips from '../TopicChips';
@@ -17,26 +17,15 @@ interface Props {
   setCount: (count: number) => void;
 }
 
-// A quiz: its topics (all of them unless some are picked), only the hard ones if asked, and how
-// many questions.
+// A quiz: its topics by chapter (all of them when none is picked), only the hard ones if asked,
+// and how many questions.
 export default function SimQuiz(props: Props) {
   const { groups, name, focus, setFocus, hardCount, count, max, setCount } = props;
   const chosen = focus.topics.length;
   return (
     <fieldset className="sim-field sim-quiz">
       <legend>{STRINGS.simQuizTopics}</legend>
-      <p className="sim-note">
-        {chosen ? simQuizChosen(chosen) : STRINGS.simQuizAll}
-        {chosen > 0 && (
-          <button
-            type="button"
-            className="plan-link"
-            onClick={() => setFocus({ ...focus, topics: [] })}
-          >
-            {STRINGS.simQuizClear}
-          </button>
-        )}
-      </p>
+      {chosen === 0 && <p className="sim-note">{STRINGS.simQuizAll}</p>}
       <TopicChips
         groups={groups}
         name={name}

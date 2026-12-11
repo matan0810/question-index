@@ -52,6 +52,9 @@
   flex-wrap: wrap;
   gap: 10px;
 }
+.practice-adjust {
+  margin-block-start: 10px;
+}
 .practice-pick .native-select {
   flex: 1 1 220px;
 }

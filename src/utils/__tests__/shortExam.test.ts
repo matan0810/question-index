@@ -10,6 +10,7 @@ import {
   SHORT_MAX,
   composeShort,
   parseQuizFocus,
+  quizDefaultTopic,
   shortMinutes,
   shortPool,
   type QuizFocus,
@@ -130,6 +131,15 @@ describe('composing a quiz', () => {
     const points = parts.flatMap((p) => p.questions.map((q) => q.points));
     expect(new Set(points).size).toBe(1);
     expect(simScore(parts, Object.fromEntries(simKeys(parts).map((k) => [k, 'full'])))).toBe(100);
+  });
+});
+
+describe('the topic a quiz is on by default', () => {
+  it('is the plan’s first topic of today it can give, else the most likely', () => {
+    expect(quizDefaultTopic(['a', 'b'], ['zz', 'b'], exams)).toBe('b');
+    expect(quizDefaultTopic(['b', 'c'], null, exams)).toBe('b');
+    expect(quizDefaultTopic(['c'], [], exams)).toBe('c');
+    expect(quizDefaultTopic([], null, exams)).toBe('');
   });
 });
 

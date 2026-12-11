@@ -11,11 +11,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Added
 
-- A quiz ("בוחן") beside the full exam: a few questions on any topics picked by chapter (all
-  of them unless some are), optionally only those marked hard, each worth the same, and
-  untimed unless a time is set, summed up in a line above the start. It opens from the
-  simulation's card, at the end of a topic's ladder ("בוחן על הנושא") and from the hard
-  questions' card.
+- A quiz ("בוחן") in one tap: a card on the Practice home with a topic chosen already and a
+  start, four questions, untimed. The hard questions' card and the end of a topic's ladder
+  ("בוחן על הנושא") start one at once. "עוד אפשרויות" picks several topics by chapter, only
+  the questions marked hard, how many, and a time, summed up in a line above the start.
 - Printing an exam or a running simulation: a printer button prints it alone as a clean
   paper, with the course's name, the questions, their points and the formulas, in the light
   theme.

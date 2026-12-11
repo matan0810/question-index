@@ -1,6 +1,7 @@
 import StartHere, { type StartHereProps } from '../../components/layout/CourseHero/StartHere';
 import { STRINGS, planHard } from '../../strings';
 import PlanCard, { type PlanCardProps } from './Plan';
+import QuizCard from './QuizCard';
 import TopicPick from './TopicPick';
 
 interface Props {
@@ -16,25 +17,15 @@ interface Props {
   /** A quiz of the hard ones, in real time; null when none can be given now. */
   shortHard: (() => void) | null;
   openSim: () => void;
-  /** A quiz's start; null when none can be given now. */
-  openQuiz: (() => void) | null;
+  /** A quiz in one tap; null when none can be given now, or a simulation runs. */
+  quiz: Parameters<typeof QuizCard>[0] | null;
 }
 
 // Practice with nothing open: the study plan on top (set up, or today's practice), then any
-// topic of the student's choice, the questions marked hard, and a simulation.
+// topic of the student's choice, a quiz, the questions marked hard, and a simulation.
 export default function PracticeHome(props: Props) {
-  const {
-    plan,
-    start,
-    topics,
-    hard,
-    simRunning,
-    openTopic,
-    openHard,
-    shortHard,
-    openSim,
-    openQuiz,
-  } = props;
+  const { plan, start, topics, hard, simRunning, openTopic, openHard, shortHard, openSim, quiz } =
+    props;
   const { state } = plan;
   return (
     <div className="practice practice-home">
@@ -49,6 +40,7 @@ export default function PracticeHome(props: Props) {
         <p className="plan-text">{STRINGS.practiceTopicHint}</p>
         <TopicPick topics={topics} name={(t) => state.topic(t).name} open={openTopic} />
       </section>
+      {quiz && <QuizCard {...quiz} />}
       {hard > 0 && (
         <section className="practice-card" aria-labelledby="practice-hard">
           <h2 id="practice-hard">{STRINGS.practiceHard}</h2>
@@ -68,16 +60,9 @@ export default function PracticeHome(props: Props) {
       <section className="practice-card" aria-labelledby="practice-sim">
         <h2 id="practice-sim">{STRINGS.simTitle}</h2>
         <p className="plan-text">{STRINGS.simIntro}</p>
-        <div className="session-actions">
-          <button type="button" className="pill-button" onClick={openSim}>
-            {simRunning ? STRINGS.simContinue : STRINGS.planSimStart}
-          </button>
-          {openQuiz && (
-            <button type="button" className="pill-button is-ghost" onClick={openQuiz}>
-              {STRINGS.simQuiz}
-            </button>
-          )}
-        </div>
+        <button type="button" className="pill-button" onClick={openSim}>
+          {simRunning ? STRINGS.simContinue : STRINGS.planSimStart}
+        </button>
       </section>
     </div>
   );

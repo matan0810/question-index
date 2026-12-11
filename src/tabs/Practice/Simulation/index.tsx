@@ -3,7 +3,8 @@ import type { SimulationState } from '../../../hooks/useSimulation';
 import SimCheck, { type PlanLink } from './SimCheck';
 import SimRun from './SimRun';
 import type { ChapterGroup } from '../../../utils/planTuning';
-import type { QuizFocus } from '../../../utils/shortExam';
+import { parseQuizFocus, type QuizFocus } from '../../../utils/shortExam';
+import QuizStart from './QuizStart';
 import SimStart, { type SimChoice } from './SimStart';
 
 export interface SimulationProps {
@@ -21,6 +22,8 @@ export interface SimulationProps {
   quizGroups: readonly ChapterGroup[];
   quizSupply: (focus: QuizFocus) => number;
   hard: number;
+  /** The topic a quiz is on unless another is picked. */
+  quizTopic: string;
   /** The course's name, on top of a printed simulation. */
   courseName: string;
 }
@@ -28,7 +31,7 @@ export interface SimulationProps {
 // The simulation's own address shows where it stands: before, during, or checking.
 export default function Simulation(
   props: SimulationProps & {
-    /** A quiz asked for by the address: a topic's key or the hard ones. */
+    /** A quiz asked for by the address (`parseQuizFocus`); else nothing. */
     focus: string;
     back: () => void;
   },
@@ -46,6 +49,31 @@ export default function Simulation(
     },
   };
   const sim = state.current;
+  const begin = (choice: SimChoice, minutes: number) =>
+    state.start(
+      choice.kind === 'mix'
+        ? {
+            kind: 'mix',
+            shape: choice.shape,
+            only: choice.scoped ? (props.scope?.covered ?? null) : null,
+          }
+        : choice,
+      minutes,
+    );
+  const quiz = parseQuizFocus(props.focus, new Set(props.quizGroups.flatMap((g) => g.topics)));
+  if (!sim && quiz)
+    return (
+      <QuizStart
+        shape={props.shape}
+        groups={props.quizGroups}
+        supply={props.quizSupply}
+        hard={props.hard}
+        topicName={props.topicName}
+        initial={quiz}
+        start={begin}
+        back={props.back}
+      />
+    );
   if (!sim)
     return (
       <SimStart
@@ -54,23 +82,7 @@ export default function Simulation(
         supply={props.supply}
         chapterName={props.chapterName}
         scope={props.scope?.name ?? null}
-        quizGroups={props.quizGroups}
-        quizSupply={props.quizSupply}
-        hard={props.hard}
-        topicName={props.topicName}
-        initial={props.focus}
-        start={(choice: SimChoice, minutes) =>
-          state.start(
-            choice.kind === 'mix'
-              ? {
-                  kind: 'mix',
-                  shape: choice.shape,
-                  only: choice.scoped ? (props.scope?.covered ?? null) : null,
-                }
-              : choice,
-            minutes,
-          )
-        }
+        start={begin}
         back={props.back}
       />
     );

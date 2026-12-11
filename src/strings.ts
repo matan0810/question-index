@@ -245,10 +245,11 @@ export const STRINGS = {
   simWhich: 'איזה מבחן',
   simMix: 'מבחן מלא',
   simQuiz: 'בוחן',
-  simQuizHint: 'כמה שאלות על הנושאים שתבחרו, בלי זמן אם לא תגדירו.',
+  simQuizHint: 'ארבע שאלות על נושא, בלי זמן. בסוף בודקים לבד.',
+  simQuizTopic: 'נושא הבוחן',
+  simQuizAdjust: 'עוד אפשרויות',
   simQuizTopics: 'נושאים',
-  simQuizAll: 'בלי בחירה, הבוחן מכל הנושאים, קודם הצפויים במבחן.',
-  simQuizClear: 'ניקוי',
+  simQuizAll: 'בלי נושא שנבחר, הבוחן מכל הנושאים, קודם הצפויים במבחן.',
   simTimed: 'עם זמן',
   simUntimed: 'בלי זמן',
   simQuizOnTopic: 'בוחן על הנושא',
@@ -397,7 +398,6 @@ export const simPartText = (choose: number | undefined, questions: number) =>
     ? `ענו על ${choose} מתוך ${questions}`
     : `${questions} שאלות`;
 export const simQuizHardOnly = (n: number) => `רק שאלות קשות · ${n}`;
-export const simQuizChosen = (n: number) => (n === 1 ? 'נושא אחד נבחר.' : `${n} נושאים נבחרו.`);
 /** The line above the start: how many questions, what each is worth in a quiz, how long. */
 export const simSummary = (questions: number, each: number | null, minutes: number) =>
   [

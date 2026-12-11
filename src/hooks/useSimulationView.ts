@@ -4,7 +4,7 @@ import { examTitle, sessionName } from '../strings';
 import type { SimulationProps } from '../tabs/Practice/Simulation';
 import { chapterShortName } from '../utils/chapters';
 import { examSemesterLabel } from '../utils/sessions';
-import { shortPool, type QuizFocus } from '../utils/shortExam';
+import { quizDefaultTopic, shortPool, type QuizFocus } from '../utils/shortExam';
 import { chapterSupply } from '../utils/simulation';
 import { topicsUpTo } from '../utils/studyPlan';
 import type { SimulationState } from './useSimulation';
@@ -56,12 +56,23 @@ export function useSimulationView(
     [groups, quizSupply],
   );
   const hard = useMemo(() => quizSupply({ topics: [], hard: true }), [quizSupply]);
+  const today = plan.plan?.kind === 'study' ? plan.plan.today : null;
+  const quizTopic = useMemo(
+    () =>
+      quizDefaultTopic(
+        quizGroups.flatMap((g) => g.topics),
+        today,
+        EXAMS,
+      ),
+    [quizGroups, today, EXAMS],
+  );
   return {
     state,
     courseName: course.COURSE.name,
     quizGroups,
     quizSupply,
     hard,
+    quizTopic,
     shape: course.EXAM_FORMAT.shape,
     reserved: kept,
     supply,

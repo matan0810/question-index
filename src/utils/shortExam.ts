@@ -120,3 +120,19 @@ export function shortMinutes(shape: ExamShape, count: number): number {
   const each = (shape.hours * 60) / Math.max(1, answered);
   return Math.max(5, Math.round((each * count) / 5) * 5);
 }
+
+/**
+ * The topic a quiz is on unless the student picks another: the first of today's topics in the
+ * study plan, else the topic most likely to be asked, of those a quiz can be on.
+ */
+export function quizDefaultTopic(
+  topics: readonly string[],
+  today: readonly string[] | null,
+  exams: readonly Exam[],
+): string {
+  const can = new Set(topics);
+  const planned = today?.find((t) => can.has(t));
+  if (planned) return planned;
+  const likely = topicPriority(exams, () => false).find((t) => can.has(t.topic));
+  return likely?.topic ?? topics[0] ?? '';
+}
