@@ -272,6 +272,23 @@
   font-weight: 700;
   text-align: center;
 }
+.sim-quiz .practice-pick,
+.sim-quiz .sim-count {
+  margin-block-start: 10px;
+}
+.sim-note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--subdued);
+}
+/* What the start gives, summed up: how many questions, what each is worth, how long. */
+.sim-summary {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--course) 8%, transparent);
+  font-weight: 700;
+}
 .sim-time {
   display: flex;
   flex-wrap: wrap;

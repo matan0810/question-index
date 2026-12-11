@@ -243,17 +243,21 @@ export const STRINGS = {
   simTitle: 'סימולציה של מבחן',
   simIntro: 'מבחן שלם בזמן אמת. בזמן המבחן רואים רק את השאלות והניקוד, ובסוף בודקים לבד.',
   simWhich: 'איזה מבחן',
-  simMix: 'מבחן מורכב',
+  simMix: 'מבחן מלא',
+  simQuiz: 'בוחן',
+  simQuizHint: 'כמה שאלות בזמן אמת, על נושא אחד או מהשאלות הקשות.',
+  simQuizFrom: 'מאיפה השאלות',
+  simQuizTopic: 'נושא אחד',
+  simQuizHardNote: 'מהשאלות שסימנתם קשות, קודם מהנושאים הצפויים במבחן.',
+  simQuizTopicNote: 'מהנושא, קודם שאלות שעוד לא פתרתם ושלא היו בסימולציה.',
+  simQuizOnTopic: 'בוחן על הנושא',
   simReservedHint: 'מבחן שנשמר לסימולציה, כמו שהוא.',
   simShape: 'צורת המבחן',
   simShapeReset: 'לצורה הרגילה',
   print: 'להדפסה',
-  simFocusTopic: 'נושא אחד',
-  simCount: 'כמה שאלות',
+  simCount: 'מספר שאלות',
   simCountFewer: 'פחות שאלות',
   simCountMore: 'עוד שאלה',
-  simShortTopic: 'מבחן קצר על הנושא',
-  simShortHard: 'מבחן קצר מהן',
   simTime: 'זמן',
   simHours: 'שעות',
   simMinutes: 'דקות',
@@ -390,11 +394,16 @@ export const simPartText = (choose: number | undefined, questions: number) =>
   choose !== undefined && choose < questions
     ? `ענו על ${choose} מתוך ${questions}`
     : `${questions} שאלות`;
-export const simMixShortHint = (questions: number) =>
-  `${questions} שאלות על מה שבחרתם למטה, קודם כאלה שעוד לא פתרתם.`;
-export const simFocusHard = (n: number) => `השאלות שסימנתם קשות (${n})`;
-export const simShortHint = (n: number) =>
-  n === 1 ? 'שאלה אחת' : `${n} שאלות, כל אחת שווה אותו דבר`;
+export const simQuizHard = (n: number) => `שאלות קשות · ${n}`;
+/** The line above the start: how many questions, what each is worth in a quiz, how long. */
+export const simSummary = (questions: number, each: number | null, minutes: number) =>
+  [
+    questions === 1 ? 'שאלה אחת' : `${questions} שאלות`,
+    each !== null && `${Math.round(each * 10) / 10} נק׳ כל אחת`,
+    `${clockText(minutes * 60)} שעות`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 export const simFewer = (chapter: string) => `פחות שאלות: ${chapter}`;
 export const simMoreOf = (chapter: string) => `עוד שאלה: ${chapter}`;
 export const simPartName = (n: number) => `חלק ${n}`;

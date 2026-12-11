@@ -905,20 +905,26 @@ async function main() {
   assert.equal(afterCancel[0].current, null, 'the cancelled simulation is gone');
   assert.deepEqual(afterCancel[0].used, simKeys, 'its questions are given back');
   assert.deepEqual(afterCancel[1], marks[0], 'nothing marked');
-  // A short exam of the hard ones, from their card: a few questions, each worth the same;
+  // A quiz of the hard ones, from their card: a few questions, each worth the same;
   // one solved is no longer hard.
   const hardNow = Object.keys(marks[1]).filter((k) => marks[1][k].includes('hard'));
-  await page.getByRole('button', { name: 'מבחן קצר מהן' }).click();
+  await page
+    .getByRole('region', { name: 'שאלות קשות' })
+    .getByRole('button', { name: 'בוחן', exact: true })
+    .click();
   await page.locator('.sim-start').waitFor();
-  assert.match(page.url(), /simOn=hard/, 'the short exam is in the address');
+  assert.match(page.url(), /simOn=hard/, 'the quiz is in the address');
   assert.ok(
-    await page.getByRole('radio', { name: `השאלות שסימנתם קשות (${hardNow.length})` }).isChecked(),
-    'the hard ones are chosen',
+    (await page.getByRole('radio', { name: /^בוחן/ }).isChecked()) &&
+      (await page
+        .getByRole('button', { name: `שאלות קשות · ${hardNow.length}` })
+        .getAttribute('aria-pressed')) === 'true',
+    'a quiz of the hard ones is chosen',
   );
   assert.equal(await page.getByLabel('דקות').count(), 1, 'a time to set');
-  await page.getByText('4 שאלות, כל אחת שווה אותו דבר').waitFor();
+  await page.getByText(/^4 שאלות · 25 נק׳ כל אחת · /).waitFor();
   await page.getByRole('button', { name: 'עוד שאלה', exact: true }).click();
-  await page.getByText('5 שאלות, כל אחת שווה אותו דבר').waitFor();
+  await page.getByText(/^5 שאלות · 20 נק׳ כל אחת · /).waitFor();
   assert.equal(await page.locator('.sim-part').count(), 0, 'no shape by chapters');
   await page.getByRole('button', { name: 'להתחיל' }).click();
   await page.locator('.sim-clock').waitFor();
@@ -1006,15 +1012,19 @@ async function main() {
   // A topic's end offers a short exam on it, chosen in the simulation's start.
   const ladderKey = new URLSearchParams(page.url().split('?')[1]).get('ladder');
   await page.goto(`${url}#/course/discrete?tab=practice&ladder=${ladderKey}&at=end`);
-  await page.getByRole('button', { name: 'מבחן קצר על הנושא' }).click();
+  await page.getByRole('button', { name: 'בוחן על הנושא' }).click();
   await page.locator('.sim-start').waitFor();
-  assert.ok(await page.getByRole('radio', { name: 'נושא אחד' }).isChecked(), 'one topic');
+  assert.equal(
+    await page.getByRole('button', { name: 'נושא אחד' }).getAttribute('aria-pressed'),
+    'true',
+    'a quiz on one topic',
+  );
   assert.equal(
     await page.locator('.sim-topic select').inputValue(),
     ladderKey,
     'the topic of the ladder',
   );
-  await page.getByRole('radio', { name: 'כל הקורס' }).check();
+  await page.getByRole('radio', { name: /^מבחן מלא/ }).check();
   await page.locator('.sim-part').first().waitFor();
   await page.goto(`${url}#/course/discrete?tab=practice&ladder=${ladderKey}`);
   await page.locator('.session-head').getByRole('button', { name: 'לתרגול' }).click();
@@ -1036,7 +1046,7 @@ async function main() {
     ),
   );
   step(
-    'simulation: a shape to change, a clock that runs on, bare questions, a check that marks, short exams',
+    'simulation: a shape to change, a clock that runs on, bare questions, a check that marks, quizzes',
   );
 
   // Exams kept for a simulation: the newest 2 by default, tagged in the lists, managed only in

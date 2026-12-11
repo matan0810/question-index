@@ -2,7 +2,7 @@ import type { ExamShape } from '../../../courses/types';
 import type { SimulationState } from '../../../hooks/useSimulation';
 import SimCheck, { type PlanLink } from './SimCheck';
 import SimRun from './SimRun';
-import type { ShortTopic } from './SimFocus';
+import type { QuizTopic } from './SimQuiz';
 import SimStart, { type SimChoice } from './SimStart';
 
 export interface SimulationProps {
@@ -16,8 +16,8 @@ export interface SimulationProps {
   plan: PlanLink;
   /** The study plan's exam up to a topic: its name and the topics it covers; else null. */
   scope: { name: string; covered: ReadonlySet<string> } | null;
-  /** The topics a short exam may be on, and how many hard questions it may draw. */
-  topics: readonly ShortTopic[];
+  /** The topics a quiz may be on, and how many hard questions it may draw. */
+  topics: readonly QuizTopic[];
   hard: number;
   /** The course's name, on top of a printed simulation. */
   courseName: string;
@@ -26,7 +26,7 @@ export interface SimulationProps {
 // The simulation's own address shows where it stands: before, during, or checking.
 export default function Simulation(
   props: SimulationProps & {
-    /** A short exam asked for by the address: a topic's key or the hard ones. */
+    /** A quiz asked for by the address: a topic's key or the hard ones. */
     focus: string;
     back: () => void;
   },

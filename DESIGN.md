@@ -201,12 +201,13 @@ its own, an exam opens over it, and the back button returns to the list.
   chapter with what it was worth (points, or the count of questions in an exam without points);
   once a question is marked, a dot per question (solved, hard, later) and the counts; then its parts in order, each with "answer N
   of M" and its points, and the questions that belong to no part last.
-- Printing (the owner, 2026-12-11, option א: no room to write): "להדפסה" beside the title
+- Printing (the owner, 2026-12-11, option א: no room to write): a round printer button
+  ("להדפסה" to a screen reader) beside the title
   prints the paper alone, as a clean exam: the course's name, the title, date, lecturers and
   duration, the parts and every question with its points and formulas; no tags, marks,
   chapters, progress or controls, and a solved question keeps its number. A covered reserved
   exam has no button until it is shown. A running simulation prints the same way from its own
-  "להדפסה", without its clock (`src/styles/print.css`: whatever page holds a `.print-sheet`
+  printer button, without its clock (`src/styles/print.css`: whatever page holds a `.print-sheet`
   prints it alone; without one, the page prints as the browser would). Always in the light
   theme: the dark one is set aside while printing and comes back after.
 - Previous and next: two small arrows beside the title, and two cards at the paper's end that
@@ -528,23 +529,28 @@ and shows one of three screens by what is saved.
   Overview's exam card takes its length from it. `courseData.test.ts` checks every chapter is
   the course's, every count is above 0, `choose` is no more than the part's questions and the
   parts are worth 100 or more. The shapes now follow each course's newest exam.
-- **Before:** the exam to sit, "מבחן מורכב" by default or one of the reserved exams as it was
+- **Before:** the exam to sit, "מבחן מלא" (composed) by default, a quiz, or one of the reserved exams as it was
   set; for the composed one, its shape, which the student may change for this time only (−/+
   per chapter, up to what the chapter can give; "לצורה הרגילה" restores it; a part answers no
   more than it holds, and a question keeps its worth); when the plan's exam runs up to a topic,
-  "על מה?": "כל הקורס" by default (the shape is the whole exam's), or "עד <topic>", which leaves
+  "על מה?" (a full exam only): "כל הקורס" by default (the shape is the whole exam's), or "עד <topic>", which leaves
   the topics past it out of the composing; and the time, the shape's by default.
-- **A short exam** (the owner, 2026-12-11): under "על מה?" also "נושא אחד" (a topic from a
-  menu, in syllabus order, each with a question to draw) and "השאלות שסימנתם קשות (N)" (when
-  any can be drawn). It replaces the shape with "כמה שאלות" (−/+, 4 by default, up to 10 or
-  what there is), each question worth the same, out of 100; its time is the course exam's time
-  a question for each, in fives, until the student sets it (`src/utils/shortExam.ts`). On a
-  topic, the questions whose own topic it is first, then those that touch it; of the hard
-  ones, by the most likely topic, one not asked yet first; then the newest, and the same order
-  of not solved and not in an earlier simulation. A question across chapters may be drawn, as
-  no shape asks for a chapter; a reserved exam never. A topic's ladder ends with "מבחן קצר על
-  הנושא" and the hard questions' card has "מבחן קצר מהן": each opens the start with it chosen
+- **A quiz** ("בוחן", the owner, 2026-12-11, option ב): an exam of its own beside "מבחן מלא"
+  and the reserved ones, shown when it has something to draw. "מאיפה השאלות" picks, as chips,
+  "שאלות קשות · N" (when any can be drawn; first then) or "נושא אחד" (a menu in syllabus
+  order, each topic with a question to draw), and a line under them says how its questions are
+  picked. "מספר שאלות" (−/+, 4 by default, up to 10 or what there is) takes the shape's place;
+  each question is worth the same, out of 100; its time is the course exam's time a question
+  for each, in fives, until the student sets it (`src/utils/shortExam.ts`). On a topic, the
+  questions whose own topic it is first, then those that touch it; of the hard ones, by the
+  most likely topic, one not asked yet first; then the newest, and the same order of not
+  solved and not in an earlier simulation. A question across chapters may be drawn, as no
+  shape asks for a chapter; a reserved exam never. A topic's ladder ends with "בוחן על
+  הנושא" and the hard questions' card has "בוחן": each opens the start with it chosen
   (`sim=1&simOn=<topic>|hard`), and neither shows while a simulation runs.
+- **Summed up:** above "להתחיל", for a full exam or a quiz, one line: how many questions, in a
+  quiz what each is worth, and the time ("4 שאלות · 25 נק׳ כל אחת · 1:30 שעות"). The
+  explanation lives there, not beside the controls.
 - **Composing:** for each place of the shape, a whole question in that chapter alone, from an
   exam not reserved: of the topic most likely to be asked (`topicPriority`) that this exam has
   not asked yet, the newest. First a question not solved and not in an earlier simulation,
@@ -596,25 +602,25 @@ ours. The approach is the Pantheon's, shared across projects.
 
 Hash addresses, so GitHub Pages serves every one of them.
 
-| Address                            | Screen                                       |
-| ---------------------------------- | -------------------------------------------- |
-| `#/`                               | Course picker                                |
-| `#/course/<id>`                    | A course, Overview                           |
-| `#/course/<id>?tab=<tab>`          | `practice`, `exams`, `search`, `insights`    |
-| `…&topic=&chapter=&type=&q=…`      | Questions filters, values comma-separated    |
-| `…&family=<id>`                    | Questions, one family of recurring ones      |
-| `…&examYear=&examMoed=…`           | Exams filters                                |
-| `…&reserved=covered\|open\|hidden` | Questions, the reserved exams for this view  |
-| `…&ladder=<topic>`                 | Practice, a topic's ladder                   |
-| `…&at=<key>` or `…&at=end`         | Practice, a session's question, or its end   |
-| `…&walk=<key>` or `…&walk=end`     | Practice, today's walk, one question (plan)  |
-| `…&ladder=<topic>&review=<key>`    | Practice, the day's review question (plan)   |
-| `…&exam=<code>`                    | Exams, the open exam                         |
-| `…&tab=practice&sim=1`             | Practice, the simulation                     |
-| `…&tab=practice&hard=1`            | Practice, the questions marked hard          |
-| `…&tab=practice&sim=1&simOn=<t>`   | Practice, a short exam on a topic, or `hard` |
-| `…&activeLecturer=`                | The header's lecturer filter                 |
-| `…&guide=1`                        | The first-visit guide, open                  |
+| Address                            | Screen                                      |
+| ---------------------------------- | ------------------------------------------- |
+| `#/`                               | Course picker                               |
+| `#/course/<id>`                    | A course, Overview                          |
+| `#/course/<id>?tab=<tab>`          | `practice`, `exams`, `search`, `insights`   |
+| `…&topic=&chapter=&type=&q=…`      | Questions filters, values comma-separated   |
+| `…&family=<id>`                    | Questions, one family of recurring ones     |
+| `…&examYear=&examMoed=…`           | Exams filters                               |
+| `…&reserved=covered\|open\|hidden` | Questions, the reserved exams for this view |
+| `…&ladder=<topic>`                 | Practice, a topic's ladder                  |
+| `…&at=<key>` or `…&at=end`         | Practice, a session's question, or its end  |
+| `…&walk=<key>` or `…&walk=end`     | Practice, today's walk, one question (plan) |
+| `…&ladder=<topic>&review=<key>`    | Practice, the day's review question (plan)  |
+| `…&exam=<code>`                    | Exams, the open exam                        |
+| `…&tab=practice&sim=1`             | Practice, the simulation                    |
+| `…&tab=practice&hard=1`            | Practice, the questions marked hard         |
+| `…&tab=practice&sim=1&simOn=<t>`   | Practice, a quiz on a topic, or `hard`      |
+| `…&activeLecturer=`                | The header's lecturer filter                |
+| `…&guide=1`                        | The first-visit guide, open                 |
 
 ## 6. Course data
 

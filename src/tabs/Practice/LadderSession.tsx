@@ -20,7 +20,7 @@ interface Props extends Shared {
   openTopic: (topic: string) => void;
   /** All the topic's questions, in Questions. */
   showAll: () => void;
-  /** A short exam on the topic, in real time; null when none can be given now. */
+  /** A quiz on the topic, in real time; null when none can be given now. */
   shortExam: (() => void) | null;
 }
 
@@ -51,7 +51,7 @@ export default function LadderSession(props: Props) {
               )}
               {shortExam && (
                 <button type="button" className="pill-button is-ghost" onClick={shortExam}>
-                  {STRINGS.simShortTopic}
+                  {STRINGS.simQuizOnTopic}
                 </button>
               )}
               {more && (

@@ -11,16 +11,19 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Added
 
-- A short exam in the simulation: under "על מה?", one topic or the questions marked hard, a few
-  questions each worth the same, timed like the real exam. A topic's ladder ends with "מבחן
-  קצר על הנושא", and the hard questions' card has "מבחן קצר מהן".
-- Printing an exam or a running simulation: "להדפסה" prints it alone as a clean paper, with
-  the course's name, the questions, their points and the formulas, in the light theme.
+- A quiz ("בוחן") among the simulation's exams: a few questions from those marked hard or on
+  one topic, each worth the same, timed like the real exam, with a line above the start that
+  sums it up. A topic's ladder ends with "בוחן על הנושא", and the hard questions' card has
+  "בוחן".
+- Printing an exam or a running simulation: a printer button prints it alone as a clean
+  paper, with the course's name, the questions, their points and the formulas, in the light
+  theme.
 
 ### Changed
 
 - A question solved in a simulation is no longer marked hard.
-- The simulation's way back says "לתרגול", where it goes.
+- The simulation's way back says "לתרגול", where it goes, and the composed exam is called
+  "מבחן מלא".
 
 ## [1.8.1] - 2026-12-11
 

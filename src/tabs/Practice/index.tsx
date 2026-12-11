@@ -40,7 +40,7 @@ export default function Practice(props: Props) {
   const openTopic = (t: string) => goToPractice({ ladder: t });
   const topics = state.syllabus.filter((t) => state.ladder(t).length > 0);
   const shared = { chapterColor, goToExam, study, back: home, ...questionLinks };
-  // A short exam opens the simulation's start with it chosen; not while one already runs.
+  // A quiz opens the simulation's start with it chosen; not while one already runs.
   const running = simulation.state.current !== null;
   const shortExam = (focus: string) =>
     running ? null : () => goToPractice({ [SIM]: '1', [SIM_ON]: focus });

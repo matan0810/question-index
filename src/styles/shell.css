@@ -176,6 +176,31 @@
   color: var(--dark);
 }
 
+/* Printing a paper: a small round button, like the paper's arrows beside it. */
+.print-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: none;
+  color: var(--course);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.print-button:hover {
+  border-color: color-mix(in srgb, var(--course) 40%, var(--border));
+  background: color-mix(in oklab, var(--course) 6%, transparent);
+}
+:root[data-dark] .print-button {
+  color: color-mix(in oklab, var(--course) 55%, #fff);
+}
+
 /* ---------- Course hero ---------- */
 /* The circle in the corner is part of the background, not an element, so the header need not
    clip what opens from it (the year grid). The page is right to left: its end is the left. */

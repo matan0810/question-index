@@ -13,7 +13,7 @@ interface Props {
   simRunning: boolean;
   openTopic: (topic: string) => void;
   openHard: () => void;
-  /** A short exam of the hard ones, in real time; null when none can be given now. */
+  /** A quiz of the hard ones, in real time; null when none can be given now. */
   shortHard: (() => void) | null;
   openSim: () => void;
 }
@@ -46,7 +46,7 @@ export default function PracticeHome(props: Props) {
             </button>
             {shortHard && (
               <button type="button" className="pill-button is-ghost" onClick={shortHard}>
-                {STRINGS.simShortHard}
+                {STRINGS.simQuiz}
               </button>
             )}
           </div>
