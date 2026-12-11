@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-11
+
 ### Fixed
 
 - A practice left by Back (after a filter tapped by mistake, say) or by another tab opens again
