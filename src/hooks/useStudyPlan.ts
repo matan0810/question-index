@@ -36,8 +36,9 @@ import {
 } from '../utils/studyPlan';
 import { readStored } from './storage';
 import type { TopicLink } from './useStudyGuide';
+import { SAVED } from '../utils/savedKeys';
 
-const storageKey = (courseId: string) => `plan_${courseId}`;
+const storageKey = SAVED.plan;
 
 /** A topic of the plan, ready to show, with how often it is asked. */
 export interface PlanTopic extends TopicLink {

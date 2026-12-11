@@ -124,7 +124,7 @@ async function main() {
     await guide.getByRole('button', { name: lit ? 'הבא' : 'מתחילים' }).click();
   }
   await page.locator('.guide').waitFor({ state: 'detached' });
-  assert.equal(await page.evaluate(() => localStorage.getItem('guideSeen')), '1');
+  assert.equal(await page.evaluate(() => localStorage.getItem('pastpaper:guideSeen')), '1');
   await page.reload();
   await page.getByRole('heading', { level: 1 }).waitFor();
   assert.equal(await page.locator('.guide').count(), 0, 'the guide does not come back');
@@ -137,6 +137,32 @@ async function main() {
   await page.locator('.guide').waitFor({ state: 'detached' });
   assert.doesNotMatch(page.url(), /guide=1/, 'Escape closes it and its address');
   step('guide: four steps on a first visit, never again, back from the settings');
+
+  // What releases up to 1.9 saved under bare names moves to the site's own names.
+  await page.evaluate(() => {
+    localStorage.removeItem('pastpaper:theme');
+    localStorage.setItem('theme', 'dark');
+    localStorage.setItem('progress_80181', '["old__1"]');
+  });
+  await page.reload();
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  assert.deepEqual(
+    await page.evaluate(() => [
+      document.documentElement.hasAttribute('data-dark'),
+      localStorage.getItem('pastpaper:theme'),
+      localStorage.getItem('pastpaper:progress_80181'),
+      localStorage.getItem('theme'),
+      localStorage.getItem('progress_80181'),
+    ]),
+    [true, 'dark', '["old__1"]', null, null],
+  );
+  await page.evaluate(() => {
+    localStorage.removeItem('pastpaper:theme');
+    localStorage.removeItem('pastpaper:progress_80181');
+  });
+  await page.reload();
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  step('saved data: the names of older releases move to the new ones, nothing lost');
 
   await page.getByRole('button', { name: 'שיתוף הקורס' }).click();
   await page.getByRole('status').filter({ hasText: 'הקישור הועתק' }).waitFor();
@@ -238,7 +264,7 @@ async function main() {
   step('insights: a coverage point opens its topics, a question type opens its questions');
 
   // Years chosen from 2023 on leave too few exams before 2021: the card says so and widens.
-  await page.evaluate(() => localStorage.setItem('yearFrom:80135', '2023'));
+  await page.evaluate(() => localStorage.setItem('pastpaper:yearFrom:80135', '2023'));
   await page.goto(`${url}#/course/algebra2?tab=insights`);
   await page.reload();
   await page.locator('.changes-short button').click({ timeout: 3000 });
@@ -623,8 +649,8 @@ async function main() {
   );
   const yesterday = await inDays(-1);
   await page.evaluate((day) => {
-    const saved = JSON.parse(localStorage.getItem('plan_80181') ?? '{}');
-    localStorage.setItem('plan_80181', JSON.stringify({ ...saved, day }));
+    const saved = JSON.parse(localStorage.getItem('pastpaper:plan_80181') ?? '{}');
+    localStorage.setItem('pastpaper:plan_80181', JSON.stringify({ ...saved, day }));
   }, yesterday);
   // A new hash alone keeps the page; the plan is read again only on a load.
   await page.goto(`${url}#/course/discrete?tab=practice`);
@@ -700,11 +726,11 @@ async function main() {
   await plan.locator('button.plan-topic').first().waitFor();
   assert.equal(await plan.locator('.plan-review-tag.is-hard').count(), 0, 'not on the day marked');
   await page.evaluate((day) => {
-    const saved = JSON.parse(localStorage.getItem('plan_80181') ?? '{}');
+    const saved = JSON.parse(localStorage.getItem('pastpaper:plan_80181') ?? '{}');
     const hard = Object.fromEntries(
       Object.keys(saved.hard ?? {}).map((k) => [k, { since: day, times: 0 }]),
     );
-    localStorage.setItem('plan_80181', JSON.stringify({ ...saved, day, hard }));
+    localStorage.setItem('pastpaper:plan_80181', JSON.stringify({ ...saved, day, hard }));
   }, yesterday);
   await page.reload();
   await plan.locator('.plan-review-tag.is-hard').waitFor();
@@ -723,7 +749,7 @@ async function main() {
   // Taking the mark off stops it coming back; it is also how this test leaves no mark behind.
   await page.getByRole('button', { name: 'סימון השאלה' }).click();
   await page.getByRole('menuitemcheckbox', { name: 'קשה' }).click();
-  await page.waitForFunction(() => !localStorage.getItem('labels_80181'));
+  await page.waitForFunction(() => !localStorage.getItem('pastpaper:labels_80181'));
   await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
@@ -861,9 +887,9 @@ async function main() {
     'no topic, type or mark during the exam',
   );
   const simKeys = await page.evaluate(() => {
-    const saved = JSON.parse(localStorage.getItem('sim_80181'));
+    const saved = JSON.parse(localStorage.getItem('pastpaper:sim_80181'));
     saved.current.startedAt -= 2 * 60 * 1000;
-    localStorage.setItem('sim_80181', JSON.stringify(saved));
+    localStorage.setItem('pastpaper:sim_80181', JSON.stringify(saved));
     return saved.current.parts.flatMap((p) => p.questions.map((q) => q.key));
   });
   await page.reload();
@@ -883,8 +909,8 @@ async function main() {
   await page.getByRole('button', { name: 'לסיים' }).click();
   await page.locator('.practice-home').waitFor();
   const marks = await page.evaluate(() => [
-    JSON.parse(localStorage.getItem('progress_80181') ?? '[]'),
-    JSON.parse(localStorage.getItem('labels_80181') ?? '{}'),
+    JSON.parse(localStorage.getItem('pastpaper:progress_80181') ?? '[]'),
+    JSON.parse(localStorage.getItem('pastpaper:labels_80181') ?? '{}'),
   ]);
   assert.ok(marks[0].includes(simKeys[0]), 'solved is marked done');
   assert.ok(marks[1][simKeys[1]]?.includes('hard'), 'not solved is marked hard');
@@ -899,8 +925,8 @@ async function main() {
   await page.getByRole('button', { name: 'כן, לבטל' }).click();
   await page.locator('.practice-home').waitFor();
   const afterCancel = await page.evaluate(() => [
-    JSON.parse(localStorage.getItem('sim_80181') ?? '{}'),
-    JSON.parse(localStorage.getItem('progress_80181') ?? '[]'),
+    JSON.parse(localStorage.getItem('pastpaper:sim_80181') ?? '{}'),
+    JSON.parse(localStorage.getItem('pastpaper:progress_80181') ?? '[]'),
   ]);
   assert.equal(afterCancel[0].current, null, 'the cancelled simulation is gone');
   assert.deepEqual(afterCancel[0].used, simKeys, 'its questions are given back');
@@ -921,7 +947,7 @@ async function main() {
   assert.equal(await page.locator('.sim-run button:visible').count(), 0, 'or its controls');
   await page.emulateMedia({ media: 'screen' });
   const shortKeys = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('sim_80181')).current.parts.flatMap((p) =>
+    JSON.parse(localStorage.getItem('pastpaper:sim_80181')).current.parts.flatMap((p) =>
       p.questions.map((q) => q.key),
     ),
   );
@@ -939,7 +965,7 @@ async function main() {
   await page.getByRole('button', { name: 'לסיים' }).click();
   await page.locator('.practice-home').waitFor();
   const afterShort = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('labels_80181') ?? '{}'),
+    JSON.parse(localStorage.getItem('pastpaper:labels_80181') ?? '{}'),
   );
   assert.ok(!afterShort[shortKeys[0]]?.includes('hard'), 'solved is no longer hard');
   assert.ok(afterShort[shortKeys[1]]?.includes('hard'), 'not solved stays hard');
@@ -988,8 +1014,8 @@ async function main() {
   const dayBefore = await inDays(-1);
   await page.evaluate(
     ([exam, day]) => {
-      const saved = JSON.parse(localStorage.getItem('plan_80181'));
-      localStorage.setItem('plan_80181', JSON.stringify({ ...saved, exam, day }));
+      const saved = JSON.parse(localStorage.getItem('pastpaper:plan_80181'));
+      localStorage.setItem('pastpaper:plan_80181', JSON.stringify({ ...saved, exam, day }));
     },
     [two, dayBefore],
   );
@@ -1057,9 +1083,12 @@ async function main() {
     'the simulation is no longer in Exams',
   );
   await page.evaluate(() =>
-    ['plan_80181', 'sim_80181', 'progress_80181', 'labels_80181'].forEach((k) =>
-      localStorage.removeItem(k),
-    ),
+    [
+      'pastpaper:plan_80181',
+      'pastpaper:sim_80181',
+      'pastpaper:progress_80181',
+      'pastpaper:labels_80181',
+    ].forEach((k) => localStorage.removeItem(k)),
   );
   step(
     'simulation: a shape to change, a clock that runs on, bare questions, a check that marks, quizzes',
@@ -1105,7 +1134,7 @@ async function main() {
     .locator('.facet-panel')
     .getByRole('group', { name: 'שאלות מהמבחנים לסימולציה' });
   await view.getByRole('button', { name: 'מטושטשות · כמו בהגדרות', pressed: true }).waitFor();
-  const savedView = await page.evaluate(() => localStorage.getItem('reserved_80181'));
+  const savedView = await page.evaluate(() => localStorage.getItem('pastpaper:reserved_80181'));
   await view.getByRole('button', { name: 'גלויות' }).click();
   await page.waitForFunction(() => /[?&]reserved=open/.test(location.hash));
   await page.locator('.question-row .covered').first().waitFor({ state: 'detached' });
@@ -1113,7 +1142,7 @@ async function main() {
   await view.getByRole('button', { name: 'מוסתרות' }).click();
   await tags('.question-row').first().waitFor({ state: 'detached' });
   assert.equal(
-    await page.evaluate(() => localStorage.getItem('reserved_80181')),
+    await page.evaluate(() => localStorage.getItem('pastpaper:reserved_80181')),
     savedView,
     'the filter never changes the settings',
   );
@@ -1123,7 +1152,7 @@ async function main() {
   await view.getByRole('button', { name: 'מטושטשות · כמו בהגדרות' }).click();
   await page.waitForFunction(() => !/[?&]reserved=/.test(location.hash));
   await kept.locator('.covered').waitFor();
-  await page.evaluate(() => localStorage.removeItem('reserved_80181'));
+  await page.evaluate(() => localStorage.removeItem('pastpaper:reserved_80181'));
   await page.goto(`${url}#/course/discrete?tab=exams`);
   const settings = page.getByRole('dialog');
   const openSettings = () => page.getByRole('button', { name: 'הגדרות', exact: true }).click();

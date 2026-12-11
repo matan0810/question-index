@@ -3,8 +3,10 @@
  * course, and again only when asked for from the settings (DESIGN.md, "First-visit guide").
  */
 
+import { SAVED } from './savedKeys';
+
 /** Saved on the device once the guide was closed, so it never comes back by itself. */
-export const GUIDE_KEY = 'guideSeen';
+export const GUIDE_KEY = SAVED.guideSeen;
 
 /** The address parameter that opens it (`?guide=1`), so the settings can link to it. */
 export const GUIDE_PARAM = 'guide';

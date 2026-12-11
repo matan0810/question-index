@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
+import { SAVED } from '../utils/savedKeys';
 
 // The course the student last opened, so the home page can offer to go back to it. Saved on
 // the device as a course id; read back only if the course still exists (SECURITY.md).
-export const LAST_COURSE_KEY = 'lastCourse';
+export const LAST_COURSE_KEY = SAVED.lastCourse;
 
 export const parseLastCourse = (raw: string | null, known: ReadonlySet<string>): string | null =>
   raw !== null && known.has(raw) ? raw : null;

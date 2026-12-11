@@ -15,8 +15,9 @@ import {
   type SimResult,
 } from '../utils/simulation';
 import { readStored } from './storage';
+import { SAVED } from '../utils/savedKeys';
 
-const storageKey = (courseId: string) => `sim_${courseId}`;
+const storageKey = SAVED.sim;
 /** A simulation's source when it is composed from past exams, not a reserved one. */
 export const MIX = 'mix';
 

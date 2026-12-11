@@ -31,8 +31,20 @@ import './styles/home.css';
 import './styles/print.css';
 import App from './App';
 import { ThemeProvider } from './context/ThemeContext';
+import { COURSE_REGISTRY } from './courses';
 import { registerServiceWorker } from './security/scriptUrl';
 import { courseOfPagePath } from './utils/coursePage';
+import { moveLegacyKeys } from './utils/savedKeys';
+
+// Before anything reads them: names saved by releases up to 1.9 move to their new ones.
+try {
+  moveLegacyKeys(
+    localStorage,
+    Object.values(COURSE_REGISTRY).map((c) => c.COURSE.number),
+  );
+} catch {
+  // Storage blocked: nothing saved to move.
+}
 
 // A course's shared page, answered by the service worker with the site itself: open the course.
 const shared = courseOfPagePath(location.pathname, import.meta.env.BASE_URL);

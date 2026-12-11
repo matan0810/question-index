@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { STRINGS } from '../strings';
 import { readStored } from './storage';
+import { SAVED } from '../utils/savedKeys';
 
 export type LabelKey = 'hard' | 'later';
 type Labels = Record<string, LabelKey[]>;
@@ -42,7 +43,7 @@ export function parseLabels(value: unknown): Labels | undefined {
   return labels;
 }
 
-const storageKey = (courseId: string) => `labels_${courseId}`;
+const storageKey = SAVED.labels;
 
 const loadLabels = (courseId: string): Labels =>
   readStored(localStorage.getItem(storageKey(courseId)), {}, parseLabels);

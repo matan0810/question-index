@@ -1,9 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { ThemeContext } from './theme';
+import { SAVED } from '../utils/savedKeys';
 
 /** Saved on the device under `theme`: exactly 'dark', anything else is the light theme. */
-const STORAGE_KEY = 'theme';
+const STORAGE_KEY = SAVED.theme;
 const readIsDark = () => localStorage.getItem(STORAGE_KEY) === 'dark';
 
 /**

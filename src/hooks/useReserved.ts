@@ -13,8 +13,9 @@ import {
   type ReservedView,
 } from '../utils/reserved';
 import { readStored } from './storage';
+import { SAVED } from '../utils/savedKeys';
 
-const storageKey = (courseId: string) => `reserved_${courseId}`;
+const storageKey = SAVED.reserved;
 
 export interface ReservedState {
   /** The codes kept clean, the newest first when they are the newest. */

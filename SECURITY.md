@@ -5,6 +5,13 @@ Update it whenever any of these change (CLAUDE.md, section 4).
 
 ## What the site stores on a device
 
+Every key starts with `pastpaper:` (below without it; `src/utils/savedKeys.ts`). All the
+owner's sites are served from `matan0810.github.io` and so share one storage: the prefix
+keeps one site from reading or overwriting another's values by a shared name. Releases up to
+1.9 saved under the bare names; the site moves them on start (`moveLegacyKeys`), a value
+already under the new name winning. Being one origin, another of the owner's sites could
+still read these values: nothing secret is stored here.
+
 | Key                                    | What                                                                                                                                                                                                                                                                                                                                      |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `progress_<course>`                    | Questions marked done (a list of question keys)                                                                                                                                                                                                                                                                                           |

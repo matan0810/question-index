@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react';
 import { readStored } from './storage';
+import { SAVED } from '../utils/savedKeys';
 
-const storageKey = (courseId: string) => `progress_${courseId}`;
+const storageKey = SAVED.progress;
 
 export const parseDone = (value: unknown): Set<string> | undefined =>
   Array.isArray(value)

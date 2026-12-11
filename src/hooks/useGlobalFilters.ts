@@ -4,14 +4,15 @@ import type { Params, SetParams } from './params';
 import type { Exam } from '../courses/types';
 import { examYears } from '../utils/aggregate';
 import { examMatchesLecturer, lecturersInYears } from '../utils/lecturers';
+import { SAVED } from '../utils/savedKeys';
 
 // localStorage sentinel: user explicitly chose no lower bound (distinguishes "never set" from "cleared").
 const ALL_YEARS = '0';
 export const DEFAULT_LOOKBACK = 10;
 
 const storageKeys = (courseId: string) => ({
-  from: `yearFrom:${courseId}`,
-  to: `yearTo:${courseId}`,
+  from: SAVED.yearFrom(courseId),
+  to: SAVED.yearTo(courseId),
 });
 
 // Saved as a plain year ("2016"), or the ALL_YEARS sentinel; anything else is ignored.
