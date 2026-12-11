@@ -6,6 +6,11 @@ import { describe, it, expect } from 'vitest';
 import { COURSE_LIST } from '../index';
 import { FAMILY_ID, familyMembers, questionKey } from '../../utils/families';
 import { splitMath } from '../../math/latex';
+import { questionKeysByTopic } from '../../utils/insights';
+import { courseLadders } from '../../utils/ladder';
+import { topicPriority } from '../../utils/priority';
+import { reservedCodes } from '../../utils/reserved';
+import { practiceTopics } from '../../utils/studyPlan';
 
 describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
   const { EXAMS, TOPIC_HE, QUESTION_TYPES, CHAPTERS, TRAPS } = course;
@@ -39,6 +44,16 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
       total += part.points;
     }
     expect(total).toBeGreaterThanOrEqual(100);
+  });
+
+  // Practice needs a ladder to offer: with its exams reserved as by default, at least one
+  // topic still has questions of its own to practise.
+  it('gives Practice a topic with a ladder', () => {
+    if (!EXAMS.length) return;
+    const reserved = new Set(reservedCodes(EXAMS, null));
+    const ranked = topicPriority(EXAMS, course.isExcluded).map((t) => t.topic);
+    const practice = practiceTopics(ranked, questionKeysByTopic(EXAMS), reserved);
+    expect(courseLadders(EXAMS, TRAPS, practice.keys).size).toBeGreaterThan(0);
   });
 
   it('has a unique code per exam', () => {

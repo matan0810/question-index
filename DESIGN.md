@@ -583,6 +583,7 @@ The shape is `Exam` in `src/courses/types.ts`; a new course starts with
 | Parts            | Point only at questions of their exam                                        |
 | Families         | A unique address-safe id; real questions, each once, from 3 exams or more    |
 | Text             | No notes for the data, no LaTeX outside formulas, no answer at its end       |
+| Practice         | An exam shape its chapters can fill; a topic with a ladder (exams reserved)  |
 | Source           | If set, a library file name of this course, each once                        |
 
 **Recommended.** The site works without them and hides what they would enable.
