@@ -10,7 +10,10 @@ import Insights from '../tabs/Insights';
 import Overview from '../tabs/Overview';
 import type { PlanCardProps } from '../tabs/Overview/Plan';
 import QuestionsTab from '../tabs/Questions';
-import type { SimulationProps } from '../tabs/Exams/Simulation';
+import Practice from '../tabs/Practice';
+import type { SimulationProps } from '../tabs/Practice/Simulation';
+import type { PracticeAddress } from '../hooks/usePracticeAddress';
+import { HIDE_RESERVED } from '../hooks/useSearchFilters';
 
 interface Props {
   course: CourseData;
@@ -36,7 +39,9 @@ interface Props {
   widenYears: (() => void) | null;
   /** The study plan, on top of Overview. */
   plan: PlanCardProps;
-  /** The simulation, in the exams tab. */
+  /** What Practice has open. */
+  practice: PracticeAddress;
+  /** The simulation, in Practice. */
   simulation: SimulationProps;
 }
 
@@ -53,6 +58,7 @@ export default function CourseTabs(props: Props) {
     widenYears,
     plan,
     simulation,
+    practice,
     ...state
   } = props;
   const data = {
@@ -82,7 +88,26 @@ export default function CourseTabs(props: Props) {
           goToTopic={goToTopic}
           goToType={goToType}
           study={study}
+        />
+      );
+    case 'practice':
+      return (
+        <Practice
+          address={practice}
+          plan={plan}
           simulation={simulation}
+          study={study}
+          chapterColor={(key) => course.CHAPTERS.find((c) => c.key === key)?.color ?? 'var(--dark)'}
+          goToExam={navigation.goToExam}
+          goToPractice={navigation.goToPractice}
+          // From a ladder to all the topic's questions, the reserved left out as the plan does.
+          showTopic={(topic) => navigation.goToQuestions({ topic, [HIDE_RESERVED]: '1' })}
+          goToPlan={navigation.goToPlan}
+          topicName={(t) => course.TOPIC_HE[t] ?? t}
+          typeName={(t) => course.QUESTION_TYPES[t]?.label ?? t}
+          isExcluded={course.isExcluded}
+          goToTopic={goToTopic}
+          goToType={goToType}
         />
       );
     case 'search':
@@ -95,10 +120,8 @@ export default function CourseTabs(props: Props) {
           goToTopic={goToTopic}
           goToType={goToType}
           goToExam={navigation.goToExam}
-          goToPlan={navigation.goToPlan}
           study={study}
           marked={marked}
-          plan={plan.state}
         />
       );
     case 'insights':

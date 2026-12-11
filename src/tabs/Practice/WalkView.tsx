@@ -7,7 +7,7 @@ import { WALK_END, type WalkStep } from '../../utils/planWalk';
 import type { Found } from '../../utils/questionSearch';
 import FinishButton, { type FinishMark } from './FinishButton';
 import PlanTag from '../../components/ui/PlanTag';
-import QuestionRow from './QuestionRow';
+import QuestionRow from '../Questions/QuestionRow';
 
 interface Props extends QuestionLinks {
   steps: readonly WalkStep<Found>[];

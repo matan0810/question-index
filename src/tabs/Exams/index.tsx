@@ -9,7 +9,6 @@ import { buildLecturersList } from '../../utils/lecturers';
 import type { ExamFilterState } from './ExamFilters';
 import ExamsAside from './ExamsAside';
 import OpenExam from './OpenExam';
-import Simulation, { type SimulationProps } from './Simulation';
 
 export interface ExamsProps extends ExamFilterState {
   queryFilter: string;
@@ -28,9 +27,6 @@ export interface ExamsProps extends ExamFilterState {
   goToTopic: (topic: string) => void;
   goToType: (type: string) => void;
   study: StudyMarks | null;
-  simulation: SimulationProps;
-  sim: boolean;
-  openSim: (on: boolean) => void;
 }
 
 // The exams: a list on one side and the open exam as a paper on the other. On a phone the
@@ -79,13 +75,6 @@ export default function ExamsTab(props: ExamsProps) {
   const chapterColor = (key: string) =>
     props.chapters.find((c) => c.key === key)?.color ?? 'var(--dark)';
 
-  if (props.sim)
-    return (
-      <div className="exams exams-sim">
-        <Simulation {...props.simulation} back={() => props.openSim(false)} />
-      </div>
-    );
-
   return (
     <div className="exams">
       {open && (
@@ -109,8 +98,6 @@ export default function ExamsTab(props: ExamsProps) {
           open={open}
           onOpen={(code) => openExam(code, phone)}
           phone={phone}
-          simRunning={props.simulation.state.current !== null}
-          openSim={() => props.openSim(true)}
         />
       )}
     </div>

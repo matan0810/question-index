@@ -18,9 +18,10 @@ const brand = await readJson('../../brand.json');
 
 const COURSES = ['infi2', 'algebra2', 'discrete'];
 // What every tab shows first: a card, or the note that there is nothing to show.
-const TAB_CONTENT = '.insight-card, .exams-aside, .search-bar, .empty-state';
+const TAB_CONTENT = '.insight-card, .exams-aside, .search-bar, .practice-card, .empty-state';
 const TABS = [
   ['overview', 'סקירה'],
+  ['practice', 'תרגול'],
   ['exams', 'מבחנים'],
   ['search', 'שאלות'],
   ['heatmap', 'מפת חום'],
@@ -773,8 +774,8 @@ async function main() {
   assert.ok(!(await pressed(todayCell)) && !(await pressed(weekLater)), 'the weekday is back');
   await plan.getByRole('button', { name: 'שמירה' }).click();
   await plan.locator('.plan-topics > li.has-menu').first().waitFor();
-  await page.goto(`${url}#/course/discrete?tab=exams`);
-  await page.getByRole('button', { name: 'סימולציה', exact: true }).click();
+  await page.goto(`${url}#/course/discrete?tab=practice`);
+  await page.getByRole('button', { name: 'להתחיל סימולציה' }).click();
   await page.getByRole('radio', { name: /^עד / }).waitFor();
   assert.ok(
     await page.getByRole('radio', { name: 'כל הקורס' }).isChecked(),
@@ -790,8 +791,8 @@ async function main() {
 
   // The simulation: composed to the course's shape, which the student may change; the clock
   // runs from the saved start; only the questions show; checking marks them.
-  await page.goto(`${url}#/course/discrete?tab=exams`);
-  await page.getByRole('button', { name: 'סימולציה', exact: true }).click();
+  await page.goto(`${url}#/course/discrete?tab=practice`);
+  await page.getByRole('button', { name: 'להתחיל סימולציה' }).click();
   await page.getByText(/^9 שאלות במבנה של המבחן האחרון/).waitFor();
   await page.getByRole('button', { name: /^פחות שאלות: פרק ב/ }).click();
   await page.getByText(/^8 שאלות במבנה של המבחן האחרון/).waitFor();
@@ -827,7 +828,7 @@ async function main() {
   await page.getByText('ציון משוער: 13', { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'נושאים לחזור אליהם' }).waitFor();
   await page.getByRole('button', { name: 'לסיים' }).click();
-  await page.getByRole('button', { name: 'סימולציה', exact: true }).waitFor();
+  await page.locator('.practice-home').waitFor();
   const marks = await page.evaluate(() => [
     JSON.parse(localStorage.getItem('progress_80181') ?? '[]'),
     JSON.parse(localStorage.getItem('labels_80181') ?? '{}'),
@@ -836,14 +837,14 @@ async function main() {
   assert.ok(marks[1][simKeys[1]]?.includes('hard'), 'not solved is marked hard');
   assert.ok(marks[1][simKeys[2]]?.includes('hard'), 'not checked is marked hard');
   // Cancelled: asked once, nothing marked, and its questions free for the next one.
-  await page.getByRole('button', { name: 'סימולציה', exact: true }).click();
+  await page.getByRole('button', { name: 'להתחיל סימולציה' }).click();
   await page.getByRole('button', { name: 'להתחיל' }).click();
   await page.locator('.sim-clock').waitFor();
   await page.getByRole('button', { name: 'לבטל את הסימולציה' }).click();
   await page.getByRole('button', { name: 'לא', exact: true }).click();
   await page.getByRole('button', { name: 'לבטל את הסימולציה' }).click();
   await page.getByRole('button', { name: 'כן, לבטל' }).click();
-  await page.getByRole('button', { name: 'סימולציה', exact: true }).waitFor();
+  await page.locator('.practice-home').waitFor();
   const afterCancel = await page.evaluate(() => [
     JSON.parse(localStorage.getItem('sim_80181') ?? '{}'),
     JSON.parse(localStorage.getItem('progress_80181') ?? '[]'),
@@ -868,7 +869,37 @@ async function main() {
   await page.reload();
   await page.getByRole('button', { name: 'להתחיל סימולציה' }).click();
   await page.locator('.sim-start').waitFor();
-  assert.match(page.url(), /tab=exams.*sim=1|sim=1.*tab=exams/, 'the plan opens the simulation');
+  assert.match(
+    page.url(),
+    /tab=practice.*sim=1|sim=1.*tab=practice/,
+    'the plan opens the simulation',
+  );
+  // An old address of the simulation, in Exams, opens it in Practice.
+  await page.goto(`${url}#/course/discrete?tab=exams&sim=1`);
+  await page.locator('.sim-start').waitFor();
+  assert.equal(
+    await page.getByRole('tab', { name: 'תרגול' }).getAttribute('aria-selected'),
+    'true',
+    'Practice is the tab',
+  );
+  // Practice's home: any topic of the student's choice opens its ladder, and back.
+  await page.goto(`${url}#/course/discrete?tab=practice`);
+  await page.locator('.practice-pick select').selectOption({ index: 2 });
+  const picked = await page.locator('.practice-pick select option:checked').innerText();
+  await page.getByRole('button', { name: 'לתרגל' }).click();
+  await page.locator('.ladder-head h2').getByText(picked, { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'לתרגול' }).click();
+  await page.locator('.practice-home').waitFor();
+  await page.goto(`${url}#/course/discrete?tab=exams`);
+  await page.locator('.exams-aside').waitFor();
+  assert.equal(
+    await page
+      .locator('.exams-aside')
+      .getByRole('button', { name: 'סימולציה', exact: true })
+      .count(),
+    0,
+    'the simulation is no longer in Exams',
+  );
   await page.evaluate(() =>
     ['plan_80181', 'sim_80181', 'progress_80181', 'labels_80181'].forEach((k) =>
       localStorage.removeItem(k),

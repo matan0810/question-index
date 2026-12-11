@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { CourseData } from '../courses/types';
 import { examTitle, sessionName } from '../strings';
-import type { SimulationProps } from '../tabs/Exams/Simulation';
+import type { SimulationProps } from '../tabs/Practice/Simulation';
 import { chapterShortName } from '../utils/chapters';
 import { examSemesterLabel } from '../utils/sessions';
 import { chapterSupply } from '../utils/simulation';

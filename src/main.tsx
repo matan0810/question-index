@@ -26,6 +26,7 @@ import './styles/exams.css';
 import './styles/questions.css';
 import './styles/heatmap.css';
 import './styles/overview.css';
+import './styles/practice.css';
 import './styles/home.css';
 import App from './App';
 import { ThemeProvider } from './context/ThemeContext';

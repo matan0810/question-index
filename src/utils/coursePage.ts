@@ -9,7 +9,7 @@ export function courseOfPagePath(pathname: string, base: string): string | null 
 }
 
 /** The tabs of a course, as the address names them (`tab=`); `search` is the Questions tab. */
-export const TAB_IDS = ['overview', 'exams', 'search', 'heatmap', 'insights'] as const;
+export const TAB_IDS = ['overview', 'practice', 'exams', 'search', 'heatmap', 'insights'] as const;
 export type TabId = (typeof TAB_IDS)[number];
 
 const isTab = (v: string | null): v is TabId => TAB_IDS.some((t) => t === v);

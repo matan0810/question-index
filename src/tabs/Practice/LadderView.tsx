@@ -4,7 +4,7 @@ import Icon from '../../components/ui/Icon';
 import { STRINGS } from '../../strings';
 import type { Found } from '../../utils/questionSearch';
 import FinishButton, { type FinishMark } from './FinishButton';
-import QuestionRow from './QuestionRow';
+import QuestionRow from '../Questions/QuestionRow';
 
 interface Props extends QuestionLinks {
   topic: string;

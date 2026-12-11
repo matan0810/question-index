@@ -115,6 +115,25 @@ the same count (`src/utils/overview.ts`). A question counts under every topic an
 touches, so those can add up to more than the questions; under its own chapter only, so the
 chapters add up to the whole.
 
+### Practice
+
+Where the student practises, apart from the tabs that browse (the owner's choice: the plan's
+ladders and the simulation do not belong in Questions or Exams). Its tab sits after Overview,
+and whatever it has open is in the address, so the back button leaves it and a reload keeps
+it: a topic's ladder, the day's review question, today's walk or the simulation (see Study
+plan, Topic ladder and Simulation). Anything of Practice in an address opens Practice, so the
+old addresses on Questions (`tab=search&ladder=…`, `walk=…`) and Exams (`tab=exams&sim=1`)
+still work. Another tab leaves what Practice had open behind.
+
+With nothing open, three cards:
+
+- **"היום":** while the plan studies, the same start of today's walk and today's topics (with
+  the review question and the hard ones) as the plan's card, without the ⋯ that moves a topic,
+  which stays with the plan. Without a plan, or in its last days, a line and a link to the plan.
+- **"נושא לבחירה":** any topic with questions, in syllabus order, opens its ladder, plan or not;
+  "לתרגול" above a ladder returns home.
+- **"סימולציה של מבחן":** its intro and "להתחיל סימולציה", or "להמשיך סימולציה" while one runs.
+
 ### Heatmap
 
 Topics down, years across: each cell is how many questions of that year touch the topic, the
@@ -389,7 +408,7 @@ looks around.
 ### Topic ladder
 
 What the study plan gives for a topic: up to 3 of its questions, solved in order
-(`src/utils/ladder.ts`), at the address `?tab=search&ladder=<topic>`. They come from all the
+(`src/utils/ladder.ts`), in Practice at the address `?tab=practice&ladder=<topic>`. They come from all the
 course's exams, whatever the header's filters, never from a reserved exam, and never a question
 whose text is missing. Questions mainly about the topic (its `topic`) come before those that
 touch it in a part, the newest first (by the exam's date, then the later in the course's list).
@@ -453,8 +472,8 @@ itself; a hand-picked list stays as picked, minus exams the course no longer has
 ### Simulation
 
 A whole exam in real time (`src/utils/simulation.ts`, `useSimulation`; the owner's choices).
-It opens from "סימולציה" above the exams list and from the plan's last days, at its own
-address, and shows one of three screens by what is saved.
+It opens in Practice, from its card there and from the plan's last days, at its own address,
+and shows one of three screens by what is saved.
 
 - **The exam's shape** is written once per course, in `EXAM_FORMAT.shape` of its `config.ts`:
   its length in hours and its parts, each with its questions by chapter, how many are answered
@@ -518,22 +537,22 @@ ours. The approach is the Pantheon's, shared across projects.
 
 Hash addresses, so GitHub Pages serves every one of them.
 
-| Address                         | Screen                                       |
-| ------------------------------- | -------------------------------------------- |
-| `#/`                            | Course picker                                |
-| `#/course/<id>`                 | A course, Overview                           |
-| `#/course/<id>?tab=<tab>`       | `heatmap`, `exams`, `search` or `insights`   |
-| `…&topic=&chapter=&type=&q=…`   | Questions filters, values comma-separated    |
-| `…&family=<id>`                 | Questions, one family of recurring ones      |
-| `…&examYear=&examMoed=…`        | Exams filters                                |
-| `…&hideReserved=1`              | Questions, reserved exams left out (plan)    |
-| `…&ladder=<topic>`              | Questions, a topic's ladder (plan)           |
-| `…&walk=<key>` or `…&walk=end`  | Questions, today's walk, one question (plan) |
-| `…&ladder=<topic>&review=<key>` | Questions, the day's review question (plan)  |
-| `…&exam=<code>`                 | Exams, the open exam                         |
-| `…&tab=exams&sim=1`             | Exams, the simulation                        |
-| `…&activeLecturer=`             | The header's lecturer filter                 |
-| `…&guide=1`                     | The first-visit guide, open                  |
+| Address                         | Screen                                               |
+| ------------------------------- | ---------------------------------------------------- |
+| `#/`                            | Course picker                                        |
+| `#/course/<id>`                 | A course, Overview                                   |
+| `#/course/<id>?tab=<tab>`       | `practice`, `exams`, `search`, `heatmap`, `insights` |
+| `…&topic=&chapter=&type=&q=…`   | Questions filters, values comma-separated            |
+| `…&family=<id>`                 | Questions, one family of recurring ones              |
+| `…&examYear=&examMoed=…`        | Exams filters                                        |
+| `…&hideReserved=1`              | Questions, reserved exams left out (plan)            |
+| `…&ladder=<topic>`              | Practice, a topic's ladder                           |
+| `…&walk=<key>` or `…&walk=end`  | Practice, today's walk, one question (plan)          |
+| `…&ladder=<topic>&review=<key>` | Practice, the day's review question (plan)           |
+| `…&exam=<code>`                 | Exams, the open exam                                 |
+| `…&tab=practice&sim=1`          | Practice, the simulation                             |
+| `…&activeLecturer=`             | The header's lecturer filter                         |
+| `…&guide=1`                     | The first-visit guide, open                          |
 
 ## 6. Course data
 

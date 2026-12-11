@@ -8,33 +8,17 @@ import { FACETS, byFacet, type Facet } from '../utils/questionSearch';
  * counts them; the student's own choice lives in the settings.
  */
 export const HIDE_RESERVED = 'hideReserved';
-/** A topic's ladder (`src/utils/ladder.ts`) in place of the search, opened by the study plan. */
-export const LADDER = 'ladder';
-/** With a ladder: one review question of its topic in place of the ladder (`planReview.ts`). */
-export const REVIEW = 'review';
-/** The walk through today's questions: the key of the question shown, or `end`. */
-export const WALK = 'walk';
 
 // The address keys of the Questions tab's filters, cleared together by "ניקוי הכול" and
 // when another tab opens the tab on one filter. Sort and view toggles persist. A facet holds
 // its values comma-separated: `topic=trees,graphs`.
-export const SEARCH_KEYS = [
-  ...FACETS,
-  'q',
-  'progress',
-  'family',
-  HIDE_RESERVED,
-  LADDER,
-  REVIEW,
-  WALK,
-];
+export const SEARCH_KEYS = [...FACETS, 'q', 'progress', 'family', HIDE_RESERVED];
 
 export function useSearchFilters(params: Params, setParams: SetParams) {
   const [query, setQuery] = useUrlParam(params, setParams, 'q');
   const [progress, setProgress] = useUrlParam(params, setParams, 'progress');
   // A family of recurring questions (`?family=<id>`), opened from Insights or from a question.
   const [family, setFamily] = useUrlParam(params, setParams, 'family');
-  const [walk, setWalk] = useUrlParam(params, setParams, WALK);
   const sortBy = params.get('sort') ?? '';
   const sortDir = params.get('dir') ?? '';
   // Out-of-syllabus ("לא בחומר") questions are hidden by default; the address records only
@@ -79,18 +63,6 @@ export function useSearchFilters(params: Params, setParams: SetParams) {
     [edit],
   );
 
-  // From a topic's ladder to all its questions, the reserved left out as the plan always does.
-  const showTopic = useCallback(
-    (topic: string) =>
-      edit((next) => {
-        next.delete(LADDER);
-        next.delete(REVIEW);
-        next.set('topic', topic);
-        next.set(HIDE_RESERVED, '1');
-      }),
-    [edit],
-  );
-
   const clearAll = useCallback(
     () => edit((next) => SEARCH_KEYS.forEach((k) => next.delete(k))),
     [edit],
@@ -109,11 +81,6 @@ export function useSearchFilters(params: Params, setParams: SetParams) {
     sortDir,
     setSort,
     hideReserved: params.get(HIDE_RESERVED) === '1',
-    ladder: params.get(LADDER) ?? '',
-    review: params.get(REVIEW) ?? '',
-    walk,
-    setWalk,
-    showTopic,
     hideExcluded: showExcluded !== '1',
     setHideExcluded: (hide: boolean) => setShowExcluded(hide ? '' : '1'),
     clearAll,

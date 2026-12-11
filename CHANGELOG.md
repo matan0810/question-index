@@ -9,8 +9,15 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- A Practice tab ("תרגול"), after Overview: today's practice from the plan, any topic of the
+  student's choice as a short ladder of questions, and the simulation.
+
 ### Changed
 
+- The plan's topics, today's questions and the simulation open in Practice rather than in
+  Questions and Exams; old links still open them. The simulation button left the exams list.
 - A question kept for a simulation is shown and covered again by one eye beside its ⋯ (an
   exam's, in its head), or by a tap on its blurred text; the line saying it is kept, which
   repeated its tag, is gone.

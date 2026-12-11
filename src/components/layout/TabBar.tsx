@@ -3,10 +3,12 @@ import type { TabId } from '../../utils/coursePage';
 import Icon, { type IconName } from '../ui/Icon';
 import { TABS_ID } from './ids';
 
-// The order a student works in: the picture, the exams, the questions, then the analysis.
+// The order a student works in: the picture, practice, the exams, the questions, then the
+// analysis.
 // The ids are the addresses' `tab=` values; `search` keeps its old id so shared links work.
 const TABS = [
   { id: 'overview', label: STRINGS.tabOverview, icon: 'overview' },
+  { id: 'practice', label: STRINGS.tabPractice, icon: 'target' },
   { id: 'exams', label: STRINGS.tabExams, icon: 'exams' },
   { id: 'search', label: STRINGS.tabQuestions, icon: 'questions' },
   { id: 'heatmap', label: STRINGS.tabHeatmap, icon: 'heatmap' },

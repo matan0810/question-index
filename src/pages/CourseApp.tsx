@@ -19,6 +19,7 @@ import { useLabels } from '../hooks/useLabels';
 import { PHONE_QUERY, useMediaQuery } from '../hooks/useMediaQuery';
 import { useRememberCourse } from '../hooks/useLastCourse';
 import { useProgress } from '../hooks/useProgress';
+import { usePracticeAddress } from '../hooks/usePracticeAddress';
 import { useSearchFilters } from '../hooks/useSearchFilters';
 import { useStudyGuide } from '../hooks/useStudyGuide';
 import { usePlanViews } from '../hooks/usePlanViews';
@@ -44,6 +45,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
   const global = useGlobalFilters(params, setParams, EXAMS, id);
   const examFilters = useExamFilters(params, setParams);
   const searchFilters = useSearchFilters(params, setParams);
+  const practice = usePracticeAddress(params, setParams);
   const exams = global.displayExams;
   const families = useFamilyIndex(course.TRAPS, exams, navigation.goToFamily);
   const { derivedExamFormat } = useExamFormat(EXAMS, course.EXAM_FORMAT);
@@ -135,6 +137,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
               navigation={navigation}
               examFilters={examFilters}
               searchFilters={searchFilters}
+              practice={practice}
               activeLecturer={global.activeLecturer}
               reserved={reserved.set}
               hidden={reserved.hidden}

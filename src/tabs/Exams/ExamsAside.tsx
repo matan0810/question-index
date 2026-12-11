@@ -21,11 +21,9 @@ interface Props extends ExamFilterState {
   reserved: ReadonlySet<string>;
   hidden: ReadonlySet<string> | null;
   study: StudyMarks | null;
-  simRunning: boolean;
-  openSim: () => void;
 }
 
-// The side of the exams tab: a simulation to start, the search, the filters and the list.
+// The side of the exams tab: the search, the filters and the list.
 export default function ExamsAside(props: Props) {
   const { listed, study } = props;
   const active = [
@@ -36,10 +34,6 @@ export default function ExamsAside(props: Props) {
   ].filter(Boolean).length;
   return (
     <nav className="exams-aside" aria-label={STRINGS.examsListLabel}>
-      <button type="button" className="pill-button exams-sim-open" onClick={props.openSim}>
-        <Icon name="play" size={15} />
-        {props.simRunning ? STRINGS.simContinue : STRINGS.simOpen}
-      </button>
       <label className="exams-search">
         <Icon name="search" size={16} />
         <input

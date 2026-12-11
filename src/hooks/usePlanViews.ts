@@ -3,7 +3,7 @@ import type { PlanCountdownProps } from '../components/layout/CourseHero/PlanCou
 import type { PlanCardProps } from '../tabs/Overview/Plan';
 import type { StudyPlanState } from './useStudyPlan';
 import type { useTabNavigation } from './useTabNavigation';
-import { LADDER, REVIEW, WALK } from './useSearchFilters';
+import { LADDER, REVIEW, WALK } from './usePracticeAddress';
 
 /** What the course page shows of the study plan: the header's countdown and Overview's card. */
 export function usePlanViews(
@@ -15,17 +15,17 @@ export function usePlanViews(
   /** A simulation is under way. */
   simRunning: boolean,
 ) {
-  const { goToQuestions, goToSim } = navigation;
+  const { goToQuestions, goToPractice, goToSim } = navigation;
   const openTopic = useCallback(
     // A topic's ladder, which never holds a question of an exam kept for a simulation.
-    (topic: string) => goToQuestions({ [LADDER]: topic }),
-    [goToQuestions],
+    (topic: string) => goToPractice({ [LADDER]: topic }),
+    [goToPractice],
   );
   const openReview = useCallback(
-    (topic: string, key: string) => goToQuestions({ [LADDER]: topic, [REVIEW]: key }),
-    [goToQuestions],
+    (topic: string, key: string) => goToPractice({ [LADDER]: topic, [REVIEW]: key }),
+    [goToPractice],
   );
-  const openWalk = useCallback((key: string) => goToQuestions({ [WALK]: key }), [goToQuestions]);
+  const openWalk = useCallback((key: string) => goToPractice({ [WALK]: key }), [goToPractice]);
   const openHard = useCallback(() => goToQuestions({ progress: 'hard' }), [goToQuestions]);
   const { plan, topic } = state;
 

@@ -2,9 +2,6 @@ import { useCallback } from 'react';
 import { useUrlParam } from './useUrlParam';
 import type { Params, SetParams } from './params';
 
-/** The address key of the simulation screen. */
-export const SIM = 'sim';
-
 // Keys cleared by "ניקוי" (STRINGS.examsClear); the order stays.
 const EXAM_FILTER_KEYS = ['examYear', 'examMoed', 'examSemester', 'examLecturer', 'examQuery'];
 
@@ -19,19 +16,6 @@ export function useExamFilters(params: Params, setParams: SetParams) {
   const sortBy = params.get('examSort') ?? '';
   const sortDir = params.get('examDir') ?? '';
   const examCode = params.get('exam') ?? '';
-  // The simulation has its own address, so the back button leaves it and a reload keeps it.
-  const sim = params.get(SIM) === '1';
-  const openSim = useCallback(
-    (on: boolean) =>
-      setParams((prev) => {
-        const next = new URLSearchParams(prev);
-        if (on) next.set(SIM, '1');
-        else next.delete(SIM);
-        return next;
-      }),
-    [setParams],
-  );
-
   // Opening an exam on a phone is a new page, so the back button returns to the list; on a
   // wide screen the list stays beside it and a choice only replaces the address.
   const openExam = useCallback(
@@ -77,8 +61,6 @@ export function useExamFilters(params: Params, setParams: SetParams) {
   }, [setParams]);
 
   return {
-    sim,
-    openSim,
     yearFilter,
     setYearFilter,
     moedFilter,
