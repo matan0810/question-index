@@ -2,7 +2,7 @@
 // describe *when* an exam was held.
 
 import type { Exam } from '../courses/types';
-import { STRINGS, sessionName } from '../strings';
+import { STRINGS, examTitle, sessionName } from '../strings';
 
 export const MOED_OPTIONS = ['א', 'ב', 'ג', 'מיוחד'].map((value) => ({
   value,
@@ -33,6 +33,10 @@ export const SEMESTER_HE: Record<string, string> = Object.fromEntries(
 );
 export const examSemesterLabel = (exam: Exam): string =>
   (exam.semester ? SEMESTER_HE[exam.semester] : undefined) ?? '';
+
+/** An exam's full name, as a title gives it: its year, session and semester. */
+export const examName = (exam: Exam): string =>
+  examTitle(exam.year, sessionName(exam.moed), examSemesterLabel(exam));
 
 // Compact label for axes/columns, with winter marked.
 export const examShortLabel = (exam: Exam): string => {

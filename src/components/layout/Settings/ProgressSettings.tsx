@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
   STRINGS,
   planExamOn,
@@ -27,6 +27,7 @@ type Erase = 'done' | 'marks';
 export default function ProgressSettings({ progress }: { progress: SettingsProgress }) {
   const { course, done, hard, later } = progress;
   const [asking, setAsking] = useState<Erase | null>(null);
+  const stopAsking = useCallback(() => setAsking(null), []);
   const ask = {
     done: {
       title: STRINGS.resetDoneTitle,
@@ -81,7 +82,7 @@ export default function ProgressSettings({ progress }: { progress: SettingsProgr
             setAsking(null);
             current.run();
           }}
-          onCancel={() => setAsking(null)}
+          onCancel={stopAsking}
         />
       )}
     </section>

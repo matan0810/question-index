@@ -6,9 +6,9 @@ import StudyMenu, { type StudyMarks } from '../../components/question/StudyMenu'
 import Icon from '../../components/ui/Icon';
 import ReservedTag from '../../components/ui/ReservedTag';
 import type { Found } from '../../utils/questionSearch';
-import { STRINGS, examTitle, pointsText, questionNumber, sessionName } from '../../strings';
+import { STRINGS, pointsText, questionNumber } from '../../strings';
 import { questionDisplayNumber } from '../../utils/questions';
-import { examSemesterLabel } from '../../utils/sessions';
+import { examName } from '../../utils/sessions';
 
 interface Props extends QuestionLinks {
   found: Found;
@@ -30,10 +30,7 @@ export default function QuestionRow(props: Props) {
   const [shown, setShown] = useState(false);
   const covered = reserved && covering && !shown;
   const number = questionDisplayNumber(q);
-  const source = [
-    examTitle(exam.year, sessionName(exam.moed), examSemesterLabel(exam)),
-    questionNumber(number),
-  ].join(' · ');
+  const source = [examName(exam), questionNumber(number)].join(' · ');
   return (
     <li
       className={`question-row${done ? ' is-done' : ''}`}

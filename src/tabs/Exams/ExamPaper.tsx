@@ -1,19 +1,11 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, useContext } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import CoverToggle from '../../components/question/CoverToggle';
 import Icon from '../../components/ui/Icon';
 import PrintButton from '../../components/ui/PrintButton';
 import { CoveringContext } from '../../context/covering';
 import ReservedTag from '../../components/ui/ReservedTag';
 import type { Exam } from '../../courses/types';
-import {
-  STRINGS,
-  chapterShare,
-  examTitle,
-  hoursText,
-  practisedText,
-  sectionText,
-  sessionName,
-} from '../../strings';
+import { STRINGS, chapterShare, hoursText, sectionText } from '../../strings';
 import {
   chapterWeights,
   examProgress,
@@ -21,8 +13,9 @@ import {
   weighsByPoints,
   type ExamNeighbours,
 } from '../../utils/examPaper';
-import { examSemesterLabel } from '../../utils/sessions';
+import { examName } from '../../utils/sessions';
 import PaperPager from './PaperPager';
+import PaperProgress from './PaperProgress';
 import PaperQuestion, { type PaperContext } from './PaperQuestion';
 
 interface Props extends PaperContext {
@@ -45,8 +38,8 @@ export default function ExamPaper(props: Props) {
   const ref = useRef<HTMLElement>(null);
   // The last reserved exam whose questions were shown. Not saved: a reload covers it again.
   const [shown, setShown] = useState<string | null>(null);
-  const covered = useContext(CoveringContext) && reserved && shown !== exam.code;
   const coverable = useContext(CoveringContext) && reserved;
+  const covered = coverable && shown !== exam.code;
   // A newly opened exam starts at its top, when the page had been scrolled past it.
   useEffect(() => {
     const top = ref.current?.getBoundingClientRect().top ?? 0;
@@ -73,7 +66,7 @@ export default function ExamPaper(props: Props) {
         <div>
           <p className="print-only paper-course">{courseName}</p>
           <h2 id={`paper-${exam.code}`}>
-            {examTitle(exam.year, sessionName(exam.moed), examSemesterLabel(exam))}
+            {examName(exam)}
             {exam.verified && (
               <span
                 className="paper-verified"
@@ -110,24 +103,7 @@ export default function ExamPaper(props: Props) {
         </ul>
       )}
       {progress && progress.done + progress.hard + progress.later > 0 && (
-        <div className="paper-progress">
-          <span className="paper-dots" aria-hidden="true">
-            {progress.marks.map((mark, i) => (
-              <i key={i} className={mark ? `is-${mark}` : undefined} />
-            ))}
-          </span>
-          <b>{practisedText(progress.done, progress.total)}</b>
-          {progress.hard > 0 && (
-            <span className="paper-count is-hard">
-              {progress.hard} {STRINGS.studyHard}
-            </span>
-          )}
-          {progress.later > 0 && (
-            <span className="paper-count is-later">
-              {progress.later} {STRINGS.studyLater}
-            </span>
-          )}
-        </div>
+        <PaperProgress progress={progress} />
       )}
       {sections.map((section, i) => (
         <section key={section.name ?? `rest-${i}`} className="paper-section">
