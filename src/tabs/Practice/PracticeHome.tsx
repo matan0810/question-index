@@ -13,13 +13,15 @@ interface Props {
   simRunning: boolean;
   openTopic: (topic: string) => void;
   openHard: () => void;
+  /** A short exam of the hard ones, in real time; null when none can be given now. */
+  shortHard: (() => void) | null;
   openSim: () => void;
 }
 
 // Practice with nothing open: the study plan on top (set up, or today's practice), then any
 // topic of the student's choice, the questions marked hard, and a simulation.
 export default function PracticeHome(props: Props) {
-  const { plan, start, topics, hard, simRunning, openTopic, openHard, openSim } = props;
+  const { plan, start, topics, hard, simRunning, openTopic, openHard, shortHard, openSim } = props;
   const { state } = plan;
   return (
     <div className="practice practice-home">
@@ -38,9 +40,16 @@ export default function PracticeHome(props: Props) {
         <section className="practice-card" aria-labelledby="practice-hard">
           <h2 id="practice-hard">{STRINGS.practiceHard}</h2>
           <p className="plan-text">{planHard(hard)}</p>
-          <button type="button" className="pill-button" onClick={openHard}>
-            {STRINGS.practiceGo}
-          </button>
+          <div className="session-actions">
+            <button type="button" className="pill-button" onClick={openHard}>
+              {STRINGS.practiceGo}
+            </button>
+            {shortHard && (
+              <button type="button" className="pill-button is-ghost" onClick={shortHard}>
+                {STRINGS.simShortHard}
+              </button>
+            )}
+          </div>
         </section>
       )}
       <section className="practice-card" aria-labelledby="practice-sim">

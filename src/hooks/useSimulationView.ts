@@ -4,6 +4,7 @@ import { examTitle, sessionName } from '../strings';
 import type { SimulationProps } from '../tabs/Practice/Simulation';
 import { chapterShortName } from '../utils/chapters';
 import { examSemesterLabel } from '../utils/sessions';
+import { HARD_FOCUS, shortPool } from '../utils/shortExam';
 import { chapterSupply } from '../utils/simulation';
 import { topicsUpTo } from '../utils/studyPlan';
 import type { SimulationState } from './useSimulation';
@@ -16,6 +17,7 @@ export function useSimulationView(
   reserved: ReadonlySet<string>,
   plan: StudyPlanState,
   goToTopic: (topic: string) => void,
+  hardKeys: readonly string[],
 ): SimulationProps {
   const { EXAMS, CHAPTERS, TOPIC_HE } = course;
   const supply = useMemo(() => chapterSupply(EXAMS, reserved), [EXAMS, reserved]);
@@ -36,8 +38,23 @@ export function useSimulationView(
         : null,
     [upTo, syllabus, TOPIC_HE],
   );
+  // A short exam may be on any topic of the syllabus with a question to draw, or the hard ones.
+  const topics = useMemo(
+    () =>
+      syllabus.flatMap((key) => {
+        const n = shortPool(EXAMS, reserved, key, new Set()).length;
+        return n ? [{ key, name: TOPIC_HE[key] ?? key, supply: n }] : [];
+      }),
+    [EXAMS, reserved, syllabus, TOPIC_HE],
+  );
+  const hard = useMemo(
+    () => shortPool(EXAMS, reserved, HARD_FOCUS, new Set(hardKeys)).length,
+    [EXAMS, reserved, hardKeys],
+  );
   return {
     state,
+    topics,
+    hard,
     shape: course.EXAM_FORMAT.shape,
     reserved: kept,
     supply,

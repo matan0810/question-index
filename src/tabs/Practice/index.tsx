@@ -1,7 +1,8 @@
 import type { StartHereProps } from '../../components/layout/CourseHero/StartHere';
 import type { QuestionLinks } from '../../components/question/QuestionTags';
 import type { StudyMarks } from '../../components/question/StudyMenu';
-import { HARD, LADDER, type PracticeAddress } from '../../hooks/usePracticeAddress';
+import { HARD, LADDER, SIM, SIM_ON, type PracticeAddress } from '../../hooks/usePracticeAddress';
+import { HARD_FOCUS } from '../../utils/shortExam';
 import type { Found } from '../../utils/questionSearch';
 import { nextTopic } from '../../utils/session';
 import type { PlanCardProps } from './Plan';
@@ -39,11 +40,15 @@ export default function Practice(props: Props) {
   const openTopic = (t: string) => goToPractice({ ladder: t });
   const topics = state.syllabus.filter((t) => state.ladder(t).length > 0);
   const shared = { chapterColor, goToExam, study, back: home, ...questionLinks };
+  // A short exam opens the simulation's start with it chosen; not while one already runs.
+  const running = simulation.state.current !== null;
+  const shortExam = (focus: string) =>
+    running ? null : () => goToPractice({ [SIM]: '1', [SIM_ON]: focus });
 
   if (address.sim)
     return (
       <div className="practice practice-sim">
-        <Simulation {...simulation} back={home} />
+        <Simulation {...simulation} focus={address.simOn} back={home} />
       </div>
     );
 
@@ -91,6 +96,7 @@ export default function Practice(props: Props) {
           next={next === null ? null : { key: next, name: state.topic(next).name }}
           openTopic={openTopic}
           showAll={() => showTopic(topic)}
+          shortExam={simulation.topics.some((t) => t.key === topic) ? shortExam(topic) : null}
           at={address.at || (source && address.lastAt(source))}
           go={address.setAt}
           shown={(key) => source && address.remember(source, key)}
@@ -106,9 +112,10 @@ export default function Practice(props: Props) {
       start={start}
       topics={topics}
       hard={hard.length}
-      simRunning={simulation.state.current !== null}
+      simRunning={running}
       openTopic={openTopic}
-      openHard={() => goToPractice({ hard: '1' })}
+      openHard={() => goToPractice({ [HARD]: '1' })}
+      shortHard={simulation.hard > 0 ? shortExam(HARD_FOCUS) : null}
       openSim={() => goToPractice({ sim: '1' })}
     />
   );

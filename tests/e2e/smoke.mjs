@@ -879,6 +879,47 @@ async function main() {
   assert.equal(afterCancel[0].current, null, 'the cancelled simulation is gone');
   assert.deepEqual(afterCancel[0].used, simKeys, 'its questions are given back');
   assert.deepEqual(afterCancel[1], marks[0], 'nothing marked');
+  // A short exam of the hard ones, from their card: a few questions, each worth the same;
+  // one solved is no longer hard.
+  const hardNow = Object.keys(marks[1]).filter((k) => marks[1][k].includes('hard'));
+  await page.getByRole('button', { name: 'מבחן קצר מהן' }).click();
+  await page.locator('.sim-start').waitFor();
+  assert.match(page.url(), /simOn=hard/, 'the short exam is in the address');
+  assert.ok(
+    await page.getByRole('radio', { name: `השאלות שסימנתם קשות (${hardNow.length})` }).isChecked(),
+    'the hard ones are chosen',
+  );
+  assert.equal(await page.getByLabel('דקות').count(), 1, 'a time to set');
+  await page.getByText('4 שאלות, כל אחת שווה אותו דבר').waitFor();
+  await page.getByRole('button', { name: 'עוד שאלה', exact: true }).click();
+  await page.getByText('5 שאלות, כל אחת שווה אותו דבר').waitFor();
+  assert.equal(await page.locator('.sim-part').count(), 0, 'no shape by chapters');
+  await page.getByRole('button', { name: 'להתחיל' }).click();
+  await page.locator('.sim-clock').waitFor();
+  assert.equal(await page.locator('.sim-run .paper-question').count(), 5, 'five questions');
+  const shortKeys = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('sim_80181')).current.parts.flatMap((p) =>
+      p.questions.map((q) => q.key),
+    ),
+  );
+  assert.ok(
+    shortKeys.every((k) => hardNow.includes(k)),
+    'only questions marked hard',
+  );
+  await page.getByRole('button', { name: 'סיימתי' }).click();
+  await page
+    .locator('.sim-result [role=group]')
+    .first()
+    .getByRole('button', { name: 'פתרתי' })
+    .click();
+  await page.getByText('ציון משוער: 20', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'לסיים' }).click();
+  await page.locator('.practice-home').waitFor();
+  const afterShort = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('labels_80181') ?? '{}'),
+  );
+  assert.ok(!afterShort[shortKeys[0]]?.includes('hard'), 'solved is no longer hard');
+  assert.ok(afterShort[shortKeys[1]]?.includes('hard'), 'not solved stays hard');
   // From the plan, in its last days.
   await page.goto(`${url}#/course/discrete?tab=practice`);
   await plan.getByLabel('תאריך המבחן').fill(await inDays(5));
@@ -931,6 +972,20 @@ async function main() {
   await page.locator('.practice-pick select').selectOption({ label: picked });
   await page.locator('.practice-pick').getByRole('button', { name: 'לתרגל' }).click();
   await page.locator('.walk-count').getByText('שאלה 2 מתוך').waitFor();
+  // A topic's end offers a short exam on it, chosen in the simulation's start.
+  const ladderKey = new URLSearchParams(page.url().split('?')[1]).get('ladder');
+  await page.goto(`${url}#/course/discrete?tab=practice&ladder=${ladderKey}&at=end`);
+  await page.getByRole('button', { name: 'מבחן קצר על הנושא' }).click();
+  await page.locator('.sim-start').waitFor();
+  assert.ok(await page.getByRole('radio', { name: 'נושא אחד' }).isChecked(), 'one topic');
+  assert.equal(
+    await page.locator('.sim-topic select').inputValue(),
+    ladderKey,
+    'the topic of the ladder',
+  );
+  await page.getByRole('radio', { name: 'כל הקורס' }).check();
+  await page.locator('.sim-part').first().waitFor();
+  await page.goto(`${url}#/course/discrete?tab=practice&ladder=${ladderKey}`);
   await page.locator('.session-head').getByRole('button', { name: 'לתרגול' }).click();
   await page.locator('.practice-home').waitFor();
   await page.locator('.year-filter').waitFor({ state: 'detached' });
@@ -949,7 +1004,9 @@ async function main() {
       localStorage.removeItem(k),
     ),
   );
-  step('simulation: a shape to change, a clock that runs on, bare questions, a check that marks');
+  step(
+    'simulation: a shape to change, a clock that runs on, bare questions, a check that marks, short exams',
+  );
 
   // Exams kept for a simulation: the newest 2 by default, tagged in the lists, managed only in
   // the settings: how many, and whether to leave them out of the lists.

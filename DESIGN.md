@@ -526,6 +526,17 @@ and shows one of three screens by what is saved.
   more than it holds, and a question keeps its worth); when the plan's exam runs up to a topic,
   "על מה?": "כל הקורס" by default (the shape is the whole exam's), or "עד <topic>", which leaves
   the topics past it out of the composing; and the time, the shape's by default.
+- **A short exam** (the owner, 2026-12-11): under "על מה?" also "נושא אחד" (a topic from a
+  menu, in syllabus order, each with a question to draw) and "השאלות שסימנתם קשות (N)" (when
+  any can be drawn). It replaces the shape with "כמה שאלות" (−/+, 4 by default, up to 10 or
+  what there is), each question worth the same, out of 100; its time is the course exam's time
+  a question for each, in fives, until the student sets it (`src/utils/shortExam.ts`). On a
+  topic, the questions whose own topic it is first, then those that touch it; of the hard
+  ones, by the most likely topic, one not asked yet first; then the newest, and the same order
+  of not solved and not in an earlier simulation. A question across chapters may be drawn, as
+  no shape asks for a chapter; a reserved exam never. A topic's ladder ends with "מבחן קצר על
+  הנושא" and the hard questions' card has "מבחן קצר מהן": each opens the start with it chosen
+  (`sim=1&simOn=<topic>|hard`), and neither shows while a simulation runs.
 - **Composing:** for each place of the shape, a whole question in that chapter alone, from an
   exam not reserved: of the topic most likely to be asked (`topicPriority`) that this exam has
   not asked yet, the newest. First a question not solved and not in an earlier simulation,
@@ -542,7 +553,8 @@ and shows one of three screens by what is saved.
   part, out of 100, or out of what a smaller shape can give, and the time it took. Under them,
   the topics of the questions not fully solved, each opening its questions, with "להוסיף
   להיום" while the plan is studying. "לסיים" marks the questions solved done and the rest hard,
-  so the plan brings them back (Study plan, "Hard comes back"), and returns to the exams.
+  so the plan brings them back (Study plan, "Hard comes back"); a question solved is no longer
+  hard. It returns to Practice.
   "חזרה למבחן" goes back to the exam, the clock running on from the same start.
 - **Cancelling:** "לבטל את הסימולציה", during the exam or the check, asks once in place
   ("לבטל בלי לסמן אף שאלה?") and then throws the simulation away: nothing is marked, and a
@@ -576,24 +588,25 @@ ours. The approach is the Pantheon's, shared across projects.
 
 Hash addresses, so GitHub Pages serves every one of them.
 
-| Address                            | Screen                                      |
-| ---------------------------------- | ------------------------------------------- |
-| `#/`                               | Course picker                               |
-| `#/course/<id>`                    | A course, Overview                          |
-| `#/course/<id>?tab=<tab>`          | `practice`, `exams`, `search`, `insights`   |
-| `…&topic=&chapter=&type=&q=…`      | Questions filters, values comma-separated   |
-| `…&family=<id>`                    | Questions, one family of recurring ones     |
-| `…&examYear=&examMoed=…`           | Exams filters                               |
-| `…&reserved=covered\|open\|hidden` | Questions, the reserved exams for this view |
-| `…&ladder=<topic>`                 | Practice, a topic's ladder                  |
-| `…&at=<key>` or `…&at=end`         | Practice, a session's question, or its end  |
-| `…&walk=<key>` or `…&walk=end`     | Practice, today's walk, one question (plan) |
-| `…&ladder=<topic>&review=<key>`    | Practice, the day's review question (plan)  |
-| `…&exam=<code>`                    | Exams, the open exam                        |
-| `…&tab=practice&sim=1`             | Practice, the simulation                    |
-| `…&tab=practice&hard=1`            | Practice, the questions marked hard         |
-| `…&activeLecturer=`                | The header's lecturer filter                |
-| `…&guide=1`                        | The first-visit guide, open                 |
+| Address                            | Screen                                       |
+| ---------------------------------- | -------------------------------------------- |
+| `#/`                               | Course picker                                |
+| `#/course/<id>`                    | A course, Overview                           |
+| `#/course/<id>?tab=<tab>`          | `practice`, `exams`, `search`, `insights`    |
+| `…&topic=&chapter=&type=&q=…`      | Questions filters, values comma-separated    |
+| `…&family=<id>`                    | Questions, one family of recurring ones      |
+| `…&examYear=&examMoed=…`           | Exams filters                                |
+| `…&reserved=covered\|open\|hidden` | Questions, the reserved exams for this view  |
+| `…&ladder=<topic>`                 | Practice, a topic's ladder                   |
+| `…&at=<key>` or `…&at=end`         | Practice, a session's question, or its end   |
+| `…&walk=<key>` or `…&walk=end`     | Practice, today's walk, one question (plan)  |
+| `…&ladder=<topic>&review=<key>`    | Practice, the day's review question (plan)   |
+| `…&exam=<code>`                    | Exams, the open exam                         |
+| `…&tab=practice&sim=1`             | Practice, the simulation                     |
+| `…&tab=practice&hard=1`            | Practice, the questions marked hard          |
+| `…&tab=practice&sim=1&simOn=<t>`   | Practice, a short exam on a topic, or `hard` |
+| `…&activeLecturer=`                | The header's lecturer filter                 |
+| `…&guide=1`                        | The first-visit guide, open                  |
 
 ## 6. Course data
 

@@ -247,11 +247,16 @@ export const STRINGS = {
   simReservedHint: 'מבחן שנשמר לסימולציה, כמו שהוא.',
   simShape: 'צורת המבחן',
   simShapeReset: 'לצורה הרגילה',
+  simFocusTopic: 'נושא אחד',
+  simCount: 'כמה שאלות',
+  simCountFewer: 'פחות שאלות',
+  simCountMore: 'עוד שאלה',
+  simShortTopic: 'מבחן קצר על הנושא',
+  simShortHard: 'מבחן קצר מהן',
   simTime: 'זמן',
   simHours: 'שעות',
   simMinutes: 'דקות',
   simStart: 'להתחיל',
-  simBack: 'למבחנים',
   simClock: 'הזמן שעבר מתוך הזמן שהוגדר',
   simTimeUp: 'הזמן נגמר.',
   simToCheck: 'לבדיקה',
@@ -271,7 +276,7 @@ export const STRINGS = {
   simCancelAsk: 'לבטל בלי לסמן אף שאלה?',
   simCancelYes: 'כן, לבטל',
   simCancelNo: 'לא',
-  simCloseHint: 'שאלות שפתרתם יסומנו "פתרתי", והשאר יסומנו "קשה" ויחזרו בתוכנית.',
+  simCloseHint: 'שאלות שפתרתם יסומנו "פתרתי" ויצאו מהקשות, והשאר יסומנו "קשה" ויחזרו בתוכנית.',
   examsSearch: 'חיפוש במבחנים',
   examsFilters: 'סינון',
   examsAllYears: 'כל השנים',
@@ -384,6 +389,11 @@ export const simPartText = (choose: number | undefined, questions: number) =>
   choose !== undefined && choose < questions
     ? `ענו על ${choose} מתוך ${questions}`
     : `${questions} שאלות`;
+export const simMixShortHint = (questions: number) =>
+  `${questions} שאלות על מה שבחרתם למטה, קודם כאלה שעוד לא פתרתם.`;
+export const simFocusHard = (n: number) => `השאלות שסימנתם קשות (${n})`;
+export const simShortHint = (n: number) =>
+  n === 1 ? 'שאלה אחת' : `${n} שאלות, כל אחת שווה אותו דבר`;
 export const simFewer = (chapter: string) => `פחות שאלות: ${chapter}`;
 export const simMoreOf = (chapter: string) => `עוד שאלה: ${chapter}`;
 export const simPartName = (n: number) => `חלק ${n}`;

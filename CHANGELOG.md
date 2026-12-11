@@ -9,6 +9,17 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- A short exam in the simulation: under "על מה?", one topic or the questions marked hard, a few
+  questions each worth the same, timed like the real exam. A topic's ladder ends with "מבחן
+  קצר על הנושא", and the hard questions' card has "מבחן קצר מהן".
+
+### Changed
+
+- A question solved in a simulation is no longer marked hard.
+- The simulation's way back says "לתרגול", where it goes.
+
 ## [1.8.1] - 2026-12-11
 
 ### Fixed

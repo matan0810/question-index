@@ -1,9 +1,19 @@
 import { useState } from 'react';
 import type { ExamShape } from '../../../courses/types';
-import { STRINGS, planScopeUpTo, simMixHint } from '../../../strings';
+import { STRINGS, simMixHint, simMixShortHint } from '../../../strings';
+import { HARD_FOCUS, SHORT_DEFAULT, SHORT_MAX, shortMinutes } from '../../../utils/shortExam';
 import { MAX_SIM_MINUTES, withCounts } from '../../../utils/simulation';
 import { MIX } from '../../../hooks/useSimulation';
+import SimCount from './SimCount';
+import SimFocus, { type FocusKind, type ShortTopic } from './SimFocus';
 import SimShape from './SimShape';
+import SimTime from './SimTime';
+
+/** What the student asked for, before the course's sets are applied. */
+export type SimChoice =
+  | { kind: 'exam'; code: string }
+  | { kind: 'mix'; shape: ExamShape; scoped: boolean }
+  | { kind: 'short'; focus: string; count: number };
 
 interface Props {
   shape: ExamShape;
@@ -14,30 +24,51 @@ interface Props {
   chapterName: (chapter: string) => string;
   /** The topic the study plan's exam runs up to, by name; null for the whole course. */
   scope: string | null;
-  start: (source: string, shape: ExamShape, minutes: number, scoped: boolean) => void;
+  /** The topics a short exam may be on, and how many hard questions it may draw. */
+  topics: readonly ShortTopic[];
+  hard: number;
+  /** A short exam asked for by the address: a topic's key or the hard ones; else nothing. */
+  initial: string;
+  start: (choice: SimChoice, minutes: number) => void;
   back: () => void;
 }
 
-// Before the clock starts: which exam, its shape, and how long it runs.
+// Before the clock starts: which exam, what it is on, its shape or size, and how long it runs.
 export default function SimStart(props: Props) {
-  const { shape, reserved, supply, chapterName, scope, start, back } = props;
-  const initial = () => shape.parts.map((p) => p.chapters.map((c) => c.questions));
-  // The whole course by default, as the exam's shape is; the plan's part when asked.
-  const [scoped, setScoped] = useState(false);
+  const { shape, reserved, supply, chapterName, scope, topics, hard, initial, start, back } = props;
+  const asked = topics.find((t) => t.key === initial);
   const [source, setSource] = useState(MIX);
-  const [counts, setCounts] = useState(initial);
-  const [hours, setHours] = useState(Math.floor(shape.hours));
-  const [minutes, setMinutes] = useState(Math.round((shape.hours % 1) * 60));
+  const [kind, setKind] = useState<FocusKind>(
+    initial === HARD_FOCUS && hard > 0 ? 'hard' : asked ? 'topic' : 'all',
+  );
+  const [topic, setTopic] = useState(asked?.key ?? topics[0]?.key ?? '');
+  const [counts, setCounts] = useState(() =>
+    shape.parts.map((p) => p.chapters.map((c) => c.questions)),
+  );
+  const short = source === MIX && (kind === 'topic' || kind === 'hard');
+  const pool = kind === 'hard' ? hard : (topics.find((t) => t.key === topic)?.supply ?? 0);
+  const most = Math.min(SHORT_MAX, pool);
+  const [wanted, setWanted] = useState(SHORT_DEFAULT);
+  const count = Math.max(Math.min(wanted, most), Math.min(1, most));
+  const defaultLength = (isShort: boolean, n: number) =>
+    isShort ? shortMinutes(shape, n) : Math.round(shape.hours * 60);
+  const [length, setLength] = useState(() => defaultLength(short, count));
+  // The time follows the exam asked for until the student sets it.
+  const follow = (isShort: boolean, n: number) => setLength(defaultLength(isShort, n));
   const mine = withCounts(shape, counts);
   const total = mine.parts.reduce((n, p) => n + p.chapters.reduce((m, c) => m + c.questions, 0), 0);
-  const length = Math.min(MAX_SIM_MINUTES, hours * 60 + minutes);
-  const time = (value: string, max: number) =>
-    Math.max(0, Math.min(max, Math.floor(Number(value)) || 0));
+  const minutes = Math.min(MAX_SIM_MINUTES, length);
+  const choice: SimChoice =
+    source !== MIX
+      ? { kind: 'exam', code: source }
+      : short
+        ? { kind: 'short', focus: kind === 'hard' ? HARD_FOCUS : topic, count }
+        : { kind: 'mix', shape: mine, scoped: kind === 'upTo' };
 
   return (
     <section className="sim sim-start" aria-labelledby="sim-title">
       <button type="button" className="text-button" onClick={back}>
-        {STRINGS.simBack}
+        {STRINGS.practiceBack}
       </button>
       <h2 id="sim-title">{STRINGS.simTitle}</h2>
       <p className="sim-intro">{STRINGS.simIntro}</p>
@@ -49,73 +80,68 @@ export default function SimStart(props: Props) {
               type="radio"
               name="sim-source"
               checked={source === o.code}
-              onChange={() => setSource(o.code)}
+              onChange={() => {
+                setSource(o.code);
+                follow(o.code === MIX && (kind === 'topic' || kind === 'hard'), count);
+              }}
             />
             <span>
               <b>{o.title}</b>
-              <small>{o.code === MIX ? simMixHint(total) : STRINGS.simReservedHint}</small>
+              <small>
+                {o.code !== MIX
+                  ? STRINGS.simReservedHint
+                  : short
+                    ? simMixShortHint(count)
+                    : simMixHint(total)}
+              </small>
             </span>
           </label>
         ))}
       </fieldset>
-      {source === MIX && scope && (
-        <fieldset className="sim-field">
-          <legend>{STRINGS.simScope}</legend>
-          {[false, true].map((on) => (
-            <label key={String(on)} className="plan-goal">
-              <input
-                type="radio"
-                name="sim-scope"
-                checked={scoped === on}
-                onChange={() => setScoped(on)}
-              />
-              <span>
-                <b>{on ? planScopeUpTo(scope) : STRINGS.planScopeAll}</b>
-                {on && <small>{STRINGS.simScopeHint}</small>}
-              </span>
-            </label>
-          ))}
-        </fieldset>
-      )}
       {source === MIX && (
-        <SimShape
-          shape={shape}
-          counts={counts}
-          setCounts={setCounts}
-          supply={supply}
-          chapterName={chapterName}
+        <SimFocus
+          kind={kind}
+          setKind={(k) => {
+            setKind(k);
+            follow(k === 'topic' || k === 'hard', count);
+          }}
+          topic={topic}
+          setTopic={setTopic}
+          scope={scope}
+          topics={topics}
+          hard={hard}
         />
       )}
-      <fieldset className="sim-field sim-time">
-        <legend>{STRINGS.simTime}</legend>
-        <label>
-          <input
-            type="number"
-            inputMode="numeric"
-            min={0}
-            max={10}
-            value={hours}
-            onChange={(e) => setHours(time(e.target.value, 10))}
+      {short ? (
+        <SimCount
+          count={count}
+          max={most}
+          setCount={(n) => {
+            setWanted(n);
+            follow(true, n);
+          }}
+        />
+      ) : (
+        source === MIX && (
+          <SimShape
+            shape={shape}
+            counts={counts}
+            setCounts={setCounts}
+            supply={supply}
+            chapterName={chapterName}
           />
-          {STRINGS.simHours}
-        </label>
-        <label>
-          <input
-            type="number"
-            inputMode="numeric"
-            min={0}
-            max={59}
-            value={minutes}
-            onChange={(e) => setMinutes(time(e.target.value, 59))}
-          />
-          {STRINGS.simMinutes}
-        </label>
-      </fieldset>
+        )
+      )}
+      <SimTime
+        hours={Math.floor(length / 60)}
+        minutes={length % 60}
+        set={(h, m) => setLength(h * 60 + m)}
+      />
       <button
         type="button"
         className="pill-button"
-        disabled={length < 1 || (source === MIX && total < 1)}
-        onClick={() => start(source, mine, length, scope !== null && scoped)}
+        disabled={minutes < 1 || (short ? count < 1 : source === MIX && total < 1)}
+        onClick={() => start(choice, minutes)}
       >
         {STRINGS.simStart}
       </button>

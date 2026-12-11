@@ -20,12 +20,15 @@ interface Props extends Shared {
   openTopic: (topic: string) => void;
   /** All the topic's questions, in Questions. */
   showAll: () => void;
+  /** A short exam on the topic, in real time; null when none can be given now. */
+  shortExam: (() => void) | null;
 }
 
 // A topic's ladder, or the day's review question, as a session; its end marks the topic
 // finished, gives one more question, or goes on to the next topic.
 export default function LadderSession(props: Props) {
-  const { topic, questions, review, more, finished, next, openTopic, showAll, ...session } = props;
+  const { topic, questions, review, more, finished, next, openTopic, showAll, ...rest } = props;
+  const { shortExam, ...session } = rest;
   const addOne = () => {
     const key = more?.();
     if (key) session.go(key);
@@ -44,6 +47,11 @@ export default function LadderSession(props: Props) {
               {next && (
                 <button type="button" className="pill-button" onClick={() => openTopic(next.key)}>
                   {sessionNextTopic(next.name)}
+                </button>
+              )}
+              {shortExam && (
+                <button type="button" className="pill-button is-ghost" onClick={shortExam}>
+                  {STRINGS.simShortTopic}
                 </button>
               )}
               {more && (

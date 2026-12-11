@@ -81,12 +81,14 @@ export function useLabels(courseId: string) {
 
   const resetLabels = useCallback(() => save({}), [save]);
   const markHard = useCallback(
-    (keys: readonly string[]) => {
-      const missing = keys.filter((k) => !(labels[k] ?? []).includes('hard'));
-      if (!missing.length) return;
-      const next = { ...labels };
-      for (const k of missing) next[k] = [...(next[k] ?? []), 'hard'];
-      save(next);
+    (keys: readonly string[], solved: readonly string[] = []) => {
+      const add = keys.filter((k) => !(labels[k] ?? []).includes('hard'));
+      const drop = new Set(solved.filter((k) => (labels[k] ?? []).includes('hard')));
+      if (!add.length && !drop.size) return;
+      const next: Labels = { ...labels };
+      for (const k of add) next[k] = [...(next[k] ?? []), 'hard'];
+      for (const k of drop) next[k] = (next[k] ?? []).filter((l) => l !== 'hard');
+      save(Object.fromEntries(Object.entries(next).filter(([, l]) => l.length > 0)));
     },
     [labels, save],
   );
@@ -100,7 +102,7 @@ export function useLabels(courseId: string) {
     getLabels,
     toggleLabel,
     resetLabels,
-    /** Marks these questions hard, as a simulation checked them. */
+    /** Marks these questions hard and takes it off those solved, as a simulation checked them. */
     markHard,
     /** The questions marked hard, which the study plan brings back. */
     hardKeys,

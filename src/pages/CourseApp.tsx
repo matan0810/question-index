@@ -71,8 +71,15 @@ export default function CourseApp({ course }: { course: CourseData }) {
   const reserved = useReserved(id, EXAMS);
   const plan = useStudyPlan(course, reserved.set, labels.hardKeys);
   const marks = useMemo(() => ({ markDone, markHard }), [markDone, markHard]);
-  const sim = useSimulation(course, reserved.set, isDone, marks);
-  const simulation = useSimulationView(course, sim, reserved.set, plan, navigation.goToTopic);
+  const sim = useSimulation(course, reserved.set, isDone, marks, labels.hardKeys);
+  const simulation = useSimulationView(
+    course,
+    sim,
+    reserved.set,
+    plan,
+    navigation.goToTopic,
+    labels.hardKeys,
+  );
   const { planned, countdown, card } = usePlanViews(
     plan,
     navigation,

@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { CourseData, ExamShape } from '../courses/types';
 import { questionKey } from '../utils/keys';
+import { composeShort, shortPool } from '../utils/shortExam';
 import type { Found } from '../utils/questionSearch';
 import {
   NO_SIM,
@@ -19,6 +20,14 @@ const storageKey = (courseId: string) => `sim_${courseId}`;
 /** A simulation's source when it is composed from past exams, not a reserved one. */
 export const MIX = 'mix';
 
+/** What a simulation is asked for: a reserved exam as it was set, a composed one, or a short one. */
+export type SimRequest =
+  | { kind: 'exam'; code: string }
+  /** `only`: the part of the course asked for, by its topics; null for all of it. */
+  | { kind: 'mix'; shape: ExamShape; only: ReadonlySet<string> | null }
+  /** `focus`: a topic's key, or the questions marked hard (`HARD_FOCUS`). */
+  | { kind: 'short'; focus: string; count: number };
+
 /**
  * The course's simulation: one at a time, saved with its start, so the clock runs on while
  * the page is closed, as in a real exam. Checking it marks the questions in the course's
@@ -28,7 +37,11 @@ export function useSimulation(
   course: CourseData,
   reserved: ReadonlySet<string>,
   isDone: (key: string) => boolean,
-  marks: { markDone: (keys: string[]) => void; markHard: (keys: string[]) => void },
+  marks: {
+    markDone: (keys: string[]) => void;
+    markHard: (keys: string[], solved: string[]) => void;
+  },
+  hardKeys: readonly string[],
 ) {
   const { EXAMS, isExcluded } = course;
   const id = course.COURSE.number;
@@ -74,19 +87,34 @@ export function useSimulation(
   }, [saved, index]);
 
   const start = useCallback(
-    (source: string, shape: ExamShape, minutes: number, only: ReadonlySet<string> | null) => {
-      const exam = EXAMS.find((e) => e.code === source && reserved.has(e.code));
+    (request: SimRequest, minutes: number) => {
+      const exam =
+        request.kind === 'exam'
+          ? EXAMS.find((e) => e.code === request.code && reserved.has(e.code))
+          : undefined;
+      const used = new Set(saved.used);
       const parts = exam
         ? examSim(exam)
-        : composeExam(
-            shape,
-            EXAMS,
-            reserved,
-            // A part of the course asked for: the topics past it are left out like excluded ones.
-            (t) => isExcluded(t) || (only !== null && !only.has(t)),
-            isDone,
-            new Set(saved.used),
-          );
+        : request.kind === 'short'
+          ? composeShort(
+              shortPool(EXAMS, reserved, request.focus, new Set(hardKeys)),
+              request.focus,
+              request.count,
+              EXAMS,
+              isDone,
+              used,
+            )
+          : request.kind === 'mix'
+            ? composeExam(
+                request.shape,
+                EXAMS,
+                reserved,
+                // A part of the course asked for: the topics past it are left out like excluded ones.
+                (t) => isExcluded(t) || (request.only !== null && !request.only.has(t)),
+                isDone,
+                used,
+              )
+            : [];
       const keys = simKeys(parts);
       if (!keys.length) return;
       store({
@@ -102,7 +130,7 @@ export function useSimulation(
         used: exam ? saved.used : withUsed(saved.used, keys),
       });
     },
-    [EXAMS, reserved, isExcluded, isDone, saved.used, store],
+    [EXAMS, reserved, isExcluded, isDone, saved.used, store, hardKeys],
   );
 
   const update = useCallback(
@@ -120,12 +148,17 @@ export function useSimulation(
       update((s) => ({ ...s, results: { ...s.results, [key]: result } })),
     [update],
   );
-  // Solved is marked done; half or not solved, hard, so the study plan brings it back.
+  // Solved is marked done and no longer hard; half or not solved, hard, so the study plan
+  // brings it back.
   const close = useCallback(() => {
     if (current) {
       const keys = simKeys(current.parts);
-      marks.markDone(keys.filter((k) => current.results[k] === 'full'));
-      marks.markHard(keys.filter((k) => current.results[k] !== 'full'));
+      const solved = keys.filter((k) => current.results[k] === 'full');
+      marks.markDone(solved);
+      marks.markHard(
+        keys.filter((k) => current.results[k] !== 'full'),
+        solved,
+      );
     }
     store({ ...saved, current: null });
   }, [current, marks, saved, store]);

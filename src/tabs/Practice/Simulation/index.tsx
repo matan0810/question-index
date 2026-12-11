@@ -2,7 +2,8 @@ import type { ExamShape } from '../../../courses/types';
 import type { SimulationState } from '../../../hooks/useSimulation';
 import SimCheck, { type PlanLink } from './SimCheck';
 import SimRun from './SimRun';
-import SimStart from './SimStart';
+import type { ShortTopic } from './SimFocus';
+import SimStart, { type SimChoice } from './SimStart';
 
 export interface SimulationProps {
   state: SimulationState;
@@ -15,10 +16,19 @@ export interface SimulationProps {
   plan: PlanLink;
   /** The study plan's exam up to a topic: its name and the topics it covers; else null. */
   scope: { name: string; covered: ReadonlySet<string> } | null;
+  /** The topics a short exam may be on, and how many hard questions it may draw. */
+  topics: readonly ShortTopic[];
+  hard: number;
 }
 
 // The simulation's own address shows where it stands: before, during, or checking.
-export default function Simulation(props: SimulationProps & { back: () => void }) {
+export default function Simulation(
+  props: SimulationProps & {
+    /** A short exam asked for by the address: a topic's key or the hard ones. */
+    focus: string;
+    back: () => void;
+  },
+) {
   // Closing the check marks the questions and goes back to the exams; cancelling goes back too.
   const state = {
     ...props.state,
@@ -40,8 +50,20 @@ export default function Simulation(props: SimulationProps & { back: () => void }
         supply={props.supply}
         chapterName={props.chapterName}
         scope={props.scope?.name ?? null}
-        start={(source, shape, minutes, scoped) =>
-          state.start(source, shape, minutes, scoped ? (props.scope?.covered ?? null) : null)
+        topics={props.topics}
+        hard={props.hard}
+        initial={props.focus}
+        start={(choice: SimChoice, minutes) =>
+          state.start(
+            choice.kind === 'mix'
+              ? {
+                  kind: 'mix',
+                  shape: choice.shape,
+                  only: choice.scoped ? (props.scope?.covered ?? null) : null,
+                }
+              : choice,
+            minutes,
+          )
         }
         back={props.back}
       />
