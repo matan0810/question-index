@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useMemo, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useSearchParams } from 'react-router';
+import { API_ORIGIN } from '../api/server';
 import CourseHero from '../components/layout/CourseHero';
 import Footer from '../components/layout/Footer';
 import Guide from '../components/layout/Guide';
 import ScrollProgress from '../components/layout/ScrollProgress';
 import TabBar from '../components/layout/TabBar';
 import TopBar from '../components/layout/TopBar';
+import ReportDialog from '../components/question/ReportDialog';
 import { CoveringContext } from '../context/covering';
 import { FamiliesContext } from '../context/families';
 import { courseColor } from '../courses';
@@ -59,8 +61,16 @@ export default function CourseApp({ course }: { course: CourseData }) {
 
   const { isDone, toggleDone, markDone } = progress;
   const { hasLabel, toggleLabel, markHard } = labels;
+  // The question being reported, if any; reporting exists only with a server (SERVER.md).
+  const [reporting, setReporting] = useState<string | null>(null);
   const study = useMemo(
-    () => ({ isDone, toggleDone, hasLabel, toggleLabel }),
+    () => ({
+      isDone,
+      toggleDone,
+      hasLabel,
+      toggleLabel,
+      report: API_ORIGIN ? setReporting : undefined,
+    }),
     [isDone, toggleDone, hasLabel, toggleLabel],
   );
   // What only means something once the student has marked a question: their progress, the
@@ -169,6 +179,14 @@ export default function CourseApp({ course }: { course: CourseData }) {
           />
           <Footer />
           {guideState.open && <Guide onClose={guideState.close} />}
+          {reporting && (
+            <ReportDialog
+              course={course.id}
+              exams={EXAMS}
+              questionKey={reporting}
+              onClose={() => setReporting(null)}
+            />
+          )}
         </div>
       </CoveringContext.Provider>
     </FamiliesContext.Provider>

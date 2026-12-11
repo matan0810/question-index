@@ -9,6 +9,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- Reporting a mistake in a question, from its ⋯ menu: what is wrong and a few words, sent to
+  the site's new server and collected for the owner once a day. It appears once the server is
+  set up.
+
 ## [1.9.1] - 2026-12-11
 
 ### Security

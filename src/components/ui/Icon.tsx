@@ -114,6 +114,7 @@ const ICONS = {
     { path: 'M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8' },
   ],
   more: [{ path: 'M5.5 12h.01M12 12h.01M18.5 12h.01' }],
+  flag: [{ path: 'M5 21V4h11l-1.5 4L16 12H5' }],
   settings: [
     { circle: [12, 12, 3] },
     {

@@ -241,6 +241,14 @@
 .study-menu-item:focus-visible {
   background: var(--well);
 }
+.study-menu-separator {
+  block-size: 1px;
+  margin: 4px 8px;
+  background: var(--border);
+}
+.study-menu-item.is-report {
+  white-space: nowrap;
+}
 .study-menu-mark {
   display: grid;
   place-items: center;
@@ -264,4 +272,33 @@
   border-color: var(--later);
   background: var(--later);
   color: var(--card-bg);
+}
+
+/* The report of a mistake (ReportDialog) */
+.report-subject {
+  margin-block: 2px 14px;
+  color: var(--subdued);
+}
+.report-kinds {
+  margin-block-end: 12px;
+}
+.report-text {
+  inline-size: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.report-note {
+  margin-block: 8px 0;
+  color: var(--subdued);
+  font-size: 0.85em;
+}
+.report-dialog .pill-button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }

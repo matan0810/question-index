@@ -32,7 +32,11 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # The Worker's address (SERVER.md), once the owner has set the variable; without it the
+      # site calls no server and offers no reports.
       - run: npm run build
+        env:
+          VITE_API_URL: ${{ vars.API_URL }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

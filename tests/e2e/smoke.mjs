@@ -10,7 +10,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { chromium, devices } from 'playwright';
-import { preview } from 'vite';
+import { build, preview } from 'vite';
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url)));
 const { version, homepage } = await readJson('../../package.json');
@@ -55,7 +55,13 @@ async function main() {
     );
     const page = await context.newPage();
     page.on('pageerror', (error) => problems.push(`${tag}: ${error.message}`));
-    page.on('console', (m) => m.type() === 'error' && problems.push(`${tag}: console ${m.text()}`));
+    // The reports step meets the hourly limit on purpose; the browser logs that 429 itself.
+    const expected = (text) => tag === 'reports' && /status of 429/.test(text);
+    page.on(
+      'console',
+      (m) =>
+        m.type() === 'error' && !expected(m.text()) && problems.push(`${tag}: console ${m.text()}`),
+    );
     return { context, page };
   };
   const noOverflow = async (page, where) => {
@@ -1379,6 +1385,93 @@ async function main() {
     'phone: the home page and every tab fit the width, the tabs are on the first screen, where to start opens Practice, the filter sheet narrows the questions, an exam opens over the list',
   );
   await context.close();
+
+  // ---------- Reports of mistakes ----------
+  // The site offers them only when built with the Worker's address (SERVER.md). The build
+  // above has none: no report in the menu. A second build has one, and the test answers its
+  // calls itself, so nothing leaves the machine.
+  const { context: plain, page: noServer } = await open(
+    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    'no server',
+  );
+  await noServer.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  const openMenu = async (page, base) => {
+    await page.goto(`${base}#/course/discrete?tab=exams`);
+    await page.locator('.exam-item').nth(2).click();
+    await page.locator('.study-menu-button:visible').first().click();
+    await page.getByRole('menu').waitFor();
+  };
+  await openMenu(noServer, url);
+  assert.equal(
+    await noServer.getByRole('menuitem', { name: 'דיווח על טעות' }).count(),
+    0,
+    'no server, no report',
+  );
+  await plain.close();
+
+  const API = 'http://localhost:8787';
+  process.env.VITE_API_URL = API;
+  await build({ logLevel: 'silent', build: { outDir: 'dist-e2e', emptyOutDir: true } });
+  delete process.env.VITE_API_URL;
+  const withServer = await preview({
+    preview: { port: 0 },
+    build: { outDir: 'dist-e2e' },
+    logLevel: 'silent',
+  });
+  const served = withServer.resolvedUrls.local[0];
+  const { context: rep, page: rp } = await open(
+    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    'reports',
+  );
+  await rp.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  const sent = [];
+  await rep.route(`${API}/**`, (route) => {
+    const request = route.request();
+    const headers = {
+      'Access-Control-Allow-Origin': new URL(served).origin,
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+    };
+    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+    sent.push(JSON.parse(request.postData() ?? 'null'));
+    // The first report is taken; the second meets the hourly limit.
+    return route.fulfill({ status: sent.length === 1 ? 201 : 429, headers, body: '{}' });
+  });
+  assert.match(
+    await rp
+      .goto(served)
+      .then(() => rp.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content')),
+    /connect-src 'self' http:\/\/localhost:8787;/,
+    'the policy names the Worker and nothing else',
+  );
+  await openMenu(rp, served);
+  await rp.getByRole('menuitem', { name: 'דיווח על טעות' }).click();
+  const dialog = rp.getByRole('dialog', { name: 'דיווח על טעות' });
+  await dialog.waitFor();
+  const sendButton = dialog.getByRole('button', { name: 'שליחה' });
+  assert.ok(await sendButton.isDisabled(), 'nothing to send before a kind is chosen');
+  await dialog.getByRole('button', { name: 'אחר' }).click();
+  assert.ok(await sendButton.isDisabled(), '"other" needs words');
+  await dialog.getByRole('textbox').fill('בדיקה');
+  await sendButton.click();
+  await rp.getByRole('heading', { name: 'תודה! הדיווח נשלח' }).waitFor();
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].course, 'discrete');
+  assert.equal(sent[0].kind, 'other');
+  assert.equal(sent[0].text, 'בדיקה');
+  assert.match(sent[0].question, /__/);
+  await rp.getByRole('button', { name: 'סגירה' }).click();
+  await dialog.waitFor({ state: 'detached' });
+  await rp.locator('.study-menu-button:visible').first().click();
+  await rp.getByRole('menuitem', { name: 'דיווח על טעות' }).click();
+  await dialog.getByRole('button', { name: 'הקלדה או העתקה' }).click();
+  await dialog.getByRole('button', { name: 'שליחה' }).click();
+  await dialog.getByText('נסו שוב בעוד שעה').waitFor();
+  await rp.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'detached' });
+  step('reports: only with a server; a kind, words for "other", thanks, and the hourly limit');
+  await rep.close();
+  await new Promise((resolve) => withServer.httpServer.close(resolve));
 
   await browser.close();
   await new Promise((resolve) => server.httpServer.close(resolve));

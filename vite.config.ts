@@ -10,6 +10,7 @@ import {
   readBrand,
   readCourseCards,
 } from './scripts/brandFacts.ts';
+import { serverOrigin } from './shared/origin.ts';
 import { cardCounts, courseTitle } from './src/strings.ts';
 
 const { name, version } = JSON.parse(
@@ -30,7 +31,13 @@ const { name, version } = JSON.parse(
  * Only in the build: the dev server injects inline scripts of its own.
  * A new outside host needs a reason here and a line in SECURITY.md.
  */
-export const CONTENT_SECURITY_POLICY = [
+export const contentSecurityPolicy = (server?: string): string =>
+  POLICY.map((rule) =>
+    // The Worker, when the build has one (SERVER.md, SECURITY.md): the only outside host.
+    rule === "connect-src 'self'" && server ? `connect-src 'self' ${server}` : rule,
+  ).join('; ');
+
+const POLICY = [
   "default-src 'none'",
   "script-src 'self'",
   "style-src 'self'",
@@ -45,7 +52,7 @@ export const CONTENT_SECURITY_POLICY = [
   "object-src 'none'",
   "require-trusted-types-for 'script'",
   'trusted-types katex sw',
-].join('; ');
+];
 
 function securityMeta(): Plugin {
   return {
@@ -54,7 +61,10 @@ function securityMeta(): Plugin {
     transformIndexHtml: () => [
       {
         tag: 'meta',
-        attrs: { 'http-equiv': 'Content-Security-Policy', content: CONTENT_SECURITY_POLICY },
+        attrs: {
+          'http-equiv': 'Content-Security-Policy',
+          content: contentSecurityPolicy(serverOrigin(process.env.VITE_API_URL)),
+        },
         injectTo: 'head-prepend',
       },
       {

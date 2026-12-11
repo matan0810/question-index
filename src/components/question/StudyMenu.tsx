@@ -9,6 +9,8 @@ export interface StudyMarks {
   toggleDone: (key: string) => void;
   hasLabel: (key: string, label: LabelKey) => boolean;
   toggleLabel: (key: string, label: LabelKey) => void;
+  /** Opens the report of a mistake; absent when the site has no server (SERVER.md). */
+  report?: (key: string) => void;
 }
 
 interface Props extends StudyMarks {
@@ -23,6 +25,7 @@ export default function StudyMenu({
   toggleDone,
   hasLabel,
   toggleLabel,
+  report,
 }: Props) {
   const { open, setOpen, root, button } = usePopover<HTMLSpanElement>();
   // The menu opens toward the middle of the screen, wherever the row puts its button.
@@ -104,6 +107,25 @@ export default function StudyMenu({
               {item.label}
             </button>
           ))}
+          {report && (
+            <>
+              <span className="study-menu-separator" role="separator" />
+              <button
+                type="button"
+                role="menuitem"
+                className="study-menu-item is-report"
+                onClick={() => {
+                  setOpen(false);
+                  report(questionKey);
+                }}
+              >
+                <span className="study-menu-mark" aria-hidden="true">
+                  <Icon name="flag" size={15} />
+                </span>
+                {STRINGS.report}
+              </button>
+            </>
+          )}
         </span>
       )}
     </span>

@@ -1,4 +1,5 @@
 import { daysBetween, weekday } from './utils/studyPlan';
+import type { ReportKind } from '../shared/report';
 
 /**
  * Every text the interface shows, in one place.
@@ -307,6 +308,17 @@ export const STRINGS = {
   studyHard: 'קשה',
   studyLater: 'להמשך',
   studyMarks: 'סימון השאלה',
+  report: 'דיווח על טעות',
+  reportText: 'מה לא נכון?',
+  reportTextOptional: 'מה לא נכון? (לא חובה)',
+  reportNote: 'נשלח בלי שם. נבדוק מול המבחן המקורי.',
+  reportSend: 'שליחה',
+  reportSending: 'שולחים…',
+  reportThanks: 'תודה! הדיווח נשלח',
+  reportThanksBody: 'נבדוק ונתקן אם צריך.',
+  reportClose: 'סגירה',
+  reportLimited: 'נשלחו הרבה דיווחים בזמן קצר. נסו שוב בעוד שעה.',
+  reportFailed: 'הדיווח לא נשלח. בדקו את החיבור ונסו שוב.',
   guideSkip: 'דלגו',
   guideNext: 'הבא',
   guideDone: 'מתחילים',
@@ -381,6 +393,14 @@ export const changesShort = (from: number, min: number, narrowed: boolean) =>
   `כדי להשוות את השנים האחרונות לקודמות צריך לפחות ${min} מבחנים מ־${from} והלאה ולפחות ${min} לפני ${from}` +
   (narrowed ? '. בשנים שבחרת אין מספיק.' : '. עדיין אין מספיק מבחנים.');
 export const changesVersus = (earlier: number, of: number) => `לעומת ${earlier} מתוך ${of}`;
+/** What can be wrong in a question, as the report dialog offers it (`shared/report.ts`). */
+export const REPORT_KIND_NAMES = {
+  topic: 'הנושא או הסיווג',
+  typo: 'הקלדה או העתקה',
+  answer: 'התשובה או הפתרון',
+  other: 'אחר',
+} satisfies Record<ReportKind, string>;
+export const reportQuestion = (n: number | string) => `שאלה ${n}`;
 export const examTitle = (year: number, session: string, semester: string) =>
   [year, session, semester].filter(Boolean).join(' · ');
 /** A length of time as h:mm, or h:mm:ss with seconds. */
