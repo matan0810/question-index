@@ -2,7 +2,14 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { REPORT_KINDS, REPORT_TEXT_MAX, type ReportKind } from '../../../shared/report';
 import { sendReport, type SendResult } from '../../api/server';
 import type { Exam } from '../../courses/types';
-import { REPORT_KIND_NAMES, STRINGS, examTitle, reportQuestion, sessionName } from '../../strings';
+import {
+  REPORT_KIND_NAMES,
+  REPORT_TEXT_HINTS,
+  STRINGS,
+  examTitle,
+  reportQuestion,
+  sessionName,
+} from '../../strings';
 import { reportSubject } from '../../utils/reportSubject';
 import { examSemesterLabel } from '../../utils/sessions';
 
@@ -16,8 +23,11 @@ interface Props {
 
 type Stage = 'form' | 'sending' | SendResult;
 
-// A student tells what is wrong in a question: a kind in one tap, a few words if they like,
-// and a send. Escape, the backdrop and "ביטול" close it.
+/** How long "נשלח" stays before the dialog closes by itself. */
+const CLOSE_AFTER_MS = 1200;
+
+// One question, "מה לא נכון?", answered in a tap, a few words if the student likes, and one
+// button. Escape and the backdrop close it; once sent it closes by itself.
 export default function ReportDialog({ course, exams, questionKey, onClose }: Props) {
   const [kind, setKind] = useState<ReportKind | null>(null);
   const [text, setText] = useState('');
@@ -38,12 +48,21 @@ export default function ReportDialog({ course, exams, questionKey, onClose }: Pr
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const ready = kind !== null && (kind !== 'other' || text.trim() !== '') && stage !== 'sending';
+  useEffect(() => {
+    if (stage !== 'sent') return;
+    const timer = window.setTimeout(onClose, CLOSE_AFTER_MS);
+    return () => window.clearTimeout(timer);
+  }, [stage, onClose]);
+
+  const busy = stage === 'sending' || stage === 'sent';
+  const ready = kind !== null && (kind !== 'other' || text.trim() !== '') && !busy;
   const send = async () => {
     if (!kind) return;
     setStage('sending');
     setStage(await sendReport({ course, question: questionKey, kind, text }));
   };
+  const problem =
+    stage === 'limited' ? STRINGS.reportLimited : stage === 'failed' ? STRINGS.reportFailed : '';
 
   return (
     <div className="dialog-backdrop" onClick={onClose}>
@@ -54,71 +73,66 @@ export default function ReportDialog({ course, exams, questionKey, onClose }: Pr
         aria-labelledby={titleId}
         onClick={(e) => e.stopPropagation()}
       >
-        {stage === 'sent' ? (
+        <h2 id={titleId}>{STRINGS.reportAsk}</h2>
+        {subject && (
+          <p className="report-subject">
+            {examTitle(
+              subject.exam.year,
+              sessionName(subject.exam.moed),
+              examSemesterLabel(subject.exam),
+            )}{' '}
+            · {reportQuestion(subject.number)}
+          </p>
+        )}
+        <div className="plan-chips report-kinds">
+          {REPORT_KINDS.map((k, i) => (
+            <button
+              key={k}
+              ref={i === 0 ? first : undefined}
+              type="button"
+              className="plan-chip"
+              aria-pressed={kind === k}
+              disabled={busy}
+              onClick={() => setKind(k)}
+            >
+              {REPORT_KIND_NAMES[k]}
+            </button>
+          ))}
+        </div>
+        {kind && (
           <>
-            <h2 id={titleId}>{STRINGS.reportThanks}</h2>
-            <div className="dialog-actions">
-              <button type="button" ref={first} className="pill-button" onClick={onClose}>
-                {STRINGS.reportClose}
-              </button>
-            </div>
-          </>
-        ) : (
-          <>
-            <h2 id={titleId}>{STRINGS.report}</h2>
-            {subject && (
-              <p className="report-subject">
-                {examTitle(
-                  subject.exam.year,
-                  sessionName(subject.exam.moed),
-                  examSemesterLabel(subject.exam),
-                )}{' '}
-                · {reportQuestion(subject.number)}
-              </p>
-            )}
-            <div className="plan-chips report-kinds">
-              {REPORT_KINDS.map((k, i) => (
-                <button
-                  key={k}
-                  ref={i === 0 ? first : undefined}
-                  type="button"
-                  className="plan-chip"
-                  aria-pressed={kind === k}
-                  onClick={() => setKind(k)}
-                >
-                  {REPORT_KIND_NAMES[k]}
-                </button>
-              ))}
-            </div>
             <label htmlFor={textId} className="visually-hidden">
-              {STRINGS.reportText}
+              {REPORT_TEXT_HINTS[kind]}
             </label>
             <textarea
               id={textId}
               className="report-text"
-              rows={3}
+              rows={2}
               maxLength={REPORT_TEXT_MAX}
-              placeholder={kind === 'other' ? STRINGS.reportText : STRINGS.reportTextOptional}
+              placeholder={REPORT_TEXT_HINTS[kind]}
               value={text}
+              readOnly={busy}
               onChange={(e) => setText(e.target.value)}
             />
-            <p className="report-note" role={stage === 'form' ? undefined : 'status'}>
-              {stage === 'limited'
-                ? STRINGS.reportLimited
-                : stage === 'failed'
-                  ? STRINGS.reportFailed
-                  : STRINGS.reportNote}
-            </p>
-            <div className="dialog-actions">
-              <button type="button" className="dialog-cancel" onClick={onClose}>
-                {STRINGS.cancel}
-              </button>
-              <button type="button" className="pill-button" disabled={!ready} onClick={send}>
-                {stage === 'sending' ? STRINGS.reportSending : STRINGS.reportSend}
-              </button>
-            </div>
           </>
         )}
+        <p className={problem ? 'report-note' : 'visually-hidden'} role="status">
+          {problem || (stage === 'sent' ? STRINGS.reportThanks : '')}
+        </p>
+        <div className="dialog-actions">
+          <button
+            type="button"
+            className="pill-button"
+            disabled={!ready && stage !== 'sent'}
+            onClick={stage === 'sent' ? onClose : send}
+          >
+            {stage === 'sent'
+              ? STRINGS.reportSent
+              : stage === 'sending'
+                ? STRINGS.reportSending
+                : STRINGS.reportSend}
+          </button>
+        </div>
       </div>
     </div>
   );

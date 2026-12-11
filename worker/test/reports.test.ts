@@ -11,7 +11,7 @@ if (!course || !exam || !first) throw new Error('no discrete question');
 const good = {
   course: 'discrete',
   question: questionKey(exam, first),
-  kind: 'typo',
+  kind: 'wording',
   text: 'חסר סוגר בסעיף ב',
 };
 
@@ -89,7 +89,7 @@ describe('reports', () => {
   it('drops reports older than they are kept', async () => {
     env.DB.raw
       .prepare('INSERT INTO reports (course, question, kind, text, created_at) VALUES (?,?,?,?,?)')
-      .run(good.course, good.question, 'typo', 'old', 1);
+      .run(good.course, good.question, 'wording', 'old', 1);
     await call('POST', '/reports', { body: good });
     expect(stored()).toEqual([good]);
   });

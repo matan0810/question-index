@@ -5,7 +5,7 @@ const ok = {
   id: 3,
   course: 'discrete',
   question: '2006_א_I__2',
-  kind: 'typo' as const,
+  kind: 'wording' as const,
   text: 'x',
 };
 
@@ -19,7 +19,7 @@ describe('the daily digest', () => {
 
   it('links each report to its exam', () => {
     const md = digestMarkdown([ok], 'https://matan0810.github.io/question-index/');
-    expect(md).toContain('### Typo or copying slip: discrete, 2006_א_I, question 2');
+    expect(md).toContain('### Wrong wording: discrete, 2006_א_I, question 2');
     expect(md).toContain(
       `https://matan0810.github.io/question-index/#/course/discrete?tab=exams&exam=${encodeURIComponent('2006_א_I')}`,
     );

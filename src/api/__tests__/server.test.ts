@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { sendReport } from '../server';
 
-const report = { course: 'discrete', question: 'a__1', kind: 'typo' as const, text: '' };
+const report = { course: 'discrete', question: 'a__1', kind: 'wording' as const, text: '' };
 const answering = (status: number) =>
   vi.fn<typeof fetch>(async () => new Response(null, { status }));
 

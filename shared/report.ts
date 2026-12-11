@@ -6,7 +6,7 @@ import { record } from './json.ts';
  */
 
 /** What can be wrong, a closed list; the interface names each in `src/strings.ts`. */
-export const REPORT_KINDS = ['topic', 'typo', 'answer', 'other'] as const;
+export const REPORT_KINDS = ['topic', 'wording', 'other'] as const;
 export type ReportKind = (typeof REPORT_KINDS)[number];
 
 /** The student's own words: optional, except for "other", and capped. */

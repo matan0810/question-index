@@ -1446,30 +1446,32 @@ async function main() {
   );
   await openMenu(rp, served);
   await rp.getByRole('menuitem', { name: 'דיווח על טעות' }).click();
-  const dialog = rp.getByRole('dialog', { name: 'דיווח על טעות' });
+  const dialog = rp.getByRole('dialog', { name: 'מה לא נכון?' });
   await dialog.waitFor();
   const sendButton = dialog.getByRole('button', { name: 'שליחה' });
-  assert.ok(await sendButton.isDisabled(), 'nothing to send before a kind is chosen');
-  await dialog.getByRole('button', { name: 'אחר' }).click();
+  assert.ok(await sendButton.isDisabled(), 'nothing to send before an answer');
+  assert.equal(await dialog.getByRole('textbox').count(), 0, 'the box waits for an answer');
+  await dialog.getByRole('button', { name: 'משהו אחר' }).click();
   assert.ok(await sendButton.isDisabled(), '"other" needs words');
   await dialog.getByRole('textbox').fill('בדיקה');
   await sendButton.click();
-  await rp.getByRole('heading', { name: 'נשלח, תודה' }).waitFor();
+  await dialog.getByRole('button', { name: 'נשלח ✓' }).waitFor();
+  await dialog.waitFor({ state: 'detached', timeout: 3000 });
   assert.equal(sent.length, 1);
   assert.equal(sent[0].course, 'discrete');
   assert.equal(sent[0].kind, 'other');
   assert.equal(sent[0].text, 'בדיקה');
   assert.match(sent[0].question, /__/);
-  await rp.getByRole('button', { name: 'סגירה' }).click();
-  await dialog.waitFor({ state: 'detached' });
   await rp.locator('.study-menu-button:visible').first().click();
   await rp.getByRole('menuitem', { name: 'דיווח על טעות' }).click();
-  await dialog.getByRole('button', { name: 'הקלדה' }).click();
+  await dialog.getByRole('button', { name: 'הנוסח' }).click();
   await dialog.getByRole('button', { name: 'שליחה' }).click();
   await dialog.getByText('נסו שוב בעוד שעה').waitFor();
   await rp.keyboard.press('Escape');
   await dialog.waitFor({ state: 'detached' });
-  step('reports: only with a server; a kind, words for "other", thanks, and the hourly limit');
+  step(
+    'reports: only with a server; an answer, words for "other", sent and closed, and the hourly limit',
+  );
   await rep.close();
   await new Promise((resolve) => withServer.httpServer.close(resolve));
 

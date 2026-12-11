@@ -25,7 +25,7 @@ describe('a report', () => {
 
   it('counts the cap in characters, after cleaning', () => {
     const text = `${'א'.repeat(500)}‮`;
-    expect(parseReport({ course: '1', question: 'q', kind: 'typo', text }, known)?.text).toBe(
+    expect(parseReport({ course: '1', question: 'q', kind: 'wording', text }, known)?.text).toBe(
       'א'.repeat(500),
     );
   });

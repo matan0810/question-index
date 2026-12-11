@@ -5,7 +5,7 @@ CREATE TABLE reports (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   course TEXT NOT NULL,
   question TEXT NOT NULL,
-  kind TEXT NOT NULL CHECK (kind IN ('topic', 'typo', 'answer', 'other')),
+  kind TEXT NOT NULL CHECK (kind IN ('topic', 'wording', 'other')),
   text TEXT NOT NULL,
   created_at INTEGER NOT NULL,
   -- Set once the daily workflow has put the report in an issue.

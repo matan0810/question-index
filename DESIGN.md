@@ -325,12 +325,14 @@ switch is no longer read.
 
 The ⋯ menu ends, below a line, with "דיווח על טעות" (the owner, 2026-12-11, option א: no room
 taken on the question), only when the build has the Worker's address (`API_URL`, SERVER.md).
-It opens a dialog naming the exam and the question: what is wrong in one tap, from a closed
-list of one word each ("נושא", "הקלדה", "פתרון", "אחר"; the owner, 2026-12-11: short, no pairs),
-and the student's words, up to 500 characters, optional except for "אחר". "שליחה" waits for a
-kind; then "נשלח, תודה", or, at the hourly limit or with no connection, a line that says so and the form kept for
-another try. Anonymous until sign-in exists (issue #9, stage B); then signing in will be asked
-first. The rules both ends check are in `shared/report.ts`; once a day the new reports become an
+It opens a dialog that asks one thing, "מה לא נכון?", under the exam and the question, answered
+in a tap: "הנושא", "הנוסח" or "משהו אחר" (the owner, 2026-12-11: short, plain, nothing to read).
+Only what a student sees can be wrong: the answers are never shown, so they are not on the list.
+A box then asks for what would help to fix it, optional except for "משהו אחר", up to 500
+characters. One button, "שליחה", waits for an answer, turns to "נשלח ✓" and the dialog closes by
+itself; at the hourly limit or with no connection, a line says so and the form stays for another
+try. Escape and a tap outside close it. Anonymous until sign-in exists (issue #9, stage B); then
+signing in will be asked first. The rules both ends check are in `shared/report.ts`; once a day the new reports become an
 issue (SERVER.md).
 
 ### Study plan

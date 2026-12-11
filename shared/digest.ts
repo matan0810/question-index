@@ -39,9 +39,8 @@ export function parseRows(value: unknown): DigestRow[] {
 }
 
 const KIND_NAMES: Record<ReportKind, string> = {
-  topic: 'Wrong topic or classification',
-  typo: 'Typo or copying slip',
-  answer: 'Wrong answer or solution',
+  topic: 'Wrong topic',
+  wording: 'Wrong wording',
   other: 'Other',
 };
 

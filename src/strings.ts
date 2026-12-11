@@ -309,13 +309,11 @@ export const STRINGS = {
   studyLater: 'להמשך',
   studyMarks: 'סימון השאלה',
   report: 'דיווח על טעות',
-  reportText: 'פירוט',
-  reportTextOptional: 'פירוט (לא חובה)',
-  reportNote: 'נשלח בלי שם.',
+  reportAsk: 'מה לא נכון?',
   reportSend: 'שליחה',
   reportSending: 'שולחים…',
-  reportThanks: 'נשלח, תודה',
-  reportClose: 'סגירה',
+  reportSent: 'נשלח ✓',
+  reportThanks: 'הדיווח נשלח, תודה',
   reportLimited: 'יותר מדי דיווחים. נסו שוב בעוד שעה.',
   reportFailed: 'לא נשלח. נסו שוב.',
   guideSkip: 'דלגו',
@@ -394,10 +392,15 @@ export const changesShort = (from: number, min: number, narrowed: boolean) =>
 export const changesVersus = (earlier: number, of: number) => `לעומת ${earlier} מתוך ${of}`;
 /** What can be wrong in a question, as the report dialog offers it (`shared/report.ts`). */
 export const REPORT_KIND_NAMES = {
-  topic: 'נושא',
-  typo: 'הקלדה',
-  answer: 'פתרון',
-  other: 'אחר',
+  topic: 'הנושא',
+  wording: 'הנוסח',
+  other: 'משהו אחר',
+} satisfies Record<ReportKind, string>;
+/** The box under the answer: what would help to fix it; words are needed only for "other". */
+export const REPORT_TEXT_HINTS = {
+  topic: 'איזה נושא מתאים? (לא חובה)',
+  wording: 'מה צריך לתקן? (לא חובה)',
+  other: 'מה לא נכון?',
 } satisfies Record<ReportKind, string>;
 export const reportQuestion = (n: number | string) => `שאלה ${n}`;
 export const examTitle = (year: number, session: string, semester: string) =>
