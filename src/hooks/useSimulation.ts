@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { CourseData, ExamShape } from '../courses/types';
 import { questionKey } from '../utils/keys';
-import { composeShort, shortPool } from '../utils/shortExam';
+import { composeShort, shortPool, type QuizFocus } from '../utils/shortExam';
 import type { Found } from '../utils/questionSearch';
 import {
   NO_SIM,
@@ -25,8 +25,8 @@ export type SimRequest =
   | { kind: 'exam'; code: string }
   /** `only`: the part of the course asked for, by its topics; null for all of it. */
   | { kind: 'mix'; shape: ExamShape; only: ReadonlySet<string> | null }
-  /** `focus`: a topic's key, or the questions marked hard (`HARD_FOCUS`). */
-  | { kind: 'short'; focus: string; count: number };
+  /** A quiz: what it draws from, and how many. */
+  | { kind: 'short'; focus: QuizFocus; count: number };
 
 /**
  * The course's simulation: one at a time, saved with its start, so the clock runs on while
@@ -97,7 +97,7 @@ export function useSimulation(
         ? examSim(exam)
         : request.kind === 'short'
           ? composeShort(
-              shortPool(EXAMS, reserved, request.focus, new Set(hardKeys)),
+              shortPool(EXAMS, reserved, request.focus, new Set(hardKeys), isExcluded),
               request.focus,
               request.count,
               EXAMS,

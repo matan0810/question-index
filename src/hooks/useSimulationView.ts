@@ -1,10 +1,10 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import type { CourseData } from '../courses/types';
 import { examTitle, sessionName } from '../strings';
 import type { SimulationProps } from '../tabs/Practice/Simulation';
 import { chapterShortName } from '../utils/chapters';
 import { examSemesterLabel } from '../utils/sessions';
-import { HARD_FOCUS, shortPool } from '../utils/shortExam';
+import { shortPool, type QuizFocus } from '../utils/shortExam';
 import { chapterSupply } from '../utils/simulation';
 import { topicsUpTo } from '../utils/studyPlan';
 import type { SimulationState } from './useSimulation';
@@ -38,23 +38,29 @@ export function useSimulationView(
         : null,
     [upTo, syllabus, TOPIC_HE],
   );
-  // A short exam may be on any topic of the syllabus with a question to draw, or the hard ones.
-  const topics = useMemo(
+  // A quiz may be on any topic with a question to draw, by chapter, or on the hard ones.
+  const quizSupply = useCallback(
+    (focus: QuizFocus) =>
+      shortPool(EXAMS, reserved, focus, new Set(hardKeys), course.isExcluded).length,
+    [EXAMS, reserved, hardKeys, course.isExcluded],
+  );
+  const { groups } = plan;
+  const quizGroups = useMemo(
     () =>
-      syllabus.flatMap((key) => {
-        const n = shortPool(EXAMS, reserved, key, new Set()).length;
-        return n ? [{ key, name: TOPIC_HE[key] ?? key, supply: n }] : [];
-      }),
-    [EXAMS, reserved, syllabus, TOPIC_HE],
+      groups
+        .map((g) => ({
+          ...g,
+          topics: g.topics.filter((t) => quizSupply({ topics: [t], hard: false }) > 0),
+        }))
+        .filter((g) => g.topics.length > 0),
+    [groups, quizSupply],
   );
-  const hard = useMemo(
-    () => shortPool(EXAMS, reserved, HARD_FOCUS, new Set(hardKeys)).length,
-    [EXAMS, reserved, hardKeys],
-  );
+  const hard = useMemo(() => quizSupply({ topics: [], hard: true }), [quizSupply]);
   return {
     state,
     courseName: course.COURSE.name,
-    topics,
+    quizGroups,
+    quizSupply,
     hard,
     shape: course.EXAM_FORMAT.shape,
     reserved: kept,

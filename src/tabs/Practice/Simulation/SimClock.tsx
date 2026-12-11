@@ -10,6 +10,7 @@ interface Props {
 }
 
 // The time since the start out of the time set, ticking each second; it runs on past the end.
+// Untimed, the time since the start alone.
 export default function SimClock({ startedAt, minutes, children }: Props) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -19,8 +20,12 @@ export default function SimClock({ startedAt, minutes, children }: Props) {
   const { elapsed, over } = simClock(startedAt, now, minutes);
   return (
     <>
-      <p className={`sim-clock${over ? ' is-over' : ''}`} aria-label={STRINGS.simClock}>
-        <b>{clockText(elapsed, true)}</b> / {clockText(minutes * 60)}
+      <p
+        className={`sim-clock${over ? ' is-over' : ''}`}
+        aria-label={minutes ? STRINGS.simClock : STRINGS.simClockUntimed}
+      >
+        <b>{clockText(elapsed, true)}</b>
+        {minutes > 0 && ` / ${clockText(minutes * 60)}`}
       </p>
       {children(over)}
     </>

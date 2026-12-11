@@ -1,17 +1,26 @@
-import type { CSSProperties } from 'react';
-import { STRINGS, planKnownCount } from '../../../strings';
-import type { ChapterGroup } from '../../../utils/planTuning';
+import { useState, type CSSProperties } from 'react';
+import { STRINGS, topicsCount } from '../../strings';
+import type { ChapterGroup } from '../../utils/planTuning';
 
 interface Props {
   groups: readonly ChapterGroup[];
   /** A topic's name. */
   name: (topic: string) => string;
+  /** The topics chosen. */
   known: readonly string[];
   change: (known: string[]) => void;
 }
 
-// The topics the student already knows, by chapter: one open at a time is enough to scan.
-export default function PlanKnown({ groups, name, known, change }: Props) {
+// Topics to choose, by chapter, as chips: in the plan the ones already known, in a quiz the ones
+// to ask. A chapter with a topic chosen opens, else the first; "כל הפרק" takes it whole.
+export default function TopicChips({ groups, name, known, change }: Props) {
+  // Which opens is set once: a choice made later never folds a chapter away under the finger.
+  const [opened] = useState(() =>
+    Math.max(
+      0,
+      groups.findIndex((g) => g.topics.some((t) => known.includes(t))),
+    ),
+  );
   const toggle = (topic: string) =>
     change(known.includes(topic) ? known.filter((t) => t !== topic) : [...known, topic]);
   return (
@@ -24,11 +33,11 @@ export default function PlanKnown({ groups, name, known, change }: Props) {
             key={g.key}
             className="plan-chapter"
             style={{ '--c': g.color } as CSSProperties}
-            open={i === 0}
+            open={i === opened}
           >
             <summary>
-              <span>{g.label || STRINGS.planKnownOther}</span>
-              <span className="plan-chapter-count">{planKnownCount(marked, g.topics.length)}</span>
+              <span>{g.label || STRINGS.topicsOther}</span>
+              <span className="plan-chapter-count">{topicsCount(marked, g.topics.length)}</span>
             </summary>
             <div className="plan-chips">
               {g.topics.map((t) => (
@@ -55,7 +64,7 @@ export default function PlanKnown({ groups, name, known, change }: Props) {
                 )
               }
             >
-              {STRINGS.planKnownChapter}
+              {STRINGS.topicsChapter}
             </button>
           </details>
         );

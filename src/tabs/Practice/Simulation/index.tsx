@@ -2,7 +2,8 @@ import type { ExamShape } from '../../../courses/types';
 import type { SimulationState } from '../../../hooks/useSimulation';
 import SimCheck, { type PlanLink } from './SimCheck';
 import SimRun from './SimRun';
-import type { QuizTopic } from './SimQuiz';
+import type { ChapterGroup } from '../../../utils/planTuning';
+import type { QuizFocus } from '../../../utils/shortExam';
 import SimStart, { type SimChoice } from './SimStart';
 
 export interface SimulationProps {
@@ -16,8 +17,9 @@ export interface SimulationProps {
   plan: PlanLink;
   /** The study plan's exam up to a topic: its name and the topics it covers; else null. */
   scope: { name: string; covered: ReadonlySet<string> } | null;
-  /** The topics a quiz may be on, and how many hard questions it may draw. */
-  topics: readonly QuizTopic[];
+  /** The topics a quiz may be on, by chapter; how many questions it may draw; how many hard. */
+  quizGroups: readonly ChapterGroup[];
+  quizSupply: (focus: QuizFocus) => number;
   hard: number;
   /** The course's name, on top of a printed simulation. */
   courseName: string;
@@ -52,8 +54,10 @@ export default function Simulation(
         supply={props.supply}
         chapterName={props.chapterName}
         scope={props.scope?.name ?? null}
-        topics={props.topics}
+        quizGroups={props.quizGroups}
+        quizSupply={props.quizSupply}
         hard={props.hard}
+        topicName={props.topicName}
         initial={props.focus}
         start={(choice: SimChoice, minutes) =>
           state.start(

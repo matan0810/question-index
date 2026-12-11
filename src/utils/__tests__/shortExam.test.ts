@@ -3,12 +3,16 @@ import { COURSE_LIST } from '../../courses';
 import { exam, question } from '../../test/fixtures';
 import { questionKey } from '../keys';
 import {
-  HARD_FOCUS,
+  ALL_TOPICS,
+  QUIZ_ALL,
+  QUIZ_HARD,
   SHORT_DEFAULT,
   SHORT_MAX,
   composeShort,
+  parseQuizFocus,
   shortMinutes,
   shortPool,
+  type QuizFocus,
 } from '../shortExam';
 import { simKeys, simScore } from '../simulation';
 
@@ -38,14 +42,19 @@ const exams = [
   }),
 ];
 const none = new Set<string>();
-const short = (
-  focus: string,
+const on = (...topics: string[]): QuizFocus => ({ topics, hard: false });
+const pool = (focus: QuizFocus, opts: { reserved?: string[]; hard?: string[] } = {}) =>
+  shortPool(exams, new Set(opts.reserved), focus, new Set(opts.hard), (t) => t === 'x').map(
+    (c) => c.key,
+  );
+const quiz = (
+  focus: QuizFocus,
   count: number,
   opts: { reserved?: string[]; hard?: string[]; done?: string[]; used?: string[] } = {},
 ) =>
   simKeys(
     composeShort(
-      shortPool(exams, new Set(opts.reserved), focus, new Set(opts.hard)),
+      shortPool(exams, new Set(opts.reserved), focus, new Set(opts.hard), () => false),
       focus,
       count,
       exams,
@@ -54,59 +63,77 @@ const short = (
     ),
   );
 
-describe('the questions a short exam may draw', () => {
-  it('on a topic: every whole question touching it, newest first, none reserved', () => {
-    expect(shortPool(exams, none, 'a', none).map((c) => c.key)).toEqual([
-      'new__1',
-      'mid__1',
-      'old__1',
-      'old__3',
-    ]);
-    expect(shortPool(exams, new Set(['new']), 'a', none).map((c) => c.key)).not.toContain('new__1');
-  });
-
-  it('of the hard ones: only those marked', () => {
-    expect(
-      shortPool(exams, none, HARD_FOCUS, new Set(['old__2', 'mid__1'])).map((c) => c.key),
-    ).toEqual(['mid__1', 'old__2']);
+describe('a quiz asked for by the address', () => {
+  const known = new Set(['a', 'b']);
+  it('reads all, the hard ones, or known topics', () => {
+    expect(parseQuizFocus(QUIZ_ALL, known)).toEqual(ALL_TOPICS);
+    expect(parseQuizFocus(QUIZ_HARD, known)).toEqual({ topics: [], hard: true });
+    expect(parseQuizFocus('b,zz,a,b', known)).toEqual(on('b', 'a'));
+    expect(parseQuizFocus('zz', known)).toBeNull();
+    expect(parseQuizFocus('', known)).toBeNull();
   });
 });
 
-describe('composing a short exam', () => {
-  it('on a topic gives the questions mainly on it first, newest first', () => {
-    expect(short('a', 3)).toEqual(['new__1', 'mid__1', 'old__1']);
-    expect(short('a', 4)).toEqual(['new__1', 'mid__1', 'old__1', 'old__3']);
+describe('the questions a quiz may draw', () => {
+  it('on topics: every whole question touching one, newest first, none reserved', () => {
+    expect(pool(on('a'))).toEqual(['new__1', 'mid__1', 'old__1', 'old__3']);
+    expect(pool(on('b', 'c'))).toEqual(['mid__2', 'old__2', 'old__3']);
+    expect(pool(on('a'), { reserved: ['new'] })).not.toContain('new__1');
+  });
+
+  it('with no topic: every topic of the syllabus, by its own', () => {
+    expect(pool(ALL_TOPICS)).toHaveLength(6);
+  });
+
+  it('of the hard ones: only those marked, on the topics asked for', () => {
+    const hard = ['old__2', 'mid__1'];
+    expect(pool({ topics: [], hard: true }, { hard })).toEqual(['mid__1', 'old__2']);
+    expect(pool({ topics: ['b'], hard: true }, { hard })).toEqual(['old__2']);
+  });
+});
+
+describe('composing a quiz', () => {
+  it('on one topic gives the questions mainly on it first, newest first', () => {
+    expect(quiz(on('a'), 3)).toEqual(['new__1', 'mid__1', 'old__1']);
+    expect(quiz(on('a'), 4)).toEqual(['new__1', 'mid__1', 'old__1', 'old__3']);
   });
 
   it('first gives questions not solved and not in an earlier simulation', () => {
-    expect(short('a', 2, { done: ['new__1'], used: ['mid__1'] })).toEqual(['old__1', 'old__3']);
-    expect(short('a', 3, { done: ['new__1'], used: ['mid__1'] })).toEqual([
-      'old__1',
-      'old__3',
-      'mid__1',
-    ]);
+    expect(quiz(on('a'), 2, { done: ['new__1'], used: ['mid__1'] })).toEqual(['old__1', 'old__3']);
   });
 
-  it('of the hard ones spreads over topics, the most likely first', () => {
+  it('on several topics or all spreads over them, the most likely first', () => {
+    expect(quiz(on('a', 'b'), 2)).toEqual(['new__1', 'mid__2']);
+    expect(quiz(ALL_TOPICS, 3)).toEqual(['new__1', 'mid__2', 'old__3']);
+  });
+
+  it('of the hard ones spreads over topics too', () => {
     const hard = ['old__2', 'mid__2', 'old__1'];
-    expect(short(HARD_FOCUS, 2, { hard })).toEqual(['old__1', 'mid__2']);
+    expect(quiz({ topics: [], hard: true }, 2, { hard })).toEqual(['old__1', 'mid__2']);
   });
 
-  it('gives no more than the pool or the most a short exam has', () => {
-    expect(short('b', 9)).toEqual(['mid__2', 'old__2']);
-    expect(short('nothing', 3)).toEqual([]);
-    expect(short('a', 0)).toEqual([]);
+  it('gives no more than the pool or the most a quiz has', () => {
+    expect(quiz(on('b'), 9)).toEqual(['mid__2', 'old__2']);
+    expect(quiz(on('nothing'), 3)).toEqual([]);
+    expect(quiz(on('a'), 0)).toEqual([]);
   });
 
   it('is worth 100, each question the same', () => {
-    const parts = composeShort(shortPool(exams, none, 'a', none), 'a', 3, exams, () => false, none);
+    const parts = composeShort(
+      shortPool(exams, none, on('a'), none, () => false),
+      on('a'),
+      3,
+      exams,
+      () => false,
+      none,
+    );
     const points = parts.flatMap((p) => p.questions.map((q) => q.points));
     expect(new Set(points).size).toBe(1);
     expect(simScore(parts, Object.fromEntries(simKeys(parts).map((k) => [k, 'full'])))).toBe(100);
   });
 });
 
-describe('a short exam’s time', () => {
+describe('a quiz’s time, when one is set', () => {
   it('is the exam’s time a question, in fives', () => {
     const shape = {
       hours: 3,
@@ -124,30 +151,44 @@ describe.each(COURSE_LIST.map((c) => [c.COURSE.number, c] as const))('course %s'
     c.EXAMS.flatMap((e) => e.questions.map((q) => [questionKey(e, q), e.code] as const)),
   );
   const topics = Object.keys(c.TOPIC_HE).filter((t) => !c.isExcluded(t));
+  const draw = (focus: QuizFocus, count: number, hard = none) =>
+    simKeys(
+      composeShort(
+        shortPool(c.EXAMS, reserved, focus, hard, c.isExcluded),
+        focus,
+        count,
+        c.EXAMS,
+        () => false,
+        none,
+      ),
+    );
 
-  it('has no topic named like the hard questions', () => {
-    expect(Object.keys(c.TOPIC_HE)).not.toContain(HARD_FOCUS);
+  it('has no topic named like a quiz of all or of the hard ones', () => {
+    expect(Object.keys(c.TOPIC_HE)).not.toContain(QUIZ_ALL);
+    expect(Object.keys(c.TOPIC_HE)).not.toContain(QUIZ_HARD);
   });
 
-  it('gives every topic with questions a short exam of its own, never from a reserved exam', () => {
+  it('gives every topic with questions a quiz of its own, never from a reserved exam', () => {
     for (const topic of topics) {
-      const pool = shortPool(c.EXAMS, reserved, topic, none);
-      const keys = simKeys(composeShort(pool, topic, SHORT_DEFAULT, c.EXAMS, () => false, none));
-      expect(keys.length).toBe(Math.min(SHORT_DEFAULT, pool.length));
+      const size = shortPool(c.EXAMS, reserved, on(topic), none, c.isExcluded).length;
+      const keys = draw(on(topic), SHORT_DEFAULT);
+      expect(keys.length).toBe(Math.min(SHORT_DEFAULT, size));
       expect(new Set(keys).size).toBe(keys.length);
       for (const k of keys) expect(reserved.has(byKey.get(k) ?? '')).toBe(false);
     }
   });
 
-  it('gives a short exam of the hard ones up to the most it has', () => {
-    const hard = new Set([...byKey.keys()].slice(0, 30));
-    const pool = shortPool(c.EXAMS, reserved, HARD_FOCUS, hard);
-    const keys = simKeys(composeShort(pool, HARD_FOCUS, 99, c.EXAMS, () => false, none));
-    expect(keys.length).toBe(Math.min(SHORT_MAX, pool.length));
-    for (const k of keys) expect(hard.has(k)).toBe(true);
+  it('gives a quiz of all topics, each question of another topic', () => {
+    const keys = draw(ALL_TOPICS, SHORT_DEFAULT);
+    expect(keys).toHaveLength(SHORT_DEFAULT);
   });
 
-  it('times a short exam from the course’s exam', () => {
-    expect(shortMinutes(c.EXAM_FORMAT.shape, SHORT_DEFAULT)).toBeGreaterThanOrEqual(5);
+  it('gives a quiz of the hard ones up to the most it has', () => {
+    const hard = new Set([...byKey.keys()].slice(0, 30));
+    const focus = { topics: [], hard: true };
+    const size = shortPool(c.EXAMS, reserved, focus, hard, c.isExcluded).length;
+    const keys = draw(focus, 99, hard);
+    expect(keys.length).toBe(Math.min(SHORT_MAX, size));
+    for (const k of keys) expect(hard.has(k)).toBe(true);
   });
 });

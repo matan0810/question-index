@@ -52,16 +52,8 @@
   flex-wrap: wrap;
   gap: 10px;
 }
-.practice-pick select {
+.practice-pick .native-select {
   flex: 1 1 220px;
-  min-inline-size: 0;
-  padding: 9px 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--card-bg);
-  font: inherit;
-  font-weight: 700;
-  color: var(--dark);
 }
 @media (max-width: 600px) {
   .practice-card {
@@ -272,12 +264,34 @@
   font-weight: 700;
   text-align: center;
 }
-.sim-quiz .practice-pick,
 .sim-quiz .sim-count {
   margin-block-start: 10px;
 }
+.sim-quiz .plan-chapter:first-of-type {
+  margin-block-start: 10px;
+}
+.sim-hard {
+  justify-self: start;
+  margin-block-start: 10px;
+}
+.sim-timed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sim-timed input {
+  inline-size: 18px;
+  block-size: 18px;
+  accent-color: var(--course);
+}
 .sim-note {
-  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
   font-size: 13px;
   color: var(--subdued);
 }
@@ -608,17 +622,6 @@ button.plan-topic:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-}
-.plan-scope {
-  inline-size: 100%;
-  min-inline-size: 0;
-  padding: 9px 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--card-bg);
-  font: inherit;
-  font-weight: 700;
-  color: var(--dark);
 }
 .plan-date-label {
   flex-basis: 100%;

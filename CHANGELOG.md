@@ -11,10 +11,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Added
 
-- A quiz ("בוחן") among the simulation's exams: a few questions from those marked hard or on
-  one topic, each worth the same, timed like the real exam, with a line above the start that
-  sums it up. A topic's ladder ends with "בוחן על הנושא", and the hard questions' card has
-  "בוחן".
+- A quiz ("בוחן") beside the full exam: a few questions on any topics picked by chapter (all
+  of them unless some are), optionally only those marked hard, each worth the same, and
+  untimed unless a time is set, summed up in a line above the start. It opens from the
+  simulation's card, at the end of a topic's ladder ("בוחן על הנושא") and from the hard
+  questions' card.
 - Printing an exam or a running simulation: a printer button prints it alone as a clean
   paper, with the course's name, the questions, their points and the formulas, in the light
   theme.
@@ -22,6 +23,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 ### Changed
 
 - A question solved in a simulation is no longer marked hard.
+- The lists to pick a topic from show the site's own arrow.
 - The simulation's way back says "לתרגול", where it goes, and the composed exam is called
   "מבחן מלא".
 

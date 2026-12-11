@@ -2,7 +2,7 @@ import { STRINGS, planPassCost } from '../../../strings';
 import type { ChapterGroup } from '../../../utils/planTuning';
 import { PASS_SHARE, topicsUpTo, type Day, type Goal, type Tuning } from '../../../utils/studyPlan';
 import PlanCalendar from './PlanCalendar';
-import PlanKnown from './PlanKnown';
+import TopicChips from '../TopicChips';
 import PlanScope from './PlanScope';
 
 export interface TuningState {
@@ -78,7 +78,7 @@ export default function PlanTuning(props: Props) {
       <fieldset>
         <legend>{STRINGS.planKnown}</legend>
         <p className="plan-tuning-note">{STRINGS.planKnownHint}</p>
-        <PlanKnown
+        <TopicChips
           groups={inScope}
           name={name}
           known={known}

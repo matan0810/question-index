@@ -176,6 +176,43 @@
   color: var(--dark);
 }
 
+/* The device's own list with the site's arrow (NativeSelect). */
+.native-select {
+  position: relative;
+  display: flex;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.native-select select {
+  flex: 1;
+  min-inline-size: 0;
+  padding-block: 9px;
+  padding-inline: 14px 40px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  appearance: none;
+  background: var(--card-bg);
+  font: inherit;
+  font-weight: 700;
+  color: var(--dark);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.native-select select:hover {
+  border-color: color-mix(in srgb, var(--course) 40%, var(--border));
+}
+.native-select svg {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 14px;
+  translate: 0 -50%;
+  color: var(--course);
+  pointer-events: none;
+}
+:root[data-dark] .native-select svg {
+  color: color-mix(in oklab, var(--course) 55%, #fff);
+}
+
 /* Printing a paper: a small round button, like the paper's arrows beside it. */
 .print-button {
   display: grid;

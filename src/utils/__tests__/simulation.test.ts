@@ -214,6 +214,10 @@ describe('the clock', () => {
     expect(simClock(1000, 31_000, 1)).toEqual({ elapsed: 30, over: false });
     expect(simClock(5000, 1000, 1).elapsed).toBe(0);
   });
+
+  it('is never up when no time was set', () => {
+    expect(simClock(0, 10 * 3600_000, 0)).toEqual({ elapsed: 36_000, over: false });
+  });
 });
 
 describe('what is saved', () => {
@@ -243,7 +247,8 @@ describe('what is saved', () => {
   });
 
   it('drops a simulation with a bad time, no questions or a bad choice', () => {
-    expect(parseSim({ current: { ...running, minutes: 0 } })?.current).toBeNull();
+    expect(parseSim({ current: { ...running, minutes: 0 } })?.current?.minutes).toBe(0);
+    expect(parseSim({ current: { ...running, minutes: -1 } })?.current).toBeNull();
     expect(parseSim({ current: { ...running, minutes: 1e6 } })?.current).toBeNull();
     expect(parseSim({ current: { ...running, startedAt: 'x' } })?.current).toBeNull();
     expect(parseSim({ current: { ...running, parts: [] } })?.current).toBeNull();

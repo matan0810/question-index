@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import NativeSelect from '../../components/ui/NativeSelect';
 import { STRINGS } from '../../strings';
 
 interface Props {
@@ -18,13 +19,13 @@ export default function TopicPick({ topics, name, open }: Props) {
       <label htmlFor={id} className="visually-hidden">
         {STRINGS.practiceTopic}
       </label>
-      <select id={id} value={topic} onChange={(e) => setTopic(e.target.value)}>
+      <NativeSelect id={id} value={topic} onChange={(e) => setTopic(e.target.value)}>
         {topics.map((t) => (
           <option key={t} value={t}>
             {name(t)}
           </option>
         ))}
-      </select>
+      </NativeSelect>
       <button type="button" className="pill-button" onClick={() => open(topic)}>
         {STRINGS.practiceGo}
       </button>

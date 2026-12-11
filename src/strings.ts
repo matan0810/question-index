@@ -159,8 +159,8 @@ export const STRINGS = {
   planGoalPass: 'לעבור את המבחן',
   planKnown: 'מה כבר יש לי ביד',
   planKnownHint: 'נושאים שאתם כבר שולטים בהם לא ייכנסו לימים, אבל ייתכן שתקבלו מהם שאלת חזרה.',
-  planKnownChapter: 'כל הפרק',
-  planKnownOther: 'נושאים נוספים',
+  topicsChapter: 'כל הפרק',
+  topicsOther: 'נושאים נוספים',
   planChange: 'שינוי',
 
   // Exams kept for a simulation.
@@ -245,11 +245,12 @@ export const STRINGS = {
   simWhich: 'איזה מבחן',
   simMix: 'מבחן מלא',
   simQuiz: 'בוחן',
-  simQuizHint: 'כמה שאלות בזמן אמת, על נושא אחד או מהשאלות הקשות.',
-  simQuizFrom: 'מאיפה השאלות',
-  simQuizTopic: 'נושא אחד',
-  simQuizHardNote: 'מהשאלות שסימנתם קשות, קודם מהנושאים הצפויים במבחן.',
-  simQuizTopicNote: 'מהנושא, קודם שאלות שעוד לא פתרתם ושלא היו בסימולציה.',
+  simQuizHint: 'כמה שאלות על הנושאים שתבחרו, בלי זמן אם לא תגדירו.',
+  simQuizTopics: 'נושאים',
+  simQuizAll: 'בלי בחירה, הבוחן מכל הנושאים, קודם הצפויים במבחן.',
+  simQuizClear: 'ניקוי',
+  simTimed: 'עם זמן',
+  simUntimed: 'בלי זמן',
   simQuizOnTopic: 'בוחן על הנושא',
   simReservedHint: 'מבחן שנשמר לסימולציה, כמו שהוא.',
   simShape: 'צורת המבחן',
@@ -263,6 +264,7 @@ export const STRINGS = {
   simMinutes: 'דקות',
   simStart: 'להתחיל',
   simClock: 'הזמן שעבר מתוך הזמן שהוגדר',
+  simClockUntimed: 'הזמן שעבר',
   simTimeUp: 'הזמן נגמר.',
   simToCheck: 'לבדיקה',
   simGoOn: 'עוד קצת',
@@ -394,13 +396,14 @@ export const simPartText = (choose: number | undefined, questions: number) =>
   choose !== undefined && choose < questions
     ? `ענו על ${choose} מתוך ${questions}`
     : `${questions} שאלות`;
-export const simQuizHard = (n: number) => `שאלות קשות · ${n}`;
+export const simQuizHardOnly = (n: number) => `רק שאלות קשות · ${n}`;
+export const simQuizChosen = (n: number) => (n === 1 ? 'נושא אחד נבחר.' : `${n} נושאים נבחרו.`);
 /** The line above the start: how many questions, what each is worth in a quiz, how long. */
 export const simSummary = (questions: number, each: number | null, minutes: number) =>
   [
     questions === 1 ? 'שאלה אחת' : `${questions} שאלות`,
     each !== null && `${Math.round(each * 10) / 10} נק׳ כל אחת`,
-    `${clockText(minutes * 60)} שעות`,
+    minutes ? `${clockText(minutes * 60)} שעות` : STRINGS.simUntimed,
   ]
     .filter(Boolean)
     .join(' · ');
@@ -514,7 +517,7 @@ export const planOffCount = (study: number, review: number) =>
   `${study === 1 ? 'יום לימוד אחד' : `${study} ימי לימוד`}${review ? ` ו־${review === 1 ? 'יום חזרה אחד' : `${review} ימי חזרה`}` : ''} עד המבחן`;
 export const planPassCost = (left: number, cost: { mean: number; worst: number } | null) =>
   `מדלגים על ${left} הנושאים שנשאלים הכי מעט.${cost ? ` במבחנים קודמים מה שנשאר כיסה בממוצע ${Math.round(cost.mean * 100)}% מהמבחן, ובמבחן הכי פחות נוח ${Math.round(cost.worst * 100)}%.` : ''}`;
-export const planKnownCount = (known: number, total: number) =>
+export const topicsCount = (known: number, total: number) =>
   known ? `${known} מתוך ${total}` : `${total} נושאים`;
 export const planTopicActions = (topic: string) => `פעולות על הנושא: ${topic}`;
 export const planRestoreTopic = (topic: string) => `${STRINGS.planRestore}: ${topic}`;

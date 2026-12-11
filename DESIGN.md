@@ -535,19 +535,23 @@ and shows one of three screens by what is saved.
   more than it holds, and a question keeps its worth); when the plan's exam runs up to a topic,
   "על מה?" (a full exam only): "כל הקורס" by default (the shape is the whole exam's), or "עד <topic>", which leaves
   the topics past it out of the composing; and the time, the shape's by default.
-- **A quiz** ("בוחן", the owner, 2026-12-11, option ב): an exam of its own beside "מבחן מלא"
-  and the reserved ones, shown when it has something to draw. "מאיפה השאלות" picks, as chips,
-  "שאלות קשות · N" (when any can be drawn; first then) or "נושא אחד" (a menu in syllabus
-  order, each topic with a question to draw), and a line under them says how its questions are
-  picked. "מספר שאלות" (−/+, 4 by default, up to 10 or what there is) takes the shape's place;
-  each question is worth the same, out of 100; its time is the course exam's time a question
-  for each, in fives, until the student sets it (`src/utils/shortExam.ts`). On a topic, the
-  questions whose own topic it is first, then those that touch it; of the hard ones, by the
-  most likely topic, one not asked yet first; then the newest, and the same order of not
-  solved and not in an earlier simulation. A question across chapters may be drawn, as no
-  shape asks for a chapter; a reserved exam never. A topic's ladder ends with "בוחן על
-  הנושא" and the hard questions' card has "בוחן": each opens the start with it chosen
-  (`sim=1&simOn=<topic>|hard`), and neither shows while a simulation runs.
+- **A quiz** ("בוחן", the owner, 2026-12-11): an exam of its own beside "מבחן מלא" and the
+  reserved ones, made to start with few taps. Its topics are chips by chapter (`TopicChips`,
+  shared with the plan's known topics; the chapter of a topic chosen opens, else the first,
+  and "כל הפרק" takes it whole); with none chosen it is on every topic of the syllabus, the
+  most likely to be asked first, and a line says so ("ניקוי" clears a choice). "רק שאלות
+  קשות · N" (when any can be drawn) narrows it to the questions marked hard. "מספר שאלות"
+  (−/+, 4 by default, up to 10 or what there is) takes the shape's place; each question is
+  worth the same, out of 100. It runs untimed, the clock only counting up, unless "עם זמן" is
+  ticked: then the course exam's time a question for each, in fives, until the student sets
+  it (`src/utils/shortExam.ts`). On one topic, the questions whose own topic it is first, then
+  those that touch it, newest first; on several or all, a question whose own topic was asked
+  for first, by the most likely topic, a topic not asked yet first, then the newest; each way
+  first not solved and not in an earlier simulation. A question across chapters may be drawn,
+  as no shape asks for a chapter; a reserved exam never. It opens from the simulation's card
+  ("בוחן", all topics), at a topic's ladder end ("בוחן על הנושא") and on the hard questions'
+  card ("בוחן", the hard ones), each with it chosen (`sim=1&simOn=quiz|hard|<topics,…>`); none
+  of these shows while a simulation runs.
 - **Summed up:** above "להתחיל", for a full exam or a quiz, one line: how many questions, in a
   quiz what each is worth, and the time ("4 שאלות · 25 נק׳ כל אחת · 1:30 שעות"). The
   explanation lives there, not beside the controls.

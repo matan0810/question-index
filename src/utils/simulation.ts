@@ -166,16 +166,17 @@ export function simScore(parts: readonly SimPart[], results: Readonly<Record<str
   return out > 0 ? Math.round(Math.min(100, (got * 100) / out)) : 0;
 }
 
-/** How long the simulation has run, in seconds, and whether its time is up. */
+/** How long the simulation has run, in seconds, and whether its time is up; untimed, never. */
 export function simClock(startedAt: number, now: number, minutes: number) {
   const elapsed = Math.max(0, Math.floor((now - startedAt) / 1000));
-  return { elapsed, over: elapsed >= minutes * 60 };
+  return { elapsed, over: minutes > 0 && elapsed >= minutes * 60 };
 }
 
 export interface RunningSim {
   /** 'mix' for an exam composed from past ones, else the code of a reserved exam. */
   source: string;
   parts: SimPart[];
+  /** The time set; 0 for none, as a quiz is by default. */
   minutes: number;
   /** Milliseconds since 1970, on the device's clock. */
   startedAt: number;
@@ -230,7 +231,7 @@ function parseRunning(value: unknown): RunningSim | null {
   const rawResults = get('results');
   if (!isKey(source) || !isTime(startedAt) || !Array.isArray(rawParts)) return null;
   if (typeof minutes !== 'number' || !Number.isInteger(minutes)) return null;
-  if (minutes < 1 || minutes > MAX_SIM_MINUTES) return null;
+  if (minutes < 0 || minutes > MAX_SIM_MINUTES) return null;
   const parts = rawParts.flatMap((p: unknown) => parsePart(p) ?? []);
   const keys = new Set(parts.flatMap((p) => p.questions.map((q) => q.key)));
   if (!keys.size || keys.size > MAX_SIM_QUESTIONS) return null;

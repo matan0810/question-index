@@ -1,3 +1,4 @@
+import NativeSelect from '../../../components/ui/NativeSelect';
 import { STRINGS, planScopeUpTo } from '../../../strings';
 
 interface Props {
@@ -14,8 +15,7 @@ interface Props {
 // the exam's parts rather than stages of the syllabus.
 export default function PlanScope({ topics, name, upTo, change }: Props) {
   return (
-    <select
-      className="plan-scope"
+    <NativeSelect
       aria-label={STRINGS.planScope}
       value={upTo}
       onChange={(e) => change(e.target.value)}
@@ -26,6 +26,6 @@ export default function PlanScope({ topics, name, upTo, change }: Props) {
           {planScopeUpTo(name(t))}
         </option>
       ))}
-    </select>
+    </NativeSelect>
   );
 }

@@ -917,18 +917,24 @@ async function main() {
   assert.ok(
     (await page.getByRole('radio', { name: /^בוחן/ }).isChecked()) &&
       (await page
-        .getByRole('button', { name: `שאלות קשות · ${hardNow.length}` })
+        .getByRole('button', { name: `רק שאלות קשות · ${hardNow.length}` })
         .getAttribute('aria-pressed')) === 'true',
     'a quiz of the hard ones is chosen',
   );
-  assert.equal(await page.getByLabel('דקות').count(), 1, 'a time to set');
-  await page.getByText(/^4 שאלות · 25 נק׳ כל אחת · /).waitFor();
+  // Untimed unless a time is set.
+  assert.equal(await page.getByLabel('דקות').count(), 0, 'no time by default');
+  await page.getByText('4 שאלות · 25 נק׳ כל אחת · בלי זמן', { exact: true }).waitFor();
+  await page.getByLabel('עם זמן').check();
+  await page.getByLabel('דקות').waitFor();
+  await page.getByText(/^4 שאלות · 25 נק׳ כל אחת · \d+:\d\d שעות$/).waitFor();
+  await page.getByLabel('עם זמן').uncheck();
   await page.getByRole('button', { name: 'עוד שאלה', exact: true }).click();
-  await page.getByText(/^5 שאלות · 20 נק׳ כל אחת · /).waitFor();
+  await page.getByText('5 שאלות · 20 נק׳ כל אחת · בלי זמן', { exact: true }).waitFor();
   assert.equal(await page.locator('.sim-part').count(), 0, 'no shape by chapters');
   await page.getByRole('button', { name: 'להתחיל' }).click();
   await page.locator('.sim-clock').waitFor();
   assert.equal(await page.locator('.sim-run .paper-question').count(), 5, 'five questions');
+  assert.ok(!(await page.locator('.sim-clock').innerText()).includes('/'), 'a clock with no end');
   await page.emulateMedia({ media: 'print' });
   assert.ok(await page.locator('.sim-run h2').isVisible(), 'a running simulation prints titled');
   assert.equal(await page.locator('.sim-clock').isVisible(), false, 'without its clock');
@@ -957,6 +963,24 @@ async function main() {
   );
   assert.ok(!afterShort[shortKeys[0]]?.includes('hard'), 'solved is no longer hard');
   assert.ok(afterShort[shortKeys[1]]?.includes('hard'), 'not solved stays hard');
+  // A quiz from the simulation's card: on all topics, or on those picked, by chapter.
+  await page
+    .getByRole('region', { name: 'סימולציה של מבחן' })
+    .getByRole('button', { name: 'בוחן', exact: true })
+    .click();
+  await page.getByText('בלי בחירה, הבוחן מכל הנושאים, קודם הצפויים במבחן.').waitFor();
+  const quizChips = page.locator('.sim-quiz .plan-chapter[open] .plan-chip');
+  await quizChips.nth(0).click();
+  await quizChips.nth(1).click();
+  await page.getByText('2 נושאים נבחרו.').waitFor();
+  await page.getByRole('button', { name: 'ניקוי' }).click();
+  await page.getByText('בלי בחירה, הבוחן מכל הנושאים, קודם הצפויים במבחן.').waitFor();
+  await quizChips.nth(0).click();
+  await page.getByRole('button', { name: 'להתחיל' }).click();
+  await page.locator('.sim-clock').waitFor();
+  await page.getByRole('button', { name: 'לבטל את הסימולציה' }).click();
+  await page.getByRole('button', { name: 'כן, לבטל' }).click();
+  await page.locator('.practice-home').waitFor();
   // From the plan, in its last days.
   await page.goto(`${url}#/course/discrete?tab=practice`);
   await plan.getByLabel('תאריך המבחן').fill(await inDays(5));
@@ -1014,15 +1038,14 @@ async function main() {
   await page.goto(`${url}#/course/discrete?tab=practice&ladder=${ladderKey}&at=end`);
   await page.getByRole('button', { name: 'בוחן על הנושא' }).click();
   await page.locator('.sim-start').waitFor();
+  await page.getByText('נושא אחד נבחר.').waitFor();
   assert.equal(
-    await page.getByRole('button', { name: 'נושא אחד' }).getAttribute('aria-pressed'),
+    await page
+      .locator('.sim-quiz')
+      .getByRole('button', { name: picked, exact: true })
+      .getAttribute('aria-pressed'),
     'true',
-    'a quiz on one topic',
-  );
-  assert.equal(
-    await page.locator('.sim-topic select').inputValue(),
-    ladderKey,
-    'the topic of the ladder',
+    'a quiz on the topic of the ladder',
   );
   await page.getByRole('radio', { name: /^מבחן מלא/ }).check();
   await page.locator('.sim-part').first().waitFor();

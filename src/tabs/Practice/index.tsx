@@ -2,7 +2,7 @@ import type { StartHereProps } from '../../components/layout/CourseHero/StartHer
 import type { QuestionLinks } from '../../components/question/QuestionTags';
 import type { StudyMarks } from '../../components/question/StudyMenu';
 import { HARD, LADDER, SIM, SIM_ON, type PracticeAddress } from '../../hooks/usePracticeAddress';
-import { HARD_FOCUS } from '../../utils/shortExam';
+import { QUIZ_ALL, QUIZ_HARD } from '../../utils/shortExam';
 import type { Found } from '../../utils/questionSearch';
 import { nextTopic } from '../../utils/session';
 import type { PlanCardProps } from './Plan';
@@ -96,7 +96,9 @@ export default function Practice(props: Props) {
           next={next === null ? null : { key: next, name: state.topic(next).name }}
           openTopic={openTopic}
           showAll={() => showTopic(topic)}
-          shortExam={simulation.topics.some((t) => t.key === topic) ? shortExam(topic) : null}
+          shortExam={
+            simulation.quizGroups.some((g) => g.topics.includes(topic)) ? shortExam(topic) : null
+          }
           at={address.at || (source && address.lastAt(source))}
           go={address.setAt}
           shown={(key) => source && address.remember(source, key)}
@@ -115,7 +117,8 @@ export default function Practice(props: Props) {
       simRunning={running}
       openTopic={openTopic}
       openHard={() => goToPractice({ [HARD]: '1' })}
-      shortHard={simulation.hard > 0 ? shortExam(HARD_FOCUS) : null}
+      shortHard={simulation.hard > 0 ? shortExam(QUIZ_HARD) : null}
+      openQuiz={simulation.quizGroups.length ? shortExam(QUIZ_ALL) : null}
       openSim={() => goToPractice({ sim: '1' })}
     />
   );

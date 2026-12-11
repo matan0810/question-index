@@ -1,20 +1,14 @@
-import { useId } from 'react';
-import { STRINGS, simQuizHard } from '../../../strings';
-
-export interface QuizTopic {
-  key: string;
-  name: string;
-  /** How many questions a quiz on it may draw. */
-  supply: number;
-}
+import { STRINGS, simQuizChosen, simQuizHardOnly } from '../../../strings';
+import type { ChapterGroup } from '../../../utils/planTuning';
+import type { QuizFocus } from '../../../utils/shortExam';
+import TopicChips from '../TopicChips';
 
 interface Props {
-  /** The questions marked hard, or a topic. */
-  hard: boolean;
-  setHard: (hard: boolean) => void;
-  topic: string;
-  setTopic: (topic: string) => void;
-  topics: readonly QuizTopic[];
+  /** The topics a quiz may be on, by chapter. */
+  groups: readonly ChapterGroup[];
+  name: (topic: string) => string;
+  focus: QuizFocus;
+  setFocus: (focus: QuizFocus) => void;
   /** How many questions marked hard a quiz may draw. */
   hardCount: number;
   count: number;
@@ -23,50 +17,42 @@ interface Props {
   setCount: (count: number) => void;
 }
 
-// A quiz: where its questions come from, said in a line of how they are picked, and how many.
+// A quiz: its topics (all of them unless some are picked), only the hard ones if asked, and how
+// many questions.
 export default function SimQuiz(props: Props) {
-  const { hard, setHard, topic, setTopic, topics, hardCount, count, max, setCount } = props;
-  const id = useId();
+  const { groups, name, focus, setFocus, hardCount, count, max, setCount } = props;
+  const chosen = focus.topics.length;
   return (
     <fieldset className="sim-field sim-quiz">
-      <legend>{STRINGS.simQuizFrom}</legend>
-      <div className="plan-chips">
-        {hardCount > 0 && (
+      <legend>{STRINGS.simQuizTopics}</legend>
+      <p className="sim-note">
+        {chosen ? simQuizChosen(chosen) : STRINGS.simQuizAll}
+        {chosen > 0 && (
           <button
             type="button"
-            className="plan-chip"
-            aria-pressed={hard}
-            onClick={() => setHard(true)}
+            className="plan-link"
+            onClick={() => setFocus({ ...focus, topics: [] })}
           >
-            {simQuizHard(hardCount)}
+            {STRINGS.simQuizClear}
           </button>
         )}
-        {topics.length > 0 && (
-          <button
-            type="button"
-            className="plan-chip"
-            aria-pressed={!hard}
-            onClick={() => setHard(false)}
-          >
-            {STRINGS.simQuizTopic}
-          </button>
-        )}
-      </div>
-      {!hard && (
-        <div className="practice-pick sim-topic">
-          <label htmlFor={id} className="visually-hidden">
-            {STRINGS.simQuizTopic}
-          </label>
-          <select id={id} value={topic} onChange={(e) => setTopic(e.target.value)}>
-            {topics.map((t) => (
-              <option key={t.key} value={t.key}>
-                {t.name}
-              </option>
-            ))}
-          </select>
-        </div>
+      </p>
+      <TopicChips
+        groups={groups}
+        name={name}
+        known={focus.topics}
+        change={(topics) => setFocus({ ...focus, topics })}
+      />
+      {hardCount > 0 && (
+        <button
+          type="button"
+          className="plan-chip sim-hard"
+          aria-pressed={focus.hard}
+          onClick={() => setFocus({ ...focus, hard: !focus.hard })}
+        >
+          {simQuizHardOnly(hardCount)}
+        </button>
       )}
-      <p className="sim-note">{hard ? STRINGS.simQuizHardNote : STRINGS.simQuizTopicNote}</p>
       <div className="sim-count">
         <span>{STRINGS.simCount}</span>
         <button
