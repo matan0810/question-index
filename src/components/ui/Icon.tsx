@@ -84,6 +84,12 @@ const ICONS = {
   repeat: [{ path: 'M20 12a8 8 0 1 1-3-6.2M20 4v5h-5' }],
   reset: [{ path: 'M4 12a8 8 0 1 0 3-6.2M4 4v5h5' }],
   target: [{ circle: [12, 12, 8] }, { circle: [12, 12, 4] }],
+  // A dumbbell, for Practice: training (the owner's pick).
+  practice: [
+    { rect: [5.5, 6.5, 3.5, 11, 1.2], soft: true },
+    { rect: [15, 6.5, 3.5, 11, 1.2], soft: true },
+    { path: 'M3 10v4M21 10v4M9 12h6' },
+  ],
   trendUp: [{ path: 'M4 17l6-6 4 4 6-7' }, { path: 'M15 8h5v5' }],
   trendDown: [{ path: 'M4 7l6 6 4-4 6 7' }, { path: 'M15 16h5v-5' }],
   curve: [{ path: 'M4 20h16' }, { path: 'M4 16c4 0 6-9 16-11' }],

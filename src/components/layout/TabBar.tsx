@@ -8,7 +8,7 @@ import { PRACTICE_TAB_ID, TABS_ID } from './ids';
 // The ids are the addresses' `tab=` values; `search` keeps its old id so shared links work.
 const TABS = [
   { id: 'overview', label: STRINGS.tabOverview, icon: 'overview' },
-  { id: 'practice', label: STRINGS.tabPractice, icon: 'target' },
+  { id: 'practice', label: STRINGS.tabPractice, icon: 'practice' },
   { id: 'exams', label: STRINGS.tabExams, icon: 'exams' },
   { id: 'search', label: STRINGS.tabQuestions, icon: 'questions' },
   { id: 'insights', label: STRINGS.tabInsights, icon: 'insights' },
