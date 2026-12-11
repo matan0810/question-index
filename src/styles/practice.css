@@ -187,11 +187,6 @@
   font-size: 14px;
 }
 /* In a list, unmarked stays quiet and marked stands out, so the eye finds what is finished. */
-.walk-end-topics .pill-button[aria-pressed='false'] {
-  border: 1px solid var(--action-ink);
-  background: none;
-  color: var(--action-ink);
-}
 
 /* ---------- The simulation: one column, the paper's look, nothing that hints ---------- */
 .sim {
@@ -646,11 +641,8 @@ button.plan-topic:hover {
 :root[data-dark] .plan-date-input {
   color-scheme: dark;
 }
-.pill-button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-.pill-button.is-ghost {
+.pill-button.is-ghost,
+.walk-end-topics .pill-button[aria-pressed='false'] {
   border: 1px solid var(--action-ink);
   background: none;
   color: var(--action-ink);

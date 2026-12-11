@@ -10,9 +10,6 @@
   --danger: #c1440e;
   --danger-strong: #a83a0b;
   --info: #4a7aab;
-  --chip-theorem: #0f6b63;
-  --chip-ts: #d4a017;
-  --chip-calc: #7a5aab;
   --hard: #a0461b;
   --later: #b7871f;
   --recurring: #7a4fa0;
@@ -36,7 +33,6 @@
   --text: #4a3f35;
   --muted: #a09486;
   --subdued: #8a7d70;
-  --bar-bg: #f3eee6;
   --row-divider: #f3eee6;
   --card-shadow-soft: 0 1px 2px rgb(60 40 10 / 4%), 0 4px 14px rgb(60 40 10 / 5%);
   --hover-bg: #faf6ef;
@@ -48,12 +44,10 @@
   --action-text: var(--card-bg);
   --action-ink: var(--done-text);
   --hard-bg: #fbeee6;
-  --hard-border: #f3d6c4;
 
   --radius-card: 24px;
   --radius-control: 14px;
   --page-pad: 64px;
-  --gap: 18px;
 }
 
 :root[data-dark] {
@@ -77,7 +71,6 @@
   --text: #cbc4b8;
   --muted: #8d857a;
   --subdued: #a69e92;
-  --bar-bg: #2f2b26;
   --row-divider: #2c2823;
   --card-shadow-soft: 0 1px 2px rgb(0 0 0 / 30%);
   --hover-bg: #2a2620;
@@ -85,7 +78,6 @@
   --done-border: #2f5c42;
   --done-text: #9fdcb6;
   --hard-bg: #3a2419;
-  --hard-border: #5c3523;
 }
 
 /* A course or chapter colour carried as --c: as text it is lightened in the dark theme. */

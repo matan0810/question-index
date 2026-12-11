@@ -298,7 +298,3 @@
   color: var(--subdued);
   font-size: 0.85em;
 }
-.report-dialog .pill-button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}

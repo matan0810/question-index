@@ -559,7 +559,9 @@ button.filter-chip[aria-expanded='true'] {
   flex-wrap: wrap;
 }
 /* Where to start, and what is next: topics as quiet links, each with its chapter's dot. */
-.start-here {
+/* Where to start, or the days left in the plan, at the end of the header's row. */
+.start-here,
+.plan-countdown {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -742,7 +744,26 @@ button.filter-chip[aria-expanded='true'] {
   }
 }
 
-/* ---------- Confirm dialog ---------- */
+/* ---------- The main action of a card or dialog: a filled pill ---------- */
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--action);
+  color: var(--action-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pill-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- Dialogs (Dialog) ---------- */
 .dialog-backdrop {
   position: fixed;
   inset: 0;
@@ -1039,14 +1060,6 @@ button.filter-chip[aria-expanded='true'] {
 }
 
 /* With a study plan: the days left and today's topics, in place of where to start. */
-.plan-countdown {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-inline-start: auto;
-  font-size: 13px;
-}
 .plan-countdown-days {
   display: inline-flex;
   align-items: center;
