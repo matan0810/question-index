@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-11
+
 ### Added
 
 - A quiz ("בוחן") in one tap: a card on the Practice home with a topic chosen already and a
