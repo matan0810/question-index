@@ -15,6 +15,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   the site's new server and collected for the owner once a day. It appears once the server is
   set up.
 
+### Fixed
+
+- A browser that refuses to save (a private window, full storage) no longer breaks the page:
+  what was marked stays until the page is closed.
+
 ## [1.9.1] - 2026-12-11
 
 ### Security

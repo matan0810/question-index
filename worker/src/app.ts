@@ -13,8 +13,7 @@ const ROUTES: [method: string, path: string, run: Handler][] = [
   ['POST', '/reports', createReport],
 ];
 
-async function route(request: Request, env: Env): Promise<Response> {
-  const { pathname } = new URL(request.url);
+async function route(request: Request, env: Env, pathname: string): Promise<Response> {
   const here = ROUTES.filter(([, path]) => path === pathname);
   const run = here.find(([method]) => method === request.method)?.[2];
   if (run) return run(request, env);
@@ -26,13 +25,14 @@ async function route(request: Request, env: Env): Promise<Response> {
  * one log line (method, path and status: no address, no header, no body).
  */
 export async function handle(request: Request, env: Env): Promise<Response> {
+  const { pathname } = new URL(request.url);
   const cors = corsHeaders(request, env);
   const answer =
     request.method === 'OPTIONS'
       ? new Response(null, { status: 204, headers: cors })
-      : await guard(() => route(request, env));
+      : await guard(() => route(request, env, pathname));
   for (const [name, value] of Object.entries(cors)) answer.headers.set(name, value);
-  const known = ROUTES.some(([, path]) => path === new URL(request.url).pathname);
-  console.log(request.method, known ? new URL(request.url).pathname : '(other)', answer.status);
+  const known = ROUTES.some(([, path]) => path === pathname);
+  console.log(request.method, known ? pathname : '(other)', answer.status);
   return answer;
 }
