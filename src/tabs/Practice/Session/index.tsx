@@ -40,8 +40,10 @@ export default function Session(props: SessionProps) {
   const key = step?.found.key ?? '';
   useEffect(() => {
     if (key) shown?.(key);
+  }, [key, shown]);
+  useEffect(() => {
     ref.current?.scrollIntoView({ block: 'start' });
-  }, [key, atEnd, shown]);
+  }, [key, atEnd]);
 
   if (!step)
     return (

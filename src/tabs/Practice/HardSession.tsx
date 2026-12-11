@@ -5,7 +5,7 @@ import type { Found } from '../../utils/questionSearch';
 import { sessionSteps } from '../../utils/session';
 import Session, { type SessionProps } from './Session';
 
-type Shared = Omit<SessionProps, 'kicker' | 'title' | 'steps' | 'shown' | 'end'>;
+type Shared = Omit<SessionProps, 'kicker' | 'title' | 'steps' | 'end'>;
 
 interface Props extends Shared {
   questions: readonly Found[];

@@ -1,7 +1,7 @@
 import type { StartHereProps } from '../../components/layout/CourseHero/StartHere';
 import type { QuestionLinks } from '../../components/question/QuestionTags';
 import type { StudyMarks } from '../../components/question/StudyMenu';
-import type { PracticeAddress } from '../../hooks/usePracticeAddress';
+import { HARD, LADDER, type PracticeAddress } from '../../hooks/usePracticeAddress';
 import type { Found } from '../../utils/questionSearch';
 import { nextTopic } from '../../utils/session';
 import type { PlanCardProps } from './Plan';
@@ -57,7 +57,13 @@ export default function Practice(props: Props) {
   if (address.hard)
     return (
       <div className="practice">
-        <HardSession questions={hard} at={address.at} go={address.setAt} {...shared} />
+        <HardSession
+          questions={hard}
+          at={address.at || address.lastAt(HARD)}
+          go={address.setAt}
+          shown={(key) => address.remember(HARD, key)}
+          {...shared}
+        />
       </div>
     );
 
@@ -68,6 +74,7 @@ export default function Practice(props: Props) {
   const questions = review ? [review] : topic ? state.ladder(topic) : [];
   if (questions.length) {
     const next = nextTopic(topics, topic);
+    const source = review ? '' : `${LADDER}:${topic}`;
     return (
       <div className="practice">
         <LadderSession
@@ -84,8 +91,9 @@ export default function Practice(props: Props) {
           next={next === null ? null : { key: next, name: state.topic(next).name }}
           openTopic={openTopic}
           showAll={() => showTopic(topic)}
-          at={address.at}
+          at={address.at || (source && address.lastAt(source))}
           go={address.setAt}
+          shown={(key) => source && address.remember(source, key)}
           {...shared}
         />
       </div>

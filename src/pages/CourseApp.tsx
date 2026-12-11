@@ -120,7 +120,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
             />
             <CourseHero
               course={COURSE}
-              exams={exams}
+              exams={navigation.activeTab === 'practice' ? course.EXAMS : exams}
               filters={global}
               progress={
                 marked
@@ -137,6 +137,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
               }
               start={phone ? null : start}
               plan={countdown}
+              narrows={navigation.activeTab !== 'practice'}
             />
             <TabBar tab={navigation.activeTab} setTab={navigation.setActiveTab} />
             <CourseTabs

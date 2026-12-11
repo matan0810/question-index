@@ -44,7 +44,9 @@ address with the site, the site opens the course itself.
 **Colours that carry meaning** (the study labels, destructive actions, the question-type
 chips) are tokens too (`--danger`, `--info`, `--chip-*`), so they follow the theme. A choice
 from a list is the site's own menu (`SelectMenu`), never the browser's: it opens on the value
-held, arrows move along it, Enter or a tap chooses, Escape or a tap elsewhere closes. A list's
+held, arrows move along it, Enter or a tap chooses, Escape or a tap elsewhere closes. A
+menu that would run off the screen (its button wrapped to the start of a phone's row) opens
+from the button's other side. A list's
 order is a button that says what it is and what is in force ("מיון: מהחדש לישן"), opening
 the same menu. Anything a
 user can press is a real `<button>` or `<a>`: it is reached with the keyboard and announced by
@@ -137,7 +139,12 @@ today's questions and the questions marked hard are all walked one question at a
 the same head: "לתרגול" back home, "שאלה N מתוך M", what the session is ("נושא", "שאלת חזרה",
 "שאלות היום", "שאלות קשות"), its name or the question's topic, and a bar of how far along. Back
 and next move between the questions; the question shown is in the address (`at=<key>`, or
-`walk=<key>` for today's), so a reload keeps it. After the last one the same end for all:
+`walk=<key>` for today's), so a reload keeps it. Moving between questions replaces the
+address rather than adding to the history, so Back leaves the session; a session left that way
+or by another tab opens again on the question it showed last, while the course stays open (in
+memory, not saved). The header's years and lecturer are left out of Practice, which draws on
+every exam, and its numbers count every exam: a filter tapped there by mistake did nothing but
+cost the student their place. After the last one the same end for all:
 "סיימתם N שאלות", the session's questions by the student's marks ("נפתרו", "קשה", "להמשך", those
 there are), and what its source offers next: for a topic, "סיימתי את הנושא" (with a plan), "לנושא
 הבא" (the next in syllabus order that has questions), "עוד שאלה בנושא" (with a plan) and all its

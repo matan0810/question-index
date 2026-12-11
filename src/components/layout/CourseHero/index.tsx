@@ -32,10 +32,16 @@ interface Props {
   start: StartHereProps | null;
   /** With a study plan: the days left and today's topics. */
   plan: PlanCountdownProps | null;
+  /**
+   * Whether the years and the lecturer narrow the tab open. Practice draws on every exam, so
+   * there they are left out rather than tapped by mistake to no effect.
+   */
+  narrows: boolean;
 }
 
 // The course, its numbers, and the two filters that narrow every tab at once.
-export default function CourseHero({ course, exams, filters, progress, start, plan }: Props) {
+export default function CourseHero(props: Props) {
+  const { course, exams, filters, progress, start, plan, narrows } = props;
   return (
     <section className="course-hero">
       <div className="course-hero-row">
@@ -55,19 +61,23 @@ export default function CourseHero({ course, exams, filters, progress, start, pl
         role="group"
         aria-label={STRINGS.filtersLabel}
       >
-        <YearRangeFilter
-          years={filters.years}
-          from={filters.activeYearFrom}
-          to={filters.activeYearTo}
-          setFrom={filters.setActiveYearFrom}
-          setTo={filters.setActiveYearTo}
-          clear={filters.clearYearFilter}
-        />
-        <LecturerFilter
-          lecturers={filters.lecturers}
-          value={filters.activeLecturer}
-          setValue={filters.setActiveLecturer}
-        />
+        {narrows && (
+          <>
+            <YearRangeFilter
+              years={filters.years}
+              from={filters.activeYearFrom}
+              to={filters.activeYearTo}
+              setFrom={filters.setActiveYearFrom}
+              setTo={filters.setActiveYearTo}
+              clear={filters.clearYearFilter}
+            />
+            <LecturerFilter
+              lecturers={filters.lecturers}
+              value={filters.activeLecturer}
+              setValue={filters.setActiveLecturer}
+            />
+          </>
+        )}
         {plan && <PlanCountdown {...plan} />}
         {progress ? <StudyProgress {...progress} /> : start && <StartHere {...start} />}
       </div>

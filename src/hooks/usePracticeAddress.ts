@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react';
 import { useUrlParam } from './useUrlParam';
 import type { Params, SetParams } from './params';
 
@@ -25,6 +26,14 @@ export const opensPractice = (params: Params): boolean => PRACTICE_KEYS.some((k)
 export function usePracticeAddress(params: Params, setParams: SetParams) {
   const [walk, setWalk] = useUrlParam(params, setParams, WALK);
   const [at, setAt] = useUrlParam(params, setParams, AT);
+  // The question each session last showed, by its source, while the course stays open: a
+  // session left by Back or by another tab opens again where it stopped.
+  const [last, setLast] = useState<ReadonlyMap<string, string>>(() => new Map());
+  const remember = useCallback(
+    (source: string, key: string) =>
+      setLast((m) => (m.get(source) === key ? m : new Map(m).set(source, key))),
+    [],
+  );
   return {
     ladder: params.get(LADDER) ?? '',
     review: params.get(REVIEW) ?? '',
@@ -34,6 +43,9 @@ export function usePracticeAddress(params: Params, setParams: SetParams) {
     hard: params.get(HARD) === '1',
     at,
     setAt,
+    /** Where a session by this source stopped, or nothing. */
+    lastAt: (source: string) => last.get(source) ?? '',
+    remember,
   };
 }
 

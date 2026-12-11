@@ -918,8 +918,22 @@ async function main() {
   const picked = await page.locator('.practice-pick select option:checked').innerText();
   await page.locator('.practice-pick').getByRole('button', { name: 'לתרגל' }).click();
   await page.locator('.session-head h2').getByText(picked, { exact: true }).waitFor();
+  assert.equal(
+    await page.locator('.year-filter, .lecturer-filter').count(),
+    0,
+    'the header filters, which Practice does not use, are left out of it',
+  );
+  // Left by Back, a session opens again where it stopped.
+  await page.locator('.walk-next').click();
+  await page.locator('.walk-count').getByText('שאלה 2 מתוך').waitFor();
+  await page.goBack();
+  await page.locator('.practice-home').waitFor();
+  await page.locator('.practice-pick select').selectOption({ label: picked });
+  await page.locator('.practice-pick').getByRole('button', { name: 'לתרגל' }).click();
+  await page.locator('.walk-count').getByText('שאלה 2 מתוך').waitFor();
   await page.locator('.session-head').getByRole('button', { name: 'לתרגול' }).click();
   await page.locator('.practice-home').waitFor();
+  await page.locator('.year-filter').waitFor({ state: 'detached' });
   await page.goto(`${url}#/course/discrete?tab=exams`);
   await page.locator('.exams-aside').waitFor();
   assert.equal(
@@ -1165,6 +1179,24 @@ async function main() {
     0,
     'the header stays short',
   );
+
+  // The lecturer's menu stays on the screen, whichever lecturer is chosen: a name that wraps
+  // its button to the start of the row once pushed it off the side.
+  await phone.goto(`${url}#/course/algebra2`);
+  const lecturerMenu = phone.locator('.course-hero .select-menu').last();
+  await lecturerMenu.locator('button').click();
+  const names = (await lecturerMenu.locator('[role="option"]').allInnerTexts()).map((n) =>
+    n.trim(),
+  );
+  await phone.keyboard.press('Escape');
+  for (const name of names) {
+    await lecturerMenu.locator('button').click();
+    await lecturerMenu.getByRole('option', { name, exact: true }).click();
+    await lecturerMenu.locator('button').click();
+    const box = await lecturerMenu.locator('[role="listbox"]').boundingBox();
+    assert.ok(box && box.x >= 0 && box.x + box.width <= 390, `${name}: the menu fits the screen`);
+    await phone.keyboard.press('Escape');
+  }
 
   await phone.goto(`${url}#/course/discrete?tab=exams`);
   const phoneRow = await phone.locator('.exam-item-main small').first().innerText();

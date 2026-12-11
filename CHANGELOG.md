@@ -9,6 +9,17 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Fixed
+
+- A practice left by Back (after a filter tapped by mistake, say) or by another tab opens again
+  on the question it was at, rather than on the first.
+- On a phone, the lecturer's menu no longer runs off the side of the screen.
+
+### Changed
+
+- The header's years and lecturer are left out of Practice, which uses every exam whatever
+  they say, so they can no longer be tapped there by mistake.
+
 ## [1.8.0] - 2026-12-11
 
 ### Added
