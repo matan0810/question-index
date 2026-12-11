@@ -52,7 +52,7 @@ screen readers.
 
 **On a phone** the header is compact, so the tabs are on the first screen, not below it: the
 numbers are one quiet line under the course's name, not a card, and the year range drops its
-word so both filters share a line. "Where to start" opens Overview instead of the header.
+word so both filters share a line. "Where to start" sits on Practice's home instead of the header.
 
 ## 3. Behaviour
 
@@ -85,10 +85,12 @@ its list holds only lecturers with an exam in the chosen years, and the one chos
 
 Under the filters, the student's way in (`src/utils/studyGuide.ts`). Before any mark: "where to
 start", the first 3 topics in the study plan's order (see Study plan), over the exams in view;
-a topic, not an exam, since practising by topic is what the site is for. Over the header's
+a topic, not an exam, since practising by topic is what the site is for, and a click opens its
+ladder in Practice. Over the header's
 default years it starts on the plan's first topic, so the two point the same way. Once something is marked: how many
 questions are solved, a link to the questions marked hard and one to those for later (each
-only when there are any), and the next topic: the first of the top 8 in that order neither solved nor marked hard.
+only when there are any), and the next topic: the first of the top 8 in that order neither solved nor marked hard,
+opening its ladder in Practice.
 On a phone the bar goes, so the tabs stay on the first screen.
 
 The gear in the top bar opens the settings, at the side of a wide screen and from the bottom of
@@ -103,7 +105,7 @@ small "i" that opens one line on how to read them, in the card, and folds it awa
 
 ### Overview
 
-On top, "what the exam looks like", from the course's latest exam: each chapter as a row in its
+What the course is, read before studying; nothing to practise (that is Practice). On top, "what the exam looks like", from the course's latest exam: each chapter as a row in its
 colour with its points, what it asks and its warning, then the rules (time, material, points).
 It is read once before studying, so it sits here rather than on every tab.
 
@@ -125,13 +127,17 @@ plan, Topic ladder and Simulation). Anything of Practice in an address opens Pra
 old addresses on Questions (`tab=search&ladder=…`, `walk=…`) and Exams (`tab=exams&sim=1`)
 still work. Another tab leaves what Practice had open behind.
 
-With nothing open, three cards:
+Every way to practise leads here: the plan, where to start and the header's next topic (a
+topic's ladder), the questions marked hard, and the simulation. Browsing a topic's questions
+in full stays in Questions.
 
-- **"היום":** while the plan studies, the same start of today's walk and today's topics (with
-  the review question and the hard ones) as the plan's card, without the ⋯ that moves a topic,
-  which stays with the plan. Without a plan, or in its last days, a line and a link to the plan.
+With nothing open, from the top: where to start (on a phone, before any mark; on a wide screen
+it is in the header), the whole study plan (see Study plan), then three cards:
+
 - **"נושא לבחירה":** any topic with questions, in syllabus order, opens its ladder, plan or not;
   "לתרגול" above a ladder returns home.
+- **"שאלות קשות":** only while some are marked hard: how many, and "לתרגל" opens them as a list
+  (`hard=1`), the same the plan's review offers.
 - **"סימולציה של מבחן":** its intro and "להתחיל סימולציה", or "להמשיך סימולציה" while one runs.
 
 ### Heatmap
@@ -285,7 +291,7 @@ switch is no longer read.
 
 ### Study plan
 
-On top of Overview (`src/utils/studyPlan.ts`, `useStudyPlan`). It asks one thing, the exam's
+On top of Practice (`src/utils/studyPlan.ts`, `useStudyPlan`). It asks one thing, the exam's
 day (from tomorrow to a year ahead), and decides the rest: no settings, no reminders. It is
 built over all the course's exams, not the header's filters, so it stays put while the student
 looks around.
@@ -514,8 +520,8 @@ and shows one of three screens by what is saved.
 Four short steps over the course page (`src/components/layout/Guide`, `useGuide`), each
 lighting up what it speaks of while the rest of the page is dimmed, with its card at the
 bottom so it never covers the lit part: what the site holds and its tabs (the tab bar), the
-two header filters that narrow every tab (the filters), the study plan in Overview (the plan
-card; on another tab the page is only dimmed), and the marks of a question (a picture of
+two header filters that narrow every tab (the filters), and the study plan
+in Practice (its tab), and the marks of a question (a picture of
 them). A step is added only for a big feature a new student would not find alone. Next, skip, or Escape; the last step's button starts.
 
 It opens by itself only on a first visit: never closed on this device (`guideSeen`) and no
@@ -551,6 +557,7 @@ Hash addresses, so GitHub Pages serves every one of them.
 | `…&ladder=<topic>&review=<key>` | Practice, the day's review question (plan)           |
 | `…&exam=<code>`                 | Exams, the open exam                                 |
 | `…&tab=practice&sim=1`          | Practice, the simulation                             |
+| `…&tab=practice&hard=1`         | Practice, the questions marked hard                  |
 | `…&activeLecturer=`             | The header's lecturer filter                         |
 | `…&guide=1`                     | The first-visit guide, open                          |
 

@@ -104,7 +104,7 @@ async function main() {
   for (const [title, lit] of [
     ['כל שאלה מכל מבחן', '#course-tabs'],
     ['מסננים פעם אחת', '#course-filters'],
-    ['תוכנית עד המבחן', '#study-plan'],
+    ['תוכנית עד המבחן', '#practice-tab'],
     ['מסמנים תוך כדי', null],
   ]) {
     const guide = page.getByRole('dialog', { name: title });
@@ -447,7 +447,7 @@ async function main() {
   await page.goto(`${url}#/course/discrete`);
   const start = page.locator('.start-here .topic-link').first();
   await start.click();
-  await page.waitForFunction(() => /tab=search.*topic=|topic=.*tab=search/.test(location.hash));
+  await page.waitForFunction(() => /[?&]ladder=/.test(location.hash));
   const row = page.locator('.question-row').first();
   await row.getByRole('button', { name: 'סימון השאלה' }).click();
   await page.getByRole('menuitemcheckbox', { name: 'קשה' }).click();
@@ -457,15 +457,26 @@ async function main() {
   await page.waitForFunction(() => document.querySelectorAll('.question-row').length === 1, null, {
     timeout: 3000,
   });
+  await page.goto(`${url}#/course/discrete?tab=practice`);
+  await page
+    .locator('.practice-card', { hasText: 'שאלות קשות' })
+    .getByRole('button', { name: 'לתרגל' })
+    .click();
+  await page.waitForFunction(() => /[?&]hard=1/.test(location.hash));
+  await page.waitForFunction(() => document.querySelectorAll('.question-row').length === 1, null, {
+    timeout: 3000,
+  });
   await page.getByRole('button', { name: 'הגדרות' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'ניקוי הסימונים' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'ניקוי', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   await page.locator('.start-here').waitFor();
-  step('guide: a new student starts from a topic; a question marked hard is one tap away');
+  step(
+    'guide: a new student starts from a topic; a question marked hard is one tap away, and practised from Practice',
+  );
 
-  // The study plan: one date, then today's topics, in Overview and in the header.
-  await page.goto(`${url}#/course/discrete`);
+  // The study plan: one date, then today's topics, in Practice and in the header.
+  await page.goto(`${url}#/course/discrete?tab=practice`);
   const plan = page.getByRole('region', { name: 'התוכנית שלי' });
   const examDay = await page.evaluate(() => {
     const d = new Date();
@@ -525,7 +536,7 @@ async function main() {
   );
   await page.locator('.questions-count').getByText('בלי מבחני הסימולציה').waitFor();
   // A finished topic stays in today's topics, checked: the mark never moves the plan.
-  await page.goto(`${url}#/course/discrete`);
+  await page.goto(`${url}#/course/discrete?tab=practice`);
   await plan
     .locator('button.plan-topic.is-finished')
     .getByText(topicName, { exact: true })
@@ -547,7 +558,7 @@ async function main() {
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   await page.locator('.plan-countdown').waitFor({ state: 'detached' });
-  await page.goto(`${url}#/course/discrete`);
+  await page.goto(`${url}#/course/discrete?tab=practice`);
   await plan.getByRole('button', { name: 'בניית התוכנית' }).waitFor();
   step(
     'plan: a date builds it, it survives a reload, a topic opens its ladder, takes more questions and stays when marked finished, more topics join today, the settings delete it',
@@ -576,7 +587,7 @@ async function main() {
     localStorage.setItem('plan_80181', JSON.stringify({ ...saved, day }));
   }, yesterday);
   // A new hash alone keeps the page; the plan is read again only on a load.
-  await page.goto(`${url}#/course/discrete`);
+  await page.goto(`${url}#/course/discrete?tab=practice`);
   await page.reload();
   await plan.locator('.plan-review button').click();
   await page.waitForFunction(
@@ -589,7 +600,7 @@ async function main() {
 
   // The day's questions one at a time: next and back, the finish mark at a topic's last
   // question, resumed where it stopped, and more at the end.
-  await page.goto(`${url}#/course/discrete`);
+  await page.goto(`${url}#/course/discrete?tab=practice`);
   await plan.getByRole('button', { name: 'להתחיל את היום' }).click();
   await page.waitForFunction(() => /[?&]walk=/.test(location.hash));
   const walkCount = page.locator('.walk-count');
@@ -637,13 +648,13 @@ async function main() {
   );
 
   // A question marked hard comes back the next day, as a row of today's list and in the walk.
-  await page.goto(`${url}#/course/discrete`);
+  await page.goto(`${url}#/course/discrete?tab=practice`);
   await plan.getByLabel('תאריך המבחן').fill(await inDays(12));
   await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
   await plan.locator('button.plan-topic').first().click();
   await page.locator('.question-row').first().getByRole('button', { name: 'סימון השאלה' }).click();
   await page.getByRole('menuitemcheckbox', { name: 'קשה' }).click();
-  await page.goto(`${url}#/course/discrete`);
+  await page.goto(`${url}#/course/discrete?tab=practice`);
   await plan.locator('button.plan-topic').first().waitFor();
   assert.equal(await plan.locator('.plan-review-tag.is-hard').count(), 0, 'not on the day marked');
   await page.evaluate((day) => {
@@ -677,7 +688,7 @@ async function main() {
   step('plan: a question marked hard comes back the next day, in the list and in the walk');
 
   // Editing the plan: a topic to tomorrow, to another day, out of the plan and back, to today.
-  await page.goto(`${url}#/course/discrete`);
+  await page.goto(`${url}#/course/discrete?tab=practice`);
   await plan.getByLabel('תאריך המבחן').fill(await inDays(12));
   await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
   const todayNames = () =>
@@ -721,7 +732,7 @@ async function main() {
   );
 
   // Settings, folded under the date: today kept free, the goal to pass, a topic already known.
-  await page.goto(`${url}#/course/discrete`);
+  await page.goto(`${url}#/course/discrete?tab=practice`);
   await plan.getByLabel('תאריך המבחן').fill(await inDays(12));
   await plan.getByText('להתאים את התוכנית', { exact: true }).click();
   const [todayName, todayCell, weekLater, examEve] = await page.evaluate(() => {
@@ -781,7 +792,7 @@ async function main() {
     await page.getByRole('radio', { name: 'כל הקורס' }).isChecked(),
     'the simulation is on the whole course unless asked',
   );
-  await page.goto(`${url}#/course/discrete`);
+  await page.goto(`${url}#/course/discrete?tab=practice`);
   await page.getByRole('button', { name: 'הגדרות' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
@@ -853,7 +864,7 @@ async function main() {
   assert.deepEqual(afterCancel[0].used, simKeys, 'its questions are given back');
   assert.deepEqual(afterCancel[1], marks[0], 'nothing marked');
   // From the plan, in its last days.
-  await page.goto(`${url}#/course/discrete`);
+  await page.goto(`${url}#/course/discrete?tab=practice`);
   await plan.getByLabel('תאריך המבחן').fill(await inDays(5));
   await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
   await plan.locator('.plan-topics > li.has-menu').first().waitFor();
@@ -867,7 +878,10 @@ async function main() {
     [two, dayBefore],
   );
   await page.reload();
-  await page.getByRole('button', { name: 'להתחיל סימולציה' }).click();
+  await page
+    .getByRole('region', { name: 'חזרה אחרונה' })
+    .getByRole('button', { name: 'להתחיל סימולציה' })
+    .click();
   await page.locator('.sim-start').waitFor();
   assert.match(
     page.url(),
@@ -886,7 +900,7 @@ async function main() {
   await page.goto(`${url}#/course/discrete?tab=practice`);
   await page.locator('.practice-pick select').selectOption({ index: 2 });
   const picked = await page.locator('.practice-pick select option:checked').innerText();
-  await page.getByRole('button', { name: 'לתרגל' }).click();
+  await page.locator('.practice-pick').getByRole('button', { name: 'לתרגל' }).click();
   await page.locator('.ladder-head h2').getByText(picked, { exact: true }).waitFor();
   await page.getByRole('button', { name: 'לתרגול' }).click();
   await page.locator('.practice-home').waitFor();
@@ -1023,7 +1037,7 @@ async function main() {
   await listing.getByRole('button', { name: 'מכוסים' }).click();
   await closeSettings();
   await page.locator('.question-row .covered').first().waitFor();
-  await page.goto(`${url}#/course/discrete`);
+  await page.goto(`${url}#/course/discrete?tab=practice`);
   await page.locator('.plan-reserved').getByRole('button', { name: 'שינוי' }).click();
   await settings.getByRole('group', { name: 'כמה מהאחרונים' }).waitFor();
   await closeSettings();
@@ -1127,9 +1141,9 @@ async function main() {
     { timeout: 3000 },
   );
 
-  // Where to start opens Overview on a phone, not the header.
-  await phone.goto(`${url}#/course/discrete`);
-  await phone.locator('.overview-start .topic-link').first().waitFor();
+  // Where to start opens Practice on a phone, not the header.
+  await phone.goto(`${url}#/course/discrete?tab=practice`);
+  await phone.locator('.practice-start .topic-link').first().waitFor();
   assert.equal(
     await phone.locator('.course-hero .start-here').count(),
     0,
@@ -1148,7 +1162,7 @@ async function main() {
   const tabsTop = await phone.getByRole('tablist').evaluate((el) => el.getBoundingClientRect().top);
   assert.ok(tabsTop < 600, `the tabs start at ${tabsTop}px: they should be on the first screen`);
   step(
-    'phone: the home page and every tab fit the width, the tabs are on the first screen, where to start opens Overview, the filter sheet narrows the questions, an exam opens over the list',
+    'phone: the home page and every tab fit the width, the tabs are on the first screen, where to start opens Practice, the filter sheet narrows the questions, an exam opens over the list',
   );
   await context.close();
 

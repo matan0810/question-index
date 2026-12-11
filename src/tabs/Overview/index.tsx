@@ -1,12 +1,10 @@
 import { useMemo } from 'react';
-import StartHere, { type StartHereProps } from '../../components/layout/CourseHero/StartHere';
 import type { Chapter, Exam, ExamFormat, QuestionType } from '../../courses/types';
 import { STRINGS } from '../../strings';
 import { topicChapters } from '../../utils/insights';
 import { chapterShares, topicRanking, typeRanking } from '../../utils/overview';
 import ChapterCard from './ChapterCard';
 import ExamFormatCard from './ExamFormatCard';
-import PlanCard, { type PlanCardProps } from './Plan';
 import TopicRanking from './TopicRanking';
 import TypeCard from './TypeCard';
 
@@ -21,12 +19,10 @@ export interface OverviewProps {
   goToType: (type: string) => void;
   /** The latest exam's shape, shown on top. */
   format: ExamFormat;
-  /** Where to start, shown here when the header has no room for it. */
-  start: StartHereProps | null;
-  plan: PlanCardProps;
 }
 
-// What the course asks most: its topics ranked, and the split by chapter and by question type.
+// The course itself, the same for every student: what its exam looks like, the topics it asks
+// most, and the split by chapter and by question type. What is the student's own is in Practice.
 export default function Overview(props: OverviewProps) {
   const { exams, chapters, isExcluded } = props;
   const topics = useMemo(() => topicRanking(exams), [exams]);
@@ -38,12 +34,6 @@ export default function Overview(props: OverviewProps) {
   const colorOf = (topic: string) => chapters.find((c) => c.key === chapterOf.get(topic))?.color;
   return (
     <>
-      {props.start && (
-        <div className="overview-start">
-          <StartHere {...props.start} />
-        </div>
-      )}
-      <PlanCard {...props.plan} />
       <ExamFormatCard chapters={chapters} format={props.format} />
       <div className="overview">
         <TopicRanking

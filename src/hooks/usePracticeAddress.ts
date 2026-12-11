@@ -9,9 +9,11 @@ export const REVIEW = 'review';
 export const WALK = 'walk';
 /** The simulation of an exam. */
 export const SIM = 'sim';
+/** The questions the student marked hard, to practise again. */
+export const HARD = 'hard';
 
 /** The Practice tab's own address keys: what is open in it. With none, its home. */
-export const PRACTICE_KEYS = [LADDER, REVIEW, WALK, SIM];
+export const PRACTICE_KEYS = [LADDER, REVIEW, WALK, SIM, HARD];
 
 /** Whether an address opens something of Practice: also how old addresses on other tabs read. */
 export const opensPractice = (params: Params): boolean => PRACTICE_KEYS.some((k) => params.has(k));
@@ -26,6 +28,7 @@ export function usePracticeAddress(params: Params, setParams: SetParams) {
     walk,
     setWalk,
     sim: params.get(SIM) === '1',
+    hard: params.get(HARD) === '1',
   };
 }
 

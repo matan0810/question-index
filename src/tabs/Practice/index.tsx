@@ -1,9 +1,12 @@
+import type { StartHereProps } from '../../components/layout/CourseHero/StartHere';
 import type { QuestionLinks } from '../../components/question/QuestionTags';
 import type { StudyMarks } from '../../components/question/StudyMenu';
 import Icon from '../../components/ui/Icon';
 import type { PracticeAddress } from '../../hooks/usePracticeAddress';
 import { STRINGS } from '../../strings';
-import type { PlanCardProps } from '../Overview/Plan';
+import type { Found } from '../../utils/questionSearch';
+import type { PlanCardProps } from './Plan';
+import HardView from './HardView';
 import LadderView from './LadderView';
 import PracticeHome from './PracticeHome';
 import Simulation, { type SimulationProps } from './Simulation';
@@ -13,6 +16,10 @@ interface Props extends QuestionLinks {
   address: PracticeAddress;
   plan: PlanCardProps;
   simulation: SimulationProps;
+  /** The questions marked hard. */
+  hard: readonly Found[];
+  /** Where to start, when the header has no room for it (a phone). */
+  start: StartHereProps | null;
   study: StudyMarks;
   chapterColor: (chapter: string) => string;
   goToExam: (code: string) => void;
@@ -20,14 +27,13 @@ interface Props extends QuestionLinks {
   goToPractice: (values: Readonly<Record<string, string>>) => void;
   /** All a topic's questions, in Questions. */
   showTopic: (topic: string) => void;
-  goToPlan: () => void;
 }
 
 // Practice: the plan's ladders and today's walk, a topic of the student's choice, and the
 // simulation, each on its own address; with none open, what there is to practise.
 export default function Practice(props: Props) {
-  const { address, plan, simulation, study, chapterColor, goToExam, ...links } = props;
-  const { goToPractice, showTopic, goToPlan, ...questionLinks } = links;
+  const { address, plan, simulation, hard, start, study, chapterColor, goToExam, ...links } = props;
+  const { goToPractice, showTopic, ...questionLinks } = links;
   const state = plan.state;
   const home = () => goToPractice({});
   const shared = { chapterColor, goToExam, study, ...questionLinks };
@@ -42,13 +48,22 @@ export default function Practice(props: Props) {
   if (address.walk && state.walk.length)
     return (
       <div className="practice">
-        <TodayWalk
-          at={address.walk}
-          go={address.setWalk}
-          plan={state}
-          toPlan={goToPlan}
-          {...shared}
-        />
+        <TodayWalk at={address.walk} go={address.setWalk} plan={state} toPlan={home} {...shared} />
+      </div>
+    );
+
+  const back = (
+    <button type="button" className="text-button practice-back" onClick={home}>
+      <Icon name="chevronStart" size={15} />
+      {STRINGS.practiceBack}
+    </button>
+  );
+
+  if (address.hard)
+    return (
+      <div className="practice">
+        {back}
+        <HardView questions={hard} {...shared} />
       </div>
     );
 
@@ -60,10 +75,7 @@ export default function Practice(props: Props) {
   if (rungs.length)
     return (
       <div className="practice">
-        <button type="button" className="text-button practice-back" onClick={home}>
-          <Icon name="chevronStart" size={15} />
-          {STRINGS.practiceBack}
-        </button>
+        {back}
         <LadderView
           topic={topic}
           rungs={rungs}
@@ -82,10 +94,12 @@ export default function Practice(props: Props) {
   return (
     <PracticeHome
       plan={plan}
+      start={start}
+      hard={hard.length}
       simRunning={simulation.state.current !== null}
       openTopic={(t) => goToPractice({ ladder: t })}
+      openHard={() => goToPractice({ hard: '1' })}
       openSim={() => goToPractice({ sim: '1' })}
-      goToPlan={goToPlan}
     />
   );
 }

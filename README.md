@@ -11,6 +11,8 @@ Live at https://matan0810.github.io/question-index/
 
 - **Overview:** topics, chapters and question types by how often they are asked; a click opens
   the questions.
+- **Practice:** the study plan up to the exam day, any topic as a short ladder of questions, the
+  questions marked hard, and a simulation of the exam.
 - **Heatmap:** topic × year, chapters that open to their topics, to see at a glance what was asked when.
 - **Exams:** every exam in full, by date or lecturer, with its parts and its questions.
 - **Search:** every question, filtered by topic, chapter, type, year, session, semester,

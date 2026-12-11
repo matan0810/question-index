@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import Icon from '../../components/ui/Icon';
 import type { PlanTopic } from '../../hooks/useStudyPlan';
 import { STRINGS, walkFinishTopic } from '../../strings';
-import PlanMore from '../Overview/Plan/PlanMore';
+import PlanMore from './Plan/PlanMore';
 
 interface Props {
   /** Today's topics, in the walk's order. */

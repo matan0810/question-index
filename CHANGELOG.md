@@ -11,11 +11,14 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Added
 
-- A Practice tab ("תרגול"), after Overview: today's practice from the plan, any topic of the
-  student's choice as a short ladder of questions, and the simulation.
+- A Practice tab ("תרגול"), after Overview: the study plan, any topic of the student's choice
+  as a short ladder of questions, the questions marked hard, and the simulation.
 
 ### Changed
 
+- The study plan moved from Overview to the top of Practice, and Overview is about the course
+  alone. Where to start, the header's next topic and the questions marked hard open in Practice
+  too; the marked-hard ones have a card there while there are any.
 - The plan's topics, today's questions and the simulation open in Practice rather than in
   Questions and Exams; old links still open them. The simulation button left the exams list.
 - A question kept for a simulation is shown and covered again by one eye beside its ⋯ (an

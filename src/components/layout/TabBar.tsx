@@ -1,7 +1,7 @@
 import { STRINGS } from '../../strings';
 import type { TabId } from '../../utils/coursePage';
 import Icon, { type IconName } from '../ui/Icon';
-import { TABS_ID } from './ids';
+import { PRACTICE_TAB_ID, TABS_ID } from './ids';
 
 // The order a student works in: the picture, practice, the exams, the questions, then the
 // analysis.
@@ -26,6 +26,7 @@ export default function TabBar({ tab, setTab }: Props) {
       {TABS.map((t) => (
         <button
           key={t.id}
+          id={t.id === 'practice' ? PRACTICE_TAB_ID : undefined}
           type="button"
           role="tab"
           aria-selected={tab === t.id}

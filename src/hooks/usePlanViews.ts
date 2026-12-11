@@ -1,9 +1,9 @@
 import { useCallback, useMemo } from 'react';
 import type { PlanCountdownProps } from '../components/layout/CourseHero/PlanCountdown';
-import type { PlanCardProps } from '../tabs/Overview/Plan';
+import type { PlanCardProps } from '../tabs/Practice/Plan';
 import type { StudyPlanState } from './useStudyPlan';
 import type { useTabNavigation } from './useTabNavigation';
-import { LADDER, REVIEW, WALK } from './usePracticeAddress';
+import { HARD, LADDER, REVIEW, WALK } from './usePracticeAddress';
 
 /** What the course page shows of the study plan: the header's countdown and Overview's card. */
 export function usePlanViews(
@@ -15,7 +15,7 @@ export function usePlanViews(
   /** A simulation is under way. */
   simRunning: boolean,
 ) {
-  const { goToQuestions, goToPractice, goToSim } = navigation;
+  const { goToPractice, goToSim } = navigation;
   const openTopic = useCallback(
     // A topic's ladder, which never holds a question of an exam kept for a simulation.
     (topic: string) => goToPractice({ [LADDER]: topic }),
@@ -26,7 +26,7 @@ export function usePlanViews(
     [goToPractice],
   );
   const openWalk = useCallback((key: string) => goToPractice({ [WALK]: key }), [goToPractice]);
-  const openHard = useCallback(() => goToQuestions({ progress: 'hard' }), [goToQuestions]);
+  const openHard = useCallback(() => goToPractice({ [HARD]: '1' }), [goToPractice]);
   const { plan, topic } = state;
 
   const countdown = useMemo((): PlanCountdownProps | null => {

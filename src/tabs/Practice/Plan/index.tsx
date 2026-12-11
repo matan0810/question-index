@@ -11,7 +11,6 @@ import { walkResume } from '../../../utils/planWalk';
 import PlanTopics from './PlanTopics';
 import TopicMenu from './TopicMenu';
 import PlanSetup from './PlanSetup';
-import { PLAN_ID } from '../../../components/layout/ids';
 
 export interface PlanCardProps {
   state: StudyPlanState;
@@ -38,7 +37,7 @@ export default function PlanCard(props: PlanCardProps) {
   const [editing, setEditing] = useState(false);
   const { plan, exam, today } = state;
   const card = (title: string, aside: ReactNode, body: ReactNode) => (
-    <section className="plan" id={PLAN_ID} aria-label={title}>
+    <section className="plan" aria-label={title}>
       <div className="plan-head">
         <span className="plan-icon">
           <Icon name="calendar" size={19} />

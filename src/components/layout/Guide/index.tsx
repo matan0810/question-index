@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { guideStep, STRINGS } from '../../../strings';
 import Icon, { type IconName } from '../../ui/Icon';
-import { FILTERS_ID, PLAN_ID, TABS_ID } from '../ids';
+import { FILTERS_ID, PRACTICE_TAB_ID, TABS_ID } from '../ids';
 import GuideMarks from './GuideMarks';
 import GuideSpotlight from './GuideSpotlight';
 
@@ -21,7 +21,12 @@ const STEPS: readonly Step[] = [
     title: STRINGS.guideFiltersTitle,
     body: STRINGS.guideFiltersBody,
   },
-  { target: PLAN_ID, icon: 'calendar', title: STRINGS.guidePlanTitle, body: STRINGS.guidePlanBody },
+  {
+    target: PRACTICE_TAB_ID,
+    icon: 'calendar',
+    title: STRINGS.guidePlanTitle,
+    body: STRINGS.guidePlanBody,
+  },
   { target: null, icon: 'check', title: STRINGS.guideMarksTitle, body: STRINGS.guideMarksBody },
 ];
 

@@ -1,5 +1,6 @@
 import { chapterColorOf } from '../utils/chapters';
 import type { StartHereProps } from '../components/layout/CourseHero/StartHere';
+import type { Found } from '../utils/questionSearch';
 import type { StudyMarks } from '../components/question/StudyMenu';
 import type { CourseData, Exam, ExamFormat } from '../courses/types';
 import type { useExamFilters } from '../hooks/useExamFilters';
@@ -9,7 +10,7 @@ import ExamsTab from '../tabs/Exams';
 import Heatmap from '../tabs/Heatmap';
 import Insights from '../tabs/Insights';
 import Overview from '../tabs/Overview';
-import type { PlanCardProps } from '../tabs/Overview/Plan';
+import type { PlanCardProps } from '../tabs/Practice/Plan';
 import QuestionsTab from '../tabs/Questions';
 import Practice from '../tabs/Practice';
 import type { SimulationProps } from '../tabs/Practice/Simulation';
@@ -38,8 +39,10 @@ interface Props {
   start: StartHereProps | null;
   /** For Insights: shows every year, when the years chosen are too few to compare. */
   widenYears: (() => void) | null;
-  /** The study plan, on top of Overview. */
+  /** The study plan, on top of Practice. */
   plan: PlanCardProps;
+  /** The questions marked hard, for Practice. */
+  hard: readonly Found[];
   /** What Practice has open. */
   practice: PracticeAddress;
   /** The simulation, in Practice. */
@@ -97,13 +100,14 @@ export default function CourseTabs(props: Props) {
           address={practice}
           plan={plan}
           simulation={simulation}
+          hard={props.hard}
+          start={start}
           study={study}
           chapterColor={chapterColorOf(course.CHAPTERS)}
           goToExam={navigation.goToExam}
           goToPractice={navigation.goToPractice}
           // From a ladder to all the topic's questions, the reserved left out as the plan does.
           showTopic={(topic) => navigation.goToQuestions({ topic, [HIDE_RESERVED]: '1' })}
-          goToPlan={navigation.goToPlan}
           topicName={(t) => course.TOPIC_HE[t] ?? t}
           typeName={(t) => course.QUESTION_TYPES[t]?.label ?? t}
           isExcluded={course.isExcluded}
@@ -144,8 +148,6 @@ export default function CourseTabs(props: Props) {
         <Overview
           {...data}
           format={state.examFormat}
-          start={start}
-          plan={plan}
           goToTopic={goToTopic}
           goToChapter={navigation.goToChapter}
           goToType={goToType}

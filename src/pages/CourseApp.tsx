@@ -19,7 +19,7 @@ import { useLabels } from '../hooks/useLabels';
 import { PHONE_QUERY, useMediaQuery } from '../hooks/useMediaQuery';
 import { useRememberCourse } from '../hooks/useLastCourse';
 import { useProgress } from '../hooks/useProgress';
-import { usePracticeAddress } from '../hooks/usePracticeAddress';
+import { LADDER, usePracticeAddress } from '../hooks/usePracticeAddress';
 import { useSearchFilters } from '../hooks/useSearchFilters';
 import { useStudyGuide } from '../hooks/useStudyGuide';
 import { usePlanViews } from '../hooks/usePlanViews';
@@ -81,9 +81,18 @@ export default function CourseApp({ course }: { course: CourseData }) {
     sim.current !== null,
   );
 
-  // On a phone the header stays short: where to start opens Overview instead.
+  // A topic to start or go on with opens its ladder in Practice. On a phone the header stays
+  // short: where to start sits on Practice's home instead.
   const phone = useMediaQuery(PHONE_QUERY);
-  const start = planned ? null : { topics: guide.start, open: navigation.goToTopic };
+  const { goToPractice } = navigation;
+  const openLadder = useCallback(
+    (topic: string) => goToPractice({ [LADDER]: topic }),
+    [goToPractice],
+  );
+  const start = planned ? null : { topics: guide.start, open: openLadder };
+  const { hardKeys } = labels;
+  const { found } = sim;
+  const hard = useMemo(() => hardKeys.flatMap((k) => found(k) ?? []), [hardKeys, found]);
   const widenYears = useWidenYears(course, global);
   const settingsProgress = {
     course: COURSE.name,
@@ -122,7 +131,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
                       later: labels.countOf('later'),
                       next: planned ? null : guide.next,
                       openMarked: (label) => navigation.goToQuestions({ progress: label }),
-                      openTopic: navigation.goToTopic,
+                      openTopic: openLadder,
                     }
                   : null
               }
@@ -138,6 +147,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
               examFilters={examFilters}
               searchFilters={searchFilters}
               practice={practice}
+              hard={hard}
               activeLecturer={global.activeLecturer}
               reserved={reserved.set}
               hidden={reserved.hidden}

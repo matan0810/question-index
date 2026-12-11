@@ -91,20 +91,8 @@ export function useTabNavigation(
   );
   const goToSim = useCallback(() => goToPractice({ [SIM]: '1' }), [goToPractice]);
 
-  // Back to Overview, where the study plan is, leaving Questions' filters and Practice behind.
-  const goToPlan = useCallback(
-    () =>
-      setParamsRef.current(
-        (prev) => {
-          const next = new URLSearchParams(prev);
-          next.delete('tab');
-          [...SEARCH_KEYS, ...PRACTICE_KEYS].forEach((k) => next.delete(k));
-          return next;
-        },
-        { replace: true },
-      ),
-    [setParamsRef],
-  );
+  // The study plan, at the top of Practice's home.
+  const goToPlan = useCallback(() => goToPractice({}), [goToPractice]);
 
   return {
     activeTab,
