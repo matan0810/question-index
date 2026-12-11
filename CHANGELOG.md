@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.7.2] - 2026-12-11
+
 ### Added
 
 - The questions of the exams kept for a simulation can be seen openly: "גלויים" in the
