@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-11
+
 ### Added
 
 - A Practice tab ("תרגול"), after Overview: the study plan, any topic of the student's choice
