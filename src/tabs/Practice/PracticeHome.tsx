@@ -7,6 +7,8 @@ interface Props {
   plan: PlanCardProps;
   /** Where to start, here when the header has no room for it. */
   start: StartHereProps | null;
+  /** The topics with questions to practise, in syllabus order. */
+  topics: readonly string[];
   hard: number;
   simRunning: boolean;
   openTopic: (topic: string) => void;
@@ -17,9 +19,8 @@ interface Props {
 // Practice with nothing open: the study plan on top (set up, or today's practice), then any
 // topic of the student's choice, the questions marked hard, and a simulation.
 export default function PracticeHome(props: Props) {
-  const { plan, start, hard, simRunning, openTopic, openHard, openSim } = props;
+  const { plan, start, topics, hard, simRunning, openTopic, openHard, openSim } = props;
   const { state } = plan;
-  const topics = state.syllabus.filter((t) => state.ladder(t).length > 0);
   return (
     <div className="practice practice-home">
       {start && (

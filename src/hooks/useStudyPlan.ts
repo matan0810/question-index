@@ -54,8 +54,11 @@ export interface StudyPlanState {
   topic: (key: string) => PlanTopic;
   /** The questions a topic gives, in order, with those the student added; none outside the plan. */
   ladder: (key: string) => readonly Rung[];
-  /** One more question on a topic's ladder, while it has more to give; null when it has not. */
-  moreQuestion: (topic: string) => (() => void) | null;
+  /**
+   * One more question on a topic's ladder, returning its key, while it has more to give; null
+   * when it has not.
+   */
+  moreQuestion: (topic: string) => (() => string | null) | null;
   /** The topics of the days after today, which the student may bring into today. */
   upcoming: readonly string[];
   addTopic: (topic: string) => void;
@@ -275,7 +278,11 @@ export function useStudyPlan(
       plan &&
       plan.kind !== 'over' &&
       ladder(topic).length < (data.questions.get(topic)?.length ?? 0)
-        ? () => setSaved((s) => s && addQuestion(s, topic))
+        ? () => {
+            const all = data.questions.get(topic) ?? [];
+            setSaved((s) => s && addQuestion(s, topic));
+            return withMore(ladder(topic), all, 1).at(-1)?.key ?? null;
+          }
         : null,
     [plan, ladder, data],
   );

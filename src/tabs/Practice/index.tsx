@@ -1,13 +1,12 @@
 import type { StartHereProps } from '../../components/layout/CourseHero/StartHere';
 import type { QuestionLinks } from '../../components/question/QuestionTags';
 import type { StudyMarks } from '../../components/question/StudyMenu';
-import Icon from '../../components/ui/Icon';
 import type { PracticeAddress } from '../../hooks/usePracticeAddress';
-import { STRINGS } from '../../strings';
 import type { Found } from '../../utils/questionSearch';
+import { nextTopic } from '../../utils/session';
 import type { PlanCardProps } from './Plan';
-import HardView from './HardView';
-import LadderView from './LadderView';
+import HardSession from './HardSession';
+import LadderSession from './LadderSession';
 import PracticeHome from './PracticeHome';
 import Simulation, { type SimulationProps } from './Simulation';
 import TodayWalk from './TodayWalk';
@@ -29,14 +28,17 @@ interface Props extends QuestionLinks {
   showTopic: (topic: string) => void;
 }
 
-// Practice: the plan's ladders and today's walk, a topic of the student's choice, and the
-// simulation, each on its own address; with none open, what there is to practise.
+// Practice: every session (today's questions, a topic's ladder, the review question, the
+// questions marked hard) and the simulation, each on its own address; with none open, what
+// there is to practise.
 export default function Practice(props: Props) {
   const { address, plan, simulation, hard, start, study, chapterColor, goToExam, ...links } = props;
   const { goToPractice, showTopic, ...questionLinks } = links;
   const state = plan.state;
   const home = () => goToPractice({});
-  const shared = { chapterColor, goToExam, study, ...questionLinks };
+  const openTopic = (t: string) => goToPractice({ ladder: t });
+  const topics = state.syllabus.filter((t) => state.ladder(t).length > 0);
+  const shared = { chapterColor, goToExam, study, back: home, ...questionLinks };
 
   if (address.sim)
     return (
@@ -48,22 +50,14 @@ export default function Practice(props: Props) {
   if (address.walk && state.walk.length)
     return (
       <div className="practice">
-        <TodayWalk at={address.walk} go={address.setWalk} plan={state} toPlan={home} {...shared} />
+        <TodayWalk at={address.walk} go={address.setWalk} plan={state} {...shared} />
       </div>
     );
-
-  const back = (
-    <button type="button" className="text-button practice-back" onClick={home}>
-      <Icon name="chevronStart" size={15} />
-      {STRINGS.practiceBack}
-    </button>
-  );
 
   if (address.hard)
     return (
       <div className="practice">
-        {back}
-        <HardView questions={hard} {...shared} />
+        <HardSession questions={hard} at={address.at} go={address.setAt} {...shared} />
       </div>
     );
 
@@ -71,33 +65,41 @@ export default function Practice(props: Props) {
   // ignored, and the home shows.
   const topic = address.ladder;
   const review = topic && address.review ? state.reviewQuestion(topic, address.review) : null;
-  const rungs = review ? [review] : topic ? state.ladder(topic) : [];
-  if (rungs.length)
+  const questions = review ? [review] : topic ? state.ladder(topic) : [];
+  if (questions.length) {
+    const next = nextTopic(topics, topic);
     return (
       <div className="practice">
-        {back}
-        <LadderView
+        <LadderSession
+          key={topic}
           topic={topic}
-          rungs={rungs}
-          more={review ? null : state.moreQuestion(topic)}
+          questions={questions}
+          review={review !== null}
+          more={state.moreQuestion(topic)}
           finished={
-            state.canFinish && !review
+            state.canFinish
               ? { on: state.topic(topic).finished, toggle: () => state.toggleFinished(topic) }
               : null
           }
+          next={next === null ? null : { key: next, name: state.topic(next).name }}
+          openTopic={openTopic}
           showAll={() => showTopic(topic)}
+          at={address.at}
+          go={address.setAt}
           {...shared}
         />
       </div>
     );
+  }
 
   return (
     <PracticeHome
       plan={plan}
       start={start}
+      topics={topics}
       hard={hard.length}
       simRunning={simulation.state.current !== null}
-      openTopic={(t) => goToPractice({ ladder: t })}
+      openTopic={openTopic}
       openHard={() => goToPractice({ hard: '1' })}
       openSim={() => goToPractice({ sim: '1' })}
     />

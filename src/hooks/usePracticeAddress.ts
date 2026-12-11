@@ -11,9 +11,11 @@ export const WALK = 'walk';
 export const SIM = 'sim';
 /** The questions the student marked hard, to practise again. */
 export const HARD = 'hard';
+/** In a ladder or the hard questions: the key of the question shown, or `end`. */
+export const AT = 'at';
 
 /** The Practice tab's own address keys: what is open in it. With none, its home. */
-export const PRACTICE_KEYS = [LADDER, REVIEW, WALK, SIM, HARD];
+export const PRACTICE_KEYS = [LADDER, REVIEW, WALK, SIM, HARD, AT];
 
 /** Whether an address opens something of Practice: also how old addresses on other tabs read. */
 export const opensPractice = (params: Params): boolean => PRACTICE_KEYS.some((k) => params.has(k));
@@ -22,6 +24,7 @@ export const opensPractice = (params: Params): boolean => PRACTICE_KEYS.some((k)
 // keeps it.
 export function usePracticeAddress(params: Params, setParams: SetParams) {
   const [walk, setWalk] = useUrlParam(params, setParams, WALK);
+  const [at, setAt] = useUrlParam(params, setParams, AT);
   return {
     ladder: params.get(LADDER) ?? '',
     review: params.get(REVIEW) ?? '',
@@ -29,6 +32,8 @@ export function usePracticeAddress(params: Params, setParams: SetParams) {
     setWalk,
     sim: params.get(SIM) === '1',
     hard: params.get(HARD) === '1',
+    at,
+    setAt,
   };
 }
 

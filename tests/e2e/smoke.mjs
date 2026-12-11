@@ -501,41 +501,45 @@ async function main() {
   const todayTopic = plan.locator('button.plan-topic').first();
   await todayTopic.waitFor();
   await todayTopic.click();
-  // A topic opens its ladder: its name and a few questions in order, in place of the search.
+  // A topic opens its ladder as a session: its name, one question at a time, then its end.
   const topicName = await todayTopic.locator('.plan-topic-name').innerText();
   await page.waitForFunction(() => /[?&]ladder=/.test(location.hash));
-  await page.locator('.ladder-head h2').getByText(topicName, { exact: true }).waitFor();
-  const steps = page.locator('.question-row');
-  await steps.first().waitFor();
-  const stepCount = await steps.count();
+  await page.locator('.session-head h2').getByText(topicName, { exact: true }).waitFor();
+  const sessionCount = page.locator('.walk-count');
+  const stepCount = Number(/מתוך (\d+)/.exec(await sessionCount.innerText())?.[1]);
   assert.ok(stepCount >= 1 && stepCount <= 3, `a ladder of 1 to 3 questions, not ${stepCount}`);
-  assert.equal(
-    await page.locator('.question-row .reserved-tag').count(),
-    0,
-    'the plan never opens a question kept for a simulation',
-  );
+  assert.equal(await page.locator('.question-row').count(), 1, 'one question at a time');
   assert.equal(
     await page.locator('.search-bar, .facet-panel').count(),
     0,
     'no search and no filters on a ladder',
   );
-  await steps.first().getByRole('button', { name: 'סימון השאלה' }).click();
+  await page.locator('.question-row').getByRole('button', { name: 'סימון השאלה' }).click();
   await page.getByRole('menuitemcheckbox', { name: 'פתרתי' }).click();
-  await page.locator('.question-row.is-done').first().waitFor();
-  // More, as the student asks: one more question of the topic, kept on its ladder.
-  await page.getByRole('button', { name: 'עוד שאלה בנושא' }).click();
-  await page.waitForFunction(
-    (n) => document.querySelectorAll('.question-row').length === n,
-    stepCount + 1,
-    { timeout: 3000 },
-  );
-  // Only the student says a topic is finished, on its ladder; a second tap takes it back.
-  const finish = page.getByRole('button', { name: 'סיימתי את הנושא' });
-  await finish.click();
+  await page.locator('.question-row.is-done').waitFor();
+  for (let i = 0; i < stepCount; i++) {
+    assert.equal(
+      await page.locator('.question-row .reserved-tag').count(),
+      0,
+      'the plan never opens a question kept for a simulation',
+    );
+    await page.locator('.walk-next').click();
+  }
+  // Its end sums the session up by the marks, and offers what is next.
+  const end = page.locator('.session-end');
+  await end.getByText('נפתרו 1').waitFor();
+  // More, as the student asks: one more question of the topic, shown at once.
+  await end.getByRole('button', { name: 'עוד שאלה בנושא' }).click();
+  await sessionCount
+    .getByText(`שאלה ${stepCount + 1} מתוך ${stepCount + 1}`, { exact: true })
+    .waitFor();
+  await page.locator('.walk-next').click();
+  // Only the student says a topic is finished, at its end; a second tap takes it back.
+  await end.getByRole('button', { name: 'סיימתי את הנושא' }).click();
   await page.waitForFunction(
     () => document.querySelector('.ladder-finish button')?.getAttribute('aria-pressed') === 'true',
   );
-  await page.locator('.ladder-head').getByRole('button', { name: 'לכל השאלות בנושא' }).click();
+  await end.getByRole('button', { name: 'לכל השאלות בנושא' }).click();
   await page.waitForFunction(
     () =>
       /[?&]topic=/.test(location.hash) &&
@@ -585,7 +589,9 @@ async function main() {
   await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
   assert.equal(await plan.locator('.plan-review').count(), 0, 'no review on the first day');
   await plan.locator('button.plan-topic').first().click();
-  await page.getByRole('button', { name: 'סיימתי את הנושא' }).click();
+  await page.waitForFunction(() => /[?&]ladder=/.test(location.hash));
+  await page.evaluate(() => (location.hash += '&at=end'));
+  await page.locator('.session-end').getByRole('button', { name: 'סיימתי את הנושא' }).click();
   await page.waitForFunction(
     () => document.querySelector('.ladder-finish button')?.getAttribute('aria-pressed') === 'true',
   );
@@ -603,11 +609,13 @@ async function main() {
   );
   await page.locator('.question-row').first().waitFor();
   assert.equal(await page.locator('.question-row').count(), 1, 'a review is one question');
+  await page.locator('.session-kicker').getByText('שאלת חזרה').waitFor();
+  await page.locator('.walk-next').click();
   assert.equal(await page.locator('.ladder-finish').count(), 0, 'no finishing from a review');
   step('plan: from its middle, a finished topic brings one review question, alone on its screen');
 
-  // The day's questions one at a time: next and back, the finish mark at a topic's last
-  // question, resumed where it stopped, and more at the end.
+  // The day's questions one at a time: next and back, on to the next topic, resumed where it
+  // stopped, and at the end the topics to mark finished and more.
   await page.goto(`${url}#/course/discrete?tab=practice`);
   await plan.getByRole('button', { name: 'להתחיל את היום' }).click();
   await page.waitForFunction(() => /[?&]walk=/.test(location.hash));
@@ -616,21 +624,21 @@ async function main() {
   assert.ok(total > 3, `a day of several questions, not ${total}`);
   assert.equal(await page.locator('.question-row').count(), 1, 'one question at a time');
   assert.equal(await page.getByRole('button', { name: 'הקודמת' }).count(), 0, 'no back at first');
-  for (let i = 0; i < 6 && !(await page.locator('.walk .ladder-finish').count()); i++) {
+  const nextTopic = page.getByRole('button', { name: 'לנושא הבא' });
+  for (let i = 0; i < 6 && !(await nextTopic.count()); i++) {
     await page.locator('.walk-next').click();
     await walkCount.getByText(`שאלה ${i + 2} מתוך`).waitFor();
   }
-  await page.locator('.walk .ladder-finish').waitFor();
   const at = await walkCount.innerText();
-  await page.getByRole('button', { name: 'לנושא הבא' }).click();
+  await nextTopic.click();
   await page.getByRole('button', { name: 'הקודמת' }).click();
   await walkCount.getByText(at, { exact: true }).waitFor();
-  await page.getByRole('button', { name: 'לתוכנית' }).click();
+  await page.locator('.session-head').getByRole('button', { name: 'לתרגול' }).click();
   await plan.getByText(at, { exact: true }).waitFor();
   await plan.getByRole('button', { name: 'להמשיך' }).click();
   await walkCount.getByText(at, { exact: true }).waitFor();
   await page.goto(`${url}#/course/discrete?tab=search&walk=end`);
-  await page.getByRole('heading', { name: 'סיימתם את שאלות היום' }).waitFor();
+  await page.getByRole('heading', { name: `סיימתם ${total} שאלות` }).waitFor();
   const mark = page.locator('.walk-end-topics button').last();
   await mark.click();
   await page.waitForFunction(
@@ -652,7 +660,7 @@ async function main() {
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   step(
-    "plan: today's questions one at a time, the finish mark at a topic's end, resumed, more at the end",
+    "plan: today's questions one at a time, on to the next topic, resumed, finished and more at the end",
   );
 
   // A question marked hard comes back the next day, as a row of today's list and in the walk.
@@ -909,8 +917,8 @@ async function main() {
   await page.locator('.practice-pick select').selectOption({ index: 2 });
   const picked = await page.locator('.practice-pick select option:checked').innerText();
   await page.locator('.practice-pick').getByRole('button', { name: 'לתרגל' }).click();
-  await page.locator('.ladder-head h2').getByText(picked, { exact: true }).waitFor();
-  await page.getByRole('button', { name: 'לתרגול' }).click();
+  await page.locator('.session-head h2').getByText(picked, { exact: true }).waitFor();
+  await page.locator('.session-head').getByRole('button', { name: 'לתרגול' }).click();
   await page.locator('.practice-home').waitFor();
   await page.goto(`${url}#/course/discrete?tab=exams`);
   await page.locator('.exams-aside').waitFor();

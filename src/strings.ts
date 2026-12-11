@@ -62,6 +62,10 @@ export const STRINGS = {
   practiceHardNone: 'אין עכשיו שאלות שסימנתם קשות.',
   practiceTopic: 'נושא לבחירה',
   practiceTopicHint: 'כמה שאלות מנושא אחד, מהקלה לקשה.',
+  sessionTopic: 'נושא',
+  sessionToday: 'שאלות היום',
+  sessionReview: 'שאלת חזרה',
+  sessionEnd: 'סוף',
   practiceGo: 'לתרגל',
   tabInsights: 'תובנות',
   footerSource: 'סיווג ידני',
@@ -125,8 +129,6 @@ export const STRINGS = {
   walkNext: 'הבאה',
   walkNextTopic: 'לנושא הבא',
   walkDone: 'לסיום',
-  walkToPlan: 'לתוכנית',
-  walkEndTitle: 'סיימתם את שאלות היום',
   walkEndBody: 'אפשר לסמן נושאים שסיימתם, או להמשיך עוד.',
   walkFinished: 'סיימתי',
   planMoveTomorrow: 'להעביר למחר',
@@ -495,5 +497,16 @@ export const planKnownCount = (known: number, total: number) =>
 export const planTopicActions = (topic: string) => `פעולות על הנושא: ${topic}`;
 export const planRestoreTopic = (topic: string) => `${STRINGS.planRestore}: ${topic}`;
 export const walkCount = (at: number, of: number) => `שאלה ${at} מתוך ${of}`;
+export const sessionDone = (n: number) => (n === 1 ? 'סיימתם שאלה אחת' : `סיימתם ${n} שאלות`);
+/** The marks over a session's questions, those there are: solved, hard, for later. */
+export const sessionTally = (t: { done: number; hard: number; later: number }) =>
+  [
+    t.done && `נפתרו ${t.done}`,
+    t.hard && `${STRINGS.studyHard} ${t.hard}`,
+    t.later && `${STRINGS.studyLater} ${t.later}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+export const sessionNextTopic = (topic: string) => `${STRINGS.walkNextTopic}: ${topic}`;
 export const walkFinishTopic = (topic: string) => `${STRINGS.planFinish}: ${topic}`;
 export const planExamOn = (exam: string) => `המבחן ב־${shortDate(exam)}`;

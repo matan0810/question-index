@@ -12,15 +12,13 @@ interface Props {
   upcoming: readonly PlanTopic[];
   /** Brings a topic into today and walks on to its questions. */
   add: (topic: string) => void;
-  toPlan: () => void;
 }
 
-// After the day's last question: the topics walked, each to mark finished if the student says
-// so, and more for a student who wants it.
-export default function WalkEnd({ topics, toggleFinished, upcoming, add, toPlan }: Props) {
+// What the end of today's questions offers: the topics walked, each to mark finished if the
+// student says so, and more for a student who wants it.
+export default function TodayEnd({ topics, toggleFinished, upcoming, add }: Props) {
   return (
-    <section className="questions-main walk walk-end">
-      <h2 className="questions-count">{STRINGS.walkEndTitle}</h2>
+    <>
       <p className="walk-end-body">{STRINGS.walkEndBody}</p>
       <ul className="walk-end-topics">
         {topics.map((t) => (
@@ -40,9 +38,6 @@ export default function WalkEnd({ topics, toggleFinished, upcoming, add, toPlan 
         ))}
       </ul>
       <PlanMore upcoming={upcoming} add={add} />
-      <button type="button" className="text-button walk-back" onClick={toPlan}>
-        {STRINGS.walkToPlan}
-      </button>
-    </section>
+    </>
   );
 }

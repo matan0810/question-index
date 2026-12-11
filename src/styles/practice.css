@@ -69,71 +69,81 @@
   }
 }
 
-/* ---------- A topic's ladder, opened by the study plan: one column, no search ---------- */
-.ladder-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 12px;
-}
-.ladder-head .ladder-all {
-  margin-inline-end: 6px;
-  padding-inline: 0;
-  color: var(--course);
-}
-
-/* One more question of the topic, quietly, for a student who wants it. */
-.ladder-more {
-  display: flex;
-  justify-content: center;
-  margin-block-start: 14px;
-}
-.ladder-more .text-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 700;
-  color: var(--course);
-}
-/* The student's own mark that the topic is finished; pressed, it steps back. */
-.ladder-finish {
-  display: flex;
-  justify-content: center;
-  margin-block-start: 20px;
-}
-.ladder-finish .pill-button[aria-pressed='true'] {
-  border-color: transparent;
-  background: var(--well);
-  color: var(--course);
-}
-
-/* ---------- The walk through today's questions, one at a time ---------- */
+/* ---------- A session, whatever its source: one question at a time ---------- */
 .walk {
   scroll-margin-block-start: 16px;
 }
-.walk-head {
+.session-head {
+  display: grid;
+  gap: 2px;
+  margin-block-end: 14px;
+}
+.session-top {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-block-end: 6px;
+  margin-block-end: 8px;
 }
 .walk-count {
   color: var(--subdued);
   font-size: 15px;
   font-weight: 700;
 }
-.walk .walk-back {
-  padding-inline: 0;
-  font-weight: 700;
-  color: var(--course);
+.session-kicker {
+  margin: 0;
+  color: var(--subdued);
+  font-size: 14px;
+  font-weight: 600;
 }
 .walk-topic {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+}
+.session-bar {
+  display: block;
+  block-size: 6px;
+  margin-block-start: 10px;
+  border-radius: 99px;
+  background: var(--well);
+  overflow: hidden;
+}
+.session-bar i {
+  display: block;
+  block-size: 100%;
+  border-radius: 99px;
+  background: var(--course);
+}
+.session-end .ladder-finish {
+  justify-content: start;
+  margin: 0;
+}
+.session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.session-actions .pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* The student's own mark that the topic is finished; pressed, it steps back. */
+.ladder-finish {
+  display: flex;
+}
+.ladder-finish .pill-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ladder-finish .pill-button[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--well);
+  color: var(--course);
 }
 .walk-nav {
   display: flex;
@@ -151,7 +161,7 @@
   margin-inline-start: auto;
 }
 .walk-end-body {
-  margin: 4px 0 16px;
+  margin: 0;
   color: var(--subdued);
 }
 .walk-end-topics {
@@ -186,9 +196,6 @@
   border: 1px solid var(--action-ink);
   background: none;
   color: var(--action-ink);
-}
-.walk-end .walk-back {
-  margin-block-start: 14px;
 }
 
 /* ---------- The simulation: one column, the paper's look, nothing that hints ---------- */

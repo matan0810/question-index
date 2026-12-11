@@ -131,6 +131,20 @@ Every way to practise leads here: the plan, where to start and the header's next
 topic's ladder), the questions marked hard, and the simulation. Browsing a topic's questions
 in full stays in Questions.
 
+**One session for every source** (`src/tabs/Practice/Session`, `src/utils/session.ts`; the
+owner chose one way over a list or a switch): a topic's ladder, the day's review question,
+today's questions and the questions marked hard are all walked one question at a time, under
+the same head: "לתרגול" back home, "שאלה N מתוך M", what the session is ("נושא", "שאלת חזרה",
+"שאלות היום", "שאלות קשות"), its name or the question's topic, and a bar of how far along. Back
+and next move between the questions; the question shown is in the address (`at=<key>`, or
+`walk=<key>` for today's), so a reload keeps it. After the last one the same end for all:
+"סיימתם N שאלות", the session's questions by the student's marks ("נפתרו", "קשה", "להמשך", those
+there are), and what its source offers next: for a topic, "סיימתי את הנושא" (with a plan), "לנושא
+הבא" (the next in syllabus order that has questions), "עוד שאלה בנושא" (with a plan) and all its
+questions; for today, its topics to mark finished and more topics. The questions marked hard
+are taken as the session opens, so one taken off "hard" on the way stays in place. The
+simulation is timed and stays apart (see Simulation).
+
 With nothing open, from the top: where to start (on a phone, before any mark; on a wide screen
 it is in the header), the whole study plan (see Study plan), then three cards:
 
@@ -313,7 +327,7 @@ looks around.
   why the plan covers the whole syllabus: the first 10 topics answer only about 42% of a
   Discrete exam. "Most asked" in Overview and Insights stays a plain count, being a statistic.
 - **Finished is the student's call:** the plan never decides a topic is done, whatever was
-  solved in it. The student marks it with "סיימתי את הנושא" under its questions (a toggle; the
+  solved in it. The student marks it with "סיימתי את הנושא" at the end of its ladder (a toggle; the
   card then shows it checked and struck through, still opening its ladder). The mark never
   moves the plan, which moves on by days: a topic is given once, on a day the student opened
   the plan, and is not given again (the owner's choice, "both"). It feeds the review question.
@@ -326,11 +340,11 @@ looks around.
   on its ladder and was not given for review before (never from a reserved exam, never a
   missing one). None when no finished topic has one left. It is kept through the day, and on a
   new day joins those given. In the card it is one more row of today's list, tagged "חזרה",
-  opening the question alone (`…&ladder=<topic>&review=<key>`): the topic's name, the link to
-  all its questions, the question, and no "finished" button.
+  opening the question alone (`…&ladder=<topic>&review=<key>`), as a session of one question
+  headed "שאלת חזרה", whose end offers nothing but the way back: no "finished" button.
 - **More, when the student wants it** (the owner's choice: as much freedom as the student
-  asks for). Under a topic's questions a quiet link, "עוד שאלה בנושא", adds the topic's next
-  question in ladder order that is not on its ladder yet; the count is saved per topic and
+  asks for). At the end of a topic's ladder, "עוד שאלה בנושא" adds the topic's next
+  question in ladder order that is not on its ladder yet and shows it; the count is saved per topic and
   kept while the exam stays the same, so the added questions stay. Under today's topics,
   "עוד נושא להיום" adds the next topic of the plan to today, and "בחירת נושא" opens the list of
   the plan's later topics to pick one. An added topic counts as given today, like the others.
@@ -340,8 +354,8 @@ looks around.
   topics in order with their ladders (added questions included), then the review question; a
   question two topics share is walked once. The screen shows only "שאלה N מתוך M", the topic,
   the question with its marks, and back and next; no time estimates. Next moves only when
-  pressed, never on a mark. At a topic's last question "סיימתי את הנושא" appears, and next reads
-  "לנושא הבא". After the last question, the end lists the day's topics to mark finished, with
+  pressed, never on a mark. At a topic's last question next reads "לנושא הבא". It is a session
+  like any other (see Practice). After the last question, the end lists the day's topics to mark finished, with
   "עוד נושא להיום" and "בחירת נושא", which walk on to the topic added. Where the walk stopped is
   saved for the day, and the card then offers "להמשיך" at that question.
 - **Hard comes back** (`src/utils/planHard.ts`; the owner chose a row in today's list and left
@@ -434,12 +448,12 @@ recurring question in 29 of Discrete's 46 topics (71% of their weight), 16 of Li
 Algebra 2's 39 (60%) and 12 of Calculus 2's 17 (91%); 45, 36 and 15 have 3 questions; 44, 35
 and 13 mix two types or more.
 
-The screen shows the ladder in place of the search and says nothing around it (the owner's
-choice): the topic's name, a link to all its questions (`topic=<topic>&hideReserved=1`), and
-its questions in order, as cards like any list's, each with its marks menu. The steps above
+The screen is a session (see Practice) and says nothing around it (the owner's choice): the
+topic's name and its questions in order, one at a time, as cards like any list's, each with its
+marks menu; its end has a link to all its questions (`topic=<topic>&hideReserved=1`). The steps above
 are how the questions are picked; their names are not shown. No search bar and no filters. The family's "how to solve" is
 not shown there (the owner's choice), so the student tries first. An unknown topic in the
-address shows the usual list.
+address shows Practice's home.
 
 ### Reserved exams
 
@@ -555,6 +569,7 @@ Hash addresses, so GitHub Pages serves every one of them.
 | `…&examYear=&examMoed=…`        | Exams filters                               |
 | `…&hideReserved=1`              | Questions, reserved exams left out (plan)   |
 | `…&ladder=<topic>`              | Practice, a topic's ladder                  |
+| `…&at=<key>` or `…&at=end`      | Practice, a session's question, or its end  |
 | `…&walk=<key>` or `…&walk=end`  | Practice, today's walk, one question (plan) |
 | `…&ladder=<topic>&review=<key>` | Practice, the day's review question (plan)  |
 | `…&exam=<code>`                 | Exams, the open exam                        |
