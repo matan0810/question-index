@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import QuestionContent from '../../components/question/QuestionContent';
 import type { QuestionLinks } from '../../components/question/QuestionTags';
+import CoverToggle from '../../components/question/CoverToggle';
 import StudyMenu, { type StudyMarks } from '../../components/question/StudyMenu';
 import Icon from '../../components/ui/Icon';
 import ReservedTag from '../../components/ui/ReservedTag';
@@ -54,12 +55,6 @@ export default function QuestionRow(props: Props) {
             {source}
           </button>
           {reserved && <ReservedTag />}
-          {reserved && covering && shown && (
-            <button type="button" className="covered-hide" onClick={() => setShown(false)}>
-              <Icon name="lock" size={13} />
-              {STRINGS.coveredHide}
-            </button>
-          )}
           {q.points !== undefined && (
             <span className="question-source-points"> · {pointsText(q.points)}</span>
           )}
@@ -74,6 +69,7 @@ export default function QuestionRow(props: Props) {
       </div>
       <div className="question-row-side">
         {q.points !== undefined && <span className="paper-points">{pointsText(q.points)}</span>}
+        {reserved && covering && <CoverToggle covered={!shown} toggle={() => setShown(!shown)} />}
         {study && <StudyMenu questionKey={key} {...study} />}
       </div>
     </li>

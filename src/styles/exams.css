@@ -307,20 +307,10 @@
   padding-inline-start: 0;
   color: var(--course);
 }
-/* A reserved exam: a line saying its questions are covered, and one button that shows them. */
-.paper-covered {
+.paper-head-tools {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-block: 18px 0;
-  padding: 14px 18px;
-  border-radius: var(--radius-control);
-  background: var(--well);
-}
-.paper-covered .covered-note {
-  font-size: 15px;
+  gap: 10px;
 }
 .paper-chapters {
   display: flex;

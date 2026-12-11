@@ -894,6 +894,7 @@ async function main() {
   );
   const covered = await page.locator('.question-row .covered').count();
   await kept.getByRole('button', { name: 'הצגת השאלה' }).click();
+  // The eye beside it now covers it again, in the same place.
   await kept.locator('.covered').waitFor({ state: 'detached' });
   await kept.locator('.question-text').waitFor();
   assert.equal(
@@ -901,8 +902,12 @@ async function main() {
     covered - 1,
     'showing one question shows only that one',
   );
-  // A question shown can be covered again.
-  await kept.getByRole('button', { name: 'להסתיר שוב' }).click();
+  await kept.getByRole('button', { name: 'הסתרת השאלה' }).click();
+  await kept.locator('.covered').waitFor();
+  // The blurred text itself shows it too.
+  await kept.getByRole('button', { name: 'לחיצה להצגה' }).click();
+  await kept.locator('.covered').waitFor({ state: 'detached' });
+  await kept.getByRole('button', { name: 'הסתרת השאלה' }).click();
   await kept.locator('.covered').waitFor();
   assert.equal(await page.locator('.question-row .covered').count(), covered, 'covered again');
   // Beside the questions, the same choice as in the settings: blurred, open or left out.
@@ -950,17 +955,25 @@ async function main() {
   // An exam kept for a simulation still opens by its address, covered under one button.
   await page.goto(`${url}#/course/discrete?tab=exams&exam=${encodeURIComponent('2025_קיץ_ב_I')}`);
   await tags('.paper-head').waitFor();
-  const paperCover = page.locator('.paper-covered');
-  await paperCover.getByText('המבחן שמור לסימולציה').waitFor();
+  const paperCover = page.locator('.exam-paper .covered').first();
+  await paperCover.waitFor();
   assert.equal(
     await page.locator('.exam-paper .covered').count(),
     await page.locator('.paper-question:not(.is-missing)').count(),
     'every question on the paper is covered',
   );
-  await paperCover.getByRole('button', { name: 'הצגת השאלות' }).click();
+  await page.locator('.paper-head').getByRole('button', { name: 'הצגת השאלות' }).click();
   await paperCover.waitFor({ state: 'detached' });
-  assert.equal(await page.locator('.exam-paper .covered').count(), 0, 'one button shows them all');
-  await page.getByRole('button', { name: 'להסתיר את השאלות שוב' }).click();
+  assert.equal(await page.locator('.exam-paper .covered').count(), 0, 'one eye shows them all');
+  await page.locator('.paper-head').getByRole('button', { name: 'הסתרת השאלות' }).click();
+  await paperCover.waitFor();
+  await paperCover.getByRole('button', { name: 'לחיצה להצגה' }).click();
+  assert.equal(
+    await page.locator('.exam-paper .covered').count(),
+    0,
+    'a tap on one shows them all',
+  );
+  await page.locator('.paper-head').getByRole('button', { name: 'הסתרת השאלות' }).click();
   await paperCover.waitFor();
   await page.reload();
   await paperCover.waitFor();

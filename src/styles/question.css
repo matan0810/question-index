@@ -103,53 +103,35 @@
 }
 .covered-over {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px 12px;
-  padding-block: 8px;
-  text-align: center;
-}
-.covered-note {
-  display: inline-flex;
-  align-items: center;
   gap: 6px;
-  color: var(--reserved);
-  font-size: 14px;
-  font-weight: 600;
-}
-.covered-show {
-  padding: 7px 16px;
-  border: 1px solid var(--border);
-  border-radius: 99px;
-  background: var(--card-bg);
-  color: var(--dark);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: var(--card-shadow-soft);
-}
-.covered-show:hover {
-  border-color: var(--reserved);
-}
-/* Shown again on request: a quiet way back to covered, beside the tag or under the paper's head. */
-.covered-hide {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-inline-start: 8px;
-  padding: 0;
+  padding: 8px;
   border: 0;
   background: none;
+  color: var(--reserved);
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
+  cursor: pointer;
+}
+/* The eye beside a covered question (or under an exam's head): shows it, then covers it again. */
+.cover-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 30px;
+  block-size: 30px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
   color: var(--reserved);
   cursor: pointer;
 }
-.exam-paper > .covered-hide {
-  margin: 0 0 12px;
+.cover-toggle:hover,
+.cover-toggle.is-shown {
+  background: var(--well);
 }
 .question-parts,
 .question-subs {

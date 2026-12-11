@@ -9,6 +9,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- A question kept for a simulation is shown and covered again by one eye beside its ⋯ (an
+  exam's, in its head), or by a tap on its blurred text; the line saying it is kept, which
+  repeated its tag, is gone.
+
 ## [1.7.2] - 2026-12-11
 
 ### Added

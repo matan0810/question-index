@@ -3,8 +3,8 @@ import { STRINGS } from '../../strings';
 import Icon from '../ui/Icon';
 
 export interface Cover {
-  /** Its own button to show it; null on the exam paper, whose one button shows them all. */
-  onShow: (() => void) | null;
+  /** Shows it: this question in a list, every question of the paper on an exam. */
+  onShow: () => void;
 }
 
 interface Props extends Cover {
@@ -12,24 +12,17 @@ interface Props extends Cover {
 }
 
 // A question's text kept for a practice exam: blurred, and out of reach of the keyboard,
-// screen readers and text selection, until the student chooses to show it.
+// screen readers and text selection, until the student taps it (or its eye beside it).
 export default function CoveredText({ onShow, children }: Props) {
   return (
     <div className="covered">
       <div className="covered-text" inert aria-hidden="true">
         {children}
       </div>
-      {onShow && (
-        <div className="covered-over">
-          <span className="covered-note">
-            <Icon name="lock" size={14} />
-            {STRINGS.coveredQuestion}
-          </span>
-          <button type="button" className="covered-show" onClick={onShow}>
-            {STRINGS.coveredShow}
-          </button>
-        </div>
-      )}
+      <button type="button" className="covered-over" onClick={onShow}>
+        <Icon name="eye" size={16} />
+        {STRINGS.coveredTap}
+      </button>
     </div>
   );
 }

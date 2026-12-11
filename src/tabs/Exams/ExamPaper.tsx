@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, useContext } from 'react';
+import CoverToggle from '../../components/question/CoverToggle';
 import Icon from '../../components/ui/Icon';
 import { CoveringContext } from '../../context/covering';
 import ReservedTag from '../../components/ui/ReservedTag';
@@ -83,25 +84,17 @@ export default function ExamPaper(props: Props) {
           </h2>
           <p className="paper-meta">{meta.join(' · ')}</p>
         </div>
-        <PaperPager {...neighbours} onOpen={onOpen} compact />
-      </header>
-      {covered && (
-        <div className="paper-covered">
-          <span className="covered-note">
-            <Icon name="lock" size={15} />
-            {STRINGS.coveredExam}
-          </span>
-          <button type="button" className="pill-button" onClick={() => setShown(exam.code)}>
-            {STRINGS.coveredShowAll}
-          </button>
+        <div className="paper-head-tools">
+          {coverable && (
+            <CoverToggle
+              covered={covered}
+              toggle={() => setShown(covered ? exam.code : null)}
+              all
+            />
+          )}
+          <PaperPager {...neighbours} onOpen={onOpen} compact />
         </div>
-      )}
-      {coverable && !covered && (
-        <button type="button" className="covered-hide" onClick={() => setShown(null)}>
-          <Icon name="lock" size={13} />
-          {STRINGS.coveredHideAll}
-        </button>
-      )}
+      </header>
       {weights.length > 1 && (
         <ul className="paper-chapters">
           {weights.map(([chapter, w]) => (
@@ -141,7 +134,13 @@ export default function ExamPaper(props: Props) {
           )}
           <ol className="paper-questions">
             {section.questions.map((q) => (
-              <PaperQuestion key={q.id} exam={exam} question={q} covered={covered} {...ctx} />
+              <PaperQuestion
+                key={q.id}
+                exam={exam}
+                question={q}
+                cover={covered ? { onShow: () => setShown(exam.code) } : null}
+                {...ctx}
+              />
             ))}
           </ol>
         </section>

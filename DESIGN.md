@@ -430,10 +430,11 @@ itself; a hand-picked list stays as picked, minus exams the course no longer has
 - By default they are listed, with a "לסימולציה" tag and a lock, in the exams list, on the
   exam's paper and by each question's source, and their questions' text is covered: blurred,
   and out of reach of the keyboard, screen readers and text selection (`inert`), until the
-  student shows it: one question at a time in Questions ("הצגת השאלה"), the whole exam at once
-  from a line under its paper's title ("הצגת השאלות"). Its topics, type, points and source
-  stay in view. "להסתיר שוב" beside the tag (a question) or "להסתיר את השאלות שוב" under the
-  paper's head (an exam) covers it again. Shown text is not remembered: a reload covers it again. The blurred text is
+  student shows it: a tap on the blur ("לחיצה להצגה") or the round eye beside the question's
+  ⋯, one question at a time in Questions, every question at once on an exam (its eye sits in the
+  paper's head). Its topics, type, points and source stay in view. Shown, the same eye, crossed
+  out, covers it again ("הסתרת השאלה", "הסתרת השאלות"): one control, always in one place.
+  Shown text is not remembered: a reload covers it again. The blurred text is
   still in the page, which keeps a question's length in view: it guards against a glance, not
   against a student who sets out to read it.
 - "גלויים" lists them as any exam, with the tag but nothing covered (`open: true`; with

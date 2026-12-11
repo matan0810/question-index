@@ -73,6 +73,12 @@ const ICONS = {
   check: [{ path: 'M5 12l5 5 9-10' }],
   hard: [{ path: 'M12 3l9 16H3z' }, { path: 'M12 10v4M12 17h.01' }],
   later: [{ path: 'M6 3h12v18l-6-4-6 4z' }],
+  eye: [{ path: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z' }, { circle: [12, 12, 3] }],
+  eyeOff: [
+    { path: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z' },
+    { circle: [12, 12, 3] },
+    { path: 'M3 3l18 18' },
+  ],
   lock: [{ rect: [5, 11, 14, 10, 2.5] }, { path: 'M8 11V8a4 4 0 0 1 8 0v3' }],
   circle: [{ circle: [12, 12, 8] }],
   repeat: [{ path: 'M20 12a8 8 0 1 1-3-6.2M20 4v5h-5' }],
