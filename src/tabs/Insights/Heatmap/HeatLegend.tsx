@@ -1,5 +1,5 @@
-import { STRINGS } from '../../strings';
-import { HEAT_LEVELS } from '../../utils/heatmap';
+import { STRINGS } from '../../../strings';
+import { HEAT_LEVELS } from '../../../utils/heatmap';
 
 const LEVELS = Array.from({ length: HEAT_LEVELS + 1 }, (_, i) => i);
 

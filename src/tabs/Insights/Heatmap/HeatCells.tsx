@@ -1,6 +1,6 @@
-import { heatCellTitle, sessionName } from '../../strings';
-import { columnFilters, heatLevel, type HeatColumn, type HeatRow } from '../../utils/heatmap';
-import { examSemesterLabel } from '../../utils/sessions';
+import { heatCellTitle, sessionName } from '../../../strings';
+import { columnFilters, heatLevel, type HeatColumn, type HeatRow } from '../../../utils/heatmap';
+import { examSemesterLabel } from '../../../utils/sessions';
 
 interface Props {
   row: HeatRow;

@@ -11,7 +11,6 @@ const TABS = [
   { id: 'practice', label: STRINGS.tabPractice, icon: 'target' },
   { id: 'exams', label: STRINGS.tabExams, icon: 'exams' },
   { id: 'search', label: STRINGS.tabQuestions, icon: 'questions' },
-  { id: 'heatmap', label: STRINGS.tabHeatmap, icon: 'heatmap' },
   { id: 'insights', label: STRINGS.tabInsights, icon: 'insights' },
 ] as const satisfies readonly { id: TabId; label: string; icon: IconName }[];
 

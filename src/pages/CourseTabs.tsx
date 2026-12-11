@@ -7,7 +7,6 @@ import type { useExamFilters } from '../hooks/useExamFilters';
 import type { SearchFilterState } from '../hooks/useSearchFilters';
 import type { useTabNavigation } from '../hooks/useTabNavigation';
 import ExamsTab from '../tabs/Exams';
-import Heatmap from '../tabs/Heatmap';
 import Insights from '../tabs/Insights';
 import Overview from '../tabs/Overview';
 import type { PlanCardProps } from '../tabs/Practice/Plan';
@@ -74,14 +73,6 @@ export default function CourseTabs(props: Props) {
   };
   const { goToTopic, goToType } = navigation;
   switch (tab) {
-    case 'heatmap':
-      return (
-        <Heatmap
-          {...data}
-          recentFrom={course.RECENT_FROM_YEAR}
-          goToQuestions={navigation.goToQuestions}
-        />
-      );
     case 'exams':
       return (
         <ExamsTab

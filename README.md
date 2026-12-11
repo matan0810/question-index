@@ -13,12 +13,12 @@ Live at https://matan0810.github.io/question-index/
   the questions.
 - **Practice:** the study plan up to the exam day, any topic as a short ladder of questions, the
   questions marked hard, and a simulation of the exam.
-- **Heatmap:** topic × year, chapters that open to their topics, to see at a glance what was asked when.
 - **Exams:** every exam in full, by date or lecturer, with its parts and its questions.
 - **Search:** every question, filtered by topic, chapter, type, year, session, semester,
   lecturer or free text; formulas rendered.
 - **Insights:** the most frequent topics, topics overdue for a comeback, rare ones, trends since
-  a set year, and the course's recurring traps.
+  a set year, the course's recurring traps, and a heat map of topic × year whose chapters open
+  to their topics.
 - **Marks:** mark questions done, hard or for later from each question's ⋯ menu; saved on the device, per course.
 - Filters live in the address, so a view can be shared as a link. Light and dark themes.
 - Works offline once opened, and installs as an app from the browser.

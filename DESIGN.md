@@ -140,9 +140,11 @@ it is in the header), the whole study plan (see Study plan), then three cards:
   (`hard=1`), the same the plan's review offers.
 - **"סימולציה של מבחן":** its intro and "להתחיל סימולציה", or "להמשיך סימולציה" while one runs.
 
-### Heatmap
+### Heat map
 
-Topics down, years across: each cell is how many questions of that year touch the topic, the
+The last card of Insights, no longer a tab of its own (the owner's choice: what was asked when
+is one more reading of the exams, beside the trends); its old address, `tab=heatmap`, opens
+Insights. Topics down, years across: each cell is how many questions of that year touch the topic, the
 same count the Questions tab shows for that topic and year (`src/utils/heatmap.ts`).
 
 - **Rows.** Each chapter is a row of its own, which opens to its topics; the first chapter
@@ -472,7 +474,7 @@ itself; a hand-picked list stays as picked, minus exams the course no longer has
   and lasts; it is not a filter in the address and "ניקוי" leaves it. It replaced "hide the
   latest year", and the old addresses (`hideLatest=1`, `examHideLatest=1`) are ignored. With nothing reserved the
   settings' switch and the plan's line are gone.
-- The heatmap, Insights and the header's numbers count every exam; they show no question's
+- The heat map, Insights and the header's numbers count every exam; they show no question's
   text.
 
 ### Simulation
@@ -543,23 +545,23 @@ ours. The approach is the Pantheon's, shared across projects.
 
 Hash addresses, so GitHub Pages serves every one of them.
 
-| Address                         | Screen                                               |
-| ------------------------------- | ---------------------------------------------------- |
-| `#/`                            | Course picker                                        |
-| `#/course/<id>`                 | A course, Overview                                   |
-| `#/course/<id>?tab=<tab>`       | `practice`, `exams`, `search`, `heatmap`, `insights` |
-| `…&topic=&chapter=&type=&q=…`   | Questions filters, values comma-separated            |
-| `…&family=<id>`                 | Questions, one family of recurring ones              |
-| `…&examYear=&examMoed=…`        | Exams filters                                        |
-| `…&hideReserved=1`              | Questions, reserved exams left out (plan)            |
-| `…&ladder=<topic>`              | Practice, a topic's ladder                           |
-| `…&walk=<key>` or `…&walk=end`  | Practice, today's walk, one question (plan)          |
-| `…&ladder=<topic>&review=<key>` | Practice, the day's review question (plan)           |
-| `…&exam=<code>`                 | Exams, the open exam                                 |
-| `…&tab=practice&sim=1`          | Practice, the simulation                             |
-| `…&tab=practice&hard=1`         | Practice, the questions marked hard                  |
-| `…&activeLecturer=`             | The header's lecturer filter                         |
-| `…&guide=1`                     | The first-visit guide, open                          |
+| Address                         | Screen                                      |
+| ------------------------------- | ------------------------------------------- |
+| `#/`                            | Course picker                               |
+| `#/course/<id>`                 | A course, Overview                          |
+| `#/course/<id>?tab=<tab>`       | `practice`, `exams`, `search`, `insights`   |
+| `…&topic=&chapter=&type=&q=…`   | Questions filters, values comma-separated   |
+| `…&family=<id>`                 | Questions, one family of recurring ones     |
+| `…&examYear=&examMoed=…`        | Exams filters                               |
+| `…&hideReserved=1`              | Questions, reserved exams left out (plan)   |
+| `…&ladder=<topic>`              | Practice, a topic's ladder                  |
+| `…&walk=<key>` or `…&walk=end`  | Practice, today's walk, one question (plan) |
+| `…&ladder=<topic>&review=<key>` | Practice, the day's review question (plan)  |
+| `…&exam=<code>`                 | Exams, the open exam                        |
+| `…&tab=practice&sim=1`          | Practice, the simulation                    |
+| `…&tab=practice&hard=1`         | Practice, the questions marked hard         |
+| `…&activeLecturer=`             | The header's lecturer filter                |
+| `…&guide=1`                     | The first-visit guide, open                 |
 
 ## 6. Course data
 

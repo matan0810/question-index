@@ -1,6 +1,6 @@
-import { STRINGS, examCountLine, sessionName } from '../../strings';
-import type { HeatColumn } from '../../utils/heatmap';
-import { examSemesterLabel } from '../../utils/sessions';
+import { STRINGS, examCountLine, sessionName } from '../../../strings';
+import type { HeatColumn } from '../../../utils/heatmap';
+import { examSemesterLabel } from '../../../utils/sessions';
 
 interface Props {
   columns: readonly HeatColumn[];

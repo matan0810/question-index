@@ -24,7 +24,6 @@ const TABS = [
   ['practice', 'תרגול'],
   ['exams', 'מבחנים'],
   ['search', 'שאלות'],
-  ['heatmap', 'מפת חום'],
   ['insights', 'תובנות'],
 ];
 
@@ -284,7 +283,14 @@ async function main() {
     'exams: the paper opens, previous and next go back and forward in time, the list marks it and searches',
   );
 
+  // The heat map lives in Insights; its old address opens it there.
   await page.goto(`${url}#/course/discrete?tab=heatmap`);
+  await page.locator('.insights table.heat').waitFor();
+  assert.equal(
+    await page.getByRole('tab', { name: 'תובנות' }).getAttribute('aria-selected'),
+    'true',
+    'the old heat map address opens Insights',
+  );
   const chapters = page.locator('.heat-chapter th button');
   await chapters.nth(1).click();
   await page.locator('.heat-chapter th button[aria-expanded="true"]').nth(1).waitFor();
@@ -303,7 +309,9 @@ async function main() {
     count,
     { timeout: 3000 },
   );
-  step('heat map: a chapter opens, a year opens into its sessions, a cell shows its questions');
+  step(
+    'heat map: in Insights, a chapter opens, a year opens into its sessions, a cell shows its questions',
+  );
 
   // A choice in the filters never moves the others: what was under the pointer stays there.
   await page.goto(`${url}#/course/discrete?tab=search`);
@@ -355,7 +363,7 @@ async function main() {
   );
 
   // Another course opens on the same tab; the menu closes on a tap outside it.
-  await page.goto(`${url}#/course/discrete?tab=heatmap`);
+  await page.goto(`${url}#/course/discrete?tab=insights`);
   await page.locator('table.heat').waitFor();
   const switcher = page.locator('.course-switcher-button');
   await switcher.click();
@@ -364,7 +372,7 @@ async function main() {
   await page.locator('.course-switcher-menu').waitFor({ state: 'detached' });
   await switcher.click();
   await page.locator('.course-switcher-menu a', { hasText: 'אלגברה' }).click();
-  await page.waitForFunction(() => /course\/algebra2\?tab=heatmap/.test(location.hash));
+  await page.waitForFunction(() => /course\/algebra2\?tab=insights/.test(location.hash));
   await page.locator('table.heat').waitFor();
   step('course switcher: closes on a tap outside, another course opens on the same tab');
 

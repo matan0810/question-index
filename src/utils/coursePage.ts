@@ -9,14 +9,22 @@ export function courseOfPagePath(pathname: string, base: string): string | null 
 }
 
 /** The tabs of a course, as the address names them (`tab=`); `search` is the Questions tab. */
-export const TAB_IDS = ['overview', 'practice', 'exams', 'search', 'heatmap', 'insights'] as const;
+export const TAB_IDS = ['overview', 'practice', 'exams', 'search', 'insights'] as const;
 export type TabId = (typeof TAB_IDS)[number];
 
 const isTab = (v: string | null): v is TabId => TAB_IDS.some((t) => t === v);
+
+// Tabs merged into another, by their old name, so old links open where the content went.
+const MERGED: ReadonlyMap<string, TabId> = new Map([['heatmap', 'insights']]);
+
+/** The tab an address's `tab=` opens: a merged tab's new home, Overview when there is none. */
+export const tabOf = (v: string | null): string => (v && MERGED.get(v)) || v || 'overview';
 
 /**
  * Another course, on the tab open now: a student comparing courses keeps their place. Only the
  * tab carries over; filters and the open exam belong to the course they were chosen in.
  */
-export const courseAddress = (id: string, tab: string | null): string =>
-  isTab(tab) && tab !== 'overview' ? `/course/${id}?tab=${tab}` : `/course/${id}`;
+export const courseAddress = (id: string, tab: string | null): string => {
+  const open = tabOf(tab);
+  return isTab(open) && open !== 'overview' ? `/course/${id}?tab=${open}` : `/course/${id}`;
+};

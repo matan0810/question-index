@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import type { Chapter, Exam } from '../../courses/types';
-import InsightCard from '../../components/ui/InsightCard';
-import { PHONE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
-import { STRINGS, heatTrendNote } from '../../strings';
-import { heatColumns, heatGrid, heatMax } from '../../utils/heatmap';
-import { splitPeriods } from '../../utils/insights';
+import type { Chapter, Exam } from '../../../courses/types';
+import InsightCard from '../../../components/ui/InsightCard';
+import { PHONE_QUERY, useMediaQuery } from '../../../hooks/useMediaQuery';
+import { STRINGS, heatTrendNote } from '../../../strings';
+import { heatColumns, heatGrid, heatMax } from '../../../utils/heatmap';
+import { splitPeriods } from '../../../utils/insights';
 import HeatBlock from './HeatBlock';
 import HeatHead from './HeatHead';
 import HeatLegend from './HeatLegend';

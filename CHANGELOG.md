@@ -21,6 +21,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   too; the marked-hard ones have a card there while there are any.
 - The plan's topics, today's questions and the simulation open in Practice rather than in
   Questions and Exams; old links still open them. The simulation button left the exams list.
+- The heat map is now the last card of Insights rather than a tab of its own, so the course has
+  five tabs; its old links open Insights.
 - A question kept for a simulation is shown and covered again by one eye beside its ⋯ (an
   exam's, in its head), or by a tap on its blurred text; the line saying it is kept, which
   repeated its tag, is gone.

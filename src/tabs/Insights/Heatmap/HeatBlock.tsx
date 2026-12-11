@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react';
-import Icon from '../../components/ui/Icon';
-import { STRINGS, topicCount } from '../../strings';
-import { chapterShortName } from '../../utils/chapters';
-import type { ChapterBlock, HeatColumn } from '../../utils/heatmap';
+import Icon from '../../../components/ui/Icon';
+import { STRINGS, topicCount } from '../../../strings';
+import { chapterShortName } from '../../../utils/chapters';
+import type { ChapterBlock, HeatColumn } from '../../../utils/heatmap';
 import HeatCells from './HeatCells';
 import TrendMark from './TrendMark';
 

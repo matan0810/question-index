@@ -1,6 +1,6 @@
-import Icon from '../../components/ui/Icon';
-import { STRINGS, heatTrendTitle } from '../../strings';
-import type { TopicTrend } from '../../utils/insights';
+import Icon from '../../../components/ui/Icon';
+import { STRINGS, heatTrendTitle } from '../../../strings';
+import type { TopicTrend } from '../../../utils/insights';
 
 interface Props {
   trend: TopicTrend;

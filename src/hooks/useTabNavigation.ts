@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import { tabOf } from '../utils/coursePage';
 import { useLatest } from './useLatest';
 import { SEARCH_KEYS } from './useSearchFilters';
 import { PRACTICE_KEYS, SIM, opensPractice } from './usePracticeAddress';
@@ -10,8 +11,9 @@ export function useTabNavigation(
   isExcluded: (topic: string) => boolean,
 ) {
   // Anything of Practice open is Practice, whatever the tab: the plan's ladders and the
-  // simulation once lived in Questions and Exams, and their old addresses still open.
-  const activeTab = opensPractice(params) ? 'practice' : params.get('tab') || 'overview';
+  // simulation once lived in Questions and Exams, and their old addresses still open. The
+  // same for a tab merged into another (the heat map, now in Insights).
+  const activeTab = opensPractice(params) ? 'practice' : tabOf(params.get('tab'));
 
   const setParamsRef = useLatest(setParams);
   // Another tab leaves what Practice had open behind.

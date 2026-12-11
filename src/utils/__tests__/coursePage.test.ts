@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { courseAddress, courseOfPagePath } from '../coursePage';
+import { courseAddress, courseOfPagePath, tabOf } from '../coursePage';
 
 describe('courseOfPagePath', () => {
   const base = '/question-index/';
@@ -17,9 +17,16 @@ describe('courseOfPagePath', () => {
 
 describe('courseAddress', () => {
   it('keeps the open tab, and nothing else', () => {
-    expect(courseAddress('discrete', 'heatmap')).toBe('/course/discrete?tab=heatmap');
+    expect(courseAddress('discrete', 'insights')).toBe('/course/discrete?tab=insights');
     expect(courseAddress('discrete', 'overview')).toBe('/course/discrete');
     expect(courseAddress('discrete', null)).toBe('/course/discrete');
+  });
+
+  it('sends a merged tab to its new home', () => {
+    expect(courseAddress('discrete', 'heatmap')).toBe('/course/discrete?tab=insights');
+    expect(tabOf('heatmap')).toBe('insights');
+    expect(tabOf('constructor')).toBe('constructor');
+    expect(tabOf(null)).toBe('overview');
   });
 
   it('drops a tab it does not know', () => {

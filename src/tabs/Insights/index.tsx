@@ -9,6 +9,7 @@ import BaseLine from './BaseLine';
 import ChangesCard from './ChangesCard';
 import ChangesUnavailable from './ChangesUnavailable';
 import CoverageCard from './CoverageCard';
+import Heatmap from './Heatmap';
 import RecurringCard from './RecurringCard';
 import StudyStanding from './StudyStanding';
 import TopTopicsCard from './TopTopicsCard';
@@ -136,6 +137,14 @@ export default function Insights(props: Props) {
           onOpen={goToTopic}
         />
       )}
+      <Heatmap
+        exams={exams}
+        chapters={chapters}
+        topicHe={topicHe}
+        isExcluded={isExcluded}
+        recentFrom={recentFrom}
+        goToQuestions={props.goToQuestions}
+      />
     </div>
   );
 }
