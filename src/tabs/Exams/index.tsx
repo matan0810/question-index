@@ -1,3 +1,4 @@
+import { chapterColorOf } from '../../utils/chapters';
 import { useMemo } from 'react';
 import type { StudyMarks } from '../../components/question/StudyMenu';
 import type { Chapter, Exam, QuestionType } from '../../courses/types';
@@ -72,8 +73,7 @@ export default function ExamsTab(props: ExamsProps) {
   // A wide screen always shows an exam: the one asked for, else the first listed.
   const asked = exams.find((e) => e.code === examCode) ?? null;
   const open = asked ?? (phone ? null : (listed[0] ?? null));
-  const chapterColor = (key: string) =>
-    props.chapters.find((c) => c.key === key)?.color ?? 'var(--dark)';
+  const chapterColor = chapterColorOf(props.chapters);
 
   return (
     <div className="exams">

@@ -1,3 +1,4 @@
+import { chapterColorOf } from '../../utils/chapters';
 import type { Chapter, Exam, QuestionType, Trap } from '../../courses/types';
 import { COVERAGE_MIN_TOPICS, useInsights } from '../../hooks/useInsights';
 import type { LabelKey } from '../../hooks/useLabels';
@@ -53,8 +54,7 @@ export default function Insights(props: Props) {
   if (!exams.length || !data.top.length) return <div className="empty-state">{STRINGS.noData}</div>;
 
   const name = (topic: string) => topicHe[topic] ?? topic;
-  const chapterColor = (chapter: string | undefined) =>
-    chapters.find((c) => c.key === chapter)?.color ?? 'var(--dark)';
+  const chapterColor = chapterColorOf(chapters);
   const topicColor = (topic: string) => chapterColor(data.chapterOf.get(topic));
   const years = exams.map((e) => e.year);
   const { periods } = data;

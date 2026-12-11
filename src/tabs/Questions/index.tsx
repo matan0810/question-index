@@ -1,3 +1,4 @@
+import { chapterColorOf } from '../../utils/chapters';
 import { useState } from 'react';
 import type { StudyMarks } from '../../components/question/StudyMenu';
 import { useFamilies } from '../../context/families';
@@ -33,8 +34,7 @@ export default function QuestionsTab({ filters, study, marked, ...props }: Props
   const { results } = search;
 
   const panel = <FacetPanel search={search} filters={filters} showMarks={marked} />;
-  const chapterColor = (key: string) =>
-    props.chapters.find((c) => c.key === key)?.color ?? 'var(--dark)';
+  const chapterColor = chapterColorOf(props.chapters);
   const links = {
     topicName: (t: string) => props.topicHe[t] ?? t,
     typeName: (t: string) => props.questionTypes[t]?.label ?? t,

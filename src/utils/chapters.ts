@@ -8,3 +8,9 @@ export const chapterShortName = (label: string): string =>
     .replace(/\s*\([^()]*\)\s*$/, '')
     .replace(/^(פרק \S+)\s+[—–-]\s+/, '$1 · ')
     .trim() || label;
+
+/** A chapter's colour by its key, or the text colour for a key the course does not have. */
+export const chapterColorOf =
+  (chapters: readonly { key: string; color: string }[]) =>
+  (key: string | undefined): string =>
+    chapters.find((c) => c.key === key)?.color ?? 'var(--dark)';

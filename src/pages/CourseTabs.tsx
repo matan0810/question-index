@@ -1,3 +1,4 @@
+import { chapterColorOf } from '../utils/chapters';
 import type { StartHereProps } from '../components/layout/CourseHero/StartHere';
 import type { StudyMarks } from '../components/question/StudyMenu';
 import type { CourseData, Exam, ExamFormat } from '../courses/types';
@@ -97,7 +98,7 @@ export default function CourseTabs(props: Props) {
           plan={plan}
           simulation={simulation}
           study={study}
-          chapterColor={(key) => course.CHAPTERS.find((c) => c.key === key)?.color ?? 'var(--dark)'}
+          chapterColor={chapterColorOf(course.CHAPTERS)}
           goToExam={navigation.goToExam}
           goToPractice={navigation.goToPractice}
           // From a ladder to all the topic's questions, the reserved left out as the plan does.
