@@ -17,7 +17,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['scripts/**', 'tests/**', '*.config.*', 'public/sw.js'],
+    files: ['scripts/**', 'tests/**', 'worker/test/**', '*.config.*', 'public/sw.js'],
     languageOptions: {
       globals: { ...globals.node, ...globals.serviceworker },
     },

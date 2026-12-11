@@ -19,7 +19,8 @@
     "data:report": "vitest run --silent=false --reporter=dot src/courses/__tests__/completeness.test.ts",
     "backtest": "vitest run --silent=false --reporter=dot src/utils/__tests__/backtest.test.ts",
     "bump": "node scripts/bump.ts",
-    "scaffold:course": "node scripts/scaffold-course.ts"
+    "scaffold:course": "node scripts/scaffold-course.ts",
+    "worker:dev": "wrangler dev --config worker/wrangler.jsonc"
   },
   "dependencies": {
     "@fontsource/frank-ruhl-libre": "^5.3.0",
@@ -45,7 +46,8 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.2",
     "vite": "^8.3.8",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.0",
+    "wrangler": "^4.173.1"
   },
   "engines": {
     "node": ">=22.18"

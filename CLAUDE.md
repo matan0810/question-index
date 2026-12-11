@@ -250,6 +250,9 @@ told. Tools pinned to the cloud sessions' versions (Playwright) are never upgrad
 - **Hosting:** GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to
   `master` (Settings → Pages → Source: GitHub Actions); the repository's name in
   `package.json` is the site's path. The old `gh-pages` branch and `npm run deploy` are gone.
+- **Server:** a Cloudflare Worker with a D1 database (`worker/`, `SERVER.md`), deployed by
+  `.github/workflows/deploy-worker.yml`; what the site and the Worker both check is in
+  `shared/`. The site calls it only when built with its address (`API_URL`).
 - **Commands:** `npm run dev` (local site), `npm run check` (types, lint, format, unit tests),
   `npm run build && npm run e2e` (browser test), `npm run bump -- patch|minor|major`
   (release), `npm run scaffold:course -- scripts/course-specs/<id>.json` (a new course).

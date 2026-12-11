@@ -1,0 +1,27 @@
+// The Cloudflare Worker behind Pastpaper: reports of mistakes now, sign-in and sync next
+// (issue #9). The standard it follows is SERVER.md in project-template.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "pastpaper-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // Keeps the Worker's own log lines (Workers Logs, free). Cloudflare's automatic per-request
+  // log is off: it would store request headers. The Worker logs one line per request itself,
+  // without addresses or bodies.
+  "observability": {
+    "enabled": true,
+    "logs": { "invocation_logs": false },
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pastpaper",
+      // Filled in at deploy time by scripts/ensure-d1.ts; leave the placeholder here.
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://matan0810.github.io,http://localhost:5173,http://localhost:4173",
+  },
+}

@@ -32,27 +32,46 @@ Every value read back is parsed and checked (`src/hooks/storage.ts`, `useProgres
 `useSimulation`: up to 60 questions of up to 100 characters each worth 0 to 100 points, 0 (untimed) to 600 minutes, times that are numbers, results from a closed list, up to 300 questions used, `useReserved`: a count of 0 to 3 or up to 50 exam codes of the
 course, and `hide` only when `true`, `useGlobalFilters`, `useLastCourse`: only a course that exists, `useGuide`: only `1`), never cast; a bad value means the default.
 
+## What the server stores
+
+The Worker (`SERVER.md`) keeps, in its D1 database:
+
+- **Reports of mistakes:** the course, the question, the kind (from a closed list) and up to
+  500 characters of the student's words, cleaned of control and direction marks, with the
+  time. No name, no account, no address. Deleted after 90 days.
+- **Rate-limit counters:** what was counted and the SHA-256 of the internet address, never
+  the address itself, until the window ends.
+
 ## Hosts
 
-The site talks to no host but its own; the fonts are served from the site. The Content
-Security Policy (`vite.config.ts`) enforces it, and the browser test fails if any request
-leaves the site. A new host needs a reason, a change to the policy and a line here.
+The site talks to no host but its own, and the fonts are served from the site, with one
+exception: when the build is given the Worker's address (`API_URL`), the site may send it a
+report, and the Content Security Policy's `connect-src` names that host and no other. The
+policy (`vite.config.ts`) enforces it, and the browser test fails if any request leaves the
+site. A new host needs a reason, a change to the policy and a line here.
 
 ## Threats and what answers them
 
-| Threat                         | Answer                                                                                                                       | Checked by                      |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| Script injection (XSS)         | Text is rendered as React text; CSP allows only the site's own files; Trusted Types on, two policies (KaTeX, service worker) | e2e: CSP present, no violations |
-| HTML from the data             | Only KaTeX writes HTML, from the LaTeX in the repository's own data, through the `katex` policy                              | e2e: formulas render under CSP  |
-| Tampered saved choices         | Parsed and checked; a bad value means the default                                                                            | unit (`storage.test.ts`)        |
-| A compromised dependency       | Few runtime dependencies; `npm audit` blocks high advisories; no install scripts                                             | CI                              |
-| A compromised workflow step    | Read-only permissions by default; checkouts keep no token                                                                    | review                          |
-| A planted service worker       | Only `<base>sw.js` passes the `sw` policy; `worker-src 'self'`                                                               | unit (`scriptUrl.test.ts`)      |
-| A stale or broken offline copy | Only a real site page is saved; a release replaces it and drops old files                                                    | unit (`tests/sw.test.ts`), e2e  |
-| A forged release               | Releases only from the deploy workflow; version, commit and date checked                                                     | unit (`changelog.test.ts`)      |
+| Threat                          | Answer                                                                                                                                                         | Checked by                           |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| Script injection (XSS)          | Text is rendered as React text; CSP allows only the site's own files; Trusted Types on, two policies (KaTeX, service worker)                                   | e2e: CSP present, no violations      |
+| HTML from the data              | Only KaTeX writes HTML, from the LaTeX in the repository's own data, through the `katex` policy                                                                | e2e: formulas render under CSP       |
+| Tampered saved choices          | Parsed and checked; a bad value means the default                                                                                                              | unit (`storage.test.ts`)             |
+| A compromised dependency        | Few runtime dependencies; `npm audit` blocks high advisories; no install scripts                                                                               | CI                                   |
+| A compromised workflow step     | Read-only permissions by default; checkouts keep no token                                                                                                      | review                               |
+| A planted service worker        | Only `<base>sw.js` passes the `sw` policy; `worker-src 'self'`                                                                                                 | unit (`scriptUrl.test.ts`)           |
+| A stale or broken offline copy  | Only a real site page is saved; a release replaces it and drops old files                                                                                      | unit (`tests/sw.test.ts`), e2e       |
+| A forged release                | Releases only from the deploy workflow; version, commit and date checked                                                                                       | unit (`changelog.test.ts`)           |
+| Junk or abuse through reports   | A report names a real question of a real course, a kind from a closed list, at most 500 characters; unknown fields, bodies over 4 KB and anything else refused | unit (`worker/test/reports.test.ts`) |
+| Flooding the server             | 10 reports an hour from one address, 500 a day from everyone, answered with 429 and `Retry-After`; the free plan has no bill to run up                         | unit (`worker/test/reports.test.ts`) |
+| Another site calling the API    | CORS answers the site's own origin only                                                                                                                        | unit (`worker/test/reports.test.ts`) |
+| A report that acts in the issue | Students' words go in code blocks whose fence no text can close: no link, mention or markdown works; ids checked as integers before use                        | unit (`shared/digest.test.ts`)       |
+| A leak from the server          | No admin address: reports are read with the deploy's Cloudflare token, in a workflow; errors name nothing; logs hold method, path and status only              | review, unit                         |
 
 ## Known limits, accepted
 
+- Reports are anonymous until sign-in exists (issue #9, stage B): someone could send many
+  from many addresses. The daily cap bounds it, and each report is read by a person.
 - KaTeX lays formulas out with inline style attributes, so the policy allows
   `style-src-attr 'unsafe-inline'`. Style attributes cannot run code; `<style>` elements and
   inline scripts stay forbidden.
