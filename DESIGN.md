@@ -467,7 +467,11 @@ address shows Practice's home.
 Exams kept for a simulation, a real, timed practice exam at the end (`src/utils/reserved.ts`,
 `useReserved`). They are managed in the settings, per course, in one row "כמה
 מהאחרונים": none ("בלי"), 1, 2 or 3 of the newest, or "בחירה", a hand-picked list of the
-course's exams, newest first, each with its date when known (8 shown, then "עוד N"); and
+course's exams as a row per year, newest first, its sessions as chips that fill in the
+reserved colour with a check once kept (the owner's pick, so the list never fills the screen);
+a session is named with its semester only where its year has it twice, and numbered where two
+are alike even so (`pickByYear`); its full name and day are its tooltip and label. The 4
+newest years show, with any year holding a kept exam, then "שנים קודמות"; and
 "בלשוניות מבחנים ושאלות": "מכוסים", "גלויים" or "מוסתרים". The default is the 2 newest
 by the exam's date (`dd.mm.yy`; with none, by year, then by place in the list). Until the
 student changes it nothing is saved, so a new exam added to the site becomes reserved by

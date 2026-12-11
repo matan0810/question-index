@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { COURSE_REGISTRY } from '../../courses';
 import {
   examOfKey,
+  pickByYear,
   reservedViewParam,
   MAX_RESERVED,
   parseReservedSetting,
@@ -97,5 +98,58 @@ describe('reservedViewParam', () => {
   it('ignores a value it does not know', () => {
     expect(reservedViewParam('everything', false)).toBe('');
     expect(reservedViewParam('constructor', false)).toBe('');
+  });
+});
+
+describe('pickByYear', () => {
+  const e = (code: string, year: number, session: string, semester: string, date = '') => ({
+    code,
+    year,
+    session,
+    semester,
+    name: `${year} · ${session} · ${semester}`,
+    date,
+  });
+
+  it('puts the exams in a row per year, in their order', () => {
+    const rows = pickByYear([
+      e('a', 2026, 'מועד ב', 'חורף', '19.03.26'),
+      e('b', 2026, 'מועד א', 'חורף'),
+      e('c', 2025, 'מועד א', 'חורף'),
+    ]);
+    expect(rows.map((r) => r.year)).toEqual([2026, 2025]);
+    expect(rows[0]?.exams.map((x) => x.label)).toEqual(['מועד ב', 'מועד א']);
+    expect(rows[0]?.exams[0]?.title).toBe('2026 · מועד ב · חורף · 19.03.26');
+    expect(rows[0]?.exams[1]?.title).toBe('2026 · מועד א · חורף');
+  });
+
+  it('names the semester only where a year has the same session twice', () => {
+    const rows = pickByYear([
+      e('a', 2022, 'מועד א', 'אביב'),
+      e('b', 2022, 'מועד ב', 'חורף'),
+      e('c', 2022, 'מועד א', 'חורף'),
+    ]);
+    expect(rows[0]?.exams.map((x) => x.label)).toEqual([
+      'מועד א · אביב',
+      'מועד ב',
+      'מועד א · חורף',
+    ]);
+  });
+
+  it('numbers two exams of a year that are alike even so', () => {
+    const rows = pickByYear([e('a', 2006, 'מועד ב', ''), e('b', 2006, 'מועד ב', '')]);
+    expect(rows[0]?.exams.map((x) => x.label)).toEqual(['מועד ב (1)', 'מועד ב (2)']);
+  });
+
+  it('names every exam of the real courses apart within its year', () => {
+    for (const course of Object.values(COURSE_REGISTRY)) {
+      const exams = course.EXAMS.map((x) =>
+        e(x.code, x.year, `מועד ${x.moed}`, x.semester ?? '', x.date ?? ''),
+      );
+      for (const row of pickByYear(exams)) {
+        const labels = row.exams.map((x) => x.label);
+        expect(new Set(labels).size, `${course.id} ${row.year}`).toBe(labels.length);
+      }
+    }
   });
 });

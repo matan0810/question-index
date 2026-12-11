@@ -1028,6 +1028,18 @@ async function main() {
   await keep('3');
   await tags('.exam-item').nth(2).waitFor();
   assert.equal(await tags('.exam-item').count(), 3, 'three when asked');
+  // By hand: a row per year, its sessions as chips; the newest years first, the rest asked for.
+  await openSettings();
+  await settings.getByRole('button', { name: 'בחירה', exact: true }).click();
+  const pickYears = settings.locator('.reserved-year');
+  assert.equal(await pickYears.count(), 4, 'the four newest years');
+  const chip = pickYears.nth(2).locator('.reserved-chip').first();
+  await chip.click();
+  await settings.locator('.reserved-year .reserved-chip[aria-pressed="true"]').nth(2).waitFor();
+  await settings.getByRole('button', { name: 'שנים קודמות' }).click();
+  await page.waitForFunction(() => document.querySelectorAll('.reserved-year').length > 4);
+  await chip.click();
+  await closeSettings();
   await keep('2');
   await openSettings();
   const listing = settings.getByRole('group', { name: 'בלשוניות מבחנים ושאלות' });

@@ -841,28 +841,42 @@ button.filter-chip[aria-expanded='true'] {
   padding: 0;
   border: 0;
 }
-.reserved-pick label {
+.reserved-year {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 4px;
+  gap: 12px;
+  padding: 7px 0;
   border-bottom: 1px solid var(--row-divider);
-  font-size: 14px;
+}
+.reserved-year > b {
+  flex: none;
+  inline-size: 44px;
+  color: var(--dark);
+}
+.reserved-year-exams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* An exam to keep: a quiet chip, filled in the reserved colour with a check once kept. */
+.reserved-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--card-bg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--text);
   cursor: pointer;
 }
-.reserved-pick input {
-  inline-size: 18px;
-  block-size: 18px;
-  margin: 0;
-  accent-color: var(--reserved);
-}
-.reserved-pick label span {
-  flex: 1;
-}
-.reserved-pick label small {
-  font-size: 13px;
-  color: var(--subdued);
+.reserved-chip[aria-pressed='true'] {
+  border-color: var(--reserved);
+  background: var(--reserved);
+  color: var(--card-bg);
 }
 .settings-label {
   margin: 14px 0 6px;

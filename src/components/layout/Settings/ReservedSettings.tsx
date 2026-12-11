@@ -1,10 +1,16 @@
 import { useState } from 'react';
-import { STRINGS, moreValues, reservedKept } from '../../../strings';
-import { RESERVED_CHOICES, type ReservedView } from '../../../utils/reserved';
+import { STRINGS, reservedKept } from '../../../strings';
+import Icon from '../../ui/Icon';
+import {
+  RESERVED_CHOICES,
+  pickByYear,
+  type PickExam,
+  type ReservedView,
+} from '../../../utils/reserved';
 
 export interface SettingsReserved {
   /** Every exam of the course, the newest first, with its name and its day if known. */
-  exams: readonly { code: string; name: string; date: string }[];
+  exams: readonly PickExam[];
   codes: readonly string[];
   /** How many of the newest are kept, or null when they were chosen by hand. */
   count: number | null;
@@ -15,8 +21,8 @@ export interface SettingsReserved {
   setView: (view: ReservedView) => void;
 }
 
-/** A hand-picked list starts with this many of the newest exams. */
-const SHOWN = 8;
+/** A hand-picked list starts with this many of the newest years. */
+const SHOWN_YEARS = 4;
 
 function Choice(props: {
   label: string;
@@ -41,7 +47,10 @@ export default function ReservedSettings({ reserved }: { reserved: SettingsReser
   const [more, setMore] = useState(false);
   const chosen = new Set(codes);
   const names = exams.filter((e) => chosen.has(e.code)).map((e) => e.name);
-  const shown = exams.filter((e, i) => more || i < SHOWN || chosen.has(e.code));
+  const years = pickByYear(exams);
+  const shown = years.filter(
+    (y, i) => more || i < SHOWN_YEARS || y.exams.some((e) => chosen.has(e.code)),
+  );
   const toggle = (code: string) =>
     reserved.setCodes(
       exams.map((e) => e.code).filter((c) => (c === code ? !chosen.has(c) : chosen.has(c))),
@@ -70,18 +79,32 @@ export default function ReservedSettings({ reserved }: { reserved: SettingsReser
       {picking ? (
         <fieldset className="reserved-pick">
           <legend className="visually-hidden">{STRINGS.reservedPick}</legend>
-          {shown.map((e) => (
-            <label key={e.code}>
-              <input type="checkbox" checked={chosen.has(e.code)} onChange={() => toggle(e.code)} />
-              <span>{e.name}</span>
-              {e.date && <small>{e.date}</small>}
-            </label>
+          {shown.map((y) => (
+            <div key={y.year} className="reserved-year">
+              <b>{y.year}</b>
+              <span className="reserved-year-exams">
+                {y.exams.map((e) => (
+                  <button
+                    key={e.code}
+                    type="button"
+                    className="reserved-chip"
+                    aria-pressed={chosen.has(e.code)}
+                    aria-label={e.title}
+                    title={e.title}
+                    onClick={() => toggle(e.code)}
+                  >
+                    {chosen.has(e.code) && <Icon name="check" size={13} />}
+                    {e.label}
+                  </button>
+                ))}
+              </span>
+            </div>
           ))}
-          {exams.length > SHOWN && (
+          {years.length > shown.length || more ? (
             <button type="button" className="text-button" onClick={() => setMore(!more)}>
-              {more ? STRINGS.showLess : moreValues(exams.length - shown.length)}
+              {more ? STRINGS.showLess : STRINGS.reservedEarlier}
             </button>
-          )}
+          ) : null}
         </fieldset>
       ) : (
         <p className="reserved-names">

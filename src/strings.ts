@@ -173,6 +173,7 @@ export const STRINGS = {
   reservedNoneLeft: 'אין מבחנים לסימולציה.',
   reservedOther: 'בחירה',
   reservedPick: 'המבחנים לסימולציה',
+  reservedEarlier: 'שנים קודמות',
   reservedShown: 'בלשוניות מבחנים ושאלות',
   reservedShownNote:
     'מכוסים: התוכן מוסתר עד שלוחצים. גלויים: מופיעים כרגיל, רק עם התג. מוסתרים: לא מופיעים בכלל.',

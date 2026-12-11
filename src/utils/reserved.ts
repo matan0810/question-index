@@ -87,3 +87,49 @@ export function examOfKey(key: string): string {
   const end = key.indexOf('__');
   return end < 0 ? key : key.slice(0, end);
 }
+
+/** An exam as the settings offer it to keep for a simulation. */
+export interface PickExam {
+  code: string;
+  year: number;
+  /** Its session, as shown: "מועד ב". */
+  session: string;
+  semester: string;
+  /** Its full name, and its day when known. */
+  name: string;
+  date: string;
+}
+
+export interface PickYear {
+  year: number;
+  exams: { code: string; label: string; title: string }[];
+}
+
+/**
+ * The exams to pick from as a row per year, in the order given (the newest first). Each is
+ * named by its session, with its semester only where the year has that session twice, and
+ * numbered where two are alike even so.
+ */
+export function pickByYear(exams: readonly PickExam[]): PickYear[] {
+  const rows: PickYear[] = [];
+  for (const e of exams) {
+    const twice = exams.some((o) => o !== e && o.year === e.year && o.session === e.session);
+    const label = twice && e.semester ? `${e.session} · ${e.semester}` : e.session;
+    const title = e.date ? `${e.name} · ${e.date}` : e.name;
+    const row = rows.find((r) => r.year === e.year);
+    if (row) row.exams.push({ code: e.code, label, title });
+    else rows.push({ year: e.year, exams: [{ code: e.code, label, title }] });
+  }
+  // Two of a year alike even so (forms of one session) are numbered in their order.
+  for (const row of rows) {
+    const seen = new Map<string, number>();
+    const alike = row.exams.map((x) => row.exams.filter((o) => o.label === x.label).length);
+    for (const [i, x] of row.exams.entries()) {
+      if ((alike[i] ?? 0) < 2) continue;
+      const n = (seen.get(x.label) ?? 0) + 1;
+      seen.set(x.label, n);
+      x.label = `${x.label} (${n})`;
+    }
+  }
+  return rows;
+}
