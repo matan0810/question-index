@@ -978,6 +978,18 @@ button.plan-cal-day {
   border-radius: 3px;
   vertical-align: -1px;
 }
+.plan-start-day {
+  display: flex;
+  flex-basis: 100%;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+}
+.plan-start-day span {
+  margin-inline-end: 4px;
+}
 .plan-review-days {
   display: flex;
   align-items: center;

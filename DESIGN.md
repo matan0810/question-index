@@ -387,6 +387,11 @@ looks around.
   card then shows it checked and struck through, still opening its ladder). The mark never
   moves the plan, which moves on by days: a topic is given once, on a day the student opened
   the plan, and is not given again (the owner's choice, "both"). It feeds the review question.
+- **Late in the day** (the owner's choice, 2026-12-12): a new plan built from 18:00 starts
+  tomorrow, and the form shows "מתחילים: היום / מחר" with "מחר" pressed; "היום" gives today
+  its topics. Starting tomorrow keeps today free, as a day freed in the calendar does
+  (`startOn`), so the calendar shows it and it can be changed there later. Changing a plan
+  that runs never asks.
 - **Phases,** never named on screen (the owner's choice): build, then mix from the middle of
   the plan, then the last days of review: 2 unless the student sets from 0 to 4 under the
   calendar ("ימי חזרה לפני המבחן", minus and plus, the owner's choice), never so many that no

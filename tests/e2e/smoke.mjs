@@ -46,8 +46,13 @@ async function main() {
   const problems = [];
   const step = (name) => console.log(`ok  ${name}`);
 
-  const open = async (options, tag) => {
+  // Each context starts at an hour of today's, and time runs on from there: a plan built in
+  // the evening starts tomorrow, so the test may not depend on when it runs.
+  const open = async (options, tag, hour = 10) => {
     const context = await browser.newContext(options);
+    const start = new Date();
+    start.setHours(hour, 0, 0, 0);
+    await context.clock.install({ time: start });
     // A broken step fails in seconds, not after Playwright's half-minute wait.
     context.setDefaultTimeout(15_000);
     await context.route(
@@ -1500,6 +1505,38 @@ async function main() {
   assert.ok(fonts.loaded > 0 && fonts.saved > 0, `fonts work offline: ${JSON.stringify(fonts)}`);
   await offline.close();
   step('offline: a course opens from the saved copy, formulas and fonts included');
+
+  // ---------- Evening ----------
+  // Built late in the day, a new plan starts tomorrow unless the student says today.
+  const { context: evening, page: ev } = await open(
+    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    'evening',
+    20,
+  );
+  await ev.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  await ev.goto(`${url}#/course/discrete?tab=practice`);
+  const evPlan = ev.locator('.plan');
+  const starts = evPlan.getByRole('group', { name: 'מתחילים' });
+  const evDay = await ev.evaluate(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 12);
+    const pad = (v) => String(v).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  });
+  await pickDay(evPlan, 'תאריך המבחן', evDay);
+  const tomorrowChip = starts.getByRole('button', { name: 'מחר' });
+  assert.equal(await tomorrowChip.getAttribute('aria-pressed'), 'true', 'tomorrow by default');
+  await evPlan.getByRole('button', { name: 'בניית התוכנית' }).click();
+  await evPlan.getByText('היום יום חופש', { exact: false }).waitFor();
+  // Said today, it starts today.
+  await evPlan.getByRole('button', { name: 'ניהול התוכנית' }).click();
+  await evPlan.getByRole('menuitem', { name: 'מחיקת התוכנית' }).click();
+  await pickDay(evPlan, 'תאריך המבחן', evDay);
+  await starts.getByRole('button', { name: 'היום' }).click();
+  await evPlan.getByRole('button', { name: 'בניית התוכנית' }).click();
+  await evPlan.getByRole('button', { name: 'להתחיל את היום' }).waitFor();
+  await evening.close();
+  step('evening: a new plan starts tomorrow unless the student says today');
 
   // ---------- Phone ----------
   const { context, page: phone } = await open(

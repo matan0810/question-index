@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE_LIST } from '../../courses';
 import { topicChapters } from '../insights';
-import { calendar, chapterGroups, dayCount, toggleDay, toggleWeekday } from '../planTuning';
+import {
+  calendar,
+  chapterGroups,
+  dayCount,
+  startOn,
+  startsToday,
+  toggleDay,
+  toggleWeekday,
+} from '../planTuning';
 import { isOffDay, NO_TUNING, planFor } from '../planSaved';
 import { buildPlan } from '../studyPlan';
 import { topicPriority } from '../priority';
@@ -33,6 +41,31 @@ describe('days off', () => {
     expect(friday.offDates).toEqual(['2026-12-15']);
     expect(isOffDay(friday, '2026-12-11')).toBe(true);
     expect(isOffDay(toggleWeekday(friday, 5), '2026-12-11')).toBe(false);
+  });
+});
+
+describe('starting today or tomorrow', () => {
+  it('keeps today free to start tomorrow, and gives it back to start today', () => {
+    const tomorrow = startOn(NO_TUNING, TODAY, false);
+    expect(startsToday(tomorrow, TODAY)).toBe(false);
+    expect(startsToday(tomorrow, '2026-12-11')).toBe(true);
+    expect(startOn(tomorrow, TODAY, false)).toBe(tomorrow);
+    expect(startsToday(startOn(tomorrow, TODAY, true), TODAY)).toBe(true);
+  });
+
+  it("follows today's weekday when it is already a free one", () => {
+    // Thursday off every week: starting today flips only today back to study.
+    const thursdays = toggleWeekday(NO_TUNING, 4);
+    expect(startOn(thursdays, TODAY, false)).toBe(thursdays);
+    const today = startOn(thursdays, TODAY, true);
+    expect(startsToday(today, TODAY)).toBe(true);
+    expect(isOffDay(today, '2026-12-17')).toBe(true);
+  });
+
+  it('builds a plan with nothing for today when it starts tomorrow', () => {
+    const saved = { ...planFor(EXAM, null, TODAY), ...startOn(NO_TUNING, TODAY, false) };
+    const plan = buildPlan({ saved, today: TODAY, topics: ['a', 'b', 'c'] });
+    expect(plan.kind === 'study' && plan.today).toEqual([]);
   });
 });
 

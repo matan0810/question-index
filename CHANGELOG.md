@@ -28,6 +28,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - "בניית התוכנית" comes last, after the plan's settings, instead of beside the date.
 - The number of review days before the exam is yours to set, from none to 4, under the
   calendar.
+- A plan built from 18:00 starts tomorrow, unless you choose "היום" under the date.
 - In the plan's settings each chapter's row has its own "כל הפרק" chip, which takes the whole
   chapter whether it is open or folded.
 - Today's questions: a step for each question under the head goes straight to it, the end

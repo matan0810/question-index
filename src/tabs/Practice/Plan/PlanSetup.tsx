@@ -2,7 +2,9 @@ import { useState } from 'react';
 import type { StudyPlanState } from '../../../hooks/useStudyPlan';
 import { STRINGS } from '../../../strings';
 import PlanDateForm from './PlanDateForm';
+import PlanStartDay from './PlanStartDay';
 import PlanTuning, { type TuningState } from './PlanTuning';
+import { LATE_HOUR, startOn, startsToday } from '../../../utils/planTuning';
 
 interface Props {
   state: StudyPlanState;
@@ -18,8 +20,13 @@ interface Props {
 export default function PlanSetup({ state, editing, close, tune }: Props) {
   // The settings as the form holds them, from the plan's own when it opens.
   const [tuning, setTuning] = useState<TuningState | null>(null);
-  const held = tuning ?? { tuning: state.tuning, known: state.dropped };
   const { plan, exam, today } = state;
+  // Built late in the day, a new plan starts tomorrow unless the student says today.
+  const [late] = useState(() => !editing && new Date().getHours() >= LATE_HOUR);
+  const held = tuning ?? {
+    tuning: late ? { ...state.tuning, ...startOn(state.tuning, today, false) } : state.tuning,
+    known: state.dropped,
+  };
   return (
     <>
       <p className="plan-text">
@@ -36,17 +43,30 @@ export default function PlanSetup({ state, editing, close, tune }: Props) {
         cancel={editing ? close : undefined}
       >
         {(day) => (
-          <PlanTuning
-            {...held}
-            change={setTuning}
-            today={today}
-            exam={day}
-            groups={state.groups}
-            syllabus={state.syllabus}
-            name={(t) => state.topic(t).name}
-            passCost={state.passCost}
-            open={tune}
-          />
+          <>
+            {late && (
+              <PlanStartDay
+                today={startsToday(held.tuning, today)}
+                change={(on) =>
+                  setTuning({
+                    ...held,
+                    tuning: { ...held.tuning, ...startOn(held.tuning, today, on) },
+                  })
+                }
+              />
+            )}
+            <PlanTuning
+              {...held}
+              change={setTuning}
+              today={today}
+              exam={day}
+              groups={state.groups}
+              syllabus={state.syllabus}
+              name={(t) => state.topic(t).name}
+              passCost={state.passCost}
+              open={tune}
+            />
+          </>
         )}
       </PlanDateForm>
     </>

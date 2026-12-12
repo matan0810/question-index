@@ -21,6 +21,17 @@ export function toggleDay(tuning: Days, day: Day): Days {
   return { off: tuning.off, offDates };
 }
 
+/** From this hour a plan built today starts tomorrow, unless the student says today. */
+export const LATE_HOUR = 18;
+
+/** Whether the plan's first day is today: today is not kept free. */
+export const startsToday = (tuning: Days, today: Day): boolean => !isOffDay(tuning, today);
+
+/** The plan starting today or tomorrow: today kept free or not, the rest as it was. */
+export function startOn(tuning: Days, today: Day, todayToo: boolean): Days {
+  return startsToday(tuning, today) === todayToo ? tuning : toggleDay(tuning, today);
+}
+
 export type CalendarDay =
   | { kind: 'blank' }
   | {
