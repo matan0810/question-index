@@ -882,11 +882,49 @@ async function main() {
   await plan.locator('.plan-topics .plan-topic-meta').getByText('יום 1 מתוך 2').waitFor({
     state: 'detached',
   });
+  // Kept this time: the next day goes on with the topic from the question its first day
+  // stopped at, and the walk gives none of the first day's again.
+  await topicMenu(planned[0]).click();
+  await page.getByRole('menuitem', { name: 'עוד יום לנושא' }).click();
+  await plan.locator('.plan-topics .plan-topic-meta').getByText('יום 1 מתוך 2').waitFor();
+  const walkKeys = async (name) => {
+    await plan.getByRole('button', { name: 'להתחיל את היום' }).click();
+    await page.locator('.walk-next').waitFor();
+    const keys = [];
+    for (let i = 0; i < 80 && (await page.locator('.walk-next').count()); i++) {
+      if ((await page.locator('.walk-topic').innerText()).includes(name))
+        keys.push(new URLSearchParams(page.url().split('?')[1]).get('walk'));
+      // On by the head's count, which the screen redraws, not by the address, which runs ahead.
+      const before = await page.locator('.walk-count').innerText();
+      await page.locator('.walk-next').click();
+      await page.waitForFunction(
+        (b) => document.querySelector('.walk-count')?.textContent !== b,
+        before,
+        { timeout: 3000 },
+      );
+    }
+    await page.goto(`${url}#/course/discrete?tab=practice`);
+    return keys;
+  };
+  const firstDay = await walkKeys(planned[0]);
+  assert.ok(firstDay.length > 0, 'the first day gives the topic questions');
+  await page.evaluate((day) => {
+    const saved = JSON.parse(localStorage.getItem('pastpaper:plan_80181') ?? '{}');
+    localStorage.setItem('pastpaper:plan_80181', JSON.stringify({ ...saved, day }));
+  }, yesterday);
+  await page.reload();
+  await plan.locator('.plan-topics .plan-topic-meta').getByText('יום 2 מתוך 2').waitFor();
+  const secondDay = await walkKeys(planned[0]);
+  assert.ok(secondDay.length > 0, 'the second day gives the topic questions too');
+  assert.ok(
+    secondDay.every((k) => !firstDay.includes(k)),
+    'none of them the first day gave',
+  );
   await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   step(
-    'plan: a topic moves to tomorrow, to another day or back to today, leaves the plan and returns, takes two days, and each change is undone',
+    'plan: a topic moves to tomorrow, to another day or back to today, leaves the plan and returns, takes two days going on the next, and each change is undone',
   );
 
   // Settings, folded under the date: today kept free, the goal to pass, a topic already known.
@@ -933,6 +971,11 @@ async function main() {
     .click();
   const inScope = await scopeSet.locator('.plan-chips .plan-chip[aria-pressed=true]').count();
   assert.ok(inScope > 0, 'a chapter is picked whole');
+  assert.equal(
+    await plan.locator('.plan-reserved').count(),
+    0,
+    'the form says a midterm keeps no exam aside',
+  );
   const knownSet = plan.locator('.plan-tuning fieldset').last();
   // A whole chapter is taken from its row, folded or not, and given back the same way.
   const whole = knownSet.getByRole('button', { name: /^כל הפרק: / }).first();
