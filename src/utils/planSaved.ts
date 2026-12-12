@@ -2,6 +2,8 @@
 // makes to it. Pure; the plan itself is built in `studyPlan.ts`.
 import { daysBetween, isDay, weekday, type Day } from './days';
 import { parseHard, type HardRecords } from './planHard';
+import { parseSpreads, type Spreads } from './planSpread';
+import { LADDER_SIZE } from './ladder';
 
 /** The last days before the exam go to review: what was marked hard, and one full exam. */
 export const REVIEW_DAYS = 2;
@@ -58,6 +60,10 @@ export interface SavedPlan {
   upTo: string;
   /** How many of the last days before the exam go to review. */
   reviewDays: number;
+  /** Topics over several days, by topic (`planSpread.ts`). */
+  spread: Spreads;
+  /** How many questions each topic gave on `day`, for its next day to go on from. */
+  size: number;
 }
 
 /** Whether `exam` is a date the plan can be built for, seen from `today`. */
@@ -90,6 +96,11 @@ const moreCounts = (value: unknown): Record<string, number> => {
     .slice(0, MAX_LIST);
   return Object.fromEntries(counts);
 };
+
+const sizeOf = (value: unknown): number =>
+  typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= MAX_MORE
+    ? value
+    : LADDER_SIZE;
 
 const weekdayList = (value: unknown): number[] =>
   Array.isArray(value)
@@ -174,6 +185,8 @@ export function parsePlan(value: unknown): SavedPlan | undefined {
     hardToday: topicList(Reflect.get(value, 'hardToday'), MAX_LIST),
     dropped: topicList(Reflect.get(value, 'dropped'), MAX_LIST),
     pinned: pinnedDays(Reflect.get(value, 'pinned')),
+    spread: parseSpreads(Reflect.get(value, 'spread'), isName),
+    size: sizeOf(Reflect.get(value, 'size')),
     ...parseTuning(value),
   };
 }
@@ -206,6 +219,8 @@ export function planFor(exam: Day, previous: SavedPlan | null, today: Day): Save
       hard: {},
       dropped: [],
       pinned: {},
+      spread: {},
+      size: LADDER_SIZE,
       ...NO_TUNING,
     };
   return {
@@ -217,6 +232,8 @@ export function planFor(exam: Day, previous: SavedPlan | null, today: Day): Save
     hard: previous.hard,
     dropped: previous.dropped,
     pinned: previous.pinned,
+    spread: previous.spread,
+    size: previous.size,
     off: previous.off,
     offDates: previous.offDates,
     goal: previous.goal,

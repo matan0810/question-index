@@ -140,6 +140,8 @@ export const STRINGS = {
   planMoveToday: 'להעביר להיום',
   planMoveDay: 'ליום אחר',
   planDrop: 'להוריד מהתוכנית',
+  planSpreadMore: 'עוד יום לנושא',
+  planSpreadLess: 'יום אחד פחות לנושא',
   planDropped: 'הורדו מהתוכנית',
   planRestore: 'להחזיר',
   planTodayEmpty: 'אין נושאים להיום. אפשר להוסיף, או לנוח.',
@@ -184,6 +186,8 @@ export const STRINGS = {
   planChangedFinished: 'הנושא סומן כנושא שסיימתם.',
   planChangedUnfinished: 'הסימון הוסר.',
   planChangedAdded: 'הנושא נוסף להיום.',
+  planChangedLonger: 'הנושא יקבל עוד יום.',
+  planChangedShorter: 'הנושא יקבל יום אחד פחות.',
   planUndo: 'לבטל',
 
   // Exams kept for a simulation.
@@ -601,6 +605,7 @@ export const topicsCount = (known: number, total: number) =>
   known ? `${known} מתוך ${total}` : `${total} נושאים`;
 export const planTopicActions = (topic: string) => `פעולות על הנושא: ${topic}`;
 export const planRestoreTopic = (topic: string) => `${STRINGS.planRestore}: ${topic}`;
+export const planPart = (at: number, of: number) => `יום ${at} מתוך ${of}`;
 export const walkCount = (at: number, of: number) => `שאלה ${at} מתוך ${of}`;
 export const walkStepLabel = (n: number, done: boolean) => `שאלה ${n}${done ? ', פתרתי' : ''}`;
 export const sessionDone = (n: number) => (n === 1 ? 'סיימתם שאלה אחת' : `סיימתם ${n} שאלות`);

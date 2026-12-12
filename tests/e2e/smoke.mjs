@@ -872,11 +872,21 @@ async function main() {
     .locator('.plan-topics .plan-topic-name')
     .getByText(planned[0], { exact: true })
     .waitFor();
+  // A topic over two days: today its first, and the next day of study its second; undone.
+  await topicMenu(planned[0]).click();
+  await page.getByRole('menuitem', { name: 'עוד יום לנושא' }).click();
+  await plan.locator('.plan-topics .plan-topic-meta').getByText('יום 1 מתוך 2').waitFor();
+  await plan.locator('.plan-days-all').getByText(`${planned[0]} (יום 2 מתוך 2)`).waitFor();
+  await plan.getByRole('status').getByText('הנושא יקבל עוד יום.').waitFor();
+  await plan.getByRole('status').getByRole('button', { name: 'לבטל' }).click();
+  await plan.locator('.plan-topics .plan-topic-meta').getByText('יום 1 מתוך 2').waitFor({
+    state: 'detached',
+  });
   await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   step(
-    'plan: a topic moves to tomorrow, to another day or back to today, and leaves the plan and returns',
+    'plan: a topic moves to tomorrow, to another day or back to today, leaves the plan and returns, takes two days, and each change is undone',
   );
 
   // Settings, folded under the date: today kept free, the goal to pass, a topic already known.

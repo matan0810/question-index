@@ -4,6 +4,7 @@ import { ladderSize, laddersOf, topicQuestions, type Candidate, type Rung } from
 import { examOfKey } from './reserved';
 import { addDays, daysBetween, type Day } from './days';
 import { PASS_SHARE, type SavedPlan, givenBefore, isOffDay, isReviewOff } from './planSaved';
+import { daysOf, doneBefore } from './planSpread';
 
 /**
  * The study plan: the course's topics spread over the days left before the exam, the most
@@ -17,6 +18,8 @@ import { PASS_SHARE, type SavedPlan, givenBefore, isOffDay, isReviewOff } from '
 export interface PlanDay {
   day: Day;
   topics: string[];
+  /** Of a topic over several days, which of its days this is, from 1. */
+  parts?: Record<string, number>;
 }
 
 export type Plan =
@@ -26,6 +29,8 @@ export type Plan =
       daysLeft: number;
       /** Today's topics. */
       today: string[];
+      /** Of today's topics over several days, which of its days today is, from 1. */
+      todayParts: Record<string, number>;
       /** The days after today that still have topics. */
       next: PlanDay[];
       /** The first review day, or null when there is no time for one. */
@@ -38,6 +43,8 @@ export type Plan =
       outOfGoal: number;
       /** How many questions each topic gives, from the topics left and the days to them. */
       perTopic: number;
+      /** The days of study from today on, those kept free left out. */
+      openDays: number;
     }
   | {
       kind: 'review';
@@ -113,17 +120,67 @@ export function buildPlan({ saved, today, topics: all }: PlanInput): Plan {
     : [...freshToday, ...pinnedOn(0)];
   const rest = free.filter((t) => !todays.includes(t));
   const perDay = later.length ? Math.ceil(rest.length / later.length) : 0;
-  const next: PlanDay[] = [];
+  // Each day's own topics, by its distance from today, before the topics over several days
+  // come back on the open days after their first.
+  const days = new Map<number, string[]>();
   for (let i = 1; i < studyDays; i++) {
     const j = later.indexOf(i);
     const spread = j < 0 ? [] : rest.slice(j * perDay, (j + 1) * perDay);
-    const day = [...spread, ...pinnedOn(i)];
-    if (day.length) next.push({ day: addDays(today, i), topics: day });
+    days.set(i, [...spread, ...pinnedOn(i)]);
   }
+  // A topic over several days goes on, after its first day, on the next open days.
+  const parts = new Map<number, Record<string, number>>();
+  const goOn = (topic: string, from: number, part: number) => {
+    let at = part;
+    for (const i of later) {
+      if (i <= from || at > daysOf(saved.spread, topic)) continue;
+      if (!days.get(i)?.includes(topic)) days.get(i)?.push(topic);
+      parts.set(i, { ...parts.get(i), [topic]: at });
+      at += 1;
+    }
+  };
+  // Topics already begun on an earlier day come today, when today is a day of study.
+  const goingOn = topics.filter((t) => {
+    const done = doneBefore(saved, today, t);
+    return given.has(t) && done >= 1 && done < daysOf(saved.spread, t);
+  });
+  const studyToday = allToday || open[0] === 0;
+  const todayAll = studyToday ? [...goingOn.filter((t) => !todays.includes(t)), ...todays] : todays;
+  const todayParts: Record<string, number> = {};
+  for (const t of goingOn) {
+    const part = doneBefore(saved, today, t) + 1;
+    if (studyToday) todayParts[t] = part;
+    goOn(t, 0, studyToday ? part + 1 : part);
+  }
+  for (const t of todays)
+    if (daysOf(saved.spread, t) > 1) {
+      todayParts[t] = 1;
+      goOn(t, 0, 2);
+    }
+  for (const [i, list] of days)
+    for (const t of [...list])
+      if (daysOf(saved.spread, t) > 1 && !parts.get(i)?.[t]) {
+        parts.set(i, { ...parts.get(i), [t]: 1 });
+        goOn(t, i, 2);
+      }
+  const next: PlanDay[] = [];
+  for (const [i, list] of days)
+    if (list.length)
+      next.push({
+        day: addDays(today, i),
+        topics: list,
+        ...(parts.has(i) && { parts: parts.get(i) }),
+      });
+  // The days a topic over several days still takes count as topics, for its share of questions.
+  const more = (t: string) =>
+    daysOf(saved.spread, t) - (given.has(t) ? doneBefore(saved, today, t) : 0) - 1;
+  const units =
+    left.length + goingOn.length + [...left, ...goingOn].reduce((n, t) => n + more(t), 0);
   return {
     kind: 'study',
     daysLeft,
-    today: todays,
+    today: todayAll,
+    todayParts,
     next,
     reviewFrom: review ? addDays(today, studyDays) : null,
     // The middle: half the topics given on earlier days. By topics rather than by date, so it
@@ -131,7 +188,8 @@ export function buildPlan({ saved, today, topics: all }: PlanInput): Plan {
     mix: topics.filter((t) => given.has(t)).length * 2 >= topics.length,
     off: kept.length > 0 && isOff(0),
     outOfGoal: all.length - aimed.length,
-    perTopic: ladderSize(left.length, open.length),
+    perTopic: ladderSize(units, open.length),
+    openDays: open.length,
   };
 }
 

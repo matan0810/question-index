@@ -114,6 +114,10 @@ export default function PlanCard(props: PlanCardProps) {
       days={state.studyDays}
       move={(day) => state.moveTopic(topic, day)}
       drop={() => state.dropTopic(topic)}
+      spread={{
+        days: state.topic(topic).days,
+        change: (by) => state.spreadTopic(topic, by),
+      }}
     />
   );
   const from = walkResume(state.walk, state.walkAt);
@@ -131,6 +135,7 @@ export default function PlanCard(props: PlanCardProps) {
       )}
       <PlanTopics
         topics={plan.today.map(state.topic)}
+        parts={plan.todayParts}
         open={openTopic}
         actions={(t) => actions(t.key, today)}
         extras={[
@@ -149,6 +154,7 @@ export default function PlanCard(props: PlanCardProps) {
         daysLeft={plan.daysLeft}
         today={today}
         name={(t) => state.topic(t).name}
+        daysOf={(t) => state.topic(t).days}
         actions={actions}
         dropped={state.dropped}
         restore={state.restoreTopic}

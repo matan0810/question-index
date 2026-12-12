@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { LADDER_SIZE } from '../ladder';
 import { COURSE_LIST } from '../../courses';
 import { questionKeysByTopic, topTopics } from '../insights';
 import { reservedCodes } from '../reserved';
@@ -44,6 +45,8 @@ const NOTHING_DONE = {
   goal: 'full' as const,
   upTo: '',
   reviewDays: REVIEW_DAYS,
+  spread: {},
+  size: LADDER_SIZE,
 };
 const fresh = (exam: string): SavedPlan => ({ exam, day: '', today: [], ...NOTHING_DONE });
 /** A plan last opened on `day`, with today's topics and the topics given before it. */
@@ -127,6 +130,8 @@ describe('parsePlan', () => {
       goal: 'pass',
       upTo: '',
       reviewDays: REVIEW_DAYS,
+      spread: {},
+      size: LADDER_SIZE,
     });
     expect(
       parsePlan({ exam: '2026-12-18', day: 'x', today: 'a', given: 'c', review: 3, at: 4 }),
@@ -208,6 +213,8 @@ describe('givenBefore, reviewedBefore and planFor', () => {
       goal: 'pass',
       upTo: '',
       reviewDays: REVIEW_DAYS,
+      spread: {},
+      size: LADDER_SIZE,
     });
   });
 

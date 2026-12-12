@@ -392,6 +392,15 @@ looks around.
   its topics. Starting tomorrow keeps today free, as a day freed in the calendar does
   (`startOn`), so the calendar shows it and it can be changed there later. Changing a plan
   that runs never asks.
+- **A topic over several days** (`src/utils/planSpread.ts`; the owner's choice: automatic,
+  plus an edit, plus undo). A new plan with days to spare (more open days than topics need,
+  each topic counting `LADDER_MIN` questions) gives its first topics, the most worth studying
+  with at least 4 questions, two days each, until the spare days run out. In the topic's ⋯,
+  "עוד יום לנושא" and "יום אחד פחות לנושא" set it from 1 to 4 days. Each day of such a topic
+  goes on from the question the last one stopped at: its ladder is one list, and a day shows
+  the next `ladderSize` of it (the questions added with "עוד שאלה בנושא" included). The row
+  reads "יום N מתוך M", and the whole plan writes it after the topic's name. Every change can
+  be taken back with "לבטל".
 - **Phases,** never named on screen (the owner's choice): build, then mix from the middle of
   the plan, then the last days of review: 2 unless the student sets from 0 to 4 under the
   calendar ("ימי חזרה לפני המבחן", minus and plus, the owner's choice), never so many that no

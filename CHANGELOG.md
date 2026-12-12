@@ -9,6 +9,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- A topic can take several days: when the plan has days to spare its first topics get two,
+  and "עוד יום לנושא" in the topic's ⋯ gives one more (up to 4). Each day goes on from where
+  the last one stopped, and the row says "יום 1 מתוך 2".
+
 ### Changed
 
 - The exams kept for a simulation are left out of the lists by default, and "מוסתרות" comes

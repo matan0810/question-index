@@ -2,11 +2,12 @@ import { useCallback, useMemo, useState } from 'react';
 import type { CourseData } from '../courses/types';
 import { topicChapters } from '../utils/insights';
 import { chapterGroups, type ChapterGroup } from '../utils/planTuning';
-import { LADDER_SIZE, sizedLadder, withMore, type Rung } from '../utils/ladder';
+import { LADDER_MIN, LADDER_SIZE, sizedLadder, type Rung } from '../utils/ladder';
 import { pickReview } from '../utils/planReview';
+import { autoSpreads, changeDays, daysOf, spreadsBefore } from '../utils/planSpread';
 import { walkSteps, type WalkStep, type WalkTag } from '../utils/planWalk';
 import { hardDue, hardRecords } from '../utils/planHard';
-import { addDays } from '../utils/days';
+import { addDays, daysBetween } from '../utils/days';
 import { passCost } from '../utils/passCost';
 import type { Found } from '../utils/questionSearch';
 import { topicPriority } from '../utils/priority';
@@ -45,6 +46,8 @@ export interface PlanTopic extends TopicLink {
   finished: boolean;
   /** The share of the course's exams that asked it, the recent ones counting more. */
   examShare: number;
+  /** How many days it takes: more than 1 for a topic over several days. */
+  days: number;
 }
 
 export interface StudyPlanState {
@@ -69,6 +72,8 @@ export interface StudyPlanState {
   /** The topics the student took out of the plan. */
   dropped: readonly string[];
   dropTopic: (topic: string) => void;
+  /** A day more or less for a topic. */
+  spreadTopic: (topic: string, by: 1 | -1) => void;
   restoreTopic: (topic: string) => void;
   /** The day's review question and its topic, from the middle of the plan on. */
   review: { topic: string; key: string } | null;
@@ -146,18 +151,25 @@ export function useStudyPlan(
     [saved, today, data, syllabus],
   );
 
-  // Each topic's questions, as many as its share of the days, with those the student added.
+  // Each topic's questions, as many as its share of the days, with those the student added. A
+  // topic over several days goes on from the questions its earlier days gave (`shown`).
   const more = saved?.more;
   const perTopic = plan?.kind === 'study' ? plan.perTopic : LADDER_SIZE;
+  const count = useCallback((t: string) => data.questions.get(t)?.length ?? 0, [data]);
+  const spreads = useMemo(
+    () => (saved ? spreadsBefore(saved, today, saved.size, count) : {}),
+    [saved, today, count],
+  );
+  const shownBefore = useCallback((t: string) => spreads[t]?.shown ?? 0, [spreads]);
   const ladder = useCallback(
     (key: string) =>
       sizedLadder(
         data.ladders.get(key) ?? [],
         data.questions.get(key) ?? [],
-        perTopic,
-        more?.[key] ?? 0,
+        shownBefore(key) + perTopic + (more?.[key] ?? 0),
+        0,
       ),
-    [data, more, perTopic],
+    [data, more, perTopic, shownBefore],
   );
 
   // The topic a question comes back under: its own when the plan has it, else the first.
@@ -213,11 +225,24 @@ export function useStudyPlan(
       saved.today.join() === plan.today.join() &&
       saved.review === reviewKey &&
       saved.hardToday.join() === hard.today.join() &&
-      JSON.stringify(saved.hard) === JSON.stringify(hard.records)
+      JSON.stringify(saved.hard) === JSON.stringify(hard.records) &&
+      saved.size === plan.perTopic
     )
   )
     setSaved({
       ...saved,
+      // On a new day, a topic over several days goes on from what its last day gave, the
+      // questions added then included.
+      spread: spreads,
+      more:
+        saved.day === today
+          ? saved.more
+          : Object.fromEntries(
+              Object.entries(saved.more).filter(
+                ([t]) => !(saved.today.includes(t) && saved.spread[t]),
+              ),
+            ),
+      size: plan.perTopic,
       day: today,
       today: plan.today,
       given: givenBefore(saved, today),
@@ -241,6 +266,7 @@ export function useStudyPlan(
       color: CHAPTERS.find((c) => c.key === data.chapterOf.get(key))?.color ?? 'var(--dark)',
       finished: saved?.finished.includes(key) ?? false,
       examShare: data.shares.get(key) ?? 0,
+      days: saved ? daysOf(saved.spread, key) : 1,
     }),
     [TOPIC_HE, CHAPTERS, data, saved],
   );
@@ -262,8 +288,9 @@ export function useStudyPlan(
       const found = reviewQuestion(topic, key);
       return found ? [{ topic, found, tag }] : [];
     });
-    return walkSteps(plan.today, ladder, extras);
-  }, [plan, ladder, review, hardToday, reviewQuestion]);
+    // A topic over several days walks only the questions its earlier days did not give.
+    return walkSteps(plan.today, (t) => ladder(t).slice(shownBefore(t)), extras);
+  }, [plan, ladder, review, hardToday, reviewQuestion, shownBefore]);
   // Every change to a plan that exists; none is made when there is no plan.
   const edit = useCallback(
     (change: (plan: SavedPlan) => SavedPlan) => setSaved((s) => s && change(s)),
@@ -301,9 +328,26 @@ export function useStudyPlan(
       const now = dayOf(new Date());
       if (!examDayValid(day, now)) return;
       setLast(null);
-      setSaved((previous) => tunePlan(planFor(day, previous, now), tuning, known));
+      setSaved((previous) => {
+        const tuned = tunePlan(planFor(day, previous, now), tuning, known);
+        if (previous && daysBetween(now, previous.exam) >= 0) return tuned;
+        // A new plan: days to spare spread the most asked topics over two days.
+        const built = buildPlan({
+          saved: tuned,
+          today: now,
+          topics: topicsUpTo(data.topics, syllabus, tuned.upTo),
+        });
+        if (built.kind !== 'study') return tuned;
+        const placed = new Set([...built.today, ...built.next.flatMap((d) => d.topics)]);
+        const spread = autoSpreads(
+          data.topics.filter((t) => placed.has(t)),
+          built.openDays,
+          (t) => count(t) >= 2 * LADDER_MIN,
+        );
+        return { ...tuned, spread };
+      });
     },
-    [setSaved],
+    [setSaved, data, syllabus, count],
   );
   // What aiming to pass would have cost on past exams, for the settings to say.
   const cost = useMemo(() => passCost(EXAMS, isExcluded), [EXAMS, isExcluded]);
@@ -320,8 +364,10 @@ export function useStudyPlan(
       ladder(topic).length < (data.questions.get(topic)?.length ?? 0)
         ? () => {
             const all = data.questions.get(topic) ?? [];
+            const next = ladder(topic).length + 1;
             edit((s) => addQuestion(s, topic));
-            return withMore(ladder(topic), all, 1).at(-1)?.key ?? null;
+            // The question the longer ladder ends with: the one the student is taken to.
+            return sizedLadder(data.ladders.get(topic) ?? [], all, next, 0).at(-1)?.key ?? null;
           }
         : null,
     [plan, ladder, data, edit],
@@ -345,6 +391,14 @@ export function useStudyPlan(
   const move = useCallback(
     (topic: string, day: Day) =>
       change(STRINGS.planChangedMoved, (s) => moveTopic(s, topic, day, dayOf(new Date()))),
+    [change],
+  );
+  const spreadTopic = useCallback(
+    (topic: string, by: 1 | -1) =>
+      change(by > 0 ? STRINGS.planChangedLonger : STRINGS.planChangedShorter, (s) => ({
+        ...s,
+        spread: changeDays(s.spread, topic, by),
+      })),
     [change],
   );
   const drop = useCallback(
@@ -379,6 +433,7 @@ export function useStudyPlan(
     moveTopic: move,
     dropped: saved?.dropped ?? [],
     dropTopic: drop,
+    spreadTopic,
     restoreTopic: restore,
     review,
     hardToday,

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { STRINGS, planAll, planDayName, planRestoreTopic } from '../../../strings';
+import { STRINGS, planAll, planDayName, planPart, planRestoreTopic } from '../../../strings';
 import type { Day } from '../../../utils/days';
 import type { PlanDay } from '../../../utils/studyPlan';
 
@@ -9,6 +9,8 @@ interface Props {
   daysLeft: number;
   today: Day;
   name: (topic: string) => string;
+  /** How many days a topic takes. */
+  daysOf: (topic: string) => number;
   /** A topic's ⋯, to move it or take it out, in the whole plan. */
   actions: (topic: string, day: Day) => ReactNode;
   /** The topics taken out of the plan, which the whole plan lists to bring back. */
@@ -23,6 +25,11 @@ const SHOWN = 2;
 // topics to move or take out, and the topics taken out, to bring back.
 export default function PlanDays(props: Props) {
   const { days, reviewFrom, daysLeft, today, name, actions, dropped, restore } = props;
+  // A topic over several days says which of them this is.
+  const label = (d: PlanDay, t: string) => {
+    const at = d.parts?.[t];
+    return at ? `${name(t)} (${planPart(at, props.daysOf(t))})` : name(t);
+  };
   const [all, setAll] = useState(false);
   const more = days.length > SHOWN || reviewFrom !== null || dropped.length > 0;
   return (
@@ -35,7 +42,7 @@ export default function PlanDays(props: Props) {
               <ul>
                 {d.topics.map((t) => (
                   <li key={t}>
-                    <span>{name(t)}</span>
+                    <span>{label(d, t)}</span>
                     {actions(t, d.day)}
                   </li>
                 ))}
@@ -74,7 +81,7 @@ export default function PlanDays(props: Props) {
           {days.slice(0, SHOWN).map((d) => (
             <li key={d.day}>
               <b>{planDayName(d.day, today)}</b>
-              {d.topics.map(name).join(' · ')}
+              {d.topics.map((t) => label(d, t)).join(' · ')}
             </li>
           ))}
         </ul>
