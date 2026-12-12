@@ -32,37 +32,39 @@ export default function CourseApp({ course }: { course: CourseData }) {
             showGuide={state.guideState.show}
             reserved={reserved.settings}
           />
-          <CourseHero
-            course={course.COURSE}
-            exams={practiceOpen ? course.EXAMS : state.exams}
-            filters={global}
-            progress={state.heroProgress}
-            start={state.heroStart}
-            plan={state.plan.countdown}
-            narrows={!practiceOpen}
-          />
-          <TabBar tab={navigation.activeTab} setTab={navigation.setActiveTab} />
-          <CourseTabs
-            course={course}
-            exams={state.exams}
-            tab={navigation.activeTab}
-            navigation={navigation}
-            examFilters={state.examFilters}
-            searchFilters={state.searchFilters}
-            practice={state.practice}
-            hard={state.hard}
-            activeLecturer={global.activeLecturer}
-            reserved={reserved.set}
-            hidden={reserved.hidden}
-            reservedView={reserved.settings.view}
-            examFormat={state.examFormat}
-            study={state.study}
-            marked={state.marked}
-            start={state.tabStart}
-            plan={state.plan.card}
-            simulation={state.simulation}
-            widenYears={state.widenYears}
-          />
+          <main>
+            <CourseHero
+              course={course.COURSE}
+              exams={practiceOpen ? course.EXAMS : state.exams}
+              filters={global}
+              progress={state.heroProgress}
+              start={state.heroStart}
+              plan={state.plan.countdown}
+              narrows={!practiceOpen}
+            />
+            <TabBar tab={navigation.activeTab} setTab={navigation.setActiveTab} />
+            <CourseTabs
+              course={course}
+              exams={state.exams}
+              tab={navigation.activeTab}
+              navigation={navigation}
+              examFilters={state.examFilters}
+              searchFilters={state.searchFilters}
+              practice={state.practice}
+              hard={state.hard}
+              activeLecturer={global.activeLecturer}
+              reserved={reserved.set}
+              hidden={reserved.hidden}
+              reservedView={reserved.settings.view}
+              examFormat={state.examFormat}
+              study={state.study}
+              marked={state.marked}
+              start={state.tabStart}
+              plan={state.plan.card}
+              simulation={state.simulation}
+              widenYears={state.widenYears}
+            />
+          </main>
           <Footer />
           {state.guideState.open && <Guide onClose={state.guideState.close} />}
           {report.key && (

@@ -17,10 +17,12 @@ export default function PaperPager({ prev, next, onOpen, compact }: Props) {
     { exam: prev, label: STRINGS.examsPrev, icon: 'chevronStart', side: 'prev' },
     { exam: next, label: STRINGS.examsNext, icon: 'chevronEnd', side: 'next' },
   ] as const;
+  // One landmark: the arrows by the title; the cards at the paper's end repeat them.
+  const Shell = compact ? 'nav' : 'div';
   return (
-    <nav
+    <Shell
       className={compact ? 'paper-pager is-compact' : 'paper-pager'}
-      aria-label={STRINGS.examsPager}
+      aria-label={compact ? STRINGS.examsPager : undefined}
     >
       {sides.map(({ exam, label, icon, side }) =>
         exam ? (
@@ -29,7 +31,7 @@ export default function PaperPager({ prev, next, onOpen, compact }: Props) {
             type="button"
             className={`paper-pager-${side}`}
             onClick={() => onOpen(exam.code)}
-            aria-label={`${label}: ${examName(exam)}`}
+            aria-label={compact ? `${label}: ${examName(exam)}` : undefined}
             title={compact ? `${label}: ${examName(exam)}` : undefined}
           >
             {side === 'prev' && <Icon name={icon} size={compact ? 18 : 16} />}
@@ -45,6 +47,6 @@ export default function PaperPager({ prev, next, onOpen, compact }: Props) {
           <span key={side} className={`paper-pager-${side}`} aria-hidden="true" />
         ),
       )}
-    </nav>
+    </Shell>
   );
 }

@@ -51,7 +51,7 @@ export default function Settings({ progress, showGuide, reserved }: Props) {
         onClose={() => open && close()}
         onClick={(e) => e.target === ref.current && close()}
       >
-        <header className="settings-head">
+        <div className="settings-head">
           <h2>{STRINGS.settingsLabel}</h2>
           <button
             type="button"
@@ -61,7 +61,7 @@ export default function Settings({ progress, showGuide, reserved }: Props) {
           >
             <Icon name="close" size={16} />
           </button>
-        </header>
+        </div>
         {open && (
           <>
             <section className="settings-section">

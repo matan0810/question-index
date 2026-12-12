@@ -1355,6 +1355,7 @@ async function main() {
         .map((p) => p.textContent),
     );
     assert.deepEqual(cut, [], `${id}: numbers cut in the mix bar`);
+    assert.equal(await sp.getByRole('main').count(), 1, `${id}: one main landmark`);
     await noOverflow(sp, `${id} insights at 320`);
   }
   await small.close();

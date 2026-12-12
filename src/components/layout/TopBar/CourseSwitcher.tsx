@@ -22,7 +22,7 @@ export default function CourseSwitcher({ course }: { course: Course }) {
         className="course-switcher-button"
         aria-expanded={open}
         aria-controls={menuId}
-        aria-label={`${course.name}: ${STRINGS.switchCourse}`}
+        aria-label={`${course.shortName}: ${STRINGS.switchCourse}`}
         onClick={() => setOpen(!open)}
       >
         <Icon name="book" size={16} className="course-switcher-book" />

@@ -2,7 +2,7 @@ import Icon from '../../components/ui/Icon';
 import ReservedTag from '../../components/ui/ReservedTag';
 import type { Exam } from '../../courses/types';
 import type { ExamGroup } from '../../utils/examPaper';
-import { examTitle, sessionName } from '../../strings';
+import { STRINGS, examTitle, sessionName } from '../../strings';
 import { examSemesterLabel } from '../../utils/sessions';
 
 interface Props {
@@ -25,6 +25,8 @@ export default function ExamList(props: Props) {
   const { groups, current, onOpen, progress, roomy, byYear, reserved } = props;
   return (
     <div className="exam-list">
+      {/* The year headings below are h3: on a phone the list is the page, with no h2 above. */}
+      <h2 className="visually-hidden">{STRINGS.tabExams}</h2>
       {groups.map((g) => (
         <section key={g.label}>
           <h3>{g.label}</h3>

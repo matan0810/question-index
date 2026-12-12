@@ -455,8 +455,9 @@ export const heatTrendNote = (from: number) =>
   `עולה או יורד: מאז ${from} הנושא הופיע בהרבה יותר, או בהרבה פחות, מבחנים מבעבר. ריחוף מראה את המספרים.`;
 export const heatTrendTitle = (recent: number, of: number, earlier: number, ofEarlier: number) =>
   `ב־${recent} מתוך ${of} המבחנים האחרונים, לעומת ${earlier} מתוך ${ofEarlier} קודם`;
+// In digits, as the cell shows it, so a voice command naming the number finds the cell.
 export const heatCellTitle = (name: string, when: string, n: number) =>
-  `${name} · ${when} · ${questionCount(n)}`;
+  `${name} · ${when} · ${n === 1 ? '1 שאלה' : questionCount(n)}`;
 export const examsOf = (n: number, of: number) => `${n}/${of} מבחנים`;
 export const percent = (share: number) => `${Math.round(share * 100)}%`;
 /** A course's tab title: its name first, since a tab shows only its start. */
