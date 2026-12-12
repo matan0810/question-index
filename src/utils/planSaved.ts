@@ -5,6 +5,8 @@ import { parseHard, type HardRecords } from './planHard';
 
 /** The last days before the exam go to review: what was marked hard, and one full exam. */
 export const REVIEW_DAYS = 2;
+/** The student may keep from none to this many days of review. */
+export const MAX_REVIEW_DAYS = 4;
 /** How far ahead an exam date may be. */
 export const MAX_DAYS_AHEAD = 365;
 /**
@@ -54,6 +56,8 @@ export interface SavedPlan {
   goal: Goal;
   /** The last topic of the syllabus the exam covers, as for a midterm; '' for all of it. */
   upTo: string;
+  /** How many of the last days before the exam go to review. */
+  reviewDays: number;
 }
 
 /** Whether `exam` is a date the plan can be built for, seen from `today`. */
@@ -97,11 +101,19 @@ export function parseTuning(value: object): Tuning {
   const dates: unknown = Reflect.get(value, 'offDates');
   const goal: unknown = Reflect.get(value, 'goal');
   const upTo: unknown = Reflect.get(value, 'upTo');
+  const reviewDays: unknown = Reflect.get(value, 'reviewDays');
   return {
     off: weekdayList(Reflect.get(value, 'off')),
     offDates: Array.isArray(dates) ? [...new Set(dates.filter(isDay))].slice(0, MAX_LIST) : [],
     goal: goal === 'pass' ? 'pass' : 'full',
     upTo: isName(upTo) ? upTo : '',
+    reviewDays:
+      Number.isInteger(reviewDays) &&
+      typeof reviewDays === 'number' &&
+      reviewDays >= 0 &&
+      reviewDays <= MAX_REVIEW_DAYS
+        ? reviewDays
+        : REVIEW_DAYS,
   };
 }
 
@@ -116,8 +128,14 @@ export const isReviewOff = (tuning: Pick<Tuning, 'offDates'>, day: Day): boolean
   tuning.offDates.includes(day);
 
 /** What the student may set beyond the date, all optional. */
-export type Tuning = Pick<SavedPlan, 'off' | 'offDates' | 'goal' | 'upTo'>;
-export const NO_TUNING: Tuning = { off: [], offDates: [], goal: 'full', upTo: '' };
+export type Tuning = Pick<SavedPlan, 'off' | 'offDates' | 'goal' | 'upTo' | 'reviewDays'>;
+export const NO_TUNING: Tuning = {
+  off: [],
+  offDates: [],
+  goal: 'full',
+  upTo: '',
+  reviewDays: REVIEW_DAYS,
+};
 
 /**
  * The topics an exam up to `upTo` covers: those up to it in the syllabus, in their own order.
@@ -203,6 +221,7 @@ export function planFor(exam: Day, previous: SavedPlan | null, today: Day): Save
     offDates: previous.offDates,
     goal: previous.goal,
     upTo: previous.upTo,
+    reviewDays: previous.reviewDays,
   };
 }
 

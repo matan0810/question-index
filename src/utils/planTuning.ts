@@ -40,9 +40,13 @@ const CALENDAR_NO_EXAM = 14;
  * The days from today to the exam as weeks from Sunday: the days of study, those kept free,
  * the last days of review and the exam. With no exam day, the next two weeks.
  */
-export function calendar(tuning: Days, today: Day, exam: Day | null): CalendarDay[][] {
+export function calendar(
+  tuning: Days & { reviewDays?: number },
+  today: Day,
+  exam: Day | null,
+): CalendarDay[][] {
   const last = exam ?? addDays(today, CALENDAR_NO_EXAM - 1);
-  const review = exam ? addDays(exam, -REVIEW_DAYS) : null;
+  const review = exam ? addDays(exam, -(tuning.reviewDays ?? REVIEW_DAYS)) : null;
   const cells: CalendarDay[] = Array.from({ length: weekday(today) }, () => ({ kind: 'blank' }));
   for (let day = today; daysBetween(day, last) >= 0; day = addDays(day, 1)) {
     const isToday = day === today;

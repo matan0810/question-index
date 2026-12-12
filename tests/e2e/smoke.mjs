@@ -899,13 +899,25 @@ async function main() {
   await plan.getByText(/^\d+ ימי לימוד ו־יום חזרה אחד עד המבחן$/).waitFor();
   await dayCell(examEve).click();
   await plan.getByText(/^\d+ ימי לימוד ו־2 ימי חזרה עד המבחן$/).waitFor();
+  // The days of review are the student's to set, one at a time.
+  await plan.getByRole('button', { name: 'עוד יום חזרה' }).click();
+  await plan.getByText(/^\d+ ימי לימוד ו־3 ימי חזרה עד המבחן$/).waitFor();
+  await plan.getByRole('button', { name: 'יום חזרה אחד פחות' }).click();
+  await plan.getByText(/^\d+ ימי לימוד ו־2 ימי חזרה עד המבחן$/).waitFor();
   await plan.getByRole('radio', { name: /^לעבור את המבחן/ }).check();
   await plan.getByText(/במבחנים קודמים מה שנשאר כיסה בממוצע \d+%/).waitFor();
   // A midterm: the plan up to a topic, and the simulation may follow it.
   const scope = plan.getByRole('combobox', { name: 'על מה המבחן?' });
   const upTo = await scope.locator('option').nth(6).getAttribute('value');
   await scope.selectOption(upTo ?? '');
-  const known = plan.locator('.plan-tuning fieldset').last().locator('.plan-chip').first();
+  const knownSet = plan.locator('.plan-tuning fieldset').last();
+  // A whole chapter is taken from its row, folded or not, and given back the same way.
+  const whole = knownSet.getByRole('button', { name: /^כל הפרק: / }).first();
+  await whole.click();
+  assert.equal(await whole.getAttribute('aria-pressed'), 'true', 'the whole chapter is known');
+  await whole.click();
+  assert.equal(await whole.getAttribute('aria-pressed'), 'false', 'and given back');
+  const known = knownSet.locator('.plan-chips .plan-chip').first();
   const knownName = await known.innerText();
   await known.click();
   await plan.getByRole('button', { name: 'בניית התוכנית' }).click();

@@ -3,14 +3,7 @@ import { questionKeysByTopic } from './insights';
 import { ladderSize, laddersOf, topicQuestions, type Candidate, type Rung } from './ladder';
 import { examOfKey } from './reserved';
 import { addDays, daysBetween, type Day } from './days';
-import {
-  PASS_SHARE,
-  REVIEW_DAYS,
-  type SavedPlan,
-  givenBefore,
-  isOffDay,
-  isReviewOff,
-} from './planSaved';
+import { PASS_SHARE, type SavedPlan, givenBefore, isOffDay, isReviewOff } from './planSaved';
 
 /**
  * The study plan: the course's topics spread over the days left before the exam, the most
@@ -77,10 +70,11 @@ export function buildPlan({ saved, today, topics: all }: PlanInput): Plan {
   const given = new Set(givenBefore(saved, today));
   const left = topics.filter((t) => !given.has(t));
   // The last days are review, unless the plan was made in them: then they go to topics.
-  const inReview = daysLeft <= REVIEW_DAYS && topics.some((t) => given.has(t));
+  const reviewDays = saved.reviewDays;
+  const inReview = reviewDays > 0 && daysLeft <= reviewDays && topics.some((t) => given.has(t));
   if (inReview || !left.length) return { kind: 'review', daysLeft, off: isReviewOff(saved, today) };
-  const studyDays = Math.max(1, daysLeft - REVIEW_DAYS);
-  const review = daysLeft > REVIEW_DAYS;
+  const studyDays = Math.max(1, daysLeft - reviewDays);
+  const review = reviewDays > 0 && daysLeft > reviewDays;
 
   // The days of study, by their distance from today, and those the student keeps free. When
   // every one is off, none is: the topics still need a day.

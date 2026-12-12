@@ -172,6 +172,9 @@ export const STRINGS = {
   planChangeDate: 'שינוי תאריך המבחן',
   planReservedMenu: 'מבחנים שנשמרים לסימולציה',
   planDeleted: 'התוכנית נמחקה.',
+  planReviewDays: 'ימי חזרה לפני המבחן',
+  planReviewFewer: 'יום חזרה אחד פחות',
+  planReviewMore: 'עוד יום חזרה',
   planChangedMoved: 'הנושא הועבר.',
   planChangedDropped: 'הנושא הוצא מהתוכנית.',
   planChangedRestored: 'הנושא חזר לתוכנית.',
@@ -590,6 +593,7 @@ export const planOffCount = (study: number, review: number) =>
   `${study === 1 ? 'יום לימוד אחד' : `${study} ימי לימוד`}${review ? ` ו־${review === 1 ? 'יום חזרה אחד' : `${review} ימי חזרה`}` : ''} עד המבחן`;
 export const planPassCost = (left: number, cost: { mean: number; worst: number } | null) =>
   `מדלגים על ${left} הנושאים שנשאלים הכי מעט.${cost ? ` במבחנים קודמים מה שנשאר כיסה בממוצע ${Math.round(cost.mean * 100)}% מהמבחן, ובמבחן הכי פחות נוח ${Math.round(cost.worst * 100)}%.` : ''}`;
+export const topicsChapterAll = (chapter: string) => `כל הפרק: ${chapter}`;
 export const topicsCount = (known: number, total: number) =>
   known ? `${known} מתוך ${total}` : `${total} נושאים`;
 export const planTopicActions = (topic: string) => `פעולות על הנושא: ${topic}`;

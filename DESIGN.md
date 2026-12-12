@@ -388,7 +388,9 @@ looks around.
   moves the plan, which moves on by days: a topic is given once, on a day the student opened
   the plan, and is not given again (the owner's choice, "both"). It feeds the review question.
 - **Phases,** never named on screen (the owner's choice): build, then mix from the middle of
-  the plan, then the last 2 days of review. The middle is when half the plan's topics were
+  the plan, then the last days of review: 2 unless the student sets from 0 to 4 under the
+  calendar ("ימי חזרה לפני המבחן", minus and plus, the owner's choice), never so many that no
+  day of study is left (`reviewDays`, saved with the plan). The middle is when half the plan's topics were
   given on earlier days: by topics rather than by date, so it follows a plan whose missed days
   were spread over the days left. From then on each day also brings one **review question**
   (`src/utils/planReview.ts`): of the topics marked finished, the one given the fewest review

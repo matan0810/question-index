@@ -26,6 +26,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - In the overview, each piece of the chapters' bar opens its chapter's questions, as its row
   does, and pointing at either lights the other.
 - "בניית התוכנית" comes last, after the plan's settings, instead of beside the date.
+- The number of review days before the exam is yours to set, from none to 4, under the
+  calendar.
+- In the plan's settings each chapter's row has its own "כל הפרק" chip, which takes the whole
+  chapter whether it is open or folded.
 - Today's questions: a step for each question under the head goes straight to it, the end
   goes back to the last question, and a topic's last question offers "עוד שאלה בנושא".
 - How many questions a topic gives follows the time to the exam: about 8 a day, 2 to 6 a

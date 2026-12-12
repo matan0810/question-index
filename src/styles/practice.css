@@ -978,6 +978,39 @@ button.plan-cal-day {
   border-radius: 3px;
   vertical-align: -1px;
 }
+.plan-review-days {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+}
+.plan-review-days output {
+  min-inline-size: 1.5em;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+}
+.plan-review-days span {
+  margin-inline-end: 4px;
+}
+.plan-step {
+  display: grid;
+  place-items: center;
+  inline-size: 38px;
+  block-size: 34px;
+  border: 1px solid var(--action-ink);
+  border-radius: 99px;
+  background: none;
+  color: var(--action-ink);
+  cursor: pointer;
+}
+.plan-step:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
 .plan-cal-count {
   margin: 6px 0 0;
   font-size: 13.5px;
@@ -1027,15 +1060,29 @@ button.plan-cal-day {
 .plan-chapter:first-of-type {
   margin-block-start: 8px;
 }
-.plan-chapter summary {
+.plan-chapter-head {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+/* The chapter's name folds it; the chip beside it takes it whole, folded or not. */
+.plan-chapter-open {
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: inherit;
   font-size: 14px;
   font-weight: 600;
+  color: var(--text);
+  text-align: start;
   cursor: pointer;
 }
-.plan-chapter summary::before {
+.plan-chapter-open::before {
   content: '';
   flex: none;
   inline-size: 10px;
@@ -1043,8 +1090,23 @@ button.plan-cal-day {
   border-radius: 50%;
   background: var(--c);
 }
+.plan-chapter-open svg {
+  flex: none;
+  color: var(--subdued);
+  transition: transform 0.15s;
+}
+.plan-chapter-open[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.plan-chapter-all {
+  flex: none;
+}
+.plan-chapter-all[aria-pressed='false'] {
+  color: var(--subdued);
+}
 .plan-chapter-count {
-  margin-inline-start: auto;
+  flex: none;
+  white-space: nowrap;
   font-size: 12.5px;
   font-weight: 400;
   color: var(--subdued);

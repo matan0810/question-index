@@ -1,9 +1,16 @@
 import { STRINGS, planPassCost } from '../../../strings';
 import type { ChapterGroup } from '../../../utils/planTuning';
-import { type Day } from '../../../utils/days';
-import { PASS_SHARE, topicsUpTo, type Goal, type Tuning } from '../../../utils/planSaved';
+import { daysBetween, type Day } from '../../../utils/days';
+import {
+  MAX_REVIEW_DAYS,
+  PASS_SHARE,
+  topicsUpTo,
+  type Goal,
+  type Tuning,
+} from '../../../utils/planSaved';
 import PlanCalendar from './PlanCalendar';
 import TopicChips from '../TopicChips';
+import PlanReviewDays from './PlanReviewDays';
 import PlanScope from './PlanScope';
 
 export interface TuningState {
@@ -48,6 +55,13 @@ export default function PlanTuning(props: Props) {
         <legend>{STRINGS.planOff}</legend>
         <p className="plan-tuning-note">{STRINGS.planOffHint}</p>
         <PlanCalendar days={tuning} change={set} today={today} exam={exam} />
+        {exam && (
+          <PlanReviewDays
+            value={tuning.reviewDays}
+            max={Math.min(MAX_REVIEW_DAYS, daysBetween(today, exam) - 1)}
+            change={(reviewDays) => set({ reviewDays })}
+          />
+        )}
       </fieldset>
       <fieldset>
         <legend>{STRINGS.planScope}</legend>

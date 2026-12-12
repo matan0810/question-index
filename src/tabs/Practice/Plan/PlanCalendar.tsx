@@ -13,7 +13,7 @@ import type { Tuning } from '../../../utils/planSaved';
 type Days = Pick<Tuning, 'off' | 'offDates'>;
 
 interface Props {
-  days: Days;
+  days: Days & Pick<Tuning, 'reviewDays'>;
   change: (days: Days) => void;
   today: Day;
   /** The exam's day chosen in the form, if it is a good one yet. */

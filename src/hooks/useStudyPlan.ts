@@ -390,7 +390,13 @@ export function useStudyPlan(
     setWalkAt,
     setExam,
     tuning: saved
-      ? { off: saved.off, offDates: saved.offDates, goal: saved.goal, upTo: saved.upTo }
+      ? {
+          off: saved.off,
+          offDates: saved.offDates,
+          goal: saved.goal,
+          upTo: saved.upTo,
+          reviewDays: saved.reviewDays,
+        }
       : NO_TUNING,
     groups,
     syllabus,

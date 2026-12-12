@@ -43,6 +43,7 @@ const NOTHING_DONE = {
   offDates: [],
   goal: 'full' as const,
   upTo: '',
+  reviewDays: REVIEW_DAYS,
 };
 const fresh = (exam: string): SavedPlan => ({ exam, day: '', today: [], ...NOTHING_DONE });
 /** A plan last opened on `day`, with today's topics and the topics given before it. */
@@ -125,6 +126,7 @@ describe('parsePlan', () => {
       offDates: ['2026-12-10'],
       goal: 'pass',
       upTo: '',
+      reviewDays: REVIEW_DAYS,
     });
     expect(
       parsePlan({ exam: '2026-12-18', day: 'x', today: 'a', given: 'c', review: 3, at: 4 }),
@@ -205,6 +207,7 @@ describe('givenBefore, reviewedBefore and planFor', () => {
       offDates: [],
       goal: 'pass',
       upTo: '',
+      reviewDays: REVIEW_DAYS,
     });
   });
 
@@ -353,11 +356,7 @@ describe('tuning', () => {
 
   it('takes the topics the student knows out of the plan, as finished, and back', () => {
     const saved = { ...savedOn(TODAY, ['a', 'b']), finished: ['c'] };
-    const tuned = tunePlan(saved, { off: [6], offDates: [], goal: 'pass', upTo: '' }, [
-      'a',
-      'c',
-      'a',
-    ]);
+    const tuned = tunePlan(saved, { ...NO_TUNING, off: [6], goal: 'pass' }, ['a', 'c', 'a']);
     expect(tuned.dropped).toEqual(['a', 'c']);
     expect(tuned.finished).toEqual(['c', 'a']);
     expect(tuned.today).toEqual(['b']);
@@ -392,6 +391,20 @@ describe('buildPlan', () => {
     expect(plan.next.map((d) => d.topics)).toEqual(TOPICS.slice(1).map((t) => [t]));
     expect(plan.next[0]?.day).toBe('2026-12-07');
     expect(plan.reviewFrom).toBe(addDays('2026-12-18', -REVIEW_DAYS));
+  });
+
+  it('keeps as many days of review as the student chose, none included', () => {
+    const three = study(
+      buildPlan({ saved: { ...fresh('2026-12-18'), reviewDays: 3 }, today: TODAY, topics: TOPICS }),
+    );
+    expect(three.reviewFrom).toBe('2026-12-15');
+    const none = study(
+      buildPlan({ saved: { ...fresh('2026-12-18'), reviewDays: 0 }, today: TODAY, topics: TOPICS }),
+    );
+    expect(none.reviewFrom).toBeNull();
+    // Every day up to the exam's eve is a day of study: 12 for 10 topics.
+    expect([none.today, ...none.next.map((d) => d.topics)].flat()).toEqual(TOPICS);
+    expect((none.next.at(-1)?.day ?? '') <= '2026-12-17').toBe(true);
   });
 
   it('puts more on a day when days are few, and every topic somewhere', () => {
@@ -592,6 +605,11 @@ describe('an exam up to a topic', () => {
     expect(parseTuning({ upTo: 'b' }).upTo).toBe('b');
     expect(parseTuning({ upTo: 7 }).upTo).toBe('');
     expect(parseTuning({ upTo: 'x'.repeat(101) }).upTo).toBe('');
+    expect(parseTuning({ reviewDays: 0 }).reviewDays).toBe(0);
+    expect(parseTuning({ reviewDays: 4 }).reviewDays).toBe(4);
+    expect(parseTuning({ reviewDays: 9 }).reviewDays).toBe(REVIEW_DAYS);
+    expect(parseTuning({ reviewDays: 1.5 }).reviewDays).toBe(REVIEW_DAYS);
+    expect(parseTuning({}).reviewDays).toBe(REVIEW_DAYS);
     const saved = { ...planFor('2026-12-20', null, '2026-12-10'), upTo: 'b' };
     expect(planFor('2026-12-22', saved, '2026-12-10').upTo).toBe('b');
   });
