@@ -38,7 +38,7 @@ const exams = [
         type: 'proof',
         chapter: 'א',
         summary: 'עוד קבוצה',
-        subparts: [{ id: 'א', topic: 'trees', type: 'calc' }],
+        subparts: [{ id: 'א', topic: 'trees', type: 'calc', summary: 'מצאו גובה של עץ בינארי' }],
       }),
     ],
   }),
@@ -85,6 +85,16 @@ describe('matches', () => {
   it('finds text in the summary and in topic names', () => {
     expect(keys(query({ text: 'עוד' }))).toEqual(['e2__1']);
     expect(keys(query({ text: 'עצים' }))).toEqual(['e2__1', 'e1__1']);
+  });
+
+  it('finds text in a subpart, as the question shows it', () => {
+    expect(keys(query({ text: 'בינארי' }))).toEqual(['e2__1']);
+  });
+
+  it('takes the words of a query in any order, each somewhere in the question', () => {
+    expect(keys(query({ text: 'בינארי  קבוצה' }))).toEqual(['e2__1']);
+    expect(keys(query({ text: 'קבוצה בינארי' }))).toEqual(['e2__1']);
+    expect(keys(query({ text: 'קבוצה ירוק' }))).toEqual([]);
   });
 
   it('hides reserved exams, a family’s outsiders and questions out of the syllabus', () => {

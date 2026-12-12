@@ -108,15 +108,19 @@ export function matches(found: Found, query: QuestionQuery, ctx: SearchContext, 
     if (facet === skip || !chosen.length) continue;
     if (!values[facet].some((v) => chosen.includes(v))) return false;
   }
-  const text = query.text.trim().toLowerCase();
-  if (!text) return true;
+  // Every word of the query, in any order, somewhere in what the question shows.
+  const words = query.text.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
   const haystack = [
     q.summary,
+    ...(q.subparts ?? []).map((s) => s.summary ?? ''),
     ...questionTopics(q).map(ctx.topicName),
     exam.code,
     String(exam.year),
-  ];
-  return haystack.join(' ').toLowerCase().includes(text);
+  ]
+    .join(' ')
+    .toLowerCase();
+  return words.every((w) => haystack.includes(w));
 }
 
 /** How many questions each value of a facet would show, given every other filter. */

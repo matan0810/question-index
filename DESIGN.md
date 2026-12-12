@@ -232,7 +232,8 @@ its own, an exam opens over it, and the back button returns to the list.
 ### Questions
 
 Every question in view (the tab's address keeps its old name, `tab=search`), searched by text
-(its summary, its topics' names, its exam) and narrowed by facets: topic (grouped under the
+(its summary and its subparts, its topics' names, its exam; every word of the query, in any
+order) and narrowed by facets: topic (grouped under the
 chapter most of its questions belong to; the chapter's first box, "כל הפרק", picks all of it), question
 type, year, session, semester, lecturer, and, once anything is marked, the student's marks. Within a facet
 the values are alternatives; across facets all must hold. Each value shows how many questions
