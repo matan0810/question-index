@@ -222,7 +222,8 @@ its own, an exam opens over it, and the back button returns to the list.
   printer button, without its clock (`src/styles/print.css`: whatever page holds a `.print-sheet`
   prints it alone; without one, the page prints as the browser would). Always in the light
   theme: the dark one is set aside while printing and comes back after.
-- Previous and next: two small arrows beside the title, and two cards at the paper's end that
+- Previous and next: a row above the title with two labelled pills, "מבחן קודם" and "מבחן הבא"
+  (on a phone after "כל המבחנים", in the same row), and two cards at the paper's end that
   name their exams. When the list runs by date they go through time, whichever way the list is
   sorted: previous is the older exam, next the newer. Sorted by lecturer, they follow the list.
   A missing side keeps its place, so the other never moves under the finger.

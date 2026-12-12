@@ -308,6 +308,8 @@ export const STRINGS = {
   examsBack: 'כל המבחנים',
   examsPrev: 'המבחן הקודם',
   examsNext: 'המבחן הבא',
+  examsPrevShort: 'מבחן קודם',
+  examsNextShort: 'מבחן הבא',
   examsPager: 'מעבר בין מבחנים',
   examsVerified: 'נבדק מול המקור',
   examsMissing: 'תוכן השאלה אבד ואינו זמין במקורות',

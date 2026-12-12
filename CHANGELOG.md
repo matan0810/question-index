@@ -17,6 +17,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
+- On an exam, previous and next are two labelled buttons above the title ("מבחן קודם",
+  "מבחן הבא") instead of a bare arrow beside it; on a phone they share a row with "כל המבחנים".
 - Practice's home is one tidy list of the other ways to practise (a topic, a quiz, the hard
   questions, a simulation), each with a line on what it is and its way in.
 - The study plan has a "ניהול" menu: change the exam's date, fit the plan, the exams kept for a

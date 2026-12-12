@@ -279,15 +279,10 @@ async function main() {
 
   await page.goto(`${url}#/course/discrete?tab=exams`);
   const firstTitle = await page.locator('.exam-paper h2').evaluate((h) => h.textContent ?? '');
-  // Newest first, the first exam is the latest: there is no next one, and previous is older.
-  assert.equal(
-    await page
-      .locator('.paper-pager-next')
-      .first()
-      .evaluate((e) => e.tagName),
-    'SPAN',
-  );
-  await page.locator('.paper-pager.is-compact button.paper-pager-prev').click();
+  // Newest first, the first exam is the latest: next is held in its place, previous is older.
+  const pager = page.getByRole('navigation', { name: 'מעבר בין מבחנים' });
+  assert.ok(await pager.locator('.paper-pager-next').isDisabled(), 'no newer exam');
+  await pager.getByRole('button', { name: /^מבחן קודם: / }).click();
   await page.waitForFunction(() => /[?&]exam=/.test(location.hash));
   await page.waitForFunction(
     (t) => document.querySelector('.exam-paper h2')?.textContent !== t,

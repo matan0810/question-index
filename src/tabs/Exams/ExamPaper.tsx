@@ -56,12 +56,15 @@ export default function ExamPaper(props: Props) {
 
   return (
     <article ref={ref} className="exam-paper print-sheet" aria-labelledby={`paper-${exam.code}`}>
-      {onBack && (
-        <button type="button" className="text-button paper-back" onClick={onBack}>
-          <Icon name="chevronStart" size={15} />
-          {STRINGS.examsBack}
-        </button>
-      )}
+      <div className="paper-nav">
+        {onBack && (
+          <button type="button" className="text-button paper-back" onClick={onBack}>
+            <Icon name="chevronStart" size={15} />
+            {STRINGS.examsBack}
+          </button>
+        )}
+        <PaperPager {...neighbours} onOpen={onOpen} compact />
+      </div>
       <header className="paper-head">
         <div>
           <p className="print-only paper-course">{courseName}</p>
@@ -90,7 +93,6 @@ export default function ExamPaper(props: Props) {
             />
           )}
           <PrintButton hidden={covered} />
-          <PaperPager {...neighbours} onOpen={onOpen} compact />
         </div>
       </header>
       {weights.length > 1 && (

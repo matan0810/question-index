@@ -232,7 +232,7 @@
   color: var(--done-text);
   vertical-align: middle;
 }
-/* Previous and next: two cards at the paper's end, and two small arrows by its title. */
+/* Previous and next: two cards at the paper's end, and two labelled pills above its title. */
 .paper-pager {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -282,24 +282,37 @@
 .paper-pager-next span {
   justify-items: end;
 }
-.paper-pager.is-compact {
+/* Above the title: back to the list on a phone, then previous and next as labelled pills. */
+.paper-nav {
   display: flex;
-  flex: none;
-  gap: 6px;
-  margin: 0;
-}
-.paper-pager.is-compact > * {
-  display: grid;
-  place-items: center;
-  inline-size: 34px;
-  block-size: 34px;
-  padding: 0;
-  border-radius: 50%;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 .paper-back {
-  margin-bottom: 10px;
   padding-inline-start: 0;
   color: var(--course-ink);
+}
+.paper-pager.is-compact {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  margin-inline-start: auto;
+}
+.paper-pager.is-compact button {
+  gap: 2px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--course-ink);
+}
+.paper-pager.is-compact button:disabled {
+  border-color: var(--border);
+  background: none;
+  color: var(--subdued);
+  opacity: 0.55;
+  cursor: default;
 }
 .paper-head-tools {
   display: flex;

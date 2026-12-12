@@ -5,7 +5,7 @@ import { examName } from '../../utils/sessions';
 
 interface Props extends ExamNeighbours {
   onOpen: (code: string) => void;
-  /** Two small arrows by the title, or two cards that name their exams at the paper's end. */
+  /** Two labelled buttons above the title, or two cards that name their exams at the paper's end. */
   compact: boolean;
 }
 
@@ -14,39 +14,51 @@ interface Props extends ExamNeighbours {
 export default function PaperPager({ prev, next, onOpen, compact }: Props) {
   if (!prev && !next) return null;
   const sides = [
-    { exam: prev, label: STRINGS.examsPrev, icon: 'chevronStart', side: 'prev' },
-    { exam: next, label: STRINGS.examsNext, icon: 'chevronEnd', side: 'next' },
+    { exam: prev, label: STRINGS.examsPrev, short: STRINGS.examsPrevShort, side: 'prev' },
+    { exam: next, label: STRINGS.examsNext, short: STRINGS.examsNextShort, side: 'next' },
   ] as const;
-  // One landmark: the arrows by the title; the cards at the paper's end repeat them.
-  const Shell = compact ? 'nav' : 'div';
+  if (compact)
+    return (
+      // One landmark: the buttons above the title; the cards at the paper's end repeat them.
+      <nav className="paper-pager is-compact" aria-label={STRINGS.examsPager}>
+        {sides.map(({ exam, short, side }) => (
+          <button
+            key={side}
+            type="button"
+            className={`paper-pager-${side}`}
+            disabled={!exam}
+            onClick={() => exam && onOpen(exam.code)}
+            aria-label={exam ? `${short}: ${examName(exam)}` : undefined}
+            title={exam ? examName(exam) : undefined}
+          >
+            {side === 'prev' && <Icon name="chevronStart" size={16} />}
+            {short}
+            {side === 'next' && <Icon name="chevronEnd" size={16} />}
+          </button>
+        ))}
+      </nav>
+    );
   return (
-    <Shell
-      className={compact ? 'paper-pager is-compact' : 'paper-pager'}
-      aria-label={compact ? STRINGS.examsPager : undefined}
-    >
-      {sides.map(({ exam, label, icon, side }) =>
+    <div className="paper-pager">
+      {sides.map(({ exam, label, side }) =>
         exam ? (
           <button
             key={side}
             type="button"
             className={`paper-pager-${side}`}
             onClick={() => onOpen(exam.code)}
-            aria-label={compact ? `${label}: ${examName(exam)}` : undefined}
-            title={compact ? `${label}: ${examName(exam)}` : undefined}
           >
-            {side === 'prev' && <Icon name={icon} size={compact ? 18 : 16} />}
-            {!compact && (
-              <span>
-                <small>{label}</small>
-                {examName(exam)}
-              </span>
-            )}
-            {side === 'next' && <Icon name={icon} size={compact ? 18 : 16} />}
+            {side === 'prev' && <Icon name="chevronStart" size={16} />}
+            <span>
+              <small>{label}</small>
+              {examName(exam)}
+            </span>
+            {side === 'next' && <Icon name="chevronEnd" size={16} />}
           </button>
         ) : (
           <span key={side} className={`paper-pager-${side}`} aria-hidden="true" />
         ),
       )}
-    </Shell>
+    </div>
   );
 }
