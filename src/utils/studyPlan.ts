@@ -139,11 +139,21 @@ export function buildPlan({ saved, today, topics: all }: PlanInput): Plan {
       at += 1;
     }
   };
-  // Topics already begun on an earlier day come today, when today is a day of study.
-  const goingOn = topics.filter((t) => {
+  // Topics already begun on an earlier day come today, when today is a day of study, unless
+  // the student moved one to a later day: it goes on there.
+  const begun = topics.filter((t) => {
     const done = doneBefore(saved, today, t);
     return given.has(t) && done >= 1 && done < daysOf(saved.spread, t);
   });
+  const goingOn = begun.filter((t) => (pinOf(t) ?? 0) === 0);
+  for (const t of begun) {
+    const i = pinOf(t) ?? 0;
+    if (i === 0) continue;
+    const part = doneBefore(saved, today, t) + 1;
+    days.get(i)?.push(t);
+    parts.set(i, { ...parts.get(i), [t]: part });
+    goOn(t, i, part + 1);
+  }
   const studyToday = allToday || open[0] === 0;
   const todayAll = studyToday ? [...goingOn.filter((t) => !todays.includes(t)), ...todays] : todays;
   const todayParts: Record<string, number> = {};
@@ -174,8 +184,7 @@ export function buildPlan({ saved, today, topics: all }: PlanInput): Plan {
   // The days a topic over several days still takes count as topics, for its share of questions.
   const more = (t: string) =>
     daysOf(saved.spread, t) - (given.has(t) ? doneBefore(saved, today, t) : 0) - 1;
-  const units =
-    left.length + goingOn.length + [...left, ...goingOn].reduce((n, t) => n + more(t), 0);
+  const units = left.length + begun.length + [...left, ...begun].reduce((n, t) => n + more(t), 0);
   return {
     kind: 'study',
     daysLeft,

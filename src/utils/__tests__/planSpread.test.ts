@@ -78,6 +78,24 @@ describe('a topic over several days', () => {
     expect(plan.today).not.toContain('a');
     expect(plan.next.find((d) => d.topics.includes('a'))?.parts?.a).toBe(2);
   });
+
+  it('goes on the day the student moves it to, from the day it reached', () => {
+    // 'a' began yesterday; today, its second day, the student moves it two days on.
+    const later = addDays(TODAY, 2);
+    const today = study({
+      ...fresh({ a: { days: 3, done: 1, shown: 3 } }),
+      day: TODAY,
+      today: ['b'],
+      given: ['a'],
+      pinned: { a: later },
+    });
+    expect(today.today).not.toContain('a');
+    const withA = today.next.filter((d) => d.topics.includes('a'));
+    expect(withA.map((d) => [d.day, d.parts?.a])).toEqual([
+      [later, 2],
+      [addDays(TODAY, 3), 3],
+    ]);
+  });
 });
 
 describe('spreads, kept and changed', () => {
