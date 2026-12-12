@@ -2,17 +2,19 @@ import { STRINGS } from '../../strings';
 import Icon from './Icon';
 
 // Prints the page's print sheet (`.print-sheet`) alone, as a clean paper: see print.css.
-// `hidden` keeps its place, so the buttons beside it never move when it comes and goes.
-export default function PrintButton({ hidden = false }: { hidden?: boolean }) {
+// `held` shows it faded in its place, saying why it waits, so nothing beside it moves.
+export default function PrintButton({ held = false }: { held?: boolean }) {
+  const label = held ? STRINGS.printHeld : STRINGS.print;
   return (
     <button
       type="button"
-      className={hidden ? 'print-button is-held' : 'print-button'}
-      inert={hidden}
-      aria-hidden={hidden || undefined}
-      aria-label={STRINGS.print}
-      title={STRINGS.print}
-      onClick={() => window.print()}
+      className={held ? 'print-button is-held' : 'print-button'}
+      aria-disabled={held || undefined}
+      aria-label={label}
+      title={label}
+      onClick={() => {
+        if (!held) window.print();
+      }}
     >
       <Icon name="print" size={17} />
     </button>

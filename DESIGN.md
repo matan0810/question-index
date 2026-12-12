@@ -218,8 +218,9 @@ its own, an exam opens over it, and the back button returns to the list.
   ("להדפסה" to a screen reader) beside the title
   prints the paper alone, as a clean exam: the course's name, the title, date, lecturers and
   duration, the parts and every question with its points and formulas; no tags, marks,
-  chapters, progress or controls, and a solved question keeps its number. A covered reserved
-  exam has no button until it is shown. A running simulation prints the same way from its own
+  chapters, progress or controls, and a solved question keeps its number. On a covered reserved
+  exam the button stays in its place, faded, and says "ההדפסה אחרי הצגת השאלות" (the owner,
+  2026-12-12: a button that does not apply looks it, rather than leaving a gap). A running simulation prints the same way from its own
   printer button, without its clock (`src/styles/print.css`: whatever page holds a `.print-sheet`
   prints it alone; without one, the page prints as the browser would). Always in the light
   theme: the dark one is set aside while printing and comes back after.

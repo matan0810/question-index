@@ -1239,7 +1239,13 @@ async function main() {
   );
   const pagerBox = () => page.locator('.paper-head-tools > :first-child').boundingBox();
   const pagerBefore = await pagerBox();
-  await page.locator('.paper-head').getByRole('button', { name: 'הצגת השאלות' }).click();
+  // Covered, printing waits in its place, faded, and says why; a tap prints nothing.
+  const held = page.locator('.paper-head').getByRole('button', { name: 'ההדפסה אחרי הצגת השאלות' });
+  assert.equal(await held.getAttribute('aria-disabled'), 'true', 'printing waits');
+  await page
+    .locator('.paper-head')
+    .getByRole('button', { name: 'הצגת השאלות', exact: true })
+    .click();
   await paperCover.waitFor({ state: 'detached' });
   assert.equal(await page.locator('.exam-paper .covered').count(), 0, 'one eye shows them all');
   // Printing comes with the questions shown, in a place kept for it: nothing moves.

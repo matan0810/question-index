@@ -15,6 +15,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   בחומר" are chips, the default marked with a dot, in place of a long label and a checkbox.
 - Reporting a mistake: a few words can be sent without choosing what is wrong, and the box no
   longer says "(לא חובה)".
+- On a covered exam the printer button stays, faded, and says it waits for the questions to
+  be shown, instead of leaving an empty space beside the eye.
 - In the overview, each piece of the chapters' bar opens its chapter's questions, as its row
   does, and pointing at either lights the other.
 

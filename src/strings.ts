@@ -265,6 +265,7 @@ export const STRINGS = {
   simShape: 'צורת המבחן',
   simShapeReset: 'לצורה הרגילה',
   print: 'להדפסה',
+  printHeld: 'ההדפסה אחרי הצגת השאלות',
   simCount: 'מספר שאלות',
   simCountFewer: 'פחות שאלות',
   simCountMore: 'עוד שאלה',

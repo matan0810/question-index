@@ -232,9 +232,10 @@
 }
 /* Held: the questions are covered, so there is nothing to print; its place stays. */
 .print-button.is-held {
-  visibility: hidden;
+  opacity: 0.4;
+  cursor: default;
 }
-.print-button:hover {
+.print-button:not(.is-held):hover {
   border-color: color-mix(in srgb, var(--course) 40%, var(--border));
   background: color-mix(in oklab, var(--course) 6%, transparent);
 }

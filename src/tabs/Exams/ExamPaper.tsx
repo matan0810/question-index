@@ -92,7 +92,7 @@ export default function ExamPaper(props: Props) {
               all
             />
           )}
-          <PrintButton hidden={covered} />
+          <PrintButton held={covered} />
         </div>
       </header>
       {weights.length > 1 && (
