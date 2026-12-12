@@ -147,12 +147,18 @@ export function useStudyPlan(
     [saved, scope],
   );
 
+  const ladderStart = useCallback(
+    (key: string) => (shownBefore(key) ? (ladder(key)[shownBefore(key)]?.key ?? '') : ''),
+    [ladder, shownBefore],
+  );
+
   return {
     plan,
     exam: saved?.exam ?? null,
     today,
     topic,
     ladder,
+    ladderStart,
     moreQuestion,
     upcoming,
     studyDays,

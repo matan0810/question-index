@@ -25,6 +25,11 @@ export interface StudyPlanState {
   /** The questions a topic gives, in order, with those the student added; none outside the plan. */
   ladder: (key: string) => readonly Rung[];
   /**
+   * Where a topic's ladder opens when nothing says otherwise: for a topic over several days,
+   * the first question its earlier days did not give; else '' (the first).
+   */
+  ladderStart: (key: string) => string;
+  /**
    * One more question on a topic's ladder, returning its key, while it has more to give; null
    * when it has not.
    */

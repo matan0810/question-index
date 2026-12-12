@@ -920,6 +920,13 @@ async function main() {
     secondDay.every((k) => !firstDay.includes(k)),
     'none of them the first day gave',
   );
+  // Its ladder, opened from its row, starts where the first day stopped.
+  await plan.locator('button.plan-topic').filter({ hasText: planned[0] }).click();
+  await page
+    .locator('.walk-count')
+    .getByText(new RegExp(`^שאלה ${firstDay.length + 1} מתוך`))
+    .waitFor();
+  await page.goto(`${url}#/course/discrete?tab=practice`);
   await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();

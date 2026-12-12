@@ -104,7 +104,7 @@ export default function Practice(props: Props) {
           openTopic={openTopic}
           showAll={() => showTopic(topic)}
           shortExam={quizOn(topic)}
-          at={address.at || (source && address.lastAt(source))}
+          at={address.at || (source && (address.lastAt(source) || state.ladderStart(topic)))}
           go={address.setAt}
           shown={(key) => source && address.remember(source, key)}
           {...shared}
