@@ -14,7 +14,7 @@
   --later: #b7871f;
   --recurring: #7a4fa0;
   /* Exams kept clean for a practice exam. */
-  --reserved: #4a7aab;
+  --reserved: #3e6690;
   /* Categorical series, in rank order, for a mix of kinds (Insights, "how they ask") */
   --series-1: #2b4162;
   --series-2: #c9962a;
@@ -31,8 +31,9 @@
   --border: #ece5da;
   --dark: #222222;
   --text: #4a3f35;
-  --muted: #a09486;
-  --subdued: #8a7d70;
+  /* Both meet 4.5:1 for small text on the page, the cards and the wells (WCAG AA). */
+  --muted: #766a5e;
+  --subdued: #665b50;
   --row-divider: #f3eee6;
   --card-shadow-soft: 0 1px 2px rgb(60 40 10 / 4%), 0 4px 14px rgb(60 40 10 / 5%);
   --hover-bg: #faf6ef;
@@ -69,7 +70,7 @@
   --border: #38332c;
   --dark: #ece7de;
   --text: #cbc4b8;
-  --muted: #8d857a;
+  --muted: #989187;
   --subdued: #a69e92;
   --row-divider: #2c2823;
   --card-shadow-soft: 0 1px 2px rgb(0 0 0 / 30%);

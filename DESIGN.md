@@ -23,6 +23,9 @@ The direction is editorial, like a printed study booklet: warm paper (`--bg`), b
 Frank Ruhl Libre for numbers and Heebo for text, square cards with a hard 2px offset shadow.
 Each course has its own colour, the colour of its first chapter, carried by the title, the
 course card, the active tab, the bars and the main buttons (`--action`; green outside a course).
+Secondary text (`--muted`, `--subdued`) and the reserved tag meet 4.5:1 on the page, the cards
+and the wells, in both themes (WCAG AA for small text; the owner, 2026-12-12, option ב).
+Left fainter on purpose: topics out of the syllabus, and numbers inside the chart colours.
 Text in the course's colour (links, small actions) uses `--course-ink`: the colour itself, and
 on the dark theme the colour mixed 55% with white, so even a navy course reads on a dark card.
 Switching between light and dark cross-fades the whole page in about a quarter of a second

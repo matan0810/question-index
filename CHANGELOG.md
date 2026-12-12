@@ -15,6 +15,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   the site's new server and collected for the owner once a day. It appears once the server is
   set up.
 
+### Changed
+
+- Dates, counts and other secondary text are a shade darker, to read well in sunlight and on
+  a dim screen (they now meet the accessibility standard for small text), as is the
+  "לסימולציה" tag.
+
 ### Fixed
 
 - A browser that refuses storage (cookies blocked) no longer shows a blank page, and one that
