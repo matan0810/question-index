@@ -140,8 +140,10 @@ Every way to practise leads here: the plan, where to start and the header's next
 topic's ladder), the questions marked hard, and the simulation. Browsing a topic's questions
 in full stays in Questions.
 
-**Its home** (the owner, 2026-12-12: one list, not a card each): the plan on top, then one card,
-"עוד דרכים לתרגל", a row for each other way in: a topic of the student's choice, a quiz, the
+**Its home** (the owner, 2026-12-12: one list, not a card each): the plan, then one card,
+"עוד דרכים לתרגל", beside it on a wide screen as Overview's two columns and under it on a
+phone (the owner's choice A; Practice takes the full width like the other tabs, its sessions
+too), a row for each other way in: a topic of the student's choice, a quiz, the
 questions marked hard (while there are any) and the simulation. A row has its icon, its name
 and a line on it, then its choice and its way in ("לתרגל ›", "להתחיל ›"); a phone puts the
 controls on a line of their own.

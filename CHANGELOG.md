@@ -17,6 +17,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
+- Practice takes the full width like the other tabs: on a wide screen the plan and "עוד דרכים
+  לתרגל" stand side by side, and today's questions use the whole line.
 - The exams kept for a simulation are left out of the lists by default, and "מוסתרות" comes
   first among the choices; "מכוסים" and "גלויים" are a choice in the settings. A count in the
   overview or Insights still opens all its questions, the kept ones covered.
