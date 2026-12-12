@@ -1,4 +1,4 @@
-import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
+import { useCallback, useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 
 /**
  * The text saved under `key`, or null. A browser that refuses storage (cookies blocked)
@@ -49,6 +49,23 @@ export function writeStored(key: string, value: unknown): void {
 }
 
 /**
+ * Runs `reread` when another tab of the site saves one of `keys` (or clears everything), so
+ * each tab shows, and saves on top of, what the others saved. `reread` keeps its identity.
+ */
+export function useOtherTabs(keys: readonly string[], reread: () => void): void {
+  const watched = keys.join('\n');
+  useEffect(() => {
+    const names = watched.split('\n');
+    // Fired only in the other tabs, and only when the saved text changed (null: all cleared).
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === null || names.includes(e.key)) reread();
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [watched, reread]);
+}
+
+/**
  * State kept on the device under `key`: read once and checked with `parse`, saved after every
  * change as `toSaved` gives it (`undefined` removes the key, so an empty value leaves nothing).
  * `fallback`, `parse` and `toSaved` are module-level constants, so they never change between
@@ -64,13 +81,10 @@ export function useStored<T>(
 ): [T, Dispatch<SetStateAction<T>>] {
   const [value, setValue] = useState(() => readStored(readSaved(key), fallback, parse));
   useEffect(() => writeStored(key, toSaved(value)), [key, value, toSaved]);
-  useEffect(() => {
-    // Fired only in the other tabs, and only when the saved text changed (null: all cleared).
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === key || e.key === null) setValue(readStored(readSaved(key), fallback, parse));
-    };
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
-  }, [key, fallback, parse]);
+  const reread = useCallback(
+    () => setValue(readStored(readSaved(key), fallback, parse)),
+    [key, fallback, parse],
+  );
+  useOtherTabs([key], reread);
   return [value, setValue];
 }

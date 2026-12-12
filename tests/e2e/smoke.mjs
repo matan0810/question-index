@@ -1288,8 +1288,13 @@ async function main() {
   await markDone(tabA, 1);
   const saved = await tabA.evaluate(() => localStorage.getItem('pastpaper:progress_80181'));
   assert.equal(JSON.parse(saved ?? '[]').length, 2, `both tabs' marks are kept: ${saved}`);
+  await tabA.getByRole('button', { name: 'הסרת סינון השנים' }).click();
+  await tabB.getByRole('button', { name: 'הסרת סינון השנים' }).waitFor({ state: 'detached' });
+  await tabA.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  await tabA.getByRole('dialog').getByRole('button', { name: 'כהה' }).click();
+  await tabB.waitForFunction(() => document.documentElement.hasAttribute('data-dark'));
   await twoTabs.close();
-  step('two tabs: a mark made in one is kept when the other marks');
+  step('two tabs: a mark made in one is kept when the other marks; the years and theme follow');
 
   // ---------- Storage refused ----------
   // Some browsers refuse storage outright (cookies blocked) or refuse to save (a full quota):

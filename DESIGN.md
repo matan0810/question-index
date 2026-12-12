@@ -247,7 +247,8 @@ too) and open with "עוד N", which then reads "הצגת פחות" and folds th
 unknown values are ignored.
 
 - Years and lecturer appear twice, on purpose. The header's range is the standing choice,
-  saved on the device and applied to every tab ("I study from 2016 on"). The facets are a quick
+  saved on the device and applied to every tab ("I study from 2016 on"); a change reaches the
+  site's other open browser tabs, as the theme and every saved mark do. The facets are a quick
   look inside it ("only 2023", "only this lecturer"), held in the address and gone when cleared.
 - Questions whose every topic left the syllabus are hidden unless asked for. A question from a
   reserved exam carries the tag by its source, its text covered (see Reserved exams).

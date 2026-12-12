@@ -5,7 +5,7 @@ import type { Exam } from '../courses/types';
 import { examYears } from '../utils/aggregate';
 import { examMatchesLecturer, lecturersInYears } from '../utils/lecturers';
 import { SAVED } from '../utils/savedKeys';
-import { readSaved, writeSaved } from './storage';
+import { readSaved, useOtherTabs, writeSaved } from './storage';
 
 // localStorage sentinel: user explicitly chose no lower bound (distinguishes "never set" from "cleared").
 const ALL_YEARS = '0';
@@ -22,6 +22,12 @@ const parseStoredYear = (raw: string | null): string | null =>
 
 const readStorage = (key: string) => parseStoredYear(readSaved(key));
 const writeStorage = writeSaved;
+const readFrom = (key: string) =>
+  readStorage(key) ?? String(new Date().getFullYear() - DEFAULT_LOOKBACK);
+const readTo = (key: string) => {
+  const stored = readStorage(key);
+  return stored === ALL_YEARS ? '' : (stored ?? '');
+};
 
 // Per-course header filters — lecturer + year range — that narrow every tab at once.
 // Year bounds live only in localStorage; lecturer lives in the URL.
@@ -35,13 +41,16 @@ export function useGlobalFilters(
 
   const keys = storageKeys(courseId);
 
-  const [yearFromStored, setYearFromStored] = useState(
-    () => readStorage(keys.from) ?? String(new Date().getFullYear() - DEFAULT_LOOKBACK),
+  const [yearFromStored, setYearFromStored] = useState(() => readFrom(keys.from));
+  const [yearToStored, setYearToStored] = useState(() => readTo(keys.to));
+  // Years chosen in another tab reach this one.
+  useOtherTabs(
+    [keys.from, keys.to],
+    useCallback(() => {
+      setYearFromStored(readFrom(keys.from));
+      setYearToStored(readTo(keys.to));
+    }, [keys.from, keys.to]),
   );
-  const [yearToStored, setYearToStored] = useState(() => {
-    const stored = readStorage(keys.to);
-    return stored === ALL_YEARS ? '' : (stored ?? '');
-  });
 
   // Hide the sentinel from consumers: "" means no lower bound.
   const activeYearFrom = yearFromStored === ALL_YEARS ? '' : yearFromStored;

@@ -1,8 +1,8 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { ThemeContext } from './theme';
 import { SAVED } from '../utils/savedKeys';
-import { readSaved, writeSaved } from '../hooks/storage';
+import { readSaved, useOtherTabs, writeSaved } from '../hooks/storage';
 
 /** Saved on the device under `theme`: exactly 'dark', anything else is the light theme. */
 const STORAGE_KEY = SAVED.theme;
@@ -30,6 +30,10 @@ function switchTheme(apply: () => void) {
 // The theme is a manual toggle (`data-dark` on <html>), never the system setting alone.
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [isDark, setIsDark] = useState(readIsDark);
+  useOtherTabs(
+    [STORAGE_KEY],
+    useCallback(() => setIsDark(readIsDark()), []),
+  );
 
   useEffect(() => {
     document.documentElement.toggleAttribute('data-dark', isDark);
