@@ -10,8 +10,8 @@ export function usePlanViews(
   state: StudyPlanState,
   navigation: ReturnType<typeof useTabNavigation>,
   hard: number,
-  /** How many exams are kept clean for a practice exam. */
-  reserved: number,
+  /** How many exams are kept clean for a practice exam, and whether the student chose them. */
+  reserved: PlanCardProps['reserved'],
   /** A simulation is under way. */
   simRunning: boolean,
 ) {

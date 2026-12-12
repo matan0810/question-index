@@ -89,13 +89,11 @@ export function useCourseState(course: CourseData) {
     navigation.goToTopic,
     hardKeys,
   );
-  const views = usePlanViews(
-    plan,
-    navigation,
-    countOf('hard'),
-    reserved.codes.length,
-    sim.current !== null,
+  const reservedKept = useMemo(
+    () => ({ count: reserved.codes.length, chosen }),
+    [reserved.codes.length, chosen],
   );
+  const views = usePlanViews(plan, navigation, countOf('hard'), reservedKept, sim.current !== null);
 
   // A topic to start or go on with opens its ladder in Practice. On a phone the header stays
   // short: where to start sits on Practice's home instead.

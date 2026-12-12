@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import type { StudyPlanState } from '../../../hooks/useStudyPlan';
 import { STRINGS } from '../../../strings';
+import type { PlanCardProps } from '.';
 import PlanDateForm from './PlanDateForm';
+import PlanReserved from './PlanReserved';
 import PlanStartDay from './PlanStartDay';
 import PlanTuning, { type TuningState } from './PlanTuning';
 import { LATE_HOUR, startOn, startsToday } from '../../../utils/planTuning';
@@ -14,10 +16,11 @@ interface Props {
   close: () => void;
   /** Opened to fit the plan: its settings unfolded. */
   tune?: boolean;
+  reserved: PlanCardProps['reserved'];
 }
 
 // The plan's form: the exam's date and, folded, how to fit the plan.
-export default function PlanSetup({ state, editing, close, tune }: Props) {
+export default function PlanSetup({ state, editing, close, tune, reserved }: Props) {
   // The settings as the form holds them, from the plan's own when it opens.
   const [tuning, setTuning] = useState<TuningState | null>(null);
   const { plan, exam, today } = state;
@@ -69,6 +72,11 @@ export default function PlanSetup({ state, editing, close, tune }: Props) {
           </>
         )}
       </PlanDateForm>
+      {/* As the plan will keep them: none for part of the course, unless the student chose. */}
+      <PlanReserved
+        count={held.tuning.scope.length && !reserved.chosen ? 0 : reserved.count}
+        change
+      />
     </>
   );
 }

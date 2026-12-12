@@ -19,8 +19,11 @@ export interface PlanCardProps {
   state: StudyPlanState;
   /** Questions marked hard, for the last days. */
   hard: number;
-  /** How many exams are kept clean for a practice exam. */
-  reserved: number;
+  /**
+   * How many exams are kept clean for a practice exam, and whether the student chose them: a
+   * plan for part of the course keeps none unless they did.
+   */
+  reserved: { count: number; chosen: boolean };
   /** Opens a topic's ladder of questions. */
   openTopic: (topic: string) => void;
   /** Opens the day's review question. */
@@ -60,7 +63,7 @@ export default function PlanCard(props: PlanCardProps) {
         state.lastChange && editing === null && <PlanUndo {...state.lastChange} />
       )}
       {body}
-      <PlanReserved count={reserved} change={!running || editing !== null} />
+      {running && editing === null && <PlanReserved count={reserved.count} change={false} />}
     </section>
   );
 
@@ -70,6 +73,7 @@ export default function PlanCard(props: PlanCardProps) {
       null,
       <PlanSetup
         state={state}
+        reserved={reserved}
         editing={running}
         tune={editing === 'tune'}
         close={() => {
