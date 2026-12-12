@@ -9,11 +9,29 @@ const asks = (topic: string, fields: Record<string, unknown> = {}) =>
   question({ id: topic, topic, ...fields });
 
 describe('examTime', () => {
-  it('reads the date, and takes the start of the year without one', () => {
+  it('reads the date, and without one the usual month of its semester and session', () => {
     expect(examTime(exam({ year: 2025, date: '01.01.25' }))).toBe(2025);
     expect(examTime(exam({ year: 2025, date: '20.08.25' }))).toBeCloseTo(2025 + 7 / 12 + 19 / 372);
-    expect(examTime(exam({ year: 2023 }))).toBe(2023);
-    expect(examTime(exam({ year: 2023, date: '' }))).toBe(2023);
+    // A spring course (also when the semester is not given): July, then August, then October.
+    expect(examTime(exam({ year: 2023, moed: 'א' }))).toBeCloseTo(2023 + 6 / 12);
+    expect(examTime(exam({ year: 2023, moed: 'ב', date: '' }))).toBeCloseTo(2023 + 7 / 12);
+    expect(examTime(exam({ year: 2023, moed: 'ב', semester: 'spring' }))).toBeCloseTo(
+      2023 + 7 / 12,
+    );
+    expect(examTime(exam({ year: 2023, moed: 'ג' }))).toBeCloseTo(2023 + 9 / 12);
+    // A winter course: February, then March.
+    expect(examTime(exam({ year: 2023, moed: 'א', semester: 'winter' }))).toBeCloseTo(
+      2023 + 1 / 12,
+    );
+    expect(examTime(exam({ year: 2023, moed: 'ב', semester: 'winter' }))).toBeCloseTo(
+      2023 + 2 / 12,
+    );
+  });
+
+  it('places an undated second session after a dated first one of its year', () => {
+    const first = exam({ code: 'a', year: 2017, moed: 'א', date: '04.07.17' });
+    const second = exam({ code: 'b', year: 2017, moed: 'ב' });
+    expect(examsNewestFirst([second, first]).map((e) => e.code)).toEqual(['b', 'a']);
   });
 
   it('orders exams from the newest: by date, then by year, then the later in the list', () => {
@@ -32,8 +50,9 @@ describe('examTime', () => {
 describe('topicPriority', () => {
   it('weighs an exam half as much for each half-life it is older than the newest', () => {
     const old = exam({ year: 2020 - RECENCY_HALF_LIFE_YEARS });
-    expect(examWeight(old, 2020)).toBeCloseTo(0.5);
-    expect(examWeight(exam({ year: 2020 }), 2020)).toBe(1);
+    const newest = examTime(exam({ year: 2020 }));
+    expect(examWeight(old, newest)).toBeCloseTo(0.5);
+    expect(examWeight(exam({ year: 2020 }), newest)).toBe(1);
   });
 
   it('puts a topic of the recent exams before one asked more often long ago', () => {
