@@ -19,6 +19,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 - A browser that refuses to save (a private window, full storage) no longer breaks the page:
   what was marked stays until the page is closed.
+- With the site open in two tabs, a mark made in one is no longer erased when the other marks:
+  progress, marks, the plan and the simulation follow each other between tabs.
 
 ## [1.9.1] - 2026-12-11
 

@@ -1269,6 +1269,28 @@ async function main() {
   step('dark theme: applied before the first paint and remembered');
   await desk.close();
 
+  // ---------- Two tabs ----------
+  // What one tab saves reaches the other, so a mark made in either never erases the other's.
+  const { context: twoTabs, page: tabA } = await open(
+    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    'two tabs',
+  );
+  await tabA.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  const exams = `${url}#/course/discrete?tab=exams`;
+  await tabA.goto(exams);
+  const tabB = await twoTabs.newPage();
+  await tabB.goto(exams);
+  const markDone = async (page, n) => {
+    await page.locator('.study-menu-button:visible').nth(n).click();
+    await page.getByRole('menuitemcheckbox').first().click();
+  };
+  await markDone(tabB, 0);
+  await markDone(tabA, 1);
+  const saved = await tabA.evaluate(() => localStorage.getItem('pastpaper:progress_80181'));
+  assert.equal(JSON.parse(saved ?? '[]').length, 2, `both tabs' marks are kept: ${saved}`);
+  await twoTabs.close();
+  step('two tabs: a mark made in one is kept when the other marks');
+
   // ---------- Offline ----------
   // A context of its own: request interception would bypass the service worker.
   const offline = await browser.newContext({ locale: 'he-IL' });

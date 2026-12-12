@@ -34,7 +34,10 @@ export function writeStored(key: string, value: unknown): void {
 /**
  * State kept on the device under `key`: read once and checked with `parse`, saved after every
  * change as `toSaved` gives it (`undefined` removes the key, so an empty value leaves nothing).
- * `parse` and `toSaved` are module-level functions, so they never change between renders.
+ * `fallback`, `parse` and `toSaved` are module-level constants, so they never change between
+ * renders.
+ * Another tab of the site that saves the same key updates this one, so neither tab's save
+ * erases what the other did.
  */
 export function useStored<T>(
   key: string,
@@ -44,5 +47,14 @@ export function useStored<T>(
 ): [T, Dispatch<SetStateAction<T>>] {
   const [value, setValue] = useState(() => readStored(localStorage.getItem(key), fallback, parse));
   useEffect(() => writeStored(key, toSaved(value)), [key, value, toSaved]);
+  useEffect(() => {
+    // Fired only in the other tabs, and only when the saved text changed (null: all cleared).
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === key || e.key === null)
+        setValue(readStored(localStorage.getItem(key), fallback, parse));
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [key, fallback, parse]);
   return [value, setValue];
 }

@@ -9,10 +9,11 @@ const parseDone = (value: unknown): Set<string> | undefined =>
     ? new Set(value.filter((key): key is string => typeof key === 'string'))
     : undefined;
 
+const NONE_DONE = new Set<string>();
 const toSaved = (done: Set<string>) => (done.size ? [...done] : undefined);
 
 export function useProgress(courseId: string) {
-  const [done, save] = useStored(storageKey(courseId), new Set<string>(), parseDone, toSaved);
+  const [done, save] = useStored(storageKey(courseId), NONE_DONE, parseDone, toSaved);
 
   const isDone = useCallback((key: string) => done.has(key), [done]);
 
