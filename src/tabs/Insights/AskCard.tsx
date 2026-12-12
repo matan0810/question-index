@@ -3,7 +3,8 @@ import type { TypeMix } from '../../utils/insights';
 import { STRINGS, askOpen, askSub } from '../../strings';
 import InsightCard from '../../components/ui/InsightCard';
 
-// A share too thin to hold its number inside the bar shows it only on hover.
+// A share too thin to hold its number inside the bar shows it only on hover; on a narrow
+// screen the style sheet also hides a number its segment cannot hold whole.
 const LABEL_MIN = 0.08;
 
 export type Period = 'recent' | 'earlier';
@@ -18,6 +19,10 @@ interface Props {
 }
 
 const pct = (share: number) => Math.round(share * 100);
+// A one-digit number needs less room than a two-digit one before the style sheet hides it.
+const Num = ({ value }: { value: number }) => (
+  <span className={value < 10 ? 'ask-num is-short' : 'ask-num'}>{value}%</span>
+);
 const series = (i: number, types: number) => `var(--series-${i < types ? i + 1 : 'other'})`;
 
 interface RowProps {
@@ -55,7 +60,7 @@ function Row({ years, shares, other, types, names, lit, light, open }: RowProps)
                 style={style as CSSProperties}
                 title={text}
               >
-                {s >= LABEL_MIN && `${pct(s)}%`}
+                {s >= LABEL_MIN && <Num value={pct(s)} />}
               </i>
             );
           return (
@@ -72,7 +77,7 @@ function Row({ years, shares, other, types, names, lit, light, open }: RowProps)
               onBlur={() => light(null)}
               onClick={() => open(type)}
             >
-              {s >= LABEL_MIN && `${pct(s)}%`}
+              {s >= LABEL_MIN && <Num value={pct(s)} />}
             </button>
           );
         })}

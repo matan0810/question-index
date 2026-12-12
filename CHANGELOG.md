@@ -31,6 +31,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   any order, not only as one exact phrase.
 - On the exam day itself the study plan shows the review and "המבחן היום", instead of saying
   the exam is over; moving the exam's day on that day keeps the plan.
+- On a small phone the bar of question formats in Insights no longer cuts a number to a
+  wrong one ("11%" read "1%"): a number shows whole, or not at all.
 - Searching the exams works the same way, and finds an exam by the Hebrew names of its topics,
   including each question's main topic.
 

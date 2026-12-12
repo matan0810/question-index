@@ -360,6 +360,18 @@ button.ask-part:focus-visible {
   background: var(--c);
   overflow: hidden;
   white-space: nowrap;
+  container-type: inline-size;
+}
+/* A number cut by its segment would read wrong ("11%" as "1%"): whole, or not at all. */
+@container (max-width: 24px) {
+  .ask-num:not(.is-short) {
+    display: none;
+  }
+}
+@container (max-width: 16px) {
+  .ask-num {
+    display: none;
+  }
 }
 .ask-legend {
   display: flex;

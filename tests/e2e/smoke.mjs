@@ -1338,6 +1338,28 @@ async function main() {
   }
   step('storage refused: blocked or full, the site opens and every choice works for the visit');
 
+  // ---------- A small phone ----------
+  // On 320 pixels a number in the mix bar shows whole or not at all: a cut "11%" reads "1%".
+  const { context: small, page: sp } = await open(
+    { viewport: { width: 320, height: 640 }, locale: 'he-IL' },
+    'small phone',
+  );
+  await sp.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  for (const id of ['discrete', 'algebra2', 'infi2']) {
+    await sp.goto(`${url}#/course/${id}?tab=insights`);
+    await sp.locator('.ask-bar').first().waitFor();
+    const cut = await sp.$$eval('.ask-bar .ask-part', (parts) =>
+      parts
+        .filter((p) => p.textContent && p.scrollWidth > p.clientWidth)
+        .filter((p) => [...p.children].every((c) => getComputedStyle(c).display !== 'none'))
+        .map((p) => p.textContent),
+    );
+    assert.deepEqual(cut, [], `${id}: numbers cut in the mix bar`);
+    await noOverflow(sp, `${id} insights at 320`);
+  }
+  await small.close();
+  step('small phone: the mix bar shows each number whole or not at all, nothing wider than 320');
+
   // ---------- Offline ----------
   // A context of its own: request interception would bypass the service worker.
   const offline = await browser.newContext({ locale: 'he-IL' });

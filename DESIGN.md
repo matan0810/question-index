@@ -287,7 +287,8 @@ line on top that says so, with "שינוי" leading to the filters. The numbers 
 - **How they ask:** the mix of the 5 main question types and "other", recent against earlier;
   the line under the title names the type whose share moved the most. A type under the pointer
   (a segment or its name) lights up in both rows and the others dim; a segment opens that type's
-  questions in its period's years, a name opens them in every year.
+  questions in its period's years, a name opens them in every year. A segment of 8% or more
+  shows its number when the number fits whole; a cut number would read as another.
 - **How much to learn:** the share of all points covered by the k most valuable topics, marked
   at 10 and 20. The pointer on the curve adds a point of its own, "k topics · N%"; a marked
   point (a real button, for the keyboard) or a click on the curve opens exactly those topics'
