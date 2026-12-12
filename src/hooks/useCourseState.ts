@@ -34,7 +34,9 @@ export function useCourseState(course: CourseData) {
   const progress = useProgress(id);
   const labels = useLabels(id);
   const [params, setParams] = useSearchParams();
-  const navigation = useTabNavigation(params, setParams, isExcluded);
+  const reserved = useReserved(id, EXAMS);
+  // A count opens as many questions: the reserved ones, left out by default, come covered.
+  const navigation = useTabNavigation(params, setParams, isExcluded, reserved.hidden !== null);
   const global = useGlobalFilters(params, setParams, EXAMS, id);
   const examFilters = useExamFilters(params, setParams);
   const searchFilters = useSearchFilters(params, setParams);
@@ -47,7 +49,7 @@ export function useCourseState(course: CourseData) {
   useRememberCourse(course.id);
 
   useEffect(() => {
-    document.title = courseTitle(COURSE.name);
+    document.title = courseTitle(COURSE.shortName);
   }, [COURSE]);
 
   const { isDone, toggleDone, markDone, doneCount } = progress;
@@ -70,7 +72,6 @@ export function useCourseState(course: CourseData) {
   const marked = doneCount + labels.labelCount > 0;
   const isHard = useCallback((key: string) => hasLabel(key, 'hard'), [hasLabel]);
   const guide = useStudyGuide(course, exams, isDone, isHard);
-  const reserved = useReserved(id, EXAMS);
   const plan = useStudyPlan(course, reserved.set, hardKeys);
   const marks = useMemo(() => ({ markDone, markHard }), [markDone, markHard]);
   const sim = useSimulation(course, reserved.set, isDone, marks, hardKeys);

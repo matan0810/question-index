@@ -9,6 +9,8 @@ export function useTabNavigation(
   params: Params,
   setParams: SetParams,
   isExcluded: (topic: string) => boolean,
+  /** The reserved exams are left out of Questions: a count that includes them shows them covered. */
+  reservedHidden = false,
 ) {
   // Anything of Practice open is Practice, whatever the tab: the plan's ladders and the
   // simulation once lived in Questions and Exams, and their old addresses still open. The
@@ -44,12 +46,13 @@ export function useTabNavigation(
           [...SEARCH_KEYS, ...PRACTICE_KEYS].forEach((k) => next.delete(k));
           for (const [key, value] of Object.entries(values)) if (value) next.set(key, value);
           if (revealExcluded) next.set('showExcl', '1');
+          if (reservedHidden && !values.reserved) next.set('reserved', 'covered');
           return next;
         },
         { replace: true },
       );
     },
-    [setParamsRef],
+    [setParamsRef, reservedHidden],
   );
   const goToSearch = useCallback(
     (key: string, value: string, options?: { revealExcluded?: boolean }) =>

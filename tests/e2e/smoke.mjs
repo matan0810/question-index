@@ -27,6 +27,18 @@ const TABS = [
   ['insights', 'תובנות'],
 ];
 
+// Chooses a day in the site's date picker: opens it, turns the months on until the day shows,
+// and taps it.
+async function pickDay(scope, label, day) {
+  await scope.getByLabel(label).click();
+  const panel = scope.locator('.date-panel');
+  const cell = panel.locator(`[data-day="${day}"]`);
+  for (let i = 0; i < 13 && !(await cell.count()); i++)
+    await panel.getByRole('button', { name: 'החודש הבא' }).click();
+  await cell.click();
+  await panel.waitFor({ state: 'detached', timeout: 3000 });
+}
+
 async function main() {
   const server = await preview({ preview: { port: 0 }, logLevel: 'silent' });
   const url = server.resolvedUrls.local[0];
@@ -69,6 +81,16 @@ async function main() {
       () => document.documentElement.scrollWidth - window.innerWidth,
     );
     assert.ok(extra <= 0, `${where}: the page is ${extra}px wider than the screen`);
+    // A card wider than the screen is cut, not scrolled, so the width alone does not show it.
+    const wide = await page.evaluate(() =>
+      [...document.querySelectorAll('main section, main article')]
+        .filter((e) => {
+          const r = e.getBoundingClientRect();
+          return r.width > 0 && (r.left < -1 || r.right > window.innerWidth + 1);
+        })
+        .map((e) => e.className || e.tagName),
+    );
+    assert.deepEqual(wide, [], `${where}: cut at the screen's edge`);
   };
   const tab = (page, label) => page.getByRole('tab', { name: label });
 
@@ -478,11 +500,11 @@ async function main() {
     window.printed = 0;
     window.print = () => window.printed++;
   });
-  // The newest exams are kept for a simulation and covered, so nothing to print: an older one.
+  // The newest exams are kept for a simulation and left out of the list by default.
   assert.equal(
-    await page.locator('.exam-paper').getByRole('button', { name: 'להדפסה' }).count(),
+    await page.locator('.exam-item .reserved-tag').count(),
     0,
-    'a covered exam has nothing to print',
+    'the exams kept for a simulation are not listed',
   );
   await page.locator('.exam-item').nth(4).click();
   await page.locator('.exam-paper').getByRole('button', { name: 'סימון השאלה' }).first().click();
@@ -560,7 +582,16 @@ async function main() {
     const pad = (n) => String(n).padStart(2, '0');
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   });
-  await plan.getByLabel('תאריך המבחן').fill(examDay);
+  // The site's own date picker: the past is out of reach, Escape closes it, a tap chooses.
+  await plan.getByLabel('תאריך המבחן').click();
+  assert.ok(
+    await plan.locator('.date-day:disabled').first().isVisible(),
+    'today and the past cannot be chosen',
+  );
+  await page.keyboard.press('Escape');
+  await plan.locator('.date-panel').waitFor({ state: 'detached' });
+  await pickDay(plan, 'תאריך המבחן', examDay);
+  await plan.locator('.date-note', { hasText: 'עוד 12 ימים למבחן' }).waitFor();
   await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
   await plan.locator('.plan-topic').first().waitFor();
   await page.locator('.plan-countdown').getByText('עוד 12 ימים למבחן').waitFor();
@@ -653,7 +684,7 @@ async function main() {
       const pad = (v) => String(v).padStart(2, '0');
       return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     }, n);
-  await plan.getByLabel('תאריך המבחן').fill(await inDays(4));
+  await pickDay(plan, 'תאריך המבחן', await inDays(4));
   await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
   assert.equal(await plan.locator('.plan-review').count(), 0, 'no review on the first day');
   await plan.locator('button.plan-topic').first().click();
@@ -733,7 +764,7 @@ async function main() {
 
   // A question marked hard comes back the next day, as a row of today's list and in the walk.
   await page.goto(`${url}#/course/discrete?tab=practice`);
-  await plan.getByLabel('תאריך המבחן').fill(await inDays(12));
+  await pickDay(plan, 'תאריך המבחן', await inDays(12));
   await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
   await plan.locator('button.plan-topic').first().click();
   await page.locator('.question-row').first().getByRole('button', { name: 'סימון השאלה' }).click();
@@ -773,7 +804,7 @@ async function main() {
 
   // Editing the plan: a topic to tomorrow, to another day, out of the plan and back, to today.
   await page.goto(`${url}#/course/discrete?tab=practice`);
-  await plan.getByLabel('תאריך המבחן').fill(await inDays(12));
+  await pickDay(plan, 'תאריך המבחן', await inDays(12));
   await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
   const todayNames = () =>
     plan.locator('.plan-topics > li.has-menu .plan-topic-name').allInnerTexts();
@@ -817,7 +848,7 @@ async function main() {
 
   // Settings, folded under the date: today kept free, the goal to pass, a topic already known.
   await page.goto(`${url}#/course/discrete?tab=practice`);
-  await plan.getByLabel('תאריך המבחן').fill(await inDays(12));
+  await pickDay(plan, 'תאריך המבחן', await inDays(12));
   await plan.getByText('להתאים את התוכנית', { exact: true }).click();
   const [todayName, todayCell, weekLater, examEve] = await page.evaluate(() => {
     const names = ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳', 'יום ו׳', 'שבת'];
@@ -1036,7 +1067,7 @@ async function main() {
   await page.locator('.practice-home').waitFor();
   // From the plan, in its last days.
   await page.goto(`${url}#/course/discrete?tab=practice`);
-  await plan.getByLabel('תאריך המבחן').fill(await inDays(5));
+  await pickDay(plan, 'תאריך המבחן', await inDays(5));
   await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
   await plan.locator('.plan-topics > li.has-menu').first().waitFor();
   const two = await inDays(2);
@@ -1127,6 +1158,13 @@ async function main() {
   // the settings: how many, and whether to leave them out of the lists.
   const tags = (where) => page.locator(`${where} .reserved-tag`);
   await page.goto(`${url}#/course/discrete?tab=exams`);
+  // Left out of the lists by default (the owner, 2026-12-12); the rest of this step covers them.
+  await page.locator('.exam-item').first().waitFor();
+  assert.equal(await tags('.exam-item').count(), 0, 'left out by default');
+  await page.evaluate(() =>
+    localStorage.setItem('pastpaper:reserved_80181', JSON.stringify({ cover: true })),
+  );
+  await page.reload();
   await tags('.exam-item').nth(1).waitFor();
   assert.equal(await tags('.exam-item').count(), 2, 'the newest two exams are kept');
   await page.goto(`${url}#/course/discrete?tab=search`);
@@ -1502,6 +1540,10 @@ async function main() {
     0,
     'the header stays short',
   );
+  // A long topic name once widened the plan's card past a phone's screen.
+  await phone.goto(`${url}#/course/infi2?tab=practice`);
+  await phone.locator('.practice-start .topic-link').first().waitFor();
+  await noOverflow(phone, 'phone infi2 practice');
 
   // The lecturer's menu stays on the screen, whichever lecturer is chosen: a name that wraps
   // its button to the start of the row once pushed it off the side.

@@ -59,9 +59,14 @@ describe('parseReservedSetting', () => {
     expect(parseReservedSetting({ open: true })).toEqual({ open: true });
     expect(parseReservedSetting({ hide: true, open: true })).toEqual({ hide: true });
     expect(parseReservedSetting({ open: 'yes' })).toBeUndefined();
-    expect(reservedView(null)).toBe('covered');
+    // Left out unless the student asked to see them (the owner, 2026-12-12).
+    expect(reservedView(null)).toBe('hidden');
+    expect(reservedView({ count: 2 })).toBe('hidden');
     expect(reservedView({ open: true })).toBe('open');
+    expect(reservedView({ cover: true })).toBe('covered');
     expect(reservedView({ hide: true })).toBe('hidden');
+    expect(parseReservedSetting({ count: 1, cover: true })).toEqual({ count: 1, cover: true });
+    expect(parseReservedSetting({ cover: 1 })).toBeUndefined();
     for (const view of ['covered', 'open', 'hidden'] as const)
       expect(reservedView(viewSetting(view))).toBe(view);
   });

@@ -186,7 +186,7 @@ export const STRINGS = {
   reservedEarlier: 'שנים קודמות',
   reservedShown: 'בלשוניות מבחנים ושאלות',
   reservedShownNote:
-    'מכוסים: התוכן מוסתר עד שלוחצים. גלויים: מופיעים כרגיל, רק עם התג. מוסתרים: לא מופיעים בכלל.',
+    'מוסתרים: לא מופיעים בכלל. מכוסים: התוכן מוסתר עד שלוחצים. גלויים: מופיעים כרגיל, רק עם התג.',
   reservedCovered: 'מכוסים',
   reservedHidden: 'מוסתרים',
   reservedOpen: 'גלויים',
@@ -202,6 +202,9 @@ export const STRINGS = {
   coveredShowAll: 'הצגת השאלות',
   coveredHideAll: 'הסתרת השאלות',
   ladderAll: 'לכל השאלות בנושא',
+  datePick: 'בחירת תאריך',
+  datePrevMonth: 'החודש הקודם',
+  dateNextMonth: 'החודש הבא',
   planCancel: 'ביטול',
   planSave: 'שמירה',
   planTomorrow: 'מחר',
@@ -524,6 +527,32 @@ export const sessionName = (moed: string) => `מועד ${moed}`;
 // The study plan.
 const WEEKDAYS = ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳', 'יום ו׳', 'שבת'];
 export const weekdayName = (day: number) => WEEKDAYS[day] ?? '';
+/** The weekdays' letters over the date picker's columns, from Sunday. */
+export const WEEKDAY_LETTERS = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'];
+const WEEKDAYS_LONG = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+const MONTHS = [
+  'ינואר',
+  'פברואר',
+  'מרץ',
+  'אפריל',
+  'מאי',
+  'יוני',
+  'יולי',
+  'אוגוסט',
+  'ספטמבר',
+  'אוקטובר',
+  'נובמבר',
+  'דצמבר',
+];
+/** "דצמבר 2026" */
+export const monthTitle = (year: number, month: number) => `${MONTHS[month - 1] ?? ''} ${year}`;
+/** "יום ראשון, 20 בדצמבר 2026" for a YYYY-MM-DD day. */
+export const longDate = (day: string) => {
+  const [y = '', m = '', d = ''] = day.split('-');
+  const name = WEEKDAYS_LONG[weekday(day)] ?? '';
+  const prefix = name === 'שבת' ? 'שבת' : `יום ${name}`;
+  return `${prefix}, ${Number(d)} ב${MONTHS[Number(m) - 1] ?? ''} ${y}`;
+};
 /** dd.mm of a YYYY-MM-DD day. */
 const shortDate = (day: string) => {
   const [, m = '', d = ''] = day.split('-');

@@ -88,7 +88,8 @@ its list holds only lecturers with an exam in the chosen years, and the one chos
   stay behind, since they belong to the course they were chosen in (`courseAddress`).
 - Menus and pickers that open from a button close on a tap outside them and on Escape
   (`usePopover`).
-- The tab's title is the course's name, then the site's: a tab shows only its start.
+- The tab's title is the course's short name, then the site's ("אינפי 2 · Pastpaper", the
+  owner, 2026-12-12): a tab shows only its start.
 
 Under the filters, the student's way in (`src/utils/studyGuide.ts`). Before any mark: "where to
 start", the first 3 topics in the study plan's order (see Study plan), over the exams in view;
@@ -523,14 +524,16 @@ reserved colour with a check once kept (the owner's pick, so the list never fill
 a session is named with its semester only where its year has it twice, and numbered where two
 are alike even so (`pickByYear`); its full name and day are its tooltip and label. The 4
 newest years show, with any year holding a kept exam, then "שנים קודמות"; and
-"בלשוניות מבחנים ושאלות": "מכוסים", "גלויים" or "מוסתרים". The default is the 2 newest
+"בלשוניות מבחנים ושאלות": "מוסתרים", "מכוסים" or "גלויים", the default first. The default is the 2 newest
 by the exam's date (`dd.mm.yy`; with none, by year, then by place in the list). Until the
 student changes it nothing is saved, so a new exam added to the site becomes reserved by
 itself; a hand-picked list stays as picked, minus exams the course no longer has.
 
 - The study plan never uses them (see Study plan). Its link to a topic's questions leaves
   them out (`reserved=hidden`, the Questions filter below).
-- By default they are listed, with a "לסימולציה" tag and a lock, in the exams list, on the
+- By default they are left out ("מוסתרים", the owner, 2026-12-12; a setting saved before
+  then with no view of its own reads as "מוסתרים" too, and "מכוסים" is saved as `cover: true`).
+- "מכוסים" lists them, with a "לסימולציה" tag and a lock, in the exams list, on the
   exam's paper and by each question's source, and their questions' text is covered: blurred,
   and out of reach of the keyboard, screen readers and text selection (`inert`), until the
   student shows it: a tap on the blur ("לחיצה להצגה") or the round eye beside the question's
@@ -543,12 +546,13 @@ itself; a hand-picked list stays as picked, minus exams the course no longer has
 - "גלויים" lists them as any exam, with the tag but nothing covered (`open: true`; with
   `hide` too, leaving them out wins).
 - "מוסתרים" leaves them out of both lists; an exam's own address still
-  opens it, covered. Wherever they are left out, the count above the list says so ("בלי
+  opens it, covered. A count in Overview or Insights includes them, so the questions it opens
+  show them covered (`reserved=covered`), as many as it said. Wherever they are left out, the count above the list says so ("בלי
   מבחני הסימולציה").
 - **The settings decide, the filter adjusts on the spot** (the owner's rule: one stored
   choice, never two places that change it). The settings' row is the default for both tabs
   and the only one saved. The Questions filters end with "מבחני סימולציה":
-  "מטושטשות", "גלויות" or "מוסתרות", the settings' one marked with a dot, and then "נושאים שלא
+  "מוסתרות", "מטושטשות" or "גלויות", the settings' one marked with a dot, and then "נושאים שלא
   בחומר": "מוסתרים" (the default, its dot) or "מוצגים", the same chips (the owner, 2026-12-12:
   one look for every filter). A change there is
   for this view alone: it is in the address (`reserved=covered|open|hidden`), so Back and

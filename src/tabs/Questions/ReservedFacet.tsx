@@ -5,9 +5,9 @@ import type { ReservedView } from '../../utils/reserved';
 import ChipFacet from './ChipFacet';
 
 const VIEWS: [ReservedView, string][] = [
+  ['hidden', STRINGS.reservedFacetHidden],
   ['covered', STRINGS.reservedFacetCovered],
   ['open', STRINGS.reservedFacetOpen],
-  ['hidden', STRINGS.reservedFacetHidden],
 ];
 
 // The questions of the exams kept for a simulation: blurred, open or left out, here alone. The

@@ -1,6 +1,8 @@
 /* ---------- Practice: one column, nothing else around it ---------- */
 .practice {
   display: grid;
+  /* One column no wider than the screen, whatever a long name inside it would ask. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   max-inline-size: 860px;
   margin-inline: auto;
@@ -25,6 +27,8 @@
 /* Home: today, a topic, a simulation; each a card. */
 .practice-card {
   display: grid;
+  /* As .practice: a long topic's name in a menu never widens the card past the screen. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   padding: 22px 26px;
   border: 1px solid var(--border);
@@ -102,12 +106,15 @@
 .practice-row-actions {
   display: flex;
   flex: 1 1 280px;
+  /* Not as wide as a long topic's name in the menu: the menu cuts it instead. */
+  min-inline-size: 0;
   align-items: center;
   justify-content: flex-end;
   gap: 14px;
 }
 .practice-row-actions .practice-pick {
   flex: 1 1 auto;
+  min-inline-size: 0;
   flex-wrap: nowrap;
   align-items: center;
 }
@@ -726,15 +733,21 @@ button.plan-topic:hover {
   list-style: none;
 }
 .plan-days b {
+  /* Isolated: a date next to a Latin topic name would otherwise join its run and lose the gap. */
+  unicode-bidi: isolate;
   margin-inline-end: 8px;
   color: var(--subdued);
 }
 .plan-date,
+.plan-date-actions,
 .plan-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+}
+.plan-date-actions {
+  flex-basis: 100%;
 }
 .plan-date-label {
   flex-basis: 100%;
@@ -742,19 +755,6 @@ button.plan-topic:hover {
   font-size: 14px;
   font-weight: 700;
   color: var(--dark);
-}
-.plan-date-input {
-  padding: 9px 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--card-bg);
-  font: inherit;
-  font-weight: 700;
-  color: var(--dark);
-  color-scheme: light;
-}
-:root[data-dark] .plan-date-input {
-  color-scheme: dark;
 }
 .pill-button.is-ghost,
 .walk-end-topics .pill-button[aria-pressed='false'] {
@@ -824,6 +824,9 @@ button.plan-topic:hover {
 /* The plan's optional settings, folded under the date: nothing here is needed to start. */
 .plan-tuning {
   flex-basis: 100%;
+  /* A flex item is as wide as its widest content by default: a long topic in a menu would widen
+     the card past a phone's screen. */
+  min-inline-size: 0;
   margin-block-start: 4px;
 }
 .plan-tuning summary {

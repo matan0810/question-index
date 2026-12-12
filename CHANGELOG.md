@@ -11,6 +11,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
+- The exams kept for a simulation are left out of the lists by default, and "מוסתרות" comes
+  first among the choices; "מכוסים" and "גלויים" are a choice in the settings. A count in the
+  overview or Insights still opens all its questions, the kept ones covered.
+- The exam's date is picked in a calendar in the site's own look, the day in words ("יום
+  ראשון, 20 בדצמבר 2026"), with how many days are left beside it.
+- A course's tab is titled with its short name ("אינפי 2 · Pastpaper").
 - The last two filters in Questions look like the others: "מבחני סימולציה" and "נושאים שלא
   בחומר" are chips, the default marked with a dot, in place of a long label and a checkbox.
 - Reporting a mistake: a few words can be sent without choosing what is wrong, and the box no
@@ -19,6 +25,13 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   be shown, instead of leaving an empty space beside the eye.
 - In the overview, each piece of the chapters' bar opens its chapter's questions, as its row
   does, and pointing at either lights the other.
+- "בניית התוכנית" comes last, after the plan's settings, instead of beside the date.
+
+### Fixed
+
+- On a phone the study plan's card and the "נושא לבחירה" row no longer run past the screen's
+  edge when a topic's name is long.
+- In the whole plan, a day's date no longer runs into a topic written in Latin letters.
 
 ## [1.10.0] - 2026-12-12
 

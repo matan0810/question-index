@@ -21,16 +21,18 @@ export interface ReservedSetting {
   count?: number;
   /** The exams chosen by hand, in place of the newest. */
   codes?: string[];
-  /** Leave them out of the exams and the questions, not only covered. */
+  /** Leave them out of the exams and the questions: the default, so only older saves say it. */
   hide?: boolean;
   /** List them openly, only tagged, their questions not covered. Never with `hide`. */
   open?: boolean;
+  /** List them tagged, their questions covered until shown. Never with `hide` or `open`. */
+  cover?: boolean;
 }
 
 /** How the lists show the reserved exams. */
 export type ReservedView = 'covered' | 'hidden' | 'open';
 
-const VIEWS: readonly ReservedView[] = ['covered', 'open', 'hidden'];
+const VIEWS: readonly ReservedView[] = ['hidden', 'covered', 'open'];
 
 /**
  * The Questions tab's own view of the reserved exams, from its address (`reserved=<view>`, or
@@ -40,13 +42,13 @@ const VIEWS: readonly ReservedView[] = ['covered', 'open', 'hidden'];
 export const reservedViewParam = (value: string | null, hideOld: boolean): ReservedView | '' =>
   VIEWS.find((v) => v === value) ?? (hideOld ? 'hidden' : '');
 
-/** The view a setting asks for: covered unless it says otherwise. */
+/** The view a setting asks for: left out unless it says otherwise (the owner, 2026-12-12). */
 export const reservedView = (setting: ReservedSetting | null): ReservedView =>
-  setting?.hide ? 'hidden' : setting?.open ? 'open' : 'covered';
+  setting?.hide ? 'hidden' : setting?.open ? 'open' : setting?.cover ? 'covered' : 'hidden';
 
 /** The setting's part that keeps a view, to carry over when the exams kept change. */
-export const viewSetting = (view: ReservedView): Pick<ReservedSetting, 'hide' | 'open'> =>
-  view === 'hidden' ? { hide: true } : view === 'open' ? { open: true } : {};
+export const viewSetting = (view: ReservedView): Pick<ReservedSetting, 'open' | 'cover'> =>
+  view === 'open' ? { open: true } : view === 'covered' ? { cover: true } : {};
 
 /** The codes kept clean under a setting; codes the course no longer has are dropped. */
 export function reservedCodes(exams: readonly Exam[], setting: ReservedSetting | null): string[] {
@@ -71,7 +73,9 @@ export function parseReservedSetting(value: unknown): ReservedSetting | undefine
       ? { hide: true }
       : Reflect.get(value, 'open') === true
         ? { open: true }
-        : {};
+        : Reflect.get(value, 'cover') === true
+          ? { cover: true }
+          : {};
   const count: unknown = Reflect.get(value, 'count');
   if (isChoice(count)) return { count, ...hide };
   const codes: unknown = Reflect.get(value, 'codes');

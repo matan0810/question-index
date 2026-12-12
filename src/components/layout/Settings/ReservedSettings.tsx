@@ -119,9 +119,9 @@ export default function ReservedSettings({ reserved }: { reserved: SettingsReser
             label={STRINGS.reservedShown}
             options={(
               [
+                ['hidden', STRINGS.reservedHidden],
                 ['covered', STRINGS.reservedCovered],
                 ['open', STRINGS.reservedOpen],
-                ['hidden', STRINGS.reservedHidden],
               ] as const
             ).map(([view, text]) => ({
               key: view,

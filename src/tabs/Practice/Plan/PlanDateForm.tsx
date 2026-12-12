@@ -1,6 +1,7 @@
 import { useId, useState, type ReactNode } from 'react';
-import { STRINGS } from '../../../strings';
-import { addDays, type Day } from '../../../utils/days';
+import DatePicker from '../../../components/ui/DatePicker';
+import { STRINGS, planDaysLeft } from '../../../strings';
+import { addDays, daysBetween, type Day } from '../../../utils/days';
 import { examDayValid, MAX_DAYS_AHEAD } from '../../../utils/planSaved';
 
 interface Props {
@@ -13,7 +14,7 @@ interface Props {
   children?: (exam: Day | null) => ReactNode;
 }
 
-// The one thing the plan asks: the exam's day. The browser's own date picker, from tomorrow on.
+// The one thing the plan asks: the exam's day, from tomorrow on, and how far away it is.
 export default function PlanDateForm(props: Props) {
   const { today, initial, submitLabel, submit, cancel, children } = props;
   const [value, setValue] = useState(initial ?? '');
@@ -31,25 +32,26 @@ export default function PlanDateForm(props: Props) {
       <label className="plan-date-label" htmlFor={id}>
         {STRINGS.planDate}
       </label>
-      <input
+      <DatePicker
         id={id}
-        type="date"
-        className="plan-date-input"
+        value={value}
         min={addDays(today, 1)}
         max={addDays(today, MAX_DAYS_AHEAD)}
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        required
+        choose={setValue}
+        note={valid && planDaysLeft(daysBetween(today, value))}
       />
-      <button type="submit" className="pill-button" disabled={!valid}>
-        {submitLabel}
-      </button>
-      {cancel && (
-        <button type="button" className="plan-link" onClick={cancel}>
-          {STRINGS.planCancel}
-        </button>
-      )}
       {children?.(valid ? value : null)}
+      {/* Last, after the settings it builds from, so it is never read as the date's own button. */}
+      <div className="plan-date-actions">
+        <button type="submit" className="pill-button" disabled={!valid}>
+          {submitLabel}
+        </button>
+        {cancel && (
+          <button type="button" className="plan-link" onClick={cancel}>
+            {STRINGS.planCancel}
+          </button>
+        )}
+      </div>
     </form>
   );
 }
