@@ -11,9 +11,9 @@ interface Props {
   children: ReactNode;
 }
 
-// A modal dialog over the page: Escape and a tap outside close it, and the focus starts on
-// the control given. `onClose` should keep its identity between renders (useCallback), or the
-// focus would jump back on every render.
+// A modal dialog over the page: Escape and a tap outside close it, the focus starts on the
+// control given and goes back to where it was. `onClose` should keep its identity between
+// renders (useCallback), or the focus would jump back on every render.
 export default function Dialog({
   title,
   role = 'dialog',
@@ -23,6 +23,14 @@ export default function Dialog({
   children,
 }: Props) {
   const titleId = useId();
+
+  // The focus goes back where it was when the dialog closes, as a keyboard user expects.
+  useEffect(() => {
+    const opener = document.activeElement;
+    return () => {
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
+    };
+  }, []);
 
   useEffect(() => {
     focus.current?.focus();

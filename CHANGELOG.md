@@ -23,6 +23,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   progress, marks, the plan and the simulation follow each other between tabs.
 - A page left open overnight moves the study plan to the new day by itself, at midnight or when
   the student comes back to it, instead of showing yesterday's topics.
+- Closing a dialog gives the keyboard's focus back to the button that opened it.
 
 ## [1.9.1] - 2026-12-11
 

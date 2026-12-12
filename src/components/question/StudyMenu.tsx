@@ -116,6 +116,8 @@ export default function StudyMenu({
                 className="study-menu-item is-report"
                 onClick={() => {
                   setOpen(false);
+                  // The dialog gives the focus back here when it closes.
+                  button.current?.focus();
                   report(questionKey);
                 }}
               >

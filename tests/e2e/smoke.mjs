@@ -1491,6 +1491,10 @@ async function main() {
   await dialog.getByText('נסו שוב בעוד שעה').waitFor();
   await rp.keyboard.press('Escape');
   await dialog.waitFor({ state: 'detached' });
+  assert.ok(
+    await rp.evaluate(() => document.activeElement?.classList.contains('study-menu-button')),
+    'closing the dialog gives the focus back to the question menu',
+  );
   step(
     'reports: only with a server; an answer, words for "other", sent and closed, and the hourly limit',
   );
