@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE_REGISTRY } from '../../courses';
 import {
+  settingForScope,
   examOfKey,
   pickByYear,
   reservedViewParam,
@@ -82,6 +83,28 @@ describe('parseReservedSetting', () => {
     const many = Array.from({ length: 80 }, (_, i) => `c${i}`);
     expect(parseReservedSetting({ codes: many })).toEqual({ codes: many.slice(0, MAX_RESERVED) });
     expect(parseReservedSetting({ codes: ['x'.repeat(65)] })).toEqual({ codes: [] });
+  });
+});
+
+describe('settingForScope', () => {
+  it('keeps no exam aside for part of the course, by itself, and brings the default back after', () => {
+    const midterm = settingForScope(null, true);
+    expect(midterm).toEqual({ count: 0, midterm: true });
+    expect(parseReservedSetting(midterm)).toEqual(midterm);
+    expect(settingForScope(midterm ?? null, true)).toBeUndefined();
+    // The final: the whole course again, so the newest are kept again, the view staying.
+    expect(settingForScope({ count: 0, midterm: true, cover: true }, false)).toEqual({
+      cover: true,
+    });
+    expect(settingForScope(null, false)).toBeUndefined();
+  });
+
+  it('never changes what the student chose', () => {
+    expect(settingForScope({ count: 2 }, true)).toBeUndefined();
+    expect(settingForScope({ count: 0 }, false)).toBeUndefined();
+    expect(settingForScope({ codes: ['x'] }, true)).toBeUndefined();
+    // Only the view chosen: the exams kept are still the default.
+    expect(settingForScope({ open: true }, true)).toEqual({ count: 0, midterm: true, open: true });
   });
 });
 

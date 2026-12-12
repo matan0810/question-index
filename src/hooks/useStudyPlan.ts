@@ -40,8 +40,8 @@ export function useStudyPlan(
   reserved: ReadonlySet<string>,
   /** The questions marked hard, which come back spaced out. */
   hardKeys: readonly string[],
-  /** Called when a plan is built or changed for part of the course, as for a midterm. */
-  onPartScope: () => void,
+  /** Called when a plan is built or changed: for part of the course, as for a midterm, or all. */
+  onScope: (part: boolean) => void,
 ) {
   const { CHAPTERS, TOPIC_HE } = course;
   const id = course.COURSE.number;
@@ -98,7 +98,7 @@ export function useStudyPlan(
       const now = dayOf(new Date());
       if (!examDayValid(day, now)) return;
       forget();
-      if (tuning.scope.length) onPartScope();
+      onScope(tuning.scope.length > 0);
       setSaved((previous) => {
         const tuned = tunePlan(planFor(day, previous, now), tuning, known);
         if (previous && daysBetween(now, previous.exam) >= 0) return tuned;
@@ -118,7 +118,7 @@ export function useStudyPlan(
         return { ...tuned, spread };
       });
     },
-    [setSaved, data, count, forget, onPartScope],
+    [setSaved, data, count, forget, onScope],
   );
   const upcoming = useMemo(
     () => (plan?.kind === 'study' ? plan.next.flatMap((d) => d.topics) : []),
@@ -131,6 +131,21 @@ export function useStudyPlan(
     for (let d = today; d <= last; d = addDays(d, 1)) days.push(d);
     return days;
   }, [saved, plan, today]);
+
+  // The settings now, the same object while they stay, as the simulation's scope follows them.
+  const tuning = useMemo(
+    () =>
+      saved
+        ? {
+            off: saved.off,
+            offDates: saved.offDates,
+            goal: saved.goal,
+            scope: [...scope],
+            reviewDays: saved.reviewDays,
+          }
+        : NO_TUNING,
+    [saved, scope],
+  );
 
   return {
     plan,
@@ -148,15 +163,7 @@ export function useStudyPlan(
     canFinish: plan !== null && plan.kind !== 'over',
     walkAt: saved?.at ?? '',
     setExam,
-    tuning: saved
-      ? {
-          off: saved.off,
-          offDates: saved.offDates,
-          goal: saved.goal,
-          scope: [...scope],
-          reviewDays: saved.reviewDays,
-        }
-      : NO_TUNING,
+    tuning,
     groups,
     syllabus,
     passCost: cost,

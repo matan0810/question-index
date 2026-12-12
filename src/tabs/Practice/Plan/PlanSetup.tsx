@@ -73,10 +73,7 @@ export default function PlanSetup({ state, editing, close, tune, reserved }: Pro
         )}
       </PlanDateForm>
       {/* As the plan will keep them: none for part of the course, unless the student chose. */}
-      <PlanReserved
-        count={held.tuning.scope.length && !reserved.chosen ? 0 : reserved.count}
-        change
-      />
+      <PlanReserved count={reserved.forScope(held.tuning.scope.length > 0)} change />
     </>
   );
 }

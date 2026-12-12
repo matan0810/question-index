@@ -74,11 +74,7 @@ export function useCourseState(course: CourseData) {
   const guide = useStudyGuide(course, exams, isDone, isHard);
   // A plan for part of the course, as for a midterm, keeps no exam aside by default: a practice
   // exam of the whole course would not be its exam.
-  const { chosen, setCount } = reserved;
-  const keepNone = useCallback(() => {
-    if (!chosen) setCount(0);
-  }, [chosen, setCount]);
-  const plan = useStudyPlan(course, reserved.set, hardKeys, keepNone);
+  const plan = useStudyPlan(course, reserved.set, hardKeys, reserved.fitScope);
   const marks = useMemo(() => ({ markDone, markHard }), [markDone, markHard]);
   const sim = useSimulation(course, reserved.set, isDone, marks, hardKeys);
   const simulation = useSimulationView(
@@ -90,8 +86,8 @@ export function useCourseState(course: CourseData) {
     hardKeys,
   );
   const reservedKept = useMemo(
-    () => ({ count: reserved.codes.length, chosen }),
-    [reserved.codes.length, chosen],
+    () => ({ count: reserved.codes.length, forScope: reserved.forScope }),
+    [reserved.codes.length, reserved.forScope],
   );
   const views = usePlanViews(plan, navigation, countOf('hard'), reservedKept, sim.current !== null);
 

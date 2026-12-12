@@ -27,6 +27,12 @@ export interface ReservedSetting {
   open?: boolean;
   /** List them tagged, their questions covered until shown. Never with `hide` or `open`. */
   cover?: boolean;
+  /**
+   * None kept because the study plan is for part of the course, not by the student's choice:
+   * a plan for the whole course brings the default back (`settingForScope`). Only with a
+   * count of 0.
+   */
+  midterm?: boolean;
 }
 
 /** How the lists show the reserved exams. */
@@ -62,6 +68,22 @@ export function reservedCodes(exams: readonly Exam[], setting: ReservedSetting |
     .map((e) => e.code);
 }
 
+/**
+ * What a study plan for part of the course (`part`) or the whole of it makes of the setting:
+ * a midterm keeps no exam aside, the whole course the default again; what the student chose
+ * stays. Undefined leaves the setting as it is.
+ */
+export function settingForScope(
+  setting: ReservedSetting | null,
+  part: boolean,
+): ReservedSetting | undefined {
+  const chosen = setting?.codes !== undefined || (setting?.count !== undefined && !setting.midterm);
+  if (chosen) return undefined;
+  const view = viewSetting(reservedView(setting));
+  if (part) return setting?.midterm ? undefined : { count: 0, midterm: true, ...view };
+  return setting?.midterm ? view : undefined;
+}
+
 const isChoice = (value: unknown): value is number =>
   typeof value === 'number' && (RESERVED_CHOICES as readonly number[]).includes(value);
 
@@ -77,7 +99,12 @@ export function parseReservedSetting(value: unknown): ReservedSetting | undefine
           ? { cover: true }
           : {};
   const count: unknown = Reflect.get(value, 'count');
-  if (isChoice(count)) return { count, ...hide };
+  if (isChoice(count))
+    return {
+      count,
+      ...hide,
+      ...(count === 0 && Reflect.get(value, 'midterm') === true && { midterm: true }),
+    };
   const codes: unknown = Reflect.get(value, 'codes');
   if (Array.isArray(codes)) {
     const valid = codes.filter((c): c is string => typeof c === 'string' && c.length <= 64);

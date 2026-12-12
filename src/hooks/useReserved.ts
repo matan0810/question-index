@@ -8,6 +8,7 @@ import {
   parseReservedSetting,
   reservedCodes,
   reservedView,
+  settingForScope,
   viewSetting,
   type ReservedSetting,
   type ReservedView,
@@ -28,8 +29,10 @@ export interface ReservedState {
   hidden: ReadonlySet<string> | null;
   /** The student chose to see them openly, only tagged. */
   open: boolean;
-  /** The student changed them: a default, kept by nothing saved, follows new exams. */
-  chosen: boolean;
+  /** Follows the study plan's scope: none kept for part of the course, unless chosen. */
+  fitScope: (part: boolean) => void;
+  /** How many the plan's scope would keep, for the plan's form to say before it is built. */
+  forScope: (part: boolean) => number;
   setCount: (count: number) => void;
   setCodes: (codes: readonly string[]) => void;
   /** What the settings show and change. */
@@ -71,6 +74,17 @@ export function useReserved(courseId: string, exams: readonly Exam[]): ReservedS
     },
     [save, setting],
   );
+  const fitScope = useCallback(
+    (part: boolean) => {
+      const next = settingForScope(setting, part);
+      if (next) save(next);
+    },
+    [save, setting],
+  );
+  const forScope = useCallback(
+    (part: boolean) => reservedCodes(exams, settingForScope(setting, part) ?? setting).length,
+    [exams, setting],
+  );
   const count = setting?.codes ? null : (setting?.count ?? codes.length);
   const named = useMemo(
     () =>
@@ -96,7 +110,8 @@ export function useReserved(courseId: string, exams: readonly Exam[]): ReservedS
     set,
     hidden,
     open: view === 'open',
-    chosen: setting !== null,
+    fitScope,
+    forScope,
     setCount,
     setCodes,
     settings,

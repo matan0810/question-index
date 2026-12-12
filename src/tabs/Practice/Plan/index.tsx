@@ -20,10 +20,10 @@ export interface PlanCardProps {
   /** Questions marked hard, for the last days. */
   hard: number;
   /**
-   * How many exams are kept clean for a practice exam, and whether the student chose them: a
-   * plan for part of the course keeps none unless they did.
+   * How many exams are kept clean for a practice exam, and how many a plan for part of the
+   * course or the whole would keep.
    */
-  reserved: { count: number; chosen: boolean };
+  reserved: { count: number; forScope: (part: boolean) => number };
   /** Opens a topic's ladder of questions. */
   openTopic: (topic: string) => void;
   /** Opens the day's review question. */

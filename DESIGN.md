@@ -484,7 +484,8 @@ looks around.
     that the exam no longer covers never comes back for review. Saved as `scope`. A plan saved
     with the old "up to a topic" (`upTo`) reads as the topics up to it (`scopeOf`) until its
     settings are saved again. Building or changing a plan for part of the course keeps no exam
-    for a simulation, unless the student chose the reserved exams (see Reserved exams): a
+    for a simulation, and one for the whole course the default again, unless the student chose
+    the reserved exams (see Reserved exams); the form's line says what the plan will keep: a
     practice exam of the whole course is not the midterm, and its questions are worth more in
     the plan.
   - **The goal** ("מה המטרה?"), two choices each with a line on what it means: "ציון 100", the
@@ -567,7 +568,9 @@ newest years show, with any year holding a kept exam, then "שנים קודמו�
 "בלשוניות מבחנים ושאלות": "מוסתרים", "מכוסים" or "גלויים", the default first. The default is the 2 newest
 by the exam's date (`dd.mm.yy`; with none, by year, then by place in the list). Until the
 student changes it nothing is saved, so a new exam added to the site becomes reserved by
-itself, except that a study plan for part of the course saves "בלי" (see Study plan); a hand-picked list stays as picked, minus exams the course no longer has.
+itself, except that a study plan for part of the course keeps none (see Study plan), saved
+as the plan's (`midterm`), so that a plan for the whole course brings the default back
+(`settingForScope`); a hand-picked list stays as picked, minus exams the course no longer has.
 
 - The study plan never uses them (see Study plan). Its link to a topic's questions leaves
   them out (`reserved=hidden`, the Questions filter below).
