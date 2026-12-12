@@ -857,6 +857,25 @@ button.filter-chip[aria-expanded='true'] {
 .settings-sheet::backdrop {
   background: rgb(20 16 10 / 35%);
 }
+/* It comes in from where it stands, the side of a wide screen or the bottom of a phone, rather
+   than appearing at once over the page. */
+.settings-sheet {
+  --sheet-from: translateX(100%);
+}
+.settings-sheet:dir(rtl) {
+  --sheet-from: translateX(-100%);
+}
+.settings-sheet[open] {
+  animation: sheet-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.settings-sheet[open]::backdrop {
+  animation: overlay-in 0.2s;
+}
+@keyframes sheet-in {
+  from {
+    transform: var(--sheet-from);
+  }
+}
 /* The head stays in view while the sheet scrolls, so it can always be closed. */
 .settings-head {
   position: sticky;
@@ -1035,6 +1054,10 @@ button.filter-chip[aria-expanded='true'] {
 
 /* On a phone it rises from the bottom, like the filters. */
 @media (max-width: 600px) {
+  .settings-sheet,
+  .settings-sheet:dir(rtl) {
+    --sheet-from: translateY(100%);
+  }
   .settings-sheet {
     inline-size: 100%;
     block-size: auto;
@@ -1215,7 +1238,9 @@ button.filter-chip[aria-expanded='true'] {
 @media (prefers-reduced-motion: reduce) {
   .guide-hole,
   .guide-card,
-  .guide-dots i {
+  .guide-dots i,
+  .settings-sheet[open],
+  .settings-sheet[open]::backdrop {
     transition: none;
     animation: none;
   }
