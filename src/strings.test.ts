@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { STRINGS, examCountText, planDayName, yearSpanText } from './strings';
+import { STRINGS, examCountText, planDayName, planPassCost, yearSpanText } from './strings';
 
 describe('STRINGS', () => {
   it.each(Object.entries(STRINGS))('%s has a text', (_key, text) => {
@@ -27,5 +27,14 @@ describe('planDayName', () => {
     expect(planDayName('2026-12-08', '2026-12-07')).toBe('מחר');
     // 2026-12-17 is a Thursday: a review day ten days off is not "tomorrow".
     expect(planDayName('2026-12-17', '2026-12-07')).toBe('יום ה׳ 17.12');
+  });
+});
+
+describe('planPassCost', () => {
+  it('says how many topics are left out, in words for none and one', () => {
+    const cost = { mean: 0.88, worst: 0.77 };
+    expect(planPassCost(0, cost)).toBe('בנושאים שבמבחן אין על מה לדלג: כמו ציון 100.');
+    expect(planPassCost(1, null)).toBe('מדלגים על הנושא שנשאל הכי מעט.');
+    expect(planPassCost(3, cost)).toMatch(/^מדלגים על 3 הנושאים שנשאלים הכי מעט\. .*88%.*77%/);
   });
 });

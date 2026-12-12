@@ -491,7 +491,8 @@ looks around.
   - **The goal** ("מה המטרה?"), two choices each with a line on what it means: "ציון 100", the
     default, and "לעבור את המבחן", which keeps the 70% most asked topics
     (`PASS_SHARE`) and leaves the rest out of the days. Under the choice, a line says what it
-    would have left on past exams (`src/utils/passCost.ts`): each exam against a ranking from
+    would have left on past exams (`src/utils/passCost.ts`; not for an exam on part of the
+    course, being measured on whole exams; with nothing to leave out, it says so): each exam against a ranking from
     the exams before it only, the mean and the worst share of the exam its kept topics answer.
     On the real data 70% leaves 87–92% on average and 44–77% on the worst exam; 50% would
     leave 21% on the worst exam of one course, so 70% it is.

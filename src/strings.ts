@@ -602,7 +602,9 @@ export const planScopeSome = (count: number) =>
 export const planOffCount = (study: number, review: number) =>
   `${study === 1 ? 'יום לימוד אחד' : `${study} ימי לימוד`}${review ? ` ו־${review === 1 ? 'יום חזרה אחד' : `${review} ימי חזרה`}` : ''} עד המבחן`;
 export const planPassCost = (left: number, cost: { mean: number; worst: number } | null) =>
-  `מדלגים על ${left} הנושאים שנשאלים הכי מעט.${cost ? ` במבחנים קודמים מה שנשאר כיסה בממוצע ${Math.round(cost.mean * 100)}% מהמבחן, ובמבחן הכי פחות נוח ${Math.round(cost.worst * 100)}%.` : ''}`;
+  left === 0
+    ? 'בנושאים שבמבחן אין על מה לדלג: כמו ציון 100.'
+    : `${left === 1 ? 'מדלגים על הנושא שנשאל הכי מעט.' : `מדלגים על ${left} הנושאים שנשאלים הכי מעט.`}${cost ? ` במבחנים קודמים מה שנשאר כיסה בממוצע ${Math.round(cost.mean * 100)}% מהמבחן, ובמבחן הכי פחות נוח ${Math.round(cost.worst * 100)}%.` : ''}`;
 export const topicsChapterAll = (chapter: string) => `כל הפרק: ${chapter}`;
 export const topicsCount = (known: number, total: number) =>
   known ? `${known} מתוך ${total}` : `${total} נושאים`;

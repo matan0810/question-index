@@ -44,7 +44,15 @@ export default function PlanTuning(props: Props) {
   const count = inScope.reduce((n, g) => n + g.topics.length, 0);
   const goals: [Goal, string, string][] = [
     ['full', STRINGS.planGoalFull, STRINGS.planGoalFullHint],
-    ['pass', STRINGS.planGoalPass, planPassCost(count - Math.ceil(count * PASS_SHARE), passCost)],
+    [
+      'pass',
+      STRINGS.planGoalPass,
+      planPassCost(
+        count - Math.ceil(count * PASS_SHARE),
+        // Measured on whole exams: of no use for an exam on part of the course.
+        tuning.scope.length ? null : passCost,
+      ),
+    ],
   ];
   return (
     <details className="plan-tuning" open={props.open}>
