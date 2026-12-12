@@ -772,7 +772,7 @@ async function main() {
   await mark.click();
   await marked();
   // A mark made by mistake is taken back from the line that says it was made.
-  await page.getByRole('status').getByText('הנושא סומן כנושא שסיימתם.').waitFor();
+  await page.getByRole('status').getByText('סימנתם שסיימתם את הנושא.').waitFor();
   await page.getByRole('status').getByRole('button', { name: 'לבטל' }).click();
   on = false;
   await marked();
@@ -970,7 +970,9 @@ async function main() {
   // follow it.
   const scope = plan.getByRole('combobox', { name: 'על מה המבחן?' });
   await scope.selectOption('part');
-  await plan.getByText('בחרו את הנושאים שבמבחן; עד אז התוכנית על כל הקורס.').waitFor();
+  await plan
+    .getByText('סמנו את הנושאים שייכללו במבחן. עד שתסמנו, התוכנית תהיה על כל הקורס.')
+    .waitFor();
   const scopeSet = plan.locator('.plan-tuning fieldset').nth(1);
   await scopeSet
     .getByRole('button', { name: /^כל הפרק: / })
@@ -1033,7 +1035,7 @@ async function main() {
   );
   await page.goto(`${url}#/course/discrete?tab=practice`);
   await page.getByRole('button', { name: 'להתחיל סימולציה' }).click();
-  await page.getByRole('radio', { name: /^\d+ הנושאים שבחרתם/ }).waitFor();
+  await page.getByRole('radio', { name: /^רק הנושאים של התוכנית \(\d+\)/ }).waitFor();
   assert.ok(
     await page.getByRole('radio', { name: 'כל הקורס' }).isChecked(),
     'the simulation is on the whole course unless asked',
@@ -1405,7 +1407,9 @@ async function main() {
   const pagerBox = () => page.locator('.paper-head-tools > :first-child').boundingBox();
   const pagerBefore = await pagerBox();
   // Covered, printing waits in its place, faded, and says why; a tap prints nothing.
-  const held = page.locator('.paper-head').getByRole('button', { name: 'ההדפסה אחרי הצגת השאלות' });
+  const held = page
+    .locator('.paper-head')
+    .getByRole('button', { name: 'כדי להדפיס, קודם מציגים את השאלות' });
   assert.equal(await held.getAttribute('aria-disabled'), 'true', 'printing waits');
   await page
     .locator('.paper-head')
@@ -1598,7 +1602,7 @@ async function main() {
   await ev.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
   await ev.goto(`${url}#/course/discrete?tab=practice`);
   const evPlan = ev.locator('.plan');
-  const starts = evPlan.getByRole('group', { name: 'מתחילים' });
+  const starts = evPlan.getByRole('group', { name: 'מתי מתחילים?' });
   const evDay = await ev.evaluate(() => {
     const d = new Date();
     d.setDate(d.getDate() + 12);

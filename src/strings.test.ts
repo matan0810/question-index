@@ -31,9 +31,8 @@ describe('planDayName', () => {
 });
 
 describe('planPassCost', () => {
-  it('says how many topics are left out, in words for none and one', () => {
+  it('says how many topics are left out, in words for one', () => {
     const cost = { mean: 0.88, worst: 0.77 };
-    expect(planPassCost(0, cost)).toBe('בנושאים שבמבחן אין על מה לדלג: כמו ציון 100.');
     expect(planPassCost(1, null)).toBe('מדלגים על הנושא שנשאל הכי מעט.');
     expect(planPassCost(3, cost)).toMatch(/^מדלגים על 3 הנושאים שנשאלים הכי מעט\. .*88%.*77%/);
   });

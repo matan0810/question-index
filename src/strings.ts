@@ -141,7 +141,7 @@ export const STRINGS = {
   planMoveDay: 'ליום אחר',
   planDrop: 'להוריד מהתוכנית',
   planSpreadMore: 'עוד יום לנושא',
-  planSpreadLess: 'יום אחד פחות לנושא',
+  planSpreadLess: 'יום פחות לנושא',
   planDropped: 'הורדו מהתוכנית',
   planRestore: 'להחזיר',
   planTodayEmpty: 'אין נושאים להיום. אפשר להוסיף, או לנוח.',
@@ -158,13 +158,12 @@ export const STRINGS = {
   planGoalFull: 'ציון 100',
   planGoalFullHint: 'כל הנושאים של המבחן.',
   planScope: 'על מה המבחן?',
-  planScopeHint:
-    'למבחן על חלק מהקורס, כמו בוחן אמצע: בוחרים את הנושאים שבמבחן, והתוכנית תכלול רק אותם.',
+  planScopeHint: 'לבוחן אמצע או למבחן על חלק מהחומר: בחרו את הנושאים, והתוכנית תתמקד רק בהם.',
   planScopeAll: 'כל הקורס',
   planScopePart: 'רק חלק מהנושאים',
-  planScopePick: 'בחרו את הנושאים שבמבחן; עד אז התוכנית על כל הקורס.',
+  planScopePick: 'סמנו את הנושאים שייכללו במבחן. עד שתסמנו, התוכנית תהיה על כל הקורס.',
   simScope: 'על מה?',
-  simScopeHint: 'כמו בתוכנית הלימוד: רק הנושאים שבחרתם בה.',
+  simScopeHint: 'הנושאים שבחרתם בתוכנית הלימוד.',
   planGoalPass: 'לעבור את המבחן',
   planKnown: 'מה כבר יש לי ביד',
   planKnownHint: 'נושאים שאתם כבר שולטים בהם לא ייכנסו לימים, אבל ייתכן שתקבלו מהם שאלת חזרה.',
@@ -176,7 +175,7 @@ export const STRINGS = {
   planChangeDate: 'שינוי תאריך המבחן',
   planReservedMenu: 'מבחנים שנשמרים לסימולציה',
   planDeleted: 'התוכנית נמחקה.',
-  planStartWhen: 'מתחילים',
+  planStartWhen: 'מתי מתחילים?',
   planStartToday: 'היום',
   planStartTomorrow: 'מחר',
   planReviewDays: 'ימי חזרה לפני המבחן',
@@ -185,8 +184,8 @@ export const STRINGS = {
   planChangedMoved: 'הנושא הועבר.',
   planChangedDropped: 'הנושא הוצא מהתוכנית.',
   planChangedRestored: 'הנושא חזר לתוכנית.',
-  planChangedFinished: 'הנושא סומן כנושא שסיימתם.',
-  planChangedUnfinished: 'הסימון הוסר.',
+  planChangedFinished: 'סימנתם שסיימתם את הנושא.',
+  planChangedUnfinished: 'הנושא חזר לרשימה הפתוחה.',
   planChangedAdded: 'הנושא נוסף להיום.',
   planChangedLonger: 'הנושא יקבל עוד יום.',
   planChangedShorter: 'הנושא יקבל יום אחד פחות.',
@@ -287,7 +286,7 @@ export const STRINGS = {
   simShape: 'צורת המבחן',
   simShapeReset: 'לצורה הרגילה',
   print: 'להדפסה',
-  printHeld: 'ההדפסה אחרי הצגת השאלות',
+  printHeld: 'כדי להדפיס, קודם מציגים את השאלות',
   simCount: 'מספר שאלות',
   simCountFewer: 'פחות שאלות',
   simCountMore: 'עוד שאלה',
@@ -597,14 +596,11 @@ export const planStartMeta = (n: number) => (n === 1 ? 'שאלה אחת' : `${n}
 export const weekdayShort = (day: number) => weekdayName(day).replace('יום ', '');
 export const planOffDay = (day: string) => `${weekdayName(weekday(day))} ${shortDate(day)}`;
 export const reservedKept = (names: readonly string[]) => `נשמרים: ${names.join(', ')}`;
-export const planScopeSome = (count: number) =>
-  count === 1 ? 'הנושא שבחרתם' : `${count} הנושאים שבחרתם`;
+export const planScopeSome = (count: number) => `רק הנושאים של התוכנית (${count})`;
 export const planOffCount = (study: number, review: number) =>
   `${study === 1 ? 'יום לימוד אחד' : `${study} ימי לימוד`}${review ? ` ו־${review === 1 ? 'יום חזרה אחד' : `${review} ימי חזרה`}` : ''} עד המבחן`;
 export const planPassCost = (left: number, cost: { mean: number; worst: number } | null) =>
-  left === 0
-    ? 'בנושאים שבמבחן אין על מה לדלג: כמו ציון 100.'
-    : `${left === 1 ? 'מדלגים על הנושא שנשאל הכי מעט.' : `מדלגים על ${left} הנושאים שנשאלים הכי מעט.`}${cost ? ` במבחנים קודמים מה שנשאר כיסה בממוצע ${Math.round(cost.mean * 100)}% מהמבחן, ובמבחן הכי פחות נוח ${Math.round(cost.worst * 100)}%.` : ''}`;
+  `${left === 1 ? 'מדלגים על הנושא שנשאל הכי מעט.' : `מדלגים על ${left} הנושאים שנשאלים הכי מעט.`}${cost ? ` במבחנים קודמים מה שנשאר כיסה בממוצע ${Math.round(cost.mean * 100)}% מהמבחן, ובמבחן הכי פחות נוח ${Math.round(cost.worst * 100)}%.` : ''}`;
 export const topicsChapterAll = (chapter: string) => `כל הפרק: ${chapter}`;
 export const topicsCount = (known: number, total: number) =>
   known ? `${known} מתוך ${total}` : `${total} נושאים`;

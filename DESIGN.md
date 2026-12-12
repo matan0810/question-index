@@ -224,7 +224,7 @@ its own, an exam opens over it, and the back button returns to the list.
   prints the paper alone, as a clean exam: the course's name, the title, date, lecturers and
   duration, the parts and every question with its points and formulas; no tags, marks,
   chapters, progress or controls, and a solved question keeps its number. On a covered reserved
-  exam the button stays in its place, faded, and says "ההדפסה אחרי הצגת השאלות" (the owner,
+  exam the button stays in its place, faded, and says "כדי להדפיס, קודם מציגים את השאלות" (the owner,
   2026-12-12: a button that does not apply looks it, rather than leaving a gap). A running simulation prints the same way from its own
   printer button, without its clock (`src/styles/print.css`: whatever page holds a `.print-sheet`
   prints it alone; without one, the page prints as the browser would). Always in the light
@@ -390,7 +390,7 @@ looks around.
   moves the plan, which moves on by days: a topic is given once, on a day the student opened
   the plan, and is not given again (the owner's choice, "both"). It feeds the review question.
 - **Late in the day** (the owner's choice, 2026-12-12): a new plan built from 18:00 starts
-  tomorrow, and the form shows "מתחילים: היום / מחר" with "מחר" pressed; "היום" gives today
+  tomorrow, and the form shows "מתי מתחילים? היום / מחר" with "מחר" pressed; "היום" gives today
   its topics. Starting tomorrow keeps today free, as a day freed in the calendar does
   (`startOn`), so the calendar shows it and it can be changed there later. Changing a plan
   that runs never asks.
@@ -398,7 +398,7 @@ looks around.
   plus an edit, plus undo). A new plan with days to spare (more open days than topics need,
   each topic counting `LADDER_MIN` questions) gives its first topics, the most worth studying
   with at least 4 questions, two days each, until the spare days run out. In the topic's ⋯,
-  "עוד יום לנושא" and "יום אחד פחות לנושא" set it from 1 to 4 days. Each day of such a topic
+  "עוד יום לנושא" and "יום פחות לנושא" set it from 1 to 4 days. Each day of such a topic
   goes on from the question the last one stopped at: its ladder is one list, and a day shows
   the next `ladderSize` of it (the questions added with "עוד שאלה בנושא" included). The row
   reads "יום N מתוך M", and the whole plan writes it after the topic's name. Every change can
@@ -492,7 +492,8 @@ looks around.
     default, and "לעבור את המבחן", which keeps the 70% most asked topics
     (`PASS_SHARE`) and leaves the rest out of the days. Under the choice, a line says what it
     would have left on past exams (`src/utils/passCost.ts`; not for an exam on part of the
-    course, being measured on whole exams; with nothing to leave out, it says so): each exam against a ranking from
+    course, being measured on whole exams). An exam of 3 topics or fewer has none to leave
+    out, so the goal is not asked: each exam against a ranking from
     the exams before it only, the mean and the worst share of the exam its kept topics answer.
     On the real data 70% leaves 87–92% on average and 44–77% on the worst exam; 50% would
     leave 21% on the worst exam of one course, so 70% it is.
@@ -625,8 +626,8 @@ and shows one of three screens by what is saved.
   it was set (a quiz has its own screen, below); for the composed one, its shape, which the student may change for this time only (−/+
   per chapter, up to what the chapter can give; "לצורה הרגילה" restores it; a part answers no
   more than it holds, and a question keeps its worth); when the plan's exam covers part of the course,
-  "על מה?" (a full exam only): "כל הקורס" by default (the shape is the whole exam's), or "N
-  הנושאים שבחרתם", which leaves the other topics out of the composing; and the time, the shape's by default.
+  "על מה?" (a full exam only): "כל הקורס" by default (the shape is the whole exam's), or "רק הנושאים של
+  התוכנית (N)", which leaves the other topics out of the composing; and the time, the shape's by default.
 - **A quiz** ("בוחן", the owner, 2026-12-11): an exam of its own, made to start in one tap.
   Its row on the Practice home has one topic chosen already (the plan's first topic today,
   else the topic most likely to be asked; `quizDefaultTopic`) and "להתחיל": four questions on

@@ -42,13 +42,16 @@ export default function PlanTuning(props: Props) {
     .map((g) => ({ ...g, topics: g.topics.filter((t) => covered.has(t)) }))
     .filter((g) => g.topics.length);
   const count = inScope.reduce((n, g) => n + g.topics.length, 0);
+  // To pass leaves out the topics asked least; an exam of a few topics has none to leave out,
+  // and then there is no goal to choose.
+  const skipped = count - Math.ceil(count * PASS_SHARE);
   const goals: [Goal, string, string][] = [
     ['full', STRINGS.planGoalFull, STRINGS.planGoalFullHint],
     [
       'pass',
       STRINGS.planGoalPass,
       planPassCost(
-        count - Math.ceil(count * PASS_SHARE),
+        skipped,
         // Measured on whole exams: of no use for an exam on part of the course.
         tuning.scope.length ? null : passCost,
       ),
@@ -79,25 +82,27 @@ export default function PlanTuning(props: Props) {
           change={(scope) => set({ scope })}
         />
       </fieldset>
-      <fieldset>
-        <legend>{STRINGS.planGoal}</legend>
-        <div className="plan-goals">
-          {goals.map(([goal, label, hint]) => (
-            <label key={goal} className="plan-goal">
-              <input
-                type="radio"
-                name="plan-goal"
-                checked={tuning.goal === goal}
-                onChange={() => set({ goal })}
-              />
-              <span>
-                <b>{label}</b>
-                <small>{hint}</small>
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      {skipped > 0 && (
+        <fieldset>
+          <legend>{STRINGS.planGoal}</legend>
+          <div className="plan-goals">
+            {goals.map(([goal, label, hint]) => (
+              <label key={goal} className="plan-goal">
+                <input
+                  type="radio"
+                  name="plan-goal"
+                  checked={tuning.goal === goal}
+                  onChange={() => set({ goal })}
+                />
+                <span>
+                  <b>{label}</b>
+                  <small>{hint}</small>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <fieldset>
         <legend>{STRINGS.planKnown}</legend>
         <p className="plan-tuning-note">{STRINGS.planKnownHint}</p>
