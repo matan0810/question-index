@@ -19,6 +19,8 @@ interface Inputs {
   /** Every topic's questions, and the plan's topics in order. */
   questions: ReadonlyMap<string, readonly Found[]>;
   topics: readonly string[];
+  /** The topics the exam covers. */
+  covered: ReadonlySet<string>;
   ladder: (topic: string) => readonly Rung[];
   reviewQuestion: (topic: string, key: string) => Found | null;
   /** The topics over several days as they stand today. */
@@ -31,7 +33,7 @@ interface Inputs {
  * review question) and the walk through all of it; it keeps the day in the saved plan.
  */
 export function usePlanToday(inputs: Inputs) {
-  const { saved, setSaved, plan, today, hardKeys, questions, topics } = inputs;
+  const { saved, setSaved, plan, today, hardKeys, questions, topics, covered } = inputs;
   const { ladder, reviewQuestion, spreads, shownBefore } = inputs;
 
   // The topic a question comes back under: its own when the plan has it, else the first.
@@ -71,9 +73,10 @@ export function usePlanToday(inputs: Inputs) {
       reviewedBefore(saved, today),
       questions,
       new Map(saved.finished.map((t) => [t, ladder(t)])),
+      covered,
     );
     return picked && { topic: picked.topic, key: picked.found.key };
-  }, [saved, plan, today, topics, questions, reviewQuestion, ladder]);
+  }, [saved, plan, today, topics, questions, covered, reviewQuestion, ladder]);
 
   // Today's topics and review question are kept for the rest of the day; on a new day they
   // count as given. Set while rendering, as React advises for state that follows other state.

@@ -17,6 +17,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
+- "על מה המבחן?" in the plan's settings: "רק חלק מהנושאים" lets you pick any topics, by chapter
+  or one by one, instead of "up to a topic". A plan already saved keeps its topics.
+- A plan for part of the course keeps no exam aside for a simulation, unless you chose the
+  kept exams yourself.
 - Practice takes the full width like the other tabs: on a wide screen the plan and "עוד דרכים
   לתרגל" stand side by side, and today's questions use the whole line.
 - The exams kept for a simulation are left out of the lists by default, and "מוסתרות" comes
@@ -48,6 +52,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Fixed
 
+- A topic marked known, then left out of the exam's part, no longer comes back as a review
+  question.
 - On a phone the study plan's card and the "נושא לבחירה" row no longer run past the screen's
   edge when a topic's name is long.
 - In the whole plan, a day's date no longer runs into a topic written in Latin letters.

@@ -10,7 +10,8 @@ import type { Found } from '../utils/questionSearch';
 import { topicPriority } from '../utils/priority';
 import {
   addQuestion,
-  topicsUpTo,
+  scopeOf,
+  topicsInScope,
   examDayValid,
   parsePlan,
   planFor,
@@ -43,6 +44,8 @@ export function useStudyPlan(
   reserved: ReadonlySet<string>,
   /** The questions marked hard, which come back spaced out. */
   hardKeys: readonly string[],
+  /** Called when a plan is built or changed for part of the course, as for a midterm. */
+  onPartScope: () => void,
 ) {
   const { EXAMS, CHAPTERS, TOPIC_HE, TRAPS, isExcluded } = course;
   const id = course.COURSE.number;
@@ -71,10 +74,12 @@ export function useStudyPlan(
   );
 
   const syllabus = useMemo(() => Object.keys(TOPIC_HE), [TOPIC_HE]);
+  // The topics the exam covers; none for all of them.
+  const scope = useMemo(() => (saved ? scopeOf(saved, syllabus) : []), [saved, syllabus]);
+  const covered = useMemo(() => new Set(topicsInScope(data.topics, scope)), [data, scope]);
   const plan = useMemo(
-    () =>
-      saved && buildPlan({ saved, today, topics: topicsUpTo(data.topics, syllabus, saved.upTo) }),
-    [saved, today, data, syllabus],
+    () => saved && buildPlan({ saved, today, topics: topicsInScope(data.topics, scope) }),
+    [saved, today, data, scope],
   );
 
   // Each topic's questions, as many as its share of the days, with those the student added. A
@@ -106,6 +111,7 @@ export function useStudyPlan(
     hardKeys,
     questions: data.questions,
     topics: data.topics,
+    covered,
     ladder,
     reviewQuestion,
     spreads,
@@ -135,6 +141,7 @@ export function useStudyPlan(
       const now = dayOf(new Date());
       if (!examDayValid(day, now)) return;
       forget();
+      if (tuning.scope.length) onPartScope();
       setSaved((previous) => {
         const tuned = tunePlan(planFor(day, previous, now), tuning, known);
         if (previous && daysBetween(now, previous.exam) >= 0) return tuned;
@@ -142,7 +149,7 @@ export function useStudyPlan(
         const built = buildPlan({
           saved: tuned,
           today: now,
-          topics: topicsUpTo(data.topics, syllabus, tuned.upTo),
+          topics: topicsInScope(data.topics, tuned.scope),
         });
         if (built.kind !== 'study') return tuned;
         const placed = new Set([...built.today, ...built.next.flatMap((d) => d.topics)]);
@@ -154,7 +161,7 @@ export function useStudyPlan(
         return { ...tuned, spread };
       });
     },
-    [setSaved, data, syllabus, count, forget],
+    [setSaved, data, count, forget, onPartScope],
   );
   // What aiming to pass would have cost on past exams, for the settings to say.
   const cost = useMemo(() => passCost(EXAMS, isExcluded), [EXAMS, isExcluded]);
@@ -206,7 +213,7 @@ export function useStudyPlan(
           off: saved.off,
           offDates: saved.offDates,
           goal: saved.goal,
-          upTo: saved.upTo,
+          scope: [...scope],
           reviewDays: saved.reviewDays,
         }
       : NO_TUNING,

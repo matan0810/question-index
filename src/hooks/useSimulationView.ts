@@ -1,12 +1,11 @@
 import { useCallback, useMemo } from 'react';
 import type { CourseData } from '../courses/types';
-import { examTitle, sessionName } from '../strings';
+import { examTitle, planScopeSome, sessionName } from '../strings';
 import type { SimulationProps } from '../tabs/Practice/Simulation';
 import { chapterShortName } from '../utils/chapters';
 import { examSemesterLabel } from '../utils/sessions';
 import { quizDefaultTopic, shortPool, type QuizFocus } from '../utils/shortExam';
 import { chapterSupply } from '../utils/simulation';
-import { topicsUpTo } from '../utils/planSaved';
 import type { SimulationState } from './useSimulation';
 import type { StudyPlanState } from './useStudyPlan';
 
@@ -29,14 +28,10 @@ export function useSimulationView(
       })),
     [EXAMS, reserved],
   );
-  const { upTo } = plan.tuning;
-  const { syllabus } = plan;
+  const chosen = plan.tuning.scope;
   const scope = useMemo(
-    () =>
-      upTo && syllabus.includes(upTo)
-        ? { name: TOPIC_HE[upTo] ?? upTo, covered: new Set(topicsUpTo(syllabus, syllabus, upTo)) }
-        : null,
-    [upTo, syllabus, TOPIC_HE],
+    () => (chosen.length ? { name: planScopeSome(chosen.length), covered: new Set(chosen) } : null),
+    [chosen],
   );
   // A quiz may be on any topic with a question to draw, by chapter, or on the hard ones.
   const quizSupply = useCallback(

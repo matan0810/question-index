@@ -21,7 +21,7 @@ const LADDERS = new Map([
   ['c', ['c1'].map(rung)],
 ]);
 const pick = (finished: string[], reviewed: string[] = []) => {
-  const r = pickReview(finished, reviewed, QUESTIONS, LADDERS);
+  const r = pickReview(finished, reviewed, QUESTIONS, LADDERS, new Set(QUESTIONS.keys()));
   return r && `${r.topic}:${r.found.key}`;
 };
 
@@ -43,6 +43,13 @@ describe('pickReview', () => {
     expect(pick([])).toBeNull();
     expect(pick(['gone'])).toBeNull();
   });
+
+  it('never gives a topic the exam no longer covers, though it was marked finished', () => {
+    // A topic known while the whole course was the exam, then left out of a midterm.
+    const r = pickReview(['a', 'b'], [], QUESTIONS, LADDERS, new Set(['b', 'c']));
+    expect(r && `${r.topic}:${r.found.key}`).toBe('b:b2');
+    expect(pickReview(['a'], [], QUESTIONS, LADDERS, new Set(['b']))).toBeNull();
+  });
 });
 
 describe('pickReview, on every course', () => {
@@ -54,7 +61,7 @@ describe('pickReview, on every course', () => {
       const { topics, ladders, questions } = planLadders(ranked, EXAMS, TRAPS, reserved);
       let given = 0;
       for (const topic of topics) {
-        const r = pickReview([topic], [], questions, ladders);
+        const r = pickReview([topic], [], questions, ladders, new Set(topics));
         if (!r) continue;
         given++;
         expect(r.topic).toBe(topic);

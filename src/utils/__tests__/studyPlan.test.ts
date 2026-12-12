@@ -14,6 +14,8 @@ import {
   parseTuning,
   planFor,
   topicsUpTo,
+  topicsInScope,
+  scopeOf,
   REVIEW_DAYS,
   reviewedBefore,
   toggleFinished,
@@ -43,6 +45,7 @@ const NOTHING_DONE = {
   off: [],
   offDates: [],
   goal: 'full' as const,
+  scope: [],
   upTo: '',
   reviewDays: REVIEW_DAYS,
   spread: {},
@@ -128,6 +131,7 @@ describe('parsePlan', () => {
       off: [6, 0],
       offDates: ['2026-12-10'],
       goal: 'pass',
+      scope: [],
       upTo: '',
       reviewDays: REVIEW_DAYS,
       spread: {},
@@ -211,6 +215,7 @@ describe('givenBefore, reviewedBefore and planFor', () => {
       off: [6],
       offDates: [],
       goal: 'pass',
+      scope: [],
       upTo: '',
       reviewDays: REVIEW_DAYS,
       spread: {},
@@ -609,9 +614,9 @@ describe('an exam up to a topic', () => {
   });
 
   it('is read back from the device and checked, and kept when the exam day changes', () => {
-    expect(parseTuning({ upTo: 'b' }).upTo).toBe('b');
-    expect(parseTuning({ upTo: 7 }).upTo).toBe('');
-    expect(parseTuning({ upTo: 'x'.repeat(101) }).upTo).toBe('');
+    expect(parsePlan({ exam: '2026-12-20', upTo: 'b' })?.upTo).toBe('b');
+    expect(parsePlan({ exam: '2026-12-20', upTo: 7 })?.upTo).toBe('');
+    expect(parsePlan({ exam: '2026-12-20', upTo: 'x'.repeat(101) })?.upTo).toBe('');
     expect(parseTuning({ reviewDays: 0 }).reviewDays).toBe(0);
     expect(parseTuning({ reviewDays: 4 }).reviewDays).toBe(4);
     expect(parseTuning({ reviewDays: 9 }).reviewDays).toBe(REVIEW_DAYS);
@@ -619,5 +624,30 @@ describe('an exam up to a topic', () => {
     expect(parseTuning({}).reviewDays).toBe(REVIEW_DAYS);
     const saved = { ...planFor('2026-12-20', null, '2026-12-10'), upTo: 'b' };
     expect(planFor('2026-12-22', saved, '2026-12-10').upTo).toBe('b');
+  });
+
+  it('shows as the topics up to it, until the student picks the topics', () => {
+    expect(scopeOf({ scope: [], upTo: 'b' }, syllabus)).toEqual(['a', 'b']);
+    expect(scopeOf({ scope: [], upTo: 'gone' }, syllabus)).toEqual([]);
+    expect(scopeOf({ scope: ['d', 'a'], upTo: 'b' }, syllabus)).toEqual(['d', 'a']);
+  });
+});
+
+describe('an exam on the topics picked', () => {
+  const ranked = ['d', 'b', 'a', 'c', 'x'];
+
+  it('keeps the topics picked, in their own order, and all with none picked', () => {
+    expect(topicsInScope(ranked, ['c', 'd'])).toEqual(['d', 'c']);
+    expect(topicsInScope(ranked, [])).toEqual(ranked);
+  });
+
+  it('is read back from the device and checked, kept with a new day, cleared of the old limit', () => {
+    expect(parseTuning({ scope: ['a', 'a', 7, 'b'] }).scope).toEqual(['a', 'b']);
+    expect(parseTuning({ scope: 'a' }).scope).toEqual([]);
+    const saved = { ...planFor('2026-12-20', null, '2026-12-10'), scope: ['a'] };
+    expect(planFor('2026-12-22', saved, '2026-12-10').scope).toEqual(['a']);
+    const old = { ...saved, scope: [], upTo: 'b' };
+    const tuned = tunePlan(old, { ...NO_TUNING, scope: ['c'] }, []);
+    expect([tuned.scope, tuned.upTo]).toEqual([['c'], '']);
   });
 });

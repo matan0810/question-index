@@ -1,31 +1,43 @@
+import { useState } from 'react';
 import NativeSelect from '../../../components/ui/NativeSelect';
-import { STRINGS, planScopeUpTo } from '../../../strings';
+import { STRINGS } from '../../../strings';
+import type { ChapterGroup } from '../../../utils/planTuning';
+import TopicChips from '../TopicChips';
 
 interface Props {
-  /** The plan's topics in syllabus order: "up to" counts in that order, across chapters. */
-  topics: readonly string[];
+  /** The plan's topics by chapter, in syllabus order. */
+  groups: readonly ChapterGroup[];
   name: (topic: string) => string;
-  /** The last topic the exam covers, or '' for the whole course. */
-  upTo: string;
-  change: (upTo: string) => void;
+  /** The topics the exam covers, or none for the whole course. */
+  scope: readonly string[];
+  change: (scope: string[]) => void;
 }
 
-// What the exam covers: the whole course, or the syllabus up to a topic, as for a midterm.
-// The phone's own list, in syllabus order; not by chapter, since a course's chapters may be
-// the exam's parts rather than stages of the syllabus.
-export default function PlanScope({ topics, name, upTo, change }: Props) {
+// What the exam covers: the whole course, or the topics the student picks, as for a midterm or
+// a lecturer who taught in another order. Picking starts from none; a chapter goes in whole
+// from its row.
+export default function PlanScope({ groups, name, scope, change }: Props) {
+  const [part, setPart] = useState(scope.length > 0);
   return (
-    <NativeSelect
-      aria-label={STRINGS.planScope}
-      value={upTo}
-      onChange={(e) => change(e.target.value)}
-    >
-      <option value="">{STRINGS.planScopeAll}</option>
-      {topics.map((t) => (
-        <option key={t} value={t}>
-          {planScopeUpTo(name(t))}
-        </option>
-      ))}
-    </NativeSelect>
+    <>
+      <NativeSelect
+        aria-label={STRINGS.planScope}
+        value={part ? 'part' : ''}
+        onChange={(e) => {
+          const on = e.target.value === 'part';
+          setPart(on);
+          if (!on) change([]);
+        }}
+      >
+        <option value="">{STRINGS.planScopeAll}</option>
+        <option value="part">{STRINGS.planScopePart}</option>
+      </NativeSelect>
+      {part && (
+        <>
+          {!scope.length && <p className="plan-tuning-note">{STRINGS.planScopePick}</p>}
+          <TopicChips groups={groups} name={name} known={scope} change={change} />
+        </>
+      )}
+    </>
   );
 }

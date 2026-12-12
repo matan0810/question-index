@@ -28,6 +28,8 @@ export interface ReservedState {
   hidden: ReadonlySet<string> | null;
   /** The student chose to see them openly, only tagged. */
   open: boolean;
+  /** The student changed them: a default, kept by nothing saved, follows new exams. */
+  chosen: boolean;
   setCount: (count: number) => void;
   setCodes: (codes: readonly string[]) => void;
   /** What the settings show and change. */
@@ -88,5 +90,15 @@ export function useReserved(courseId: string, exams: readonly Exam[]): ReservedS
     [named, codes, count, view, setCount, setCodes, setView],
   );
 
-  return { codes, count, set, hidden, open: view === 'open', setCount, setCodes, settings };
+  return {
+    codes,
+    count,
+    set,
+    hidden,
+    open: view === 'open',
+    chosen: setting !== null,
+    setCount,
+    setCodes,
+    settings,
+  };
 }

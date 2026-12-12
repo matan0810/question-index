@@ -4,7 +4,7 @@ import { daysBetween, type Day } from '../../../utils/days';
 import {
   MAX_REVIEW_DAYS,
   PASS_SHARE,
-  topicsUpTo,
+  topicsInScope,
   type Goal,
   type Tuning,
 } from '../../../utils/planSaved';
@@ -37,13 +37,11 @@ export default function PlanTuning(props: Props) {
   const { tuning, known, change, today, exam, groups, name, passCost } = props;
   const set = (next: Partial<Tuning>) => change({ tuning: { ...tuning, ...next }, known });
   // The goal and the topics known speak of the topics the exam covers.
-  const covered = new Set(topicsUpTo(props.syllabus, props.syllabus, tuning.upTo));
+  const covered = new Set(topicsInScope(props.syllabus, tuning.scope));
   const inScope = groups
     .map((g) => ({ ...g, topics: g.topics.filter((t) => covered.has(t)) }))
     .filter((g) => g.topics.length);
   const count = inScope.reduce((n, g) => n + g.topics.length, 0);
-  const planned = new Set(groups.flatMap((g) => g.topics));
-  const ordered = props.syllabus.filter((t) => planned.has(t));
   const goals: [Goal, string, string][] = [
     ['full', STRINGS.planGoalFull, STRINGS.planGoalFullHint],
     ['pass', STRINGS.planGoalPass, planPassCost(count - Math.ceil(count * PASS_SHARE), passCost)],
@@ -67,10 +65,10 @@ export default function PlanTuning(props: Props) {
         <legend>{STRINGS.planScope}</legend>
         <p className="plan-tuning-note">{STRINGS.planScopeHint}</p>
         <PlanScope
-          topics={ordered}
+          groups={groups}
           name={name}
-          upTo={tuning.upTo}
-          change={(upTo) => set({ upTo })}
+          scope={tuning.scope}
+          change={(scope) => set({ scope })}
         />
       </fieldset>
       <fieldset>

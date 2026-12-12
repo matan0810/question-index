@@ -475,11 +475,18 @@ looks around.
     study only; a topic moved to a free day stays there. When today is free, the card says so
     and offers "עוד נושא להיום", and the day brings no review question and no hard returns. If
     every day is free, every day counts as a day of study.
-  - **What the exam covers** ("על מה המבחן?"), for a midterm: "כל הקורס" by default, or
-    "עד <topic>", a list of the topics in syllabus order (not by chapter: a course's chapters may
-    be the exam's parts). The plan then holds only
-    the topics up to it in the syllabus (`topicsUpTo`); the goal's count and the topics known
-    list only those. Saved as `upTo`; a topic the syllabus no longer has means the whole course.
+  - **What the exam covers** ("על מה המבחן?"; the owner, 2026-12-12: any topics, not "up
+    to a topic"), for a midterm or a lecturer who taught in another order: "כל הקורס" by
+    default, or "רק חלק מהנושאים", which opens the topics as chips by chapter, as the topics
+    known are, each chapter with "כל הפרק"; none is picked at first, and until one is the plan
+    is on the whole course. The plan then holds only the topics picked (`topicsInScope`); the
+    goal's count and the topics known list only those, and a topic known, or marked finished,
+    that the exam no longer covers never comes back for review. Saved as `scope`. A plan saved
+    with the old "up to a topic" (`upTo`) reads as the topics up to it (`scopeOf`) until its
+    settings are saved again. Building or changing a plan for part of the course keeps no exam
+    for a simulation, unless the student chose the reserved exams (see Reserved exams): a
+    practice exam of the whole course is not the midterm, and its questions are worth more in
+    the plan.
   - **The goal** ("מה המטרה?"), two choices each with a line on what it means: "ציון 100", the
     default, and "לעבור את המבחן", which keeps the 70% most asked topics
     (`PASS_SHARE`) and leaves the rest out of the days. Under the choice, a line says what it
@@ -560,7 +567,7 @@ newest years show, with any year holding a kept exam, then "שנים קודמו�
 "בלשוניות מבחנים ושאלות": "מוסתרים", "מכוסים" or "גלויים", the default first. The default is the 2 newest
 by the exam's date (`dd.mm.yy`; with none, by year, then by place in the list). Until the
 student changes it nothing is saved, so a new exam added to the site becomes reserved by
-itself; a hand-picked list stays as picked, minus exams the course no longer has.
+itself, except that a study plan for part of the course saves "בלי" (see Study plan); a hand-picked list stays as picked, minus exams the course no longer has.
 
 - The study plan never uses them (see Study plan). Its link to a topic's questions leaves
   them out (`reserved=hidden`, the Questions filter below).
@@ -613,9 +620,9 @@ and shows one of three screens by what is saved.
 - **Before:** the exam to sit, "מבחן מלא" (composed) by default, or one of the reserved exams as
   it was set (a quiz has its own screen, below); for the composed one, its shape, which the student may change for this time only (−/+
   per chapter, up to what the chapter can give; "לצורה הרגילה" restores it; a part answers no
-  more than it holds, and a question keeps its worth); when the plan's exam runs up to a topic,
-  "על מה?" (a full exam only): "כל הקורס" by default (the shape is the whole exam's), or "עד <topic>", which leaves
-  the topics past it out of the composing; and the time, the shape's by default.
+  more than it holds, and a question keeps its worth); when the plan's exam covers part of the course,
+  "על מה?" (a full exam only): "כל הקורס" by default (the shape is the whole exam's), or "N
+  הנושאים שבחרתם", which leaves the other topics out of the composing; and the time, the shape's by default.
 - **A quiz** ("בוחן", the owner, 2026-12-11): an exam of its own, made to start in one tap.
   Its row on the Practice home has one topic chosen already (the plan's first topic today,
   else the topic most likely to be asked; `quizDefaultTopic`) and "להתחיל": four questions on

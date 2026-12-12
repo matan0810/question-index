@@ -1,13 +1,13 @@
-import { STRINGS, planScopeUpTo } from '../../../strings';
+import { STRINGS } from '../../../strings';
 
 interface Props {
-  /** The topic the study plan's exam runs up to, by name. */
+  /** The study plan's part of the course, in words. */
   scope: string;
   scoped: boolean;
   setScoped: (scoped: boolean) => void;
 }
 
-// "על מה?" for a full exam when the plan's exam runs up to a topic: the whole course by
+// "על מה?" for a full exam when the plan's exam covers part of the course: the whole course by
 // default, as the exam's shape is, or the plan's part of it.
 export default function SimScope({ scope, scoped, setScoped }: Props) {
   return (
@@ -22,7 +22,7 @@ export default function SimScope({ scope, scoped, setScoped }: Props) {
             onChange={() => setScoped(on)}
           />
           <span>
-            <b>{on ? planScopeUpTo(scope) : STRINGS.planScopeAll}</b>
+            <b>{on ? scope : STRINGS.planScopeAll}</b>
             {on && <small>{STRINGS.simScopeHint}</small>}
           </span>
         </label>

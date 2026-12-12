@@ -56,7 +56,12 @@ export interface SavedPlan {
   /** Days that break the weekly rule: free on a study weekday, or study on a free one. */
   offDates: Day[];
   goal: Goal;
-  /** The last topic of the syllabus the exam covers, as for a midterm; '' for all of it. */
+  /** The topics the exam covers, as for a midterm, in the order chosen; none for all. */
+  scope: string[];
+  /**
+   * Before `scope`, the last topic of the syllabus the exam covered; '' for all of it. Read
+   * only, to keep a plan saved then (`scopeOf`); a change to the settings clears it.
+   */
   upTo: string;
   /** How many of the last days before the exam go to review. */
   reviewDays: number;
@@ -111,13 +116,12 @@ const weekdayList = (value: unknown): number[] =>
 export function parseTuning(value: object): Tuning {
   const dates: unknown = Reflect.get(value, 'offDates');
   const goal: unknown = Reflect.get(value, 'goal');
-  const upTo: unknown = Reflect.get(value, 'upTo');
   const reviewDays: unknown = Reflect.get(value, 'reviewDays');
   return {
     off: weekdayList(Reflect.get(value, 'off')),
     offDates: Array.isArray(dates) ? [...new Set(dates.filter(isDay))].slice(0, MAX_LIST) : [],
     goal: goal === 'pass' ? 'pass' : 'full',
-    upTo: isName(upTo) ? upTo : '',
+    scope: topicList(Reflect.get(value, 'scope'), MAX_LIST),
     reviewDays:
       Number.isInteger(reviewDays) &&
       typeof reviewDays === 'number' &&
@@ -139,12 +143,12 @@ export const isReviewOff = (tuning: Pick<Tuning, 'offDates'>, day: Day): boolean
   tuning.offDates.includes(day);
 
 /** What the student may set beyond the date, all optional. */
-export type Tuning = Pick<SavedPlan, 'off' | 'offDates' | 'goal' | 'upTo' | 'reviewDays'>;
+export type Tuning = Pick<SavedPlan, 'off' | 'offDates' | 'goal' | 'scope' | 'reviewDays'>;
 export const NO_TUNING: Tuning = {
   off: [],
   offDates: [],
   goal: 'full',
-  upTo: '',
+  scope: [],
   reviewDays: REVIEW_DAYS,
 };
 
@@ -163,6 +167,30 @@ export function topicsUpTo(
   return topics.filter((t) => covered.has(t));
 }
 
+/**
+ * The topics the exam covers, as the settings show them: those chosen, or for a plan saved
+ * before they could be chosen, the syllabus up to its last topic; none means all.
+ */
+export function scopeOf(
+  saved: Pick<SavedPlan, 'scope' | 'upTo'>,
+  syllabus: readonly string[],
+): readonly string[] {
+  if (saved.scope.length) return saved.scope;
+  return saved.upTo && syllabus.includes(saved.upTo)
+    ? topicsUpTo(syllabus, syllabus, saved.upTo)
+    : [];
+}
+
+/** Of `topics`, in their own order, those the exam covers (`scopeOf`); all when it is all. */
+export function topicsInScope(
+  topics: readonly string[],
+  scope: readonly string[],
+): readonly string[] {
+  if (!scope.length) return topics;
+  const covered = new Set(scope);
+  return topics.filter((t) => covered.has(t));
+}
+
 /** Reads a saved plan back; anything else means no plan. A plan saved before `given` has none. */
 export function parsePlan(value: unknown): SavedPlan | undefined {
   if (typeof value !== 'object' || value === null) return undefined;
@@ -170,6 +198,7 @@ export function parsePlan(value: unknown): SavedPlan | undefined {
   const day: unknown = Reflect.get(value, 'day');
   const review: unknown = Reflect.get(value, 'review');
   const at: unknown = Reflect.get(value, 'at');
+  const upTo: unknown = Reflect.get(value, 'upTo');
   if (!isDay(exam)) return undefined;
   return {
     exam,
@@ -187,6 +216,7 @@ export function parsePlan(value: unknown): SavedPlan | undefined {
     pinned: pinnedDays(Reflect.get(value, 'pinned')),
     spread: parseSpreads(Reflect.get(value, 'spread'), isName),
     size: sizeOf(Reflect.get(value, 'size')),
+    upTo: isName(upTo) ? upTo : '',
     ...parseTuning(value),
   };
 }
@@ -221,6 +251,7 @@ export function planFor(exam: Day, previous: SavedPlan | null, today: Day): Save
       pinned: {},
       spread: {},
       size: LADDER_SIZE,
+      upTo: '',
       ...NO_TUNING,
     };
   return {
@@ -237,6 +268,7 @@ export function planFor(exam: Day, previous: SavedPlan | null, today: Day): Save
     off: previous.off,
     offDates: previous.offDates,
     goal: previous.goal,
+    scope: previous.scope,
     upTo: previous.upTo,
     reviewDays: previous.reviewDays,
   };
@@ -301,6 +333,7 @@ export function tunePlan(saved: SavedPlan, tuning: Tuning, known: readonly strin
   return {
     ...saved,
     ...parseTuning(tuning),
+    upTo: '',
     dropped: out,
     today: saved.today.filter((t) => !out.includes(t)),
     finished: [...saved.finished, ...fresh].slice(0, MAX_LIST),

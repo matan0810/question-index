@@ -72,7 +72,13 @@ export function useCourseState(course: CourseData) {
   const marked = doneCount + labels.labelCount > 0;
   const isHard = useCallback((key: string) => hasLabel(key, 'hard'), [hasLabel]);
   const guide = useStudyGuide(course, exams, isDone, isHard);
-  const plan = useStudyPlan(course, reserved.set, hardKeys);
+  // A plan for part of the course, as for a midterm, keeps no exam aside by default: a practice
+  // exam of the whole course would not be its exam.
+  const { chosen, setCount } = reserved;
+  const keepNone = useCallback(() => {
+    if (!chosen) setCount(0);
+  }, [chosen, setCount]);
+  const plan = useStudyPlan(course, reserved.set, hardKeys, keepNone);
   const marks = useMemo(() => ({ markDone, markHard }), [markDone, markHard]);
   const sim = useSimulation(course, reserved.set, isDone, marks, hardKeys);
   const simulation = useSimulationView(

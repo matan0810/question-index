@@ -921,10 +921,18 @@ async function main() {
   await plan.getByText(/^\d+ ימי לימוד ו־2 ימי חזרה עד המבחן$/).waitFor();
   await plan.getByRole('radio', { name: /^לעבור את המבחן/ }).check();
   await plan.getByText(/במבחנים קודמים מה שנשאר כיסה בממוצע \d+%/).waitFor();
-  // A midterm: the plan up to a topic, and the simulation may follow it.
+  // A midterm: the plan on the topics picked, here a chapter whole, and the simulation may
+  // follow it.
   const scope = plan.getByRole('combobox', { name: 'על מה המבחן?' });
-  const upTo = await scope.locator('option').nth(6).getAttribute('value');
-  await scope.selectOption(upTo ?? '');
+  await scope.selectOption('part');
+  await plan.getByText('בחרו את הנושאים שבמבחן; עד אז התוכנית על כל הקורס.').waitFor();
+  const scopeSet = plan.locator('.plan-tuning fieldset').nth(1);
+  await scopeSet
+    .getByRole('button', { name: /^כל הפרק: / })
+    .first()
+    .click();
+  const inScope = await scopeSet.locator('.plan-chips .plan-chip[aria-pressed=true]').count();
+  assert.ok(inScope > 0, 'a chapter is picked whole');
   const knownSet = plan.locator('.plan-tuning fieldset').last();
   // A whole chapter is taken from its row, folded or not, and given back the same way.
   const whole = knownSet.getByRole('button', { name: /^כל הפרק: / }).first();
@@ -948,9 +956,14 @@ async function main() {
   // The plan's menu opens its settings unfolded.
   await plan.getByRole('button', { name: 'ניהול התוכנית' }).click();
   await plan.getByRole('menuitem', { name: 'להתאים את התוכנית' }).click();
-  const again = plan.getByRole('button', { name: knownName, exact: true });
+  const again = knownSet.getByRole('button', { name: knownName, exact: true });
   assert.equal(await again.getAttribute('aria-pressed'), 'true', 'the known topic stays ticked');
-  assert.equal(await scope.inputValue(), upTo, 'the exam stays up to its topic');
+  assert.equal(await scope.inputValue(), 'part', 'the exam stays on the topics picked');
+  assert.equal(
+    await scopeSet.locator('.plan-chips .plan-chip[aria-pressed=true]').count(),
+    inScope,
+    'and on the same ones',
+  );
   await again.click();
   await dayCell(todayName).click();
   assert.ok(!(await pressed(todayCell)) && !(await pressed(weekLater)), 'the weekday is back');
@@ -970,7 +983,7 @@ async function main() {
   );
   await page.goto(`${url}#/course/discrete?tab=practice`);
   await page.getByRole('button', { name: 'להתחיל סימולציה' }).click();
-  await page.getByRole('radio', { name: /^עד / }).waitFor();
+  await page.getByRole('radio', { name: /^\d+ הנושאים שבחרתם/ }).waitFor();
   assert.ok(
     await page.getByRole('radio', { name: 'כל הקורס' }).isChecked(),
     'the simulation is on the whole course unless asked',
@@ -979,8 +992,17 @@ async function main() {
   await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
+  // A plan for part of the course kept no exam aside, the student having chosen none; the
+  // default comes back for the tests that follow.
+  const keptAside = await page.evaluate(() => {
+    const value = localStorage.getItem('pastpaper:reserved_80181');
+    localStorage.removeItem('pastpaper:reserved_80181');
+    return JSON.parse(value ?? 'null')?.count;
+  });
+  assert.equal(keptAside, 0, 'a midterm keeps no exam aside');
+  await page.reload();
   step(
-    'plan: its settings keep days free, cover up to a topic, aim to pass and leave out known topics, and change',
+    'plan: its settings keep days free, cover the topics picked, aim to pass and leave out known topics, and change',
   );
 
   // The simulation: composed to the course's shape, which the student may change; the clock
