@@ -353,9 +353,9 @@ looks around.
 
 - **Topics:** every syllabus topic, the most worth studying first (`src/utils/priority.ts`):
   the exams it appears in, each weighing half as much for every 3 years it is older than the
-  newest exam (by the exam's date, else the month its semester and session usually sit in:
-  February and March for a winter course, July and August for any other, October for a third
-  session), ties broken by points.
+  newest exam (by the exam's date; an exam without one gets no month of its own, only a place:
+  with the latest dated exam of its year from an earlier or the same session, else at the start
+  of its year), ties broken by points.
   Counting every exam alike was the rule before; the backtest (`npm run backtest`,
   `src/utils/backtest.ts`) chose the recent weighting. For each past exam with at least 8
   before it, the topics are ranked from those before it alone, and the measure is how much of

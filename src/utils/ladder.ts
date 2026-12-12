@@ -1,5 +1,5 @@
 import type { Exam, FullQuestion, Trap } from '../courses/types';
-import { examTime } from './examTime';
+import { examTimes } from './examTime';
 import { questionKey } from './keys';
 import type { Found } from './questionSearch';
 
@@ -86,8 +86,9 @@ export function topicQuestions(
   practiceKeys: ReadonlyMap<string, readonly string[]>,
 ): Map<string, Candidate[]> {
   const index = new Map<string, Omit<Candidate, 'own'>>();
+  const times = examTimes(exams);
   exams.forEach((exam, place) => {
-    const at = examTime(exam);
+    const at = times.get(exam) ?? exam.year;
     for (const question of exam.questions) {
       if (question.missing) continue;
       const q: FullQuestion = question;

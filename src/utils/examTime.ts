@@ -1,30 +1,45 @@
-import type { Exam, Moed, Semester } from '../courses/types';
+import type { Exam } from '../courses/types';
+import { MOED_ORDER } from './sessions';
 
 const DATE = /^(\d{1,2})\.(\d{1,2})\.(\d{2})$/;
+const sessionRank = (exam: Exam) => MOED_ORDER[exam.moed] ?? Object.keys(MOED_ORDER).length;
 
-// The month a session is usually held in, as the dated exams of the courses show: a winter
-// course sits in February and March, any other in July and August; a third session in October.
-const WINTER: Record<Moed, number> = { א: 2, ב: 3, ג: 10, מיוחד: 3 };
-const SPRING: Record<Moed, number> = { א: 7, ב: 8, ג: 10, מיוחד: 8 };
-const usualMonth = (semester: Semester | undefined, moed: Moed): number =>
-  (semester === 'winter' ? WINTER : SPRING)[moed];
-
-/**
- * When an exam sat, in years (20.08.25 is about 2025.6): its date (dd.mm.yy), else the first
- * of the month its semester and session are usually held in (a spring course when the
- * semester is not given). Exams are ordered and weighed by it, never by the device's clock.
- */
-export function examTime(exam: Exam): number {
+/** When a dated exam sat, in years (20.08.25 is about 2025.6), or undefined without a date. */
+function datedTime(exam: Exam): number | undefined {
   const m = DATE.exec(exam.date ?? '');
-  if (!m) return exam.year + (usualMonth(exam.semester, exam.moed) - 1) / 12;
   // A day is less than a twelfth of a month's step, so later dates always sort later.
-  return 2000 + Number(m[3]) + (Number(m[2]) - 1) / 12 + (Number(m[1]) - 1) / 372;
+  return m ? 2000 + Number(m[3]) + (Number(m[2]) - 1) / 12 + (Number(m[1]) - 1) / 372 : undefined;
 }
 
-/** The exams from the newest: by date, else by year, then the later in the course's list. */
+/**
+ * When each exam sat, in years, for ordering and weighing exams, never by the device's
+ * clock. A dated exam by its date. An exam without one is given no month of its own: it
+ * stands with the latest dated exam of its year whose session is not later than its own
+ * (a second session after the first), else at the start of its year.
+ */
+export function examTimes(exams: readonly Exam[]): Map<Exam, number> {
+  const times = new Map<Exam, number>();
+  for (const exam of exams) {
+    const own = datedTime(exam);
+    if (own !== undefined) {
+      times.set(exam, own);
+      continue;
+    }
+    const before = exams.flatMap((other) => {
+      const at = other.year === exam.year && sessionRank(other) <= sessionRank(exam);
+      const t = at ? datedTime(other) : undefined;
+      return t === undefined ? [] : [t];
+    });
+    times.set(exam, Math.max(exam.year, ...before));
+  }
+  return times;
+}
+
+/** The exams from the newest: by time, then the later session, then the later in the list. */
 export function examsNewestFirst(exams: readonly Exam[]): Exam[] {
+  const times = examTimes(exams);
   return exams
-    .map((exam, i) => ({ exam, i, at: examTime(exam) }))
-    .sort((a, b) => b.at - a.at || b.i - a.i)
+    .map((exam, i) => ({ exam, i, at: times.get(exam) ?? exam.year }))
+    .sort((a, b) => b.at - a.at || sessionRank(b.exam) - sessionRank(a.exam) || b.i - a.i)
     .map((e) => e.exam);
 }

@@ -44,8 +44,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - On a phone, Back closes the questions' filter sheet and keeps what was chosen in it,
   instead of leaving the site.
 - Exam dates: Calculus 2 and Linear Algebra 2 no longer show a bare year or "00.00.06" as a
-  date. An exam without a date counts from when its semester and session usually sit, not
-  from the start of its year, so a second session is no longer older than the first.
+  date. An undated second session no longer counts as older than the dated first
+  session of its year.
 - For screen readers and voice control, a course page has its main region, the exam list its
   heading, and buttons are named by the text they show.
 - Searching the exams works the same way, and finds an exam by the Hebrew names of its topics,

@@ -1,5 +1,5 @@
 import type { Exam } from '../courses/types';
-import { examTime } from './examTime';
+import { examTimes } from './examTime';
 import { pointsByTopic } from './insights';
 import { questionTopics } from './questions';
 
@@ -16,9 +16,9 @@ export interface TopicPriority {
   share: number;
 }
 
-/** How much an exam counts, from 1 for the newest down. */
-export const examWeight = (exam: Exam, newest: number): number =>
-  0.5 ** ((newest - examTime(exam)) / RECENCY_HALF_LIFE_YEARS);
+/** How much an exam sat at `at` counts (`examTimes`), from 1 for the newest down. */
+export const examWeight = (at: number, newest: number): number =>
+  0.5 ** ((newest - at) / RECENCY_HALF_LIFE_YEARS);
 
 /** The syllabus topics the exams ask, the most worth studying first; ties go to more points. */
 export function topicPriority(
@@ -26,11 +26,12 @@ export function topicPriority(
   isExcluded: (topic: string) => boolean,
 ): TopicPriority[] {
   if (!exams.length) return [];
-  const newest = Math.max(...exams.map(examTime));
+  const times = examTimes(exams);
+  const newest = Math.max(...times.values());
   const weights = new Map<string, number>();
   let total = 0;
   for (const exam of exams) {
-    const weight = examWeight(exam, newest);
+    const weight = examWeight(times.get(exam) ?? exam.year, newest);
     total += weight;
     const asked = new Set(exam.questions.flatMap(questionTopics).filter((t) => !isExcluded(t)));
     for (const topic of asked) weights.set(topic, (weights.get(topic) ?? 0) + weight);

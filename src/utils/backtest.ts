@@ -1,5 +1,5 @@
 import type { Exam, Question } from '../courses/types';
-import { examTime } from './examTime';
+import { examTimes } from './examTime';
 import { questionTopics } from './questions';
 
 /**
@@ -94,7 +94,10 @@ export function backtest(
   isExcluded: IsExcluded,
   rank: Ranker,
 ): BacktestResult {
-  const sorted = exams.map((exam) => ({ exam, at: examTime(exam) })).sort((a, b) => a.at - b.at);
+  const times = examTimes(exams);
+  const sorted = exams
+    .map((exam) => ({ exam, at: times.get(exam) ?? exam.year }))
+    .sort((a, b) => a.at - b.at);
   const perExam: BacktestResult['perExam'] = [];
   const sums: number[] = STUDIED.map(() => 0);
   for (const { exam, at } of sorted) {

@@ -1,31 +1,32 @@
 import { describe, expect, it } from 'vitest';
 import { COURSE_LIST } from '../../courses';
 import { exam, question } from '../../test/fixtures';
-import { examTime, examsNewestFirst } from '../examTime';
+import type { Exam } from '../../courses/types';
+import { examTimes, examsNewestFirst } from '../examTime';
 import { RECENCY_HALF_LIFE_YEARS, examWeight, topicPriority } from '../priority';
 
 const none = () => false;
 const asks = (topic: string, fields: Record<string, unknown> = {}) =>
   question({ id: topic, topic, ...fields });
 
-describe('examTime', () => {
-  it('reads the date, and without one the usual month of its semester and session', () => {
-    expect(examTime(exam({ year: 2025, date: '01.01.25' }))).toBe(2025);
-    expect(examTime(exam({ year: 2025, date: '20.08.25' }))).toBeCloseTo(2025 + 7 / 12 + 19 / 372);
-    // A spring course (also when the semester is not given): July, then August, then October.
-    expect(examTime(exam({ year: 2023, moed: 'א' }))).toBeCloseTo(2023 + 6 / 12);
-    expect(examTime(exam({ year: 2023, moed: 'ב', date: '' }))).toBeCloseTo(2023 + 7 / 12);
-    expect(examTime(exam({ year: 2023, moed: 'ב', semester: 'spring' }))).toBeCloseTo(
-      2023 + 7 / 12,
+describe('examTimes', () => {
+  it('reads the date, and gives an exam without one no month of its own', () => {
+    const at = (exams: Exam[], code: string) =>
+      examTimes(exams).get(exams.find((e) => e.code === code) ?? exams[0] ?? exam());
+    expect(at([exam({ code: 'a', year: 2025, date: '01.01.25' })], 'a')).toBe(2025);
+    expect(at([exam({ code: 'a', year: 2025, date: '20.08.25' })], 'a')).toBeCloseTo(
+      2025 + 7 / 12 + 19 / 372,
     );
-    expect(examTime(exam({ year: 2023, moed: 'ג' }))).toBeCloseTo(2023 + 9 / 12);
-    // A winter course: February, then March.
-    expect(examTime(exam({ year: 2023, moed: 'א', semester: 'winter' }))).toBeCloseTo(
-      2023 + 1 / 12,
-    );
-    expect(examTime(exam({ year: 2023, moed: 'ב', semester: 'winter' }))).toBeCloseTo(
-      2023 + 2 / 12,
-    );
+    expect(at([exam({ code: 'a', year: 2023 })], 'a')).toBe(2023);
+    // It stands with the latest dated exam of its year from an earlier or the same session.
+    const year = [
+      exam({ code: 'a1', year: 2017, moed: 'א', date: '04.07.17' }),
+      exam({ code: 'b', year: 2017, moed: 'ב' }),
+      exam({ code: 'a2', year: 2017, moed: 'א' }),
+      exam({ code: 'g', year: 2017, moed: 'ג', date: '01.10.17' }),
+    ];
+    expect(at(year, 'b')).toBe(at(year, 'a1'));
+    expect(at(year, 'a2')).toBe(at(year, 'a1'));
   });
 
   it('places an undated second session after a dated first one of its year', () => {
@@ -50,9 +51,8 @@ describe('examTime', () => {
 describe('topicPriority', () => {
   it('weighs an exam half as much for each half-life it is older than the newest', () => {
     const old = exam({ year: 2020 - RECENCY_HALF_LIFE_YEARS });
-    const newest = examTime(exam({ year: 2020 }));
-    expect(examWeight(old, newest)).toBeCloseTo(0.5);
-    expect(examWeight(exam({ year: 2020 }), newest)).toBe(1);
+    expect(examWeight(old.year, 2020)).toBeCloseTo(0.5);
+    expect(examWeight(2020, 2020)).toBe(1);
   });
 
   it('puts a topic of the recent exams before one asked more often long ago', () => {
