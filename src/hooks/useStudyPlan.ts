@@ -93,7 +93,8 @@ export interface StudyPlanState {
   syllabus: readonly string[];
   /** What aiming to pass would have cost on past exams, or null with too few. */
   passCost: { mean: number; worst: number } | null;
-  clearPlan: () => void;
+  /** Deletes the plan and returns what puts it back as it was: the way to undo. */
+  clearPlan: () => () => void;
 }
 
 const toSaved = (plan: SavedPlan | null) => plan ?? undefined;
@@ -272,7 +273,11 @@ export function useStudyPlan(
   );
   // What aiming to pass would have cost on past exams, for the settings to say.
   const cost = useMemo(() => passCost(EXAMS, isExcluded), [EXAMS, isExcluded]);
-  const clearPlan = useCallback(() => setSaved(null), [setSaved]);
+  const clearPlan = useCallback(() => {
+    const before = saved;
+    setSaved(null);
+    return () => setSaved(before);
+  }, [saved, setSaved]);
   const moreQuestion = useCallback(
     (topic: string) =>
       plan &&

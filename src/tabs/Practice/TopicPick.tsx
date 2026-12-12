@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import NativeSelect from '../../components/ui/NativeSelect';
 import { STRINGS } from '../../strings';
+import GoButton from './GoButton';
 
 interface Props {
   /** The topics with questions to practise, in syllabus order. */
@@ -26,9 +27,7 @@ export default function TopicPick({ topics, name, open }: Props) {
           </option>
         ))}
       </NativeSelect>
-      <button type="button" className="pill-button" onClick={() => open(topic)}>
-        {STRINGS.practiceGo}
-      </button>
+      <GoButton label={STRINGS.practiceGo} onClick={() => open(topic)} />
     </div>
   );
 }

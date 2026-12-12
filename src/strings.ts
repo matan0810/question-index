@@ -68,6 +68,9 @@ export const STRINGS = {
   sessionReview: 'שאלת חזרה',
   sessionEnd: 'סוף',
   practiceGo: 'לתרגל',
+  practiceMore: 'עוד דרכים לתרגל',
+  practiceQuizHint: 'כמה שאלות מנושא אחד, בזמן.',
+  practiceSimHint: 'מבחן שלם בזמן אמת, ובסוף בודקים לבד.',
   tabInsights: 'תובנות',
   footerSource: 'סיווג ידני',
   footerUse: 'לשימוש אישי לצורכי לימוד',
@@ -163,6 +166,12 @@ export const STRINGS = {
   topicsChapter: 'כל הפרק',
   topicsOther: 'נושאים נוספים',
   planChange: 'שינוי',
+  planManage: 'ניהול',
+  planManageLabel: 'ניהול התוכנית',
+  planChangeDate: 'שינוי תאריך המבחן',
+  planReservedMenu: 'מבחנים שנשמרים לסימולציה',
+  planDeleted: 'התוכנית נמחקה.',
+  planUndo: 'לבטל',
 
   // Exams kept for a simulation.
   reservedTag: 'לסימולציה',

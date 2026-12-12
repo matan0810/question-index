@@ -1,11 +1,13 @@
 import { useId, useState } from 'react';
 import NativeSelect from '../../components/ui/NativeSelect';
 import { STRINGS } from '../../strings';
+import GoButton from './GoButton';
+import PracticeRow from './PracticeRow';
 
 interface Props {
   /** The topics a quiz may be on, in syllabus order, with their names. */
   topics: readonly { key: string; name: string }[];
-  /** The topic chosen as the card opens. */
+  /** The topic chosen as the row opens. */
   initial: string;
   /** Starts a quiz on the topic at once. */
   start: (topic: string) => void;
@@ -17,9 +19,16 @@ interface Props {
 export default function QuizCard({ topics, initial, start, adjust }: Props) {
   const id = useId();
   const [topic, setTopic] = useState(initial);
+  const hint = (
+    <>
+      {STRINGS.practiceQuizHint}{' '}
+      <button type="button" className="plan-link" onClick={() => adjust(topic)}>
+        {STRINGS.simQuizAdjust}
+      </button>
+    </>
+  );
   return (
-    <section className="practice-card" aria-labelledby="practice-quiz">
-      <h2 id="practice-quiz">{STRINGS.simQuiz}</h2>
+    <PracticeRow icon="play" title={STRINGS.simQuiz} hint={hint}>
       <div className="practice-pick">
         <label htmlFor={id} className="visually-hidden">
           {STRINGS.simQuizTopic}
@@ -31,13 +40,8 @@ export default function QuizCard({ topics, initial, start, adjust }: Props) {
             </option>
           ))}
         </NativeSelect>
-        <button type="button" className="pill-button" onClick={() => start(topic)}>
-          {STRINGS.simStart}
-        </button>
+        <GoButton label={STRINGS.simStart} onClick={() => start(topic)} />
       </div>
-      <button type="button" className="plan-link practice-adjust" onClick={() => adjust(topic)}>
-        {STRINGS.simQuizAdjust}
-      </button>
-    </section>
+    </PracticeRow>
   );
 }

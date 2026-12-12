@@ -10,10 +10,12 @@ interface Props {
   editing: boolean;
   /** The form is done with: saved, or cancelled while editing. */
   close: () => void;
+  /** Opened to fit the plan: its settings unfolded. */
+  tune?: boolean;
 }
 
 // The plan's form: the exam's date and, folded, how to fit the plan.
-export default function PlanSetup({ state, editing, close }: Props) {
+export default function PlanSetup({ state, editing, close, tune }: Props) {
   // The settings as the form holds them, from the plan's own when it opens.
   const [tuning, setTuning] = useState<TuningState | null>(null);
   const held = tuning ?? { tuning: state.tuning, known: state.dropped };
@@ -43,6 +45,7 @@ export default function PlanSetup({ state, editing, close }: Props) {
             syllabus={state.syllabus}
             name={(t) => state.topic(t).name}
             passCost={state.passCost}
+            open={tune}
           />
         )}
       </PlanDateForm>

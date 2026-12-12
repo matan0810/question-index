@@ -17,6 +17,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
+- Practice's home is one tidy list of the other ways to practise (a topic, a quiz, the hard
+  questions, a simulation), each with a line on what it is and its way in.
+- The study plan has a "ניהול" menu: change the exam's date, fit the plan, the exams kept for a
+  simulation, and delete the plan, with "לבטל" for a few seconds to bring it back.
+- The settings slide in from the side, or rise from the bottom of a phone, instead of
+  appearing at once.
 - Dates, counts and other secondary text are a shade darker, to read well in sunlight and on
   a dim screen (they now meet the accessibility standard for small text), as is the
   "לסימולציה" tag.

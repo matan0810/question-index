@@ -21,6 +21,8 @@ interface Props extends TuningState {
   syllabus: readonly string[];
   name: (topic: string) => string;
   passCost: { mean: number; worst: number } | null;
+  /** Opened from the plan's menu: unfolded at once. */
+  open?: boolean;
 }
 
 // What the student may set beyond the date, folded away: nothing here is needed to start.
@@ -40,7 +42,7 @@ export default function PlanTuning(props: Props) {
     ['pass', STRINGS.planGoalPass, planPassCost(count - Math.ceil(count * PASS_SHARE), passCost)],
   ];
   return (
-    <details className="plan-tuning">
+    <details className="plan-tuning" open={props.open}>
       <summary>{STRINGS.planTuning}</summary>
       <fieldset>
         <legend>{STRINGS.planOff}</legend>

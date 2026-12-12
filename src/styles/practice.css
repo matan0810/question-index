@@ -52,11 +52,91 @@
   flex-wrap: wrap;
   gap: 10px;
 }
-.practice-adjust {
-  margin-block-start: 10px;
-}
 .practice-pick .native-select {
   flex: 1 1 220px;
+}
+/* The other ways in: one card, a row each, its controls beside it or, on a phone, below. */
+.practice-more {
+  gap: 0;
+  padding-block: 18px 8px;
+}
+.practice-more > h2 {
+  margin-block-end: 6px;
+}
+.practice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding-block: 14px;
+  border-block-start: 1px solid var(--row-divider);
+}
+.practice-more > h2 + .practice-row {
+  border-block-start: 0;
+}
+.practice-row-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 38px;
+  block-size: 38px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--course) 12%, transparent);
+  color: var(--course-ink);
+}
+.practice-row-text {
+  flex: 1 1 200px;
+  min-inline-size: 0;
+}
+.practice-row-text h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--dark);
+}
+.practice-row-text p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--subdued);
+}
+.practice-row-actions {
+  display: flex;
+  flex: 1 1 280px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+.practice-row-actions .practice-pick {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.practice-row-actions .practice-pick .native-select {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.practice-go {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 2px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--course-ink);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.practice-go:hover {
+  text-decoration: underline;
+}
+@media (max-width: 600px) {
+  .practice-row-actions {
+    flex-basis: 100%;
+  }
 }
 @media (max-width: 600px) {
   .practice-card {
@@ -481,6 +561,41 @@
   margin: 14px 0 0;
   font-size: 13px;
   color: var(--subdued);
+}
+.plan-undo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--well);
+  font-size: 14px;
+  color: var(--text);
+}
+.plan-manage-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--course-ink);
+  cursor: pointer;
+}
+.plan-manage-button:hover,
+.plan-manage-button[aria-expanded='true'] {
+  background: var(--well);
+}
+.plan-manage .study-menu-list {
+  min-inline-size: 220px;
+}
+.study-menu-item.is-danger {
+  color: var(--danger-strong);
 }
 .plan-reserved .plan-link {
   font-size: 13px;

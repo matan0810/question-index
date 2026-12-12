@@ -1,12 +1,15 @@
-import { useState, type ReactNode } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { StudyPlanState } from '../../../hooks/useStudyPlan';
 import { STRINGS, planWhen } from '../../../strings';
+import { useSettingsAddress } from '../../../hooks/useSettingsAddress';
 import PlanDays from './PlanDays';
+import PlanManage from './PlanManage';
 import PlanMore from './PlanMore';
 import PlanReserved from './PlanReserved';
 import PlanReview from './PlanReview';
 import PlanStart from './PlanStart';
+import PlanUndo from './PlanUndo';
 import { walkResume } from '../../../utils/planWalk';
 import PlanTopics from './PlanTopics';
 import TopicMenu from './TopicMenu';
@@ -34,8 +37,14 @@ export interface PlanCardProps {
 // end, the review. It asks nothing else and never nags.
 export default function PlanCard(props: PlanCardProps) {
   const { state, hard, reserved, openTopic, openReview, openWalk, openHard } = props;
-  const [editing, setEditing] = useState(false);
+  // The form is open to change the date, or to fit the plan with its settings unfolded.
+  const [editing, setEditing] = useState<'date' | 'tune' | null>(null);
+  // Deleted a moment ago: what puts it back, while the card offers it.
+  const [undo, setUndo] = useState<(() => void) | null>(null);
+  const forgetUndo = useCallback(() => setUndo(null), []);
+  const settings = useSettingsAddress();
   const { plan, exam, today } = state;
+  const running = !!plan && !!exam && plan.kind !== 'over';
   const card = (title: string, aside: ReactNode, body: ReactNode) => (
     <section className="plan" aria-label={title}>
       <div className="plan-head">
@@ -45,24 +54,39 @@ export default function PlanCard(props: PlanCardProps) {
         <h2>{title}</h2>
         {aside}
       </div>
+      {undo && <PlanUndo undo={undo} done={forgetUndo} />}
       {body}
-      <PlanReserved count={reserved} />
+      <PlanReserved count={reserved} change={!running || editing !== null} />
     </section>
   );
 
-  if (!plan || !exam || plan.kind === 'over' || editing)
+  if (!running || editing)
     return card(
       STRINGS.planTitle,
       null,
-      <PlanSetup state={state} editing={editing} close={() => setEditing(false)} />,
+      <PlanSetup
+        state={state}
+        editing={running}
+        tune={editing === 'tune'}
+        close={() => {
+          setEditing(null);
+          setUndo(null);
+        }}
+      />,
     );
 
   const when = (
     <span className="plan-when">
       <span>{planWhen(plan.daysLeft, exam)}</span>
-      <button type="button" className="plan-link" onClick={() => setEditing(true)}>
-        {STRINGS.planChange}
-      </button>
+      <PlanManage
+        changeDate={() => setEditing('date')}
+        tune={() => setEditing('tune')}
+        reserved={settings.show}
+        remove={() => {
+          const back = state.clearPlan();
+          setUndo(() => back);
+        }}
+      />
     </span>
   );
   if (plan.kind === 'review')

@@ -1,6 +1,8 @@
 import StartHere, { type StartHereProps } from '../../components/layout/CourseHero/StartHere';
 import { STRINGS, planHard } from '../../strings';
 import PlanCard, { type PlanCardProps } from './Plan';
+import GoButton from './GoButton';
+import PracticeRow from './PracticeRow';
 import QuizCard from './QuizCard';
 import TopicPick from './TopicPick';
 
@@ -21,8 +23,8 @@ interface Props {
   quiz: Parameters<typeof QuizCard>[0] | null;
 }
 
-// Practice with nothing open: the study plan on top (set up, or today's practice), then any
-// topic of the student's choice, a quiz, the questions marked hard, and a simulation.
+// Practice with nothing open: the study plan on top (set up, or today's practice), then one
+// list of the other ways in: any topic, a quiz, the questions marked hard, a simulation.
 export default function PracticeHome(props: Props) {
   const { plan, start, topics, hard, simRunning, openTopic, openHard, shortHard, openSim, quiz } =
     props;
@@ -35,34 +37,29 @@ export default function PracticeHome(props: Props) {
         </div>
       )}
       <PlanCard {...plan} />
-      <section className="practice-card" aria-labelledby="practice-topic">
-        <h2 id="practice-topic">{STRINGS.practiceTopic}</h2>
-        <p className="plan-text">{STRINGS.practiceTopicHint}</p>
-        <TopicPick topics={topics} name={(t) => state.topic(t).name} open={openTopic} />
-      </section>
-      {quiz && <QuizCard {...quiz} />}
-      {hard > 0 && (
-        <section className="practice-card" aria-labelledby="practice-hard">
-          <h2 id="practice-hard">{STRINGS.practiceHard}</h2>
-          <p className="plan-text">{planHard(hard)}</p>
-          <div className="session-actions">
-            <button type="button" className="pill-button" onClick={openHard}>
-              {STRINGS.practiceGo}
-            </button>
+      <section className="practice-card practice-more" aria-labelledby="practice-more">
+        <h2 id="practice-more">{STRINGS.practiceMore}</h2>
+        <PracticeRow icon="target" title={STRINGS.practiceTopic} hint={STRINGS.practiceTopicHint}>
+          <TopicPick topics={topics} name={(t) => state.topic(t).name} open={openTopic} />
+        </PracticeRow>
+        {quiz && <QuizCard {...quiz} />}
+        {hard > 0 && (
+          <PracticeRow icon="hard" title={STRINGS.practiceHard} hint={planHard(hard)}>
             {shortHard && (
-              <button type="button" className="pill-button is-ghost" onClick={shortHard}>
+              <button type="button" className="text-button" onClick={shortHard}>
                 {STRINGS.simQuiz}
               </button>
             )}
-          </div>
-        </section>
-      )}
-      <section className="practice-card" aria-labelledby="practice-sim">
-        <h2 id="practice-sim">{STRINGS.simTitle}</h2>
-        <p className="plan-text">{STRINGS.simIntro}</p>
-        <button type="button" className="pill-button" onClick={openSim}>
-          {simRunning ? STRINGS.simContinue : STRINGS.planSimStart}
-        </button>
+            <GoButton label={STRINGS.practiceGo} onClick={openHard} />
+          </PracticeRow>
+        )}
+        <PracticeRow icon="exams" title={STRINGS.simTitle} hint={STRINGS.practiceSimHint}>
+          <GoButton
+            label={simRunning ? STRINGS.planContinue : STRINGS.simStart}
+            name={simRunning ? STRINGS.simContinue : STRINGS.planSimStart}
+            onClick={openSim}
+          />
+        </PracticeRow>
       </section>
     </div>
   );

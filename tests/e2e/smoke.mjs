@@ -525,7 +525,7 @@ async function main() {
   });
   await page.goto(`${url}#/course/discrete?tab=practice`);
   await page
-    .locator('.practice-card', { hasText: 'שאלות קשות' })
+    .getByRole('region', { name: 'שאלות קשות' })
     .getByRole('button', { name: 'לתרגל' })
     .click();
   await page.waitForFunction(() => /[?&]hard=1/.test(location.hash));
@@ -849,8 +849,9 @@ async function main() {
   await plan.getByRole('button', { name: /^כל התוכנית/ }).click();
   await plan.getByRole('button', { name: `להחזיר: ${knownName}` }).waitFor();
   // The settings open again as they were, and change.
-  await plan.getByRole('button', { name: 'שינוי' }).first().click();
-  await plan.getByText('להתאים את התוכנית', { exact: true }).click();
+  // The plan's menu opens its settings unfolded.
+  await plan.getByRole('button', { name: 'ניהול התוכנית' }).click();
+  await plan.getByRole('menuitem', { name: 'להתאים את התוכנית' }).click();
   const again = plan.getByRole('button', { name: knownName, exact: true });
   assert.equal(await again.getAttribute('aria-pressed'), 'true', 'the known topic stays ticked');
   assert.equal(await scope.inputValue(), upTo, 'the exam stays up to its topic');
@@ -859,6 +860,18 @@ async function main() {
   assert.ok(!(await pressed(todayCell)) && !(await pressed(weekLater)), 'the weekday is back');
   await plan.getByRole('button', { name: 'שמירה' }).click();
   await plan.locator('.plan-topics > li.has-menu').first().waitFor();
+  // Deleted from its own menu with no question asked, and back in a tap, as it was.
+  const savedPlan = await page.evaluate(() => localStorage.getItem('pastpaper:plan_80181'));
+  await plan.getByRole('button', { name: 'ניהול התוכנית' }).click();
+  await plan.getByRole('menuitem', { name: 'מחיקת התוכנית' }).click();
+  await plan.getByRole('button', { name: 'בניית התוכנית' }).waitFor();
+  await plan.getByRole('status').getByRole('button', { name: 'לבטל' }).click();
+  await plan.locator('.plan-topics > li.has-menu').first().waitFor();
+  assert.equal(
+    await page.evaluate(() => localStorage.getItem('pastpaper:plan_80181')),
+    savedPlan,
+    'the plan comes back whole',
+  );
   await page.goto(`${url}#/course/discrete?tab=practice`);
   await page.getByRole('button', { name: 'להתחיל סימולציה' }).click();
   await page.getByRole('radio', { name: /^עד / }).waitFor();

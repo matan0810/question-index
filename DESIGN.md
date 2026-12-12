@@ -100,8 +100,8 @@ only when there are any), and the next topic: the first of the top 8 in that ord
 opening its ladder in Practice.
 On a phone the bar goes, so the tabs stay on the first screen.
 
-The gear in the top bar opens the settings, at the side of a wide screen and from the bottom of
-a phone, with an address of its own (`?settings=1`), so Back closes them. They hold the theme
+The gear in the top bar opens the settings, sliding in from the side of a wide screen and
+rising from the bottom of a phone (at once, when the device asks for less motion), with an address of its own (`?settings=1`), so Back closes them. They hold the theme
 (light and dark side by side, the one on plain to see), the student's progress in the course
 with two separate erases, "solved" (`איפוס ההתקדמות`) and the hard and later marks
 (`ניקוי הסימונים`), each asking first, and what the site is and its version.
@@ -137,6 +137,12 @@ still work. Another tab leaves what Practice had open behind.
 Every way to practise leads here: the plan, where to start and the header's next topic (a
 topic's ladder), the questions marked hard, and the simulation. Browsing a topic's questions
 in full stays in Questions.
+
+**Its home** (the owner, 2026-12-12: one list, not a card each): the plan on top, then one card,
+"עוד דרכים לתרגל", a row for each other way in: a topic of the student's choice, a quiz, the
+questions marked hard (while there are any) and the simulation. A row has its icon, its name
+and a line on it, then its choice and its way in ("לתרגל ›", "להתחיל ›"); a phone puts the
+controls on a line of their own.
 
 **One session for every source** (`src/tabs/Practice/Session`, `src/utils/session.ts`; the
 owner chose one way over a list or a switch): a topic's ladder, the day's review question,
@@ -419,7 +425,8 @@ looks around.
   back where its order gives it. Changing the exam's day keeps the pins and the topics taken
   out; a new exam starts without them.
 - **Settings** ("להתאים את התוכנית", the owner's choices): a fold under the exam's date, closed
-  by default, shown when building the plan and on "שינוי". Three things, kept while the exam
+  by default, shown when building the plan and on "שינוי תאריך המבחן"; "להתאים את התוכנית" in
+  the plan's menu opens it unfolded. Three things, kept while the exam
   stays the same:
   - **Days without study** (`src/utils/planTuning.ts`), on a calendar from this week's Sunday
     to the exam (the next two weeks before a date is chosen; six weeks, then "כל הימים עד
@@ -461,11 +468,14 @@ looks around.
   given and spreads the rest again; a plan for a new exam, after the last one passed, starts
   over, finished topics included. A plan saved before topics were given (version 1.6.0)
   starts with none given.
-- **The card:** the days left and the exam's day (changeable), today's topics with how often
+- **The card:** the days left and the exam's day, with the plan's menu, "ניהול" (the owner,
+  2026-12-12): change the exam's date, fit the plan, the exams kept for a simulation (the
+  settings), and delete the plan. Deleting asks nothing; the card says so with "לבטל" for 10
+  seconds, which puts the plan back as it was. Then today's topics with how often
   each is asked (its weighted share of the exams, so the number follows the order), the next
-  2 days and the whole plan on request, and a line naming how many exams are reserved, with a
-  link to change it. The header shows the days left and up to 2 of today's topics, in
-  place of where to start and what is next. The settings delete the plan.
+  2 days and the whole plan on request, and a line naming how many exams are reserved (with a
+  link to change them before there is a plan; the menu has it after). The header shows the days left and up to 2 of today's topics, in
+  place of where to start and what is next. The settings delete the plan too.
 - On the exam day itself the card shows the review ("המבחן היום"); after it, the card asks
   for the next exam.
 
@@ -562,9 +572,9 @@ and shows one of three screens by what is saved.
   "על מה?" (a full exam only): "כל הקורס" by default (the shape is the whole exam's), or "עד <topic>", which leaves
   the topics past it out of the composing; and the time, the shape's by default.
 - **A quiz** ("בוחן", the owner, 2026-12-11): an exam of its own, made to start in one tap.
-  Its card on the Practice home has one topic chosen already (the plan's first topic today,
+  Its row on the Practice home has one topic chosen already (the plan's first topic today,
   else the topic most likely to be asked; `quizDefaultTopic`) and "להתחיל": four questions on
-  it, untimed. The hard questions' card ("בוחן") and a topic's ladder end ("בוחן על הנושא")
+  it, untimed. The hard questions' row ("בוחן") and a topic's ladder end ("בוחן על הנושא")
   start one at once too. "להתאים את הבוחן" opens the quiz's own screen (`sim=1&simOn=<topics,…>`,
   `quiz` for all, `hard`), kept short: topics as chips by chapter (`TopicChips`, shared with the
   plan's known topics; the chapter of a chosen topic opens, and "כל הפרק" takes it whole); with
