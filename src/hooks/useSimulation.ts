@@ -7,6 +7,7 @@ import {
   composeExam,
   examSim,
   parseSim,
+  presentParts,
   simKeys,
   withUsed,
   withoutUsed,
@@ -54,9 +55,7 @@ export function useSimulation(
   const current = useMemo(() => {
     const sim = saved.current;
     if (!sim) return null;
-    const parts = sim.parts
-      .map((p) => ({ ...p, questions: p.questions.filter((q) => index.has(q.key)) }))
-      .filter((p) => p.questions.length > 0);
+    const parts = presentParts(sim.parts, (key) => index.has(key));
     return parts.length ? { ...sim, parts } : null;
   }, [saved, index]);
 

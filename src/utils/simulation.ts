@@ -260,6 +260,19 @@ export function parseSim(value: unknown): SavedSim | undefined {
 }
 
 /** The questions of a simulation, in order. */
+/**
+ * A saved simulation's parts, without the questions the course no longer has (`has`): a part
+ * left empty goes, and a part asks to choose no more than it still holds.
+ */
+export function presentParts(parts: readonly SimPart[], has: (key: string) => boolean): SimPart[] {
+  return parts.flatMap((part) => {
+    const questions = part.questions.filter((q) => has(q.key));
+    if (!questions.length) return [];
+    const choose = part.choose === undefined ? undefined : Math.min(part.choose, questions.length);
+    return [{ ...(choose === undefined ? {} : { choose }), questions }];
+  });
+}
+
 export const simKeys = (parts: readonly SimPart[]): string[] =>
   parts.flatMap((p) => p.questions.map((q) => q.key));
 

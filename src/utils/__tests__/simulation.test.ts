@@ -9,6 +9,7 @@ import {
   examSim,
   parseSim,
   pointsEach,
+  presentParts,
   simClock,
   simKeys,
   simScore,
@@ -303,5 +304,29 @@ describe.each(COURSE_LIST.map((c) => [c.COURSE.number, c] as const))('course %s'
     const used = new Set(simKeys(parts));
     const next = simKeys(composeExam(shape, c.EXAMS, reserved, c.isExcluded, () => false, used));
     expect(next.filter((k) => used.has(k))).toEqual([]);
+  });
+});
+
+describe('a running simulation after the course data changed', () => {
+  const parts = [
+    {
+      choose: 2,
+      questions: [
+        { key: 'a', points: 10 },
+        { key: 'b', points: 10 },
+        { key: 'c', points: 10 },
+      ],
+    },
+    { questions: [{ key: 'd', points: 20 }] },
+  ];
+
+  it('drops the questions the course no longer has, and the parts left empty', () => {
+    expect(presentParts(parts, (key) => key !== 'd')).toEqual([parts[0]]);
+  });
+
+  it('asks to choose no more questions than are left', () => {
+    expect(presentParts(parts, (key) => key === 'a')).toEqual([
+      { choose: 1, questions: [{ key: 'a', points: 10 }] },
+    ]);
   });
 });
