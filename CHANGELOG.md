@@ -26,6 +26,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - Closing a dialog gives the keyboard's focus back to the button that opened it.
 - Searching the questions finds the text of their subparts too, and the words of a search in
   any order, not only as one exact phrase.
+- Searching the exams works the same way, and finds an exam by the Hebrew names of its topics,
+  including each question's main topic.
 
 ## [1.9.1] - 2026-12-11
 

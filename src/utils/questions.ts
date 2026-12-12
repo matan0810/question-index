@@ -17,6 +17,13 @@ const distinct = (values: readonly (string | undefined)[]): string[] => [
 export const questionTopics = (q: Question): string[] =>
   distinct([q.topic, ...(q.topics ?? []), ...(q.subparts ?? []).map((sp) => sp.topic)]);
 
+/** Whether every word of a free-text query appears somewhere in the given texts, in any order. */
+export function hasEveryWord(texts: readonly string[], query: string): boolean {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const haystack = texts.join(' ').toLowerCase();
+  return words.every((w) => haystack.includes(w));
+}
+
 // Every distinct question type a question covers, primary first: its headline
 // `type` plus the `type` of each subpart. Mirrors questionTopics so a multi-part
 // question (e.g. a computation followed by a proof) surfaces under each of its

@@ -190,8 +190,9 @@ same count the Questions tab shows for that topic and year (`src/utils/heatmap.t
 ### Exams
 
 A list of the exams in view beside the open exam, shown as the paper it was. The list is
-grouped by year (by lecturer when sorted by lecturer), newest first, and searched by text; the
-other filters fold under "סינון", and the order is one control of its own above the list, with
+grouped by year (by lecturer when sorted by lecturer), newest first, and searched by text (its
+code, year, moed and lecturers, and its questions' text, subparts and topics' names; every word
+of the query, in any order); the other filters fold under "סינון", and the order is one control of its own above the list, with
 how many exams it holds (the same control as the Questions tab's). On a wide screen an exam is always open:
 the one in the address (`exam=<code>`), else the first listed. On a phone the list is a page of
 its own, an exam opens over it, and the back button returns to the list.

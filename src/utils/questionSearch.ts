@@ -3,7 +3,13 @@ import type { Exam, FullQuestion } from '../courses/types';
 import type { LabelKey } from '../hooks/useLabels';
 import { questionKey } from './keys';
 import { UNKNOWN_LECTURER } from './lecturers';
-import { questionChapters, questionInSyllabus, questionTopics, questionTypes } from './questions';
+import {
+  hasEveryWord,
+  questionChapters,
+  questionInSyllabus,
+  questionTopics,
+  questionTypes,
+} from './questions';
 import { sortExams } from './sorting';
 
 // The Questions tab's search: every question in view, narrowed by text and by facets.
@@ -108,19 +114,16 @@ export function matches(found: Found, query: QuestionQuery, ctx: SearchContext, 
     if (facet === skip || !chosen.length) continue;
     if (!values[facet].some((v) => chosen.includes(v))) return false;
   }
-  // Every word of the query, in any order, somewhere in what the question shows.
-  const words = query.text.toLowerCase().split(/\s+/).filter(Boolean);
-  if (!words.length) return true;
-  const haystack = [
-    q.summary,
-    ...(q.subparts ?? []).map((s) => s.summary ?? ''),
-    ...questionTopics(q).map(ctx.topicName),
-    exam.code,
-    String(exam.year),
-  ]
-    .join(' ')
-    .toLowerCase();
-  return words.every((w) => haystack.includes(w));
+  return hasEveryWord(
+    [
+      q.summary,
+      ...(q.subparts ?? []).map((s) => s.summary ?? ''),
+      ...questionTopics(q).map(ctx.topicName),
+      exam.code,
+      String(exam.year),
+    ],
+    query.text,
+  );
 }
 
 /** How many questions each value of a facet would show, given every other filter. */

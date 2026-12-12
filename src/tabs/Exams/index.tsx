@@ -40,7 +40,7 @@ export default function ExamsTab(props: ExamsProps) {
   const sortBy = props.sortBy || 'date';
   const sortDir = props.sortDir || 'desc';
   const query = props.queryFilter.trim().toLowerCase();
-  const { hidden } = props;
+  const { hidden, topicHe } = props;
 
   const listed = useMemo(
     () =>
@@ -50,6 +50,7 @@ export default function ExamsTab(props: ExamsProps) {
         semesterFilter: props.semesterFilter,
         lecturerFilter: props.lecturerFilter,
         query,
+        topicName: (topic: string) => topicHe[topic] ?? topic,
         hidden,
         sortBy,
         sortDir,
@@ -61,6 +62,7 @@ export default function ExamsTab(props: ExamsProps) {
       props.semesterFilter,
       props.lecturerFilter,
       query,
+      topicHe,
       hidden,
       sortBy,
       sortDir,

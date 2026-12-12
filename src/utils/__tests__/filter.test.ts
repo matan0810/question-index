@@ -89,6 +89,35 @@ describe('filterAndSortExams', () => {
     expect(codes(filterAndSortExams(exams, { ...base, query: '2019a' }))).toEqual(['2019a']);
   });
 
+  it('matches every word of the query, in any order', () => {
+    expect(codes(filterAndSortExams(exams, { ...base, query: 'עצמיים ערכים' }))).toEqual(['2021a']);
+    expect(codes(filterAndSortExams(exams, { ...base, query: 'דנה רציפות' }))).toEqual(['2019a']);
+  });
+
+  it('matches the text of subparts and the main topic, by the name the student sees', () => {
+    const withParts = [
+      exam({
+        code: 'p',
+        questions: [
+          {
+            ...q('שאלה'),
+            topic: 'series',
+            subparts: [{ label: 'א', summary: 'מבחן השורש', topic: 'power' }],
+          },
+        ],
+      }),
+    ];
+    const names: Record<string, string> = { series: 'טורים', power: 'טורי חזקות' };
+    const topicName = (t: string) => names[t] ?? t;
+    expect(codes(filterAndSortExams(withParts, { ...base, query: 'השורש' }))).toEqual(['p']);
+    expect(codes(filterAndSortExams(withParts, { ...base, query: 'טורים', topicName }))).toEqual([
+      'p',
+    ]);
+    expect(codes(filterAndSortExams(withParts, { ...base, query: 'חזקות', topicName }))).toEqual([
+      'p',
+    ]);
+  });
+
   it('returns an empty list when nothing matches', () => {
     expect(filterAndSortExams(exams, { ...base, query: 'אין-כזה' })).toEqual([]);
   });
