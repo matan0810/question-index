@@ -32,6 +32,7 @@ import {
 } from '../utils/planSaved';
 import { buildPlan, planLadders, type Plan } from '../utils/studyPlan';
 import { useStored } from './storage';
+import { useToday } from './useToday';
 import type { TopicLink } from './useStudyGuide';
 import { SAVED } from '../utils/savedKeys';
 
@@ -111,7 +112,7 @@ export function useStudyPlan(
   const { EXAMS, CHAPTERS, TOPIC_HE, TRAPS, isExcluded } = course;
   const id = course.COURSE.number;
   const [saved, setSaved] = useStored<SavedPlan | null>(storageKey(id), null, parsePlan, toSaved);
-  const today = dayOf(new Date());
+  const today = useToday();
 
   const data = useMemo(() => {
     // How often a topic is asked counts every exam; what it may give leaves the reserved out.
