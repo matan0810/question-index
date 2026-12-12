@@ -208,6 +208,11 @@ describe('givenBefore, reviewedBefore and planFor', () => {
     });
   });
 
+  it('keeps the plan when the exam is moved on its own day', () => {
+    const today = { ...saved, exam: TODAY };
+    expect(planFor('2027-02-01', today, TODAY).given).toEqual(givenBefore(today, TODAY));
+  });
+
   it('starts a new exam over, after the last one passed', () => {
     const over = { ...saved, exam: '2026-12-01' };
     expect(planFor('2027-02-01', over, TODAY)).toEqual(fresh('2027-02-01'));
@@ -474,11 +479,18 @@ describe('buildPlan', () => {
     expect(allGiven.kind).toBe('review');
   });
 
-  it('is over on and after the exam day', () => {
-    for (const exam of [TODAY, '2026-12-01'])
-      expect(buildPlan({ saved: fresh(exam), today: TODAY, topics: TOPICS })).toEqual({
-        kind: 'over',
-      });
+  it('is over after the exam day', () => {
+    expect(buildPlan({ saved: fresh('2026-12-01'), today: TODAY, topics: TOPICS })).toEqual({
+      kind: 'over',
+    });
+  });
+
+  it('is the review on the exam day itself', () => {
+    expect(buildPlan({ saved: fresh(TODAY), today: TODAY, topics: TOPICS })).toEqual({
+      kind: 'review',
+      daysLeft: 0,
+      off: false,
+    });
   });
 });
 

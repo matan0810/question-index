@@ -457,7 +457,8 @@ looks around.
   2 days and the whole plan on request, and a line naming how many exams are reserved, with a
   link to change it. The header shows the days left and up to 2 of today's topics, in
   place of where to start and what is next. The settings delete the plan.
-- After the exam day the card asks for the next exam.
+- On the exam day itself the card shows the review ("המבחן היום"); after it, the card asks
+  for the next exam.
 
 ### Topic ladder
 

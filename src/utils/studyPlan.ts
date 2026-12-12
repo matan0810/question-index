@@ -65,7 +65,9 @@ export interface PlanInput {
  */
 export function buildPlan({ saved, today, topics: all }: PlanInput): Plan {
   const daysLeft = daysBetween(today, saved.exam);
-  if (daysLeft < 1) return { kind: 'over' };
+  if (daysLeft < 0) return { kind: 'over' };
+  // On the exam day itself, what is left is the review.
+  if (daysLeft === 0) return { kind: 'review', daysLeft, off: isReviewOff(saved, today) };
   const dropped = new Set(saved.dropped);
   // To pass, the topics asked least stay out: a share of the syllabus, not of the exam.
   const aimed = saved.goal === 'pass' ? all.slice(0, Math.ceil(all.length * PASS_SHARE)) : all;

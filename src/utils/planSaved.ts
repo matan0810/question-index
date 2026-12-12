@@ -178,7 +178,7 @@ export function reviewedBefore(saved: SavedPlan, today: Day): string[] {
  */
 export function planFor(exam: Day, previous: SavedPlan | null, today: Day): SavedPlan {
   const fresh = { exam, day: '', today: [], review: '', at: '', hardToday: [] };
-  if (previous === null || daysBetween(today, previous.exam) < 1)
+  if (previous === null || daysBetween(today, previous.exam) < 0)
     return {
       ...fresh,
       given: [],

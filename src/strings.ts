@@ -518,7 +518,8 @@ export const planDayName = (day: string, today: string) =>
   daysBetween(today, day) === 1
     ? STRINGS.planTomorrow
     : `${weekdayName(weekday(day))} ${shortDate(day)}`;
-export const planDaysLeft = (days: number) => (days === 1 ? 'המבחן מחר' : `עוד ${days} ימים למבחן`);
+export const planDaysLeft = (days: number) =>
+  days === 0 ? 'המבחן היום' : days === 1 ? 'המבחן מחר' : `עוד ${days} ימים למבחן`;
 export const planWhen = (days: number, exam: string) =>
   `${planDaysLeft(days)} · ${shortDate(exam)}`;
 export const planShare = (share: number) => {
