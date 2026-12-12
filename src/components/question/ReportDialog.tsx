@@ -3,7 +3,13 @@ import Dialog from '../ui/Dialog';
 import { REPORT_KINDS, REPORT_TEXT_MAX, type ReportKind } from '../../../shared/report';
 import { sendReport, type SendResult } from '../../api/server';
 import type { Exam } from '../../courses/types';
-import { REPORT_KIND_NAMES, REPORT_TEXT_HINTS, STRINGS, reportQuestion } from '../../strings';
+import {
+  REPORT_KIND_NAMES,
+  REPORT_TEXT_HINT,
+  REPORT_TEXT_HINTS,
+  STRINGS,
+  reportQuestion,
+} from '../../strings';
 import { reportSubject } from '../../utils/reportSubject';
 import { examName } from '../../utils/sessions';
 
@@ -20,8 +26,8 @@ type Stage = 'form' | 'sending' | SendResult;
 /** How long "נשלח" stays before the dialog closes by itself. */
 const CLOSE_AFTER_MS = 1200;
 
-// One question, "מה לא נכון?", answered in a tap, a few words if the student likes, and one
-// button. Escape and the backdrop close it; once sent it closes by itself.
+// One question, "מה לא נכון?", answered in a tap, in a few words, or both, and one button.
+// Words alone are sent as "other", the one answer that needs them. Escape and the backdrop close it; once sent it closes by itself.
 export default function ReportDialog({ course, exams, questionKey, onClose }: Props) {
   const [kind, setKind] = useState<ReportKind | null>(null);
   const [text, setText] = useState('');
@@ -37,12 +43,13 @@ export default function ReportDialog({ course, exams, questionKey, onClose }: Pr
   }, [stage, onClose]);
 
   const busy = stage === 'sending' || stage === 'sent';
-  const ready = kind !== null && (kind !== 'other' || text.trim() !== '') && !busy;
+  const words = text.trim() !== '';
+  const ready = (kind === null || kind === 'other' ? words : true) && !busy;
   const send = async () => {
-    if (!kind) return;
     setStage('sending');
-    setStage(await sendReport({ course, question: questionKey, kind, text }));
+    setStage(await sendReport({ course, question: questionKey, kind: kind ?? 'other', text }));
   };
+  const hint = kind ? REPORT_TEXT_HINTS[kind] : REPORT_TEXT_HINT;
   const problem =
     stage === 'limited' ? STRINGS.reportLimited : stage === 'failed' ? STRINGS.reportFailed : '';
 
@@ -62,29 +69,25 @@ export default function ReportDialog({ course, exams, questionKey, onClose }: Pr
             className="plan-chip"
             aria-pressed={kind === k}
             disabled={busy}
-            onClick={() => setKind(k)}
+            onClick={() => setKind(kind === k ? null : k)}
           >
             {REPORT_KIND_NAMES[k]}
           </button>
         ))}
       </div>
-      {kind && (
-        <>
-          <label htmlFor={textId} className="visually-hidden">
-            {REPORT_TEXT_HINTS[kind]}
-          </label>
-          <textarea
-            id={textId}
-            className="report-text"
-            rows={2}
-            maxLength={REPORT_TEXT_MAX}
-            placeholder={REPORT_TEXT_HINTS[kind]}
-            value={text}
-            readOnly={busy}
-            onChange={(e) => setText(e.target.value)}
-          />
-        </>
-      )}
+      <label htmlFor={textId} className="visually-hidden">
+        {hint}
+      </label>
+      <textarea
+        id={textId}
+        className="report-text"
+        rows={2}
+        maxLength={REPORT_TEXT_MAX}
+        placeholder={hint}
+        value={text}
+        readOnly={busy}
+        onChange={(e) => setText(e.target.value)}
+      />
       <p className={problem ? 'report-note' : 'visually-hidden'} role="status">
         {problem || (stage === 'sent' ? STRINGS.reportThanks : '')}
       </p>

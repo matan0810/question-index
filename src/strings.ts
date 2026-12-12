@@ -190,11 +190,11 @@ export const STRINGS = {
   reservedCovered: 'מכוסים',
   reservedHidden: 'מוסתרים',
   reservedOpen: 'גלויים',
-  reservedFacet: 'שאלות מהמבחנים לסימולציה',
+  reservedFacet: 'מבחני סימולציה',
   reservedFacetCovered: 'מטושטשות',
   reservedFacetOpen: 'גלויות',
   reservedFacetHidden: 'מוסתרות',
-  reservedFacetSetting: 'כמו בהגדרות',
+  facetDefault: 'ברירת המחדל',
   reservedLeftOut: 'בלי מבחני הסימולציה',
   coveredTap: 'לחיצה להצגה',
   coveredShow: 'הצגת השאלה',
@@ -360,7 +360,9 @@ export const STRINGS = {
   questionsProgress: 'ההתקדמות שלי',
   questionsDone: 'תורגלו',
   questionsUndone: 'טרם תורגלו',
-  questionsShowExcluded: 'להציג גם נושאים שלא בחומר',
+  excludedFacet: 'נושאים שלא בחומר',
+  excludedHidden: 'מוסתרים',
+  excludedShown: 'מוצגים',
   questionsOtherTopics: 'נושאים נוספים',
   questionsNone: 'לא נמצאו שאלות',
   questionsChosen: 'הסינון שנבחר',
@@ -406,12 +408,13 @@ export const REPORT_KIND_NAMES = {
   wording: 'הנוסח',
   other: 'משהו אחר',
 } satisfies Record<ReportKind, string>;
-/** The box under the answer: what would help to fix it; words are needed only for "other". */
+/** The box under the answers: what would help to fix it, by the answer chosen, or before one. */
 export const REPORT_TEXT_HINTS = {
-  topic: 'איזה נושא מתאים? (לא חובה)',
-  wording: 'מה צריך לתקן? (לא חובה)',
+  topic: 'איזה נושא מתאים?',
+  wording: 'מה צריך לתקן?',
   other: 'מה לא נכון?',
 } satisfies Record<ReportKind, string>;
+export const REPORT_TEXT_HINT = 'אפשר גם לכתוב במילים שלך';
 export const reportQuestion = (n: number | string) => `שאלה ${n}`;
 export const examTitle = (year: number, session: string, semester: string) =>
   [year, session, semester].filter(Boolean).join(' · ');
@@ -555,7 +558,6 @@ export const topicsCount = (known: number, total: number) =>
 export const planTopicActions = (topic: string) => `פעולות על הנושא: ${topic}`;
 export const planRestoreTopic = (topic: string) => `${STRINGS.planRestore}: ${topic}`;
 export const walkCount = (at: number, of: number) => `שאלה ${at} מתוך ${of}`;
-export const reservedFacetDefault = (view: string) => `${view} · ${STRINGS.reservedFacetSetting}`;
 export const sessionDone = (n: number) => (n === 1 ? 'סיימתם שאלה אחת' : `סיימתם ${n} שאלות`);
 /** The marks over a session's questions, those there are: solved, hard, for later. */
 export const sessionTally = (t: { done: number; hard: number; later: number }) =>

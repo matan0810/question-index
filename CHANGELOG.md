@@ -11,6 +11,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
+- The last two filters in Questions look like the others: "מבחני סימולציה" and "נושאים שלא
+  בחומר" are chips, the default marked with a dot, in place of a long label and a checkbox.
+- Reporting a mistake: a few words can be sent without choosing what is wrong, and the box no
+  longer says "(לא חובה)".
 - In the overview, each piece of the chapters' bar opens its chapter's questions, as its row
   does, and pointing at either lights the other.
 

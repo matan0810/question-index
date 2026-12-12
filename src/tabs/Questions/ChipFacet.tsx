@@ -12,10 +12,13 @@ interface Props {
   toggle: (value: string) => void;
   /** How many show before "more"; all by default. */
   limit?: number;
+  /** The value that holds when nothing is chosen here, marked with a dot. */
+  standard?: string;
 }
 
 // A facet of a few values, each a chip that is on or off. Every value stays in its place; one
-// that would show nothing is dimmed and cannot be picked, unless it is chosen.
+// that would show nothing is dimmed and cannot be picked, unless it is chosen. A dot marks the
+// value that holds when nothing here is chosen.
 export default function ChipFacet(props: Props) {
   const { title, values, chosen, label, counts, toggle } = props;
   const [open, setOpen] = useState(false);
@@ -36,6 +39,12 @@ export default function ChipFacet(props: Props) {
             onClick={() => toggle(v)}
           >
             {label(v)}
+            {v === props.standard && (
+              <>
+                <i className="facet-chip-dot" aria-hidden="true" />
+                <span className="visually-hidden"> ({STRINGS.facetDefault})</span>
+              </>
+            )}
             {counts && <small>{counts.get(v) ?? 0}</small>}
           </button>
         ))}

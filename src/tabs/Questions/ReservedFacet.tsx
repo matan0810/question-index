@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 import { ReservedViewContext } from '../../context/covering';
-import { STRINGS, reservedFacetDefault } from '../../strings';
+import { STRINGS } from '../../strings';
 import type { ReservedView } from '../../utils/reserved';
 import ChipFacet from './ChipFacet';
 
@@ -11,7 +11,7 @@ const VIEWS: [ReservedView, string][] = [
 ];
 
 // The questions of the exams kept for a simulation: blurred, open or left out, here alone. The
-// settings hold the default, marked among the chips; choosing it again follows them.
+// settings hold the default, marked with a dot; choosing it again follows them.
 export default function ReservedFacet() {
   const reserved = useContext(ReservedViewContext);
   if (!reserved) return null;
@@ -20,10 +20,8 @@ export default function ReservedFacet() {
       title={STRINGS.reservedFacet}
       values={VIEWS.map(([v]) => v)}
       chosen={[reserved.view]}
-      label={(v) => {
-        const text = VIEWS.find(([w]) => w === v)?.[1] ?? v;
-        return v === reserved.setting ? reservedFacetDefault(text) : text;
-      }}
+      label={(v) => VIEWS.find(([w]) => w === v)?.[1] ?? v}
+      standard={reserved.setting}
       toggle={(v) => {
         const view = VIEWS.find(([w]) => w === v)?.[0];
         if (view) reserved.setView(view === reserved.setting ? '' : view);

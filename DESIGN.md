@@ -345,8 +345,11 @@ taken on the question), only when the build has the Worker's address (`API_URL`,
 It opens a dialog that asks one thing, "מה לא נכון?", under the exam and the question, answered
 in a tap: "הנושא", "הנוסח" or "משהו אחר" (the owner, 2026-12-11: short, plain, nothing to read).
 Only what a student sees can be wrong: the answers are never shown, so they are not on the list.
-A box then asks for what would help to fix it, optional except for "משהו אחר", up to 500
-characters. One button, "שליחה", waits for an answer, turns to "נשלח ✓" and the dialog closes by
+Below them a box is always there, its hint following the answer ("איזה נושא מתאים?", "מה צריך
+לתקן?", "מה לא נכון?", and before one "אפשר גם לכתוב במילים שלך"), up to 500 characters. Words
+are needed only for "משהו אחר"; words alone, with no answer tapped, are sent as "משהו אחר" (the
+owner, 2026-12-12). A second tap on an answer lets go of it. One button, "שליחה", waits for an
+answer or words, turns to "נשלח ✓" and the dialog closes by
 itself; at the hourly limit or with no connection, a line says so and the form stays for another
 try. Escape and a tap outside close it. Anonymous until sign-in exists (issue #9, stage B); then
 signing in will be asked first. The rules both ends check are in `shared/report.ts`; once a day the new reports become an
@@ -543,8 +546,10 @@ itself; a hand-picked list stays as picked, minus exams the course no longer has
   מבחני הסימולציה").
 - **The settings decide, the filter adjusts on the spot** (the owner's rule: one stored
   choice, never two places that change it). The settings' row is the default for both tabs
-  and the only one saved. The Questions filters end with "שאלות מהמבחנים לסימולציה":
-  "מטושטשות", "גלויות" or "מוסתרות", the settings' one marked "כמו בהגדרות". A change there is
+  and the only one saved. The Questions filters end with "מבחני סימולציה":
+  "מטושטשות", "גלויות" or "מוסתרות", the settings' one marked with a dot, and then "נושאים שלא
+  בחומר": "מוסתרים" (the default, its dot) or "מוצגים", the same chips (the owner, 2026-12-12:
+  one look for every filter). A change there is
   for this view alone: it is in the address (`reserved=covered|open|hidden`), so Back and
   "ניקוי" undo it and a shared link shows the same; the settings never change. Choosing the
   marked one again follows the settings. The study plan's old `hideReserved=1` reads as

@@ -1159,10 +1159,8 @@ async function main() {
   assert.equal(await page.locator('.question-row .covered').count(), covered, 'covered again');
   // Beside the questions, the settings' choice adjusted for this view alone: the default is
   // marked, a change is in the address, and the settings stay as they were.
-  const view = page
-    .locator('.facet-panel')
-    .getByRole('group', { name: 'שאלות מהמבחנים לסימולציה' });
-  await view.getByRole('button', { name: 'מטושטשות · כמו בהגדרות', pressed: true }).waitFor();
+  const view = page.locator('.facet-panel').getByRole('group', { name: 'מבחני סימולציה' });
+  await view.getByRole('button', { name: 'מטושטשות (ברירת המחדל)', pressed: true }).waitFor();
   const savedView = await page.evaluate(() => localStorage.getItem('pastpaper:reserved_80181'));
   await view.getByRole('button', { name: 'גלויות' }).click();
   await page.waitForFunction(() => /[?&]reserved=open/.test(location.hash));
@@ -1178,9 +1176,16 @@ async function main() {
   await page.reload();
   await view.getByRole('button', { name: 'מוסתרות', pressed: true }).waitFor();
   // Back to the default, which leaves the address.
-  await view.getByRole('button', { name: 'מטושטשות · כמו בהגדרות' }).click();
+  await view.getByRole('button', { name: 'מטושטשות (ברירת המחדל)' }).click();
   await page.waitForFunction(() => !/[?&]reserved=/.test(location.hash));
   await kept.locator('.covered').waitFor();
+  // The topics outside the syllabus, chips like every filter: hidden by default, shown on a tap.
+  const outside = page.locator('.facet-panel').getByRole('group', { name: 'נושאים שלא בחומר' });
+  await outside.getByRole('button', { name: 'מוסתרים (ברירת המחדל)', pressed: true }).waitFor();
+  await outside.getByRole('button', { name: 'מוצגים' }).click();
+  await page.waitForFunction(() => /[?&]showExcl=1/.test(location.hash));
+  await outside.getByRole('button', { name: 'מוסתרים (ברירת המחדל)' }).click();
+  await page.waitForFunction(() => !/[?&]showExcl=/.test(location.hash));
   await page.evaluate(() => localStorage.removeItem('pastpaper:reserved_80181'));
   await page.goto(`${url}#/course/discrete?tab=exams`);
   const settings = page.getByRole('dialog');
@@ -1589,8 +1594,11 @@ async function main() {
   const dialog = rp.getByRole('dialog', { name: 'מה לא נכון?' });
   await dialog.waitFor();
   const sendButton = dialog.getByRole('button', { name: 'שליחה' });
-  assert.ok(await sendButton.isDisabled(), 'nothing to send before an answer');
-  assert.equal(await dialog.getByRole('textbox').count(), 0, 'the box waits for an answer');
+  assert.ok(await sendButton.isDisabled(), 'nothing to send before an answer or words');
+  // Words alone are enough, sent as "other"; emptied again, there is nothing to send.
+  await dialog.getByRole('textbox').fill('מילים');
+  assert.ok(await sendButton.isEnabled(), 'words alone can be sent');
+  await dialog.getByRole('textbox').fill('');
   for (let i = 0; i < 8; i++) {
     await rp.keyboard.press('Tab');
     assert.ok(

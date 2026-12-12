@@ -12,6 +12,9 @@ interface Props {
   showMarks: boolean;
 }
 
+// The topics outside the syllabus: left out by default.
+const EXCLUDED = ['hidden', 'shown'] as const;
+
 const PROGRESS_LABEL: Record<Progress, string> = {
   done: STRINGS.questionsDone,
   undone: STRINGS.questionsUndone,
@@ -97,14 +100,14 @@ export default function FacetPanel({ search, filters, showMarks }: Props) {
         />
       )}
       <ReservedFacet />
-      <label className="facet-toggle">
-        <input
-          type="checkbox"
-          checked={!filters.hideExcluded}
-          onChange={(e) => filters.setHideExcluded(!e.target.checked)}
-        />
-        {STRINGS.questionsShowExcluded}
-      </label>
+      <ChipFacet
+        title={STRINGS.excludedFacet}
+        values={EXCLUDED}
+        chosen={[filters.hideExcluded ? 'hidden' : 'shown']}
+        label={(v) => (v === 'shown' ? STRINGS.excludedShown : STRINGS.excludedHidden)}
+        standard="hidden"
+        toggle={(v) => filters.setHideExcluded(v !== 'shown')}
+      />
     </div>
   );
 }
