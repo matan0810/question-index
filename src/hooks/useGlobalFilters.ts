@@ -5,6 +5,7 @@ import type { Exam } from '../courses/types';
 import { examYears } from '../utils/aggregate';
 import { examMatchesLecturer, lecturersInYears } from '../utils/lecturers';
 import { SAVED } from '../utils/savedKeys';
+import { readSaved, writeSaved } from './storage';
 
 // localStorage sentinel: user explicitly chose no lower bound (distinguishes "never set" from "cleared").
 const ALL_YEARS = '0';
@@ -19,11 +20,8 @@ const storageKeys = (courseId: string) => ({
 const parseStoredYear = (raw: string | null): string | null =>
   raw !== null && (raw === ALL_YEARS || /^(19|20)\d{2}$/.test(raw)) ? raw : null;
 
-const readStorage = (key: string) => parseStoredYear(localStorage.getItem(key));
-const writeStorage = (key: string, val: string | null) => {
-  if (val !== null) localStorage.setItem(key, val);
-  else localStorage.removeItem(key);
-};
+const readStorage = (key: string) => parseStoredYear(readSaved(key));
+const writeStorage = writeSaved;
 
 // Per-course header filters — lecturer + year range — that narrow every tab at once.
 // Year bounds live only in localStorage; lecturer lives in the URL.

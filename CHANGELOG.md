@@ -17,8 +17,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Fixed
 
-- A browser that refuses to save (a private window, full storage) no longer breaks the page:
-  what was marked stays until the page is closed.
+- A browser that refuses storage (cookies blocked) no longer shows a blank page, and one that
+  refuses to save (a private window, full storage) no longer breaks the page when a year or
+  the theme is chosen: what was chosen stays until the page is closed.
 - With the site open in two tabs, a mark made in one is no longer erased when the other marks:
   progress, marks, the plan and the simulation follow each other between tabs.
 - A page left open overnight moves the study plan to the new day by itself, at midnight or when

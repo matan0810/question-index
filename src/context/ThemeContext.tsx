@@ -2,10 +2,11 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { ThemeContext } from './theme';
 import { SAVED } from '../utils/savedKeys';
+import { readSaved, writeSaved } from '../hooks/storage';
 
 /** Saved on the device under `theme`: exactly 'dark', anything else is the light theme. */
 const STORAGE_KEY = SAVED.theme;
-const readIsDark = () => localStorage.getItem(STORAGE_KEY) === 'dark';
+const readIsDark = () => readSaved(STORAGE_KEY) === 'dark';
 
 /**
  * Turns the theme over in one step: a short cross-fade of the whole page where the browser
@@ -32,7 +33,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.toggleAttribute('data-dark', isDark);
-    localStorage.setItem(STORAGE_KEY, isDark ? 'dark' : 'light');
+    writeSaved(STORAGE_KEY, isDark ? 'dark' : 'light');
   }, [isDark]);
 
   // A page is printed in the light theme, whatever is shown, and returns to it after.

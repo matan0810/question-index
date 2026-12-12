@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import type { SetURLSearchParams } from 'react-router';
 import { GUIDE_KEY, GUIDE_PARAM, isFirstVisit } from '../utils/guide';
 import { LAST_COURSE_KEY } from './useLastCourse';
+import { readSaved, writeSaved } from './storage';
 import { SETTINGS_PARAM } from './useSettingsAddress';
 
 /**
@@ -11,12 +12,12 @@ import { SETTINGS_PARAM } from './useSettingsAddress';
 export function useGuide(params: URLSearchParams, setParams: SetURLSearchParams) {
   // Read before the course page saves itself as the last course, which happens after render.
   const [first, setFirst] = useState(() =>
-    isFirstVisit(localStorage.getItem(GUIDE_KEY), localStorage.getItem(LAST_COURSE_KEY)),
+    isFirstVisit(readSaved(GUIDE_KEY), readSaved(LAST_COURSE_KEY)),
   );
   const open = first || params.get(GUIDE_PARAM) === '1';
 
   const close = useCallback(() => {
-    localStorage.setItem(GUIDE_KEY, '1');
+    writeSaved(GUIDE_KEY, '1');
     setFirst(false);
     setParams(
       (prev) => {

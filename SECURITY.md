@@ -31,6 +31,9 @@ Every value read back is parsed and checked (`src/hooks/storage.ts`, `useProgres
 `useLabels`, `useStudyPlan`: a day that exists, up to 300 entries in each list, each up to 100 characters, added questions counted 1 to 100, hard questions followed with a real day and 0 to 4 returns, topics moved only to a real day, days off as weekdays 0 to 6 and real days, the goal only `full` or `pass`,
 `useSimulation`: up to 60 questions of up to 100 characters each worth 0 to 100 points, 0 (untimed) to 600 minutes, times that are numbers, results from a closed list, up to 300 questions used, `useReserved`: a count of 0 to 3 or up to 50 exam codes of the
 course, and `hide` only when `true`, `useGlobalFilters`, `useLastCourse`: only a course that exists, `useGuide`: only `1`), never cast; a bad value means the default.
+Storage is touched only through `readSaved` and `writeSaved` (`src/hooks/storage.ts`): a
+browser that refuses it (cookies blocked, a full quota) gets the defaults and an unsaved visit,
+never a broken page; the browser test checks both.
 
 ## What the server stores
 

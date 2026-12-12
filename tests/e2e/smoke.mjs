@@ -1291,6 +1291,48 @@ async function main() {
   await twoTabs.close();
   step('two tabs: a mark made in one is kept when the other marks');
 
+  // ---------- Storage refused ----------
+  // Some browsers refuse storage outright (cookies blocked) or refuse to save (a full quota):
+  // the site still works for the visit, it only forgets.
+  for (const [name, refuse] of [
+    [
+      'blocked',
+      () =>
+        Object.defineProperty(window, 'localStorage', {
+          get: () => {
+            throw new DOMException('denied', 'SecurityError');
+          },
+        }),
+    ],
+    [
+      'full',
+      () => {
+        Storage.prototype.setItem = () => {
+          throw new DOMException('full', 'QuotaExceededError');
+        };
+      },
+    ],
+  ]) {
+    const { context: refused, page: rp } = await open(
+      { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+      `storage ${name}`,
+    );
+    await rp.addInitScript(refuse);
+    await rp.goto(url);
+    await rp.locator('.course-card').first().waitFor();
+    await rp.goto(`${url}#/course/discrete?tab=exams`);
+    const skip = rp.getByRole('button', { name: 'דלגו' });
+    if (await skip.isVisible()) await skip.click();
+    await rp.locator('.study-menu-button:visible').first().click();
+    await rp.getByRole('menuitemcheckbox').first().click();
+    await rp.getByRole('button', { name: 'הסרת סינון השנים' }).click();
+    await rp.getByRole('button', { name: 'הגדרות', exact: true }).click();
+    await rp.getByRole('dialog').getByRole('button', { name: 'כהה' }).click();
+    await rp.waitForFunction(() => document.documentElement.hasAttribute('data-dark'));
+    await refused.close();
+  }
+  step('storage refused: blocked or full, the site opens and every choice works for the visit');
+
   // ---------- Offline ----------
   // A context of its own: request interception would bypass the service worker.
   const offline = await browser.newContext({ locale: 'he-IL' });

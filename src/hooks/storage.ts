@@ -1,6 +1,31 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 
 /**
+ * The text saved under `key`, or null. A browser that refuses storage (cookies blocked)
+ * throws on any touch of it: then nothing is saved, and the site still opens.
+ */
+export function readSaved(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Saves `text` under `key`, or removes the key when it is null. A full or blocked storage
+ * (a private window, a quota) loses the save, never the page: the value still lives for the visit.
+ */
+export function writeSaved(key: string, text: string | null): void {
+  try {
+    if (text === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, text);
+  } catch {
+    // Nothing to do: the state in memory is the truth until the page closes.
+  }
+}
+
+/**
  * Reads a value saved in `localStorage`. Anything stored there may have been written by an
  * older release, edited by hand or by another page on the same origin (every project of
  * this GitHub account shares matan0810.github.io), so it is parsed and checked, never cast.
@@ -18,17 +43,9 @@ export function readStored<T>(
   }
 }
 
-/**
- * Saves a value as JSON, or removes the key when it is `undefined`. A full or blocked storage
- * (a private window, a quota) loses the save, never the page: the value still lives for the visit.
- */
+/** Saves a value as JSON, or removes the key when it is `undefined` (`writeSaved`). */
 export function writeStored(key: string, value: unknown): void {
-  try {
-    if (value === undefined) localStorage.removeItem(key);
-    else localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Nothing to do: the state in memory is the truth until the page closes.
-  }
+  writeSaved(key, value === undefined ? null : JSON.stringify(value));
 }
 
 /**
@@ -45,13 +62,12 @@ export function useStored<T>(
   parse: (value: unknown) => T | undefined,
   toSaved: (value: T) => unknown,
 ): [T, Dispatch<SetStateAction<T>>] {
-  const [value, setValue] = useState(() => readStored(localStorage.getItem(key), fallback, parse));
+  const [value, setValue] = useState(() => readStored(readSaved(key), fallback, parse));
   useEffect(() => writeStored(key, toSaved(value)), [key, value, toSaved]);
   useEffect(() => {
     // Fired only in the other tabs, and only when the saved text changed (null: all cleared).
     const onStorage = (e: StorageEvent) => {
-      if (e.key === key || e.key === null)
-        setValue(readStored(localStorage.getItem(key), fallback, parse));
+      if (e.key === key || e.key === null) setValue(readStored(readSaved(key), fallback, parse));
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { readStored, writeStored } from './storage';
+import { readSaved, readStored, writeSaved, writeStored } from './storage';
 
 const whole = (v: unknown) => (typeof v === 'number' && Number.isInteger(v) ? v : undefined);
 
@@ -44,5 +44,18 @@ describe('saving values', () => {
       removeItem: storage.removeItem,
     });
     expect(() => writeStored('k', 1)).not.toThrow();
+  });
+
+  it('survives a browser that refuses storage at all', () => {
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      get: () => {
+        throw new Error('SecurityError');
+      },
+    });
+    expect(readSaved('k')).toBeNull();
+    expect(() => writeSaved('k', 'v')).not.toThrow();
+    expect(() => writeSaved('k', null)).not.toThrow();
+    Reflect.deleteProperty(globalThis, 'localStorage');
   });
 });
