@@ -9,6 +9,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- In the overview, each piece of the chapters' bar opens its chapter's questions, as its row
+  does, and pointing at either lights the other.
+
 ## [1.10.0] - 2026-12-12
 
 ### Added

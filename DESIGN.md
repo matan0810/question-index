@@ -119,7 +119,8 @@ It is read once before studying, so it sits here rather than on every tab.
 Topics ranked by questions (ties by exams), each with its place, the chapter's colour, in how
 many of the exams in view it appears and a bar; 14 shown, the rest behind "more", and those out
 of the syllabus folded away below. Beside them, the chapters as one bar of shares and a row
-each, and the question types as rows filled in proportion. A click opens Questions on it, with
+each (a piece of the bar opens its chapter like its row, and pointing at one lights the other;
+the bar is for the eye and the pointer, the rows for the keyboard and screen readers), and the question types as rows filled in proportion. A click opens Questions on it, with
 the same count (`src/utils/overview.ts`). A question counts under every topic and type it
 touches, so those can add up to more than the questions; under its own chapter only, so the
 chapters add up to the whole.

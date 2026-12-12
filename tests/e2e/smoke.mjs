@@ -208,6 +208,21 @@ async function main() {
   );
   step('overview → questions: a topic opens as many questions as it counts');
 
+  // A piece of the chapters' bar opens its chapter, as its row does.
+  await page.goto(`${url}#/course/discrete`);
+  const piece = page.locator('.chapter-split button').first();
+  await piece.hover();
+  await page.locator('.chapter-list button.is-hot').waitFor({ timeout: 3000 });
+  await piece.click();
+  await page.waitForFunction(
+    () => /tab=search.*chapter=|chapter=.*tab=search/.test(location.hash),
+    null,
+    {
+      timeout: 3000,
+    },
+  );
+  step('overview: a piece of the chapters bar lights its row and opens its chapter');
+
   await page.goto(url);
   await page.locator('.home-hero.is-continue', { hasText: 'מתמטיקה דיסקרטית' }).waitFor();
   await page.locator('.home-go').click();

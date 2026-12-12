@@ -120,14 +120,23 @@
   overflow: hidden;
   border-radius: 14px;
 }
-.chapter-split span {
+.chapter-split button {
   display: grid;
   place-items: center;
   flex-basis: 0;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
   background: var(--c);
+  font: inherit;
   font-size: 13px;
   font-weight: 800;
   color: #fff;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.chapter-split button.is-dim {
+  opacity: 0.4;
 }
 .chapter-list {
   margin: 14px 0 0;
@@ -144,7 +153,8 @@
   font-size: 13.5px;
   color: var(--text);
 }
-.chapter-list button:hover {
+.chapter-list button:hover,
+.chapter-list button.is-hot {
   background: var(--hover-bg);
 }
 .chapter-list i {
