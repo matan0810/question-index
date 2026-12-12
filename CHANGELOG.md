@@ -41,6 +41,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   wrong one ("11%" read "1%"): a number shows whole, or not at all.
 - In the dark theme, links and small actions in the course's colour are lightened so they
   read: in Linear Algebra 2 they were navy on a dark card, almost invisible.
+- On a phone, Back closes the questions' filter sheet and keeps what was chosen in it,
+  instead of leaving the site.
 - For screen readers and voice control, a course page has its main region, the exam list its
   heading, and buttons are named by the text they show.
 - Searching the exams works the same way, and finds an exam by the Hebrew names of its topics,

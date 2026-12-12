@@ -1435,6 +1435,18 @@ async function main() {
     { timeout: 3000 },
   );
 
+  // Back closes the filter sheet, as on any phone sheet, and keeps what was chosen in it.
+  await phone.goto(`${url}#/course/discrete`);
+  await phone.getByRole('tab', { name: 'שאלות' }).click();
+  await phone.getByRole('button', { name: 'סינון', exact: true }).click();
+  await phone.locator('.filter-sheet[open]').waitFor();
+  await phone.locator('.filter-sheet .facet-check:not(.is-whole)').nth(1).click();
+  await phone.waitForFunction(() => /[?&]topic=/.test(location.hash));
+  await phone.goBack();
+  await phone.locator('.filter-sheet').waitFor({ state: 'hidden' });
+  assert.match(phone.url(), /tab=search/, 'Back stays on the questions');
+  await phone.waitForFunction(() => /[?&]topic=/.test(location.hash));
+
   // Where to start opens Practice on a phone, not the header.
   await phone.goto(`${url}#/course/discrete?tab=practice`);
   await phone.locator('.practice-start .topic-link').first().waitFor();
@@ -1474,7 +1486,7 @@ async function main() {
   const tabsTop = await phone.getByRole('tablist').evaluate((el) => el.getBoundingClientRect().top);
   assert.ok(tabsTop < 600, `the tabs start at ${tabsTop}px: they should be on the first screen`);
   step(
-    'phone: the home page and every tab fit the width, the tabs are on the first screen, where to start opens Practice, the filter sheet narrows the questions, an exam opens over the list',
+    'phone: the home page and every tab fit the width, the tabs are on the first screen, where to start opens Practice, the filter sheet narrows the questions and Back closes it, an exam opens over the list',
   );
   await context.close();
 

@@ -649,6 +649,8 @@ Hash addresses, so GitHub Pages serves every one of them.
 | `…&tab=practice&sim=1&simOn=<t>`   | Practice, a quiz on a topic, or `hard`      |
 | `…&activeLecturer=`                | The header's lecturer filter                |
 | `…&guide=1`                        | The first-visit guide, open                 |
+| `…&settings=1`                     | The settings, open; Back closes them        |
+| `…&tab=search&filters=1`           | The phone's filter sheet; Back closes it    |
 
 ## 6. Course data
 

@@ -1,5 +1,5 @@
 import { chapterColorOf } from '../../utils/chapters';
-import { useState } from 'react';
+import { useAddressedPanel } from '../../hooks/useAddressedPanel';
 import type { StudyMarks } from '../../components/question/StudyMenu';
 import { useFamilies } from '../../context/families';
 import { PHONE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
@@ -22,11 +22,14 @@ interface Props extends QuestionData {
   marked: boolean;
 }
 
+// The phone's filter sheet has an address of its own, so Back closes it.
+const FILTERS_PARAM = 'filters';
+
 // Every question in view, searched and filtered by facets: beside them on a wide screen,
 // in a sheet from the bottom on a phone.
 export default function QuestionsTab({ filters, study, marked, ...props }: Props) {
   const phone = useMediaQuery(PHONE_QUERY);
-  const [sheet, setSheet] = useState(false);
+  const sheet = useAddressedPanel(FILTERS_PARAM);
   const { summary } = useFamilies();
   // An unknown family id (an old or mistyped address) is ignored rather than showing nothing.
   const family = filters.family ? summary(filters.family) : undefined;
@@ -45,17 +48,9 @@ export default function QuestionsTab({ filters, study, marked, ...props }: Props
 
   return (
     <div className="questions">
-      <SearchBar
-        filters={filters}
-        search={search}
-        onOpenFilters={phone ? () => setSheet(true) : null}
-      />
+      <SearchBar filters={filters} search={search} onOpenFilters={phone ? sheet.show : null} />
       {phone ? (
-        <FilterSheet
-          open={sheet}
-          onClose={() => setSheet(false)}
-          action={showQuestions(results.length)}
-        >
+        <FilterSheet open={sheet.open} onClose={sheet.close} action={showQuestions(results.length)}>
           {panel}
         </FilterSheet>
       ) : (
