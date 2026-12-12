@@ -764,13 +764,15 @@ button.filter-chip[aria-expanded='true'] {
 }
 
 /* ---------- Dialogs (Dialog) ---------- */
-.dialog-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 16px;
+.dialog-frame {
+  width: min(440px, 100% - 32px);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+.dialog-frame::backdrop {
   background: #0007;
   animation: overlay-in 0.15s ease;
 }

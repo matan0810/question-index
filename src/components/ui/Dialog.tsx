@@ -1,4 +1,4 @@
-import { useEffect, useId, type ReactNode, type RefObject } from 'react';
+import { useEffect, useId, useRef, type ReactNode, type RefObject } from 'react';
 
 interface Props {
   title: ReactNode;
@@ -11,9 +11,10 @@ interface Props {
   children: ReactNode;
 }
 
-// A modal dialog over the page: Escape and a tap outside close it, the focus starts on the
-// control given and goes back to where it was. `onClose` should keep its identity between
-// renders (useCallback), or the focus would jump back on every render.
+// A modal dialog over the page, native, so the page behind is inert and Tab stays inside.
+// Escape and a tap outside close it, the focus starts on the control given and goes back to
+// where it was. `onClose` should keep its identity between renders (useCallback), or the
+// focus would jump back on every render.
 export default function Dialog({
   title,
   role = 'dialog',
@@ -23,10 +24,12 @@ export default function Dialog({
   children,
 }: Props) {
   const titleId = useId();
+  const ref = useRef<HTMLDialogElement>(null);
 
   // The focus goes back where it was when the dialog closes, as a keyboard user expects.
   useEffect(() => {
     const opener = document.activeElement;
+    ref.current?.showModal();
     return () => {
       if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
     };
@@ -34,28 +37,25 @@ export default function Dialog({
 
   useEffect(() => {
     focus.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      // Inside another modal dialog (the settings), Escape would close that one too.
-      e.preventDefault();
-      onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [focus, onClose]);
+  }, [focus]);
 
+  // The card is inside the dialog's frame, so a click on the frame itself is outside the card.
   return (
-    <div className="dialog-backdrop" onClick={onClose}>
-      <div
-        className={className ? `dialog ${className}` : 'dialog'}
-        role={role}
-        aria-modal="true"
-        aria-labelledby={titleId}
-        onClick={(e) => e.stopPropagation()}
-      >
+    <dialog
+      ref={ref}
+      className="dialog-frame"
+      role={role === 'alertdialog' ? role : undefined}
+      aria-labelledby={titleId}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => e.target === ref.current && onClose()}
+    >
+      <div className={className ? `dialog ${className}` : 'dialog'}>
         <h2 id={titleId}>{title}</h2>
         {children}
       </div>
-    </div>
+    </dialog>
   );
 }

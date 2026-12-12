@@ -1473,6 +1473,16 @@ async function main() {
   const sendButton = dialog.getByRole('button', { name: 'שליחה' });
   assert.ok(await sendButton.isDisabled(), 'nothing to send before an answer');
   assert.equal(await dialog.getByRole('textbox').count(), 0, 'the box waits for an answer');
+  for (let i = 0; i < 8; i++) {
+    await rp.keyboard.press('Tab');
+    assert.ok(
+      await rp.evaluate(
+        () =>
+          document.activeElement === document.body || !!document.activeElement?.closest('dialog'),
+      ),
+      'Tab keeps the focus inside the dialog',
+    );
+  }
   await dialog.getByRole('button', { name: 'משהו אחר' }).click();
   assert.ok(await sendButton.isDisabled(), '"other" needs words');
   await dialog.getByRole('textbox').fill('בדיקה');
