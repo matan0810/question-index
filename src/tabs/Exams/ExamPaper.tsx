@@ -89,7 +89,7 @@ export default function ExamPaper(props: Props) {
               all
             />
           )}
-          {!covered && <PrintButton />}
+          <PrintButton hidden={covered} />
           <PaperPager {...neighbours} onOpen={onOpen} compact />
         </div>
       </header>

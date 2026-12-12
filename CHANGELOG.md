@@ -29,6 +29,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Fixed
 
+- Showing a covered exam no longer moves the buttons beside its title: printing has its place
+  kept while the questions are covered.
 - A browser that refuses storage (cookies blocked) no longer shows a blank page, and one that
   refuses to save (a private window, full storage) no longer breaks the page when a year or
   the theme is chosen: what was chosen stays until the page is closed.

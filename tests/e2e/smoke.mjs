@@ -1222,9 +1222,14 @@ async function main() {
     await page.locator('.paper-question:not(.is-missing)').count(),
     'every question on the paper is covered',
   );
+  const pagerBox = () => page.locator('.paper-head-tools > :first-child').boundingBox();
+  const pagerBefore = await pagerBox();
   await page.locator('.paper-head').getByRole('button', { name: 'הצגת השאלות' }).click();
   await paperCover.waitFor({ state: 'detached' });
   assert.equal(await page.locator('.exam-paper .covered').count(), 0, 'one eye shows them all');
+  // Printing comes with the questions shown, in a place kept for it: nothing moves.
+  await page.locator('.paper-head').getByRole('button', { name: 'להדפסה' }).waitFor();
+  assert.deepEqual(await pagerBox(), pagerBefore, 'the eye stays where it was');
   await page.locator('.paper-head').getByRole('button', { name: 'הסתרת השאלות' }).click();
   await paperCover.waitFor();
   await paperCover.getByRole('button', { name: 'לחיצה להצגה' }).click();

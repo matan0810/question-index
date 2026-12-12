@@ -2,11 +2,14 @@ import { STRINGS } from '../../strings';
 import Icon from './Icon';
 
 // Prints the page's print sheet (`.print-sheet`) alone, as a clean paper: see print.css.
-export default function PrintButton() {
+// `hidden` keeps its place, so the buttons beside it never move when it comes and goes.
+export default function PrintButton({ hidden = false }: { hidden?: boolean }) {
   return (
     <button
       type="button"
-      className="print-button"
+      className={hidden ? 'print-button is-held' : 'print-button'}
+      inert={hidden}
+      aria-hidden={hidden || undefined}
       aria-label={STRINGS.print}
       title={STRINGS.print}
       onClick={() => window.print()}
