@@ -1440,8 +1440,16 @@ async function main() {
   await phone.getByRole('tab', { name: 'שאלות' }).click();
   await phone.getByRole('button', { name: 'סינון', exact: true }).click();
   await phone.locator('.filter-sheet[open]').waitFor();
+  const beforeBack = await action.textContent();
   await phone.locator('.filter-sheet .facet-check:not(.is-whole)').nth(1).click();
   await phone.waitForFunction(() => /[?&]topic=/.test(location.hash));
+  // The router renders in a transition, after the address changes: Back pressed before that
+  // render would be merged with the choice, which no hand is fast enough to do.
+  await phone.waitForFunction(
+    (text) => document.querySelector('.filter-sheet-action')?.textContent !== text,
+    beforeBack,
+    { timeout: 3000 },
+  );
   await phone.goBack();
   await phone.locator('.filter-sheet').waitFor({ state: 'hidden' });
   assert.match(phone.url(), /tab=search/, 'Back stays on the questions');

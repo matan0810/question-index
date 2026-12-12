@@ -81,6 +81,23 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
     }
   });
 
+  // The date is shown as written, so it is a real dd.mm.yy day near the exam's
+  // year, or empty when unknown: never a bare year or a placeholder of zeros.
+  it.each(EXAMS.flatMap((exam) => (exam.date ? [[exam.code, exam.date, exam.year] as const] : [])))(
+    '%s has a real date (%s)',
+    (_code, date, year) => {
+      const match = /^(\d{2})\.(\d{2})\.(\d{2})$/.exec(date);
+      expect(match, 'dd.mm.yy').not.toBeNull();
+      const [day, month, yy] = (match ?? []).slice(1).map(Number);
+      const full =
+        2000 + (yy ?? 0) > new Date().getFullYear() ? 1900 + (yy ?? 0) : 2000 + (yy ?? 0);
+      const asDate = new Date(full, (month ?? 0) - 1, day);
+      expect(asDate.getDate(), 'a real calendar day').toBe(day);
+      expect(asDate.getMonth() + 1, 'a real month').toBe(month);
+      expect(Math.abs(full - year), 'near the exam year').toBeLessThanOrEqual(1);
+    },
+  );
+
   it.each(allQuestions)('%s has its text', (_key, q) => {
     expect(q.summary.trim()).not.toBe('');
   });

@@ -5,7 +5,7 @@ export const EXAMS: Exam[] = [
     code: '2006_ב_I',
     year: 2006,
     moed: 'ב',
-    date: '2006',
+    date: '',
     chapter_structure: '25/40/35',
     questions: [
       {
@@ -98,7 +98,7 @@ export const EXAMS: Exam[] = [
     code: '2006_ב_II',
     year: 2006,
     moed: 'ב',
-    date: '2006',
+    date: '',
     chapter_structure: '25/40/35',
     questions: [
       {
@@ -413,7 +413,7 @@ export const EXAMS: Exam[] = [
     code: '2017_א_I',
     year: 2017,
     moed: 'א',
-    date: '4.07.17',
+    date: '04.07.17',
     chapter_structure: '30/30/42',
     questions: [
       {
@@ -493,7 +493,7 @@ export const EXAMS: Exam[] = [
     code: '2017_ב_II',
     year: 2017,
     moed: 'ב',
-    date: '2017',
+    date: '',
     chapter_structure: '30/30/42',
     questions: [
       {
@@ -544,7 +544,7 @@ export const EXAMS: Exam[] = [
     code: '2018_א_I',
     year: 2018,
     moed: 'א',
-    date: '5.07.18',
+    date: '05.07.18',
     chapter_structure: '30/40/32',
     questions: [
       {
@@ -648,7 +648,7 @@ export const EXAMS: Exam[] = [
     code: '2018_ב_II',
     year: 2018,
     moed: 'ב',
-    date: '8.08.18',
+    date: '08.08.18',
     chapter_structure: '30/40/32',
     questions: [
       {
@@ -751,7 +751,7 @@ export const EXAMS: Exam[] = [
     code: '2019_א_I',
     year: 2019,
     moed: 'א',
-    date: '4.07.19',
+    date: '04.07.19',
     chapter_structure: '30/40/32',
     questions: [
       {
@@ -854,7 +854,7 @@ export const EXAMS: Exam[] = [
     code: '2019_ב_II',
     year: 2019,
     moed: 'ב',
-    date: '2019',
+    date: '',
     chapter_structure: '?/?/32',
     questions: [
       {
@@ -1281,7 +1281,7 @@ export const EXAMS: Exam[] = [
     code: '2023_א_I',
     year: 2023,
     moed: 'א',
-    date: '2023',
+    date: '',
     chapter_structure: '26/26/50',
     questions: [
       {
@@ -1394,7 +1394,7 @@ export const EXAMS: Exam[] = [
     code: '2023_ב_II',
     year: 2023,
     moed: 'ב',
-    date: '2023',
+    date: '',
     chapter_structure: '26/26/50',
     questions: [
       {

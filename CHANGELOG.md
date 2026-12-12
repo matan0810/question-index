@@ -43,6 +43,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   read: in Linear Algebra 2 they were navy on a dark card, almost invisible.
 - On a phone, Back closes the questions' filter sheet and keeps what was chosen in it,
   instead of leaving the site.
+- Exam dates: Calculus 2 and Linear Algebra 2 no longer show a bare year or "00.00.06" as a
+  date.
 - For screen readers and voice control, a course page has its main region, the exam list its
   heading, and buttons are named by the text they show.
 - Searching the exams works the same way, and finds an exam by the Hebrew names of its topics,

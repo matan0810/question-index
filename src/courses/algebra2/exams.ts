@@ -166,7 +166,7 @@ export const EXAMS: Exam[] = [
     year: 2006,
     moed: 'ב',
     semester: 'spring',
-    date: '00.00.06',
+    date: '',
     lecturers: ['מר שמואל ברגר', "פרופ' אהוד פרידגוט"],
     duration_hours: 3,
     total_points: 105,
