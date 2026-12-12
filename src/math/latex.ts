@@ -15,6 +15,11 @@ export interface MathHtml {
 // cards. `null` means KaTeX failed and the source should be shown as text.
 const cache = new Map<string, MathHtml | null>();
 
+// A Hebrew word inside a formula (`\\text{או}`) is meant: KaTeX has no metrics for Hebrew
+// letters and warns, but the browser's font draws them well. Anything else still warns.
+const HEBREW = /[\u0590-\u05FF]/;
+const strict = (_code: string, message: string) => (HEBREW.test(message) ? 'ignore' : 'warn');
+
 export function renderLatex(latex: string): MathHtml | null {
   const cached = cache.get(latex);
   if (cached !== undefined) return cached;
@@ -22,6 +27,7 @@ export function renderLatex(latex: string): MathHtml | null {
   try {
     const html = katex.renderToString(latex, {
       throwOnError: false,
+      strict,
       displayMode: false,
       output: 'html',
     });
