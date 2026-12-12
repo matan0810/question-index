@@ -21,7 +21,7 @@
   color: var(--text);
 }
 .insight-base .text-button {
-  color: var(--course);
+  color: var(--course-ink);
 }
 
 /* ---------- A card ---------- */
@@ -624,5 +624,5 @@ button.ask-part:focus-visible {
   line-height: 1.6;
 }
 .changes-short .text-button {
-  color: var(--course);
+  color: var(--course-ink);
 }

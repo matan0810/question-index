@@ -206,7 +206,7 @@
   inset-block-start: 50%;
   inset-inline-end: 14px;
   translate: 0 -50%;
-  color: var(--course);
+  color: var(--course-ink);
   pointer-events: none;
 }
 :root[data-dark] .native-select svg {
@@ -224,7 +224,7 @@
   border: 1px solid var(--border);
   border-radius: 50%;
   background: none;
-  color: var(--course);
+  color: var(--course-ink);
   cursor: pointer;
   transition:
     background-color 0.15s,
@@ -520,7 +520,7 @@ button.filter-chip[aria-expanded='true'] {
 }
 .year-presets button[aria-pressed='true'] {
   border-color: var(--course);
-  color: var(--course);
+  color: var(--course-ink);
 }
 .filter-chip-clear {
   display: grid;
@@ -1070,7 +1070,7 @@ button.filter-chip[aria-expanded='true'] {
   border-radius: 99px;
   background: color-mix(in srgb, var(--course) 14%, transparent);
   font-weight: 800;
-  color: var(--course);
+  color: var(--course-ink);
 }
 
 /* ---------- First-visit guide ---------- */

@@ -101,7 +101,7 @@
 }
 .heat-year.is-latest b,
 .heat-year.is-latest small {
-  color: var(--course);
+  color: var(--course-ink);
 }
 :root[data-dark] .heat-year.is-latest b,
 :root[data-dark] .heat-year.is-latest small {

@@ -23,6 +23,8 @@ The direction is editorial, like a printed study booklet: warm paper (`--bg`), b
 Frank Ruhl Libre for numbers and Heebo for text, square cards with a hard 2px offset shadow.
 Each course has its own colour, the colour of its first chapter, carried by the title, the
 course card, the active tab, the bars and the main buttons (`--action`; green outside a course).
+Text in the course's colour (links, small actions) uses `--course-ink`: the colour itself, and
+on the dark theme the colour mixed 55% with white, so even a navy course reads on a dark card.
 Switching between light and dark cross-fades the whole page in about a quarter of a second
 (a view transition), and every colour changes in the same frame, so no control lags behind;
 with reduced motion, or in a browser without view transitions, it changes at once.

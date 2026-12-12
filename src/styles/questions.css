@@ -214,7 +214,7 @@
   padding: 3px 6px;
   border-radius: 8px;
   font-size: 13px;
-  color: var(--course);
+  color: var(--course-ink);
 }
 .facet-more:hover {
   background: color-mix(in oklab, var(--course) 10%, transparent);

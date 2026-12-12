@@ -51,7 +51,7 @@
   color: var(--subdued);
 }
 .home-hero.is-continue p {
-  color: var(--course);
+  color: var(--course-ink);
 }
 :root[data-dark] .home-hero.is-continue h1,
 :root[data-dark] .home-hero.is-continue p {
@@ -133,7 +133,7 @@ section + section .home-university {
 .course-card-head b {
   font-size: 24px;
   font-weight: 900;
-  color: var(--course);
+  color: var(--course-ink);
 }
 :root[data-dark] .course-card-head b {
   color: color-mix(in oklab, var(--course) 55%, #fff);

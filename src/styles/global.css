@@ -131,14 +131,21 @@ textarea {
 /* ============================================================
    PAGES
    ============================================================ */
-/* Dark keeps the button's colour; its outline and text are lightened to read on dark. */
-:root[data-dark] .course-page {
-  --action-ink: color-mix(in oklab, var(--course) 55%, #fff);
+/* Text in a course's colour: the colour itself, lightened on dark so it reads there (a navy
+   link on a dark card would all but vanish). Set where `--course` is set. */
+.course-page,
+.course-card,
+.home-hero {
+  --course-ink: var(--course);
 }
+:root[data-dark] :is(.course-page, .course-card, .home-hero) {
+  --course-ink: color-mix(in oklab, var(--course) 55%, #fff);
+}
+/* Dark keeps the button's colour; its outline and text are lightened to read on dark. */
 .course-page {
   --action: var(--course);
   --action-text: #fff;
-  --action-ink: var(--course);
+  --action-ink: var(--course-ink);
 
   min-height: 100vh;
   direction: rtl;

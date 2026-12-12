@@ -263,7 +263,7 @@
 }
 .paper-pager button svg {
   flex: none;
-  color: var(--course);
+  color: var(--course-ink);
 }
 .paper-pager span {
   display: grid;
@@ -296,16 +296,10 @@
   padding: 0;
   border-radius: 50%;
 }
-:root[data-dark] .paper-pager button svg,
-:root[data-dark] .paper-back,
-:root[data-dark] .insight-base .text-button,
-:root[data-dark] .changes-short .text-button {
-  color: color-mix(in oklab, var(--course) 55%, #fff);
-}
 .paper-back {
   margin-bottom: 10px;
   padding-inline-start: 0;
-  color: var(--course);
+  color: var(--course-ink);
 }
 .paper-head-tools {
   display: flex;
