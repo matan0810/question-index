@@ -82,7 +82,6 @@ export interface StudyPlanState {
   /** Where the walk stopped today: a question's key, or none. */
   walkAt: string;
   setWalkAt: (key: string) => void;
-  /** For the last days: the newest exam with nothing solved in it, else the newest. */
   /** Builds the plan, or changes it, with the student's settings and the topics they know. */
   setExam: (day: Day, tuning: Tuning, known: readonly string[]) => void;
   /** The settings now, the defaults before a plan. */
