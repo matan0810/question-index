@@ -22,6 +22,8 @@ export interface SessionProps extends QuestionLinks {
   shown?: (key: string) => void;
   /** What the end offers beside going back. */
   end?: ReactNode;
+  /** One more question of a topic, returning its key; null when it has none to give. */
+  more?: (topic: string) => (() => string | null) | null;
   back: () => void;
   chapterColor: (chapter: string) => string;
   goToExam: (code: string) => void;
@@ -31,7 +33,7 @@ export interface SessionProps extends QuestionLinks {
 // Every practice session, whatever its source: one question at a time with back and next, the
 // same head, and the same end. Next moves only when asked, so a mark never skips a question.
 export default function Session(props: SessionProps) {
-  const { kicker, title, steps, at, go, shown, end, back, chapterColor, ...rest } = props;
+  const { kicker, title, steps, at, go, shown, end, more, back, chapterColor, ...rest } = props;
   const { goToExam, study, ...links } = rest;
   const ref = useRef<HTMLElement>(null);
   const atEnd = at === WALK_END;
@@ -44,19 +46,44 @@ export default function Session(props: SessionProps) {
   useEffect(() => {
     ref.current?.scrollIntoView({ block: 'start' });
   }, [key, atEnd]);
+  const head = (shownAt: number, name: ReactNode) => (
+    <SessionHead
+      kicker={kicker}
+      title={name}
+      at={shownAt}
+      steps={steps.map((s) => ({ key: s.found.key, done: study.isDone(s.found.key) }))}
+      go={go}
+      back={back}
+    />
+  );
+  const last = steps.at(-1);
 
   if (!step)
     return (
       <section className="questions-main walk" ref={ref}>
-        <SessionHead kicker={kicker} title={title} at={0} of={steps.length} back={back} />
+        {head(0, title)}
         <SessionEnd keys={steps.map((s) => s.found.key)} study={study}>
           {end}
         </SessionEnd>
+        {last && (
+          <nav className="walk-nav" aria-label={STRINGS.sessionEnd}>
+            <button
+              type="button"
+              className="pill-button is-ghost"
+              onClick={() => go(last.found.key)}
+            >
+              <Icon name="chevronStart" size={16} />
+              {STRINGS.walkPrev}
+            </button>
+          </nav>
+        )}
       </section>
     );
 
   const prev = steps[index - 1];
   const next = steps[index + 1];
+  // At a topic's last question, the walk may give one more of it before going on.
+  const addOne = step.lastOfTopic && !step.tag ? (more?.(step.topic) ?? null) : null;
   const nextLabel = !next
     ? STRINGS.walkDone
     : step.lastOfTopic && !next.tag
@@ -64,20 +91,15 @@ export default function Session(props: SessionProps) {
       : STRINGS.walkNext;
   return (
     <section className="questions-main walk" ref={ref}>
-      <SessionHead
-        kicker={kicker}
-        title={
-          title ?? (
-            <>
-              {step.tag && <PlanTag tag={step.tag} />}
-              {links.topicName(step.topic)}
-            </>
-          )
-        }
-        at={index + 1}
-        of={steps.length}
-        back={back}
-      />
+      {head(
+        index + 1,
+        title ?? (
+          <>
+            {step.tag && <PlanTag tag={step.tag} />}
+            {links.topicName(step.topic)}
+          </>
+        ),
+      )}
       <ol className="questions-list">
         <QuestionRow
           key={key}
@@ -90,6 +112,19 @@ export default function Session(props: SessionProps) {
           {...links}
         />
       </ol>
+      {addOne && (
+        <button
+          type="button"
+          className="text-button practice-link walk-more"
+          onClick={() => {
+            const added = addOne();
+            if (added) go(added);
+          }}
+        >
+          <Icon name="plus" size={15} />
+          {STRINGS.ladderMore}
+        </button>
+      )}
       <nav className="walk-nav" aria-label={walkCount(index + 1, steps.length)}>
         {prev && (
           <button type="button" className="pill-button is-ghost" onClick={() => go(prev.found.key)}>

@@ -4,7 +4,17 @@ import type { Exam, Trap } from '../../courses/types';
 import { exam, question } from '../../test/fixtures';
 import { questionKeysByTopic } from '../insights';
 import { questionKey } from '../keys';
-import { courseLadders, LADDER_SIZE, topicQuestions, withMore, type Rung } from '../ladder';
+import {
+  courseLadders,
+  ladderSize,
+  LADDER_MAX,
+  LADDER_MIN,
+  LADDER_SIZE,
+  sizedLadder,
+  topicQuestions,
+  withMore,
+  type Rung,
+} from '../ladder';
 import { topicPriority } from '../priority';
 import { examOfKey, reservedCodes } from '../reserved';
 import { practiceTopics } from '../studyPlan';
@@ -106,6 +116,31 @@ describe('withMore', () => {
     expect(one.at(-1)?.role).toBe('more');
     expect(withMore(ladder, all, 99)).toHaveLength(all.length);
     expect(withMore(ladder, all, 0)).toEqual(ladder);
+  });
+});
+
+describe('ladderSize', () => {
+  it('gives more questions to a topic the more days it has', () => {
+    expect(ladderSize(18, 3)).toBe(LADDER_MIN);
+    expect(ladderSize(12, 6)).toBe(4);
+    expect(ladderSize(5, 10)).toBe(LADDER_MAX);
+    expect(ladderSize(10, 4)).toBeGreaterThan(ladderSize(10, 2));
+  });
+  it('falls back to the usual ladder with no topics or no days', () => {
+    expect(ladderSize(0, 4)).toBe(LADDER_SIZE);
+    expect(ladderSize(4, 0)).toBe(LADDER_SIZE);
+  });
+});
+
+describe('sizedLadder', () => {
+  it('cuts the ladder or grows it in ladder order, then adds what was asked', () => {
+    const { keys } = practiceTopics(['sum'], questionKeysByTopic(EXAMS), new Set());
+    const all = topicQuestions(EXAMS, keys).get('sum') ?? [];
+    const ladder = ladderFor('sum');
+    expect(sizedLadder(ladder, all, 1, 0)).toEqual(ladder.slice(0, 1));
+    expect(sizedLadder(ladder, all, 1, 1)).toHaveLength(2);
+    expect(sizedLadder(ladder, all, ladder.length, 0)).toEqual(ladder);
+    expect(sizedLadder(ladder, all, 99, 0)).toHaveLength(all.length);
   });
 });
 

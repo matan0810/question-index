@@ -11,6 +11,11 @@ import type { Found } from './questionSearch';
 
 /** How many questions a topic's ladder holds, when it has that many to give. */
 export const LADDER_SIZE = 3;
+/** About how many questions a day of study holds, from which a topic's share is set. */
+export const DAY_QUESTIONS = 8;
+/** However full or empty the days, a topic gives at least this many questions, at most the other. */
+export const LADDER_MIN = 2;
+export const LADDER_MAX = 6;
 /** A family stands for a topic when at least this many of its questions are mainly about it. */
 const FAMILY_MIN = 2;
 
@@ -147,4 +152,28 @@ export function courseLadders(
   practiceKeys: ReadonlyMap<string, readonly string[]>,
 ): Map<string, Rung[]> {
   return laddersOf(topicQuestions(exams, practiceKeys), traps);
+}
+
+/**
+ * How many questions each topic gives, from how many topics share how many days: more days
+ * per topic, more questions. DESIGN.md, "Topic ladder".
+ */
+export function ladderSize(topics: number, days: number): number {
+  if (topics < 1 || days < 1) return LADDER_SIZE;
+  const share = Math.round((DAY_QUESTIONS * days) / topics);
+  return Math.min(LADDER_MAX, Math.max(LADDER_MIN, share));
+}
+
+/**
+ * A topic's ladder cut or grown to `size`, then with `more` the student asked for: the
+ * ladder's own questions first, then the next ones in ladder order.
+ */
+export function sizedLadder(
+  ladder: readonly Rung[],
+  questions: readonly Candidate[],
+  size: number,
+  more: number,
+): Rung[] {
+  const base = ladder.slice(0, size);
+  return withMore(base, questions, Math.max(0, size - base.length) + more);
 }

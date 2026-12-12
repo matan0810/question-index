@@ -184,19 +184,34 @@
   align-items: center;
   gap: 10px;
 }
-.session-bar {
+.session-steps {
+  display: flex;
+  gap: 3px;
+  margin-block-start: 6px;
+}
+/* A thin step with a tall target: each question can be gone to straight away. */
+.session-step {
+  flex: 1;
+  min-inline-size: 0;
+  padding-block: 8px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.session-step i {
   display: block;
   block-size: 6px;
-  margin-block-start: 10px;
   border-radius: 99px;
   background: var(--well);
-  overflow: hidden;
 }
-.session-bar i {
-  display: block;
-  block-size: 100%;
-  border-radius: 99px;
+.session-step.is-done i {
+  background: color-mix(in srgb, var(--course) 45%, var(--well));
+}
+.session-step[aria-current='step'] i {
   background: var(--course);
+}
+.session-step:hover i {
+  outline: 2px solid color-mix(in srgb, var(--course) 35%, transparent);
 }
 .session-end .ladder-finish {
   justify-content: start;
@@ -266,14 +281,10 @@
   background: var(--card-bg);
   font-weight: 700;
 }
-.walk-end-topics .pill-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding-block: 6px;
-  font-size: 14px;
+/* A quiet mark, not a button that reads as "go on": pressed in a row it marked every topic. */
+.walk-finish[aria-pressed='false'] {
+  color: var(--subdued);
 }
-/* In a list, unmarked stays quiet and marked stands out, so the eye finds what is finished. */
 
 /* ---------- The simulation: one column, the paper's look, nothing that hints ---------- */
 .sim {
@@ -756,8 +767,7 @@ button.plan-topic:hover {
   font-weight: 700;
   color: var(--dark);
 }
-.pill-button.is-ghost,
-.walk-end-topics .pill-button[aria-pressed='false'] {
+.pill-button.is-ghost {
   border: 1px solid var(--action-ink);
   background: none;
   color: var(--action-ink);
@@ -1041,4 +1051,11 @@ button.plan-cal-day {
 }
 .plan-chapter .plan-chips {
   margin-block: 8px 6px;
+}
+.walk-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: start;
+  margin-block-start: 12px;
 }

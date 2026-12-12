@@ -719,7 +719,7 @@ async function main() {
   await plan.getByRole('button', { name: 'להתחיל את היום' }).click();
   await page.waitForFunction(() => /[?&]walk=/.test(location.hash));
   const walkCount = page.locator('.walk-count');
-  const total = Number(/מתוך (\d+)/.exec(await walkCount.innerText())?.[1]);
+  let total = Number(/מתוך (\d+)/.exec(await walkCount.innerText())?.[1]);
   assert.ok(total > 3, `a day of several questions, not ${total}`);
   assert.equal(await page.locator('.question-row').count(), 1, 'one question at a time');
   assert.equal(await page.getByRole('button', { name: 'הקודמת' }).count(), 0, 'no back at first');
@@ -728,6 +728,18 @@ async function main() {
     await page.locator('.walk-next').click();
     await walkCount.getByText(`שאלה ${i + 2} מתוך`).waitFor();
   }
+  // At a topic's last question it may give one more before the next topic.
+  const lastOfTopic = Number(/שאלה (\d+)/.exec(await walkCount.innerText())?.[1]);
+  await page.getByRole('button', { name: 'עוד שאלה בנושא' }).click();
+  await walkCount.getByText(`שאלה ${lastOfTopic + 1} מתוך ${total + 1}`, { exact: true }).waitFor();
+  total += 1;
+  // Each question has its step in the head, to go straight to it.
+  const steps = page.locator('.session-steps button');
+  assert.equal(await steps.count(), total, 'a step for each question');
+  await steps.first().click();
+  await walkCount.getByText(`שאלה 1 מתוך ${total}`, { exact: true }).waitFor();
+  await steps.nth(lastOfTopic).click();
+  await walkCount.getByText(`שאלה ${lastOfTopic + 1} מתוך`).waitFor();
   const at = await walkCount.innerText();
   await nextTopic.click();
   await page.getByRole('button', { name: 'הקודמת' }).click();
@@ -738,14 +750,30 @@ async function main() {
   await walkCount.getByText(at, { exact: true }).waitFor();
   await page.goto(`${url}#/course/discrete?tab=search&walk=end`);
   await page.getByRole('heading', { name: `סיימתם ${total} שאלות` }).waitFor();
+  // The end goes back to the last question too.
+  await page.locator('.session-end + .walk-nav').getByRole('button', { name: 'הקודמת' }).click();
+  await walkCount.getByText(`שאלה ${total} מתוך ${total}`, { exact: true }).waitFor();
+  await page.locator('.walk-next').click();
   const mark = page.locator('.walk-end-topics button').last();
+  const marked = () =>
+    page.waitForFunction(
+      (on) =>
+        [...document.querySelectorAll('.walk-end-topics button')]
+          .at(-1)
+          ?.getAttribute('aria-pressed') === on,
+      String(on),
+    );
+  let on = true;
   await mark.click();
-  await page.waitForFunction(
-    () =>
-      [...document.querySelectorAll('.walk-end-topics button')]
-        .at(-1)
-        ?.getAttribute('aria-pressed') === 'true',
-  );
+  await marked();
+  // A mark made by mistake is taken back from the line that says it was made.
+  await page.getByRole('status').getByText('הנושא סומן כנושא שסיימתם.').waitFor();
+  await page.getByRole('status').getByRole('button', { name: 'לבטל' }).click();
+  on = false;
+  await marked();
+  await mark.click();
+  on = true;
+  await marked();
   await page.getByRole('button', { name: 'עוד נושא להיום' }).click();
   await walkCount.getByText(`מתוך`).waitFor();
   // It joins today before the review question, so the walk grows and goes on from there.

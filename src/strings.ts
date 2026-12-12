@@ -67,6 +67,7 @@ export const STRINGS = {
   sessionToday: 'שאלות היום',
   sessionReview: 'שאלת חזרה',
   sessionEnd: 'סוף',
+  sessionSteps: 'השאלות',
   practiceGo: 'לתרגל',
   practiceMore: 'עוד דרכים לתרגל',
   practiceQuizHint: 'כמה שאלות מנושא אחד, בזמן.',
@@ -171,6 +172,12 @@ export const STRINGS = {
   planChangeDate: 'שינוי תאריך המבחן',
   planReservedMenu: 'מבחנים שנשמרים לסימולציה',
   planDeleted: 'התוכנית נמחקה.',
+  planChangedMoved: 'הנושא הועבר.',
+  planChangedDropped: 'הנושא הוצא מהתוכנית.',
+  planChangedRestored: 'הנושא חזר לתוכנית.',
+  planChangedFinished: 'הנושא סומן כנושא שסיימתם.',
+  planChangedUnfinished: 'הסימון הוסר.',
+  planChangedAdded: 'הנושא נוסף להיום.',
   planUndo: 'לבטל',
 
   // Exams kept for a simulation.
@@ -588,6 +595,7 @@ export const topicsCount = (known: number, total: number) =>
 export const planTopicActions = (topic: string) => `פעולות על הנושא: ${topic}`;
 export const planRestoreTopic = (topic: string) => `${STRINGS.planRestore}: ${topic}`;
 export const walkCount = (at: number, of: number) => `שאלה ${at} מתוך ${of}`;
+export const walkStepLabel = (n: number, done: boolean) => `שאלה ${n}${done ? ', פתרתי' : ''}`;
 export const sessionDone = (n: number) => (n === 1 ? 'סיימתם שאלה אחת' : `סיימתם ${n} שאלות`);
 /** The marks over a session's questions, those there are: solved, hard, for later. */
 export const sessionTally = (t: { done: number; hard: number; later: number }) =>

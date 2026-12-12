@@ -157,7 +157,9 @@ address rather than adding to the history, so Back leaves the session; a session
 or by another tab opens again on the question it showed last, while the course stays open (in
 memory, not saved). The header's years and lecturer are left out of Practice, which draws on
 every exam, and its numbers count every exam: a filter tapped there by mistake did nothing but
-cost the student their place. After the last one the same end for all:
+cost the student their place. Under the head, a step for each question shows where the
+student is and goes straight to any of them, marked once solved. After the last one the same
+end for all, with "הקודמת" back to the last question:
 "סיימתם N שאלות", the session's questions by the student's marks ("נפתרו", "קשה", "להמשך", those
 there are), and what its source offers next: for a topic, "סיימתי את הנושא" (with a plan), "לנושא
 הבא" (the next in syllabus order that has questions), "עוד שאלה בנושא" (with a plan) and all its
@@ -408,10 +410,19 @@ looks around.
   topics in order with their ladders (added questions included), then the review question; a
   question two topics share is walked once. The screen shows only "שאלה N מתוך M", the topic,
   the question with its marks, and back and next; no time estimates. Next moves only when
-  pressed, never on a mark. At a topic's last question next reads "לנושא הבא". It is a session
-  like any other (see Practice). After the last question, the end lists the day's topics to mark finished, with
-  "עוד נושא להיום" and "בחירת נושא", which walk on to the topic added. Where the walk stopped is
-  saved for the day, and the card then offers "להמשיך" at that question.
+  pressed, never on a mark. At a topic's last question next reads "לנושא הבא", and a quiet
+  "עוד שאלה בנושא" above it gives one more of the topic first. It is a session like any other
+  (see Practice). After the last question, the end goes back to it ("הקודמת") and lists the
+  day's topics, each with a quiet "סיימתי" chip, not a button that reads as "go on" (the
+  owner pressed a row of them by mistake, 2026-12-12), with "עוד נושא להיום" and "בחירת נושא",
+  which walk on to the topic added. Where the walk stopped is saved for the day, and the card
+  then offers "להמשיך" at that question.
+- **Every change can be taken back** (the owner's choice): moving a topic, taking it out or
+  back, marking it finished or not, adding one to today. The card and the walk's end then say
+  what was done ("הנושא הועבר.") with "לבטל", which puts the plan back as it was before it,
+  keeping where the walk stopped. Only the last change, kept until the next one (in memory, not
+  saved); building or deleting the plan forgets it. A deleted plan's own "לבטל" goes after 10
+  seconds.
 - **Hard comes back** (`src/utils/planHard.ts`; the owner chose a row in today's list and left
   the rules to the student's comfort): a question marked hard returns 1, 3, 7 and 14 days after
   the plan first saw the mark, each gap counted from its last return, and then no more. A return
@@ -488,7 +499,7 @@ looks around.
 
 ### Topic ladder
 
-What the study plan gives for a topic: up to 3 of its questions, solved in order
+What the study plan gives for a topic: a few of its questions, solved in order
 (`src/utils/ladder.ts`), in Practice at the address `?tab=practice&ladder=<topic>`. They come from all the
 course's exams, whatever the header's filters, never from a reserved exam, and never a question
 whose text is missing. Questions mainly about the topic (its `topic`) come before those that
@@ -502,7 +513,11 @@ touch it in a part, the newest first (by the exam's date, then the later in the 
 3. Another type: the next question of a type not on the ladder yet.
 
 Steps left empty are filled with the next questions; a topic with fewer
-questions has a shorter ladder. On the data of December 2026, the ladders start from a
+questions has a shorter ladder. How many a topic gives follows the time (the owner's choice:
+the count is not fixed in advance): about 8 questions a day of study, shared by the topics
+left over the days open to them, at least 2 and at most 6 a topic (`ladderSize`). Calculus 2's
+18 topics over 3 days give 2 each; 12 topics over 6 days, 4. Below 3 the ladder is cut; above,
+it goes on with the next questions in ladder order. Outside a plan a ladder holds 3. On the data of December 2026, the ladders start from a
 recurring question in 29 of Discrete's 46 topics (71% of their weight), 16 of Linear
 Algebra 2's 39 (60%) and 12 of Calculus 2's 17 (91%); 45, 36 and 15 have 3 questions; 44, 35
 and 13 mix two types or more.

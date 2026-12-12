@@ -8,7 +8,15 @@ type Shared = Omit<SessionProps, 'kicker' | 'title' | 'steps' | 'shown' | 'end'>
 interface Props extends Shared {
   plan: Pick<
     StudyPlanState,
-    'walk' | 'setWalkAt' | 'ladder' | 'topic' | 'toggleFinished' | 'upcoming' | 'addTopic'
+    | 'walk'
+    | 'setWalkAt'
+    | 'ladder'
+    | 'topic'
+    | 'toggleFinished'
+    | 'upcoming'
+    | 'addTopic'
+    | 'moreQuestion'
+    | 'lastChange'
   >;
 }
 
@@ -30,8 +38,10 @@ export default function TodayWalk({ plan, ...session }: Props) {
       title={null}
       steps={steps}
       shown={plan.setWalkAt}
+      more={plan.moreQuestion}
       end={
         <TodayEnd
+          lastChange={plan.lastChange}
           topics={topics.map(plan.topic)}
           toggleFinished={plan.toggleFinished}
           upcoming={plan.upcoming.map(plan.topic)}

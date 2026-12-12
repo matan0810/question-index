@@ -54,7 +54,11 @@ export default function PlanCard(props: PlanCardProps) {
         <h2>{title}</h2>
         {aside}
       </div>
-      {undo && <PlanUndo undo={undo} done={forgetUndo} />}
+      {undo ? (
+        <PlanUndo message={STRINGS.planDeleted} undo={undo} done={forgetUndo} />
+      ) : (
+        state.lastChange && editing === null && <PlanUndo {...state.lastChange} />
+      )}
       {body}
       <PlanReserved count={reserved} change={!running || editing !== null} />
     </section>

@@ -5,26 +5,29 @@ import { STRINGS } from '../../../strings';
 export const UNDO_MS = 10_000;
 
 interface Props {
+  message: string;
   undo: () => void;
-  /** The time is up, or a new plan was built: the way back goes. */
-  done: () => void;
+  /** The time is up, or a new plan was built: the way back goes. Without it, it stays. */
+  done?: () => void;
 }
 
-// Deleting the plan asks nothing: it says so, and offers the way back for a few seconds.
-export default function PlanUndo({ undo, done }: Props) {
+// A change asks nothing: it says what it did and offers the way back. A deleted plan's way
+// back goes after a few seconds; a change's stays until the next one.
+export default function PlanUndo({ message, undo, done }: Props) {
   useEffect(() => {
+    if (!done) return;
     const timer = window.setTimeout(done, UNDO_MS);
     return () => window.clearTimeout(timer);
   }, [done]);
   return (
     <p className="plan-undo" role="status">
-      <span>{STRINGS.planDeleted}</span>
+      <span>{message}</span>
       <button
         type="button"
         className="plan-link"
         onClick={() => {
           undo();
-          done();
+          done?.();
         }}
       >
         {STRINGS.planUndo}

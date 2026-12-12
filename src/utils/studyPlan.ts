@@ -1,6 +1,6 @@
 import type { Exam, Trap } from '../courses/types';
 import { questionKeysByTopic } from './insights';
-import { laddersOf, topicQuestions, type Candidate, type Rung } from './ladder';
+import { ladderSize, laddersOf, topicQuestions, type Candidate, type Rung } from './ladder';
 import { examOfKey } from './reserved';
 import { addDays, daysBetween, type Day } from './days';
 import {
@@ -43,6 +43,8 @@ export type Plan =
       off: boolean;
       /** How many topics the goal leaves out. */
       outOfGoal: number;
+      /** How many questions each topic gives, from the topics left and the days to them. */
+      perTopic: number;
     }
   | {
       kind: 'review';
@@ -135,6 +137,7 @@ export function buildPlan({ saved, today, topics: all }: PlanInput): Plan {
     mix: topics.filter((t) => given.has(t)).length * 2 >= topics.length,
     off: kept.length > 0 && isOff(0),
     outOfGoal: all.length - aimed.length,
+    perTopic: ladderSize(left.length, open.length),
   };
 }
 

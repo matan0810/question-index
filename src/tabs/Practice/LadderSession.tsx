@@ -5,7 +5,7 @@ import { sessionSteps } from '../../utils/session';
 import FinishButton, { type FinishMark } from './FinishButton';
 import Session, { type SessionProps } from './Session';
 
-type Shared = Omit<SessionProps, 'kicker' | 'title' | 'steps' | 'end'>;
+type Shared = Omit<SessionProps, 'kicker' | 'title' | 'steps' | 'end' | 'more'>;
 
 interface Props extends Shared {
   topic: string;

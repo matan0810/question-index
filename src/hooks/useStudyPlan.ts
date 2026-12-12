@@ -1,8 +1,8 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import type { CourseData } from '../courses/types';
 import { topicChapters } from '../utils/insights';
 import { chapterGroups, type ChapterGroup } from '../utils/planTuning';
-import { withMore, type Rung } from '../utils/ladder';
+import { LADDER_SIZE, sizedLadder, withMore, type Rung } from '../utils/ladder';
 import { pickReview } from '../utils/planReview';
 import { walkSteps, type WalkStep, type WalkTag } from '../utils/planWalk';
 import { hardDue, hardRecords } from '../utils/planHard';
@@ -31,6 +31,7 @@ import {
   type SavedPlan,
 } from '../utils/planSaved';
 import { buildPlan, planLadders, type Plan } from '../utils/studyPlan';
+import { STRINGS } from '../strings';
 import { useStored } from './storage';
 import { useToday } from './useToday';
 import type { TopicLink } from './useStudyGuide';
@@ -93,6 +94,8 @@ export interface StudyPlanState {
   syllabus: readonly string[];
   /** What aiming to pass would have cost on past exams, or null with too few. */
   passCost: { mean: number; worst: number } | null;
+  /** The student's last change to the plan, with what puts it back; null after an undo. */
+  lastChange: { message: string; undo: () => void } | null;
   /** Deletes the plan and returns what puts it back as it was: the way to undo. */
   clearPlan: () => () => void;
 }
@@ -130,12 +133,6 @@ export function useStudyPlan(
     };
   }, [EXAMS, TRAPS, isExcluded, reserved]);
 
-  const more = saved?.more;
-  const ladder = useCallback(
-    (key: string) =>
-      withMore(data.ladders.get(key) ?? [], data.questions.get(key) ?? [], more?.[key] ?? 0),
-    [data, more],
-  );
   const reviewQuestion = useCallback(
     (topic: string, key: string): Found | null =>
       data.questions.get(topic)?.find((q) => q.key === key) ?? null,
@@ -147,6 +144,20 @@ export function useStudyPlan(
     () =>
       saved && buildPlan({ saved, today, topics: topicsUpTo(data.topics, syllabus, saved.upTo) }),
     [saved, today, data, syllabus],
+  );
+
+  // Each topic's questions, as many as its share of the days, with those the student added.
+  const more = saved?.more;
+  const perTopic = plan?.kind === 'study' ? plan.perTopic : LADDER_SIZE;
+  const ladder = useCallback(
+    (key: string) =>
+      sizedLadder(
+        data.ladders.get(key) ?? [],
+        data.questions.get(key) ?? [],
+        perTopic,
+        more?.[key] ?? 0,
+      ),
+    [data, more, perTopic],
   );
 
   // The topic a question comes back under: its own when the plan has it, else the first.
@@ -258,6 +269,28 @@ export function useStudyPlan(
     (change: (plan: SavedPlan) => SavedPlan) => setSaved((s) => s && change(s)),
     [setSaved],
   );
+  // The student's own changes can be taken back, the last one at a time; where the walk
+  // stopped is not a change and stays.
+  const [last, setLast] = useState<{ message: string; before: SavedPlan } | null>(null);
+  const change = useCallback(
+    (message: string, apply: (plan: SavedPlan) => SavedPlan) => {
+      if (!saved) return;
+      setLast({ message, before: saved });
+      edit(apply);
+    },
+    [saved, edit],
+  );
+  const lastChange = useMemo(
+    () =>
+      last && {
+        message: last.message,
+        undo: () => {
+          setSaved((s) => s && { ...last.before, at: s.at });
+          setLast(null);
+        },
+      },
+    [last, setSaved],
+  );
   const setWalkAt = useCallback(
     (key: string) => edit((s) => walkAt(s, key, dayOf(new Date()))),
     [edit],
@@ -267,6 +300,7 @@ export function useStudyPlan(
     (day: Day, tuning: Tuning, known: readonly string[]) => {
       const now = dayOf(new Date());
       if (!examDayValid(day, now)) return;
+      setLast(null);
       setSaved((previous) => tunePlan(planFor(day, previous, now), tuning, known));
     },
     [setSaved],
@@ -275,6 +309,7 @@ export function useStudyPlan(
   const cost = useMemo(() => passCost(EXAMS, isExcluded), [EXAMS, isExcluded]);
   const clearPlan = useCallback(() => {
     const before = saved;
+    setLast(null);
     setSaved(null);
     return () => setSaved(before);
   }, [saved, setSaved]);
@@ -296,8 +331,9 @@ export function useStudyPlan(
     [plan],
   );
   const bringTopic = useCallback(
-    (topic: string) => edit((s) => addTopic(s, topic, dayOf(new Date()))),
-    [edit],
+    (topic: string) =>
+      change(STRINGS.planChangedAdded, (s) => addTopic(s, topic, dayOf(new Date()))),
+    [change],
   );
   const studyDays = useMemo(() => {
     if (!saved || plan?.kind !== 'study') return [];
@@ -307,12 +343,28 @@ export function useStudyPlan(
     return days;
   }, [saved, plan, today]);
   const move = useCallback(
-    (topic: string, day: Day) => edit((s) => moveTopic(s, topic, day, dayOf(new Date()))),
-    [edit],
+    (topic: string, day: Day) =>
+      change(STRINGS.planChangedMoved, (s) => moveTopic(s, topic, day, dayOf(new Date()))),
+    [change],
   );
-  const drop = useCallback((topic: string) => edit((s) => dropTopic(s, topic)), [edit]);
-  const restore = useCallback((topic: string) => edit((s) => restoreTopic(s, topic)), [edit]);
-  const toggle = useCallback((topic: string) => edit((s) => toggleFinished(s, topic)), [edit]);
+  const drop = useCallback(
+    (topic: string) => change(STRINGS.planChangedDropped, (s) => dropTopic(s, topic)),
+    [change],
+  );
+  const restore = useCallback(
+    (topic: string) => change(STRINGS.planChangedRestored, (s) => restoreTopic(s, topic)),
+    [change],
+  );
+  const toggle = useCallback(
+    (topic: string) =>
+      change(
+        saved?.finished.includes(topic)
+          ? STRINGS.planChangedUnfinished
+          : STRINGS.planChangedFinished,
+        (s) => toggleFinished(s, topic),
+      ),
+    [change, saved],
+  );
 
   return {
     plan,
@@ -343,6 +395,7 @@ export function useStudyPlan(
     groups,
     syllabus,
     passCost: cost,
+    lastChange,
     clearPlan,
   } satisfies StudyPlanState;
 }
