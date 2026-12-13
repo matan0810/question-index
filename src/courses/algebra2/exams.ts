@@ -8,6 +8,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2006_א_I',
+    source: '80135_2006_2_1_1',
     year: 2006,
     moed: 'א',
     semester: 'spring',
@@ -184,6 +185,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2006_ב_I',
+    source: '80135_2006_2_2_1',
     year: 2006,
     moed: 'ב',
     semester: 'spring',
@@ -357,6 +359,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2007_א_I',
+    source: '80135_2007_2_1_1',
     year: 2007,
     moed: 'א',
     semester: 'spring',
@@ -500,6 +503,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2007_ב_I',
+    source: '80135_2007_2_2_1',
     year: 2007,
     moed: 'ב',
     semester: 'spring',
@@ -647,6 +651,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2008_ב_I',
+    source: '80135_2008_2_2_1',
     year: 2008,
     moed: 'ב',
     semester: 'spring',
@@ -730,6 +735,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2009_א_I',
+    source: '80135_2009_2_1_1',
     year: 2009,
     moed: 'א',
     semester: 'spring',
@@ -891,6 +897,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2009_ב_I',
+    source: '80135_2009_2_2_1',
     year: 2009,
     moed: 'ב',
     semester: 'spring',
@@ -1054,6 +1061,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2010_א_I',
+    source: '80135_2010_2_1_1',
     year: 2010,
     moed: 'א',
     semester: 'spring',
@@ -1206,6 +1214,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2010_ב_I',
+    source: '80135_2010_2_2_1',
     year: 2010,
     moed: 'ב',
     semester: 'spring',
@@ -1362,6 +1371,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2011_א_I',
+    source: '80135_2011_2_1_1',
     year: 2011,
     moed: 'א',
     semester: 'spring',
@@ -1574,6 +1584,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2011_ב_I',
+    source: '80135_2011_2_2_1',
     year: 2011,
     moed: 'ב',
     semester: 'spring',
@@ -1797,6 +1808,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2011_ג_I',
+    source: '80135_2011_2_3_1',
     year: 2011,
     moed: 'ג',
     semester: 'spring',
@@ -2030,6 +2042,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2012_א_I',
+    source: '80135_2012_2_1_1',
     year: 2012,
     moed: 'א',
     semester: 'spring',
@@ -2207,6 +2220,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2012_ב_I',
+    source: '80135_2012_2_2_1',
     year: 2012,
     moed: 'ב',
     semester: 'spring',
@@ -2416,6 +2430,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2013_ב_I',
+    source: '80135_2013_2_2_1',
     year: 2013,
     moed: 'ב',
     semester: 'spring',
@@ -2624,6 +2639,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2014_א_I',
+    source: '80135_2014_2_1_1',
     year: 2014,
     moed: 'א',
     semester: 'spring',
@@ -2800,6 +2816,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2014_ב_I',
+    source: '80135_2014_2_2_1',
     year: 2014,
     moed: 'ב',
     semester: 'spring',
@@ -3007,6 +3024,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2014_ג_I',
+    source: '80135_2014_2_3_1',
     year: 2014,
     moed: 'ג',
     semester: 'spring',
@@ -3227,6 +3245,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2015_א_I',
+    source: '80135_2015_2_1_1',
     year: 2015,
     moed: 'א',
     semester: 'spring',
@@ -3435,6 +3454,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2015_ב_I',
+    source: '80135_2015_2_2_1',
     year: 2015,
     moed: 'ב',
     semester: 'spring',
@@ -3610,6 +3630,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2016_א_I',
+    source: '80135_2016_2_1_1',
     year: 2016,
     moed: 'א',
     semester: 'spring',
@@ -3810,6 +3831,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2016_ב_I',
+    source: '80135_2016_2_2_1',
     year: 2016,
     moed: 'ב',
     semester: 'spring',
@@ -4007,6 +4029,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2017_א_I',
+    source: '80135_2017_2_1_1',
     year: 2017,
     moed: 'א',
     semester: 'spring',
@@ -4212,6 +4235,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2017_ב_I',
+    source: '80135_2017_2_2_1',
     year: 2017,
     moed: 'ב',
     semester: 'spring',
@@ -4385,6 +4409,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2018_א_I',
+    source: '80135_2018_2_1_1',
     year: 2018,
     moed: 'א',
     semester: 'spring',
@@ -4561,6 +4586,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2018_ב_I',
+    source: '80135_2018_2_2_1',
     year: 2018,
     moed: 'ב',
     semester: 'spring',
@@ -4739,6 +4765,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2019w_א_I',
+    source: '80135_2019_1_1_1',
     year: 2019,
     moed: 'א',
     semester: 'winter',
@@ -4928,6 +4955,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2019w_ב_I',
+    source: '80135_2019_1_2_1',
     year: 2019,
     moed: 'ב',
     semester: 'winter',
@@ -5122,6 +5150,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2019_א_I',
+    source: '80135_2019_2_1_1',
     year: 2019,
     moed: 'א',
     semester: 'spring',
@@ -5305,6 +5334,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2019_ב_I',
+    source: '80135_2019_2_2_1',
     year: 2019,
     moed: 'ב',
     semester: 'spring',
@@ -5493,6 +5523,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2020_א_I',
+    source: '80135_2020_1_1_1',
     year: 2020,
     moed: 'א',
     semester: 'winter',
@@ -5671,6 +5702,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2021w_ב_I',
+    source: '80135_2021_1_2_1',
     year: 2021,
     moed: 'ב',
     semester: 'winter',
@@ -5820,6 +5852,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2021_א_I',
+    source: '80135_2021_2_1_1',
     year: 2021,
     moed: 'א',
     semester: 'spring',
@@ -5967,6 +6000,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2021_ב_I',
+    source: '80135_2021_2_2_1',
     year: 2021,
     moed: 'ב',
     semester: 'spring',
@@ -6147,6 +6181,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2022w_א_I',
+    source: '80135_2022_1_1_1',
     year: 2022,
     moed: 'א',
     semester: 'winter',
@@ -6288,6 +6323,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2022w_ב_I',
+    source: '80135_2022_1_2_1',
     year: 2022,
     moed: 'ב',
     semester: 'winter',
@@ -6433,6 +6469,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2022_א_I',
+    source: '80135_2022_2_1_1',
     year: 2022,
     moed: 'א',
     semester: 'spring',
@@ -6585,6 +6622,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2022_ב_I',
+    source: '80135_2022_2_2_1',
     year: 2022,
     moed: 'ב',
     semester: 'spring',
@@ -6735,6 +6773,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2023w_א_I',
+    source: '80135_2023_1_1_1',
     year: 2023,
     moed: 'א',
     semester: 'winter',
@@ -6933,6 +6972,7 @@ export const EXAMS: Exam[] = [
   },
   {
     code: '2023w_ב_I',
+    source: '80135_2023_1_2_1',
     year: 2023,
     moed: 'ב',
     semester: 'winter',
@@ -7132,6 +7172,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2024_א_I',
+    source: '80135_2024_1_1_1',
     year: 2024,
     moed: 'א',
     semester: 'winter',
@@ -7282,6 +7323,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2024_ב_I',
+    source: '80135_2024_1_2_1',
     year: 2024,
     moed: 'ב',
     semester: 'winter',
@@ -7433,6 +7475,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2024_ג_I',
+    source: '80135_2024_2_2_1',
     year: 2024,
     moed: 'ג',
     semester: 'spring',
@@ -7541,6 +7584,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2025_א_I',
+    source: '80135_2025_1_1_1',
     year: 2025,
     moed: 'א',
     semester: 'winter',
@@ -7695,6 +7739,7 @@ export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
   {
     code: '2025_ב_I',
+    source: '80135_2025_1_2_1',
     year: 2025,
     moed: 'ב',
     semester: 'winter',
@@ -7842,6 +7887,257 @@ export const EXAMS: Exam[] = [
               '$P_W\\left(\\begin{pmatrix}1&2\\\\0&0\\end{pmatrix}\\right)$ ב-$M_2(\\mathbb{R})$',
           },
         ],
+      },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  //  2025 (תשפ"ה) — spring, Moed A. Coded "2025s" because the winter exams
+  //  of that year already hold 2025_א_I and 2025_ב_I.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: '2025s_א_I',
+    source: '80135_2025_2_1_1',
+    year: 2025,
+    moed: 'א',
+    semester: 'spring',
+    date: '13.07.25',
+    lecturers: ["פרופ' אלכס גורביץ'", 'ליאור יאנובסקי'],
+    duration_hours: 3,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: 'כל המבחן',
+        points: 100,
+        choose: 8,
+        from: ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9'],
+        note: "ענו על 8 מתוך 9 שאלות; כל שאלה 13 נק', הציון המרבי 100",
+      },
+    ],
+    questions: [
+      {
+        id: 'Q1',
+        number: 1,
+        chapter: 'א',
+        type: 'proof_short',
+        topic: 'eigenvalue_definition',
+        summary:
+          '$T:\\mathbb{R}^n\\to\\mathbb{R}^n$ אופ\' לינארי, $w_1,\\ldots,w_k\\in\\mathbb{R}^n$ ו"ע של $T$ כך ש-$w_1,\\ldots,w_k\\notin\\ker(T)$. הוכיחו: אם $\\dim\\ker(T)>n-k$ אז $(w_1,\\ldots,w_k)$ תלויה לינארית',
+      },
+      {
+        id: 'Q2',
+        number: 2,
+        chapter: 'א',
+        type: 'compute',
+        topic: 'diagonalization',
+        summary:
+          '$A=\\begin{pmatrix}1&1&1\\\\0&a&0\\\\0&0&b\\end{pmatrix}\\in M_3(\\mathbb{C})$. עבור אילו ערכים של $a$ ו-$b$ המטריצה $A$ לכסינה?',
+      },
+      {
+        id: 'Q3',
+        number: 3,
+        chapter: 'א',
+        type: 'proof_short',
+        topic: 'diagonalization',
+        summary:
+          '$\\sigma:\\{1,\\ldots,n\\}\\to\\{1,\\ldots,n\\}$ תמורה עם $\\sigma^2=Id$, ו-$P_\\sigma=(p_{ij})\\in M_n(\\mathbb{R})$ מטריצת התמורה ($p_{ij}=1$ אם $i=\\sigma(j)$, אחרת $0$). א) הוכיחו: $P_\\sigma$ לכסינה ו-$1$ ע"ע של $P_\\sigma$; ב) הוכיחו: $\\dim(V_1)\\geq\\frac{n}{2}$, כאשר $V_1$ המרחב העצמי של $P_\\sigma$ לע"ע $1$',
+        subparts: [
+          { id: 'א', topic: 'diagonalization', summary: '$P_\\sigma$ לכסינה ו-$1$ ע"ע שלה' },
+          { id: 'ב', topic: 'alg_geo_multiplicity', summary: '$\\dim V_1\\geq\\frac{n}{2}$' },
+        ],
+      },
+      {
+        id: 'Q4',
+        number: 4,
+        chapter: 'ב',
+        type: 'compute',
+        topic: 'jordan_form',
+        summary:
+          "מצאו מטריצה בצורת ז'ורדן הדומה ל-$A=\\begin{pmatrix}2&2&3\\\\1&3&3\\\\-1&-2&-2\\end{pmatrix}\\in M_3(\\mathbb{C})$",
+      },
+      {
+        id: 'Q5',
+        number: 5,
+        chapter: 'ג',
+        type: 'compute',
+        topic: 'orthogonal_projection',
+        topics: ['orthogonal_complement'],
+        summary:
+          '$M_n(\\mathbb{R})$ עם המ"פ $\\langle A,B\\rangle=\\mathrm{tr}(A^TB)$. א) $A,B\\in M_n(\\mathbb{R})$, $A$ סימטרית ($A=A^T$) ו-$B$ אנטי-סימטרית ($B=-B^T$). הוכיחו $A\\perp B$; ב) $U=\\{B\\in M_3(\\mathbb{R})\\mid B=-B^T\\}$. מצאו $K\\in U$ כך ש-$d\\left(K,\\begin{pmatrix}1&2&3\\\\4&5&6\\\\7&8&9\\end{pmatrix}\\right)$ מינימלי',
+        subparts: [
+          {
+            id: 'א',
+            type: 'proof_short',
+            topic: 'orthogonal_complement',
+            summary: 'סימטרית $\\perp$ אנטי-סימטרית',
+          },
+          {
+            id: 'ב',
+            type: 'compute',
+            topic: 'orthogonal_projection',
+            summary:
+              '$K$ אנטי-סימטרית הקרובה ביותר ל-$\\begin{pmatrix}1&2&3\\\\4&5&6\\\\7&8&9\\end{pmatrix}$',
+          },
+        ],
+      },
+      {
+        id: 'Q6',
+        number: 6,
+        chapter: 'ג',
+        type: 'proof_short',
+        topic: 'cauchy_schwarz',
+        summary:
+          '$x_1,\\ldots,x_n\\in\\mathbb{R}$ אי-שליליים. הוכיחו: $\\sqrt{x_1+x_2}+\\ldots+\\sqrt{x_{n-1}+x_n}+\\sqrt{x_n+x_1}\\leq\\sqrt{2n(x_1+\\ldots+x_n)}$',
+      },
+      {
+        id: 'Q7',
+        number: 7,
+        chapter: 'ג',
+        type: 'proof_short',
+        topic: 'orthogonal_complement',
+        summary:
+          '$V$ ממ"פ, $(v_1,\\ldots,v_n)$ סדרה בת"ל ב-$V$, ו-$0_V\\neq v\\in V$ כך ש-$v\\perp v_i$ לכל $1\\leq i\\leq n$. הוכיחו: $(v_1,\\ldots,v_n,v)$ בת"ל',
+      },
+      {
+        id: 'Q8',
+        number: 8,
+        chapter: 'ג',
+        type: 'compute',
+        topic: 'gram_schmidt',
+        summary:
+          '$\\mathbb{R}^4$ עם המ"פ $\\langle x,y\\rangle=2x_1y_1+x_1y_2+x_2y_1+x_2y_2+x_3y_3+x_3y_4+x_4y_3+2x_4y_4$ (אין צורך להוכיח שזו מ"פ). מצאו בסיס אורתונורמלי ל-$\\mathbb{R}^4$ ביחס למ"פ זו',
+      },
+      {
+        id: 'Q9',
+        number: 9,
+        chapter: 'ג',
+        type: 'proof_short',
+        topic: 'spectral_theorem_real',
+        topics: ['orthogonal_operator'],
+        summary:
+          '$V$ ממ"פ נוצר סופית, $T:V\\to V$ אופ\' אורתוגונלי עם $T^2=Id$. הוכיחו: $T$ לכסין אורתוגונלית',
+      },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  //  2025 (תשפ"ה) — spring, Moed B. Coded "2025s" because the winter exams
+  //  of that year already hold 2025_א_I and 2025_ב_I.
+  // ════════════════════════════════════════════════════════════════
+  {
+    code: '2025s_ב_I',
+    source: '80135_2025_2_2_1',
+    year: 2025,
+    moed: 'ב',
+    semester: 'spring',
+    date: '10.08.25',
+    lecturers: ["פרופ' אלכס גורביץ'", 'ליאור יאנובסקי'],
+    duration_hours: 3,
+    total_points: 100,
+    verified: true,
+    parts: [
+      {
+        name: 'כל המבחן',
+        points: 100,
+        choose: 8,
+        from: ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9'],
+        note: "ענו על 8 מתוך 9 שאלות; כל שאלה 13 נק', הציון המרבי 100",
+      },
+    ],
+    questions: [
+      {
+        id: 'Q1',
+        number: 1,
+        chapter: 'א',
+        type: 'proof_short',
+        topic: 'diagonalization',
+        summary:
+          '$V$ מ"מ נוצר סופית מעל $\\mathbb{C}$, $T:V\\to V$ אופ\' לינארי כך שלכל $\\lambda\\in\\mathbb{C}$ מתקיים $\\ker(T-\\lambda Id)\\cap\\mathrm{Im}(T-\\lambda Id)=\\{0\\}$. הוכיחו: $T$ לכסין',
+      },
+      {
+        id: 'Q2',
+        number: 2,
+        chapter: 'ב',
+        type: 'compute',
+        topic: 'nilpotent_basic',
+        summary:
+          '$A=\\begin{pmatrix}1&1&3\\\\a&2&b\\\\-2&-1&-3\\end{pmatrix}$. מצאו את כל ערכי $a,b\\in\\mathbb{R}$ שעבורם $A$ נילפוטנטית; הוכיחו את תשובתכם',
+      },
+      {
+        id: 'Q3',
+        number: 3,
+        chapter: 'א',
+        type: 'proof_short',
+        topic: 'minimal_polynomial',
+        topics: ['char_polynomial'],
+        summary:
+          '$V$ מ"מ נוצר סופית מעל $\\mathbb{C}$, $T:V\\to V$ אופ\' לינארי עם פ"מ $m_T$ ופ"א $p_T$. הוכיחו: קיים $k\\in\\mathbb{N}$ כך ש-$p_T\\mid(m_T)^k$',
+      },
+      {
+        id: 'Q4',
+        number: 4,
+        chapter: 'ב',
+        type: 'compute',
+        topic: 'jordan_form',
+        summary:
+          "מצאו מטריצה בצורת ז'ורדן הדומה ל-$A=\\begin{pmatrix}1&0&0\\\\5&6&2\\\\-14&-15&-5\\end{pmatrix}\\in M_3(\\mathbb{C})$",
+      },
+      {
+        id: 'Q5',
+        number: 5,
+        chapter: 'ג',
+        type: 'proof_short',
+        topic: 'inner_product_axioms',
+        topics: ['spectral_theorem_real'],
+        summary:
+          'א) $A\\in M_n(\\mathbb{R})$ כך ש-$\\langle x,y\\rangle=x^TAy$ מגדירה מ"פ על $\\mathbb{R}^n$. הוכיחו: $A$ סימטרית וכל ע"ע שלה חיובי; ב) $A=\\begin{pmatrix}-2&a&1\\\\a&2&0\\\\1&0&2\\end{pmatrix}$. הוכיחו: לכל $a\\in\\mathbb{R}$, $\\langle x,y\\rangle=x^TAy$ אינה מ"פ על $\\mathbb{R}^3$',
+        subparts: [
+          {
+            id: 'א',
+            topic: 'spectral_theorem_real',
+            summary: '$x^TAy$ מ"פ ⟹ $A$ סימטרית עם ע"ע חיוביים',
+          },
+          { id: 'ב', topic: 'inner_product_axioms', summary: '$x^TAy$ אינה מ"פ לאף $a$' },
+        ],
+      },
+      {
+        id: 'Q6',
+        number: 6,
+        chapter: 'ג',
+        type: 'proof_short',
+        topic: 'cauchy_schwarz',
+        summary:
+          '$a_1,\\ldots,a_n\\in\\mathbb{R}$ חיוביים עם $\\sum_{i=1}^n a_i=1$. הוכיחו: לכל $x_1,\\ldots,x_n\\in\\mathbb{R}$ מתקיים $\\sum_{i=1}^n x_i^2a_i\\geq\\left(\\sum_{i=1}^n x_ia_i\\right)^2$, ושוויון מתקיים אם ורק אם $x_1=\\ldots=x_n$',
+      },
+      {
+        id: 'Q7',
+        number: 7,
+        chapter: 'ג',
+        type: 'proof_short',
+        topic: 'orthogonal_operator',
+        summary:
+          '$A\\in M_n(\\mathbb{R})$. הוכיחו: עמודות $A$ בסיס אורתונורמלי ל-$\\mathbb{R}^n$ (מ"פ סקלרית) אם ורק אם שורות $A$ בסיס אורתונורמלי ל-$\\mathbb{R}^n$',
+      },
+      {
+        id: 'Q8',
+        number: 8,
+        chapter: 'ג',
+        type: 'compute',
+        topic: 'gram_schmidt',
+        topics: ['orthogonal_complement'],
+        summary:
+          '$\\mathbb{R}^3$ עם המ"פ $\\langle x,y\\rangle=5x_1y_1+3x_2y_2-2x_2y_3-2x_3y_2+2x_3y_3$. מצאו בסיס אורתונורמלי ל-$\\left\\{\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}\\right\\}^\\perp$',
+      },
+      {
+        id: 'Q9',
+        number: 9,
+        chapter: 'ג',
+        type: 'proof_short',
+        topic: 'orthogonal_operator',
+        topics: ['orthogonal_complement'],
+        summary:
+          '$V$ ממ"פ נוצר סופית, $T:V\\to V$ אופ\' לינארי. הוכיחו: לכל ת"מ $U\\subseteq V$ מתקיים $T(U^\\perp)=T(U)^\\perp$ אם ורק אם קיימים $0\\neq\\lambda\\in\\mathbb{R}$ ואופ\' אורתוגונלי $S:V\\to V$ כך ש-$T=\\lambda S$',
       },
     ],
   },
