@@ -428,11 +428,16 @@ async function main() {
   await page.locator('.question-row').first().waitFor();
   await page.locator('.facet-chip', { hasText: 'רב-ברירה' }).click();
   await page.waitForFunction(() => /[?&]format=choice/.test(location.hash));
-  await page.locator('.question-row .question-format').first().waitFor();
-  assert.equal(
-    await page.locator('.question-row').count(),
-    await page.locator('.question-row .question-format').count(),
-    'every multiple-choice question carries the tag',
+  // The list redraws after the choice: wait until every row shown carries the tag.
+  await page.waitForFunction(
+    () => {
+      const rows = document.querySelectorAll('.question-row');
+      return (
+        rows.length > 0 && [...rows].every((row) => row.querySelector('.question-format') !== null)
+      );
+    },
+    null,
+    { timeout: 3000 },
   );
   // An address of an old release that filtered by the type opens filtered by the format.
   await page.goto(`${url}#/course/discrete?tab=search&type=multiple_choice`);
