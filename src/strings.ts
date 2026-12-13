@@ -1,4 +1,4 @@
-import { daysBetween, weekday } from './utils/days';
+import { daysBetween, weekday } from './utils/days.ts';
 import type { ReportKind } from '../shared/report';
 
 /**
