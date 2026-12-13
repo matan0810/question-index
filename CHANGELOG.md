@@ -9,6 +9,19 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- Algebra 2 (80135): the two spring 2025 exams (13.07.25 and 10.08.25), nine questions each.
+
+### Fixed
+
+- Algebra 2 (80135): every exam from 2006 to 2025 checked page by page against the library's
+  papers. Wrong questions replaced with the printed ones (2015 moed A questions 7 and 8, 2024
+  winter moed A question 5, 2022 winter questions 6 and 9, among others), matrices, vectors and
+  conditions corrected, made-up points on sub-questions removed, and topics, chapters and
+  question types fixed where they did not match what the question asks. A question whose parts
+  belong to different chapters now counts in each.
+
 ## [1.11.0] - 2026-12-13
 
 ### Added
