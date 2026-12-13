@@ -1713,6 +1713,32 @@ async function main() {
   await phone.goto(`${url}#/course/discrete?tab=search`);
   await phone.getByRole('button', { name: 'סינון', exact: true }).click();
   const action = phone.locator('.filter-sheet-action');
+  // A swipe that starts on the button, outside the list, must not move the sheet itself.
+  const actionBox = await action.boundingBox();
+  await phone.mouse.move(actionBox.x + 20, actionBox.y + actionBox.height / 2);
+  await phone.mouse.wheel(0, 3000);
+  // A swipe on the list after it, handled in order, shows the first has been handled too.
+  const list = await phone.evaluate(() => {
+    const box = document.querySelector('.filter-sheet-body').getBoundingClientRect();
+    return { x: box.x + 40, y: (Math.max(box.top, 0) + Math.min(box.bottom, innerHeight)) / 2 };
+  });
+  await phone.mouse.move(list.x, list.y);
+  await phone.mouse.wheel(0, 6000);
+  await phone.waitForFunction(
+    () =>
+      document.querySelector('.filter-sheet').scrollTop > 0 ||
+      document.querySelector('.filter-sheet-body').scrollTop > 0,
+  );
+  assert.deepEqual(
+    await phone.evaluate(() => {
+      const sheet = document.querySelector('.filter-sheet');
+      const button = document.querySelector('.filter-sheet-action').getBoundingClientRect();
+      return [sheet.scrollTop, innerHeight - button.bottom < 40];
+    }),
+    [0, true],
+    'the filter sheet scrolls its list only, its button stays at the bottom',
+  );
+  await phone.evaluate(() => document.querySelector('.filter-sheet-body').scrollTo(0, 0));
   const before = await action.textContent();
   await phone.locator('.filter-sheet .facet-check:not(.is-whole)').first().click();
   await phone.waitForFunction(() => /[?&]topic=/.test(location.hash));

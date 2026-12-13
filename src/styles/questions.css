@@ -382,7 +382,12 @@
 .filter-sheet {
   inline-size: 100%;
   max-inline-size: 100%;
+  /* The visible height, so the address bar showing or hiding does not push the button off. */
   max-block-size: 88vh;
+  max-block-size: 88dvh;
+  /* Only the body scrolls: the sheet itself would scroll too, its button with it, when
+     something inside reaches past it. */
+  overflow: hidden;
   margin: auto 0 0;
   padding: 0;
   border: 0;
@@ -398,7 +403,12 @@
   flex-direction: column;
 }
 .filter-sheet-body {
+  /* Holds what is positioned inside it, so nothing reaches past the sheet. */
+  position: relative;
+  flex: 1 1 auto;
+  min-block-size: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 22px 20px 12px;
 }
 .filter-sheet-action {

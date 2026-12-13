@@ -44,6 +44,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   belong to different chapters now counts in each.
 - Exams tab on a narrow phone: the sort button no longer runs off the edge of the list, and
   the "all exams / previous / next" buttons above an open exam no longer break onto two lines.
+- Questions filter on a phone: a swipe that starts near the "show questions" button no longer
+  scrolls the whole sheet up, leaving the button in the middle of the screen; only the list
+  scrolls, and the button stays at the bottom.
 
 ## [1.11.0] - 2026-12-13
 
