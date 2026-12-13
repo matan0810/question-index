@@ -423,6 +423,24 @@ async function main() {
   await page.waitForFunction(() => /[?&]chapter=/.test(location.hash));
   step('filters: a choice keeps every value in place; a chapter is picked from its first box');
 
+  // The answer format is a facet of its own; a multiple-choice question says so on its card.
+  await page.goto(`${url}#/course/discrete?tab=search`);
+  await page.locator('.question-row').first().waitFor();
+  await page.locator('.facet-chip', { hasText: 'רב-ברירה' }).click();
+  await page.waitForFunction(() => /[?&]format=choice/.test(location.hash));
+  await page.locator('.question-row .question-format').first().waitFor();
+  assert.equal(
+    await page.locator('.question-row').count(),
+    await page.locator('.question-row .question-format').count(),
+    'every multiple-choice question carries the tag',
+  );
+  // An address of an old release that filtered by the type opens filtered by the format.
+  await page.goto(`${url}#/course/discrete?tab=search&type=multiple_choice`);
+  await page.waitForFunction(
+    () => /[?&]format=choice/.test(location.hash) && !/type=/.test(location.hash),
+  );
+  step('questions: filtered by answer format, tagged multiple choice; old type links follow');
+
   // The year range: "from" and "until" menus open from the chip; Escape closes the innermost.
   await page.goto(`${url}#/course/discrete`);
   await page.locator('.format-card .format-row').first().waitFor();
@@ -1418,7 +1436,7 @@ async function main() {
   await page.locator('.paper-head').waitFor();
   assert.equal(await page.locator('.exam-paper .covered').count(), 0, 'other exams are open');
   // An exam kept for a simulation still opens by its address, covered under one button.
-  await page.goto(`${url}#/course/discrete?tab=exams&exam=${encodeURIComponent('2025_קיץ_ב_I')}`);
+  await page.goto(`${url}#/course/discrete?tab=exams&exam=${encodeURIComponent('2025s_ב_I')}`);
   await tags('.paper-head').waitFor();
   const paperCover = page.locator('.exam-paper .covered').first();
   await paperCover.waitFor();

@@ -16,7 +16,7 @@ import {
 describe('reservedCodes, on the real courses', () => {
   // The newest two of each course, read off its source PDFs' dates.
   const expected: Record<string, string[]> = {
-    discrete: ['2025_קיץ_ב_I', '2025_קיץ_א_I'],
+    discrete: ['2025s_ב_I', '2025s_א_I'],
     algebra2: ['2026w_ב_I', '2026w_א_I'],
     infi2: ['2026_א_I', '2023_ב_II'],
   };
@@ -32,7 +32,7 @@ describe('reservedCodes, on the real courses', () => {
     const exams = COURSE_REGISTRY.discrete?.EXAMS ?? [];
     expect(reservedCodes(exams, { count: 0 })).toEqual([]);
     expect(reservedCodes(exams, { count: 3 })).toHaveLength(3);
-    expect(reservedCodes(exams, { codes: ['2024_א_I', 'gone'] })).toEqual(['2024_א_I']);
+    expect(reservedCodes(exams, { codes: ['2024w_א_I', 'gone'] })).toEqual(['2024w_א_I']);
     expect(reservedCodes(exams, { hide: true })).toEqual(reservedCodes(exams, null));
   });
 });
@@ -110,7 +110,7 @@ describe('settingForScope', () => {
 
 describe('examOfKey', () => {
   it('reads the exam out of a question key', () => {
-    expect(examOfKey('2025_קיץ_ב_I__q3')).toBe('2025_קיץ_ב_I');
+    expect(examOfKey('2025s_ב_I__q3')).toBe('2025s_ב_I');
     expect(examOfKey('no-key')).toBe('no-key');
   });
 });

@@ -1,13 +1,13 @@
-import type { Exam } from '../types';
+import type { ExamEntry } from '../types';
 
 // The exams, oldest first; the shape is Exam in ../types.ts.
 
-export const EXAMS: Exam[] = [
+export const EXAMS: ExamEntry[] = [
   // ════════════════════════════════════════════════════════════════
   //  2006 (תשס"ו) — מועד א'.  //  3 parts: א (ענו על 1 מתוך 2, 20 נק'), ב (8 קצרות ×5), ג (8 רב-ברירה ×5).
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2006_א_I',
+    code: '2006w_א_I',
     source: '80181_2006_1_1_1',
     year: 2006,
     moed: 'א',
@@ -52,10 +52,8 @@ export const EXAMS: Exam[] = [
           },
         ],
         number: 1,
-        chapter: 'א',
         type: 'proof_short',
-        topic: 'set_identities',
-        topics: ['sets'],
+        topic: 'sets',
         points: 20,
         summary:
           'הגדרת שוויון קבוצות $A=B$; הוכחת הזהות $(A\\setminus B)\\cup(B\\setminus A)=(A\\cup B)\\setminus(A\\cap B)$',
@@ -63,7 +61,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'II',
         number: 2,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'binomial',
         points: 20,
@@ -74,7 +71,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'III',
         number: 3,
-        chapter: 'א',
         type: 'compute',
         topic: 'functions',
         topics: ['injection_surjection'],
@@ -85,7 +81,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'IV',
         number: 4,
-        chapter: 'א',
         type: 'compute',
         topic: 'relations',
         points: 5,
@@ -94,7 +89,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'V',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         points: 5,
@@ -103,16 +97,15 @@ export const EXAMS: Exam[] = [
       {
         id: 'VI',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
+        topics: ['fourth_problem'],
         points: 5,
         summary: 'מספר השלשות השלמות $(x_1,x_2,x_3)$ עם $x_1+x_2+x_3=14$ ו-$0\\le x_i\\le 6$',
       },
       {
         id: 'VII',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'euler_phi',
         topics: ['divisibility'],
@@ -122,7 +115,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'VIII',
         number: 8,
-        chapter: 'ג',
         type: 'compute',
         topic: 'euler_path',
         topics: ['hamilton_path'],
@@ -132,7 +124,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'IX',
         number: 9,
-        chapter: 'ג',
         type: 'compute',
         topic: 'trees',
         topics: ['degree_sequence'],
@@ -143,7 +134,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'X',
         number: 10,
-        chapter: 'ב',
         type: 'compute',
         topic: 'recurrence',
         points: 5,
@@ -153,8 +143,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'XI',
         number: 11,
-        chapter: 'א',
-        type: 'multiple_choice',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'injection_surjection',
         topics: ['functions'],
         points: 5,
@@ -163,8 +153,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'XII',
         number: 12,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'binomial',
         points: 5,
         summary: 'המעריך הגבוה ביותר של 2 המחלק את $\\binom{80}{40}$ (1/2/4/8)',
@@ -172,8 +162,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'XIII',
         number: 13,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'catalan',
         points: 5,
         summary: 'שלוש טענות על מספרי קטלן $C_n=\\frac{1}{n+1}\\binom{2n}{n}$ — כמה נכונות',
@@ -182,8 +172,8 @@ export const EXAMS: Exam[] = [
         id: 'XIV',
         topics: ['trees'],
         number: 14,
-        chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'prufer_sequence',
         points: 5,
         summary: 'קבוצה $V$ בת $n$ קדקודים, $v_0$ מסוים — מספר העצים על $V$ שבהם $v_0$ עלה',
@@ -191,8 +181,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'XV',
         number: 15,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'erdos_szekeres',
         topics: ['pigeonhole'],
         points: 5,
@@ -201,10 +191,10 @@ export const EXAMS: Exam[] = [
       {
         id: 'XVI',
         number: 16,
-        chapter: 'ג',
-        type: 'true_false',
-        topic: 'halls_theorem',
-        topics: ['matching', 'power_set'],
+        type: 'counterexample',
+        multipleChoice: true,
+        topic: 'matching',
+        topics: ['power_set'],
         points: 5,
         summary:
           '$N$ בת 11 איברים — האם קיימת התאמה חח"ע ועל $f:P_5(N)\\to P_6(N)$ כך ש-$S\\subset f(S)$ לכל $S$',
@@ -212,8 +202,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'XVII',
         number: 17,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'ramsey',
         points: 5,
         summary:
@@ -222,8 +212,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'XVIII',
         number: 18,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'ramsey',
         points: 5,
         summary: 'אותה טענה כמו XVII עם 40 קדקודים מונוכרומטיים',
@@ -235,7 +225,7 @@ export const EXAMS: Exam[] = [
   //  2006 (תשס"ו) — מועד ב'.  (תאריך 12.05.06).
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2006_ב_I',
+    code: '2006w_ב_I',
     source: '80181_2006_1_2_1',
     year: 2006,
     moed: 'ב',
@@ -276,7 +266,6 @@ export const EXAMS: Exam[] = [
           { id: 'ב', summary: '$f^{-1}(C\\cup D)=f^{-1}(C)\\cup f^{-1}(D)$ לכל $C,D\\subseteq Y$' },
         ],
         number: 1,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'functions',
         topics: ['injection_surjection'],
@@ -294,7 +283,6 @@ export const EXAMS: Exam[] = [
           { id: 'ב', type: 'proof_short', summary: 'האם יש עץ יחיד המקיים את הדרישות? הסבירו' },
         ],
         number: 2,
-        chapter: 'ג',
         type: 'compute',
         topic: 'trees',
         topics: ['degree_sequence'],
@@ -306,9 +294,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'III',
         number: 3,
-        chapter: 'א',
         type: 'compute',
-        topic: 'set_identities',
+        topic: 'sets',
         points: 5,
         summary:
           'חשבו $\\{1,3,4,5,9\\}\\,\\Delta\\,\\{2,3,6,7,8\\}\\,\\Delta\\,\\{3,4,6,7,9\\}$ (הפרש סימטרי)',
@@ -316,7 +303,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'IV',
         number: 4,
-        chapter: 'א',
         type: 'compute',
         topic: 'equivalence_relation',
         points: 5,
@@ -326,7 +312,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'V',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         points: 5,
@@ -335,7 +320,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'VI',
         number: 6,
-        chapter: 'ג',
         type: 'compute',
         topic: 'hamilton_path',
         topics: ['euler_path'],
@@ -346,7 +330,6 @@ export const EXAMS: Exam[] = [
         id: 'VII',
         topics: ['trees'],
         number: 7,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         points: 5,
@@ -363,7 +346,6 @@ export const EXAMS: Exam[] = [
           { id: 'ב', summary: 'מספר האפשרויות שבהן לפחות מכתב אחד מגיע ליעדו' },
         ],
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'derangement',
         topics: ['inclusion_exclusion'],
@@ -374,7 +356,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'IX',
         number: 9,
-        chapter: 'ב',
         type: 'compute',
         topic: 'recurrence',
         points: 5,
@@ -391,7 +372,6 @@ export const EXAMS: Exam[] = [
           { id: 'ב', summary: 'מספר הסידורים שבהם המנצח מוביל ממש לאורך כל הספירה' },
         ],
         number: 10,
-        chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
         points: 5,
@@ -402,8 +382,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'XI',
         number: 11,
-        chapter: 'א',
-        type: 'multiple_choice',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'injection_surjection',
         topics: ['functions'],
         points: 5,
@@ -412,8 +392,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'XII',
         number: 12,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'binomial',
         points: 5,
         summary: 'האם $\\binom{80}{20}<4^{10}\\cdot 7^{10}$',
@@ -421,17 +401,18 @@ export const EXAMS: Exam[] = [
       {
         id: 'XIII',
         number: 13,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'inclusion_exclusion',
+        topics: ['fourth_problem'],
         points: 5,
         summary: 'מספר הסדרות השלמות $(X,Y,Z,W)$ עם $X+Y+Z+W=30$, $Y\\ge3,Z\\le2,W\\le3$',
       },
       {
         id: 'XIV',
         number: 14,
-        chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'ramsey',
         points: 5,
         summary:
@@ -440,18 +421,18 @@ export const EXAMS: Exam[] = [
       {
         id: 'XV',
         number: 15,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'recurrence',
-        topics: ['fibonacci', 'counting_basic'],
+        topics: ['counting_basic'],
         points: 5,
         summary: 'מספר הסדרות הבינאריות באורך 10 ללא שני 1 צמודים',
       },
       {
         id: 'XVI',
         number: 16,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'catalan',
         points: 5,
         summary: 'איזו נוסחת נסיגה נכונה למספרי קטלן $C_n$',
@@ -459,8 +440,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'XVII',
         number: 17,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'divisors_count',
         topics: ['divisibility'],
         points: 5,
@@ -470,8 +451,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'XVIII',
         number: 18,
-        chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'hamilton_path',
         topics: ['graph_basic'],
         points: 5,
@@ -485,7 +466,7 @@ export const EXAMS: Exam[] = [
   //  Flat format: 14 שאלות חובה, 8 נק' כל אחת (מקס' 100).
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2007_א_I',
+    code: '2007w_א_I',
     source: '80181_2007_1_1_1',
     year: 2007,
     moed: 'א',
@@ -508,8 +489,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'function_composition',
         topics: ['injection_surjection'],
         points: 8,
@@ -527,8 +508,8 @@ export const EXAMS: Exam[] = [
           },
         ],
         number: 2,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'lattice_paths',
         points: 8,
         summary:
@@ -537,7 +518,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         points: 8,
@@ -550,7 +530,6 @@ export const EXAMS: Exam[] = [
           { id: 'ב', summary: '$|A\\times B|=24$' },
         ],
         number: 4,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'sets',
         points: 8,
@@ -564,7 +543,6 @@ export const EXAMS: Exam[] = [
           { id: 'ב', summary: 'חלוקת 33 ילדות לשלוש קבוצות בגדלים 12, 11, 10' },
         ],
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 8,
@@ -577,7 +555,6 @@ export const EXAMS: Exam[] = [
           { id: 'ב', summary: 'בכמה מהן אין גבר היושב לצד גבר אחר' },
         ],
         number: 6,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 8,
@@ -587,7 +564,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'combinatorial_proof',
         topics: ['permutations'],
@@ -603,7 +579,6 @@ export const EXAMS: Exam[] = [
           { id: 'ג', summary: 'כמה מהן חח"ע' },
         ],
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'injection_surjection',
         topics: ['inclusion_exclusion'],
@@ -615,7 +590,6 @@ export const EXAMS: Exam[] = [
         id: '9',
         topics: ['permutations'],
         number: 9,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 8,
@@ -625,7 +599,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'degree_sequence',
         points: 8,
@@ -634,7 +607,6 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
         type: 'compute',
         topic: 'catalan',
         points: 8,
@@ -645,7 +617,6 @@ export const EXAMS: Exam[] = [
         id: '12',
         topics: ['trees'],
         number: 12,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         points: 8,
@@ -655,7 +626,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
         type: 'compute',
         topic: 'bipartite',
         topics: ['trees', 'connectivity'],
@@ -666,7 +636,6 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ג',
         type: 'compute',
         topic: 'euler_path',
         topics: ['bipartite'],
@@ -682,7 +651,7 @@ export const EXAMS: Exam[] = [
   //  Flat format: 14 שאלות חובה, 8 נק' כל אחת (מקס' 100).
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2007_ב_I',
+    code: '2007w_ב_I',
     source: '80181_2007_1_2_1',
     year: 2007,
     moed: 'ב',
@@ -705,8 +674,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'function_composition',
         topics: ['injection_surjection'],
         points: 8,
@@ -716,9 +685,8 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'compute',
-        topic: 'set_identities',
+        topic: 'sets',
         points: 8,
         summary:
           '$A_i=\\{1,\\ldots,i\\}$ — חשבו ביטוי הפרשים סימטריים מקונן $(A_{10}\\Delta A_6\\Delta A_8\\Delta A_1)\\Delta(\\ldots)$',
@@ -730,7 +698,6 @@ export const EXAMS: Exam[] = [
           { id: 'ב', summary: 'בכמה מהסידורים יושבת אישה בקצה הימני של הספסל' },
         ],
         number: 3,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 8,
@@ -740,7 +707,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'multinomial',
         points: 8,
@@ -750,7 +716,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'counting_basic',
         topics: ['binomial'],
@@ -760,7 +725,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
         topic: 'fourth_problem',
         topics: ['counting_basic'],
@@ -770,9 +734,9 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
+        topics: ['fourth_problem'],
         points: 8,
         summary: 'מספר הפתרונות השלמים של $\\sum_{i=1}^{8}X_i=27$ עם $1\\le X_i\\le 5$',
       },
@@ -780,7 +744,6 @@ export const EXAMS: Exam[] = [
         id: '8',
         topics: ['permutations'],
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 8,
@@ -790,7 +753,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'counterexample',
         topic: 'pigeonhole',
         points: 8,
@@ -800,7 +762,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
         type: 'counterexample',
         topic: 'erdos_szekeres',
         topics: ['pigeonhole'],
@@ -811,7 +772,6 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
         type: 'compute',
         topic: 'catalan',
         points: 8,
@@ -820,7 +780,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'trees',
         topics: ['degree_sequence'],
@@ -830,7 +789,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
         type: 'compute',
         topic: 'hamilton_path',
         topics: ['bipartite'],
@@ -840,7 +798,6 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ג',
         type: 'compute',
         topic: 'bipartite',
         topics: ['connectivity'],
@@ -856,7 +813,7 @@ export const EXAMS: Exam[] = [
   //  Flat format: 17 שאלות, 6 נק' כל אחת; הציון לא בהכרח שווה לסכום הנקודות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2008_ב_I',
+    code: '2008w_ב_I',
     source: '80181_2008_1_2_1',
     year: 2008,
     moed: 'ב',
@@ -897,7 +854,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         points: 6,
@@ -906,9 +862,8 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ב',
         type: 'compute',
-        topic: 'permutations_with_repetition',
+        topic: 'fourth_problem',
         topics: ['counting_basic'],
         points: 6,
         summary: 'בכמה דרכים לחלק 100 אשכוליות זהות ו-50 תפוזים זהים ל-50 ילדים שונים',
@@ -916,7 +871,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 6,
@@ -926,7 +880,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 6,
@@ -935,7 +888,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'multinomial',
         topics: ['binomial'],
@@ -946,10 +898,8 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
-        topic: 'counting_basic',
-        topics: ['fourth_problem'],
+        topic: 'fourth_problem',
         points: 6,
         summary:
           'כמה מחוברים יש בסכום שבשאלה הקודמת — מספר השלשות $(x_1,x_2,x_3)\\in\\mathbb{N}^3$ עם $x_1+x_2+x_3=17$',
@@ -957,9 +907,9 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
+        topics: ['fourth_problem'],
         points: 6,
         summary:
           'עשר מתרגלות בודקות 40 בחינות — מספר חלוקות העומס שבהן כל אחת בודקת בין 1 ל-10 בחינות ($\\sum_{i=1}^{10}x_i=40$, $1\\le x_i\\le 10$)',
@@ -967,7 +917,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees', 'degree_sequence'],
@@ -979,7 +928,6 @@ export const EXAMS: Exam[] = [
         id: '9',
         topics: ['trees'],
         number: 9,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         points: 6,
@@ -988,7 +936,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'א',
         type: 'compute',
         topic: 'power_set',
         topics: ['counting_basic', 'binomial'],
@@ -998,9 +945,8 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'א',
-        type: 'counterexample',
-        topic: 'set_identities',
+        type: 'compute',
+        topic: 'sets',
         topics: ['power_set'],
         points: 6,
         summary:
@@ -1009,7 +955,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ב',
         type: 'compute',
         topic: 'stable_matching',
         topics: ['matching'],
@@ -1020,7 +965,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
         topics: ['derangement', 'permutations'],
@@ -1031,10 +975,9 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ב',
         type: 'compute',
         topic: 'catalan',
-        topics: ['lattice_paths', 'reflection_principle'],
+        topics: ['lattice_paths'],
         points: 6,
         summary:
           'מספר הסדרות באורך 100 עם בדיוק 50 איברים $+1$ ו-50 איברים $-1$ שבהן כל סכום חלקי (i האיברים הראשונים) אי-שלילי',
@@ -1042,10 +985,8 @@ export const EXAMS: Exam[] = [
       {
         id: '15',
         number: 15,
-        chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
-        topics: ['reflection_principle'],
         points: 6,
         summary:
           'באותו אוסף סדרות (50 פעמים $+1$ ו-50 פעמים $-1$) — מספר הסדרות שקיימים בהן $i<j$ עם סכום $i$ הראשונים שלילי וסכום $j$ הראשונים חיובי',
@@ -1053,7 +994,6 @@ export const EXAMS: Exam[] = [
       {
         id: '16',
         number: 16,
-        chapter: 'ג',
         type: 'compute',
         topic: 'graph_basic',
         topics: ['connectivity'],
@@ -1063,7 +1003,6 @@ export const EXAMS: Exam[] = [
       {
         id: '17',
         number: 17,
-        chapter: 'ג',
         type: 'compute',
         topic: 'ramsey',
         points: 6,
@@ -1078,7 +1017,7 @@ export const EXAMS: Exam[] = [
   //  Flat format: 16 שאלות, 6 נק' כל אחת; קנס על תשובה שגויה בשאלה 9 בלבד.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2008_ג_I',
+    code: '2008w_ג_I',
     source: '80181_2008_1_3_1',
     year: 2008,
     moed: 'ג',
@@ -1118,9 +1057,9 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
+        topics: ['fourth_problem'],
         points: 6,
         summary:
           'גיל, אהוד, עומר ואורי בודקים 230 מחברות זהות — מספר חלוקות העומס שבהן כל אחד בודק לפחות 15 מחברות (חשוב רק כמה כל אחד בודק)',
@@ -1128,7 +1067,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
         topics: ['injection_surjection'],
@@ -1139,9 +1077,9 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
+        topics: ['fourth_problem'],
         points: 6,
         summary:
           'עשר מתרגלות בודקות 50 בחינות — מספר החלוקות שבהן כל אחת בודקת בין 1 ל-10 בחינות ($\\sum x_i=50$, $1\\le x_i\\le10$)',
@@ -1149,7 +1087,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'counting_basic',
         points: 6,
@@ -1158,7 +1095,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees', 'degree_sequence'],
@@ -1170,7 +1106,6 @@ export const EXAMS: Exam[] = [
         id: '6',
         topics: ['trees'],
         number: 6,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         points: 6,
@@ -1179,8 +1114,7 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ג',
-        type: 'counterexample',
+        type: 'compute',
         topic: 'connectivity',
         topics: ['trees', 'degree_sequence'],
         points: 6,
@@ -1190,7 +1124,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 6,
@@ -1200,7 +1133,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 6,
@@ -1209,7 +1141,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         topics: ['inclusion_exclusion'],
@@ -1220,7 +1151,6 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
         type: 'compute',
         topic: 'catalan',
         points: 6,
@@ -1229,7 +1159,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'compute',
         topic: 'graph_basic',
         points: 6,
@@ -1238,7 +1167,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
         type: 'compute',
         topic: 'trees',
         topics: ['graph_basic'],
@@ -1248,7 +1176,6 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'degree_sequence',
         points: 6,
@@ -1257,7 +1184,6 @@ export const EXAMS: Exam[] = [
       {
         id: '15',
         number: 15,
-        chapter: 'ב',
         type: 'compute',
         topic: 'stable_matching',
         topics: ['matching'],
@@ -1268,7 +1194,6 @@ export const EXAMS: Exam[] = [
       {
         id: '16',
         number: 16,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'combinatorial_proof',
         topics: ['binomial'],
@@ -1283,7 +1208,7 @@ export const EXAMS: Exam[] = [
   //  3 parts: א (1 מתוך 2, מקס' 23), ב (6 קצרות ×7=42), ג (6 אמת/שקר ×6=36).
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2009_א_I',
+    code: '2009w_א_I',
     source: '80181_2009_1_1_1',
     year: 2009,
     moed: 'א',
@@ -1320,7 +1245,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'graph_basic',
         points: 23,
@@ -1330,7 +1254,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'planar_graph',
         points: 23,
@@ -1340,7 +1263,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 7,
@@ -1349,7 +1271,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'א',
         type: 'compute',
         topic: 'relations',
         points: 7,
@@ -1358,7 +1279,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'erdos_szekeres',
         points: 7,
@@ -1368,7 +1288,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ג',
         type: 'compute',
         topic: 'trees',
         topics: ['degree_sequence'],
@@ -1378,7 +1297,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         points: 7,
@@ -1387,7 +1305,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 7,
@@ -1398,8 +1315,8 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'planar_graph',
         points: 6,
         summary: 'אמת/שקר: גרף בעל 5 קדקודים ו-9 צלעות הוא מישורי',
@@ -1407,8 +1324,8 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'pigeonhole',
         points: 6,
         summary:
@@ -1417,8 +1334,8 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'ramsey',
         points: 6,
         summary: 'אמת/שקר: $5<R(3,3)$',
@@ -1426,8 +1343,8 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'pigeonhole',
         points: 6,
         summary: 'אמת/שקר: בכל קבוצה של 20 מספרים טבעיים יש שניים שסכומם מתחלק ב-5',
@@ -1435,8 +1352,8 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'divisibility',
         topics: ['binomial'],
         points: 6,
@@ -1445,8 +1362,8 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'euler_path',
         topics: ['hamilton_path'],
         points: 6,
@@ -1461,7 +1378,7 @@ export const EXAMS: Exam[] = [
   //  3 parts: א (1 מתוך 2, מקס' 23), ב (6 קצרות ×7=42), ג (6 אמת/שקר ×6=36).
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2009_ב_I',
+    code: '2009w_ב_I',
     source: '80181_2009_1_2_1',
     year: 2009,
     moed: 'ב',
@@ -1498,17 +1415,14 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'ג',
         type: 'proof_theorem',
-        topic: 'euler_formula',
-        topics: ['planar_graph'],
+        topic: 'planar_graph',
         points: 23,
         summary: 'נסחו והוכיחו את נוסחת אוילר לגרפים מישוריים',
       },
       {
         id: '2',
         number: 2,
-        chapter: 'ב',
         type: 'proof_theorem',
         topic: 'erdos_szekeres',
         points: 23,
@@ -1518,7 +1432,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
         type: 'compute',
         topic: 'multinomial',
         topics: ['binomial'],
@@ -1528,16 +1441,15 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
+        topics: ['fourth_problem'],
         points: 7,
         summary: 'מספר הפתרונות השלמים של $\\sum_{i=1}^{5}x_i=15$ עם $1\\le x_i\\le 4$',
       },
       {
         id: '5',
         number: 5,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees', 'degree_sequence'],
@@ -1547,10 +1459,8 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
-        topic: 'fibonacci',
-        topics: ['recurrence'],
+        topic: 'recurrence',
         points: 7,
         summary:
           'קוף עולה סולם בן $n$ שלבים, בכל צעד עולה שלב אחד או שניים — בכמה דרכים יגיע לשלב ה-$n$',
@@ -1558,7 +1468,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
         points: 7,
@@ -1568,7 +1477,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_with_repetition',
         points: 7,
@@ -1578,8 +1486,8 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'cardinality',
         topics: ['sets'],
         points: 6,
@@ -1588,8 +1496,8 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'divisibility',
         points: 6,
         summary: 'אמת/שקר: לכל $n$ מתקיים $2^n\\mid\\dfrac{(2n)!}{n!}$',
@@ -1597,8 +1505,8 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'ramsey',
         points: 6,
         summary: 'אמת/שקר: עבור $1<m,n$ מתקיים $R(m,n)<R(2,m,n)$',
@@ -1606,8 +1514,8 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'erdos_szekeres',
         points: 6,
         summary:
@@ -1616,8 +1524,8 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'euler_path',
         topics: ['hamilton_path'],
         points: 6,
@@ -1627,10 +1535,9 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'matching',
-        topics: ['halls_theorem'],
         points: 6,
         summary:
           'אמת/שקר: בגרף דו-צדדי $K$-רגולרי ($3<K$, $|V_1|=|V_2|$) קיימים שני זיווגים מושלמים זרים בקשתות',
@@ -1643,7 +1550,7 @@ export const EXAMS: Exam[] = [
   //  3 parts: א (1 מתוך 2, מקס' 23), ב (6 קצרות ×7=42), ג (6 אמת/שקר ×6=36).
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2009_ג_I',
+    code: '2009w_ג_I',
     source: '80181_2009_1_3_1',
     year: 2009,
     moed: 'ג',
@@ -1680,7 +1587,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'planar_graph',
         points: 23,
@@ -1689,7 +1595,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'euler_path',
         points: 23,
@@ -1699,7 +1604,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ג',
         type: 'compute',
         topic: 'trees',
         topics: ['degree_sequence'],
@@ -1709,7 +1613,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 7,
@@ -1718,7 +1621,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ג',
         type: 'compute',
         topic: 'graph_basic',
         points: 7,
@@ -1727,7 +1629,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ג',
         type: 'compute',
         topic: 'graph_basic',
         points: 7,
@@ -1736,7 +1637,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ג',
         type: 'compute',
         topic: 'trees',
         points: 7,
@@ -1745,7 +1645,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ג',
         type: 'compute',
         topic: 'connectivity',
         topics: ['graph_basic'],
@@ -1756,8 +1655,8 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'euler_path',
         points: 6,
         summary:
@@ -1766,8 +1665,8 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'divisibility',
         points: 6,
         summary: 'אמת/שקר: $6^n\\mid\\dfrac{(3n)!}{n!}$',
@@ -1775,8 +1674,8 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'cardinality',
         topics: ['sets'],
         points: 6,
@@ -1785,8 +1684,8 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'graph_basic',
         points: 6,
         summary: 'אמת/שקר: גרף בעל $n$ קדקודים ו-$n$ צלעות מכיל מעגל',
@@ -1794,8 +1693,8 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'ramsey',
         points: 6,
         summary: 'אמת/שקר: בכל קבוצה של 7 אנשים יש 3 המכירים זה את זה או 3 שאינם מכירים זה את זה',
@@ -1803,8 +1702,8 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'bipartite',
         points: 6,
         summary:
@@ -1818,7 +1717,7 @@ export const EXAMS: Exam[] = [
   //  3 parts: א (5 שאלות ×6=30, ענו על כולן), ב (1 מתוך 2 ×30), ג (2 מתוך 3 ×20=40).
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2010_א_I',
+    code: '2010w_א_I',
     source: '80181_2010_1_1_1',
     year: 2010,
     moed: 'א',
@@ -1855,7 +1754,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'compute',
         topic: 'power_set',
         topics: ['counting_basic'],
@@ -1865,7 +1763,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'compute',
         topic: 'power_set',
         topics: ['binomial'],
@@ -1875,10 +1772,8 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
-        topics: ['reflection_principle'],
         points: 6,
         summary:
           'מספר הדרכים לסדר 17 פלוסים ו-15 מינוסים בסדרה כך שבכל רישא לא-ריקה מספר המינוסים קטן ממש ממספר הפלוסים',
@@ -1886,7 +1781,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ג',
         type: 'compute',
         topic: 'connectivity',
         topics: ['trees'],
@@ -1896,7 +1790,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
         points: 6,
@@ -1906,17 +1799,14 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ג',
         type: 'proof_theorem',
-        topic: 'halls_theorem',
-        topics: ['matching'],
+        topic: 'matching',
         points: 30,
         summary: 'נסחו והוכיחו את משפט החתונה של הול',
       },
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'proof_theorem',
         topic: 'erdos_szekeres',
         points: 30,
@@ -1926,7 +1816,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         topics: ['combinatorial_proof'],
@@ -1937,7 +1826,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         topics: ['functions'],
@@ -1948,7 +1836,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'trees',
         topics: ['graph_basic'],
@@ -1964,7 +1851,7 @@ export const EXAMS: Exam[] = [
   //  3 parts: ראשון (5 שאלות ×6=30, ענו על כולן), שני (1 מתוך 2 ×30), שלישי (2 מתוך 3 ×20=40).
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2010_ב_I',
+    code: '2010w_ב_I',
     source: '80181_2010_1_2_1',
     year: 2010,
     moed: 'ב',
@@ -2001,7 +1888,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         topics: ['counting_basic'],
@@ -2011,7 +1897,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ב',
         type: 'compute',
         topic: 'multinomial',
         points: 6,
@@ -2020,7 +1905,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees'],
@@ -2031,7 +1915,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'catalan',
         points: 6,
@@ -2040,7 +1923,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ג',
         type: 'compute',
         topic: 'degree_sequence',
         topics: ['graph_basic'],
@@ -2051,17 +1933,14 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ג',
         type: 'proof_theorem',
-        topic: 'halls_theorem',
-        topics: ['matching'],
+        topic: 'matching',
         points: 30,
         summary: 'נסחו והוכיחו את משפט החתונה של הול',
       },
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'proof_theorem',
         topic: 'inclusion_exclusion',
         points: 30,
@@ -2071,7 +1950,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'fourth_problem',
         topics: ['counting_basic'],
@@ -2081,7 +1959,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'trees',
         topics: ['graph_basic'],
@@ -2091,7 +1968,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
         type: 'compute',
         topic: 'derangement',
         topics: ['inclusion_exclusion'],
@@ -2106,7 +1982,7 @@ export const EXAMS: Exam[] = [
   //  20 שאלות × 5 נק' = 100.  ללא חלקים.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2011_א_I',
+    code: '2011w_א_I',
     source: '80181_2011_1_1_1',
     year: 2011,
     moed: 'א',
@@ -2121,8 +1997,7 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'trees',
         points: 5,
         summary: 'הגדירו עץ',
@@ -2130,8 +2005,7 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'sets',
         points: 5,
         summary: 'הגדירו את המכפלה הקרטסית $A\\times B$ לקבוצות $A,B$',
@@ -2139,8 +2013,7 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'ramsey',
         points: 5,
         summary: 'לשני שלמים חיוביים $k,t$ — הגדירו את מספר רמזי $R(k,t)$',
@@ -2148,7 +2021,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'power_set',
         topics: ['cardinality'],
@@ -2159,7 +2031,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'counting_basic',
         points: 5,
@@ -2167,11 +2038,9 @@ export const EXAMS: Exam[] = [
       },
       {
         id: '6',
-        topics: ['lattice_paths'],
         number: 6,
-        chapter: 'ב',
         type: 'compute',
-        topic: 'reflection_principle',
+        topic: 'lattice_paths',
         points: 5,
         summary:
           'בכמה מהסדרות שבשאלה 5 קיימים $1\\leq k<m\\leq 20$ כך שסכום $k$ האיברים הראשונים חיובי וסכום $m$ האיברים הראשונים שלילי',
@@ -2179,10 +2048,8 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
-        topics: ['fourth_problem'],
         points: 5,
         summary:
           'מספר הדרכים לחלק קבוצה של 18 ילדים לשלוש קבוצות שוות גודל וללא שמות לקבוצות (משנה רק מי עם מי)',
@@ -2190,7 +2057,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 5,
@@ -2199,7 +2065,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'compute',
         topic: 'functions',
         topics: ['counting_basic'],
@@ -2210,7 +2075,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
         type: 'compute',
         topic: 'fourth_problem',
         points: 5,
@@ -2219,7 +2083,6 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
         type: 'compute',
         topic: 'fourth_problem',
         topics: ['inclusion_exclusion'],
@@ -2230,7 +2093,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees'],
@@ -2240,7 +2102,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees'],
@@ -2250,7 +2111,6 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees'],
@@ -2261,7 +2121,6 @@ export const EXAMS: Exam[] = [
       {
         id: '15',
         number: 15,
-        chapter: 'ג',
         type: 'compute',
         topic: 'graph_basic',
         topics: ['trees', 'connectivity'],
@@ -2272,10 +2131,8 @@ export const EXAMS: Exam[] = [
       {
         id: '16',
         number: 16,
-        chapter: 'ג',
         type: 'compute',
         topic: 'planar_graph',
-        topics: ['euler_formula'],
         points: 5,
         summary:
           'גרף מישורי עם 20 קדקודים שבו כל פאה (כולל אינסופית) היא מחומש — מהם הערכים האפשריים של $X$ (מספר הצלעות)',
@@ -2283,7 +2140,6 @@ export const EXAMS: Exam[] = [
       {
         id: '17',
         number: 17,
-        chapter: 'ג',
         type: 'compute',
         topic: 'ramsey',
         points: 5,
@@ -2293,7 +2149,6 @@ export const EXAMS: Exam[] = [
       {
         id: '18',
         number: 18,
-        chapter: 'ב',
         type: 'counterexample',
         topic: 'erdos_szekeres',
         points: 5,
@@ -2303,7 +2158,6 @@ export const EXAMS: Exam[] = [
       {
         id: '19',
         number: 19,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'hamilton_path',
         topics: ['graph_basic'],
@@ -2314,7 +2168,6 @@ export const EXAMS: Exam[] = [
       {
         id: '20',
         number: 20,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         topics: ['counting_basic'],
@@ -2330,7 +2183,7 @@ export const EXAMS: Exam[] = [
   //  20 שאלות × 5 נק' = 100.  ללא חלקים.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2011_ב_I',
+    code: '2011w_ב_I',
     source: '80181_2011_1_2_1',
     year: 2011,
     moed: 'ב',
@@ -2345,8 +2198,7 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'injection_surjection',
         points: 5,
         summary: 'הגדירו מתי פונקציה $f: A\\to B$ היא חד-חד-ערכית',
@@ -2354,8 +2206,7 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'planar_graph',
         points: 5,
         summary: 'הסבירו מתי גרף $G$ נקרא "מישורי"',
@@ -2363,8 +2214,7 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'ramsey',
         points: 5,
         summary: 'לשני שלמים חיוביים $k,t$ — הגדירו את מספר רמזי $R(k,t)$',
@@ -2372,7 +2222,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'counting_basic',
         points: 5,
@@ -2381,7 +2230,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'catalan',
         topics: ['lattice_paths'],
@@ -2392,7 +2240,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 5,
@@ -2401,7 +2248,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'multinomial',
         topics: ['combinatorial_proof'],
@@ -2411,7 +2257,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'injection_surjection',
         topics: ['inclusion_exclusion'],
@@ -2422,7 +2267,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'compute',
         topic: 'fourth_problem',
         points: 5,
@@ -2432,7 +2276,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         topics: ['combinatorial_proof'],
@@ -2443,7 +2286,6 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees'],
@@ -2454,7 +2296,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees'],
@@ -2465,7 +2306,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
         type: 'compute',
         topic: 'hamilton_path',
         topics: ['bipartite'],
@@ -2475,7 +2315,6 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ג',
         type: 'compute',
         topic: 'hamilton_path',
         topics: ['bipartite'],
@@ -2485,7 +2324,6 @@ export const EXAMS: Exam[] = [
       {
         id: '15',
         number: 15,
-        chapter: 'ג',
         type: 'compute',
         topic: 'euler_path',
         topics: ['bipartite'],
@@ -2495,7 +2333,6 @@ export const EXAMS: Exam[] = [
       {
         id: '16',
         number: 16,
-        chapter: 'ג',
         type: 'compute',
         topic: 'ramsey',
         points: 5,
@@ -2505,7 +2342,6 @@ export const EXAMS: Exam[] = [
       {
         id: '17',
         number: 17,
-        chapter: 'ב',
         type: 'compute',
         topic: 'multinomial',
         points: 5,
@@ -2514,7 +2350,6 @@ export const EXAMS: Exam[] = [
       {
         id: '18',
         number: 18,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'binomial',
         topics: ['combinatorial_proof'],
@@ -2525,10 +2360,9 @@ export const EXAMS: Exam[] = [
       {
         id: '19',
         number: 19,
-        chapter: 'ג',
         type: 'counterexample',
-        topic: 'halls_theorem',
-        topics: ['matching', 'bipartite'],
+        topic: 'matching',
+        topics: ['bipartite'],
         points: 5,
         summary:
           '30 אנשים, כל אחד בדיוק ב-5 חוגים, כל חוג 5 אנשים — הוכיחו או הפריכו (פחות מ-40 מילים): תמיד ניתן לבחור נציג אחד מכל חוג ללא נציג משותף לשני חוגים',
@@ -2536,7 +2370,6 @@ export const EXAMS: Exam[] = [
       {
         id: '20',
         number: 20,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'graph_coloring',
         topics: ['graph_basic'],
@@ -2552,7 +2385,7 @@ export const EXAMS: Exam[] = [
   //  17 שאלות × 6 נק' (Q9: 4 תתי-שאלות × 2 נק' כ"א). ענו על כולן.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2012_א_I',
+    code: '2012w_א_I',
     source: '80181_2012_1_1_1',
     year: 2012,
     moed: 'א',
@@ -2567,7 +2400,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'ב',
         type: 'compute',
         topic: 'derangement',
         topics: ['inclusion_exclusion'],
@@ -2578,10 +2410,8 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'compute',
-        topic: 'set_identities',
-        topics: ['sets'],
+        topic: 'sets',
         points: 6,
         summary:
           'לכל $i=1,\\ldots,10$ הגדירו $A_i=\\{i,i+1,\\ldots,10\\}$ — רשמו את כל איברי $A_1\\Delta A_2\\Delta\\cdots\\Delta A_{10}$',
@@ -2589,7 +2419,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         topics: ['counting_basic'],
@@ -2600,10 +2429,9 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
-        topic: 'reflection_principle',
-        topics: ['lattice_paths', 'binomial'],
+        topic: 'lattice_paths',
+        topics: ['binomial'],
         points: 6,
         summary:
           'כמה סדרות $a_1,\\ldots,a_{100}$ עם $a_i\\in\\{1,-1\\}$, $\\sum a_i=0$, ו-$\\exists 1\\leq n<m\\leq 100$ כך ש-$\\sum_{i=1}^n a_i>0$ וגם $\\sum_{i=m}^{100}a_i>0$? (רשמו באמצעות מקדמים בינומיים)',
@@ -2611,7 +2439,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'fourth_problem',
         topics: ['inclusion_exclusion'],
@@ -2622,8 +2449,7 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'ramsey',
         points: 6,
         summary: 'הגדירו את מספר רמזי $R(a,b)$',
@@ -2631,7 +2457,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
         topics: ['counting_basic'],
@@ -2641,7 +2466,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         topics: ['combinatorial_proof'],
@@ -2651,8 +2475,8 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'trees',
         topics: ['connectivity', 'graph_basic'],
         points: 8,
@@ -2662,7 +2486,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
         type: 'compute',
         topic: 'ramsey',
         topics: ['bipartite'],
@@ -2673,7 +2496,6 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         points: 6,
@@ -2682,8 +2504,8 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'א',
-        type: 'multiple_choice',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'injection_surjection',
         topics: ['function_composition', 'cardinality'],
         points: 6,
@@ -2693,7 +2515,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'א',
         type: 'compute',
         topic: 'sets',
         topics: ['functions'],
@@ -2704,7 +2525,6 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'א',
         type: 'compute',
         topic: 'power_set',
         topics: ['binomial', 'counting_basic'],
@@ -2714,7 +2534,6 @@ export const EXAMS: Exam[] = [
       {
         id: '15',
         number: 15,
-        chapter: 'ב',
         type: 'counterexample',
         topic: 'pigeonhole',
         topics: ['sets'],
@@ -2725,7 +2544,6 @@ export const EXAMS: Exam[] = [
       {
         id: '16',
         number: 16,
-        chapter: 'ב',
         type: 'compute',
         topic: 'catalan',
         topics: ['recurrence'],
@@ -2736,7 +2554,6 @@ export const EXAMS: Exam[] = [
       {
         id: '17',
         number: 17,
-        chapter: 'ב',
         type: 'counterexample',
         topic: 'erdos_szekeres',
         points: 6,
@@ -2751,7 +2568,7 @@ export const EXAMS: Exam[] = [
   //  17 שאלות × 6 נק' (Q4,Q6,Q7 מרובי-ברירה; Q9: חלק א' 6+חלק ב' 2 נק').
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2012_ב_I',
+    code: '2012w_ב_I',
     source: '80181_2012_1_2_1',
     year: 2012,
     moed: 'ב',
@@ -2766,7 +2583,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         points: 6,
@@ -2775,7 +2591,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees', 'counting_basic'],
@@ -2785,7 +2600,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'trees',
         topics: ['degree_sequence'],
@@ -2796,8 +2610,8 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'erdos_szekeres',
         points: 6,
         summary:
@@ -2806,7 +2620,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'multinomial',
         points: 6,
@@ -2815,8 +2628,8 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'injection_surjection',
         topics: ['function_composition'],
         points: 6,
@@ -2826,8 +2639,8 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'degree_sequence',
         topics: ['graph_basic'],
         points: 6,
@@ -2837,7 +2650,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         topics: ['combinatorial_proof'],
@@ -2847,7 +2659,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'euler_path',
         topics: ['hamilton_path', 'graph_basic'],
@@ -2858,7 +2669,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
         type: 'compute',
         topic: 'derangement',
         topics: ['permutations_combinations'],
@@ -2868,7 +2678,6 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
         type: 'compute',
         topic: 'fourth_problem',
         topics: ['counting_basic', 'permutations_combinations'],
@@ -2879,7 +2688,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees'],
@@ -2890,7 +2698,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
         type: 'compute',
         topic: 'ramsey',
         points: 6,
@@ -2900,7 +2707,6 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'trees',
         topics: ['pigeonhole', 'connectivity'],
@@ -2911,10 +2717,8 @@ export const EXAMS: Exam[] = [
       {
         id: '15',
         number: 15,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
-        topics: ['fourth_problem'],
         points: 6,
         summary:
           '(א) 9 חתולים שונים ל-3 שקים זהים של 3 חתולים כ"א; (ב) 9 חתולים ל-3 שקים זהים בחלוקה 2-3-4',
@@ -2922,7 +2726,6 @@ export const EXAMS: Exam[] = [
       {
         id: '16',
         number: 16,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'sets',
         topics: ['functions', 'power_set'],
@@ -2933,7 +2736,6 @@ export const EXAMS: Exam[] = [
       {
         id: '17',
         number: 17,
-        chapter: 'א',
         type: 'compute',
         topic: 'sets',
         topics: ['counting_basic', 'partial_order'],
@@ -2949,7 +2751,7 @@ export const EXAMS: Exam[] = [
   //  מרצים: גורביץ' + ביגון (חדשים).  18 שאלות × 6 נק'. משך: 3 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2013_א_I',
+    code: '2013w_א_I',
     source: '80181_2013_1_1_1',
     year: 2013,
     moed: 'א',
@@ -2964,10 +2766,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'sets',
-        topics: ['set_identities'],
         points: 6,
         summary:
           'האם $((A\\cup C)\\times B)\\setminus(C\\times D)\\subset A\\times(B\\cup D)$ לכל קבוצות $A,B,C,D$? הוכיחו (דיאגרמות) או הפריכו',
@@ -2975,7 +2775,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'injection_surjection',
         topics: ['function_composition'],
@@ -2986,8 +2785,7 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'relations',
         points: 6,
         summary:
@@ -2996,7 +2794,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'א',
         type: 'compute',
         topic: 'equivalence_relation',
         topics: ['permutations', 'counting_basic'],
@@ -3007,7 +2804,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 6,
@@ -3016,16 +2812,15 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
-        topic: 'fourth_problem',
+        topic: 'inclusion_exclusion',
+        topics: ['injection_surjection'],
         points: 6,
         summary: 'חשבו $S(7,4)$ — מספר החלוקות של $\\{1,\\ldots,7\\}$ ל-$\\Lambda=\\{A,B,C,D\\}$',
       },
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_with_repetition',
         topics: ['inclusion_exclusion'],
@@ -3036,7 +2831,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'fourth_problem',
         topics: ['inclusion_exclusion'],
@@ -3046,7 +2840,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'binomial',
         topics: ['combinatorial_proof'],
@@ -3057,7 +2850,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
         type: 'compute',
         topic: 'injection_surjection',
         topics: ['inclusion_exclusion', 'permutations_combinations'],
@@ -3068,7 +2860,6 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 6,
@@ -3078,18 +2869,15 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
-        topics: ['reflection_principle'],
         points: 6,
         summary: 'כמה מסלולים באורך 10 מ-$(0,0)$ ל-$(6,4)$ שאינם עוברים מעל הישר $y=x$?',
       },
       {
         id: '13',
         number: 13,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 6,
         summary:
@@ -3098,8 +2886,7 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 6,
         summary: '$x_n=2x_{n-1}+3x_{n-2}+8$, $x_1=0$, $x_2=20$ — ביטוי מפורש לאיבר הכללי $x_n$',
@@ -3107,7 +2894,6 @@ export const EXAMS: Exam[] = [
       {
         id: '15',
         number: 15,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'graph_basic',
         topics: ['degree_sequence'],
@@ -3118,10 +2904,9 @@ export const EXAMS: Exam[] = [
       {
         id: '16',
         number: 16,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'planar_graph',
-        topics: ['euler_formula', 'graph_basic'],
+        topics: ['graph_basic'],
         points: 6,
         summary:
           '$V$ = כל תת-קבוצות בגודל 3 של $\\{1,\\ldots,6\\}$; צומת $v,w$ קשורים אם $|v\\cap w|=2$ — הוכיחו ש-$G$ אינו מישורי',
@@ -3129,8 +2914,7 @@ export const EXAMS: Exam[] = [
       {
         id: '17',
         number: 17,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'compute',
         topic: 'euler_path',
         topics: ['bipartite'],
         points: 6,
@@ -3140,7 +2924,6 @@ export const EXAMS: Exam[] = [
       {
         id: '18',
         number: 18,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'ramsey',
         points: 6,
@@ -3154,7 +2937,7 @@ export const EXAMS: Exam[] = [
   //  מרצים: גורביץ' + ביגון.  18 שאלות × 6 נק'. משך: 3 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2013_ב_I',
+    code: '2013w_ב_I',
     source: '80181_2013_1_2_1',
     year: 2013,
     moed: 'ב',
@@ -3169,10 +2952,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'sets',
-        topics: ['set_identities'],
         points: 6,
         summary:
           'האם $((A\\cup B)\\setminus(A\\cap B))\\cap C\\subset A\\cap(B\\cup C)$ לכל קבוצות $A,B,C$? הוכיחו (דיאגרמות) או הפריכו; אם לא — הביאו דוגמה עם $|A\\cup B\\cup C|\\leq 1$',
@@ -3180,10 +2961,9 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'cardinality',
-        topics: ['countable', 'functions'],
+        topics: ['functions'],
         points: 6,
         summary:
           '$S=\\{f:\\mathbb{N}\\to\\{0,1,2\\}\\mid f^{-1}(\\{2\\})$ סופית$\\}$ — האם $S$ בת מניה? הוכיחו',
@@ -3191,8 +2971,7 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'relations',
         points: 6,
         summary:
@@ -3201,7 +2980,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'א',
         type: 'compute',
         topic: 'equivalence_relation',
         topics: ['counting_basic'],
@@ -3212,7 +2990,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         topics: ['inclusion_exclusion'],
@@ -3223,7 +3000,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         topics: ['counting_basic'],
@@ -3234,7 +3010,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 6,
@@ -3244,7 +3019,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_with_repetition',
         points: 6,
@@ -3254,7 +3028,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'compute',
         topic: 'fourth_problem',
         topics: ['counting_basic'],
@@ -3265,7 +3038,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
         type: 'compute',
         topic: 'euler_phi',
         topics: ['inclusion_exclusion'],
@@ -3275,7 +3047,6 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 6,
@@ -3285,7 +3056,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'erdos_szekeres',
         points: 6,
@@ -3295,8 +3065,7 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 6,
         summary:
@@ -3305,8 +3074,7 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 6,
         summary: '$x_n=5x_{n-1}+7$, $x_1=2$ — ביטוי מפורש לאיבר הכללי $x_n$',
@@ -3314,7 +3082,6 @@ export const EXAMS: Exam[] = [
       {
         id: '15',
         number: 15,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'connectivity',
         topics: ['graph_basic', 'degree_sequence'],
@@ -3324,8 +3091,7 @@ export const EXAMS: Exam[] = [
       {
         id: '16',
         number: 16,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'compute',
         topic: 'trees',
         topics: ['degree_sequence'],
         points: 6,
@@ -3335,9 +3101,8 @@ export const EXAMS: Exam[] = [
       {
         id: '17',
         number: 17,
-        chapter: 'ג',
         type: 'compute',
-        topic: 'euler_formula',
+        topic: 'planar_graph',
         topics: ['graph_basic'],
         points: 6,
         summary: 'פאון שכל פאותיו ריבועים או משושים, ובכל קודקוד נפגשות 3 פאות — כמה פאות מרובעות?',
@@ -3345,8 +3110,7 @@ export const EXAMS: Exam[] = [
       {
         id: '18',
         number: 18,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'hamilton_path',
         topics: ['bipartite'],
         points: 6,
@@ -3361,7 +3125,7 @@ export const EXAMS: Exam[] = [
   //  מרצים: גורביץ' + לובוצקי (חדש).  13 שאלות × 8 נק'. משך: 2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2014_א_I',
+    code: '2014w_א_I',
     source: '80181_2014_1_1_1',
     year: 2014,
     moed: 'א',
@@ -3376,7 +3140,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'functions',
         topics: ['sets'],
@@ -3387,7 +3150,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'injection_surjection',
         topics: ['function_composition'],
@@ -3398,8 +3160,7 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'compute',
         topic: 'partial_order',
         topics: ['sets', 'power_set'],
         points: 8,
@@ -3409,9 +3170,8 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
-        topic: 'permutations',
+        topic: 'permutations_combinations',
         topics: ['counting_basic', 'inclusion_exclusion'],
         points: 8,
         summary: '8 אנשים סביב שולחן עגול: אבי ממול בני, גדי לא סמוך לדודו — כמה סידורים?',
@@ -3419,7 +3179,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         topics: ['inclusion_exclusion'],
@@ -3430,17 +3189,15 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
-        topic: 'permutations_with_repetition',
-        topics: ['fourth_problem'],
+        topic: 'fourth_problem',
+        topics: ['permutations_with_repetition'],
         points: 8,
         summary: '14 ספרות: עשר 1 וארבע 2, מספר אי-זוגי, לפחות שתי 1 בין כל שתי 2 — כמה מספרים?',
       },
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'inclusion_exclusion',
         topics: ['binomial', 'combinatorial_proof'],
@@ -3451,7 +3208,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'euler_phi',
         topics: ['divisibility'],
@@ -3462,7 +3218,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 8,
@@ -3472,8 +3227,7 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 8,
         summary:
@@ -3482,19 +3236,16 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
-        topics: ['reflection_principle'],
         points: 8,
         summary: 'כמה מסלולים באורך 12 מ-$(0,0)$ ל-$(6,6)$ שאינם עוברים מעל $y=x+2$?',
       },
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'compute',
-        topic: 'euler_formula',
+        topic: 'planar_graph',
         topics: ['graph_basic'],
         points: 8,
         summary: 'פאון עם 6 מתומנים, שאר פאותיו משולשים, 3 פאות בכל קודקוד — כמה צלעות?',
@@ -3502,8 +3253,7 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'compute',
         topic: 'trees',
         topics: ['degree_sequence', 'connectivity'],
         points: 8,
@@ -3518,7 +3268,7 @@ export const EXAMS: Exam[] = [
   //  מרצים: גורביץ' + לובוצקי.  13 שאלות × 8 נק'. משך: 2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2014_ב_I',
+    code: '2014w_ב_I',
     source: '80181_2014_1_2_1',
     year: 2014,
     moed: 'ב',
@@ -3533,10 +3283,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'sets',
-        topics: ['set_identities'],
         points: 8,
         summary:
           'האם $(A\\times B)\\setminus(C\\times(B\\setminus D))\\subset A\\times(B\\cap D)$ תמיד? הוכיחו או הפריכו + דוגמה',
@@ -3544,7 +3292,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'injection_surjection',
         topics: ['function_composition'],
@@ -3555,7 +3302,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'relations',
         topics: ['partial_order'],
@@ -3566,7 +3312,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 8,
@@ -3576,7 +3321,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_with_repetition',
         points: 8,
@@ -3586,7 +3330,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
         topic: 'fourth_problem',
         topics: ['inclusion_exclusion'],
@@ -3597,7 +3340,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'combinatorial_proof',
         topics: ['binomial'],
@@ -3608,7 +3350,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'inclusion_exclusion',
         topics: ['combinatorial_proof'],
@@ -3619,7 +3360,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 8,
@@ -3629,8 +3369,7 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 8,
         summary:
@@ -3639,7 +3378,6 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'induction',
         points: 8,
@@ -3649,10 +3387,8 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'planar_graph',
-        topics: ['euler_formula'],
         points: 8,
         summary:
           'גרף סריג $3\\times 3\\times 3$: $V=\\{1,2,3\\}^3$, צלעות בין קודקודים הנבדלים בקואורדינטה אחת ב-1 — האם מישורי?',
@@ -3660,8 +3396,7 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'compute',
         topic: 'trees',
         topics: ['degree_sequence'],
         points: 8,
@@ -3676,7 +3411,7 @@ export const EXAMS: Exam[] = [
   //  מרצים: גורביץ' + נבו (מרצה חדש).  13 שאלות × 8 נק'. משך: 2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2015_א_I',
+    code: '2015w_א_I',
     source: '80181_2015_1_1_1',
     year: 2015,
     moed: 'א',
@@ -3691,7 +3426,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'compute',
         topic: 'propositional_logic',
         points: 8,
@@ -3701,10 +3435,8 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'sets',
-        topics: ['set_identities'],
         points: 8,
         summary:
           'האם $C\\cap(A\\cup B)\\subseteq(A\\cup(B\\cap C))\\setminus(A\\cap B)$ תמיד? הוכיחו או הפריכו (עם $|A\\cup B\\cup C|\\leq 1$)',
@@ -3712,7 +3444,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
         type: 'compute',
         topic: 'equivalence_relation',
         topics: ['counting_basic'],
@@ -3723,7 +3454,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         topics: ['inclusion_exclusion'],
@@ -3734,7 +3464,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_with_repetition',
         points: 8,
@@ -3743,7 +3472,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'induction',
         topics: ['recurrence'],
@@ -3754,8 +3482,7 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 8,
         summary: '$a_n=-a_{n-1}+6a_{n-2}-8$, $a_1=7,a_2=27$ — ביטוי מפורש לאיבר הכללי',
@@ -3763,7 +3490,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'fourth_problem',
         topics: ['inclusion_exclusion'],
@@ -3773,7 +3499,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'erdos_szekeres',
         topics: ['pigeonhole'],
@@ -3784,8 +3509,7 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'planar_graph',
         topics: ['graph_basic'],
         points: 8,
@@ -3795,8 +3519,7 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'hamilton_path',
         topics: ['bipartite'],
         points: 8,
@@ -3806,8 +3529,7 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'compute',
         topic: 'euler_path',
         topics: ['counting_basic'],
         points: 8,
@@ -3817,7 +3539,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
         type: 'compute',
         topic: 'trees',
         topics: ['prufer_sequence'],
@@ -3834,7 +3555,7 @@ export const EXAMS: Exam[] = [
   //  מרצים: גורביץ' + נבו.  13 שאלות × 8 נק'. משך: 2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2015_ב_I',
+    code: '2015w_ב_I',
     source: '80181_2015_1_2_1',
     year: 2015,
     moed: 'ב',
@@ -3849,7 +3570,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'compute',
         topic: 'propositional_logic',
         points: 8,
@@ -3858,10 +3578,8 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'sets',
-        topics: ['set_identities'],
         points: 8,
         summary:
           'האם $(A\\times(D\\setminus B))\\cup(C\\times D)\\subseteq((A\\cup C)\\times(B\\cup D))\\setminus(A\\times B)$ תמיד? הוכיחו או הפריכו',
@@ -3869,7 +3587,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
         type: 'compute',
         topic: 'partial_order',
         topics: ['divisibility'],
@@ -3880,7 +3597,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 8,
@@ -3891,7 +3607,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'fourth_problem',
         topics: ['inclusion_exclusion'],
@@ -3902,8 +3617,7 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 8,
         summary: '$x_n$ = מילים באורך $n$ מ-$\\{A,B,C\\}$ שאינן מכילות $AB, AC, BB$ — נוסחת נסיגה',
@@ -3912,7 +3626,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'functions',
         topics: ['inclusion_exclusion', 'counting_basic'],
@@ -3924,7 +3637,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 8,
@@ -3935,8 +3647,7 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'graph_basic',
         topics: ['connectivity', 'degree_sequence'],
         points: 8,
@@ -3947,8 +3658,7 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'trees',
         topics: ['graph_basic'],
         points: 8,
@@ -3959,9 +3669,8 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ג',
         type: 'compute',
-        topic: 'euler_formula',
+        topic: 'planar_graph',
         points: 8,
         summary:
           'ספירה פוליהדרלית: פאות משולשים ומחומשים, כל קדקוד 4 פאות, אין שתי פאות מאותו סוג עם צלע משותפת — כמה קדקודים?',
@@ -3970,10 +3679,8 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
-        topics: ['reflection_principle'],
         points: 8,
         summary:
           'מסלולים באורך 14 מ-$(0,0)$ ל-$(7,7)$ שאינם עולים מעל $y=x+1$ ואינם יורדים מתחת ל-$y=x-3$ — כמה?',
@@ -3982,7 +3689,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
         type: 'compute',
         topic: 'trees',
         topics: ['prufer_sequence'],
@@ -3999,7 +3705,7 @@ export const EXAMS: Exam[] = [
   //  מרצים: גורביץ' + נבו.  13 שאלות × 8 נק'. משך: 2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2016_א_I',
+    code: '2016w_א_I',
     source: '80181_2016_1_1_1',
     year: 2016,
     moed: 'א',
@@ -4014,10 +3720,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'sets',
-        topics: ['set_identities'],
         points: 8,
         summary:
           'האם $(C\\times D)\\setminus(A\\times(D\\setminus B))\\subset(A\\times D)\\cup(C\\times(D\\setminus B))$ לכל $A,B,C,D$? הוכיחו או הפריכו',
@@ -4025,8 +3729,7 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'relations',
         points: 8,
         summary:
@@ -4035,7 +3738,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
         type: 'compute',
         topic: 'equivalence_relation',
         topics: ['power_set'],
@@ -4047,7 +3749,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'counting_basic',
         topics: ['permutations_combinations'],
@@ -4059,9 +3760,9 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
-        topic: 'permutations_with_repetition',
+        topic: 'fourth_problem',
+        topics: ['permutations_with_repetition'],
         points: 8,
         summary:
           'סידור 12 כדורים לבנים + 4 שחורים בשורה: בין כל שניים שחורים רצופים לפחות 2 לבנים, ושני הקצוות בצבעים שונים — ספרו את כל הסידורים האפשריים',
@@ -4069,8 +3770,7 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 8,
         summary: '$a_n=4a_{n-2}+9$, $a_1=1$, $a_2=13$ — מצאו נוסחה מפורשת',
@@ -4078,10 +3778,8 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
-        topics: ['reflection_principle'],
         points: 8,
         summary:
           'סדרות בינאריות $(a_1,\\ldots,a_{12})$ עם $\\sum a_k=7$ ו-$\\sum_{k=1}^m a_k\\geq m/2$ לכל $m$ — ספרו את כל הסדרות',
@@ -4089,7 +3787,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'euler_phi',
         points: 8,
@@ -4099,7 +3796,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 8,
@@ -4109,8 +3805,7 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'planar_graph',
         points: 8,
         summary: '$Q_3$ + הצלע $\\{000,111\\}$ — האם הגרף המתקבל מישורי? הוכיחו',
@@ -4118,8 +3813,7 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'euler_path',
         topics: ['hamilton_path'],
         points: 8,
@@ -4129,7 +3823,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees'],
@@ -4141,10 +3834,8 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
         type: 'proof_short',
-        topic: 'halls_theorem',
-        topics: ['matching'],
+        topic: 'matching',
         points: 8,
         summary:
           'הוכיחו שקיימת פונקציה חח"ע ועל $f:A\\to B$ ($A$=תת-קבוצות בגודל 3, $B$=תת-קבוצות בגודל 7 של $\\{1,\\ldots,10\\}$) כך ש-$|f(S)\\cap S|=2$ לכל $S\\in A$',
@@ -4157,7 +3848,7 @@ export const EXAMS: Exam[] = [
   //  מרצים: גורביץ' + נבו.  13 שאלות × 8 נק'. משך: 2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2016_ב_I',
+    code: '2016w_ב_I',
     source: '80181_2016_1_2_1',
     year: 2016,
     moed: 'ב',
@@ -4171,9 +3862,7 @@ export const EXAMS: Exam[] = [
     questions: [
       {
         id: '1',
-        topics: ['set_identities'],
         number: 1,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'sets',
         points: 8,
@@ -4183,7 +3872,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'compute',
         topic: 'propositional_logic',
         points: 8,
@@ -4192,7 +3880,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
         type: 'compute',
         topic: 'partial_order',
         points: 8,
@@ -4204,7 +3891,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 8,
@@ -4214,7 +3900,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'fourth_problem',
         points: 8,
@@ -4224,7 +3909,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'induction',
         points: 8,
@@ -4233,8 +3917,7 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 8,
         summary:
@@ -4243,7 +3926,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
         topics: ['injection_surjection'],
@@ -4254,7 +3936,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 8,
@@ -4265,7 +3946,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
         type: 'compute',
         topic: 'graph_basic',
         points: 8,
@@ -4276,8 +3956,7 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'euler_path',
         topics: ['hamilton_path'],
         points: 8,
@@ -4287,7 +3966,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees'],
@@ -4298,7 +3976,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'ramsey',
         points: 8,
@@ -4312,7 +3989,7 @@ export const EXAMS: Exam[] = [
   //  מרצים: גורביץ' + נבו.  13 שאלות × 8 נק'. משך: 2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2017_א_I',
+    code: '2017w_א_I',
     source: '80181_2017_1_1_1',
     year: 2017,
     moed: 'א',
@@ -4327,7 +4004,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'compute',
         topic: 'propositional_logic',
         points: 8,
@@ -4337,7 +4013,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'functions',
         points: 8,
@@ -4347,8 +4022,7 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'relations',
         points: 8,
         summary:
@@ -4357,7 +4031,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'counting_basic',
         points: 8,
@@ -4367,7 +4040,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'fourth_problem',
         topics: ['inclusion_exclusion'],
@@ -4378,8 +4050,7 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 8,
         summary:
@@ -4389,7 +4060,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
         topics: ['catalan'],
@@ -4399,7 +4069,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
         points: 8,
@@ -4409,7 +4078,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'erdos_szekeres',
         points: 8,
@@ -4419,8 +4087,7 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'trees',
         topics: ['graph_basic'],
         points: 8,
@@ -4430,8 +4097,7 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'planar_graph',
         points: 8,
         summary:
@@ -4440,7 +4106,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'euler_path',
         topics: ['hamilton_path'],
@@ -4451,7 +4116,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees'],
@@ -4466,7 +4130,7 @@ export const EXAMS: Exam[] = [
   //  מרצים: גורביץ' + נבו.  13 שאלות × 8 נק'. משך: 2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2017_ב_I',
+    code: '2017w_ב_I',
     source: '80181_2017_1_2_1',
     year: 2017,
     moed: 'ב',
@@ -4481,7 +4145,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'compute',
         topic: 'propositional_logic',
         points: 8,
@@ -4490,7 +4153,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'functions',
         topics: ['injection_surjection'],
@@ -4501,7 +4163,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'relations',
         topics: ['functions'],
@@ -4512,7 +4173,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'counting_basic',
         points: 8,
@@ -4521,7 +4181,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_with_repetition',
         points: 8,
@@ -4531,8 +4190,7 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 8,
         summary:
@@ -4541,10 +4199,9 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
-        topics: ['catalan', 'reflection_principle'],
+        topics: ['catalan'],
         points: 8,
         summary:
           'מסלולים באורך 16 מ-$(0,0)$ ל-$(8,8)$ דרך $(4,4)$, מתחת ל-$y=x$ (כולל), ללא מעבר ב-$(1,1),(2,2),(3,3)$',
@@ -4552,7 +4209,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
         topics: ['fourth_problem'],
@@ -4562,7 +4218,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 8,
@@ -4572,7 +4227,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
         type: 'compute',
         topic: 'trees',
         topics: ['connectivity'],
@@ -4583,9 +4237,8 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ג',
         type: 'compute',
-        topic: 'euler_formula',
+        topic: 'planar_graph',
         points: 8,
         summary:
           'פוליהדרון קמור עם 60 קודקודים, 3 פאות בכל קודקוד, פאות משולשות ומעושרות — מצאו את מספר הפאות המשולשות',
@@ -4593,7 +4246,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'hamilton_path',
         points: 8,
@@ -4603,7 +4255,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees'],
@@ -4620,7 +4271,7 @@ export const EXAMS: Exam[] = [
   //  שאלות פתוחות: 1,3,4,6,7,9,10,12,13,15 | MC: 2,5,8,11,14
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2018_א_I',
+    code: '2018w_א_I',
     source: '80181_2018_1_1_1',
     year: 2018,
     moed: 'א',
@@ -4635,7 +4286,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'injection_surjection',
         points: 8,
@@ -4645,8 +4295,8 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'counting_basic',
         points: 5,
         summary: 'מספרים בני 6 ספרות מ-$\\{1,2,3,4\\}$ כך שסכום כל שתי ספרות סמוכות אי-זוגי — כמה?',
@@ -4655,8 +4305,7 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'cardinality',
         points: 8,
         summary:
@@ -4665,7 +4314,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 8,
@@ -4675,8 +4323,8 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'inclusion_exclusion',
         points: 5,
         summary:
@@ -4686,7 +4334,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'sets',
         points: 8,
@@ -4696,7 +4343,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'א',
         type: 'compute',
         topic: 'partial_order',
         points: 8,
@@ -4706,8 +4352,8 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'prufer_sequence',
         topics: ['trees'],
         points: 5,
@@ -4718,8 +4364,7 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'euler_path',
         points: 8,
         summary:
@@ -4728,7 +4373,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'graph_basic',
         points: 8,
@@ -4738,8 +4382,8 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'fourth_problem',
         points: 5,
         summary: '13 כדורים זהים ל-5 מגרות מסודרות, כל מגרה מספר אי-זוגי — כמה?',
@@ -4748,9 +4392,8 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'compute',
-        topic: 'euler_formula',
+        topic: 'planar_graph',
         points: 8,
         summary:
           'פוליהדרון קמור: 6 פאות שישיות + שאר משולשות, 3 פאות בכל קודקוד — מצאו מספר קודקודים',
@@ -4759,8 +4402,7 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 8,
         summary:
@@ -4770,10 +4412,9 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ב',
-        type: 'multiple_choice',
-        topic: 'reflection_principle',
-        topics: ['lattice_paths'],
+        type: 'compute',
+        multipleChoice: true,
+        topic: 'lattice_paths',
         points: 5,
         summary: 'סדרות $\\pm1$ באורך 12, סכום=2, כל סכום חלקי $\\geq-1$ — כמה?',
         answer: '572',
@@ -4781,8 +4422,7 @@ export const EXAMS: Exam[] = [
       {
         id: '15',
         number: 15,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'matching',
         points: 8,
         summary:
@@ -4797,7 +4437,7 @@ export const EXAMS: Exam[] = [
   //  שאלות פתוחות: 1,3,5,6,8,9,11,12,13,15 | MC: 2,4,7,10,14
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2018_ב_I',
+    code: '2018w_ב_I',
     source: '80181_2018_1_2_1',
     year: 2018,
     moed: 'ב',
@@ -4812,7 +4452,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'induction',
         points: 8,
@@ -4822,8 +4461,8 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'counting_basic',
         points: 5,
         summary:
@@ -4833,8 +4472,7 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'matching',
         points: 8,
         summary:
@@ -4843,8 +4481,8 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'injection_surjection',
         points: 5,
         summary: 'פונקציות על $f:A\\to B$ ($|A|=6,|B|=4$) עם $f(a)=b$ לאיברים נתונים — כמה?',
@@ -4853,7 +4491,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'relations',
         topics: ['functions'],
@@ -4864,7 +4501,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'combinatorial_proof',
         points: 8,
@@ -4874,17 +4510,15 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'lattice_paths',
-        topics: ['reflection_principle'],
         points: 5,
         summary: 'מסלולים באורך 16 מ-$(0,0)$ ל-$(8,8)$ דרך $(3,6)$, מתחת ל-$y=x+3$ — כמה?',
       },
       {
         id: '8',
         number: 8,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'sets',
         points: 8,
@@ -4894,8 +4528,7 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'hamilton_path',
         points: 8,
         summary:
@@ -4904,8 +4537,8 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'inclusion_exclusion',
         topics: ['fourth_problem'],
         points: 5,
@@ -4915,8 +4548,7 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'planar_graph',
         points: 8,
         summary:
@@ -4926,7 +4558,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 8,
@@ -4936,7 +4567,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'cardinality',
         points: 8,
@@ -4946,8 +4576,8 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'prufer_sequence',
         topics: ['trees'],
         points: 5,
@@ -4958,7 +4588,6 @@ export const EXAMS: Exam[] = [
       {
         id: '15',
         number: 15,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'connectivity',
         points: 8,
@@ -4975,7 +4604,7 @@ export const EXAMS: Exam[] = [
   //  שאלות פתוחות: 2,3,5,6,8,9,11,12,14,15 | MC: 1,4,7,10,13
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2019_א_I',
+    code: '2019w_א_I',
     source: '80181_2019_1_1_1',
     year: 2019,
     moed: 'א',
@@ -4990,8 +4619,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'counting_basic',
         points: 5,
         summary:
@@ -5001,7 +4630,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'functions',
         points: 8,
@@ -5011,8 +4639,7 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'cardinality',
         points: 8,
         summary:
@@ -5022,8 +4649,8 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'fourth_problem',
         points: 5,
         summary:
@@ -5033,7 +4660,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'hamilton_path',
         topics: ['graph_basic'],
@@ -5044,9 +4670,8 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ג',
         type: 'compute',
-        topic: 'euler_formula',
+        topic: 'planar_graph',
         points: 8,
         summary:
           'פוליהדרון בעל 12 פאות (משולשות או מרובעות), 4 פאות בכל קודקוד — מצאו את מספר הפאות המשולשות',
@@ -5055,8 +4680,8 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'lattice_paths',
         topics: ['catalan'],
         points: 5,
@@ -5067,7 +4692,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'א',
         type: 'compute',
         topic: 'propositional_logic',
         points: 8,
@@ -5076,7 +4700,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'graph_basic',
         topics: ['pigeonhole'],
@@ -5087,8 +4710,8 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'inclusion_exclusion',
         points: 5,
         summary: 'לוח $5\\times3$, מסמנים 9 תאים כך שכל עמודה מכילה לפחות תא מסומן אחד — כמה?',
@@ -5097,8 +4720,7 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'relations',
         points: 8,
         summary:
@@ -5107,7 +4729,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'combinatorial_proof',
         points: 8,
@@ -5116,8 +4737,8 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'prufer_sequence',
         topics: ['trees'],
         points: 5,
@@ -5127,7 +4748,6 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 8,
@@ -5136,7 +4756,6 @@ export const EXAMS: Exam[] = [
       {
         id: '15',
         number: 15,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'induction',
         points: 8,
@@ -5151,7 +4770,7 @@ export const EXAMS: Exam[] = [
   //  שאלות פתוחות: 2,3,5,6,8,9,11,12,14,15 | MC: 1,4,7,10,13
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2019_ב_I',
+    code: '2019w_ב_I',
     source: '80181_2019_1_2_1',
     year: 2019,
     moed: 'ב',
@@ -5166,9 +4785,9 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'ב',
-        type: 'multiple_choice',
-        topic: 'permutations_with_repetition',
+        type: 'compute',
+        multipleChoice: true,
+        topic: 'permutations_combinations',
         points: 5,
         summary:
           'מספרים בני 6 ספרות שונות מ-$\\{1,...,6\\}$ (כל ספרה פעם אחת), אי-זוגיים וגדולים מ-200,000 — כמה?',
@@ -5177,8 +4796,7 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'planar_graph',
         points: 8,
         summary:
@@ -5188,7 +4806,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'functions',
         points: 8,
@@ -5198,8 +4815,8 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'counting_basic',
         points: 5,
         summary: '7 ילדים ב-4 צבעי חולצות, בדיוק 2 אדום ובדיוק 2 צהוב, שאר ירוק/כחול — כמה?',
@@ -5208,7 +4825,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 8,
@@ -5218,8 +4834,7 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 8,
         summary:
@@ -5228,8 +4843,8 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'lattice_paths',
         topics: ['catalan'],
         points: 5,
@@ -5239,7 +4854,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'combinatorial_proof',
         points: 8,
@@ -5249,7 +4863,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
         type: 'compute',
         topic: 'trees',
         points: 8,
@@ -5260,8 +4873,8 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'fourth_problem',
         topics: ['inclusion_exclusion'],
         points: 5,
@@ -5272,7 +4885,6 @@ export const EXAMS: Exam[] = [
         id: '11',
         topics: ['counting_basic'],
         number: 11,
-        chapter: 'ב',
         type: 'compute',
         topic: 'equivalence_relation',
         points: 8,
@@ -5283,7 +4895,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'ramsey',
         points: 8,
@@ -5293,8 +4904,8 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'prufer_sequence',
         topics: ['trees'],
         points: 5,
@@ -5305,7 +4916,6 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'sets',
         points: 8,
@@ -5315,7 +4925,6 @@ export const EXAMS: Exam[] = [
       {
         id: '15',
         number: 15,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'cardinality',
         points: 8,
@@ -5331,7 +4940,7 @@ export const EXAMS: Exam[] = [
   //  פורמט שונה: 11 שאלות (חלק א': 6 שאלות עונים על 5, ×16נק; חלק ב': 5 שאלות ×4נק). 2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2019_קיץ_א_I',
+    code: '2019s_א_I',
     source: '80181_2019_2_1_1',
     year: 2019,
     moed: 'א',
@@ -5361,7 +4970,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'cardinality',
         points: 16,
@@ -5371,8 +4979,7 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 16,
         summary:
@@ -5381,7 +4988,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
         points: 16,
@@ -5391,7 +4997,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 16,
@@ -5401,16 +5006,14 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ג',
         type: 'proof_short',
-        topic: 'euler_formula',
+        topic: 'planar_graph',
         points: 16,
         summary: 'הראו כי לפאון קמור שבו כל פאה היא משולש או מחומש, מספר הפאות זוגי',
       },
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'combinatorial_proof',
         points: 16,
@@ -5419,7 +5022,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees'],
@@ -5430,7 +5032,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ג',
         type: 'compute',
         topic: 'planar_graph',
         points: 4,
@@ -5440,7 +5041,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'א',
         type: 'compute',
         topic: 'relations',
         points: 4,
@@ -5450,7 +5050,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_with_repetition',
         points: 4,
@@ -5461,9 +5060,9 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ג',
         type: 'compute',
-        topic: 'graph_basic',
+        topic: 'graph_coloring',
+        topics: ['bipartite'],
         points: 4,
         summary: 'מספר הצביעה של גרף הקובייה התלת-ממדית $Q_3$ — כמה?',
         answer: '2, דו-צדדי',
@@ -5476,7 +5075,7 @@ export const EXAMS: Exam[] = [
   //  מרצה: ד"ר נעה ניצן.  פורמט זהה למועד קיץ א' (11 שאלות, 2.5 שעות).
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2019_קיץ_ב_I',
+    code: '2019s_ב_I',
     source: '80181_2019_2_2_1',
     year: 2019,
     moed: 'ב',
@@ -5506,7 +5105,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'compute',
         topic: 'propositional_logic',
         points: 16,
@@ -5516,7 +5114,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'equivalence_relation',
         points: 16,
@@ -5526,7 +5123,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
         topics: ['inclusion_exclusion'],
@@ -5537,9 +5133,8 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ג',
         type: 'proof_short',
-        topic: 'halls_theorem',
+        topic: 'matching',
         topics: ['pigeonhole'],
         points: 16,
         summary:
@@ -5548,7 +5143,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'ramsey',
         points: 16,
@@ -5557,7 +5151,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'binomial',
         topics: ['combinatorial_proof'],
@@ -5568,7 +5161,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'multinomial',
         points: 4,
@@ -5577,7 +5169,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ג',
         type: 'compute',
         topic: 'trees',
         topics: ['connectivity'],
@@ -5587,7 +5178,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'א',
         type: 'compute',
         topic: 'relations',
         points: 4,
@@ -5597,7 +5187,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 4,
@@ -5607,7 +5196,6 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'א',
         type: 'compute',
         topic: 'power_set',
         topics: ['functions'],
@@ -5622,7 +5210,7 @@ export const EXAMS: Exam[] = [
   //  15 שאלות: 12 פתוחות ×8 נק' + 3 רבות-ברירה ×4 נק' (סה"כ 108, מקס' 100).
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2020_א_I',
+    code: '2020w_א_I',
     source: '80181_2020_1_1_1',
     year: 2020,
     moed: 'א',
@@ -5652,8 +5240,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'propositional_logic',
         topics: ['sets'],
         points: 8,
@@ -5662,25 +5250,25 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'true_false',
+            type: 'compute',
             topic: 'propositional_logic',
             summary: '$\\forall x\\in A\\,\\exists y\\in B\\; y<x<2y$',
           },
           {
             id: 'ב',
-            type: 'true_false',
+            type: 'compute',
             topic: 'propositional_logic',
             summary: '$\\exists x\\in A\\,\\forall y\\in B\\; y<x<2y$',
           },
           {
             id: 'ג',
-            type: 'true_false',
+            type: 'compute',
             topic: 'propositional_logic',
             summary: '$\\forall y\\in B\\,\\exists x\\in A\\; y<x<2y$',
           },
           {
             id: 'ד',
-            type: 'true_false',
+            type: 'compute',
             topic: 'propositional_logic',
             summary: '$\\exists y\\in B\\,\\forall x\\in A\\; y<x<2y$',
           },
@@ -5689,7 +5277,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'function_composition',
         topics: ['injection_surjection', 'functions'],
@@ -5700,7 +5287,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'permutations',
         topics: ['function_composition'],
@@ -5725,8 +5311,8 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'counting_basic',
         topics: ['inclusion_exclusion'],
         points: 4,
@@ -5736,7 +5322,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'relations',
         points: 8,
@@ -5745,7 +5330,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'binomial',
         topics: ['combinatorial_proof'],
@@ -5756,9 +5340,9 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'multiple_choice',
-        topic: 'permutations_with_repetition',
+        type: 'compute',
+        multipleChoice: true,
+        topic: 'fourth_problem',
         topics: ['inclusion_exclusion'],
         points: 4,
         summary:
@@ -5767,7 +5351,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 8,
@@ -5777,7 +5360,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'inclusion_exclusion',
         points: 8,
@@ -5802,10 +5384,10 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'catalan',
-        topics: ['reflection_principle', 'lattice_paths'],
+        topics: ['lattice_paths'],
         points: 4,
         summary:
           'מספר הסדרות $a_1,\\ldots,a_{16}$ עם $a_k^2=1$, $\\sum_{i=1}^{16}a_i=\\sum_{i=1}^{8}a_i=0$, וסכומים חלקיים $\\sum_{i=1}^{k}a_i\\ne 0$ לכל $1\\le k\\le 7$ ולכל $9\\le k\\le 15$.',
@@ -5813,7 +5395,6 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'recurrence',
         topics: ['induction'],
@@ -5824,7 +5405,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ב',
         type: 'compute',
         topic: 'asymptotics',
         points: 8,
@@ -5834,8 +5414,7 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'compute',
         topic: 'connectivity',
         topics: ['trees', 'degree_sequence'],
         points: 8,
@@ -5845,7 +5424,6 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'hamilton_path',
         topics: ['euler_path', 'graph_basic'],
@@ -5870,7 +5448,6 @@ export const EXAMS: Exam[] = [
       {
         id: '15',
         number: 15,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'ramsey',
         topics: ['graph_coloring'],
@@ -5886,7 +5463,7 @@ export const EXAMS: Exam[] = [
   //  אותו פורמט כמו מועד א': 12 פתוחות ×8 + 3 אמריקאיות ×4.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2020_ב_I',
+    code: '2020w_ב_I',
     source: '80181_2020_1_2_1',
     year: 2020,
     moed: 'ב',
@@ -5916,7 +5493,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'propositional_logic',
         points: 8,
@@ -5939,7 +5515,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'invertible_function',
         topics: ['function_composition'],
@@ -5950,8 +5525,7 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         topics: ['counting_basic'],
         points: 8,
@@ -5961,8 +5535,8 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'counting_basic',
         points: 4,
         summary:
@@ -5971,7 +5545,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'א',
         type: 'compute',
         topic: 'partial_order',
         topics: ['relations'],
@@ -5982,7 +5555,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'binomial',
         topics: ['combinatorial_proof'],
@@ -5993,8 +5565,8 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'permutations_with_repetition',
         topics: ['inclusion_exclusion'],
         points: 4,
@@ -6004,7 +5576,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 8,
@@ -6014,10 +5585,9 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'catalan',
-        topics: ['lattice_paths', 'reflection_principle'],
+        topics: ['lattice_paths'],
         points: 8,
         summary:
           '$C(n)$ = מספר המסלולים באורך $2n$ מ-$(0,0)$ ל-$(n,n)$ (צעדי ימינה/מעלה) שאינם עולים מעל $y=x$. הוכיחו כי $C(n)\\le 4^{n-1}$.',
@@ -6025,8 +5595,8 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'euler_phi',
         topics: ['inclusion_exclusion'],
         points: 4,
@@ -6036,7 +5606,6 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'permutations',
         topics: ['function_composition'],
@@ -6060,7 +5629,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ב',
         type: 'compute',
         topic: 'asymptotics',
         points: 8,
@@ -6070,7 +5638,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'degree_sequence',
         topics: ['pigeonhole', 'graph_basic'],
@@ -6094,8 +5661,7 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'compute',
         topic: 'euler_path',
         topics: ['graph_basic'],
         points: 8,
@@ -6105,10 +5671,9 @@ export const EXAMS: Exam[] = [
       {
         id: '15',
         number: 15,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'matching',
-        topics: ['halls_theorem', 'bipartite'],
+        topics: ['bipartite'],
         points: 8,
         summary:
           'בגרף דו-צדדי $G=(V,E)$ שני הצדדים בעלי אותו מספר איברים וגם $\\deg(v)\\ge 2$ לכל $v\\in V$. האם בהכרח קיים זיווג מושלם?',
@@ -6120,7 +5685,7 @@ export const EXAMS: Exam[] = [
   //  קורס 80181-2, מורה: ד"ר מוריה סיגרון. 13 שאלות ×8 נק' (מקס' 100), 3 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2021_א_I',
+    code: '2021s_א_I',
     source: '80181_2021_2_1_1',
     year: 2021,
     moed: 'א',
@@ -6143,8 +5708,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'propositional_logic',
         topics: ['sets'],
         points: 8,
@@ -6153,25 +5718,25 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'true_false',
+            type: 'compute',
             topic: 'propositional_logic',
             summary: '$\\forall x\\in A\\,\\exists y\\in B\\;\\; y=2x$',
           },
           {
             id: 'ב',
-            type: 'true_false',
+            type: 'compute',
             topic: 'propositional_logic',
             summary: '$\\exists x\\in A\\,\\forall y\\in B\\;\\; y=2x$',
           },
           {
             id: 'ג',
-            type: 'true_false',
+            type: 'compute',
             topic: 'propositional_logic',
             summary: '$\\forall y\\in B\\,\\exists x\\in A\\;\\; y=2x$',
           },
           {
             id: 'ד',
-            type: 'true_false',
+            type: 'compute',
             topic: 'propositional_logic',
             summary: '$\\exists y\\in B\\,\\forall x\\in A\\;\\; \\tfrac{y}{x}\\in\\mathbb{Z}$',
           },
@@ -6180,7 +5745,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'injection_surjection',
         topics: ['function_composition'],
@@ -6204,7 +5768,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
         type: 'compute',
         topic: 'derangement',
         topics: ['permutations'],
@@ -6214,7 +5777,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 8,
@@ -6224,7 +5786,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'relations',
         topics: ['partial_order'],
@@ -6259,9 +5820,8 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
-        topic: 'permutations_with_repetition',
+        topic: 'fourth_problem',
         topics: ['inclusion_exclusion'],
         points: 8,
         summary:
@@ -6270,7 +5830,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         topics: ['counting_basic'],
@@ -6294,8 +5853,7 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 8,
         summary:
@@ -6304,7 +5862,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 8,
@@ -6328,7 +5885,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
         type: 'compute',
         topic: 'prufer_sequence',
         topics: ['trees'],
@@ -6352,7 +5908,6 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
         type: 'compute',
         topic: 'asymptotics',
         points: 8,
@@ -6362,7 +5917,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'ramsey',
         points: 8,
@@ -6371,7 +5925,6 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
         topics: ['inclusion_exclusion'],
@@ -6387,7 +5940,7 @@ export const EXAMS: Exam[] = [
   //  הערה: עמוד 11 של השאלון חסר בסריקה — שאלה 13 אינה מתועדת כאן.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2021_ב_I',
+    code: '2021s_ב_I',
     source: '80181_2021_2_2_1',
     year: 2021,
     moed: 'ב',
@@ -6410,9 +5963,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'ב',
         type: 'proof_short',
-        topic: 'fibonacci',
+        topic: 'recurrence',
         topics: ['induction'],
         points: 8,
         summary:
@@ -6421,10 +5973,9 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'cardinality',
-        topics: ['countable'],
         points: 8,
         summary:
           'השלימו $<$, $>$ או $=$ בין העוצמות (ללא נימוק): $|\\mathbb{N}|$ מול $|\\mathbb{Q}|$; $|\\mathbb{R}\\setminus\\mathbb{Q}|$ מול $|(0,1)|$; $|\\{a+b\\sqrt{2}: a,b\\in\\mathbb{Q}\\}|$ מול $|\\{x+\\pi: x\\in\\mathbb{R}\\}|$; $|(\\mathbb{Q}\\cap(0,1))\\times\\mathbb{Q}|$ מול $|((0,1)\\times\\mathbb{Q})\\cap\\mathbb{Q}|$.',
@@ -6432,7 +5983,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'functions',
         points: 8,
@@ -6455,7 +6005,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'binomial',
         points: 8,
@@ -6465,7 +6014,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
         topics: ['permutations_combinations'],
@@ -6476,17 +6024,16 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
-        topic: 'fourth_problem',
-        topics: ['multinomial'],
+        topic: 'multinomial',
+        topics: ['permutations_combinations'],
         points: 8,
         summary: 'חלוקת 20 אנשים ל-4 קבוצות כדורסל בנות 5.',
         subparts: [
           {
             id: 'א',
             type: 'compute',
-            topic: 'fourth_problem',
+            topic: 'permutations_combinations',
             summary: 'כשאין הבדל בין הקבוצות (רק מי עם מי).',
           },
           {
@@ -6500,7 +6047,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_with_repetition',
         points: 8,
@@ -6510,7 +6056,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'erdos_szekeres',
         points: 8,
@@ -6535,7 +6080,6 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'equivalence_relation',
         topics: ['power_set'],
@@ -6544,7 +6088,7 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'true_false',
+            type: 'compute',
             topic: 'equivalence_relation',
             summary: 'האם $(\\{1,2\\},\\{2,3,4\\})\\in R$?',
           },
@@ -6565,9 +6109,8 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
         type: 'compute',
-        topic: 'permutations_with_repetition',
+        topic: 'fourth_problem',
         topics: ['asymptotics'],
         points: 8,
         summary: '$f(n)$ = מספר הדרכים לצבוע $n$ כדורים זהים ב-5 צבעים.',
@@ -6575,7 +6118,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             type: 'compute',
-            topic: 'permutations_with_repetition',
+            topic: 'fourth_problem',
             summary: 'מצאו נוסחה מפורשת ל-$f(n)$ (ללא נימוק).',
           },
           {
@@ -6589,8 +6132,8 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'euler_path',
         topics: ['hamilton_path', 'graph_basic'],
         points: 8,
@@ -6600,7 +6143,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ב',
         type: 'compute',
         topic: 'derangement',
         topics: ['permutations_combinations'],
@@ -6635,7 +6177,7 @@ export const EXAMS: Exam[] = [
   //  14 שאלות: 5 פתוחות ×13 נק' (ענו על 4) + 9 רבות-ברירה ×6 נק'.  2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2022_ב_I',
+    code: '2022w_ב_I',
     source: '80181_2022_1_2_1',
     year: 2022,
     moed: 'ב',
@@ -6665,8 +6207,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'asymptotics',
         topics: ['permutations_with_repetition'],
         points: 6,
@@ -6676,7 +6218,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'binomial',
         topics: ['combinatorial_proof'],
@@ -6687,8 +6228,8 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'partial_order',
         points: 6,
         summary:
@@ -6697,7 +6238,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 13,
@@ -6707,8 +6247,8 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'degree_sequence',
         topics: ['connectivity'],
         points: 6,
@@ -6718,7 +6258,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'induction',
         topics: ['recurrence'],
@@ -6729,9 +6268,9 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'multiple_choice',
-        topic: 'permutations_with_repetition',
+        type: 'compute',
+        multipleChoice: true,
+        topic: 'fourth_problem',
         points: 6,
         summary:
           'מספר הפתרונות השלמים האי-שליליים של $x_1+\\ldots+x_9=7$ המקיימים $x_1+x_2+x_3=3$.',
@@ -6739,7 +6278,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'ramsey',
         topics: ['graph_coloring'],
@@ -6750,16 +6288,15 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
-        type: 'multiple_choice',
-        topic: 'fourth_problem',
+        type: 'compute',
+        multipleChoice: true,
+        topic: 'permutations_combinations',
         points: 6,
         summary: 'בכמה דרכים לחלק כיתה של $2n$ ילדים ל-$n$ זוגות (ללא חשיבות לסדר הזוגות)?',
       },
       {
         id: '10',
         number: 10,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'cardinality',
         topics: ['functions'],
@@ -6770,8 +6307,8 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'inclusion_exclusion',
         points: 6,
         summary:
@@ -6780,8 +6317,8 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'א',
-        type: 'multiple_choice',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'functions',
         topics: ['injection_surjection'],
         points: 6,
@@ -6791,8 +6328,8 @@ export const EXAMS: Exam[] = [
       {
         id: '13',
         number: 13,
-        chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'trees',
         topics: ['degree_sequence'],
         points: 6,
@@ -6802,8 +6339,8 @@ export const EXAMS: Exam[] = [
       {
         id: '14',
         number: 14,
-        chapter: 'א',
-        type: 'multiple_choice',
+        type: 'counterexample',
+        multipleChoice: true,
         topic: 'relations',
         topics: ['functions'],
         points: 6,
@@ -6817,7 +6354,7 @@ export const EXAMS: Exam[] = [
   //  12 שאלות: 6 פתוחות ×12 נק' + 6 רבות-ברירה ×5 נק'.  2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2022_קיץ_א_I',
+    code: '2022s_א_I',
     source: '80181_2022_2_1_1',
     year: 2022,
     moed: 'א',
@@ -6847,8 +6384,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'permutations',
         points: 5,
         summary: '$s$ תמורה של $[20]$ מסדר 72. מהו הסדר של $s^{420}$?',
@@ -6856,7 +6393,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'binomial',
         topics: ['combinatorial_proof'],
@@ -6867,8 +6403,8 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'equivalence_relation',
         topics: ['power_set', 'binomial'],
         points: 5,
@@ -6878,7 +6414,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         topics: ['modular_arithmetic'],
@@ -6888,8 +6423,8 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'counting_basic',
         points: 5,
         summary:
@@ -6898,8 +6433,7 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 12,
         summary:
@@ -6908,8 +6442,8 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'catalan',
         points: 5,
         summary:
@@ -6918,7 +6452,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'hamilton_path',
         topics: ['degree_sequence'],
@@ -6929,8 +6462,8 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'graph_basic',
         topics: ['counting_basic', 'power_set'],
         points: 5,
@@ -6940,10 +6473,9 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'matching',
-        topics: ['bipartite', 'halls_theorem'],
+        topics: ['bipartite'],
         points: 12,
         summary:
           'בגרף דו-צדדי קשיר ששני צדדיו שווים בגודלם ומספר צלעותיו שווה למספר קודקודיו — האם בהכרח קיים זיווג מושלם?',
@@ -6951,8 +6483,8 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'asymptotics',
         topics: ['counting_basic'],
         points: 5,
@@ -6962,7 +6494,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'cardinality',
         topics: ['functions'],
@@ -6976,7 +6507,7 @@ export const EXAMS: Exam[] = [
   //  12 שאלות: 6 פתוחות ×12 נק' + 6 רבות-ברירה ×5 נק'.  2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2022_קיץ_ב_I',
+    code: '2022s_ב_I',
     source: '80181_2022_2_2_1',
     year: 2022,
     moed: 'ב',
@@ -7006,8 +6537,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'permutations_combinations',
         points: 5,
         summary:
@@ -7016,8 +6547,7 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'relations',
         points: 12,
         summary:
@@ -7026,8 +6556,8 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'equivalence_relation',
         topics: ['graph_coloring', 'counting_basic'],
         points: 5,
@@ -7037,7 +6567,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'bipartite',
         topics: ['pigeonhole', 'degree_sequence'],
@@ -7048,9 +6577,9 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
-        type: 'multiple_choice',
-        topic: 'permutations_with_repetition',
+        type: 'compute',
+        multipleChoice: true,
+        topic: 'fourth_problem',
         points: 5,
         summary:
           'בכמה אופנים לסדר 20 כדורים לבנים ו-4 שחורים בשורה כך שבקצוות יהיו כדורים שחורים ובין כל זוג כדורים שחורים מספר זוגי של לבנים, לפחות 4? (כדורים באותו צבע זהים.)',
@@ -7058,8 +6587,7 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 12,
         summary:
@@ -7068,10 +6596,10 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'catalan',
-        topics: ['reflection_principle', 'lattice_paths'],
+        topics: ['lattice_paths'],
         points: 5,
         summary:
           'מספר הסדרות $a_1,\\ldots,a_{12}$ עם $a_k\\in\\{-1,1\\}$, $\\sum_{i=1}^{12}a_i=0$, סכומים חלקיים אי-שליליים, וקיים $1\\le m\\le 11$ עם $\\sum_{i=1}^{m}a_i=0$.',
@@ -7079,7 +6607,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'euler_path',
         topics: ['degree_sequence'],
@@ -7090,8 +6617,8 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'connectivity',
         topics: ['graph_basic'],
         points: 5,
@@ -7100,7 +6627,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'ramsey',
         topics: ['graph_coloring'],
@@ -7111,8 +6637,8 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'asymptotics',
         topics: ['counting_basic'],
         points: 5,
@@ -7122,10 +6648,8 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'א',
         type: 'proof_short',
-        topic: 'countable',
-        topics: ['cardinality'],
+        topic: 'cardinality',
         points: 12,
         summary: 'הוכיחו כי $\\mathbb{N}\\times\\mathbb{N}\\times\\mathbb{N}$ בת מנייה.',
       },
@@ -7136,7 +6660,7 @@ export const EXAMS: Exam[] = [
   //  12 שאלות: 6 פתוחות ×12 נק' + 6 רבות-ברירה ×5 נק'.  2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2023_א_I',
+    code: '2023w_א_I',
     source: '80181_2023_1_1_1',
     year: 2023,
     moed: 'א',
@@ -7166,8 +6690,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'partial_order',
         points: 5,
         summary:
@@ -7176,7 +6700,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'binomial',
         topics: ['combinatorial_proof'],
@@ -7187,8 +6710,8 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'counting_basic',
         points: 5,
         summary:
@@ -7197,7 +6720,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 12,
@@ -7207,9 +6729,9 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
-        type: 'multiple_choice',
-        topic: 'permutations_with_repetition',
+        type: 'compute',
+        multipleChoice: true,
+        topic: 'fourth_problem',
         topics: ['inclusion_exclusion'],
         points: 5,
         summary: 'כמה מספרים בעלי 4 ספרות אינם מכילים את הספרה 0 וסכום ספרותיהם שווה ל-13?',
@@ -7217,7 +6739,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'induction',
         topics: ['counting_basic'],
@@ -7228,8 +6749,8 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'catalan',
         points: 5,
         summary:
@@ -7238,7 +6759,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'degree_sequence',
         points: 12,
@@ -7248,8 +6768,8 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'trees',
         topics: ['connectivity'],
         points: 5,
@@ -7258,8 +6778,7 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'euler_path',
         topics: ['hamilton_path', 'bipartite'],
         points: 12,
@@ -7269,8 +6788,8 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'asymptotics',
         topics: ['counting_basic'],
         points: 5,
@@ -7280,10 +6799,8 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'proof_short',
-        topic: 'halls_theorem',
-        topics: ['matching'],
+        topic: 'matching',
         points: 12,
         summary:
           '20 סוגי עוגיות, 20 עוגיות מכל סוג, מפוזרות באקראי ב-20 מגשים (20 עוגיות בכל מגש). הוכיחו שניתן לבחור עוגייה אחת מכל מגש כך שלא יהיו שתי עוגיות מאותו סוג.',
@@ -7295,7 +6812,7 @@ export const EXAMS: Exam[] = [
   //  12 שאלות: 6 פתוחות ×12 נק' + 6 רבות-ברירה ×5 נק'.  2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2023_קיץ_א_I',
+    code: '2023s_א_I',
     source: '80181_2023_2_1_1',
     year: 2023,
     moed: 'א',
@@ -7325,8 +6842,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'partial_order',
         points: 5,
         summary:
@@ -7335,7 +6852,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'combinatorial_proof',
         topics: ['binomial', 'graph_basic'],
@@ -7346,8 +6862,8 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'permutations',
         points: 5,
         summary: 'מה מספר התמורות $\\sigma:[8]\\to[8]$ המקיימות $|\\sigma(1)-\\sigma(2)|=1$?',
@@ -7355,7 +6871,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 12,
@@ -7365,9 +6880,9 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
-        type: 'multiple_choice',
-        topic: 'permutations_with_repetition',
+        type: 'compute',
+        multipleChoice: true,
+        topic: 'fourth_problem',
         points: 5,
         summary:
           "במבחן 10 שאלות, כל אחת שווה 15 נק' ומנוקדת ב-$0,5,10$ או 15. בכמה דרכים שונות אפשר לקבל בדיוק 55 נקודות?",
@@ -7375,7 +6890,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'functions',
         topics: ['injection_surjection'],
@@ -7386,8 +6900,8 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'binomial',
         points: 5,
         summary:
@@ -7396,7 +6910,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'euler_path',
         topics: ['degree_sequence', 'connectivity'],
@@ -7407,10 +6920,9 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'lattice_paths',
-        topics: ['reflection_principle'],
         points: 5,
         summary:
           'כמה הילוכים שריגיים מ-$(0,0)$ ל-$(7,5)$ עוברים דרך $(3,2)$ ואינם עולים מעל הישר $y=x$ ואף לא חותכים אותו (מלבד בנקודת ההתחלה)?',
@@ -7418,8 +6930,7 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 12,
         summary:
@@ -7428,10 +6939,10 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'asymptotics',
-        topics: ['permutations_with_repetition'],
+        topics: ['fourth_problem'],
         points: 5,
         summary:
           '$a_n$ = מספר הדרכים לחלק 20 כדורים זהים ל-$n$ תאים שונים כך שמספר הכדורים בתא הראשון גדול או שווה למספרם בתא השני. מהו סדר קצב הגידול הפולינומיאלי?',
@@ -7439,10 +6950,9 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'proof_short',
-        topic: 'halls_theorem',
-        topics: ['matching', 'bipartite'],
+        topic: 'matching',
+        topics: ['bipartite'],
         points: 12,
         summary:
           'בחנות פרחים $n$ לקוחות ו-$n$ עציצים שונים; לכל לקוח רשימה של בדיוק 3 עציצים, וכל עציץ מופיע ברשימות של לכל היותר 3 לקוחות שונים. הוכיחו שניתן למכור לכל לקוח עציץ מרשימתו (אותו עציץ לא נמכר ליותר מלקוח אחד).',
@@ -7454,7 +6964,7 @@ export const EXAMS: Exam[] = [
   //  12 שאלות: 6 פתוחות ×12 נק' + 6 רבות-ברירה ×5 נק'.  2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2023_קיץ_ב_I',
+    code: '2023s_ב_I',
     source: '80181_2023_2_2_1',
     year: 2023,
     moed: 'ב',
@@ -7484,8 +6994,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'propositional_logic',
         points: 5,
         summary:
@@ -7494,7 +7004,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'binomial',
         topics: ['combinatorial_proof'],
@@ -7505,8 +7014,8 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'counting_basic',
         topics: ['sets'],
         points: 5,
@@ -7516,7 +7025,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 12,
@@ -7526,8 +7034,8 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'inclusion_exclusion',
         topics: ['permutations_with_repetition'],
         points: 5,
@@ -7537,7 +7045,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'א',
         type: 'compute',
         topic: 'equivalence_relation',
         topics: ['power_set'],
@@ -7548,8 +7055,8 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'multinomial',
         topics: ['binomial'],
         points: 5,
@@ -7558,8 +7065,7 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'euler_path',
         topics: ['bipartite', 'graph_basic'],
         points: 12,
@@ -7569,14 +7075,14 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             points: 4,
-            type: 'proof_short',
+            type: 'compute',
             topic: 'euler_path',
             summary: 'האם קיימת בגרף מסילת אוילר? הוכיחו.',
           },
           {
             id: 'ב',
             points: 8,
-            type: 'proof_short',
+            type: 'counterexample',
             topic: 'bipartite',
             summary:
               'האם ניתן להסיר מ-$G$ שתי צלעות (בלי להסיר קודקודים) כך שיתקבל גרף דו-צדדי? הוכיחו.',
@@ -7586,10 +7092,9 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'lattice_paths',
-        topics: ['reflection_principle'],
         points: 5,
         summary:
           'מספר הסדרות $(a_i)_{i=1}^{12}$ עם $a_i^{2}=a_i$, $\\sum_{i=1}^{12}a_i=8$, ו-$\\sum_{i=1}^{k}a_i\\ge \\tfrac{k}{2}$ לכל $k\\in[12]$.',
@@ -7597,8 +7102,7 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 12,
         summary:
@@ -7607,8 +7111,8 @@ export const EXAMS: Exam[] = [
       {
         id: '11',
         number: 11,
-        chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'trees',
         topics: ['degree_sequence'],
         points: 5,
@@ -7617,7 +7121,6 @@ export const EXAMS: Exam[] = [
       {
         id: '12',
         number: 12,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'ramsey',
         topics: ['graph_coloring'],
@@ -7650,7 +7153,7 @@ export const EXAMS: Exam[] = [
   //  ניתן לכתוב "אינני יודע/ת" ולקבל 3 נק' על שאלה (נקודה אחת על סעיף).
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2024_א_I',
+    code: '2024w_א_I',
     source: '80181_2024_1_1_1',
     year: 2024,
     moed: 'א',
@@ -7680,8 +7183,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'functions',
         topics: ['counting_basic'],
         points: 6,
@@ -7691,7 +7194,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'injection_surjection',
         topics: ['function_composition'],
@@ -7715,9 +7217,9 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
-        type: 'multiple_choice',
-        topic: 'permutations_with_repetition',
+        type: 'compute',
+        multipleChoice: true,
+        topic: 'fourth_problem',
         points: 6,
         summary:
           'בכמה דרכים להכניס 9 כדורים זהים ל-7 מגרות מסודרות זו מעל זו כך שב-3 המגרות העליונות יהיו בסך הכל בדיוק 4 כדורים?',
@@ -7725,7 +7227,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'induction',
         points: 15,
@@ -7735,8 +7236,8 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'inclusion_exclusion',
         points: 6,
         summary:
@@ -7745,7 +7246,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'trees',
         topics: ['degree_sequence', 'pigeonhole'],
@@ -7756,8 +7256,8 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'counting_basic',
         points: 6,
         summary:
@@ -7766,7 +7266,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'bipartite',
         topics: ['connectivity', 'graph_basic'],
@@ -7777,8 +7276,8 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'erdos_szekeres',
         points: 6,
         summary:
@@ -7787,7 +7286,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'ramsey',
         topics: ['graph_coloring'],
@@ -7802,7 +7300,7 @@ export const EXAMS: Exam[] = [
   //  10 שאלות: 5 פתוחות ×15 נק' + 5 רבות-ברירה ×6 נק' (מקס' 100).  2 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2024_ב_I',
+    code: '2024w_ב_I',
     source: '80181_2024_1_2_1',
     year: 2024,
     moed: 'ב',
@@ -7832,8 +7330,8 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'permutations',
         topics: ['injection_surjection'],
         points: 6,
@@ -7842,8 +7340,7 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'function_composition',
         topics: ['injection_surjection'],
         points: 15,
@@ -7853,9 +7350,9 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
-        type: 'multiple_choice',
-        topic: 'permutations_with_repetition',
+        type: 'compute',
+        multipleChoice: true,
+        topic: 'fourth_problem',
         points: 6,
         summary:
           'מהו מספר הפתרונות בטבעיים של $x_1+x_2+x_3+x_4+x_5=13$ שבהם המכפלה $x_1x_2x_3x_4x_5$ אי-זוגית?',
@@ -7863,8 +7360,7 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 15,
         summary:
@@ -7873,8 +7369,8 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'counting_basic',
         topics: ['sets'],
         points: 6,
@@ -7884,7 +7380,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'connectivity',
         topics: ['graph_basic'],
@@ -7895,8 +7390,8 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'counting_basic',
         topics: ['permutations_combinations'],
         points: 6,
@@ -7906,7 +7401,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'bipartite',
         topics: ['hamilton_path', 'degree_sequence'],
@@ -7932,8 +7426,8 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'compute',
+        multipleChoice: true,
         topic: 'permutations_combinations',
         points: 6,
         summary:
@@ -7942,7 +7436,6 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'ramsey',
         topics: ['graph_coloring'],
@@ -7958,7 +7451,7 @@ export const EXAMS: Exam[] = [
   //  מבנה: "תשובה קצרה" (נכון/לא נכון או מספר) + מסגרת נימוק.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2024_קיץ_א_I',
+    code: '2024s_א_I',
     source: '80181_2024_2_1_1',
     year: 2024,
     moed: 'א',
@@ -7981,21 +7474,20 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'functions',
         points: 11,
         summary: '$f:A\\to B$ פונקציה לא הפיכה ו-$C\\subseteq A$.',
         subparts: [
           {
             id: 'א',
-            type: 'true_false',
+            type: 'counterexample',
             topic: 'functions',
             summary: 'האם מתקיים $C\\subseteq f^{-1}(f(C))$?',
           },
           {
             id: 'ב',
-            type: 'true_false',
+            type: 'counterexample',
             topic: 'functions',
             summary: 'האם מתקיים $f^{-1}(f(C))\\subseteq C$?',
           },
@@ -8004,8 +7496,7 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'partial_order',
         topics: ['relations'],
         points: 11,
@@ -8015,7 +7506,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
         type: 'compute',
         topic: 'counting_basic',
         topics: ['permutations_combinations'],
@@ -8026,7 +7516,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'א',
         type: 'compute',
         topic: 'permutations',
         points: 11,
@@ -8035,8 +7524,7 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 11,
         summary:
@@ -8045,7 +7533,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_with_repetition',
         topics: ['inclusion_exclusion'],
@@ -8056,8 +7543,7 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'degree_sequence',
         topics: ['pigeonhole'],
         points: 11,
@@ -8066,8 +7552,7 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'euler_path',
         topics: ['graph_basic', 'power_set'],
         points: 11,
@@ -8077,8 +7562,7 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'matching',
         topics: ['trees'],
         points: 11,
@@ -8087,8 +7571,7 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'ramsey',
         topics: ['graph_basic'],
         points: 11,
@@ -8102,7 +7585,7 @@ export const EXAMS: Exam[] = [
   //  10 שאלות, עונים על 9; 11 נק' לשאלה + נקודת מתנה = 100.  3 שעות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2024_קיץ_ב_I',
+    code: '2024s_ב_I',
     source: '80181_2024_2_2_1',
     year: 2024,
     moed: 'ב',
@@ -8125,10 +7608,9 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'functions',
-        topics: ['set_identities'],
+        topics: ['sets'],
         points: 11,
         summary:
           '$f:A\\to B$ פונקציה לא הפיכה ו-$D\\subseteq B$. האם מתקיים $A\\setminus f^{-1}(D)=f^{-1}(B\\setminus D)$?',
@@ -8136,8 +7618,7 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'partial_order',
         topics: ['relations'],
         points: 11,
@@ -8147,7 +7628,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
         type: 'compute',
         topic: 'multinomial',
         topics: ['binomial'],
@@ -8157,7 +7637,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'permutations_combinations',
         points: 11,
@@ -8167,7 +7646,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
         topics: ['counting_basic'],
@@ -8178,7 +7656,6 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
         topic: 'sets',
         topics: ['counting_basic', 'power_set'],
@@ -8188,8 +7665,7 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'induction',
         points: 11,
         summary: 'האם לכל $x>0$ ממשי ולכל $n\\in\\mathbb{N}$ מתקיים $(1+x)^{n}\\ge 1+xn$?',
@@ -8197,8 +7673,7 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'euler_path',
         topics: ['graph_basic', 'power_set'],
         points: 11,
@@ -8208,10 +7683,9 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'matching',
-        topics: ['bipartite', 'halls_theorem'],
+        topics: ['bipartite'],
         points: 11,
         summary:
           '$G$ דו-צדדי 3-רגולרי עם 100 קודקודים בכל צד. האם קיימת צלע $e$ כך של-$G\\setminus\\{e\\}$ יש שידוך עם 99 צלעות?',
@@ -8219,8 +7693,7 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'ramsey',
         topics: ['graph_coloring'],
         points: 11,
@@ -8234,7 +7707,7 @@ export const EXAMS: Exam[] = [
   //  10 שאלות ×10 נק'.  3 שעות.  ניתן לכתוב "אינני יודע/ת" ולקבל נקודות חלקיות.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2025_ב_I',
+    code: '2025w_ב_I',
     source: '80181_2025_1_2_1',
     year: 2025,
     moed: 'ב',
@@ -8257,7 +7730,6 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'functions',
         points: 10,
@@ -8267,7 +7739,6 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'compute',
         topic: 'functions',
         topics: ['counting_basic'],
@@ -8278,10 +7749,8 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'planar_graph',
-        topics: ['euler_formula'],
         points: 10,
         summary:
           "$G$ מישורי בעל שיכון שבו כל פאה (כולל החיצונית) היא משולש, ו-$\\{u,w\\}\\notin E$. הוכיחו כי $G'=(V,E\\cup\\{\\{u,w\\}\\})$ אינו מישורי.",
@@ -8289,7 +7758,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'recurrence',
         topics: ['counting_basic'],
@@ -8300,7 +7768,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 10,
@@ -8310,10 +7777,9 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
-        topics: ['reflection_principle', 'catalan'],
+        topics: ['catalan'],
         points: 10,
         summary:
           'מספר הסדרות $a_1,\\ldots,a_{16}$ עם $a_i\\in\\{0,1\\}$, $\\sum_{i=1}^{16}a_i=9$, $\\sum_{i=1}^{8}a_i=4$, ו-$\\sum_{i=1}^{k}a_i\\ge k/2$ לכל $1\\le k\\le 16$.',
@@ -8321,7 +7787,6 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'euler_path',
         topics: ['degree_sequence'],
@@ -8332,7 +7797,6 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'ב',
         type: 'compute',
         topic: 'counting_basic',
         topics: ['inclusion_exclusion'],
@@ -8343,10 +7807,8 @@ export const EXAMS: Exam[] = [
       {
         id: '9',
         number: 9,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
-        topics: ['fibonacci'],
         points: 10,
         summary:
           'מצאו נוסחת נסיגה ותנאי התחלה ל-$a_n$ = מספר הריצופים של מלבן $2\\times n$ במרצפות $1\\times 2$ (במאונך או במאוזן, ללא חפיפה).',
@@ -8354,10 +7816,9 @@ export const EXAMS: Exam[] = [
       {
         id: '10',
         number: 10,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'matching',
-        topics: ['bipartite', 'halls_theorem', 'degree_sequence'],
+        topics: ['bipartite', 'degree_sequence'],
         points: 10,
         summary:
           '$G$ דו-צדדי קשיר עם $|V_1|=|V_2|$ וכל שני קודקודים שונים ב-$V_1$ בעלי דרגות שונות. האם בהכרח קיים ב-$G$ זיווג מושלם?',
@@ -8370,7 +7831,7 @@ export const EXAMS: Exam[] = [
   //  מבנה: מסגרת "תשובה קצרה" + מסגרת הסבר.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2025_קיץ_א_I',
+    code: '2025s_א_I',
     source: '80181_2025_2_1_1',
     year: 2025,
     moed: 'א',
@@ -8393,10 +7854,9 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'functions',
-        topics: ['set_identities'],
+        topics: ['sets'],
         points: 13,
         summary:
           '$f:A\\to B$ ו-$C,D\\subseteq B$. נכון/לא נכון: $f^{-1}(D\\setminus C)=f^{-1}(D)\\setminus f^{-1}(C)$.',
@@ -8404,8 +7864,7 @@ export const EXAMS: Exam[] = [
       {
         id: '2',
         number: 2,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'compute',
         topic: 'partial_order',
         topics: ['relations'],
         points: 13,
@@ -8415,7 +7874,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'א',
         type: 'compute',
         topic: 'permutations',
         topics: ['injection_surjection'],
@@ -8426,7 +7884,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         topics: ['counting_basic', 'functions'],
@@ -8437,18 +7894,16 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
-        topics: ['permutations_with_repetition'],
+        topics: ['fourth_problem'],
         points: 13,
         summary: 'כמה פתרונות בשלמים אי-שליליים יש ל-$x_1+x_2+x_3+x_4=8$ שבהם $x_1>3$ או $x_2>3$?',
       },
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
-        type: 'recurrence',
+        type: 'compute',
         topic: 'recurrence',
         points: 13,
         summary:
@@ -8457,10 +7912,9 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
-        topics: ['reflection_principle', 'catalan'],
+        topics: ['catalan'],
         points: 13,
         summary:
           'כמה סדרות $(a_1,\\ldots,a_{10})$ מעל $\\{-1,1\\}$ מקיימות $a_1+\\ldots+a_i\\ge 0$ לכל $i\\in[10]$ וגם $a_1+\\ldots+a_{10}=2$?',
@@ -8468,20 +7922,17 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'א',
-        type: 'true_false',
-        topic: 'countable',
-        topics: ['cardinality'],
+        type: 'compute',
+        topic: 'cardinality',
         points: 13,
         summary: 'האם הקבוצה $\\mathbb{Z}\\times\\{0,1\\}$ בת-מנייה?',
       },
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'planar_graph',
-        topics: ['euler_formula', 'degree_sequence'],
+        topics: ['degree_sequence'],
         points: 13,
         summary: 'האם קיים גרף סופי מישורי שבו כל קודקוד הוא בדרגה 4 וכל פאה היא מרובע?',
       },
@@ -8493,7 +7944,7 @@ export const EXAMS: Exam[] = [
   //  זהו המועד האחרון במאגר — הפורמט שלו הוא EXAM_FORMAT בקובץ config.ts.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2025_קיץ_ב_I',
+    code: '2025s_ב_I',
     source: '80181_2025_2_2_1',
     year: 2025,
     moed: 'ב',
@@ -8516,21 +7967,29 @@ export const EXAMS: Exam[] = [
       {
         id: '1',
         number: 1,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'injection_surjection',
         topics: ['function_composition'],
         points: 13,
         summary: '$f:A\\to B$ ו-$g:B\\to A$ מקיימות $f\\circ g=I_B$.',
         subparts: [
-          { id: 'א', type: 'true_false', topic: 'injection_surjection', summary: 'האם $f$ על?' },
-          { id: 'ב', type: 'true_false', topic: 'injection_surjection', summary: 'האם $g$ על?' },
+          {
+            id: 'א',
+            type: 'counterexample',
+            topic: 'injection_surjection',
+            summary: 'האם $f$ על?',
+          },
+          {
+            id: 'ב',
+            type: 'counterexample',
+            topic: 'injection_surjection',
+            summary: 'האם $g$ על?',
+          },
         ],
       },
       {
         id: '2',
         number: 2,
-        chapter: 'א',
         type: 'compute',
         topic: 'partial_order',
         topics: ['power_set'],
@@ -8541,7 +8000,6 @@ export const EXAMS: Exam[] = [
       {
         id: '3',
         number: 3,
-        chapter: 'ב',
         type: 'compute',
         topic: 'inclusion_exclusion',
         topics: ['functions', 'counting_basic'],
@@ -8552,7 +8010,6 @@ export const EXAMS: Exam[] = [
       {
         id: '4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'multinomial',
         topics: ['counting_basic'],
@@ -8563,7 +8020,6 @@ export const EXAMS: Exam[] = [
       {
         id: '5',
         number: 5,
-        chapter: 'ב',
         type: 'compute',
         topic: 'binomial',
         topics: ['combinatorial_proof'],
@@ -8574,10 +8030,9 @@ export const EXAMS: Exam[] = [
       {
         id: '6',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
-        topics: ['reflection_principle', 'catalan'],
+        topics: ['catalan'],
         points: 13,
         summary:
           'כמה מסלולים מ-$(0,0)$ ל-$(12,11)$ בצעדי ימינה/מעלה נחתכים עם האלכסון $y=x$ בשתי הנקודות $(0,0)$ ו-$(5,5)$ בלבד?',
@@ -8585,8 +8040,7 @@ export const EXAMS: Exam[] = [
       {
         id: '7',
         number: 7,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'erdos_szekeres',
         points: 13,
         summary:
@@ -8595,17 +8049,14 @@ export const EXAMS: Exam[] = [
       {
         id: '8',
         number: 8,
-        chapter: 'א',
-        type: 'true_false',
-        topic: 'countable',
-        topics: ['cardinality'],
+        type: 'compute',
+        topic: 'cardinality',
         points: 13,
         summary: 'האם הקבוצה $[0,1]\\setminus\\mathbb{Q}$ בת-מנייה?',
       },
       {
         id: '9',
         number: 9,
-        chapter: 'ג',
         type: 'compute',
         topic: 'trees',
         topics: ['connectivity'],

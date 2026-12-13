@@ -17,6 +17,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   missed ones added.
 - Algebra 2 (80135): a third new trap, "$(v,fv,\ldots,f^{h-1}v)$ is independent", with the six
   exams that asked it.
+- Discrete Mathematics (80181): three new traps on the pigeonhole principle: equal sums and
+  differences, points in a grid, and remainders ($11\ldots1$, $5^n-1$ divisible by $m$).
+- A multiple-choice question carries a "רב-ברירה" tag, and the Questions tab filters by answer
+  format (open or multiple choice) in courses that have both.
 
 ### Changed
 
@@ -33,6 +37,19 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - Algebra 2 (80135): exam codes follow one scheme (year, winter or spring, moed). Saved marks,
   plans and shared links that use the old codes, topics or types move to the new ones by
   themselves. The 2024 exam listed as moed ג is moed ב, as its paper says.
+- Discrete Mathematics (80181): four chapters, as in the 2025/26 syllabus (foundations;
+  counting; pigeonhole, induction and recursion; graph theory). A question's chapter now
+  follows from its topics. Growth rates left the syllabus and are marked so.
+- Discrete Mathematics (80181): the same four question types as Algebra 2, with written rules;
+  true/false and multiple choice are no longer types: multiple choice is the answer format,
+  and the type says what is asked. Every question was tagged again by these rules.
+- Discrete Mathematics (80181): small topics merged into their neighbours (set identities into
+  sets, countable sets and the diagonal into cardinality, Fibonacci and Hanoi into recursion,
+  reflection into lattice paths, Euler's formula into planar graphs, Hall into matchings), and
+  "the fourth problem" (identical objects into distinct cells) applied by one rule.
+- Discrete Mathematics (80181): exam codes follow the scheme (year, winter or spring, moed).
+  Saved marks, plans and shared links that use the old codes, topics or types move to the new
+  ones by themselves.
 
 ### Fixed
 

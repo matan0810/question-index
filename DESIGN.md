@@ -255,7 +255,7 @@ Every question in view (the tab's address keeps its old name, `tab=search`), sea
 (its summary and its subparts, its topics' names, its exam; every word of the query, in any
 order) and narrowed by facets: topic (grouped under the
 chapter most of its questions belong to; the chapter's first box, "כל הפרק", picks all of it), question
-type, year, session, semester, lecturer, and, once anything is marked, the student's marks. Within a facet
+type, answer format (only where a course has both), year, session, semester, lecturer, and, once anything is marked, the student's marks. Within a facet
 the values are alternatives; across facets all must hold. Each value shows how many questions
 choosing it would show, given every other filter. Values keep their place and their order (the
 course's, most asked first) whatever is chosen, so a click never moves what is under the
@@ -271,6 +271,12 @@ unknown values are ignored.
   look inside it ("only 2023", "only this lecturer"), held in the address and gone when cleared.
 - Questions whose every topic left the syllabus are hidden unless asked for. A question from a
   reserved exam carries the tag by its source, its text covered (see Reserved exams).
+- The answer format is a fact about the paper, apart from the type: "רב-ברירה" when the
+  student picks the answer from a list without a justification (multiple choice, or true or
+  false to circle), "פתוחה" otherwise (`multipleChoice` on the question). The type still says
+  what is asked, so a multiple-choice count is a "חישוב". A multiple-choice question carries a
+  "רב-ברירה" tag. An address of an old release that filtered by the type "multiple_choice"
+  opens filtered by the format (`typeFormats` in `RENAMED`).
 - A question is a card of its own, its chapter's colour along its start edge, so questions
   read apart. A card: where it comes from (year, session, semester, question number, which opens the exam's
   paper), its tags, its text, its points, and the ⋯ menu of marks. The text lists each part
@@ -378,11 +384,11 @@ looks around.
   before it, the topics are ranked from those before it alone, and the measure is how much of
   it a student who studied the first 5, 10, 15 or 20 could answer: a question counts by the
   share of its topics studied, by points, and where the exam lets the student choose, the best
-  questions are taken. On the data of December 2026, mean over the four counts: Discrete 43.8%
-  counting alike, 46.1% weighted (40 exams); Linear Algebra 2 62.6%, 64.1% (39); Calculus 2
-  83.5%, 83.6% (9, too few to decide by). A test keeps the weighted order from falling more
+  questions are taken. On the data of December 2026, mean over the four counts: Discrete 46.7%
+  counting alike, 49.4% weighted (40 exams); Linear Algebra 2 59.4%, 61.5% (41); Calculus 2
+  83.5%, 83.8% (9, too few to decide by). A test keeps the weighted order from falling more
   than a point behind on a course with 20 exams or more to predict. The same backtest shows
-  why the plan covers the whole syllabus: the first 10 topics answer only about 42% of a
+  why the plan covers the whole syllabus: the first 10 topics answer only about 43% of a
   Discrete exam. "Most asked" in Overview and Insights stays a plain count, being a statistic.
 - **Finished is the student's call:** the plan never decides a topic is done, whatever was
   solved in it. The student marks it with "סיימתי את הנושא" at the end of its ladder (a toggle; the
@@ -546,8 +552,8 @@ the count is not fixed in advance): about 8 questions a day of study, shared by 
 left over the days open to them, at least 2 and at most 6 a topic (`ladderSize`). Calculus 2's
 18 topics over 3 days give 2 each; 12 topics over 6 days, 4. Below 3 the ladder is cut; above,
 it goes on with the next questions in ladder order. Outside a plan a ladder holds 3. On the data of December 2026, the ladders start from a
-recurring question in 29 of Discrete's 46 topics (71% of their weight), 16 of Linear
-Algebra 2's 39 (60%) and 12 of Calculus 2's 17 (91%); 45, 36 and 15 have 3 questions; 44, 35
+recurring question in 27 of Discrete's 39 topics (77% of their weight), 17 of Linear
+Algebra 2's 36 (63%) and 12 of Calculus 2's 17 (91%); 38, 34 and 15 have 3 questions; 32, 35
 and 13 mix two types or more.
 
 The screen is a session (see Practice) and says nothing around it (the owner's choice): the
@@ -769,7 +775,7 @@ chapters: a question belongs to its main topic's chapter, and to those of its su
 topics as well (`examsWithChapters` in `src/utils/examChapters.ts`). Its secondary topics are
 tools it uses and add no chapter. So a topic and a chapter can never disagree. A course whose
 chapters are the parts of its exam paper (Calculus 2's "פרק א: הוכחות" and so on) names each
-question's chapter in its exams. Linear Algebra 2 is the first course of the first kind.
+question's chapter in its exams. Linear Algebra 2 and Discrete Mathematics are of the first kind.
 
 ### Exam codes and renaming
 
@@ -781,7 +787,33 @@ exam, a topic or a question type lists the old name and the new one (`RENAMED` i
 what it saved and in the address it opened with, or that is opened in a tab already open
 (`src/utils/renames.ts`); the Worker still accepts a report that names an old key. A new name
 never equals an old one, so this can run any number of times (a test checks both). Linear
-Algebra 2 follows the scheme (`examCodes.test.ts`); the other courses do not yet (issue #19).
+Algebra 2 and Discrete Mathematics follow the scheme (`examCodes.test.ts`); Calculus 2 does not
+yet (issue #19). Discrete Mathematics' "מועד קיץ" papers are the spring semester's (`s`).
+Topics and types share one map of old names, so an old type is never a current topic (a test
+checks it): Discrete Mathematics' old type "recurrence" is not renamed, being still a topic.
+
+### Discrete Mathematics: what a question's tags mean
+
+- **Chapters** follow the syllabus of 2025/26 (course 80181), in four: א foundations (logic,
+  sets, relations, functions, cardinality), ב counting (arrangements, the "fourth problem",
+  binomial and multinomial, lattice paths and reflection, Catalan, inclusion–exclusion), ג
+  pigeonhole, induction and recursion, ד graph theory. Growth rates, Euler's φ, divisors,
+  divisibility, generating functions and stable matching left the syllabus.
+- **Type.** "הוכחה מהקורס": a theorem from the course with its definitions, or a bare
+  definition. "הוכחה": a proof of a stated fact. "הוכח או הפרך": a yes-or-no claim that needs
+  a proof or a counterexample, about a family of objects or a given one ("האם $G$ מישורי?
+  הוכיחו"). "חישוב": the answer is a number, a formula, a list, a drawing, or a yes or no read
+  off a given object by computing (degrees, a finite check), even when the question asks
+  "האם" or "הוכיחו". A multiple-choice question takes the type of what it asks.
+- **Main topic** is what the grader checks; **secondary topics** are the tools the solution
+  needs. "הבעיה הרביעית" is identical objects into distinct cells: nonnegative integer
+  solutions, multisets, and balls in a row counted by their gaps; with bounds on the cells it
+  is inclusion–exclusion with the fourth problem as a tool. "סידור בשורה עם חזרות" is a
+  multiset in a row. Splitting people into unnamed groups or pairs is arrangements and
+  combinations; into named groups of fixed sizes, the multinomial.
+- **Merged topics.** Set identities into sets; countable sets and Cantor's diagonal into
+  cardinality; Fibonacci and Hanoi into recursion; the reflection principle into lattice
+  paths; Euler's formula and polyhedra into planar graphs; Hall's theorem into matchings.
 
 ### Linear Algebra 2: what a question's tags mean
 
