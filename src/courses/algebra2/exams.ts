@@ -49,6 +49,25 @@ export const EXAMS: Exam[] = [
         points: 25,
         summary:
           'פונקציית נפח $\\Delta$: (א) $\\Delta(\\alpha_1,\\ldots,\\alpha_n)=t\\,\\Delta(\\varepsilon_1,\\ldots,\\varepsilon_n)$ עם $t$ תלוי רק ב-$a_{ij}$; (ב) מתאפסת על בסיס ⟹ זהותית אפס; (ג) $\\alpha_i$ בת"ל ⟺ $\\Delta\\neq0$',
+        subparts: [
+          {
+            id: 'א',
+            type: 'proof_short',
+            summary:
+              '$\\Delta(\\alpha_1,\\ldots,\\alpha_n)=t\\,\\Delta(\\varepsilon_1,\\ldots,\\varepsilon_n)$, $t$ תלוי רק ב-$a_{ij}$ ולא ב-$\\Delta$',
+          },
+          {
+            id: 'ב',
+            type: 'proof_short',
+            summary: 'פונקציית נפח המתאפסת על בסיס כלשהו היא זהותית אפס',
+          },
+          {
+            id: 'ג',
+            type: 'proof_short',
+            summary:
+              '$\\Delta\\not\\equiv0$: $\\alpha_1,\\ldots,\\alpha_n$ בת"ל ⟺ $\\Delta(\\alpha_1,\\ldots,\\alpha_n)\\neq0$',
+          },
+        ],
       },
       {
         id: 'Q2',
@@ -65,6 +84,7 @@ export const EXAMS: Exam[] = [
         chapter: 'א',
         type: 'proof_theorem',
         topic: 'diagonalization',
+        topics: ['alg_geo_multiplicity'],
         points: 25,
         summary:
           '$T$ לכסינה ⟺ הפולינום האופייני מתפרק לגורמים ליניאריים והריבוי הגאומטרי = האלגברי לכל ע"ע',
@@ -112,9 +132,10 @@ export const EXAMS: Exam[] = [
         chapter: 'א',
         type: 'compute',
         topic: 'char_polynomial',
+        topics: ['trace_basics', 'determinant_basics'],
         points: 5,
         summary:
-          '$A\\in M_4(\\mathbb{C})$; מצאו $\\sum\\lambda_i$ ו-$\\prod\\lambda_i$ (עקבה ודטרמיננטה)',
+          '$A=\\begin{pmatrix}1&2&3&4\\\\1&2&3&4\\\\i&0&17&15\\\\2&i&i&i\\end{pmatrix}\\in M_4(\\mathbb{C})$; מצאו $\\lambda_1\\lambda_2\\lambda_3\\lambda_4$ ו-$\\lambda_1+\\lambda_2+\\lambda_3+\\lambda_4$ (הערכים העצמיים, כולל ריבוי)',
       },
       {
         id: 'Q9',
@@ -124,7 +145,7 @@ export const EXAMS: Exam[] = [
         topic: 'spectral_theorem_real',
         points: 5,
         summary:
-          'האם מטריצה סימטרית $5\\times5$ נתונה דומה לאלכסונית מעל $\\mathbb{R}$? (רמז: סימטרית)',
+          'האם $\\begin{pmatrix}1&2&3&4&5\\\\2&1&0&1&7\\\\3&0&2&3&9\\\\4&1&3&3&0\\\\5&7&9&0&0\\end{pmatrix}$ דומה למטריצה אלכסונית ב-$M_5(\\mathbb{R})$?',
       },
       {
         id: 'Q10',
@@ -134,7 +155,7 @@ export const EXAMS: Exam[] = [
         topic: 'bilinear_form',
         points: 5,
         summary:
-          'תבנית בילינארית $f$: אם $f(\\alpha_i,\\alpha_j)=f(\\alpha_j,\\alpha_i)$ לכל $i,j$ ⟹ $f$ סימטרית?',
+          '$(\\alpha_1,\\ldots,\\alpha_n)$ בסיס, $f$ תבנית בילינארית: אם $f(\\alpha_j,\\alpha_i)=f(\\alpha_i,\\alpha_j)$ לכל $i,j$, האם $f(\\beta,\\alpha)=f(\\alpha,\\beta)$ לכל $\\alpha,\\beta$?',
       },
       {
         id: 'Q11',
@@ -229,9 +250,24 @@ export const EXAMS: Exam[] = [
         chapter: 'ג',
         type: 'compute',
         topic: 'orthogonal_complement',
+        topics: ['orthogonal_projection'],
         points: 10,
         summary:
           '$U=\\mathrm{Span}((1,0,3),(3,0,1))$: (א) מצאו $U^\\perp$; (ב) הוקטור ב-$U$ הקרוב ל-$\\alpha\\in U^\\perp$',
+        subparts: [
+          {
+            id: 'א',
+            type: 'compute',
+            topic: 'orthogonal_complement',
+            summary: 'מצאו את $U^\\perp$ ביחס למכפלה הסטנדרטית',
+          },
+          {
+            id: 'ב',
+            type: 'compute',
+            topic: 'orthogonal_projection',
+            summary: 'הוקטור ב-$U$ הקרוב ביותר ל-$\\alpha$, כאשר $\\alpha\\in U^\\perp$',
+          },
+        ],
       },
       {
         id: 'Q5',
@@ -239,6 +275,7 @@ export const EXAMS: Exam[] = [
         chapter: 'א',
         type: 'compute',
         topic: 'minimal_polynomial',
+        topics: ['char_polynomial', 'diagonalization'],
         points: 10,
         summary:
           '$A=\\begin{pmatrix}1&0&0&0\\\\1&2&0&0\\\\0&0&1&0\\\\0&0&0&1\\end{pmatrix}$; פולינום אופייני ומינימלי; האם לכסינה',
@@ -267,7 +304,7 @@ export const EXAMS: Exam[] = [
         number: 8,
         chapter: 'א',
         type: 'true_false',
-        topic: 'field_char',
+        topic: 'diagonalization',
         points: 5,
         summary:
           '$A=\\begin{pmatrix}0&1\\\\1&1\\end{pmatrix}$ — לכסינה ב-$M_2(\\mathbb{R})$? וב-$M_2(\\mathbb{F}_2)$?',
@@ -370,6 +407,15 @@ export const EXAMS: Exam[] = [
         points: 20,
         summary:
           '(א) $T$ מעל $\\mathbb{C}$, $\\langle Tv,v\\rangle=0\\,\\forall v$ ⟹ $T=0$; (ב) האם נכון גם מעל $\\mathbb{R}$?',
+        subparts: [
+          {
+            id: 'א',
+            type: 'proof_short',
+            summary:
+              '$V$ ממ"פ מעל $\\mathbb{C}$, $\\langle T\\alpha,\\alpha\\rangle=0$ לכל $\\alpha$ ⟹ $T=0$',
+          },
+          { id: 'ב', type: 'true_false', summary: 'האם הטענה נכונה גם מעל $\\mathbb{R}$?' },
+        ],
       },
       {
         id: 'Q3',
@@ -377,6 +423,7 @@ export const EXAMS: Exam[] = [
         chapter: 'א',
         type: 'proof_theorem',
         topic: 'diagonalization',
+        topics: ['alg_geo_multiplicity'],
         points: 20,
         summary: 'פולינום אופייני מתפרק לינארית + ריבוי אלגברי=גאומטרי לכל ע"ע ⟹ $A$ לכסינה',
       },
@@ -443,7 +490,7 @@ export const EXAMS: Exam[] = [
         topic: 'dual_space',
         points: 10,
         summary:
-          '$\\alpha_1,\\alpha_2,\\alpha_3\\in\\mathbb{R}^3$, $\\varphi_i(\\alpha_j)=\\delta_{ij}$; חשבו $\\varphi_2\\binom{12}{14,16}$',
+          '$\\alpha_1=(2,1,3)$, $\\alpha_2=(0,1,2)$, $\\alpha_3=(2,2,6)$, $\\varphi_i(\\alpha_j)=\\delta_{ij}$; חשבו $\\varphi_2((12,14,16))$',
       },
     ],
   },
@@ -491,6 +538,7 @@ export const EXAMS: Exam[] = [
         chapter: 'א',
         type: 'proof_short',
         topic: 'eigenvectors_independent',
+        topics: ['diagonalization'],
         points: 20,
         summary: '$A\\in M_n(F)$ עם $n$ ע"ע שונים ⟹ הוכיחו ישירות ש-$A$ לכסינה',
       },
@@ -518,7 +566,7 @@ export const EXAMS: Exam[] = [
         number: 4,
         chapter: 'א',
         type: 'compute',
-        topic: 'field_char',
+        topic: 'determinant_basics',
         points: 15,
         summary:
           '$F=\\mathbb{Z}_p$, $a_{ij}=i\\bmod p$ אם $j=\\sigma(i)$; דטרמיננטה; $A$ הפיכה ⟺ $p>n$',
@@ -549,7 +597,7 @@ export const EXAMS: Exam[] = [
         topic: 'determinant_basics',
         points: 10,
         summary:
-          '$A\\in M_4(\\mathbb{C})$, $|A|=8$; חשבו דטרמיננטה של $B$ (לאחר פעולות שורה/עמודה)',
+          '$A=\\begin{pmatrix}x&1&1&1\\\\0&2&y&1\\\\1&0&2&z\\\\1&2&2&2\\end{pmatrix}$, $|A|=8$; חשבו את $|B|$ עבור $B=\\begin{pmatrix}2x&2&2&2\\\\1&0&2&z\\\\0&2&y&1\\\\1+x&3&3&3\\end{pmatrix}$',
       },
       {
         id: 'Q8',
@@ -566,9 +614,19 @@ export const EXAMS: Exam[] = [
         chapter: 'ג',
         type: 'proof_short',
         topic: 'unitary_diagonalization',
+        topics: ['spectral_theorem_real'],
         points: 10,
         summary:
           '$A=\\begin{pmatrix}1&2&3\\\\2&3&5\\\\3&5&8\\end{pmatrix}$: (א) דומה לאלכסונית; (ב) אינה דומה לאוניטרית',
+        subparts: [
+          {
+            id: 'א',
+            type: 'proof_short',
+            topic: 'spectral_theorem_real',
+            summary: '$A$ דומה למטריצה אלכסונית',
+          },
+          { id: 'ב', type: 'proof_short', summary: '$A$ אינה דומה למטריצה אוניטרית' },
+        ],
       },
       {
         id: 'Q10',
@@ -576,8 +634,10 @@ export const EXAMS: Exam[] = [
         chapter: 'א',
         type: 'true_false',
         topic: 'matrix_similarity',
+        topics: ['diagonalization'],
         points: 10,
-        summary: 'האם שתי מטריצות משולשיות עליונות מעל $\\mathbb{Z}_{11}$ דומות?',
+        summary:
+          'האם $\\begin{pmatrix}1&2&3\\\\0&4&5\\\\0&0&6\\end{pmatrix}$ ו-$\\begin{pmatrix}6&5&3\\\\0&4&2\\\\0&0&1\\end{pmatrix}$ דומות מעל $\\mathbb{Z}_{11}$?',
       },
     ],
   },
@@ -632,6 +692,15 @@ export const EXAMS: Exam[] = [
         points: 25,
         summary:
           '(א) $A$ עם $x$ באלכסון ו-$c$ אחרת: נוסחה ל-$\\det$, פתרו $\\det(A)=0$; (ב) $\\det B=0$ ⟺ $n>2$',
+        subparts: [
+          {
+            id: 'א',
+            type: 'compute',
+            summary:
+              '$A\\in M_4$ עם $x$ באלכסון ו-$c$ בשאר: נוסחה מפורשת ל-$\\det A$ ופתרון $\\det A=0$',
+          },
+          { id: 'ב', type: 'proof_short', summary: '$B=(i+j-1)_{i,j=1}^n$: $\\det B=0$ ⟺ $n>2$' },
+        ],
       },
       {
         id: 'Q4',
@@ -664,7 +733,7 @@ export const EXAMS: Exam[] = [
     year: 2009,
     moed: 'א',
     semester: 'spring',
-    date: '06.07.09',
+    date: '16.07.09',
     lecturers: ["פרופ' יעקב ורשבסקי", 'ד"ר דן רומיק'],
     duration_hours: 3,
     total_points: 100,
@@ -719,9 +788,24 @@ export const EXAMS: Exam[] = [
         chapter: 'א',
         type: 'proof_theorem',
         topic: 'cayley_hamilton',
+        topics: ['minimal_polynomial'],
         points: 20,
         summary:
           '(א) נסחו והוכיחו קיילי-המילטון ל-$M_n(\\mathbb{C})$; (ב) הגדירו פולינום מינימלי והוכיחו שהוא מחלק את האופייני',
+        subparts: [
+          {
+            id: 'א',
+            type: 'proof_theorem',
+            topic: 'cayley_hamilton',
+            summary: 'נסחו והוכיחו את משפט קיילי-המילטון ל-$A\\in M_n(\\mathbb{C})$',
+          },
+          {
+            id: 'ב',
+            type: 'proof_short',
+            topic: 'minimal_polynomial',
+            summary: 'הגדירו פולינום מינימלי והוכיחו שהוא מחלק את הפולינום האופייני',
+          },
+        ],
       },
       {
         id: 'Q4',
@@ -730,7 +814,8 @@ export const EXAMS: Exam[] = [
         type: 'compute',
         topic: 'jordan_form',
         points: 15,
-        summary: "מצאו צורת ז'ורדן של $A$ (5×5) ומטריצה הפיכה $P$: $P^{-1}AP=J$",
+        summary:
+          "$A=\\begin{pmatrix}5&0&0&0\\\\1&4&0&0\\\\2&3&3&0\\\\4&5&6&3\\end{pmatrix}$: (א) צורת ז'ורדן של $A$; (ב) $P$ הפיכה כך ש-$P^{-1}AP$ היא צורת ז'ורדן",
       },
       {
         id: 'Q5',
@@ -786,7 +871,8 @@ export const EXAMS: Exam[] = [
         type: 'true_false',
         topic: 'jordan_form',
         points: 6,
-        summary: 'אותו $f_A=f_B$ ואותו $m_A=m_B$ (דרגה $\\leq6$) ⟹ דומות?',
+        summary:
+          '$A,B\\in M_n(\\mathbb{C})$ עם $f_A=f_B=(t-1)^3(t-2)^2(t-3)$ ו-$m_A=m_B=(t-1)^2(t-2)(t-3)$ ⟹ דומות?',
       },
       {
         id: 'Q11',
@@ -843,9 +929,24 @@ export const EXAMS: Exam[] = [
         chapter: 'ג',
         type: 'proof_short',
         topic: 'cauchy_schwarz',
+        topics: ['orthonormal_basis'],
         points: 20,
         summary:
           '(א) נסחו והוכיחו אי-שוויון קושי-שוורץ, ציינו מתי שוויון; (ב) קבוצה אורתונורמלית ⟹ בת"ל',
+        subparts: [
+          {
+            id: 'א',
+            type: 'proof_theorem',
+            topic: 'cauchy_schwarz',
+            summary: 'נסחו והוכיחו את אי-שוויון קושי-שוורץ, וציינו מתי מתקיים שוויון',
+          },
+          {
+            id: 'ב',
+            type: 'proof_short',
+            topic: 'orthonormal_basis',
+            summary: 'קבוצה אורתונורמלית היא בלתי תלויה לינארית',
+          },
+        ],
       },
       {
         id: 'Q2',
@@ -874,7 +975,8 @@ export const EXAMS: Exam[] = [
         type: 'true_false',
         topic: 'jordan_form',
         points: 15,
-        summary: "האם $A,B\\in M_4$ נתונות דומות? (רמז: צורות ז'ורדן)",
+        summary:
+          "האם $A=\\begin{pmatrix}1&1&0&0\\\\0&-1&1&0\\\\0&0&1&1\\\\0&0&0&-1\\end{pmatrix}$ ו-$B=\\begin{pmatrix}0&1&0&1\\\\1&0&0&0\\\\0&0&0&1\\\\0&0&1&0\\end{pmatrix}$ דומות? (רמז: צורות ז'ורדן)",
       },
       {
         id: 'Q5',
@@ -902,8 +1004,10 @@ export const EXAMS: Exam[] = [
         chapter: 'א',
         type: 'compute',
         topic: 'char_polynomial',
+        topics: ['trace_basics', 'determinant_basics'],
         points: 6,
-        summary: '$A\\in M_4(\\mathbb{C})$ (בלוקים); חשבו $\\sum\\lambda_i$ ו-$\\prod\\lambda_i$',
+        summary:
+          '$A=\\begin{pmatrix}1&2&i&i\\\\3&4&i&i\\\\0&0&5&1\\\\0&0&1&0\\end{pmatrix}\\in M_4(\\mathbb{C})$; חשבו $\\lambda_1\\lambda_2\\lambda_3\\lambda_4$ ו-$\\lambda_1+\\lambda_2+\\lambda_3+\\lambda_4$',
       },
       {
         id: 'Q8',
@@ -974,7 +1078,7 @@ export const EXAMS: Exam[] = [
         id: 'א1',
         number: 1,
         chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'cayley_hamilton',
         points: 7,
         summary: 'תהי $A$ מטריצה רגולרית. אזי $A^{-1}$ צירוף לינארי של $I, A, \\ldots, A^{n-1}$',
@@ -983,7 +1087,7 @@ export const EXAMS: Exam[] = [
         id: 'א2',
         number: 2,
         chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'primary_decomposition',
         points: 7,
         summary:
@@ -993,26 +1097,26 @@ export const EXAMS: Exam[] = [
         id: 'א3',
         number: 3,
         chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'trace_basics',
         points: 7,
-        summary: '$A,B\\in M_n(F)$ ⟹ סכום הע"ע של $AB$ שווה לסכום הע"ע של $BA$',
+        summary: '$A,B\\in M_n(\\mathbb{C})$ ⟹ סכום הע"ע של $AB$ שווה לסכום הע"ע של $BA$',
       },
       {
         id: 'ג1',
         number: 4,
         chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'nilpotent_classify',
         points: 7,
         summary:
-          '$A,B\\in M_n(\\mathbb{C})$ נילפוטנטיות ⟹ $A\\sim B$ אמ"מ הן מאותו סדר נילפוטנטיות',
+          '$A,B\\in M_5(\\mathbb{C})$ נילפוטנטיות ⟹ $A\\sim B$ אמ"מ הן מאותו סדר נילפוטנטיות',
       },
       {
         id: 'ב1',
         number: 5,
         chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'unitary_operator',
         points: 7,
         summary: '$T:V\\to V$ אוניטרי בעל ע"ע יחיד $\\lambda$ על מעגל היחידה ⟹ $\\lambda$ ממשי',
@@ -1021,7 +1125,7 @@ export const EXAMS: Exam[] = [
         id: 'ג2',
         number: 6,
         chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'nilpotent_basic',
         points: 7,
         summary: '$T,S$ נילפוטנטיות מתחלפות ⟹ $T+S$ נילפוטנטית',
@@ -1071,16 +1175,32 @@ export const EXAMS: Exam[] = [
         type: 'proof_short',
         topic: 'self_adjoint',
         points: 17,
-        summary: '$T,S$ הרמיטיות עם ע"ע ב-$[a,b]$ ו-$[c,d]$ ⟹ ע"ע של $T+S$ ב-$[a+c, b+d]$',
+        summary:
+          '$T$ הרמיטית: (א) קיימים ע"ע $\\lambda,\\mu$ של $T$ כך ש-$\\lambda\\leq\\frac{\\langle Tv,v\\rangle}{\\langle v,v\\rangle}\\leq\\mu$ לכל $v\\neq0$; (ב) $T,S$ הרמיטיות עם ע"ע ב-$[a,b]$ ו-$[c,d]$ ⟹ ע"ע של $T+S$ ב-$[a+c,b+d]$',
+        subparts: [
+          {
+            id: 'א',
+            type: 'proof_short',
+            summary:
+              'קיימים ע"ע $\\lambda,\\mu$ של $T$ כך ש-$\\lambda\\leq\\frac{\\langle Tv,v\\rangle}{\\langle v,v\\rangle}\\leq\\mu$ לכל $v\\neq0$',
+          },
+          {
+            id: 'ב',
+            type: 'proof_short',
+            summary: 'ע"ע של $T,S$ ב-$[a,b]$ ו-$[c,d]$ ⟹ ע"ע של $T+S$ ב-$[a+c,b+d]$',
+          },
+        ],
       },
       {
         id: 'ב2',
         number: 12,
         chapter: 'ג',
         type: 'proof_short',
-        topic: 'bilinear_form',
+        topic: 'inner_product_axioms',
+        topics: ['bilinear_form'],
         points: 17,
-        summary: '$g$ ביליניארית סימטרית מוגדרת חיובית ↔ מטריצת גרם בכל בסיס היא PD',
+        summary:
+          '$V$ אוקלידי עם בסיס $v_1,\\ldots,v_n$, $a_{ij}=\\langle v_i,v_j\\rangle$: הראו ש-$A=(a_{ij})$ מייצגת תבנית בילינארית סימטרית מוגדרת חיובית',
       },
     ],
   },
@@ -1089,7 +1209,7 @@ export const EXAMS: Exam[] = [
     year: 2010,
     moed: 'ב',
     semester: 'spring',
-    date: '26.08.10',
+    date: '12.08.10',
     lecturers: ["פרופ' צ. גלנדר", "פרופ' צליל סלע"],
     duration_hours: 3,
     total_points: 101,
@@ -1110,7 +1230,7 @@ export const EXAMS: Exam[] = [
         id: 'א1',
         number: 1,
         chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'primary_decomposition',
         points: 7,
         summary: '$P:V\\to V$ ל"ל המקיים $P^2=P$ ⟹ $V=\\ker P\\oplus \\mathrm{Im}\\, P$',
@@ -1119,7 +1239,7 @@ export const EXAMS: Exam[] = [
         id: 'ג1',
         number: 2,
         chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'self_adjoint',
         points: 7,
         summary: 'לא קיימת $A\\in M_n(\\mathbb{C})$ כך ש-$AA^*+I=\\frac{3}{2}A$',
@@ -1128,7 +1248,7 @@ export const EXAMS: Exam[] = [
         id: 'ג2',
         number: 3,
         chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'normal_operator',
         points: 7,
         summary: '$T,S$ נורמליות מתחלפות ⟹ $TS$ נורמלית',
@@ -1137,25 +1257,26 @@ export const EXAMS: Exam[] = [
         id: 'ב1',
         number: 4,
         chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'nilpotent_classify',
         points: 7,
-        summary: '$A\\in M_n(\\mathbb{C})$ נילפוטנטית מסדר $r<n/4$ ⟹ לא קיימת $B$: $B^3=A$',
+        summary:
+          '$A\\in M_n(\\mathbb{C})$ נילפוטנטית מסדר $r>\\frac{n}{4}$ ⟹ לא קיימת $B\\in M_n(\\mathbb{C})$ עם $B^3=A$',
       },
       {
         id: 'ג3',
         number: 5,
         chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'adjoint_operator',
         points: 7,
-        summary: '$T:V\\to V$ אוניטרי ⟹ $(\\mathrm{Im}\\,T)^\\perp = \\ker T^*$',
+        summary: '$V$ מרחב אוניטרי, $T:V\\to V$ ⟹ $(\\mathrm{Im}\\,T)^\\perp=\\ker T^*$',
       },
       {
         id: 'ב2',
         number: 6,
         chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'nilpotent_basic',
         points: 7,
         summary: '$A$ נילפוטנטית ⟹ $A$ דומה ל-$A^t$',
@@ -1173,19 +1294,20 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב3',
         number: 8,
-        chapter: 'ב',
+        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'bilinear_form',
         points: 16,
         summary:
-          'כל תבנית ביליניארית מיוצגת על-ידי מטריצה $\\begin{pmatrix}D_r & * \\\\ 0 & I_r\\end{pmatrix}$',
+          'כל תבנית בילינארית מרוכבת מיוצגת על-ידי מטריצה $D_r\\in M_{m\\times n}(\\mathbb{C})$ שבפינה השמאלית העליונה שלה $I_r$ ואפסים בשאר',
       },
       {
         id: 'א2',
         number: 9,
-        chapter: 'א',
+        chapter: 'ב',
         type: 'proof_short',
-        topic: 'primary_decomposition',
+        topic: 'generalized_eigenspace',
+        topics: ['primary_decomposition'],
         points: 16,
         summary:
           '$\\lambda_1\\neq\\lambda_2$ ע"ע שונים של $T$ ⟹ $V_{\\lambda_1}+V_{\\lambda_2}=V_{\\lambda_1}\\oplus V_{\\lambda_2}$ (מרחבים מוכללים)',
@@ -1203,10 +1325,24 @@ export const EXAMS: Exam[] = [
         id: 'ג6',
         number: 11,
         chapter: 'ג',
-        type: 'counterexample',
-        topic: 'self_adjoint_invariant',
+        type: 'proof_short',
+        topic: 'adjoint_operator',
+        topics: ['invariant_subspace', 'self_adjoint_invariant'],
         points: 17,
-        summary: '$U$ הוא $T$-אינווריאנטי ⟺ $U^\\perp$ הוא $T^*$-אינווריאנטי?',
+        summary:
+          '$V$ אוניטרי, $U\\leq V$: (א) $U$ הוא $T$-אינווריאנטי ⟺ $U^\\perp$ הוא $T^*$-אינווריאנטי; (ב) דוגמה ל-$U$ שהוא $T$-אינווריאנטי ולא $T^*$-אינווריאנטי',
+        subparts: [
+          {
+            id: 'א',
+            type: 'proof_short',
+            summary: '$U$ הוא $T$-אינווריאנטי ⟺ $U^\\perp$ הוא $T^*$-אינווריאנטי',
+          },
+          {
+            id: 'ב',
+            type: 'counterexample',
+            summary: 'מצאו $T,U,V$ כך ש-$U$ הוא $T$-אינווריאנטי אך לא $T^*$-אינווריאנטי',
+          },
+        ],
       },
       {
         id: 'א3',
@@ -1286,7 +1422,7 @@ export const EXAMS: Exam[] = [
         type: 'proof_theorem',
         topic: 'spectral_theorem_complex',
         points: 20,
-        summary: '$T:V\\to V$ נורמלי על $V$ אוניטרי ממ"ס ⟹ $T$ לכסין בבסיס אורתונורמלי',
+        summary: '$V$ מ"פ מרוכב ממ"ס: $T$ נורמלית ⟺ $T$ לכסינה בבסיס אורתונורמלי',
       },
       {
         id: 'ג3',
@@ -1401,7 +1537,7 @@ export const EXAMS: Exam[] = [
         id: 'ב3',
         number: 9,
         chapter: 'ב',
-        type: 'proof_short',
+        type: 'compute',
         topic: 'nilpotent_classify',
         points: 6,
         summary:
@@ -1565,9 +1701,10 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב2',
         number: 5,
-        chapter: 'ב',
+        chapter: 'א',
         type: 'compute',
-        topic: 'jordan_form',
+        topic: 'diagonalization',
+        topics: ['char_polynomial'],
         points: 15,
         summary: '$T(A)=A^t$ על $M_2(\\mathbb{R})$: פולינום אופייני, ע"ע, לכסינות',
         subparts: [
@@ -1595,7 +1732,7 @@ export const EXAMS: Exam[] = [
         topic: 'jordan_form',
         points: 15,
         summary:
-          "מצאו $J$ ז'ורדן ו-$P$ הפיכה כך ש-$P^{-1}AP=J$, עבור מטריצה $5\\times5$ נילפוטנטית נתונה",
+          "$A=\\begin{pmatrix}0&1&1&1&0\\\\0&0&1&1&1\\\\0&0&0&0&0\\\\0&0&0&0&0\\\\0&0&0&0&0\\end{pmatrix}$: מצאו $J$ בצורת ז'ורדן ו-$P$ הפיכה כך ש-$P^{-1}AP=J$",
       },
       {
         id: 'ג3',
@@ -1621,6 +1758,7 @@ export const EXAMS: Exam[] = [
         chapter: 'א',
         type: 'compute',
         topic: 'char_polynomial',
+        topics: ['trace_basics', 'determinant_basics'],
         points: 6,
         summary:
           '$A=\\begin{pmatrix}2&3&\\sqrt{2}i&\\sqrt{2}i\\\\4&5&\\sqrt{2}i&\\sqrt{2}i\\\\0&0&1&1\\\\0&0&4&1\\end{pmatrix}$: ע"ע $\\lambda_1,\\ldots,\\lambda_4$. חשבו $\\sum\\lambda_i$ ו-$\\prod\\lambda_i$',
@@ -1648,8 +1786,9 @@ export const EXAMS: Exam[] = [
         id: 'ב5',
         number: 12,
         chapter: 'ב',
-        type: 'compute',
+        type: 'true_false',
         topic: 'matrix_similarity',
+        topics: ['jordan_form'],
         points: 6,
         summary:
           'האם $A=\\begin{pmatrix}0&1&0&0\\\\0&0&0&0\\\\0&0&0&1\\\\0&0&0&0\\end{pmatrix}$ ו-$B=\\begin{pmatrix}0&1&0&0\\\\0&0&1&0\\\\0&0&0&0\\\\0&0&0&0\\end{pmatrix}$ דומות?',
@@ -1778,8 +1917,10 @@ export const EXAMS: Exam[] = [
         chapter: 'ב',
         type: 'proof_short',
         topic: 'matrix_similarity',
+        topics: ['jordan_form'],
         points: 15,
-        summary: "הוכיחו שאף אחת מארבע המטריצות $3\\times3$ נתונות אינה דומה לאחרות (רמז: ז'ורדן)",
+        summary:
+          "הוכיחו שאף אחת מהמטריצות $\\begin{pmatrix}1&0&1\\\\0&1&0\\\\0&0&1\\end{pmatrix}$, $\\begin{pmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{pmatrix}$, $\\begin{pmatrix}1&0&1\\\\1&1&0\\\\0&1&1\\end{pmatrix}$, $\\begin{pmatrix}-1&0&1\\\\1&-1&0\\\\0&1&1\\end{pmatrix}$ אינה דומה לאחרת (רמז: צורת ז'ורדן)",
       },
       {
         id: 'ג4',
@@ -1868,7 +2009,8 @@ export const EXAMS: Exam[] = [
         type: 'proof_short',
         topic: 'invariant_subspace',
         points: 6,
-        summary: '$T:V\\to V$ הפיך, $W\\subseteq V$ $T$-אינווריאנטי ⟹ $T^{-1}(W)$ $T$-אינווריאנטי',
+        summary:
+          '$T:V\\to V$ לינארית, $W\\subseteq V$ תת-מרחב $T$-אינווריאנטי ⟹ $T^{-1}(W)$ (התמונה ההפוכה) $T$-אינווריאנטי',
       },
       {
         id: 'ג8',
@@ -1950,7 +2092,7 @@ export const EXAMS: Exam[] = [
         topic: 'diagonalization',
         points: 16,
         summary:
-          '$T$ לכסין ⟺ $V=\\bigoplus V_{\\lambda_i}$ (סכום ישר של מ"ע) ⟺ $\\sum\\dim V_{\\lambda_i}=\\dim V$',
+          '$\\lambda_1,\\ldots,\\lambda_k$ כל הע"ע של $T$: $T$ לכסינה ⟺ $\\sum_{i=1}^k\\dim V_{\\lambda_i}=\\dim V$',
       },
       {
         id: 'ג2',
@@ -1970,7 +2112,7 @@ export const EXAMS: Exam[] = [
         topic: 'gram_schmidt',
         points: 19,
         summary:
-          '$\\mathbb{R}^4$ עם מ"פ הסטנ\', $u_1=(1,1,0,1), u_2=(1,0,0,1), u_3=(0,1,0,1)$, $U=\\mathrm{span}\\{u_1,u_2\\}$. א) בסיס אורתונורמלי ל-$U,U^\\perp$; ב) הטלה ניצבת של $(2,1,1,2)^t$ על $U$; ג) מרחק $(2,1,1,2)^t$ מ-$U$',
+          '$\\mathbb{R}^3$ עם המכפלה הסטנדרטית, $u_1=(1,1,0)^t$, $u_2=(1,0,1)^t$, $U=\\mathrm{span}\\{u_1,u_2\\}$: (א) בסיס אורתונורמלי ל-$U$ ול-$U^\\perp$; (ב) ההטלה הניצבת של $(2,1,-1)^t$ על $U$; (ג) המרחק של $(2,1,-1)^t$ מ-$U$',
         subparts: [
           {
             id: 'א',
@@ -1984,14 +2126,14 @@ export const EXAMS: Exam[] = [
             points: 5,
             type: 'compute',
             topic: 'orthogonal_projection',
-            summary: 'הטלה ניצבת של $(2,1,1,2)^t$ על $U$',
+            summary: 'ההטלה הניצבת של $(2,1,-1)^t$ על $U$',
           },
           {
             id: 'ג',
             points: 4,
             type: 'compute',
             topic: 'orthogonal_projection',
-            summary: 'מרחק של $(2,1,1,2)^t$ מ-$U$',
+            summary: 'המרחק של $(2,1,-1)^t$ מ-$U$',
           },
         ],
       },
@@ -2001,9 +2143,10 @@ export const EXAMS: Exam[] = [
         chapter: 'ב',
         type: 'compute',
         topic: 'jordan_form',
+        topics: ['minimal_polynomial'],
         points: 19,
         summary:
-          "מצאו פולינום אופייני, פולינום מינימלי, $J$ ז'ורדן ו-$P$ הפיכה: $P^{-1}AP=J$ עבור מטריצה $5\\times5$ נילפוטנטית נתונה",
+          "$A=\\begin{pmatrix}-1&0&1&0&0\\\\0&0&0&0&1\\\\-1&0&1&0&0\\\\0&0&0&1&1\\\\0&0&0&-1&-1\\end{pmatrix}$ נילפוטנטית: פולינום אופייני ומינימלי, $J$ בצורת ז'ורדן ו-$P\\in M_5(\\mathbb{C})$ הפיכה כך ש-$P^{-1}AP=J$",
       },
       {
         id: 'ג4',
@@ -2058,7 +2201,7 @@ export const EXAMS: Exam[] = [
         topic: 'jordan_form',
         points: 6,
         summary:
-          'האם קיימות מטריצות ב-$M_2(\\mathbb{C})$ עם: א) $p_A=(x+1)(x-2)$, $m_A=(x-2)$; ב) $p_A=(x+1)(x+3)$, $m_A=(x+1)(x+3)$',
+          'האם קיימות מטריצות ב-$M_4(\\mathbb{C})$ עם: (א) $p_A=(x+1)^2(x-2)^2$, $m_A=(x+1)^2(x-2)$; (ב) $p_A=(x+3)^2(x+1)(x-1)$, $m_A=(x+3)(x+1)$?',
       },
     ],
   },
@@ -2145,7 +2288,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב1',
         number: 3,
-        chapter: 'ב',
+        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'bilinear_form',
         points: 16,
@@ -2160,7 +2303,7 @@ export const EXAMS: Exam[] = [
         topic: 'spectral_theorem_real',
         points: 19,
         summary:
-          '$A=\\begin{pmatrix}1&0&0\\\\0&0&1\\\\0&-1&-1\\end{pmatrix}$: א) $A$ נורמלית; ב) $U$ אוניטרית, $D$ אלכסונית: $U^*AU=D$; ג) $O$ אורתוגונלית, $C\\in M_3(\\mathbb{R})$ בלוקים: $O^tAO=C$',
+          '$A=\\begin{pmatrix}0&0&1\\\\0&0&1\\\\-1&-1&0\\end{pmatrix}$: א) $A$ נורמלית; ב) $U$ אוניטרית, $D$ אלכסונית: $U^*AU=D$; ג) $O$ אורתוגונלית, $C\\in M_3(\\mathbb{R})$ בלוקים: $O^tAO=C$',
         subparts: [
           {
             id: 'א',
@@ -2192,8 +2335,10 @@ export const EXAMS: Exam[] = [
         chapter: 'ב',
         type: 'proof_short',
         topic: 'matrix_similarity',
+        topics: ['jordan_form'],
         points: 19,
-        summary: 'הוכיחו שאף אחת מהמטריצות הבאות אינה דומה לאחרות: ארבע מטריצות $3\\times3$ נתונות',
+        summary:
+          'הוכיחו שאף אחת מהמטריצות אינה דומה לאחרות: $\\begin{pmatrix}1&0&1\\\\0&1&0\\\\0&0&1\\end{pmatrix},\\begin{pmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{pmatrix},\\begin{pmatrix}1&0&1\\\\1&1&0\\\\0&1&1\\end{pmatrix},\\begin{pmatrix}-1&0&1\\\\1&-1&0\\\\0&1&1\\end{pmatrix}$',
       },
       {
         id: 'ב3',
@@ -2203,7 +2348,7 @@ export const EXAMS: Exam[] = [
         topic: 'jordan_form',
         points: 19,
         summary:
-          "מצאו $J\\in M_5(\\mathbb{C})$ ז'ורדן ו-$P$ הפיכה: $P^{-1}AP=J$ עבור מטריצה $5\\times5$ נתונה",
+          "מצאו $J\\in M_5(\\mathbb{C})$ ז'ורדן ו-$P$ הפיכה: $P^{-1}AP=J$ עבור $A=\\begin{pmatrix}1&0&1&-2&-1\\\\1&1&0&-1&0\\\\0&0&3&-4&1\\\\0&0&1&-1&0\\\\0&0&0&0&1\\end{pmatrix}$",
       },
       {
         id: 'א2',
@@ -2219,9 +2364,11 @@ export const EXAMS: Exam[] = [
         number: 8,
         chapter: 'ג',
         type: 'counterexample',
-        topic: 'self_adjoint',
+        topic: 'self_adjoint_invariant',
+        topics: ['orthogonal_complement'],
         points: 6,
-        summary: '$U\\subseteq V$ $T$-אינווריאנטי ⟹ $U^\\perp$ $T$-אינווריאנטי?',
+        summary:
+          '$V$ מ"פ, $T$ ל"ל כלשהי, $U\\subseteq V$ $T$-אינווריאנטי ⟹ $U^\\perp$ $T$-אינווריאנטי?',
       },
       {
         id: 'ג4',
@@ -2230,7 +2377,7 @@ export const EXAMS: Exam[] = [
         type: 'counterexample',
         topic: 'self_adjoint',
         points: 6,
-        summary: '$S,T$ צמודות לעצמן ⟹ $S\\circ T$ צמודה לעצמה?',
+        summary: '$S,T$ צמודות לעצמן ⟹ $T\\circ S$ צמודה לעצמה?',
       },
       {
         id: 'ג5',
@@ -2245,20 +2392,21 @@ export const EXAMS: Exam[] = [
         id: 'ב4',
         number: 11,
         chapter: 'ב',
-        type: 'counterexample',
+        type: 'proof_short',
         topic: 'nilpotent_basic',
         points: 6,
-        summary: '$T:V\\to V$ ל"ל מעל $\\mathbb{C}$ עם ע"ע יחיד $\\lambda=0$ ⟹ $T$ נילפוטנטי?',
+        summary: '$T:V\\to V$ ל"ל מעל $\\mathbb{C}$ עם ע"ע יחיד $\\lambda=0$ ⟹ $T$ נילפוטנטי',
       },
       {
         id: 'ג6',
         number: 12,
-        chapter: 'א',
+        chapter: 'ב',
         type: 'proof_short',
-        topic: 'diagonalization',
+        topic: 'generalized_eigenspace',
+        topics: ['nilpotent_classify'],
         points: 6,
         summary:
-          '$T:V\\to V$ עם $\\dim V=n>0$, $\\ker T^{n-1}\\neq\\ker T^n$ ⟹ ל-$T$ לכל היותר 2 ע"ע שונים',
+          '$T:V\\to V$ מעל $\\mathbb{C}$, $\\dim V=n$, $\\ker T^{n-2}\\neq\\ker T^{n-1}$ ⟹ ל-$T$ לכל היותר 2 ע"ע שונים',
       },
     ],
   },
