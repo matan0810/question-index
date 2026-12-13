@@ -1714,6 +1714,7 @@ async function main() {
   await phone.getByRole('button', { name: 'סינון', exact: true }).click();
   const action = phone.locator('.filter-sheet-action');
   // A swipe that starts on the button, outside the list, must not move the sheet itself.
+  await action.waitFor();
   const actionBox = await action.boundingBox();
   await phone.mouse.move(actionBox.x + 20, actionBox.y + actionBox.height / 2);
   await phone.mouse.wheel(0, 3000);
