@@ -4,11 +4,11 @@ import type { Exam } from '../types';
 
 export const EXAMS: Exam[] = [
   // ════════════════════════════════════════════════════════════════
-  //  2006 (תשס"ו) — מועד א'.  Source: merged PDF pp. 1–6.
-  //  3 parts: א (ענו על 1 מתוך 2, 20 נק'), ב (8 קצרות ×5), ג (8 רב-ברירה ×5).
+  //  2006 (תשס"ו) — מועד א'.  //  3 parts: א (ענו על 1 מתוך 2, 20 נק'), ב (8 קצרות ×5), ג (8 רב-ברירה ×5).
   // ════════════════════════════════════════════════════════════════
   {
     code: '2006_א_I',
+    source: '80181_2006_1_1_1',
     year: 2006,
     moed: 'א',
     semester: 'winter',
@@ -37,12 +37,20 @@ export const EXAMS: Exam[] = [
         points: 40,
         choose: 8,
         from: ['XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII'],
-        note: "רב-ברירה — 5 נק' כל אחת",
+        note: "סמנו את התשובה הנכונה (א-ד בחמש הראשונות, נכון/לא נכון בשלוש האחרונות): 5 נק' על תשובה נכונה, 0 על אי-מתן תשובה, 2- על תשובה שגויה",
       },
     ],
     questions: [
       {
         id: 'I',
+        subparts: [
+          { id: 'א', summary: 'מתי נאמר ששתי קבוצות $A,B$ שוות ($A=B$)' },
+          {
+            id: 'ב',
+            summary:
+              'הוכיחו את הזהות $(A\\setminus B)\\cup(B\\setminus A)=(A\\cup B)\\setminus(A\\cap B)$',
+          },
+        ],
         number: 1,
         chapter: 'א',
         type: 'proof_short',
@@ -172,10 +180,11 @@ export const EXAMS: Exam[] = [
       },
       {
         id: 'XIV',
+        topics: ['trees'],
         number: 14,
         chapter: 'ג',
         type: 'multiple_choice',
-        topic: 'trees',
+        topic: 'prufer_sequence',
         points: 5,
         summary: 'קבוצה $V$ בת $n$ קדקודים, $v_0$ מסוים — מספר העצים על $V$ שבהם $v_0$ עלה',
       },
@@ -192,20 +201,20 @@ export const EXAMS: Exam[] = [
       {
         id: 'XVI',
         number: 16,
-        chapter: 'א',
-        type: 'multiple_choice',
-        topic: 'injection_surjection',
-        topics: ['power_set'],
+        chapter: 'ג',
+        type: 'true_false',
+        topic: 'halls_theorem',
+        topics: ['matching', 'power_set'],
         points: 5,
-        summary: '$N$ בת 11 איברים — האם קיימת חח"ע $f:P_5(N)\\to P_6(N)$ כך ש-$S\\subset f(S)$',
+        summary:
+          '$N$ בת 11 איברים — האם קיימת התאמה חח"ע ועל $f:P_5(N)\\to P_6(N)$ כך ש-$S\\subset f(S)$ לכל $S$',
       },
       {
         id: 'XVII',
         number: 17,
         chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'true_false',
         topic: 'ramsey',
-        topics: ['graph_coloring'],
         points: 5,
         summary:
           'צביעת צלעות $K$ על מיליון קדקודים ב-2 צבעים — קיימים 10 קדקודים שכל הצלעות ביניהם באותו צבע (אמת/שקר)',
@@ -214,7 +223,7 @@ export const EXAMS: Exam[] = [
         id: 'XVIII',
         number: 18,
         chapter: 'ג',
-        type: 'multiple_choice',
+        type: 'true_false',
         topic: 'ramsey',
         points: 5,
         summary: 'אותה טענה כמו XVII עם 40 קדקודים מונוכרומטיים',
@@ -223,10 +232,11 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2006 (תשס"ו) — מועד ב'.  Source: merged PDF pp. 7–13 (תאריך 12.05.06).
+  //  2006 (תשס"ו) — מועד ב'.  (תאריך 12.05.06).
   // ════════════════════════════════════════════════════════════════
   {
     code: '2006_ב_I',
+    source: '80181_2006_1_2_1',
     year: 2006,
     moed: 'ב',
     semester: 'winter',
@@ -255,12 +265,16 @@ export const EXAMS: Exam[] = [
         points: 40,
         choose: 8,
         from: ['XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII'],
-        note: "רב-ברירה — 5 נק' כל אחת",
+        note: "סמנו את התשובה הנכונה (נכון/לא נכון בשאלה XII, א-ד בשאר): 5 נק' על תשובה נכונה, 0 על אי-מתן תשובה, 2- על תשובה שגויה",
       },
     ],
     questions: [
       {
         id: 'I',
+        subparts: [
+          { id: 'א', summary: '$f(A\\cap B)=f(A)\\cap f(B)$ לכל $A,B\\subseteq X$' },
+          { id: 'ב', summary: '$f^{-1}(C\\cup D)=f^{-1}(C)\\cup f^{-1}(D)$ לכל $C,D\\subseteq Y$' },
+        ],
         number: 1,
         chapter: 'א',
         type: 'counterexample',
@@ -272,6 +286,13 @@ export const EXAMS: Exam[] = [
       },
       {
         id: 'II',
+        subparts: [
+          {
+            id: 'א',
+            summary: 'ציירו עץ על $x_1,\\ldots,x_6$ שבו $x_3,x_5$ בדרגה 3 ויתר הקדקודים בדרגה 1',
+          },
+          { id: 'ב', type: 'proof_short', summary: 'האם יש עץ יחיד המקיים את הדרישות? הסבירו' },
+        ],
         number: 2,
         chapter: 'ג',
         type: 'compute',
@@ -323,15 +344,24 @@ export const EXAMS: Exam[] = [
       },
       {
         id: 'VII',
+        topics: ['trees'],
         number: 7,
         chapter: 'ג',
         type: 'compute',
-        topic: 'trees',
+        topic: 'prufer_sequence',
         points: 5,
         summary: '$V=\\{x_1,\\ldots,x_{10}\\}$ — מספר העצים על $V$ שיש להם בדיוק 3 עלים',
       },
       {
         id: 'VIII',
+        subparts: [
+          {
+            id: 'א',
+            topic: 'counting_basic',
+            summary: 'מספר האפשרויות לשים 7 מכתבים שונים ב-7 מעטפות שונות',
+          },
+          { id: 'ב', summary: 'מספר האפשרויות שבהן לפחות מכתב אחד מגיע ליעדו' },
+        ],
         number: 8,
         chapter: 'ב',
         type: 'compute',
@@ -352,6 +382,14 @@ export const EXAMS: Exam[] = [
       },
       {
         id: 'X',
+        subparts: [
+          {
+            id: 'א',
+            topic: 'permutations_with_repetition',
+            summary: 'מספר הסידורים האפשריים של פתקי ההצבעה (60 למנצח, 40 למפסיד)',
+          },
+          { id: 'ב', summary: 'מספר הסידורים שבהם המנצח מוביל ממש לאורך כל הספירה' },
+        ],
         number: 10,
         chapter: 'ב',
         type: 'compute',
@@ -375,10 +413,10 @@ export const EXAMS: Exam[] = [
         id: 'XII',
         number: 12,
         chapter: 'ב',
-        type: 'multiple_choice',
+        type: 'true_false',
         topic: 'binomial',
         points: 5,
-        summary: 'האם $\\binom{80}{20}<4^{10}\\cdot 7^{10}$ (אמת/שקר)',
+        summary: 'האם $\\binom{80}{20}<4^{10}\\cdot 7^{10}$',
       },
       {
         id: 'XIII',
@@ -395,7 +433,6 @@ export const EXAMS: Exam[] = [
         chapter: 'ג',
         type: 'multiple_choice',
         topic: 'ramsey',
-        topics: ['graph_coloring'],
         points: 5,
         summary:
           'שלוש טענות על צביעת צלעות $K_{17}$ בשלושה צבעים (קיום משולש חד-צבעי) — כמה מהן נכונות',
@@ -406,7 +443,7 @@ export const EXAMS: Exam[] = [
         chapter: 'ב',
         type: 'multiple_choice',
         topic: 'recurrence',
-        topics: ['counting_basic'],
+        topics: ['fibonacci', 'counting_basic'],
         points: 5,
         summary: "מספר הסדרות הבינאריות באורך 10 ללא שני 1 צמודים (פיבונאצ'י)",
       },
@@ -443,11 +480,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2007 (תשס"ז) — מועד א'.  Source: merged PDF pp. 14–19 (20.02.07).
+  //  2007 (תשס"ז) — מועד א'.  (20.02.07).
   //  Flat format: 14 שאלות חובה, 8 נק' כל אחת (מקס' 100).
   // ════════════════════════════════════════════════════════════════
   {
     code: '2007_א_I',
+    source: '80181_2007_1_1_1',
     year: 2007,
     moed: 'א',
     semester: 'winter',
@@ -462,7 +500,7 @@ export const EXAMS: Exam[] = [
         points: 100,
         choose: 14,
         from: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14'],
-        note: "ענו על כל 14 השאלות — 8 נק' כל אחת, מקסימום 100",
+        note: "ענו על כל 14 השאלות — 8 נק' כל אחת, ציון מקסימלי 100; בשאלות 1 ו-2 תשובה שגויה מורידה נקודות",
       },
     ],
     questions: [
@@ -479,13 +517,21 @@ export const EXAMS: Exam[] = [
       },
       {
         id: '2',
+        subparts: [
+          { id: 'א', summary: 'בכמה דרכים יגיע פלוטו לעצם אם יתעלם מהחתולים' },
+          {
+            id: 'ב',
+            topic: 'inclusion_exclusion',
+            summary: 'בכמה דרכים יגיע לעצם מבלי להיתקל בחתולים',
+          },
+        ],
         number: 2,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'lattice_paths',
         points: 8,
         summary:
-          'פלוטו נע בסריג צעד ימינה או למעלה: (א) מספר המסלולים; (ב) מספר המסלולים מבלי להיתקל בחתולים (מכשולים)',
+          'הכלב פלוטו נע בסריג צעד ימינה או למעלה (רב-ברירה, 4 נק׳ לסעיף): (א) מספר המסלולים אל העצם; (ב) מספר המסלולים מבלי להיתקל בחתולים',
       },
       {
         id: '3',
@@ -498,6 +544,10 @@ export const EXAMS: Exam[] = [
       },
       {
         id: '4',
+        subparts: [
+          { id: 'א', summary: '$A\\times B=B\\times A$' },
+          { id: 'ב', summary: '$|A\\times B|=24$' },
+        ],
         number: 4,
         chapter: 'א',
         type: 'counterexample',
@@ -508,6 +558,10 @@ export const EXAMS: Exam[] = [
       },
       {
         id: '5',
+        subparts: [
+          { id: 'א', summary: 'חלוקת 33 ילדות לשלוש קבוצות בנות 11 (ללא שמות לקבוצות)' },
+          { id: 'ב', summary: 'חלוקת 33 ילדות לשלוש קבוצות בגדלים 12, 11, 10' },
+        ],
         number: 5,
         chapter: 'ב',
         type: 'compute',
@@ -517,6 +571,10 @@ export const EXAMS: Exam[] = [
       },
       {
         id: '6',
+        subparts: [
+          { id: 'א', summary: 'מספר הדרכים להושיב 10 גברים ו-10 נשים סביב שולחן עגול' },
+          { id: 'ב', summary: 'בכמה מהן אין גבר היושב לצד גבר אחר' },
+        ],
         number: 6,
         chapter: 'ב',
         type: 'compute',
@@ -530,14 +588,19 @@ export const EXAMS: Exam[] = [
         number: 7,
         chapter: 'ב',
         type: 'proof_short',
-        topic: 'permutations_combinations',
-        topics: ['binomial'],
+        topic: 'combinatorial_proof',
+        topics: ['permutations'],
         points: 8,
         summary:
-          'השלימו הוכחה קומבינטורית ל-$n\\cdot n!+(n-1)(n-1)!+\\ldots+1\\cdot1!=(n+1)!-1$ (משמעות האיבר $k\\cdot k!$)',
+          'השלימו הוכחה קומבינטורית ל-$n\\cdot n!+(n-1)(n-1)!+\\ldots+1\\cdot1!=(n+1)!-1$: אגף ימין סופר את התמורות של $\\{1,\\ldots,n+1\\}$ שאינן הזהות; מה מייצג המחובר $k\\cdot k!$',
       },
       {
         id: '8',
+        subparts: [
+          { id: 'א', topic: 'functions', summary: 'מספר הפונקציות מקבוצה בגודל 10 לקבוצה בגודל 5' },
+          { id: 'ב', topic: 'inclusion_exclusion', summary: 'כמה מהן על' },
+          { id: 'ג', summary: 'כמה מהן חח"ע' },
+        ],
         number: 8,
         chapter: 'ב',
         type: 'compute',
@@ -549,6 +612,7 @@ export const EXAMS: Exam[] = [
       },
       {
         id: '9',
+        topics: ['permutations'],
         number: 9,
         chapter: 'ב',
         type: 'compute',
@@ -578,10 +642,11 @@ export const EXAMS: Exam[] = [
       },
       {
         id: '12',
+        topics: ['trees'],
         number: 12,
         chapter: 'ג',
         type: 'compute',
-        topic: 'trees',
+        topic: 'prufer_sequence',
         points: 8,
         summary:
           'מספר העצים על $\\{1,\\ldots,17\\}$ עם 8 עלים, 8 קדקודים בדרגה 2 וקדקוד אחד בדרגה גבוהה מ-2 (פרופר)',
@@ -612,11 +677,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2007 (תשס"ז) — מועד ב'.  Source: merged PDF pp. 20–23 (11.05.07).
+  //  2007 (תשס"ז) — מועד ב'.  (11.05.07).
   //  Flat format: 14 שאלות חובה, 8 נק' כל אחת (מקס' 100).
   // ════════════════════════════════════════════════════════════════
   {
     code: '2007_ב_I',
+    source: '80181_2007_1_2_1',
     year: 2007,
     moed: 'ב',
     semester: 'winter',
@@ -631,7 +697,7 @@ export const EXAMS: Exam[] = [
         points: 100,
         choose: 14,
         from: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14'],
-        note: "ענו על כל 14 השאלות — 8 נק' כל אחת, מקסימום 100",
+        note: "ענו על כל 14 השאלות — 8 נק' כל אחת, ציון מקסימלי 100; בשאלה 1 תשובה שגויה מורידה נקודות",
       },
     ],
     questions: [
@@ -658,6 +724,10 @@ export const EXAMS: Exam[] = [
       },
       {
         id: '3',
+        subparts: [
+          { id: 'א', summary: 'בכמה דרכים ניתן להושיב 10 גברים ו-10 נשים על ספסל' },
+          { id: 'ב', summary: 'בכמה מהסידורים יושבת אישה בקצה הימני של הספסל' },
+        ],
         number: 3,
         chapter: 'ב',
         type: 'compute',
@@ -671,7 +741,7 @@ export const EXAMS: Exam[] = [
         number: 4,
         chapter: 'ב',
         type: 'compute',
-        topic: 'binomial',
+        topic: 'multinomial',
         points: 8,
         summary:
           'חשבו $\\sum_{(a_1,\\ldots,a_4):\\,\\sum a_i=10}\\binom{10}{a_1,a_2,a_3,a_4}$ (משפט המולטינום)',
@@ -707,6 +777,7 @@ export const EXAMS: Exam[] = [
       },
       {
         id: '8',
+        topics: ['permutations'],
         number: 8,
         chapter: 'ב',
         type: 'compute',
@@ -780,14 +851,15 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2008 (תשס"ח) — מועד ב'.  Source: merged PDF pp. 24–30 (27.06.08).
+  //  2008 (תשס"ח) — מועד ב'.  (27.06.08).
   //  Flat format: 17 שאלות, 6 נק' כל אחת; הציון לא בהכרח שווה לסכום הנקודות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2008_ב_I',
+    source: '80181_2008_1_2_1',
     year: 2008,
     moed: 'ב',
-    semester: 'spring',
+    semester: 'winter',
     date: '27.06.08',
     lecturers: ["פרופ' גיל קלעי", "פרופ' אהוד פרידגוט"],
     duration_hours: 3,
@@ -898,18 +970,19 @@ export const EXAMS: Exam[] = [
         number: 8,
         chapter: 'ג',
         type: 'compute',
-        topic: 'trees',
-        topics: ['degree_sequence'],
+        topic: 'prufer_sequence',
+        topics: ['trees', 'degree_sequence'],
         points: 6,
         summary:
           'מספר העצים על $\\{1,\\ldots,10\\}$ שבהם קדקוד יחיד בדרגה 3 וכל יתר הקדקודים בדרגה 1 או 2',
       },
       {
         id: '9',
+        topics: ['trees'],
         number: 9,
         chapter: 'ג',
         type: 'compute',
-        topic: 'trees',
+        topic: 'prufer_sequence',
         points: 6,
         summary: 'מספר העצים על $\\{1,\\ldots,10\\}$ שבהם $\\{1,2\\}$ היא צלע',
       },
@@ -992,9 +1065,8 @@ export const EXAMS: Exam[] = [
         id: '17',
         number: 17,
         chapter: 'ג',
-        type: 'proof_short',
+        type: 'compute',
         topic: 'ramsey',
-        topics: ['combinatorial_proof'],
         points: 6,
         summary:
           'מצאו ביטוי $f(k,n)$ כך שאם ערכו קטן מ-1 אזי בכל צביעה של צלעות $K_n$ בשלושה צבעים קיים תת-גרף שלם $K_k$ חד-צבעי (חסם רמזי)',
@@ -1003,14 +1075,15 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2008 (תשס"ח) — מועד ג'.  Source: merged PDF pp. 31–36 (13.10.08).
+  //  2008 (תשס"ח) — מועד ג'.  (13.10.08).
   //  Flat format: 16 שאלות, 6 נק' כל אחת; קנס על תשובה שגויה בשאלה 9 בלבד.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2008_ג_I',
+    source: '80181_2008_1_3_1',
     year: 2008,
     moed: 'ג',
-    semester: 'spring',
+    semester: 'winter',
     date: '13.10.08',
     lecturers: ["פרופ' גיל קלעי", "פרופ' אהוד פרידגוט"],
     duration_hours: 3,
@@ -1088,18 +1161,19 @@ export const EXAMS: Exam[] = [
         number: 5,
         chapter: 'ג',
         type: 'compute',
-        topic: 'trees',
-        topics: ['degree_sequence'],
+        topic: 'prufer_sequence',
+        topics: ['trees', 'degree_sequence'],
         points: 6,
         summary:
           'מספר העצים על $\\{1,\\ldots,12\\}$ עם $d(1)=d(2)=5$, $d(3)=3$ ו-$d(4)=\\cdots=d(12)=1$ (פרופר)',
       },
       {
         id: '6',
+        topics: ['trees'],
         number: 6,
         chapter: 'ג',
         type: 'compute',
-        topic: 'trees',
+        topic: 'prufer_sequence',
         points: 6,
         summary: 'מספר העצים על $\\{1,\\ldots,n\\}$ שבהם $\\{1,2\\}$ היא צלע',
       },
@@ -1208,11 +1282,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2009 (תשס"ט) — מועד א'.  Source: merged PDF pp. 37–40 (23.02.09).
+  //  2009 (תשס"ט) — מועד א'.  (23.02.09).
   //  3 parts: א (1 מתוך 2, מקס' 23), ב (6 קצרות ×7=42), ג (6 אמת/שקר ×6=36).
   // ════════════════════════════════════════════════════════════════
   {
     code: '2009_א_I',
+    source: '80181_2009_1_1_1',
     year: 2009,
     moed: 'א',
     semester: 'winter',
@@ -1241,7 +1316,7 @@ export const EXAMS: Exam[] = [
         points: 36,
         choose: 6,
         from: ['9', '10', '11', '12', '13', '14'],
-        note: "אמת/שקר — 6 נק' כל אחת",
+        note: "סמנו נכון/לא נכון בכל שאלה: תשובה נכונה מזכה ב-6 נק', תשובה לא נכונה מורידה 2 נק'",
       },
     ],
     questions: [
@@ -1259,7 +1334,7 @@ export const EXAMS: Exam[] = [
         id: '2',
         number: 2,
         chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'planar_graph',
         points: 23,
         summary: 'הוכיחו ש-$K_{3,3}$ אינו מישורי',
@@ -1385,11 +1460,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2009 (תשס"ט) — מועד ב'.  Source: merged PDF pp. 41–44 (15.05.09).
+  //  2009 (תשס"ט) — מועד ב'.  (15.05.09).
   //  3 parts: א (1 מתוך 2, מקס' 23), ב (6 קצרות ×7=42), ג (6 אמת/שקר ×6=36).
   // ════════════════════════════════════════════════════════════════
   {
     code: '2009_ב_I',
+    source: '80181_2009_1_2_1',
     year: 2009,
     moed: 'ב',
     semester: 'winter',
@@ -1418,7 +1494,7 @@ export const EXAMS: Exam[] = [
         points: 36,
         choose: 6,
         from: ['9', '10', '11', '12', '13', '14'],
-        note: "אמת/שקר — 6 נק' כל אחת",
+        note: "סמנו נכון/לא נכון בכל שאלה: תשובה נכונה מזכה ב-6 נק', תשובה לא נכונה מורידה 2 נק'",
       },
     ],
     questions: [
@@ -1466,8 +1542,8 @@ export const EXAMS: Exam[] = [
         number: 5,
         chapter: 'ג',
         type: 'compute',
-        topic: 'trees',
-        topics: ['degree_sequence'],
+        topic: 'prufer_sequence',
+        topics: ['trees', 'degree_sequence'],
         points: 7,
         summary: 'כמה עצים יש על $\\{1,\\ldots,10\\}$ עם $d(4)=d(5)=d(6)=3$ ו-$d(1)=d(2)=d(3)=2$',
       },
@@ -1499,7 +1575,7 @@ export const EXAMS: Exam[] = [
         type: 'compute',
         topic: 'permutations_with_repetition',
         points: 7,
-        summary: 'בכמה דרכים לסדר בשורה 3 פילים, 2 צבים וחמישה קרנפים (זהים בתוך כל מין)',
+        summary: 'בכמה דרכים לסדר בשורה 3 פילים, 2 זברות וחמישה קרנפים (זהים בתוך כל מין)',
       },
 
       {
@@ -1507,8 +1583,8 @@ export const EXAMS: Exam[] = [
         number: 9,
         chapter: 'א',
         type: 'true_false',
-        topic: 'sets',
-        topics: ['cardinality'],
+        topic: 'cardinality',
+        topics: ['sets'],
         points: 6,
         summary: 'אמת/שקר: אם $A,B$ קבוצות זרות אזי $|A\\cup B|<|A|+|B|$',
       },
@@ -1566,11 +1642,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2009 (תשס"ט) — מועד ג'.  Source: merged PDF pp. 45–48 (14.10.09).
+  //  2009 (תשס"ט) — מועד ג'.  (14.10.09).
   //  3 parts: א (1 מתוך 2, מקס' 23), ב (6 קצרות ×7=42), ג (6 אמת/שקר ×6=36).
   // ════════════════════════════════════════════════════════════════
   {
     code: '2009_ג_I',
+    source: '80181_2009_1_3_1',
     year: 2009,
     moed: 'ג',
     semester: 'winter',
@@ -1599,7 +1676,7 @@ export const EXAMS: Exam[] = [
         points: 36,
         choose: 6,
         from: ['9', '10', '11', '12', '13', '14'],
-        note: "אמת/שקר — 6 נק' כל אחת",
+        note: "סמנו נכון/לא נכון בכל שאלה: תשובה נכונה מזכה ב-6 נק', תשובה לא נכונה מורידה 2 נק'",
       },
     ],
     questions: [
@@ -1607,7 +1684,7 @@ export const EXAMS: Exam[] = [
         id: '1',
         number: 1,
         chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'planar_graph',
         points: 23,
         summary: 'הוכיחו ש-$K_5$ אינו מישורי',
@@ -1703,8 +1780,8 @@ export const EXAMS: Exam[] = [
         number: 11,
         chapter: 'א',
         type: 'true_false',
-        topic: 'sets',
-        topics: ['cardinality'],
+        topic: 'cardinality',
+        topics: ['sets'],
         points: 6,
         summary: 'אמת/שקר: לכל קבוצות $A,B$ מתקיים $|A\\cup B|=|A|+|B|$',
       },
@@ -1740,11 +1817,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2010 (תש"ע) — מועד א'.  Source: merged PDF pp. 49–50 (09.02.10).
+  //  2010 (תש"ע) — מועד א'.  (09.02.10).
   //  3 parts: א (5 שאלות ×6=30, ענו על כולן), ב (1 מתוך 2 ×30), ג (2 מתוך 3 ×20=40).
   // ════════════════════════════════════════════════════════════════
   {
     code: '2010_א_I',
+    source: '80181_2010_1_1_1',
     year: 2010,
     moed: 'א',
     semester: 'winter',
@@ -1802,11 +1880,11 @@ export const EXAMS: Exam[] = [
         number: 3,
         chapter: 'ב',
         type: 'compute',
-        topic: 'catalan',
-        topics: ['lattice_paths'],
+        topic: 'lattice_paths',
+        topics: ['reflection_principle'],
         points: 6,
         summary:
-          'מספר הדרכים לסדר 17 פלוסים ו-17 מינוסים בסדרה כך שבכל רישא לא-ריקה מספר המינוסים קטן ממש ממספר הפלוסים',
+          'מספר הדרכים לסדר 17 פלוסים ו-15 מינוסים בסדרה כך שבכל רישא לא-ריקה מספר המינוסים קטן ממש ממספר הפלוסים',
       },
       {
         id: '4',
@@ -1885,14 +1963,15 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2010 (תש"ע) — מועד ב'.  Source: merged PDF pp. 51–52 (30.04.10).
+  //  2010 (תש"ע) — מועד ב'.  (30.04.10).
   //  3 parts: ראשון (5 שאלות ×6=30, ענו על כולן), שני (1 מתוך 2 ×30), שלישי (2 מתוך 3 ×20=40).
   // ════════════════════════════════════════════════════════════════
   {
     code: '2010_ב_I',
+    source: '80181_2010_1_2_1',
     year: 2010,
     moed: 'ב',
-    semester: 'spring',
+    semester: 'winter',
     date: '30.04.10',
     lecturers: ["פרופ' אהוד פרידגוט", "פרופ' אלכסנדר לובוצקי"],
     duration_hours: 2.5,
@@ -1946,8 +2025,8 @@ export const EXAMS: Exam[] = [
         number: 3,
         chapter: 'ג',
         type: 'compute',
-        topic: 'trees',
-        topics: ['prufer_sequence'],
+        topic: 'prufer_sequence',
+        topics: ['trees'],
         points: 6,
         summary:
           'מספר העצים המתויגים על $\\{v_1,\\ldots,v_{17}\\}$ שבהם $\\{v_{16},v_{17}\\}$ היא צלע',
@@ -2026,11 +2105,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2011 (תשע"א) — מועד א'.  Source: merged PDF pp. 53–58 (24.01.11).
+  //  2011 (תשע"א) — מועד א'.  (24.01.11).
   //  20 שאלות × 5 נק' = 100.  ללא חלקים.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2011_א_I',
+    source: '80181_2011_1_1_1',
     year: 2011,
     moed: 'א',
     semester: 'winter',
@@ -2055,8 +2135,7 @@ export const EXAMS: Exam[] = [
         number: 2,
         chapter: 'א',
         type: 'proof_short',
-        topic: 'functions',
-        topics: ['sets'],
+        topic: 'sets',
         points: 5,
         summary: 'הגדירו את המכפלה הקרטסית $A\\times B$ לקבוצות $A,B$',
       },
@@ -2087,14 +2166,15 @@ export const EXAMS: Exam[] = [
         type: 'compute',
         topic: 'counting_basic',
         points: 5,
-        summary: 'מספר הסדרות באורך 20 שכל איבר בהן הוא $1$ או $-1$ וסכום האיברים הוא $20$',
+        summary: 'מספר הסדרות באורך 20 שכל איבר בהן הוא $1$ או $-1$ וסכום האיברים הוא $0$',
       },
       {
         id: '6',
+        topics: ['lattice_paths'],
         number: 6,
         chapter: 'ב',
         type: 'compute',
-        topic: 'counting_basic',
+        topic: 'reflection_principle',
         points: 5,
         summary:
           'בכמה מהסדרות שבשאלה 5 קיימים $1\\leq k<m\\leq 20$ כך שסכום $k$ האיברים הראשונים חיובי וסכום $m$ האיברים הראשונים שלילי',
@@ -2211,7 +2291,7 @@ export const EXAMS: Exam[] = [
         topic: 'ramsey',
         points: 5,
         summary:
-          'כלא עם $X$ אסירים, כנופיה = $\\binom{10}{2}$ זוגותיהם באותה ערימה; ניתן לחלק לשתי ערימות ללא כנופיה — מה ניתן לומר על $X$',
+          'בכלא $X$ אסירים, ומנהל הכלא חילק את הפתקים של כל זוגות האסירים לשתי ערימות; כנופיה של 10 אסירים מרוצה אם כל פתקי הזוגות שלה באותה ערימה. המנהל הצליח לחלק כך שאין כנופיה מרוצה — מה ניתן לומר על $X$',
       },
       {
         id: '18',
@@ -2221,7 +2301,7 @@ export const EXAMS: Exam[] = [
         topic: 'erdos_szekeres',
         points: 5,
         summary:
-          'הוכיחו או הפריכו (פחות מ-40 מילים): קיים סדרה של 8 מספרים ללא תת-סדרה מונוטונית עולה באורך 3 **ו**ללא תת-סדרה מונוטונית יורדת באורך 5',
+          'הוכיחו או הפריכו (פחות מ-40 מילים): קיימת סדרה של 8 מספרים ללא תת-סדרה מונוטונית עולה באורך 3 או תת-סדרה מונוטונית יורדת באורך 5',
       },
       {
         id: '19',
@@ -2249,11 +2329,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2011 (תשע"א) — מועד ב'.  Source: merged PDF pp. 60–66 (25.02.11).
+  //  2011 (תשע"א) — מועד ב'.  (25.02.11).
   //  20 שאלות × 5 נק' = 100.  ללא חלקים.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2011_ב_I',
+    source: '80181_2011_1_2_1',
     year: 2011,
     moed: 'ב',
     semester: 'winter',
@@ -2271,7 +2352,7 @@ export const EXAMS: Exam[] = [
         type: 'proof_short',
         topic: 'injection_surjection',
         points: 5,
-        summary: 'הגדירו מתי פונקציה $f: A\\to B$ היא חד-ערכית',
+        summary: 'הגדירו מתי פונקציה $f: A\\to B$ היא חד-חד-ערכית',
       },
       {
         id: '2',
@@ -2328,8 +2409,7 @@ export const EXAMS: Exam[] = [
         topic: 'multinomial',
         topics: ['combinatorial_proof'],
         points: 5,
-        summary:
-          'למה שווה $\\sum_{x,y,z}\\binom{18}{x}\\binom{18-x}{y}\\binom{18-x-y}{z}$ (כאשר הסכום על כל $x,y,z\\geq0$ עם $x+y+z=18$)',
+        summary: 'למה שווה הסכום $\\sum_{x,y,z}\\binom{18}{x}\\binom{18-x}{y}\\binom{18-x-y}{z}$',
       },
       {
         id: '8',
@@ -2449,7 +2529,7 @@ export const EXAMS: Exam[] = [
         id: '19',
         number: 19,
         chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'halls_theorem',
         topics: ['matching', 'bipartite'],
         points: 5,
@@ -2460,7 +2540,7 @@ export const EXAMS: Exam[] = [
         id: '20',
         number: 20,
         chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'graph_coloring',
         topics: ['graph_basic'],
         points: 5,
@@ -2471,11 +2551,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2012 (תשע"ב) — מועד א'.  Source: merged PDF pp. 67–71 (22.02.12).
+  //  2012 (תשע"ב) — מועד א'.  (22.02.12).
   //  17 שאלות × 6 נק' (Q9: 4 תתי-שאלות × 2 נק' כ"א). ענו על כולן.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2012_א_I',
+    source: '80181_2012_1_1_1',
     year: 2012,
     moed: 'א',
     semester: 'winter',
@@ -2524,7 +2605,7 @@ export const EXAMS: Exam[] = [
         number: 4,
         chapter: 'ב',
         type: 'compute',
-        topic: 'catalan',
+        topic: 'reflection_principle',
         topics: ['lattice_paths', 'binomial'],
         points: 6,
         summary:
@@ -2606,11 +2687,11 @@ export const EXAMS: Exam[] = [
         number: 12,
         chapter: 'א',
         type: 'multiple_choice',
-        topic: 'invertible_function',
-        topics: ['functions'],
+        topic: 'injection_surjection',
+        topics: ['function_composition', 'cardinality'],
         points: 6,
         summary:
-          '$f:A\\to B,\\; g:B\\to C,\\; h:C\\to A$ ביקציות — $h\\circ g\\circ f$ היא: תמיד/לעולם לא/לפעמים חח"ע, ותמיד/לעולם לא/לפעמים על',
+          '$A,B,C$ קבוצות סופיות ו-$f:A\\to B, g:B\\to C, h:C\\to A$ חח"ע — האם $h\\circ g\\circ f$ היא על: תמיד/לעולם לא/לפעמים (6 נק׳ על תשובה נכונה, 3- על שגויה)',
       },
       {
         id: '13',
@@ -2637,7 +2718,7 @@ export const EXAMS: Exam[] = [
         id: '15',
         number: 15,
         chapter: 'ב',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'pigeonhole',
         topics: ['sets'],
         points: 6,
@@ -2669,11 +2750,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2012 (תשע"ב) — מועד ב'.  Source: merged PDF pp. 72–77 (15.03.12).
+  //  2012 (תשע"ב) — מועד ב'.  (15.03.12).
   //  17 שאלות × 6 נק' (Q4,Q6,Q7 מרובי-ברירה; Q9: חלק א' 6+חלק ב' 2 נק').
   // ════════════════════════════════════════════════════════════════
   {
     code: '2012_ב_I',
+    source: '80181_2012_1_2_1',
     year: 2012,
     moed: 'ב',
     semester: 'winter',
@@ -2698,8 +2780,8 @@ export const EXAMS: Exam[] = [
         number: 2,
         chapter: 'ג',
         type: 'compute',
-        topic: 'trees',
-        topics: ['counting_basic'],
+        topic: 'prufer_sequence',
+        topics: ['trees', 'counting_basic'],
         points: 6,
         summary: 'כמה עצים מכיל $K_{20}$ שיש בהם בדיוק 18 קדקודים?',
       },
@@ -2735,15 +2817,14 @@ export const EXAMS: Exam[] = [
       },
       {
         id: '6',
-        check: 'Part ב as entered is a tautology, likely a copying slip: correct it from the exam.',
         number: 6,
         chapter: 'א',
-        type: 'multiple_choice',
+        type: 'true_false',
         topic: 'injection_surjection',
-        topics: ['functions', 'function_composition'],
+        topics: ['function_composition'],
         points: 6,
         summary:
-          '$f:A\\to B,\\; g:B\\to C$ — נכון/לא נכון: (א) $g\\circ f$ חח"ע ו-$g$ חח"ע $\\Rightarrow$ $f$ חח"ע (ב) $g\\circ f$ חח"ע $\\Rightarrow$ $g\\circ f$ חח"ע (?) (ג) $g$ על וגם $g\\circ f$ על',
+          '$f:A\\to B,\\ g:B\\to C$ — לכל תנאי, נכון אם הוא מבטיח ש-$f$ על: (א) $g\\circ f$ על ו-$g$ חח"ע (ב) $g\\circ f$ חח"ע (ג) $g$ על וגם $g\\circ f$ על (2 נק׳ לסעיף, 1- על שגויה)',
       },
       {
         id: '7',
@@ -2824,7 +2905,7 @@ export const EXAMS: Exam[] = [
         id: '14',
         number: 14,
         chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'trees',
         topics: ['pigeonhole', 'connectivity'],
         points: 6,
@@ -2868,11 +2949,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2013 (תשע"ג) — מועד א'.  Source: merged PDF pp. 78–89 (06.02.13).
+  //  2013 (תשע"ג) — מועד א'.  (06.02.13).
   //  מרצים: גורביץ' + ביגון (חדשים).  18 שאלות × 6 נק'. משך: 3 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2013_א_I',
+    source: '80181_2013_1_1_1',
     year: 2013,
     moed: 'א',
     semester: 'winter',
@@ -2887,7 +2969,7 @@ export const EXAMS: Exam[] = [
         id: '1',
         number: 1,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'sets',
         topics: ['set_identities'],
         points: 6,
@@ -2898,7 +2980,7 @@ export const EXAMS: Exam[] = [
         id: '2',
         number: 2,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'injection_surjection',
         topics: ['function_composition'],
         points: 6,
@@ -2963,8 +3045,7 @@ export const EXAMS: Exam[] = [
         topic: 'fourth_problem',
         topics: ['inclusion_exclusion'],
         points: 6,
-        summary:
-          'כמה פתרונות שלמים ל-$x_1+\\cdots+x_5=8$ עם $0\\leq x_1\\leq 3$, $x_2,\\ldots,x_5\\geq 0$?',
+        summary: 'כמה פתרונות שלמים ל-$x_1+\\cdots+x_5=8$ עם $0\\leq x_1\\leq 3$ ו-$2\\leq x_2$?',
       },
       {
         id: '9',
@@ -3054,7 +3135,7 @@ export const EXAMS: Exam[] = [
         chapter: 'ג',
         type: 'proof_short',
         topic: 'euler_path',
-        topics: ['bipartite', 'matching'],
+        topics: ['bipartite'],
         points: 6,
         summary:
           'מהי העוצמה המינימלית של פירוק $K_{7,10}$ למסילות כך שכל צלע במסילה אחת בדיוק? הוכיחו',
@@ -3072,11 +3153,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2013 (תשע"ג) — מועד ב'.  Source: merged PDF pp. 90–99 (10.03.13).
+  //  2013 (תשע"ג) — מועד ב'.  (10.03.13).
   //  מרצים: גורביץ' + ביגון.  18 שאלות × 6 נק'. משך: 3 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2013_ב_I',
+    source: '80181_2013_1_2_1',
     year: 2013,
     moed: 'ב',
     semester: 'winter',
@@ -3091,7 +3173,7 @@ export const EXAMS: Exam[] = [
         id: '1',
         number: 1,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'sets',
         topics: ['set_identities'],
         points: 6,
@@ -3278,11 +3360,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2014 (תשע"ד) — מועד א'.  Source: merged PDF pp. 101–108 (29.01.14).
+  //  2014 (תשע"ד) — מועד א'.  (29.01.14).
   //  מרצים: גורביץ' + לובוצקי (חדש).  13 שאלות × 8 נק'. משך: 2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2014_א_I',
+    source: '80181_2014_1_1_1',
     year: 2014,
     moed: 'א',
     semester: 'winter',
@@ -3297,7 +3380,7 @@ export const EXAMS: Exam[] = [
         id: '1',
         number: 1,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'functions',
         topics: ['sets'],
         points: 8,
@@ -3308,7 +3391,7 @@ export const EXAMS: Exam[] = [
         id: '2',
         number: 2,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'injection_surjection',
         topics: ['function_composition'],
         points: 8,
@@ -3434,11 +3517,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2014 (תשע"ד) — מועד ב'.  Source: merged PDF pp. 111–118 (04.04.14).
+  //  2014 (תשע"ד) — מועד ב'.  (04.04.14).
   //  מרצים: גורביץ' + לובוצקי.  13 שאלות × 8 נק'. משך: 2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2014_ב_I',
+    source: '80181_2014_1_2_1',
     year: 2014,
     moed: 'ב',
     semester: 'winter',
@@ -3453,7 +3537,7 @@ export const EXAMS: Exam[] = [
         id: '1',
         number: 1,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'sets',
         topics: ['set_identities'],
         points: 8,
@@ -3464,7 +3548,7 @@ export const EXAMS: Exam[] = [
         id: '2',
         number: 2,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'injection_surjection',
         topics: ['function_composition'],
         points: 8,
@@ -3475,7 +3559,7 @@ export const EXAMS: Exam[] = [
         id: '3',
         number: 3,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'relations',
         topics: ['partial_order'],
         points: 8,
@@ -3543,7 +3627,7 @@ export const EXAMS: Exam[] = [
         topic: 'pigeonhole',
         points: 8,
         summary:
-          'לוח $9\\times 8$ פחות 4 פינות (68 משבצות), הפרש שכנים ≤5 — הוכיחו שיש לפחות 5 מספרים שמופיעים בשתי משבצות לפחות',
+          'לוח $9\\times 8$ פחות 4 פינות (68 משבצות) עם מספרים שלמים, הפרש שכנים ≤5 — הוכיחו שיש שתי משבצות שרשום בהן אותו מספר',
       },
       {
         id: '10',
@@ -3553,7 +3637,7 @@ export const EXAMS: Exam[] = [
         topic: 'recurrence',
         points: 8,
         summary:
-          '$a_n$ = מספרים בני $n$ ספרות מ-$\\{1,2,3\\}$ כך שמכפלת כל שלוש ספרות סמוכות זוגית ($a_1=3, a_2=9, a_3=19$) — נוסחת נסיגה ותנאי התחלה',
+          '$a_n$ = מספרים בני $n$ ספרות מ-$\\{1,2,3\\}$ כך שמכפלת כל שלוש ספרות סמוכות זוגית ($a_1=3$, $a_2=9$) — נוסחת נסיגה ותנאי התחלה',
       },
       {
         id: '11',
@@ -3591,12 +3675,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2015 (תשע"ה) — מועד א'.  Source: merged PDF pp. 119–? (01.02.15).
+  //  2015 (תשע"ה) — מועד א'.  (01.02.15).
   //  מרצים: גורביץ' + נבו (מרצה חדש).  13 שאלות × 8 נק'. משך: 2.5 שעות.
-  //  verified: false — Q12–Q13 טרם נקראו.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2015_א_I',
+    source: '80181_2015_1_1_1',
     year: 2015,
     moed: 'א',
     semester: 'winter',
@@ -3604,7 +3688,7 @@ export const EXAMS: Exam[] = [
     lecturers: ["פרופ' אלכסנדר גורביץ'", "פרופ' עמנואל נבו"],
     duration_hours: 2.5,
     total_points: 100,
-    verified: false,
+    verified: true,
     parts: [],
     questions: [
       {
@@ -3621,7 +3705,7 @@ export const EXAMS: Exam[] = [
         id: '2',
         number: 2,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'sets',
         topics: ['set_identities'],
         points: 8,
@@ -3698,7 +3782,7 @@ export const EXAMS: Exam[] = [
         topics: ['pigeonhole'],
         points: 8,
         summary:
-          'המספרים 1–34 על מעגל — הוכיחו שניתן לחתוך ב-3 מקומות כך שהסדרה תכיל תת-סדרה עולה באורך 6 או יורדת באורך 10',
+          'המספרים 1–34 על מעגל בסדר כלשהו — הוכיחו שניתן לחתוך את המעגל במקום מסוים כך שבסדרה באורך 34 (בכיוון השעון) תהיה תת-סדרה עולה באורך 6 או יורדת באורך 10',
       },
       {
         id: '10',
@@ -3749,11 +3833,12 @@ export const EXAMS: Exam[] = [
 
   // ════════════════════════════════════════════════════════════════
   // ════════════════════════════════════════════════════════════════
-  //  2015 (תשע"ה) — מועד ב'.  Source: merged PDF pp. 130–138 (24.03.15).
+  //  2015 (תשע"ה) — מועד ב'.  (24.03.15).
   //  מרצים: גורביץ' + נבו.  13 שאלות × 8 נק'. משך: 2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2015_ב_I',
+    source: '80181_2015_1_2_1',
     year: 2015,
     moed: 'ב',
     semester: 'winter',
@@ -3777,7 +3862,7 @@ export const EXAMS: Exam[] = [
         id: '2',
         number: 2,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'sets',
         topics: ['set_identities'],
         points: 8,
@@ -3825,7 +3910,7 @@ export const EXAMS: Exam[] = [
         topic: 'recurrence',
         points: 8,
         summary: '$x_n$ = מילים באורך $n$ מ-$\\{A,B,C\\}$ שאינן מכילות $AB, AC, BB$ — נוסחת נסיגה',
-        answer: '$x_n=3x_{n-1}-2x_{n-2}-x_{n-3}+x_{n-4}$, $x_1=3,x_2=6,x_3=11,x_4=19$',
+        answer: '$x_n=x_{n-1}+x_{n-2}+2$, $x_1=3$, $x_2=6$',
       },
       {
         id: '7',
@@ -3836,8 +3921,8 @@ export const EXAMS: Exam[] = [
         topics: ['inclusion_exclusion', 'counting_basic'],
         points: 8,
         summary:
-          '$|A|=5$, $B=\\{1,2,3,4\\}$ — כמה פונקציות $f:A\\to B$ שתחום הערכים שלהן כלול ב-$\\{i,i+1\\}$ לאיזשהו $i\\in\\{1,2,3\\}$?',
-        answer: 'הכלה-הדחה: $3\\cdot2^5-2\\cdot1^5=94$',
+          '$|A|=5$, $B=\\{1,2,3,4\\}$ — כמה פונקציות $f:A\\to B$ כך שלכל $1\\le i\\le 3$ קיים $a\\in A$ עם $i\\le f(a)\\le i+1$?',
+        answer: 'הכלה-הדחה על המשלים: $4^5-(3\\cdot2^5-2)=930$',
       },
       {
         id: '8',
@@ -3848,7 +3933,7 @@ export const EXAMS: Exam[] = [
         points: 8,
         summary:
           '$S\\subseteq\\{7,...,36\\}$, $|S|=8$ — הוכיחו שיש שתי תת-קבוצות שונות לא-ריקות של $S$ בעלות סכום שווה',
-        answer: 'שובך: $2^8{-}1=255>260{-}7=253$',
+        answer: 'שובך: $2^8-1=255$ תת-קבוצות לא ריקות, וסכומיהן בין 7 ל-260 (254 ערכים)',
       },
       {
         id: '9',
@@ -3913,12 +3998,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2016 (תשע"ו) — מועד א'.  Source: merged PDF pp. 140–? (24.01.16).
+  //  2016 (תשע"ו) — מועד א'.  (24.01.16).
   //  מרצים: גורביץ' + נבו.  13 שאלות × 8 נק'. משך: 2.5 שעות.
-  //  verified: false — Q5–Q13 טרם נקראו.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2016_א_I',
+    source: '80181_2016_1_1_1',
     year: 2016,
     moed: 'א',
     semester: 'winter',
@@ -3933,7 +4018,7 @@ export const EXAMS: Exam[] = [
         id: '1',
         number: 1,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'sets',
         topics: ['set_identities'],
         points: 8,
@@ -3971,8 +4056,8 @@ export const EXAMS: Exam[] = [
         topics: ['permutations_combinations'],
         points: 8,
         summary:
-          '6 פירות שונים ל-5 מדפים: עליון בדיוק 1, אמצעי (מדף 3) בדיוק 1, שאר מדפים — כל מספר',
-        answer: '$6\\cdot5\\cdot3^4=2430$',
+          '6 פירות שונים ל-5 מדפים: בעליון, באמצעי ובתחתון בדיוק פרי אחד, בשאר המדפים כל מספר — כמה אופנים?',
+        answer: '$6\\cdot5\\cdot4\\cdot2^3=960$',
       },
       {
         id: '5',
@@ -4011,8 +4096,8 @@ export const EXAMS: Exam[] = [
         type: 'compute',
         topic: 'euler_phi',
         points: 8,
-        summary:
-          '$|\\{x\\in\\mathbb{N}\\mid x\\leq1000,\\,\\gcd(x,42)=1\\}|$ — פונקציית אוילר φ, תשובה: 286',
+        summary: '$|\\{x\\in\\mathbb{N}\\mid x\\leq1000,\\,\\gcd(x,42)=1\\}|$ — חשבו',
+        answer: '286',
       },
       {
         id: '9',
@@ -4021,8 +4106,8 @@ export const EXAMS: Exam[] = [
         type: 'proof_short',
         topic: 'pigeonhole',
         points: 8,
-        summary:
-          'הוכיחו שקיים $n\\in\\mathbb{N}$ כך ש-$1+2+\\cdots+2^n=2^{n+1}-1$ מתחלק ב-101 (שובך יונים על שאריות mod 101)',
+        summary: 'הוכיחו שקיים $n\\in\\mathbb{N}$ כך ש-$1+2+2^2+\\cdots+2^n$ מתחלק ב-101',
+        answer: 'שובך יונים על השאריות מודולו 101',
       },
       {
         id: '10',
@@ -4065,36 +4150,38 @@ export const EXAMS: Exam[] = [
         topics: ['matching'],
         points: 8,
         summary:
-          'הוכיחו שקיימת פונקציה חח"ע $f:A\\to B$ ($A$=תת-קבוצות בגודל 3, $B$=תת-קבוצות בגודל 7 של $\\{1,\\ldots,10\\}$) כך ש-$|f(S)\\cap S|=2$ לכל $S\\in A$',
+          'הוכיחו שקיימת פונקציה חח"ע ועל $f:A\\to B$ ($A$=תת-קבוצות בגודל 3, $B$=תת-קבוצות בגודל 7 של $\\{1,\\ldots,10\\}$) כך ש-$|f(S)\\cap S|=2$ לכל $S\\in A$',
       },
     ],
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2016 (תשע"ו) — מועד ב'.  Source: merged PDF (14.04.16).
+  //  2016 (תשע"ו) — מועד ב'.  (14.04.16).
   //  מרצים: גורביץ' + נבו.  13 שאלות × 8 נק'. משך: 2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2016_ב_I',
+    source: '80181_2016_1_2_1',
     year: 2016,
     moed: 'ב',
-    semester: 'spring',
+    semester: 'winter',
     date: '14.04.16',
     lecturers: ["פרופ' אלכסנדר גורביץ'", "פרופ' עמנואל נבו"],
     duration_hours: 2.5,
     total_points: 100,
-    verified: true,
+    verified: false,
     parts: [],
     questions: [
       {
         id: '1',
+        topics: ['set_identities'],
         number: 1,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'sets',
         points: 8,
         summary:
-          'הוכיחו ש-$A\\setminus B\\subset A\\cap((B\\setminus C)\\cup(C\\setminus B))$ לכל $A,B,C$',
+          'האם $A\\setminus B\\subset A\\cap((B\\setminus C)\\cup(C\\setminus B))$ לכל $A,B,C$? הוכיחו או הפריכו',
       },
       {
         id: '2',
@@ -4113,7 +4200,9 @@ export const EXAMS: Exam[] = [
         topic: 'partial_order',
         points: 8,
         summary:
-          'יחס $R$ על $\\{1,2,3,4,6,8,12,16\\}$: $(a,b)\\in R$ אם $b\\mid 4a$ או $a=b$ — ציירו את דיאגרמת האסה וזהו איברים מינימליים/מקסימליים',
+          'יחס $R$ על $\\{1,2,3,4,6,8,12,16\\}$: $(a,b)\\in R$ אם $4a$ מתחלק ב-$b$ או $a=b$ — ציירו את דיאגרמת הסה וזהו איברים מינימליים/מקסימליים',
+        check:
+          'As printed, R holds when 4a is divisible by b, so 1 and 2 relate both ways and R is not antisymmetric, yet the question calls it a partial order; the intended relation is probably that b is divisible by 4a. Confirm against a solution.',
       },
       {
         id: '4',
@@ -4132,8 +4221,8 @@ export const EXAMS: Exam[] = [
         type: 'compute',
         topic: 'fourth_problem',
         points: 8,
-        summary:
-          '$x_1+\\cdots+x_7=30$, $x_i\\geq i$ — החליפו $y_i=x_i-i$: $\\sum y_i=2$, תשובה: $\\binom{8}{6}=28$',
+        summary: '$x_1+\\cdots+x_7=30$, $x_i\\geq i$ — כמה פתרונות שלמים אי-שליליים?',
+        answer: '$y_i=x_i-i$, $\\sum y_i=2$: $\\binom{8}{6}=28$',
       },
       {
         id: '6',
@@ -4142,7 +4231,7 @@ export const EXAMS: Exam[] = [
         type: 'proof_short',
         topic: 'induction',
         points: 8,
-        summary: 'הוכיחו באינדוקציה: $8+3n+7^n\\equiv0\\pmod{9}$ לכל $n\\geq1$',
+        summary: 'הוכיחו כי $7^n+3n+8$ מתחלק ב-9 לכל $n$ טבעי',
       },
       {
         id: '7',
@@ -4152,7 +4241,7 @@ export const EXAMS: Exam[] = [
         topic: 'recurrence',
         points: 8,
         summary:
-          'מילים מ-$\\{A,B,C,D\\}$ שאינן מכילות את $AB,AC,AD,BA,BB$ — כתבו נוסחת נסיגה וסופרו מילים באורך $n$',
+          'מילים מ-$\\{A,B,C,D\\}$ שאינן מכילות את $AB,AC,AD,BA,BB$ — נוסחת נסיגה ותנאי התחלה; מהו סדר הנוסחה (כמה תנאי התחלה דרושים)?',
       },
       {
         id: '8',
@@ -4173,7 +4262,8 @@ export const EXAMS: Exam[] = [
         topic: 'pigeonhole',
         points: 8,
         summary:
-          "$S\\subset\\{1,\\ldots,8\\}^2$, $|S|=17$ — הוכיחו שקיימות שתי נקודות ב-$S$ במרחק צ'בישב $\\leq1$ (שובך: 16 תאי $2\\times2$)",
+          '$S\\subset\\{1,\\ldots,8\\}^2$, $|S|=17$ — הוכיחו שקיימות שתי נקודות ב-$S$ עם $\\max(|x_1-x_2|,|y_1-y_2|)=1$',
+        answer: 'שובך: 16 ריבועי $2\\times2$',
       },
       {
         id: '10',
@@ -4215,17 +4305,18 @@ export const EXAMS: Exam[] = [
         type: 'proof_short',
         topic: 'ramsey',
         points: 8,
-        summary: '2-צביעת צלעות $K_{10}$ ללא $K_3$ אדום וללא $K_5$ כחול — הוכיחו שלא קיימת (רמזי)',
+        summary: 'הראו שניתן לצבוע את צלעות $K_{10}$ באדום ובכחול ללא $K_3$ אדום וללא $K_5$ כחול',
       },
     ],
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2017 (תשע"ז) — מועד א'.  Source: merged PDF (10.02.17).
+  //  2017 (תשע"ז) — מועד א'.  (10.02.17).
   //  מרצים: גורביץ' + נבו.  13 שאלות × 8 נק'. משך: 2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2017_א_I',
+    source: '80181_2017_1_1_1',
     year: 2017,
     moed: 'א',
     semester: 'winter',
@@ -4304,10 +4395,9 @@ export const EXAMS: Exam[] = [
         chapter: 'ב',
         type: 'compute',
         topic: 'lattice_paths',
-        topics: ['catalan', 'reflection_principle'],
+        topics: ['catalan'],
         points: 8,
-        summary:
-          'מסלולים באורך 14 מ-$(0,0)$ ל-$(7,7)$ דרך $(4,4)$, מתחת ל-$y=x$ (כולל), ללא מעבר ב-$(1,1),(2,2),(3,3)$',
+        summary: 'מסלולים באורך 14 מ-$(0,0)$ ל-$(7,7)$ דרך $(4,4)$ שאינם עולים מעל $y=x$ — כמה?',
       },
       {
         id: '8',
@@ -4317,7 +4407,7 @@ export const EXAMS: Exam[] = [
         topic: 'inclusion_exclusion',
         points: 8,
         summary:
-          'פונקציות $f:A\\to\\{4,...,10\\}$ ($|A|=3$) עם $\\exists k:f(k)\\mid2$, $\\exists l:f(l)\\mid3$, $\\exists m:f(m)\\mid5$ — ספרו בהכלה-הדחה',
+          'פונקציות $f:A\\to\\{4,...,10\\}$ ($|A|=3$) כך שקיימים $k,l,m\\in A$ עם $2\\mid f(k)$, $3\\mid f(l)$, $5\\mid f(m)$ — כמה?',
       },
       {
         id: '9',
@@ -4335,7 +4425,7 @@ export const EXAMS: Exam[] = [
         chapter: 'ג',
         type: 'proof_short',
         topic: 'trees',
-        topics: ['matching'],
+        topics: ['graph_basic'],
         points: 8,
         summary:
           '$V$ = תת-קבוצות גודל 4 של $\\{1,...,7\\}$, צלע כאשר $|v\\cap w|=2$ — האם קבוצת הצלעות מתפצלת לעצים פורשים?',
@@ -4354,7 +4444,7 @@ export const EXAMS: Exam[] = [
         id: '12',
         number: 12,
         chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'euler_path',
         topics: ['hamilton_path'],
         points: 8,
@@ -4375,15 +4465,15 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2017 (תשע"ז) — מועד ב'.  Source: merged PDF (31.03.17).
+  //  2017 (תשע"ז) — מועד ב'.  (31.03.17).
   //  מרצים: גורביץ' + נבו.  13 שאלות × 8 נק'. משך: 2.5 שעות.
-  //  verified: false — Q12–Q13 טרם נקראו.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2017_ב_I',
+    source: '80181_2017_1_2_1',
     year: 2017,
     moed: 'ב',
-    semester: 'spring',
+    semester: 'winter',
     date: '31.03.17',
     lecturers: ["פרופ' אלכסנדר גורביץ'", "פרופ' עמנואל נבו"],
     duration_hours: 2.5,
@@ -4404,7 +4494,7 @@ export const EXAMS: Exam[] = [
         id: '2',
         number: 2,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'functions',
         topics: ['injection_surjection'],
         points: 8,
@@ -4529,12 +4619,13 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2018 (תשע"ח) — מועד א'.  Source: merged PDF (22.02.18).
+  //  2018 (תשע"ח) — מועד א'.  (22.02.18).
   //  מרצים: גורביץ' + ביגון.  15 שאלות (10 פתוחות × 8נק + 5 MC × 5נק). 3 שעות.
   //  שאלות פתוחות: 1,3,4,6,7,9,10,12,13,15 | MC: 2,5,8,11,14
   // ════════════════════════════════════════════════════════════════
   {
     code: '2018_א_I',
+    source: '80181_2018_1_1_1',
     year: 2018,
     moed: 'א',
     semester: 'winter',
@@ -4549,7 +4640,7 @@ export const EXAMS: Exam[] = [
         id: '1',
         number: 1,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'injection_surjection',
         points: 8,
         summary:
@@ -4559,7 +4650,7 @@ export const EXAMS: Exam[] = [
         id: '2',
         number: 2,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'counting_basic',
         points: 5,
         summary: 'מספרים בני 6 ספרות מ-$\\{1,2,3,4\\}$ כך שסכום כל שתי ספרות סמוכות אי-זוגי — כמה?',
@@ -4583,13 +4674,13 @@ export const EXAMS: Exam[] = [
         topic: 'pigeonhole',
         points: 8,
         summary:
-          '30 מספרים שלמים שונים ב-$[1,110]$ — הוכיחו שניתן לבחור שלושה זוגות שונים בעלי אותו סכום (שובך יונים)',
+          '30 מספרים שלמים שונים ב-$[1,110]$ — הוכיחו שניתן לבחור שלושה זוגות שונים בעלי אותו סכום',
       },
       {
         id: '5',
         number: 5,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'inclusion_exclusion',
         points: 5,
         summary:
@@ -4600,7 +4691,7 @@ export const EXAMS: Exam[] = [
         id: '6',
         number: 6,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'sets',
         points: 8,
         summary:
@@ -4620,7 +4711,7 @@ export const EXAMS: Exam[] = [
         id: '8',
         number: 8,
         chapter: 'ג',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'prufer_sequence',
         topics: ['trees'],
         points: 5,
@@ -4652,7 +4743,7 @@ export const EXAMS: Exam[] = [
         id: '11',
         number: 11,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'fourth_problem',
         points: 5,
         summary: '13 כדורים זהים ל-5 מגרות מסודרות, כל מגרה מספר אי-זוגי — כמה?',
@@ -4678,15 +4769,15 @@ export const EXAMS: Exam[] = [
         points: 8,
         summary:
           '$a_n$ = מספרים בני $n$ ספרות מ-$\\{1,2,3,4\\}$ כך שמכפלת כל שתי ספרות סמוכות זוגית — נסיגה ותנאי התחלה',
-        answer: '$a_n=2a_{n-1}+4a_{n-2}$',
+        answer: '$a_n=2a_{n-1}+4a_{n-2}$, $a_1=4$, $a_2=12$',
       },
       {
         id: '14',
         number: 14,
         chapter: 'ב',
-        type: 'compute',
-        topic: 'lattice_paths',
-        topics: ['catalan'],
+        type: 'multiple_choice',
+        topic: 'reflection_principle',
+        topics: ['lattice_paths'],
         points: 5,
         summary: 'סדרות $\\pm1$ באורך 12, סכום=2, כל סכום חלקי $\\geq-1$ — כמה?',
         answer: '572',
@@ -4699,27 +4790,27 @@ export const EXAMS: Exam[] = [
         topic: 'matching',
         points: 8,
         summary:
-          "$G'=(V,E\\setminus I)$ כאשר $I$ = 5 צלעות ספציפיות של $Q_4$ (3 מ-1000, 2 מ-0001) — האם קיים זיווג מושלם?",
+          "$G'=(V,E\\setminus I)$ כאשר $I$ = 6 צלעות של $Q_4$: $\\{1000,1100\\},\\{1000,1010\\},\\{1000,1001\\},\\{1001,0001\\},\\{0101,0001\\},\\{0011,0001\\}$ — האם קיים זיווג מושלם?",
       },
     ],
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2018 (תשע"ח) — מועד ב'.  Source: merged PDF (15.03.18).
+  //  2018 (תשע"ח) — מועד ב'.  (15.03.18).
   //  מרצים: גורביץ' + ביגון.  15 שאלות (10 פתוחות × 8נק + 5 MC × 5נק). 3 שעות.
   //  שאלות פתוחות: 1,3,5,6,8,9,11,12,13,15 | MC: 2,4,7,10,14
-  //  verified: false — Q7–Q15 טרם נקראו.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2018_ב_I',
+    source: '80181_2018_1_2_1',
     year: 2018,
     moed: 'ב',
-    semester: 'spring',
+    semester: 'winter',
     date: '15.03.18',
     lecturers: ["פרופ' אלכסנדר גורביץ'", 'ד"ר בנואה ביגון'],
     duration_hours: 3,
     total_points: 100,
-    verified: false,
+    verified: true,
     parts: [],
     questions: [
       {
@@ -4736,7 +4827,7 @@ export const EXAMS: Exam[] = [
         id: '2',
         number: 2,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'counting_basic',
         points: 5,
         summary:
@@ -4757,7 +4848,7 @@ export const EXAMS: Exam[] = [
         id: '4',
         number: 4,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'injection_surjection',
         points: 5,
         summary: 'פונקציות על $f:A\\to B$ ($|A|=6,|B|=4$) עם $f(a)=b$ לאיברים נתונים — כמה?',
@@ -4767,12 +4858,12 @@ export const EXAMS: Exam[] = [
         id: '5',
         number: 5,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'relations',
         topics: ['functions'],
         points: 8,
         summary:
-          '$f:A\\to A$ על, $f\\circ f\\circ f=f$, $R_f=\\{(x,y)\\mid y=f(x)\\}$: האם $R_f$ בהכרח סימטרי? טרנזיטיבי? הוכיחו/הפריכו',
+          '$f:A\\to A$ עם $f\\circ f\\circ f=f$, $R_f=\\{(x,y)\\mid y=f(x)\\}$: האם בהכרח $R_f$ סימטרי או $R_f$ טרנזיטיבי? הוכיחו או הפריכו',
       },
       {
         id: '6',
@@ -4788,9 +4879,9 @@ export const EXAMS: Exam[] = [
         id: '7',
         number: 7,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'lattice_paths',
-        topics: ['catalan'],
+        topics: ['reflection_principle'],
         points: 5,
         summary: 'מסלולים באורך 16 מ-$(0,0)$ ל-$(8,8)$ דרך $(3,6)$, מתחת ל-$y=x+3$ — כמה?',
       },
@@ -4798,7 +4889,7 @@ export const EXAMS: Exam[] = [
         id: '8',
         number: 8,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'sets',
         points: 8,
         summary:
@@ -4812,13 +4903,13 @@ export const EXAMS: Exam[] = [
         topic: 'hamilton_path',
         points: 8,
         summary:
-          "$G$ בעל מעגל המילטון ו-$u,w\\in V$; $G'=G+v$ ($v$ מחובר ל-$u$ ול-$w$) — האם $G'$ בהכרח בעל **מסלול** המילטון? הוכיחו",
+          "$G$ בעל מעגל המילטון ו-$u,w\\in V$; $G'=G+v$ ($v$ מחובר ל-$u$ ול-$w$) — האם $G'$ בהכרח בעל מסלול המילטון? הוכיחו",
       },
       {
         id: '10',
         number: 10,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'inclusion_exclusion',
         topics: ['fourth_problem'],
         points: 5,
@@ -4860,7 +4951,7 @@ export const EXAMS: Exam[] = [
         id: '14',
         number: 14,
         chapter: 'ג',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'prufer_sequence',
         topics: ['trees'],
         points: 5,
@@ -4883,12 +4974,13 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2019 (תשע"ט) — מועד א'.  Source: merged PDF (14.02.19).
+  //  2019 (תשע"ט) — מועד א'.  (14.02.19).
   //  מרצים: גורביץ' + ביגון.  15 שאלות (10 פתוחות × 8נק + 5 MC × 5נק). 3 שעות.
   //  שאלות פתוחות: 2,3,5,6,8,9,11,12,14,15 | MC: 1,4,7,10,13
   // ════════════════════════════════════════════════════════════════
   {
     code: '2019_א_I',
+    source: '80181_2019_1_1_1',
     year: 2019,
     moed: 'א',
     semester: 'winter',
@@ -4903,7 +4995,7 @@ export const EXAMS: Exam[] = [
         id: '1',
         number: 1,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'counting_basic',
         points: 5,
         summary:
@@ -4935,17 +5027,18 @@ export const EXAMS: Exam[] = [
         id: '4',
         number: 4,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'fourth_problem',
         points: 5,
         summary:
-          '6 כדורים לבנים ו-16 כדורים שחורים בשורה: בין כל זוג לבנים סמוכים 0 שחורים, ובקצות יש שחורים — כמה?',
+          '6 כדורים לבנים ו-16 כדורים שחורים בשורה: בין כל שני לבנים סמוכים מספר זוגי גדול מאפס של שחורים, ובשני הקצוות לבנים — כמה?',
+        answer: '35',
       },
       {
         id: '5',
         number: 5,
         chapter: 'ג',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'hamilton_path',
         topics: ['graph_basic'],
         points: 8,
@@ -4967,13 +5060,13 @@ export const EXAMS: Exam[] = [
         id: '7',
         number: 7,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'lattice_paths',
         topics: ['catalan'],
         points: 5,
         summary:
-          'מסלולים באורך 12 מ-$(0,0)$ ל-$(6,6)$, מתחת ל-$y=x$, ללא מעבר ב-$(1,1),...,(5,5)$ — כמה?',
-        answer: '$C_5=42$',
+          'מסלולים באורך 12 מ-$(0,0)$ ל-$(6,6)$ שאינם עוברים באף אחת מהנקודות $(1,1),\\ldots,(5,5)$ — כמה?',
+        answer: '$2C_5=84$',
       },
       {
         id: '8',
@@ -4999,7 +5092,7 @@ export const EXAMS: Exam[] = [
         id: '10',
         number: 10,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'inclusion_exclusion',
         points: 5,
         summary: 'לוח $5\\times3$, מסמנים 9 תאים כך שכל עמודה מכילה לפחות תא מסומן אחד — כמה?',
@@ -5028,7 +5121,7 @@ export const EXAMS: Exam[] = [
         id: '13',
         number: 13,
         chapter: 'ג',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'prufer_sequence',
         topics: ['trees'],
         points: 5,
@@ -5058,16 +5151,16 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2019 (תשע"ט) — מועד ב'.  Source: merged PDF (07.03.19).
+  //  2019 (תשע"ט) — מועד ב'.  (07.03.19).
   //  מרצים: גורביץ' + ביגון.  15 שאלות (10 פתוחות × 8נק + 5 MC × 5נק). 3 שעות.
   //  שאלות פתוחות: 2,3,5,6,8,9,11,12,14,15 | MC: 1,4,7,10,13
-  //  verified: false — שאלות טרם נקראו.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2019_ב_I',
+    source: '80181_2019_1_2_1',
     year: 2019,
     moed: 'ב',
-    semester: 'spring',
+    semester: 'winter',
     date: '07.03.19',
     lecturers: ["פרופ' אלכסנדר גורביץ'", 'ד"ר בנואה ביגון'],
     duration_hours: 3,
@@ -5079,7 +5172,7 @@ export const EXAMS: Exam[] = [
         id: '1',
         number: 1,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'permutations_with_repetition',
         points: 5,
         summary:
@@ -5095,8 +5188,7 @@ export const EXAMS: Exam[] = [
         points: 8,
         summary:
           '$G=(V,E)$: $V=\\{1,...,10\\}$, $E=\\{\\{u,v\\}\\mid|u-v|\\in\\{1,3,7,9\\}\\}$ — האם $G$ מישורי?',
-        answer: '$|E|=20>12=2|V|-4$?',
-        check: 'The stored answer ends in a question mark: confirm whether the graph is planar.',
+        answer: 'לא מישורי: הגרף דו-צדדי (כל ההפרשים אי-זוגיים) ו-$|E|=20>16=2|V|-4$',
       },
       {
         id: '3',
@@ -5112,7 +5204,7 @@ export const EXAMS: Exam[] = [
         id: '4',
         number: 4,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'counting_basic',
         points: 5,
         summary: '7 ילדים ב-4 צבעי חולצות, בדיוק 2 אדום ובדיוק 2 צהוב, שאר ירוק/כחול — כמה?',
@@ -5136,13 +5228,13 @@ export const EXAMS: Exam[] = [
         topic: 'recurrence',
         points: 8,
         summary:
-          'מילים מ-$\\{A,B,C\\}$ ללא $AB,AC,BA,BB$: א) מצאו נסיגה ותנאי התחלה; ב) מצאו פתרון (פרטיקולרי+הומוגני)',
+          'מילים באורך $n$ מ-$\\{A,B,C\\}$ שאינן מכילות $AB, AC, CA, CCC$ — נוסחת נסיגה ותנאי התחלה',
       },
       {
         id: '7',
         number: 7,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'lattice_paths',
         topics: ['catalan'],
         points: 5,
@@ -5167,14 +5259,14 @@ export const EXAMS: Exam[] = [
         topic: 'trees',
         points: 8,
         summary:
-          'יער עם 9 קודקודים ובדיוק 3 עלים — מצאו **כל** ערכי $|E|$ האפשריים עם דוגמאות, והוכיחו שאין אחרים.',
+          'יער עם 9 קודקודים ובדיוק 3 עלים — מצאו את כל ערכי $|E|$ האפשריים עם דוגמאות, והוכיחו שאין אחרים.',
         answer: 'ענ׳: $\\{3,4,5,6,7,8\\}$',
       },
       {
         id: '10',
         number: 10,
         chapter: 'ב',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'fourth_problem',
         topics: ['inclusion_exclusion'],
         points: 5,
@@ -5183,10 +5275,11 @@ export const EXAMS: Exam[] = [
       },
       {
         id: '11',
+        topics: ['counting_basic'],
         number: 11,
         chapter: 'ב',
-        type: 'proof_short',
-        topic: 'counting_basic',
+        type: 'compute',
+        topic: 'equivalence_relation',
         points: 8,
         summary:
           'ריבוע — צלעותיו נצבעות ב-3 צבעים (כל צבע $\\geq1$); שתי צביעות שקולות אם אחת מתקבלת בסיבוב — כמה מחלקות? מה גודל כל מחלקה?',
@@ -5206,7 +5299,7 @@ export const EXAMS: Exam[] = [
         id: '13',
         number: 13,
         chapter: 'ג',
-        type: 'compute',
+        type: 'multiple_choice',
         topic: 'prufer_sequence',
         topics: ['trees'],
         points: 5,
@@ -5218,7 +5311,7 @@ export const EXAMS: Exam[] = [
         id: '14',
         number: 14,
         chapter: 'א',
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'sets',
         points: 8,
         summary:
@@ -5238,15 +5331,16 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2019 (תשע"ט) — מועד קיץ א'.  Source: merged PDF (28.07.19).
+  //  2019 (תשע"ט) — מועד קיץ א'.  (28.07.19).
   //  מרצה: ד"ר נעה ניצן, מתרגל: מוחמד אבו-ראדי.
   //  פורמט שונה: 11 שאלות (חלק א': 6 שאלות עונים על 5, ×16נק; חלק ב': 5 שאלות ×4נק). 2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2019_קיץ_א_I',
+    source: '80181_2019_2_1_1',
     year: 2019,
     moed: 'א',
-    semester: 'summer',
+    semester: 'spring',
     date: '28.07.19',
     lecturers: ['ד"ר נעה ניצן'],
     duration_hours: 2.5,
@@ -5277,7 +5371,7 @@ export const EXAMS: Exam[] = [
         topic: 'cardinality',
         points: 16,
         summary:
-          'בנו במפורש פונקציה $(5,7)\\to[0,1]$ חח"ע ועל, והוכיחו שהיא על (אין צורך להוכיח חח"ע)',
+          'בנו במפורש פונקציה $[0,1]\\to(5,7)$ חח"ע ועל, והוכיחו שהיא על (אין צורך להוכיח חח"ע)',
       },
       {
         id: '2',
@@ -5383,14 +5477,15 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2019 (תשע"ט) — מועד קיץ ב'.  Source: merged PDF (16.08.19).
+  //  2019 (תשע"ט) — מועד קיץ ב'.  (16.08.19).
   //  מרצה: ד"ר נעה ניצן.  פורמט זהה למועד קיץ א' (11 שאלות, 2.5 שעות).
   // ════════════════════════════════════════════════════════════════
   {
     code: '2019_קיץ_ב_I',
+    source: '80181_2019_2_2_1',
     year: 2019,
     moed: 'ב',
-    semester: 'summer',
+    semester: 'spring',
     date: '16.08.19',
     lecturers: ['ד"ר נעה ניצן'],
     duration_hours: 2.5,
@@ -5528,11 +5623,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2020 (תש"פ) — מועד א'.  Source: merged PDF pp. 144–157 (24/02/20).
+  //  2020 (תש"פ) — מועד א'.  (24/02/20).
   //  15 שאלות: 12 פתוחות ×8 נק' + 3 רבות-ברירה ×4 נק' (סה"כ 108, מקס' 100).
   // ════════════════════════════════════════════════════════════════
   {
     code: '2020_א_I',
+    source: '80181_2020_1_1_1',
     year: 2020,
     moed: 'א',
     semester: 'winter',
@@ -5681,7 +5777,7 @@ export const EXAMS: Exam[] = [
         topic: 'pigeonhole',
         points: 8,
         summary:
-          '$A=\\{1,3,5,\\ldots,25\\}$ (המספרים האי-זוגיים עד 25) ו-$S\\subset A$ עם $|S|=7$. הוכיחו שקיימות $X,Y\\subseteq S$ שונות ולא ריקות בעלות אותו מספר איברים ואותו סכום.',
+          '$A=\\{1,3,5,\\ldots,25\\}$ (המספרים האי-זוגיים עד 25) ו-$S\\subset A$ עם $|S|=7$. הוכיחו שקיימות $X,Y\\subseteq S$ שונות ולא ריקות, שבכל אחת מהן מספר זוגי של איברים, וסכום איברי $X$ שווה לסכום איברי $Y$.',
       },
       {
         id: '9',
@@ -5791,11 +5887,12 @@ export const EXAMS: Exam[] = [
   },
 
   // ════════════════════════════════════════════════════════════════
-  //  2020 (תש"פ) — מועד ב'.  Source: merged PDF pp. 158–171 (09/09/20).
+  //  2020 (תש"פ) — מועד ב'.  (09/09/20).
   //  אותו פורמט כמו מועד א': 12 פתוחות ×8 + 3 אמריקאיות ×4.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2020_ב_I',
+    source: '80181_2020_1_2_1',
     year: 2020,
     moed: 'ב',
     semester: 'winter',
@@ -6024,11 +6121,12 @@ export const EXAMS: Exam[] = [
     ],
   },
   // ════════════════════════════════════════════════════════════════
-  //  2021 (תשפ"א) — מועד א'.  Source: merged PDF pp. 172–185 (15.07.21).
+  //  2021 (תשפ"א) — מועד א'.  (15.07.21).
   //  קורס 80181-2, מורה: ד"ר מוריה סיגרון. 13 שאלות ×8 נק' (מקס' 100), 3 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2021_א_I',
+    source: '80181_2021_2_1_1',
     year: 2021,
     moed: 'א',
     semester: 'spring',
@@ -6126,7 +6224,7 @@ export const EXAMS: Exam[] = [
         topic: 'permutations_combinations',
         points: 8,
         summary:
-          'זוג הורים וארבעת ילדיהם יושבים בשורה. ההורים יושבים זה לצד זה אך לא ליד הבן הבכור. בכמה אופנים?',
+          'זוג הורים וארבעת ילדיהם יושבים בשורה. ההורים יושבים זה לצד זה אך לא ליד הבת הבכורה. בכמה אופנים?',
       },
       {
         id: '5',
@@ -6288,12 +6386,13 @@ export const EXAMS: Exam[] = [
     ],
   },
   // ════════════════════════════════════════════════════════════════
-  //  2021 (תשפ"א) — מועד ב'.  Source: merged PDF pp. 186–196 (05.08.21).
+  //  2021 (תשפ"א) — מועד ב'.  (05.08.21).
   //  קורס 80181-2, מורה: ד"ר מוריה סיגרון. 13 שאלות ×8 נק' (מקס' 100), 3 שעות.
   //  הערה: עמוד 11 של השאלון חסר בסריקה — שאלה 13 אינה מתועדת כאן.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2021_ב_I',
+    source: '80181_2021_2_2_1',
     year: 2021,
     moed: 'ב',
     semester: 'spring',
@@ -6301,7 +6400,7 @@ export const EXAMS: Exam[] = [
     lecturers: ['ד"ר מוריה סיגרון'],
     duration_hours: 3,
     total_points: 100,
-    verified: true,
+    verified: false,
     parts: [
       {
         name: 'כל השאלות',
@@ -6536,11 +6635,12 @@ export const EXAMS: Exam[] = [
     ],
   },
   // ════════════════════════════════════════════════════════════════
-  //  2022 (תשפ"ב) — מועד ב' סמסטר א'.  Source: merged PDF pp. 197–206 (03/03/22).
+  //  2022 (תשפ"ב) — מועד ב' סמסטר א'.  (03/03/22).
   //  14 שאלות: 5 פתוחות ×13 נק' (ענו על 4) + 9 רבות-ברירה ×6 נק'.  2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2022_ב_I',
+    source: '80181_2022_1_2_1',
     year: 2022,
     moed: 'ב',
     semester: 'winter',
@@ -6717,11 +6817,12 @@ export const EXAMS: Exam[] = [
     ],
   },
   // ════════════════════════════════════════════════════════════════
-  //  2022 (תשפ"ב) — מועד א' סמסטר ב'.  Source: merged PDF pp. 207–216 (19/07/22).
+  //  2022 (תשפ"ב) — מועד א' סמסטר ב'.  (19/07/22).
   //  12 שאלות: 6 פתוחות ×12 נק' + 6 רבות-ברירה ×5 נק'.  2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2022_קיץ_א_I',
+    source: '80181_2022_2_1_1',
     year: 2022,
     moed: 'א',
     semester: 'spring',
@@ -6875,11 +6976,12 @@ export const EXAMS: Exam[] = [
     ],
   },
   // ════════════════════════════════════════════════════════════════
-  //  2022 (תשפ"ב) — מועד ב' סמסטר ב'.  Source: merged PDF pp. 217–226 (11/08/22).
+  //  2022 (תשפ"ב) — מועד ב' סמסטר ב'.  (11/08/22).
   //  12 שאלות: 6 פתוחות ×12 נק' + 6 רבות-ברירה ×5 נק'.  2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2022_קיץ_ב_I',
+    source: '80181_2022_2_2_1',
     year: 2022,
     moed: 'ב',
     semester: 'spring',
@@ -6955,7 +7057,7 @@ export const EXAMS: Exam[] = [
         topic: 'permutations_with_repetition',
         points: 5,
         summary:
-          'בכמה אופנים לסדר 20 כדורים לבנים ו-4 שחורים בשורה כך שבקצוות יהיו כדורים שחורים ובין כל זוג כדורים שחורים לפחות 4 לבנים? (כדורים באותו צבע זהים.)',
+          'בכמה אופנים לסדר 20 כדורים לבנים ו-4 שחורים בשורה כך שבקצוות יהיו כדורים שחורים ובין כל זוג כדורים שחורים מספר זוגי של לבנים, לפחות 4? (כדורים באותו צבע זהים.)',
       },
       {
         id: '6',
@@ -7034,11 +7136,12 @@ export const EXAMS: Exam[] = [
     ],
   },
   // ════════════════════════════════════════════════════════════════
-  //  2023 (תשפ"ג) — מועד א' סמסטר א'.  Source: merged PDF pp. 227–236 (21/02/23).
+  //  2023 (תשפ"ג) — מועד א' סמסטר א'.  (21/02/23).
   //  12 שאלות: 6 פתוחות ×12 נק' + 6 רבות-ברירה ×5 נק'.  2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2023_א_I',
+    source: '80181_2023_1_1_1',
     year: 2023,
     moed: 'א',
     semester: 'winter',
@@ -7192,11 +7295,12 @@ export const EXAMS: Exam[] = [
     ],
   },
   // ════════════════════════════════════════════════════════════════
-  //  2023 (תשפ"ג) — מועד א' סמסטר ב'.  Source: merged PDF pp. 237–246 (26/07/23).
+  //  2023 (תשפ"ג) — מועד א' סמסטר ב'.  (26/07/23).
   //  12 שאלות: 6 פתוחות ×12 נק' + 6 רבות-ברירה ×5 נק'.  2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2023_קיץ_א_I',
+    source: '80181_2023_2_1_1',
     year: 2023,
     moed: 'א',
     semester: 'spring',
@@ -7260,7 +7364,7 @@ export const EXAMS: Exam[] = [
         topic: 'pigeonhole',
         points: 12,
         summary:
-          'נתונים 14 מספרים שונים זוגית $c_1,\\ldots,c_{14}\\in[92]$. הוכיחו שקיימים 4 אינדקסים שונים $i,j,k,l$ עם $c_i+c_j=c_k+c_l$.',
+          'נתונים 14 מספרים זוגיים שונים $c_1,\\ldots,c_{14}\\in[92]$. הוכיחו שקיימים 4 אינדקסים שונים $i,j,k,l$ עם $c_i+c_j=c_k+c_l$.',
       },
       {
         id: '5',
@@ -7350,11 +7454,12 @@ export const EXAMS: Exam[] = [
     ],
   },
   // ════════════════════════════════════════════════════════════════
-  //  2023 (תשפ"ג) — מועד ב' סמסטר ב'.  Source: merged PDF pp. 247–256 (18/08/23).
+  //  2023 (תשפ"ג) — מועד ב' סמסטר ב'.  (18/08/23).
   //  12 שאלות: 6 פתוחות ×12 נק' + 6 רבות-ברירה ×5 נק'.  2.5 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2023_קיץ_ב_I',
+    source: '80181_2023_2_2_1',
     year: 2023,
     moed: 'ב',
     semester: 'spring',
@@ -7536,19 +7641,20 @@ export const EXAMS: Exam[] = [
             type: 'proof_short',
             topic: 'ramsey',
             summary:
-              'צלעות $K_{30}$ צבועות ב-3 צבעים ולפחות 211 מהן אדומות. הוכיחו שקיים משולש אדום, או $K_5$ כחול כולו, או $K_5$ צהוב כולו.',
+              'צלעות $K_{30}$ צבועות ב-3 צבעים ולפחות 211 מהן אדומות. הוכיחו שקיים משולש אדום, או משולש כחול, או $K_5$ צהוב כולו.',
           },
         ],
       },
     ],
   },
   // ════════════════════════════════════════════════════════════════
-  //  2024 (תשפ"ד) — מועד א' סמסטר א'.  Source: merged PDF pp. 257–264 (03/04/24).
+  //  2024 (תשפ"ד) — מועד א' סמסטר א'.  (03/04/24).
   //  10 שאלות: 5 פתוחות ×15 נק' + 5 רבות-ברירה ×6 נק' (מקס' 100).  2 שעות.
   //  ניתן לכתוב "אינני יודע/ת" ולקבל 3 נק' על שאלה (נקודה אחת על סעיף).
   // ════════════════════════════════════════════════════════════════
   {
     code: '2024_א_I',
+    source: '80181_2024_1_1_1',
     year: 2024,
     moed: 'א',
     semester: 'winter',
@@ -7637,7 +7743,7 @@ export const EXAMS: Exam[] = [
         topic: 'inclusion_exclusion',
         points: 6,
         summary:
-          'כמה מספרים תלת-ספרתיים מקיימים לפחות אחד מהתנאים: ספרת האחדות מתחלקת ב-3, ספרת העשרות מתחלקת ב-4, ספרת המאות מתחלקת ב-5?',
+          'כמה מספרים תלת-ספרתיים מקיימים לפחות אחד מהתנאים: ספרת האחדות מתחלקת ב-3, ספרת העשרות מתחלקת ב-4, ספרת המאות מתחלקת ב-5? (0 מתחלק בכל מספר טבעי.)',
       },
       {
         id: '6',
@@ -7695,11 +7801,12 @@ export const EXAMS: Exam[] = [
     ],
   },
   // ════════════════════════════════════════════════════════════════
-  //  2024 (תשפ"ד) — מועד ב' סמסטר א'.  Source: merged PDF pp. 265–272 (10/05/24).
+  //  2024 (תשפ"ד) — מועד ב' סמסטר א'.  (10/05/24).
   //  10 שאלות: 5 פתוחות ×15 נק' + 5 רבות-ברירה ×6 נק' (מקס' 100).  2 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2024_ב_I',
+    source: '80181_2024_1_2_1',
     year: 2024,
     moed: 'ב',
     semester: 'winter',
@@ -7849,12 +7956,13 @@ export const EXAMS: Exam[] = [
     ],
   },
   // ════════════════════════════════════════════════════════════════
-  //  2024 (תשפ"ד) — מועד א' סמסטר ב'.  Source: merged PDF pp. 273–280 (21/08/24).
+  //  2024 (תשפ"ד) — מועד א' סמסטר ב'.  (21/08/24).
   //  10 שאלות, עונים על 9; 11 נק' לשאלה + נקודת מתנה = 100.  3 שעות.
   //  מבנה: "תשובה קצרה" (נכון/לא נכון או מספר) + מסגרת נימוק.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2024_קיץ_א_I',
+    source: '80181_2024_2_1_1',
     year: 2024,
     moed: 'א',
     semester: 'spring',
@@ -7993,11 +8101,12 @@ export const EXAMS: Exam[] = [
     ],
   },
   // ════════════════════════════════════════════════════════════════
-  //  2024 (תשפ"ד) — מועד ב' סמסטר ב'.  Source: merged PDF pp. 281–288 (18/09/24).
+  //  2024 (תשפ"ד) — מועד ב' סמסטר ב'.  (18/09/24).
   //  10 שאלות, עונים על 9; 11 נק' לשאלה + נקודת מתנה = 100.  3 שעות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2024_קיץ_ב_I',
+    source: '80181_2024_2_2_1',
     year: 2024,
     moed: 'ב',
     semester: 'spring',
@@ -8124,11 +8233,12 @@ export const EXAMS: Exam[] = [
     ],
   },
   // ════════════════════════════════════════════════════════════════
-  //  2025 (תשפ"ה) — מועד ב' סמסטר א'.  Source: merged PDF pp. 289–302 (13/03/25).
+  //  2025 (תשפ"ה) — מועד ב' סמסטר א'.  (13/03/25).
   //  10 שאלות ×10 נק'.  3 שעות.  ניתן לכתוב "אינני יודע/ת" ולקבל נקודות חלקיות.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2025_ב_I',
+    source: '80181_2025_1_2_1',
     year: 2025,
     moed: 'ב',
     semester: 'winter',
@@ -8258,12 +8368,13 @@ export const EXAMS: Exam[] = [
     ],
   },
   // ════════════════════════════════════════════════════════════════
-  //  2025 (תשפ"ה) — מועד א' סמסטר ב'.  Source: merged PDF pp. 303–315 (29/07/25).
+  //  2025 (תשפ"ה) — מועד א' סמסטר ב'.  (29/07/25).
   //  9 שאלות, עונים על 8; 13 נק' לשאלה (מקס' 100).  3 שעות.
   //  מבנה: מסגרת "תשובה קצרה" + מסגרת הסבר.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2025_קיץ_א_I',
+    source: '80181_2025_2_1_1',
     year: 2025,
     moed: 'א',
     semester: 'spring',
@@ -8380,12 +8491,13 @@ export const EXAMS: Exam[] = [
     ],
   },
   // ════════════════════════════════════════════════════════════════
-  //  2025 (תשפ"ה) — מועד ב' סמסטר ב'.  Source: merged PDF pp. 316–328 (20/08/25).
+  //  2025 (תשפ"ה) — מועד ב' סמסטר ב'.  (20/08/25).
   //  9 שאלות, עונים על 8; 13 נק' לשאלה (מקס' 100).  3 שעות.
   //  זהו המועד האחרון במאגר — הפורמט שלו הוא EXAM_FORMAT בקובץ config.ts.
   // ════════════════════════════════════════════════════════════════
   {
     code: '2025_קיץ_ב_I',
+    source: '80181_2025_2_2_1',
     year: 2025,
     moed: 'ב',
     semester: 'spring',
@@ -8455,7 +8567,7 @@ export const EXAMS: Exam[] = [
         id: '5',
         number: 5,
         chapter: 'ב',
-        type: 'proof_short',
+        type: 'compute',
         topic: 'binomial',
         topics: ['combinatorial_proof'],
         points: 13,

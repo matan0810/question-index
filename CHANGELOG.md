@@ -42,6 +42,13 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   conditions corrected, made-up points on sub-questions removed, and topics, chapters and
   question types fixed where they did not match what the question asks. A question whose parts
   belong to different chapters now counts in each.
+- Discrete mathematics (80181): all 48 exams checked page by page against the library's
+  papers. Questions that said something other than the printed one were corrected: reversed
+  claims (2016 moed B question 13, 2019 summer moed A question 1), conditions dropped or copied
+  from another exam (2017 moed A question 7, 2020 moed A question 8, 2022 and 2023 summer
+  questions), wrong stored answers recomputed (2015 moed B question 7, 2016 moed A question 4,
+  2019 moed A question 7, among others), and "prove or refute" and multiple-choice questions
+  given their right type. Winter exams that were marked as spring now say winter.
 - Exams tab on a narrow phone: the sort button no longer runs off the edge of the list, and
   the "all exams / previous / next" buttons above an open exam no longer break onto two lines.
 - Questions filter on a phone: a swipe that starts near the "show questions" button no longer
