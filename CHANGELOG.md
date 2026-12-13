@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-13
+
 ### Added
 
 - A topic can take several days: when the plan has days to spare its first topics get two,
