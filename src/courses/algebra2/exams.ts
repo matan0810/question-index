@@ -5522,21 +5522,18 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א.i',
-            points: 5,
             type: 'proof_short',
             topic: 'char_polynomial',
             summary: '$P(a)=0$ ⟺ $X-a|P$',
           },
           {
             id: 'א.ii',
-            points: 7,
             type: 'proof_short',
             topic: 'char_polynomial',
             summary: '$\\deg P=n$ ⟹ $\\leq n$ שורשים',
           },
           {
             id: 'ב',
-            points: 13,
             type: 'compute',
             topic: 'diagonalization_compute',
             summary: 'חשבו $A^{2020}$',
@@ -5547,22 +5544,21 @@ export const EXAMS: Exam[] = [
         id: 'Q2',
         number: 2,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'eigenvalue_definition',
         points: 25,
         summary:
-          'א) $T:\\mathbb{R}^2\\to\\mathbb{R}^2$ עם ע"ע $\\lambda\\neq\\mu$, $0\\neq v$ ⟹ $v\\in V_\\mu$ או $(T-\\mu I)v\\in V_\\lambda$; ב) $\\mathbb{C}^3$, $u_1=\\binom{1}{i,-1}, u_2=\\binom{0}{2,-i}$. בסיס אורתונורמלי ל-$\\mathrm{Span}(u_1,u_2)$',
+          'א) $T:\\mathbb{R}^2\\to\\mathbb{R}^2$ עם ע"ע $\\lambda\\neq\\mu$, $0\\neq v$ ⟹ מתקיים בדיוק אחד: $v\\in V_\\mu$, או $(T-\\mu\\,\\mathrm{id})v\\in V_\\lambda$; ב) ב-$\\mathbb{C}^3$ עם המ"פ הסטנ\\\', $u_1=(1,i,-1)^t, u_2=(0,2,-i)^t$: בסיס אורתונורמלי ל-$\\mathrm{span}\\{u_1,u_2\\}$',
         subparts: [
           {
             id: 'א',
-            points: 12,
             type: 'proof_short',
             topic: 'eigenvalue_definition',
             summary: '$v\\in V_\\mu$ או $(T-\\mu I)v\\in V_\\lambda$',
           },
           {
             id: 'ב',
-            points: 13,
             type: 'compute',
             topic: 'gram_schmidt',
             summary: 'בסיס אורתונורמלי לתת-Span ב-$\\mathbb{C}^3$',
@@ -5581,14 +5577,12 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            points: 12,
             type: 'proof_short',
             topic: 'normal_operator',
             summary: '$UT$ נורמלי ⟺ $UT^2=T^2U$',
           },
           {
             id: 'ב',
-            points: 13,
             type: 'compute',
             topic: 'bilinear_form',
             summary: 'מטריצת $g(A,B)=\\mathrm{tr}(AB)$',
@@ -5607,35 +5601,30 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א.i',
-            points: 4,
             type: 'proof_short',
             topic: 'normal_operator',
             summary: '$T$ נורמלי ונילפוטנטי, $\\lambda$ ע"ע ⟹ $\\lambda=0$',
           },
           {
             id: 'א.ii',
-            points: 8,
             type: 'proof_short',
             topic: 'normal_operator',
             summary: '$T$ נורמלי ונילפוטנטי ⟹ $T=0$',
           },
           {
             id: 'ב.i',
-            points: 5,
             type: 'proof_short',
             topic: 'orthogonal_complement',
             summary: '$\\ker M=\\{u\\}^\\perp$',
           },
           {
             id: 'ב.ii',
-            points: 4,
             type: 'proof_short',
             topic: 'eigenvalue_definition',
             summary: '$u$ ו"ע של $M$',
           },
           {
             id: 'ב.iii',
-            points: 4,
             type: 'compute',
             topic: 'char_polynomial',
             summary: 'פ"א של $M=uu^t$',
@@ -5646,31 +5635,30 @@ export const EXAMS: Exam[] = [
         id: 'Q5',
         number: 5,
         chapter: 'ג',
+        chapters: ['ג', 'א'],
         type: 'proof_short',
         topic: 'self_adjoint',
+        topics: ['diagonalization'],
         points: 25,
         summary:
           'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{F}$, $T$ צמוד לעצמו. (i) ע"ע ב-$\\mathbb{R}$; (ii) ו"ע לע"ע שונים — אורתוגונליים; ב) $A\\in M_n(\\mathbb{F}_2)$. $A$ לכסינה ⟺ $A$ הטלה',
         subparts: [
           {
             id: 'א.i',
-            points: 5,
             type: 'proof_short',
             topic: 'self_adjoint',
             summary: 'ע"ע של $T^*=T$ ב-$\\mathbb{R}$',
           },
           {
             id: 'א.ii',
-            points: 7,
             type: 'proof_short',
             topic: 'self_adjoint',
             summary: 'ו"ע לע"ע שונים — אורתוגונליים',
           },
           {
             id: 'ב',
-            points: 13,
             type: 'proof_short',
-            topic: 'field_char',
+            topic: 'diagonalization',
             summary: '$A\\in M_n(\\mathbb{F}_2)$ לכסינה ⟺ הטלה',
           },
         ],
@@ -5722,10 +5710,13 @@ export const EXAMS: Exam[] = [
         id: 'Q2',
         number: 2,
         chapter: 'א',
+        chapters: ['א', 'ב'],
         type: 'compute',
         topic: 'matrix_similarity',
+        topics: ['jordan_form'],
         points: 17,
-        summary: '$A,B\\in M_3(\\mathbb{C})$ נתונות. קבעו האם דומות',
+        summary:
+          '$A=\\begin{pmatrix}1&0&1\\\\-1&0&-1\\\\1&2&3\\end{pmatrix}, B=\\begin{pmatrix}2&3&1\\\\0&0&3\\\\0&0&2\\end{pmatrix}\\in M_3(\\mathbb{C})$. קבעו האם דומות',
       },
       {
         id: 'Q3',
@@ -5804,7 +5795,7 @@ export const EXAMS: Exam[] = [
         number: 7,
         chapter: 'ג',
         type: 'proof_short',
-        topic: 'self_adjoint',
+        topic: 'adjoint_operator',
         points: 17,
         summary:
           '$V$ ממ"פ ממ"ס מעל $\\mathbb{R}$, $f:V\\to V$ אופ\' הפיך. (א) $v\\perp f(v)$ לכל $v$ ⟹ ל-$f$ אין ע"ע; (ב) $f^*=-f$ ⟹ ל-$f$ אין ע"ע',
@@ -5813,14 +5804,14 @@ export const EXAMS: Exam[] = [
             id: 'א',
             points: 7,
             type: 'proof_short',
-            topic: 'self_adjoint',
+            topic: 'eigenvalue_definition',
             summary: '$v\\perp f(v)\\,\\forall v$ ⟹ אין ע"ע',
           },
           {
             id: 'ב',
             points: 10,
             type: 'proof_short',
-            topic: 'self_adjoint',
+            topic: 'adjoint_operator',
             summary: '$f^*=-f$ ⟹ אין ע"ע',
           },
         ],
@@ -5850,6 +5841,7 @@ export const EXAMS: Exam[] = [
         id: 'Q1',
         number: 1,
         chapter: 'ב',
+        chapters: ['ב', 'ג'],
         type: 'proof_short',
         topic: 'nilpotent_basic',
         points: 25,
@@ -5858,14 +5850,12 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            points: 12,
             type: 'proof_short',
             topic: 'nilpotent_basic',
             summary: '$T$ נילפוטנטי ⟺ משולש עליון עם 0 על אלכסון',
           },
           {
             id: 'ב',
-            points: 13,
             type: 'compute',
             topic: 'spectral_theorem_real',
             summary: '$D=O^tAO$',
@@ -5876,25 +5866,25 @@ export const EXAMS: Exam[] = [
         id: 'Q2',
         number: 2,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'cyclic_subspace',
         points: 25,
         summary:
-          '(א) $V$ ממ"ס מעל $\\mathbb{F}$, $f:V\\to V$ עם $\\ell\\geq2$ טבעי כך ש-$f^\\ell=f$. הוכיחו: אם $W\\subseteq V$ תת-מרחב $f$-ציקלי אז $\\dim W\\leq\\ell$; (ב) נתונה מכפלה פנימית $\\langle\\cdot|\\cdot\\rangle$ על $\\mathbb{R}^3$ (תבנית סימטרית $4x_1y_1-2x_1y_2-2x_2y_1+2x_2y_2+8x_3y_3$). (1) הוכיחו שהיא מ"פ פנימית; (2) מצאו בסיס אורתונורמלי',
+          '(א) $V$ ממ"ס מעל $\\mathbb{F}$, $f:V\\to V$ עם $\\ell\\geq2$ טבעי כך ש-$f^\\ell=f$. הוכיחו: אם $W\\subseteq V$ תת-מרחב $f$-ציקלי אז $\\dim W\\leq\\ell$; (ב) $\\langle x|y\\rangle=4x_1y_1-2x_1y_2-2x_2y_1+2x_2y_2+x_3y_3$ על $\\mathbb{R}^3$. (1) הוכיחו שזו מ"פ פנימית; (2) מצאו בסיס אורתונורמלי ל-$U=\\mathrm{Span}\\{e_1,e_2\\}$',
         subparts: [
           {
             id: 'א',
-            points: 12,
             type: 'proof_short',
             topic: 'cyclic_subspace',
             summary: '$f^\\ell=f$, $W$ $f$-ציקלי ⟹ $\\dim W\\leq\\ell$',
           },
           {
             id: 'ב',
-            points: 13,
             type: 'compute',
             topic: 'gram_schmidt',
-            summary: 'מ"פ פנימית על $\\mathbb{R}^3$: הוכחה + בסיס אורתונורמלי',
+            summary:
+              'מ"פ פנימית על $\\mathbb{R}^3$: הוכחה + בסיס אורתונורמלי ל-$\\mathrm{Span}\\{e_1,e_2\\}$',
           },
         ],
       },
@@ -5910,14 +5900,12 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            points: 13,
             type: 'proof_short',
             topic: 'orthogonal_operator',
             summary: '$R_U=2P_U-\\mathrm{Id}$ אורתוגונלי',
           },
           {
             id: 'ב',
-            points: 12,
             type: 'proof_short',
             topic: 'cauchy_schwarz',
             summary: 'אי-שוויון משוקלל',
@@ -5928,6 +5916,7 @@ export const EXAMS: Exam[] = [
         id: 'Q4',
         number: 4,
         chapter: 'ג',
+        chapters: ['ג', 'ב'],
         type: 'proof_short',
         topic: 'self_adjoint',
         points: 25,
@@ -5936,15 +5925,13 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            points: 12,
             type: 'proof_short',
             topic: 'self_adjoint',
             summary: '$\\ker(I_n+AA^*)=\\{0\\}$',
           },
           {
             id: 'ב',
-            points: 13,
-            type: 'counterexample',
+            type: 'compute',
             topic: 'nilpotent_classify',
             summary: '$A,B\\in M_7$ נילפוטנטיות לא דומות, אותו $m_T$ ודרגה',
           },
@@ -5953,23 +5940,23 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ב',
+        chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'matrix_similarity',
+        topics: ['bilinear_form', 'diagonalization'],
         points: 25,
         summary:
-          'א) $V$, $g$ ביליניארית, $S$ סדרת ו"ע, $A_{ij}=g(s_i,s_j)$. הוכיחו $S$ בת"ל; ב) $\\begin{pmatrix}a&b\\\\0&d\\end{pmatrix}$ ו-$\\mathrm{diag}(a,d)$ דומות ⟺ $a\\neq d$',
+          'א) $V$ מ"ו מעל $\\mathbb{F}$, $g$ ביליניארית, $S=(s_1,\\ldots,s_k)$ סדרת וקטורים, $A=(g(s_i,s_j))$. הוכיחו: $A$ הפיכה ⟹ $S$ בת"ל; ב) $a,b,d\\in\\mathbb{R}$, $b\\neq0$: $\\begin{pmatrix}a&b\\\\0&d\\end{pmatrix}$ ו-$\\begin{pmatrix}a&0\\\\0&d\\end{pmatrix}$ דומות ⟺ $a\\neq d$',
         subparts: [
           {
             id: 'א',
-            points: 12,
             type: 'proof_short',
             topic: 'bilinear_form',
             summary: '$S$ עם מטריצת גרם הפיכה ⟹ בת"ל',
           },
           {
             id: 'ב',
-            points: 13,
             type: 'proof_short',
             topic: 'matrix_similarity',
             summary: 'דמיון מטריצה משולשת לאלכסונית',
@@ -6001,6 +5988,7 @@ export const EXAMS: Exam[] = [
         id: 'Q1',
         number: 1,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'diagonalization',
         points: 25,
@@ -6009,21 +5997,18 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א.i',
-            points: 5,
             type: 'proof_short',
             topic: 'char_polynomial',
             summary: '$A^n=I$ ⟹ $\\lambda^n=1$',
           },
           {
             id: 'א.ii',
-            points: 8,
             type: 'proof_short',
             topic: 'diagonalization',
             summary: '$A^n=I$ ⟹ $A$ לכסינה',
           },
           {
             id: 'ב',
-            points: 12,
             type: 'proof_short',
             topic: 'orthogonal_operator',
             summary: '$f$ אורתוגונלי+צמוד עצמי ⟺ $\\pm\\mathrm{Id}$ או $\\det=-1$',
@@ -6034,25 +6019,37 @@ export const EXAMS: Exam[] = [
         id: 'Q2',
         number: 2,
         chapter: 'ב',
+        chapters: ['ב', 'ג'],
         type: 'compute',
         topic: 'nilpotent_basic',
+        topics: ['orthogonal_projection'],
         points: 25,
         summary:
-          '$T$ אוניפוטנטי = $T-\\mathrm{Id}_V$ נילפוטנטי. $V$ ממ"ס מעל $\\mathbb{C}$. (i) פ"א של $T$? (ii) ע"ע של $T$?',
+          'א) $T$ אוניפוטנטי אם $T-\\mathrm{id}_V$ נילפוטנטי; $V$ ממ"ס מעל $\\mathbb{C}$, $T$ אוניפוטנטי. (1) מהו הפ"א של $T$? (2) מהם הע"ע של $T$?; ב) $f:\\mathbb{R}^3\\to\\mathbb{R}^3$, $f(x,y,z)=\\frac13(2x-y+z,\\,-x+2y+z,\\,x+y+2z)$. (1) $f=P_U$ הטלה אורתוגונלית על ת"מ כלשהו; (2) בסיס אורתונורמלי $B$ עם $[f]_B=\\mathrm{diag}(1,1,0)$',
         subparts: [
           {
-            id: 'i',
-            points: 12,
+            id: 'א.1',
             type: 'compute',
             topic: 'char_polynomial',
-            summary: 'פ"א של $T$ אוניפוטנטי',
+            summary: 'הפ"א של $T$ אוניפוטנטי',
           },
           {
-            id: 'ii',
-            points: 13,
+            id: 'א.2',
             type: 'compute',
             topic: 'eigenvalue_definition',
-            summary: 'ע"ע של $T$ אוניפוטנטי',
+            summary: 'הע"ע של $T$ אוניפוטנטי',
+          },
+          {
+            id: 'ב.1',
+            type: 'proof_short',
+            topic: 'orthogonal_projection',
+            summary: '$f=P_U$ הטלה אורתוגונלית',
+          },
+          {
+            id: 'ב.2',
+            type: 'compute',
+            topic: 'orthonormal_basis',
+            summary: 'בסיס אורתונורמלי $B$ עם $[f]_B=\\mathrm{diag}(1,1,0)$',
           },
         ],
       },
@@ -6068,14 +6065,12 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            points: 12,
             type: 'proof_short',
             topic: 'orthogonal_projection',
             summary: '$W\\subseteq U$ ⟹ $P_W\\circ P_U=P_W$',
           },
           {
             id: 'ב',
-            points: 13,
             type: 'proof_short',
             topic: 'cauchy_schwarz',
             summary: '$|\\sum x_ix_{i+1}|\\leq\\sum x_i^2$',
@@ -6086,29 +6081,28 @@ export const EXAMS: Exam[] = [
         id: 'Q4',
         number: 4,
         chapter: 'ב',
+        chapters: ['ב', 'ג'],
         type: 'proof_short',
-        topic: 'matrix_similarity',
+        topic: 'jordan_form',
+        topics: ['orthogonal_operator'],
         points: 25,
         summary:
-          'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{R}$, $B$ אורתונורמלי, $C$ בסיס, $T$ אורתוגונלי; הוכיחו: $[T]_C$ אורתוגונלית ⟹ $C$ אורתונורמלי; ב) כמה $A\\in M_6(\\mathbb{C})$ אי-דומות עם $\\mathrm{rk}(A-2I)=4$ ופולינום מינימלי $(X-2)^2(X+4)^2$',
+          'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{R}$, $B$ בסיס אורתונורמלי, $C$ בסיס, $T$ אורתוגונלי: אם $[T]_C^B$ אורתוגונלית אז $C$ אורתונורמלי; ב) כמה $A\\in M_6(\\mathbb{C})$ אי-דומות זו לזו עם $\\mathrm{rk}(A-2I)=4$ ופ"א $(X-2)^4(X+4)^2$? כתבו את צורות ז\'ורדן',
         subparts: [
           {
             id: 'א',
-            points: 10,
             type: 'proof_short',
             topic: 'orthogonal_operator',
-            summary: '$T$ אורתוגונלי ⟺ $[T]_C$ אורתוגונלית',
+            summary: '$[T]_C^B$ אורתוגונלית ⟹ $C$ אורתונורמלי',
           },
           {
             id: 'ב.i',
-            points: 8,
             type: 'compute',
             topic: 'jordan_form',
             summary: "ספירת ז'ורדנים",
           },
           {
             id: 'ב.ii',
-            points: 7,
             type: 'compute',
             topic: 'jordan_form',
             summary: "כתבו את צורות ז'ורדן",
@@ -6127,21 +6121,18 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            points: 12,
             type: 'proof_short',
             topic: 'bilinear_form',
             summary: '$A$ אי-שלילית ⟹ חופפת ל-$D$ של 0,1',
           },
           {
             id: 'ב.i',
-            points: 6,
             type: 'proof_short',
             topic: 'normal_operator',
             summary: '$A=\\begin{pmatrix}1&i\\\\i&1\\end{pmatrix}$ נורמלית',
           },
           {
             id: 'ב.ii',
-            points: 7,
             type: 'compute',
             topic: 'unitary_diagonalization',
             summary: '$D=U^*AU$',
