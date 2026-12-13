@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-13
+
 ### Added
 
 - Algebra 2 (80135): the two spring 2025 exams (13.07.25 and 10.08.25), nine questions each.
