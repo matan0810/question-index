@@ -4560,8 +4560,7 @@ export const EXAMS: Exam[] = [
         topic: 'inclusion_exclusion',
         topics: ['fourth_problem'],
         points: 8,
-        summary:
-          '$x_1+\\cdots+x_6=15$, $0\\leq x_i\\leq5$ לכל $i$ — ספרו פתרונות שלמים אי-שליליים',
+        summary: '$x_1+\\cdots+x_6=15$, $0\\leq x_i\\leq5$ לכל $i$ — ספרו פתרונות שלמים אי-שליליים',
       },
       {
         id: '9',
