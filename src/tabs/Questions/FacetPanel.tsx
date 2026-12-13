@@ -52,6 +52,16 @@ export default function FacetPanel({ search, filters, showMarks }: Props) {
         counts={counts('type')}
         toggle={(v) => filters.toggleFacet('type', v)}
       />
+      {values.format.length > 1 && (
+        <ChipFacet
+          title={STRINGS.questionsFormat}
+          values={values.format}
+          chosen={chosen.format}
+          label={(v) => label('format', v)}
+          counts={counts('format')}
+          toggle={(v) => filters.toggleFacet('format', v)}
+        />
+      )}
       <ChipFacet
         title={STRINGS.questionsYear}
         values={values.year}

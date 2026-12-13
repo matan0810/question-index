@@ -19,8 +19,22 @@ import { sortExams } from './sorting';
 // narrow the header's range for a quick look; the header's choice stays the standing one.
 // Rules: DESIGN.md, "Questions".
 
-export const FACETS = ['topic', 'chapter', 'type', 'year', 'moed', 'semester', 'lecturer'] as const;
+export const FACETS = [
+  'topic',
+  'chapter',
+  'type',
+  'format',
+  'year',
+  'moed',
+  'semester',
+  'lecturer',
+] as const;
 export type Facet = (typeof FACETS)[number];
+
+/** How a question is answered: chosen from a list (`choice`) or written out (`open`). */
+export type Format = 'open' | 'choice';
+export const questionFormat = (q: Pick<FullQuestion, 'multipleChoice'>): Format =>
+  q.multipleChoice ? 'choice' : 'open';
 
 /** A record with one entry per facet; the one place that lists them by name. */
 export function byFacet<T>(make: (facet: Facet) => T): Record<Facet, T> {
@@ -28,6 +42,7 @@ export function byFacet<T>(make: (facet: Facet) => T): Record<Facet, T> {
     topic: make('topic'),
     chapter: make('chapter'),
     type: make('type'),
+    format: make('format'),
     year: make('year'),
     moed: make('moed'),
     semester: make('semester'),
@@ -77,6 +92,7 @@ export function facetValues(exam: Exam, q: FullQuestion): Record<Facet, string[]
     topic: questionTopics(q),
     chapter: questionChapters(q),
     type: questionTypes(q),
+    format: [questionFormat(q)],
     year: [String(exam.year)],
     moed: [exam.moed],
     semester: exam.semester ? [exam.semester] : [],

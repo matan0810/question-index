@@ -38,6 +38,7 @@ export default function QuestionContent(props: Props) {
         topics={topics}
         secondary={secondary}
         type={q.type}
+        multipleChoice={q.multipleChoice === true}
         study={study}
         {...links}
       />

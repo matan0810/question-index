@@ -101,6 +101,21 @@ describe('renameAddress', () => {
     );
   });
 
+  it('turns a filter by a type that became a format into a filter by the format', () => {
+    const formats = { ...renamed, typeFormats: { multiple_choice: 'choice' } };
+    const read = (hash: string) => {
+      const out = renameAddress(hash, () => formats);
+      return out === null ? null : decodeURIComponent(out);
+    };
+    expect(read('#/course/discrete?tab=search&type=multiple_choice')).toBe(
+      '#/course/discrete?tab=search&format=choice',
+    );
+    expect(read('#/course/discrete?type=compute,multiple_choice,true_false')).toBe(
+      '#/course/discrete?type=compute,counterexample&format=choice',
+    );
+    expect(read('#/course/discrete?type=compute')).toBeNull();
+  });
+
   it('leaves alone an address with nothing renamed, another course, or no query', () => {
     expect(renameAddress('#/course/algebra2?exam=2019w_א_I', of)).toBeNull();
     expect(renameAddress('#/course/infi2?exam=2024_א_I', of)).toBeNull();
@@ -130,6 +145,12 @@ describe("each course's renames", () => {
       }
       for (const [old, now] of Object.entries(r.types ?? {})) {
         expect(types.has(now), now).toBe(true);
+        expect(types.has(old) || usedTypes.has(old), old).toBe(false);
+        // Topics and types share one map of old names, so an old type must not be a topic.
+        expect(topics.has(old), old).toBe(false);
+      }
+      for (const [old, now] of Object.entries(r.typeFormats ?? {})) {
+        expect(now).toBe('choice');
         expect(types.has(old) || usedTypes.has(old), old).toBe(false);
       }
     });

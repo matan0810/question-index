@@ -97,5 +97,17 @@ export function renameAddress(
       changed = true;
     }
   }
+  // A type that became an answer format moves from the type filter to the format filter.
+  const formats = new Map(Object.entries(renamed.typeFormats ?? {}));
+  const types = (params.get('type') ?? '').split(',').filter(Boolean);
+  const moved = types.flatMap((t) => formats.get(t) ?? []);
+  if (moved.length) {
+    const kept = types.filter((t) => !formats.has(t));
+    if (kept.length) params.set('type', kept.join(','));
+    else params.delete('type');
+    const had = (params.get('format') ?? '').split(',').filter(Boolean);
+    params.set('format', [...new Set([...had, ...moved])].join(','));
+    changed = true;
+  }
   return changed ? `#/course/${courseId}?${params.toString()}` : null;
 }

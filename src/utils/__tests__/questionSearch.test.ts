@@ -21,7 +21,15 @@ const exams = [
     semester: 'winter',
     questions: [
       question({ id: '1', number: 1, topic: 'trees', type: 'proof', chapter: 'ג', summary: 'עץ' }),
-      question({ id: '2', number: 2, topic: 'sets', type: 'calc', chapter: 'א', summary: 'קבוצה' }),
+      question({
+        id: '2',
+        number: 2,
+        topic: 'sets',
+        type: 'calc',
+        multipleChoice: true,
+        chapter: 'א',
+        summary: 'קבוצה',
+      }),
       { id: '3', missing: true },
     ],
   }),
@@ -167,5 +175,20 @@ describe('presentQuestions', () => {
     });
     const b = exam({ code: 'b', questions: [question({ id: '1' })] });
     expect(presentQuestions([a, b]).map((f) => f.key)).toEqual(['a__1', 'b__1']);
+  });
+});
+
+describe('the answer format', () => {
+  it('tells a multiple-choice question from an open one', () => {
+    const all = presentQuestions(exams);
+    const choice = (q: QuestionQuery) => all.filter((f) => matches(f, q, ctx)).map((f) => f.key);
+    expect(choice(query({ facets: { ...none, format: ['choice'] } }))).toEqual(['e1__2']);
+    expect(choice(query({ facets: { ...none, format: ['open'] } }))).toEqual(['e1__1', 'e2__1']);
+    expect(facetCounts(all, query(), ctx, 'format')).toEqual(
+      new Map([
+        ['open', 2],
+        ['choice', 1],
+      ]),
+    );
   });
 });

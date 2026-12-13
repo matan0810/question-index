@@ -62,13 +62,15 @@
   background: color-mix(in oklab, var(--c, var(--course)) 12%, transparent);
 }
 .question-excluded,
+.question-format,
 .question-label {
   padding: 1px 8px;
   border-radius: 99px;
   font-size: 11.5px;
   font-weight: 700;
 }
-.question-excluded {
+.question-excluded,
+.question-format {
   background: var(--well);
   color: var(--muted);
 }

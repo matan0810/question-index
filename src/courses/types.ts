@@ -17,6 +17,11 @@ export interface FullQuestion {
   /** Set when the question spans more than one chapter. */
   chapters?: string[];
   type: string;
+  /**
+   * The paper asks to choose the answer from a list, without a justification: multiple choice,
+   * or true or false to circle. Its type still says what the question asks.
+   */
+  multipleChoice?: true;
   /** The primary topic: a key of the course's TOPIC_HE. */
   topic: string;
   topics?: string[];
@@ -39,6 +44,7 @@ export interface MissingQuestion {
   chapter?: string;
   chapters?: undefined;
   type?: string;
+  multipleChoice?: undefined;
   topic?: string;
   topics?: undefined;
   summary?: undefined;
@@ -181,6 +187,11 @@ export interface Renamed {
   exams?: Record<string, string>;
   topics?: Record<string, string>;
   types?: Record<string, string>;
+  /**
+   * Old question types that became an answer format (`multipleChoice`): an address that filters
+   * by such a type filters by the format instead (`type=multiple_choice` → `format=choice`).
+   */
+  typeFormats?: Record<string, string>;
 }
 
 export interface CourseData {

@@ -17,16 +17,20 @@ interface Props extends QuestionLinks {
   /** Topics it touches besides, named after the others and quieter. */
   secondary: readonly string[];
   type: string;
+  /** Answered by choosing from a list, without a justification. */
+  multipleChoice: boolean;
   study: Pick<StudyMarks, 'hasLabel'> | null;
 }
 
 // The line above a question's text: its topics (in its chapter's colour, set by the row) and
-// type, each opening its questions; its family of recurring questions; the student's labels.
+// type, each opening its questions; "multiple choice" when it was one; its family of
+// recurring questions; the student's labels.
 export default function QuestionTags({
   questionKey,
   topics,
   secondary,
   type,
+  multipleChoice,
   study,
   ...links
 }: Props) {
@@ -56,6 +60,7 @@ export default function QuestionTags({
           {links.typeName(type)}
         </button>
       )}
+      {multipleChoice && <small className="question-format">{STRINGS.formatChoice}</small>}
       <FamilyLink questionKey={questionKey} />
       {labels.map((label) => (
         <small key={label} className={`question-label is-${label}`}>
