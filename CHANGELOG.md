@@ -49,6 +49,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   questions), wrong stored answers recomputed (2015 moed B question 7, 2016 moed A question 4,
   2019 moed A question 7, among others), and "prove or refute" and multiple-choice questions
   given their right type. Winter exams that were marked as spring now say winter.
+- Discrete mathematics (80181): a second check of every exam, question by question, found
+  more that the first missed: dropped conditions (2014 moed B question 2, 2019 summer moed B
+  question 11, 2011 questions 19 and 20, "balls of one colour are identical" in 2024 summer moed
+  A question 6), drawn graphs now written out (2013 moed A question 15, 2023 summer moed B
+  question 8), printed hints restored, and method hints the papers never gave removed (one of
+  them gave the answer away).
 - Exams tab on a narrow phone: the sort button no longer runs off the edge of the list, and
   the "all exams / previous / next" buttons above an open exam no longer break onto two lines.
 - Questions filter on a phone: a swipe that starts near the "show questions" button no longer
