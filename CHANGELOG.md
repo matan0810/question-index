@@ -12,6 +12,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 ### Added
 
 - Algebra 2 (80135): the two spring 2025 exams (13.07.25 and 10.08.25), nine questions each.
+- Algebra 2 (80135): two new traps, "A is similar to its transpose" and "diagonalizable and
+  ker ∩ Im", and the traps' question lists checked again: questions that did not fit removed,
+  missed ones added.
 
 ### Fixed
 
