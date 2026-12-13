@@ -1566,6 +1566,39 @@ async function main() {
     assert.equal(await sp.getByRole('main').count(), 1, `${id}: one main landmark`);
     await noOverflow(sp, `${id} insights at 320`);
   }
+  // The Exams list and an open exam: a control clipped by its row, or a short label broken
+  // onto two lines, does not widen the page, so noOverflow alone misses it.
+  const cramped = (selector) =>
+    sp.$$eval(selector, (els) =>
+      els
+        .filter((el) => el.getBoundingClientRect().width > 0)
+        .filter((el) => {
+          const box = el.getBoundingClientRect();
+          // The label's text lines, by where each run of text starts: a minimum height or an
+          // icon makes a button tall without breaking its label.
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          const tops = [];
+          for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            for (const rect of range.getClientRects()) if (rect.width) tops.push(rect.top);
+          }
+          const lines = tops.length ? Math.max(...tops) - Math.min(...tops) : 0;
+          return box.left < 0 || box.right > innerWidth || lines > 4;
+        })
+        .map((el) => el.textContent.trim()),
+    );
+  await sp.goto(`${url}#/course/infi2?tab=exams`);
+  await sp.locator('.exams-order .sort-button').waitFor();
+  assert.deepEqual(await cramped('.exams-order button'), [], 'exams list toolbar at 320');
+  await sp.locator('.exam-item').first().click();
+  await sp.locator('.paper-nav').waitFor();
+  assert.deepEqual(
+    await cramped('.paper-back, .paper-pager.is-compact button'),
+    [],
+    'exam pager at 320',
+  );
+  await noOverflow(sp, 'infi2 exam at 320');
   await small.close();
   step('small phone: the mix bar shows each number whole or not at all, nothing wider than 320');
 

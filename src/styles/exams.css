@@ -285,9 +285,16 @@
 /* Above the title: back to the list on a phone, then previous and next as labelled pills. */
 .paper-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-bottom: 12px;
+}
+/* Each label on one line: on a narrow phone (or with larger text) the pills go under the
+   back link rather than break their words. */
+.paper-back,
+.paper-pager.is-compact button {
+  white-space: nowrap;
 }
 .paper-back {
   padding-inline-start: 0;
@@ -511,9 +518,11 @@
   }
 }
 
-/* The list's order, apart from its filters, with how many exams the list holds. */
+/* The list's order, apart from its filters, with how many exams the list holds; on a narrow
+   phone the order goes under the count rather than off the edge. */
 .exams-order {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;

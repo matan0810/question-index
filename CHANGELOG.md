@@ -24,6 +24,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   conditions corrected, made-up points on sub-questions removed, and topics, chapters and
   question types fixed where they did not match what the question asks. A question whose parts
   belong to different chapters now counts in each.
+- Exams tab on a narrow phone: the sort button no longer runs off the edge of the list, and
+  the "all exams / previous / next" buttons above an open exam no longer break onto two lines.
 
 ## [1.11.0] - 2026-12-13
 
