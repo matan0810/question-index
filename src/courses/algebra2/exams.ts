@@ -7153,6 +7153,7 @@ export const EXAMS: Exam[] = [
         id: 'Q1',
         number: 1,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'diagonalization',
         points: 25,
@@ -7161,14 +7162,12 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: '1',
-            points: 12,
             type: 'proof_short',
             topic: 'diagonalization',
             summary: '$A=\\begin{pmatrix}a&1&0\\\\0&a&0\\\\b&c&d\\end{pmatrix}$ אינה לכסינה',
           },
           {
             id: '2',
-            points: 13,
             type: 'proof_short',
             topic: 'orthogonal_operator',
             summary: '$T^*T=I_V$ ⟺ $\\|Tv\\|=\\|v\\|$ לכל $v$',
@@ -7179,6 +7178,7 @@ export const EXAMS: Exam[] = [
         id: 'Q2',
         number: 2,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'primary_decomposition',
         points: 25,
@@ -7187,14 +7187,12 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: '1',
-            points: 12,
             type: 'proof_short',
             topic: 'primary_decomposition',
             summary: '$T^2=T$ ⟹ $V=\\ker T\\oplus\\mathrm{im}\\,T$',
           },
           {
             id: '2',
-            points: 13,
             type: 'compute',
             topic: 'spectral_theorem_real',
             summary: '$T(A)=\\tfrac12(A+A^t)$: בסיס אורתונורמלי שבו $[T]_B$ אלכסונית',
@@ -7205,6 +7203,7 @@ export const EXAMS: Exam[] = [
         id: 'Q3',
         number: 3,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'diagonalization_compute',
         points: 25,
@@ -7213,14 +7212,12 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: '1',
-            points: 12,
             type: 'compute',
             topic: 'diagonalization_compute',
             summary: '$A^{100}P=PB$ עבור $P$ הפיכה',
           },
           {
             id: '2',
-            points: 13,
             type: 'compute',
             topic: 'cauchy_schwarz',
             summary: 'מקסום $(x_1+2x_2+\\ldots+nx_n)^2/\\sum x_i^2$ (קושי-שוורץ)',
@@ -7231,6 +7228,7 @@ export const EXAMS: Exam[] = [
         id: 'Q4',
         number: 4,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'minimal_polynomial',
         points: 25,
@@ -7239,14 +7237,12 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: '1',
-            points: 12,
             type: 'proof_short',
             topic: 'minimal_polynomial',
             summary: '$\\dim\\mathrm{span}\\{I,A,A^2,\\ldots\\}\\leq n$',
           },
           {
             id: '2',
-            points: 13,
             type: 'compute',
             topic: 'spectral_theorem_real',
             summary: 'לכסון אורתוגונלי $D=O^tAO$ למטריצה סימטרית',
@@ -7257,25 +7253,24 @@ export const EXAMS: Exam[] = [
         id: 'Q5',
         number: 5,
         chapter: 'א',
-        type: 'compute',
-        topic: 'diagonalization_compute',
+        chapters: ['א', 'ג'],
+        type: 'proof_short',
+        topic: 'diagonalization',
         points: 25,
         summary:
-          '(1) $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}\\in M_2(\\mathbb{R})$. חשבו את $A^{100}$; (2) $A\\in M_n(\\mathbb{C})$. הראו כי $\\ker(A)=\\ker(A^*A)$',
+          '(1) $A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\in M_2(\\mathbb{C})$ המקיימת $a+d=0$ ו-$ad-bc\\neq0$. הוכיחו כי קיימת $B\\in M_2(\\mathbb{C})$ כך ש-$B^2=A$; (2) $V=\\mathbb{R}^3$ עם המ"פ הסקלרית, $U=\\mathrm{span}\\left\\{\\begin{pmatrix}1\\\\2\\\\-2\\end{pmatrix},\\begin{pmatrix}1\\\\5\\\\1\\end{pmatrix}\\right\\}$, $P_U$ ההטלה האורתוגונלית על $U$. חשבו את $[P_U]_E$, המטריצה המייצגת של $P_U$ ביחס לבסיס הסטנדרטי',
         subparts: [
           {
             id: '1',
-            points: 12,
-            type: 'compute',
-            topic: 'diagonalization_compute',
-            summary: 'חשבו $A^{100}$ עבור $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$',
+            type: 'proof_short',
+            topic: 'diagonalization',
+            summary: '$\\mathrm{tr}A=0$, $\\det A\\neq0$ ⟹ קיימת $B$ עם $B^2=A$',
           },
           {
             id: '2',
-            points: 13,
-            type: 'proof_short',
-            topic: 'self_adjoint',
-            summary: '$\\ker(A)=\\ker(A^*A)$',
+            type: 'compute',
+            topic: 'orthogonal_projection',
+            summary: '$[P_U]_E$ עבור $U=\\mathrm{span}\\{(1,2,-2),(1,5,1)\\}$',
           },
         ],
       },
@@ -7308,6 +7303,7 @@ export const EXAMS: Exam[] = [
         id: 'Q1',
         number: 1,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'diagonalization',
         points: 25,
@@ -7316,14 +7312,12 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: '1',
-            points: 12,
             type: 'proof_short',
             topic: 'diagonalization',
             summary: '$A\\in M_5$ עם דרגות נתונות ו-$\\det=20$ ⟹ לכסינה',
           },
           {
             id: '2',
-            points: 13,
             type: 'proof_short',
             topic: 'unitary_operator',
             summary: '$T$ אוניטרי ⟺ $[T]_B$ אוניטרית',
@@ -7333,24 +7327,23 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
+        chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'proof_short',
-        topic: 'primary_decomposition',
+        topic: 'diagonalization',
         points: 25,
         summary:
-          '(1) $V$ ממ"ס, $T:V\\to V$ ל"ל ⟹ $T$ לכסין אמ"מ $\\ker(T)\\cap\\mathrm{Im}(T)=\\{0\\}$. הוכיחו $\\mathrm{Im}(T)=\\{T(v)|v\\in V\\}$; (2) $A\\in M_n(\\mathbb{R})$. הראו שקיימת $B\\in M_n(\\mathbb{R})$ עם $B^2=A^tA$',
+          '(1) $V$ ממ"ס, $T:V\\to V$ אופ\' לכסין. נסמן $\\mathrm{im}(T)=\\{T(v)|v\\in V\\}$. הוכיחו $\\ker(T)\\cap\\mathrm{im}(T)=\\{0\\}$; (2) $A\\in M_n(\\mathbb{R})$. הראו שקיימת $B\\in M_n(\\mathbb{R})$ עם $B^2=A^tA$',
         subparts: [
           {
             id: '1',
-            points: 12,
             type: 'proof_short',
-            topic: 'primary_decomposition',
-            summary: '$T$ לכסין ⟺ $\\ker T\\cap\\mathrm{Im}\\,T=\\{0\\}$',
+            topic: 'diagonalization',
+            summary: '$T$ לכסין ⟹ $\\ker T\\cap\\mathrm{im}\\,T=\\{0\\}$',
           },
           {
             id: '2',
-            points: 13,
-            type: 'compute',
+            type: 'proof_short',
             topic: 'self_adjoint',
             summary: '$B\\in M_n(\\mathbb{R})$: $B^2=A^tA$',
           },
@@ -7360,6 +7353,7 @@ export const EXAMS: Exam[] = [
         id: 'Q3',
         number: 3,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'matrix_similarity',
         points: 25,
@@ -7368,14 +7362,12 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: '1',
-            points: 12,
             type: 'compute',
             topic: 'matrix_similarity',
             summary: "$A,B$ דומות (בדיקת ז'ורדן/חיתוך)",
           },
           {
             id: '2',
-            points: 13,
             type: 'proof_short',
             topic: 'cauchy_schwarz',
             summary: '$(a^2b+b^2c+c^2a)(ab^2+bc^2+ca^2)\\geq 9a^2b^2c^2$',
@@ -7386,22 +7378,21 @@ export const EXAMS: Exam[] = [
         id: 'Q4',
         number: 4,
         chapter: 'ג',
+        chapters: ['ג', 'א'],
         type: 'proof_short',
-        topic: 'orthogonal_operator',
+        topic: 'gram_schmidt',
         points: 25,
         summary:
           '(1) $V$ מ"מ מעל $\\mathbb{R}$, $T:V\\to V$ אופ\', $\\alpha_1<\\ldots<\\alpha_n\\in\\mathbb{R}$, $v_1,\\ldots,v_n\\in V$ עם $T(v_k)=\\alpha_k\\cdot v_k$ לכל $k=1,\\ldots,n$. הוכיחו $v_1,\\ldots,v_n$ בלתי תלויים לינארית; (2) $V=\\mathbb{R}^2$ עם המ"פ הפנימית "הבאה" (אין צורך להוכיח שזאת מכ"פ): $\\langle,\\rangle:V\\times V\\to\\mathbb{R}$, $\\langle v,u\\rangle=v^t\\begin{pmatrix}2&-3\\\\-3&6\\end{pmatrix}u$. הפעילו את תהליך גרם-שמידט על הבסיס הסטנדרטי',
         subparts: [
           {
             id: '1',
-            points: 12,
             type: 'proof_short',
             topic: 'eigenvectors_independent',
             summary: 'ו"ע לע"ע שונים בת"ל',
           },
           {
             id: '2',
-            points: 13,
             type: 'compute',
             topic: 'gram_schmidt',
             summary: 'גרם-שמידט עם מ"פ לא-סטנ\' על $\\mathbb{R}^2$',
@@ -7412,6 +7403,7 @@ export const EXAMS: Exam[] = [
         id: 'Q5',
         number: 5,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'diagonalization_compute',
         points: 25,
@@ -7420,14 +7412,12 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: '1',
-            points: 12,
             type: 'compute',
             topic: 'diagonalization_compute',
             summary: 'חשבו $A^{100}$ עבור $A=\\begin{pmatrix}2&1\\\\-6&7\\end{pmatrix}$',
           },
           {
             id: '2',
-            points: 13,
             type: 'proof_short',
             topic: 'self_adjoint',
             summary: '$\\ker(A)=\\ker(A^*A)$',
@@ -7572,6 +7562,7 @@ export const EXAMS: Exam[] = [
         id: 'Q1',
         number: 1,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'diagonalization',
         points: 25,
@@ -7580,14 +7571,12 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            points: 12,
             type: 'compute',
             topic: 'diagonalization',
             summary: '$a\\in\\mathbb{F}$ עבורם $A$ לכסינה',
           },
           {
             id: 'ב',
-            points: 13,
             type: 'proof_short',
             topic: 'self_adjoint',
             summary: '$A$ נורמלית ⟹ ($A$ הרמיטית ⟺ הע"ע ממשיים)',
@@ -7598,22 +7587,22 @@ export const EXAMS: Exam[] = [
         id: 'Q2',
         number: 2,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'cyclic_subspace',
+        topics: ['minimal_polynomial'],
         points: 25,
         summary:
-          '(א) $T$ אופרטור על מ"מ ממ"ס $V$, $m_T$ הפ"מ של $T$. לכל $v\\in V$ יהי $Z_v$ המרחב הציקלי שלו ביחס ל-$T$. הוכיחו: $\\deg m_T=1$ ⟺ ($\\forall 0\\neq v\\in V$, $\\dim Z_v=1$); (ב) $V=\\mathbb{R}^4$ ממ"פ פנימית ביחס למ"פ הסקלרית, $W=\\mathrm{Span}\\left\\{\\binom{1}{-1,0,0},\\binom{0}{0,1,-1},\\binom{0}{1,-1,0}\\right\\}\\subseteq V$. מצאו בסיס אורתונורמלי ל-$W$',
+          '(א) $T$ אופרטור על מ"מ $V$, $m_T$ הפ"מ של $T$. לכל $v\\in V$ יהי $Z_v$ המרחב הציקלי שלו ביחס ל-$T$. הוכיחו: $\\deg m_T=1$ ⟺ ($\\forall 0\\neq v\\in V$, $\\dim Z_v=1$); (ב) $V=\\mathbb{R}^4$ ממ"פ פנימית ביחס למ"פ הסקלרית, $W=\\mathrm{Span}\\left\\{\\binom{1}{-1,0,0},\\binom{0}{0,1,-1},\\binom{0}{1,-1,0}\\right\\}\\subseteq V$. מצאו בסיס אורתונורמלי ל-$W$',
         subparts: [
           {
             id: 'א',
-            points: 12,
             type: 'proof_short',
-            topic: 'minimal_polynomial',
+            topic: 'cyclic_subspace',
             summary: '$\\deg m_T=1$ ⟺ $\\dim Z_v=1\\,\\forall v$',
           },
           {
             id: 'ב',
-            points: 13,
             type: 'compute',
             topic: 'gram_schmidt',
             summary: 'בסיס אורתונורמלי ל-$W\\subseteq\\mathbb{R}^4$',
@@ -7624,6 +7613,7 @@ export const EXAMS: Exam[] = [
         id: 'Q3',
         number: 3,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'matrix_similarity',
         points: 25,
@@ -7632,14 +7622,12 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            points: 12,
             type: 'compute',
             topic: 'matrix_similarity',
             summary: '$a,b\\in\\mathbb{C}$ עבורם $A,B$ דומות',
           },
           {
             id: 'ב',
-            points: 13,
             type: 'proof_short',
             topic: 'cauchy_schwarz',
             summary: '$16/(a+b+c+d)\\leq 1/a+1/b+1/c+1/d$ + שוויון',
@@ -7650,6 +7638,7 @@ export const EXAMS: Exam[] = [
         id: 'Q4',
         number: 4,
         chapter: 'ב',
+        chapters: ['ב', 'ג'],
         type: 'compute',
         topic: 'jordan_form',
         points: 25,
@@ -7658,40 +7647,39 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            points: 12,
             type: 'compute',
             topic: 'jordan_form',
-            summary: "צורת ז'ורדן ל-$A=2I+N$ עם $N$ מתחלפת",
+            summary:
+              "קיום ומציאת צורת ז'ורדן ל-$A\\in M_5(\\mathbb{C})$ משולשית עליונה עם 2 באלכסון",
           },
           {
             id: 'ב',
-            points: 13,
             type: 'proof_short',
             topic: 'self_adjoint',
-            summary: '$A$ סימטרית ⟹ $\\exists B$ סימטרית: $B^3=A$',
+            summary: '$A\\in M_3(\\mathbb{R})$ צמודה לעצמה ⟹ קיימת $B$ צמודה לעצמה: $B^3=A$',
           },
         ],
       },
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
+        chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'matrix_similarity',
+        topics: ['jordan_form'],
         points: 25,
         summary:
           '(א) $A\\in M_3(\\mathbb{C})$. הוכיחו כי $A$ דומה ל-$A^t$; (ב) $V$ ממ"פ פנימית מעל הממשיים ויהיו $v,u\\in V$. הוכיחו: $\\|v\\|=\\|u\\|$ אמ"מ $u+v\\perp u-v$. האם הטענה נכונה גם מעל המרוכבים? הוכיחו או תנו דוגמא נגדית',
         subparts: [
           {
             id: 'א',
-            points: 12,
             type: 'proof_short',
             topic: 'matrix_similarity',
             summary: '$A\\in M_3(\\mathbb{C})$ דומה ל-$A^t$',
           },
           {
             id: 'ב',
-            points: 13,
             type: 'counterexample',
             topic: 'norm_basics',
             summary: '$\\|v\\|=\\|u\\|$ ⟺ $u+v\\perp u-v$ (ממשי vs מרוכב)',
@@ -7729,8 +7717,10 @@ export const EXAMS: Exam[] = [
         id: 'Q1',
         number: 1,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'char_polynomial',
+        topics: ['trace_basics'],
         points: 25,
         summary:
           '(א) $A\\in M_6(\\mathbb{Q})$ מדרגה $2$ עם פולינום אופייני $p_A$ המקיים $x^2-2x-15\\mid p_A$; חשבו את $\\mathrm{tr}(A^2)$; (ב) $V$ ממ"פ ממשי ממימד אי-זוגי, $T$ אורתוגונלי וצמוד לעצמו, $B$ בסיס עם $\\det[T]_B=1$ ⟹ קיים $0\\neq v\\in V$: $T(v)=v$',
@@ -7755,6 +7745,7 @@ export const EXAMS: Exam[] = [
         id: 'Q2',
         number: 2,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'diagonalization_compute',
         points: 25,
@@ -7779,6 +7770,7 @@ export const EXAMS: Exam[] = [
         id: 'Q3',
         number: 3,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'cayley_hamilton',
         points: 25,
@@ -7803,6 +7795,7 @@ export const EXAMS: Exam[] = [
         id: 'Q4',
         number: 4,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'cyclic_subspace',
         points: 25,
@@ -7828,11 +7821,12 @@ export const EXAMS: Exam[] = [
         id: 'Q5',
         number: 5,
         chapter: 'א',
+        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'diagonalization',
         points: 25,
         summary:
-          '(א) $A\\in M_n(\\mathbb{R})$, $A^2=I$; אם $1$ הוא הע"ע היחיד ⟹ $A=I$; (ב) $V=M_2(\\mathbb{R})$, $\\langle A,B\\rangle=\\mathrm{trace}(A^tB)$, $W=\\mathrm{span}\\left\\{\\binom{1\\,1}{0\\,1},\\binom{1\\,0}{1\\,1}\\right\\}$; חשבו $P_W\\!\\left(\\binom{1\\,2}{0\\,0}\\right)$',
+          '(א) $A\\in M_n(\\mathbb{R})$, $A^2=I$; אם $1$ הוא הע"ע היחיד של $A$ ⟹ $A=I$; (ב) $V=M_2(\\mathbb{R})$, $\\langle A,B\\rangle=\\mathrm{trace}(A^tB)$, $W=\\mathrm{span}\\left\\{\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}\\right\\}$; חשבו $P_W\\left(\\begin{pmatrix}1&2\\\\0&0\\end{pmatrix}\\right)$',
         subparts: [
           {
             id: 'א',
@@ -7844,7 +7838,8 @@ export const EXAMS: Exam[] = [
             id: 'ב',
             type: 'compute',
             topic: 'orthogonal_projection',
-            summary: 'היטל אורתוגונלי $P_W(I_2\\text{-block})$ ב-$M_2(\\mathbb{R})$',
+            summary:
+              '$P_W\\left(\\begin{pmatrix}1&2\\\\0&0\\end{pmatrix}\\right)$ ב-$M_2(\\mathbb{R})$',
           },
         ],
       },
