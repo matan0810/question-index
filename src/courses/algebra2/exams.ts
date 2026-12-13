@@ -53,17 +53,20 @@ export const EXAMS: ExamEntry[] = [
           {
             id: 'א',
             type: 'proof_short',
+            topic: 'volume_function',
             summary:
               '$\\Delta(\\alpha_1,\\ldots,\\alpha_n)=t\\,\\Delta(\\varepsilon_1,\\ldots,\\varepsilon_n)$, $t$ תלוי רק ב-$a_{ij}$ ולא ב-$\\Delta$',
           },
           {
             id: 'ב',
             type: 'proof_short',
+            topic: 'volume_function',
             summary: 'פונקציית נפח המתאפסת על בסיס כלשהו היא זהותית אפס',
           },
           {
             id: 'ג',
             type: 'proof_short',
+            topic: 'volume_function',
             summary:
               '$\\Delta\\not\\equiv0$: $\\alpha_1,\\ldots,\\alpha_n$ בת"ל ⟺ $\\Delta(\\alpha_1,\\ldots,\\alpha_n)\\neq0$',
           },
@@ -388,10 +391,16 @@ export const EXAMS: ExamEntry[] = [
           {
             id: 'א',
             type: 'proof_short',
+            topic: 'self_adjoint',
             summary:
               '$V$ ממ"פ מעל $\\mathbb{C}$, $\\langle T\\alpha,\\alpha\\rangle=0$ לכל $\\alpha$ ⟹ $T=0$',
           },
-          { id: 'ב', type: 'counterexample', summary: 'האם הטענה נכונה גם מעל $\\mathbb{R}$?' },
+          {
+            id: 'ב',
+            type: 'counterexample',
+            topic: 'self_adjoint',
+            summary: 'האם הטענה נכונה גם מעל $\\mathbb{R}$?',
+          },
         ],
       },
       {
@@ -577,6 +586,7 @@ export const EXAMS: ExamEntry[] = [
         number: 9,
         type: 'compute',
         topic: 'spectral_theorem_real',
+        topics: ['unitary_operator'],
         points: 10,
         summary:
           '$A=\\begin{pmatrix}1&2&3\\\\2&3&5\\\\3&5&8\\end{pmatrix}$: (א) דומה לאלכסונית; (ב) אינה דומה לאוניטרית',
@@ -660,10 +670,16 @@ export const EXAMS: ExamEntry[] = [
           {
             id: 'א',
             type: 'compute',
+            topic: 'determinant_basics',
             summary:
               '$A\\in M_4$ עם $x$ באלכסון ו-$c$ בשאר: נוסחה מפורשת ל-$\\det A$ ופתרון $\\det A=0$',
           },
-          { id: 'ב', type: 'proof_short', summary: '$B=(i+j-1)_{i,j=1}^n$: $\\det B=0$ ⟺ $n>2$' },
+          {
+            id: 'ב',
+            type: 'proof_short',
+            topic: 'determinant_basics',
+            summary: '$B=(i+j-1)_{i,j=1}^n$: $\\det B=0$ ⟺ $n>2$',
+          },
         ],
       },
       {
@@ -917,6 +933,7 @@ export const EXAMS: ExamEntry[] = [
         number: 3,
         type: 'proof_short',
         topic: 'normal_operator',
+        topics: ['commuting_operators', 'self_adjoint', 'unitary_operator'],
         points: 20,
         summary:
           'שקילות: (א) $T$ נורמלית; (ב) $T=R+iS$ הרמיטיות מתחלפות; (ג) $T=HU=UH$, $H$ הרמיטית $U$ אוניטרית',
@@ -1069,6 +1086,7 @@ export const EXAMS: ExamEntry[] = [
         number: 6,
         type: 'counterexample',
         topic: 'nilpotent_basic',
+        topics: ['commuting_operators'],
         points: 7,
         summary: '$T,S$ נילפוטנטיות מתחלפות ⟹ $T+S$ נילפוטנטית',
       },
@@ -1111,6 +1129,7 @@ export const EXAMS: ExamEntry[] = [
         number: 11,
         type: 'proof_short',
         topic: 'self_adjoint',
+        topics: ['spectral_theorem_complex'],
         points: 17,
         summary:
           '$T$ הרמיטית: (א) קיימים ע"ע $\\lambda,\\mu$ של $T$ כך ש-$\\lambda\\leq\\frac{\\langle Tv,v\\rangle}{\\langle v,v\\rangle}\\leq\\mu$ לכל $v\\neq0$; (ב) $T,S$ הרמיטיות עם ע"ע ב-$[a,b]$ ו-$[c,d]$ ⟹ ע"ע של $T+S$ ב-$[a+c,b+d]$',
@@ -1118,12 +1137,14 @@ export const EXAMS: ExamEntry[] = [
           {
             id: 'א',
             type: 'proof_short',
+            topic: 'self_adjoint',
             summary:
               'קיימים ע"ע $\\lambda,\\mu$ של $T$ כך ש-$\\lambda\\leq\\frac{\\langle Tv,v\\rangle}{\\langle v,v\\rangle}\\leq\\mu$ לכל $v\\neq0$',
           },
           {
             id: 'ב',
             type: 'proof_short',
+            topic: 'self_adjoint',
             summary: 'ע"ע של $T,S$ ב-$[a,b]$ ו-$[c,d]$ ⟹ ע"ע של $T+S$ ב-$[a+c,b+d]$',
           },
         ],
@@ -1184,6 +1205,7 @@ export const EXAMS: ExamEntry[] = [
         number: 3,
         type: 'counterexample',
         topic: 'normal_operator',
+        topics: ['commuting_operators'],
         points: 7,
         summary: '$T,S$ נורמליות מתחלפות ⟹ $TS$ נורמלית',
       },
@@ -1261,11 +1283,13 @@ export const EXAMS: ExamEntry[] = [
           {
             id: 'א',
             type: 'proof_theorem',
+            topic: 'adjoint_operator',
             summary: '$U$ הוא $T$-אינווריאנטי ⟺ $U^\\perp$ הוא $T^*$-אינווריאנטי',
           },
           {
             id: 'ב',
             type: 'counterexample',
+            topic: 'adjoint_operator',
             summary: 'מצאו $T,U,V$ כך ש-$U$ הוא $T$-אינווריאנטי אך לא $T^*$-אינווריאנטי',
           },
         ],
@@ -1446,7 +1470,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב2',
         number: 8,
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'projection_reflection',
         points: 6,
         summary: '$P:V\\to V$ עם $P^2=P$ ⟹ $V=\\ker P\\oplus\\mathrm{Im}\\,P$',
@@ -2180,7 +2204,8 @@ export const EXAMS: ExamEntry[] = [
         id: 'ג2',
         number: 4,
         type: 'compute',
-        topic: 'spectral_theorem_real',
+        topic: 'spectral_theorem_complex',
+        topics: ['normal_operator', 'spectral_theorem_real'],
         points: 19,
         summary:
           '$A=\\begin{pmatrix}0&0&1\\\\0&0&1\\\\-1&-1&0\\end{pmatrix}$: א) $A$ נורמלית; ב) $U$ אוניטרית, $D$ אלכסונית: $U^*AU=D$; ג) $O$ אורתוגונלית, $C\\in M_3(\\mathbb{R})$ בלוקים: $O^tAO=C$',
@@ -2749,7 +2774,7 @@ export const EXAMS: ExamEntry[] = [
           {
             id: 'ב',
             type: 'compute',
-            topic: 'diagonalization',
+            topic: 'diagonalization_compute',
             summary: 'בסיס $B$ ש-$[f]_B$ אלכסונית',
           },
           {
@@ -3454,7 +3479,7 @@ export const EXAMS: ExamEntry[] = [
           },
           {
             id: 'ב',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'orthogonal_complement',
             summary: '$(U^\\perp)^\\perp=U$',
           },
@@ -3465,6 +3490,7 @@ export const EXAMS: ExamEntry[] = [
         number: 2,
         type: 'compute',
         topic: 'diagonalization_compute',
+        topics: ['projection_reflection'],
         points: 25,
         summary:
           'א) $T:\\mathbb{C}^4\\to\\mathbb{C}^4$, $T(x_1,x_2,x_3,x_4)=(x_4,x_1,x_2,x_3)$: פולינום אופייני, ע"ע, בסיס $\\mathbb{C}^4$ של ו"ע; ב) $V$ ממ"פ ממ"ס, $P:V\\to V$ עם $P^2=P$: $P$ צמוד לעצמו ⟺ $P$ הטלה אורתוגונלית',
@@ -3475,12 +3501,7 @@ export const EXAMS: ExamEntry[] = [
             topic: 'char_polynomial',
             summary: 'פולינום אופייני של $T$ (פרמוטציה ציקלית)',
           },
-          {
-            id: 'א.ii',
-            type: 'compute',
-            topic: 'diagonalization_compute',
-            summary: 'ע"ע של $T$',
-          },
+          { id: 'א.ii', type: 'compute', topic: 'diagonalization_compute', summary: 'ע"ע של $T$' },
           {
             id: 'א.iii',
             type: 'compute',
@@ -3545,15 +3566,10 @@ export const EXAMS: ExamEntry[] = [
             topic: 'gram_schmidt',
             summary: 'בסיס אורתונורמלי ביחס למ"פ הנתונה',
           },
-          {
-            id: 'א.ii',
-            type: 'compute',
-            topic: 'adjoint_operator',
-            summary: 'מטריצת $T^*$',
-          },
+          { id: 'א.ii', type: 'compute', topic: 'adjoint_operator', summary: 'מטריצת $T^*$' },
           {
             id: 'ב',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'primary_decomposition',
             summary: '$V=\\ker p_1(T)\\oplus\\ker p_2(T)$',
           },
@@ -4149,7 +4165,7 @@ export const EXAMS: ExamEntry[] = [
           {
             id: 'ב',
             type: 'compute',
-            topic: 'diagonalization_compute',
+            topic: 'diagonalization',
             summary: '$a,b,c$ עבורם $A$ לכסינה',
           },
         ],
@@ -6265,7 +6281,7 @@ export const EXAMS: ExamEntry[] = [
           {
             id: 'ב',
             type: 'compute',
-            topic: 'diagonalization_compute',
+            topic: 'diagonalization',
             summary: '$a\\in\\mathbb{C}$ עבורם המטריצה לכסינה',
           },
         ],
@@ -7313,7 +7329,7 @@ export const EXAMS: ExamEntry[] = [
         number: 5,
         type: 'proof_short',
         topic: 'diagonalization',
-        topics: ['minimal_polynomial'],
+        topics: ['minimal_polynomial', 'projection_reflection'],
         points: 25,
         summary:
           '(א) $A\\in M_n(\\mathbb{R})$, $A^2=I$; אם $1$ הוא הע"ע היחיד של $A$ ⟹ $A=I$; (ב) $V=M_2(\\mathbb{R})$, $\\langle A,B\\rangle=\\mathrm{trace}(A^tB)$, $W=\\mathrm{span}\\left\\{\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}\\right\\}$; חשבו $P_W\\left(\\begin{pmatrix}1&2\\\\0&0\\end{pmatrix}\\right)$',
@@ -7386,8 +7402,18 @@ export const EXAMS: ExamEntry[] = [
         summary:
           '$\\sigma:\\{1,\\ldots,n\\}\\to\\{1,\\ldots,n\\}$ תמורה עם $\\sigma^2=Id$, ו-$P_\\sigma=(p_{ij})\\in M_n(\\mathbb{R})$ מטריצת התמורה ($p_{ij}=1$ אם $i=\\sigma(j)$, אחרת $0$). א) הוכיחו: $P_\\sigma$ לכסינה ו-$1$ ע"ע של $P_\\sigma$; ב) הוכיחו: $\\dim(V_1)\\geq\\frac{n}{2}$, כאשר $V_1$ המרחב העצמי של $P_\\sigma$ לע"ע $1$',
         subparts: [
-          { id: 'א', topic: 'diagonalization', summary: '$P_\\sigma$ לכסינה ו-$1$ ע"ע שלה' },
-          { id: 'ב', topic: 'diagonalization', summary: '$\\dim V_1\\geq\\frac{n}{2}$' },
+          {
+            id: 'א',
+            type: 'proof_short',
+            topic: 'diagonalization',
+            summary: '$P_\\sigma$ לכסינה ו-$1$ ע"ע שלה',
+          },
+          {
+            id: 'ב',
+            type: 'proof_short',
+            topic: 'diagonalization',
+            summary: '$\\dim V_1\\geq\\frac{n}{2}$',
+          },
         ],
       },
       {
@@ -7527,10 +7553,16 @@ export const EXAMS: ExamEntry[] = [
         subparts: [
           {
             id: 'א',
+            type: 'proof_short',
             topic: 'spectral_theorem_real',
             summary: '$x^TAy$ מ"פ ⟹ $A$ סימטרית עם ע"ע חיוביים',
           },
-          { id: 'ב', topic: 'inner_product_axioms', summary: '$x^TAy$ אינה מ"פ לאף $a$' },
+          {
+            id: 'ב',
+            type: 'compute',
+            topic: 'inner_product_axioms',
+            summary: '$x^TAy$ אינה מ"פ לאף $a$',
+          },
         ],
       },
       {
@@ -7634,7 +7666,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q6',
         number: 6,
-        type: 'proof_short',
+        type: 'compute',
         topic: 'cauchy_schwarz',
         summary:
           'עבור אילו $n\\in\\{2,3,4\\}$: $f(x)=\\sqrt{\\frac{x^n-1}{x-1}}<1.5$ לכל $x>0$, $x\\neq1$',
@@ -7659,7 +7691,7 @@ export const EXAMS: ExamEntry[] = [
         number: 9,
         type: 'proof_short',
         topic: 'diagonalization',
-        topics: ['minimal_polynomial'],
+        topics: ['minimal_polynomial', 'projection_reflection'],
         summary: '$A^2=I$, הע"ע היחיד הוא $1$ ⟹ $A=I$',
       },
       {
