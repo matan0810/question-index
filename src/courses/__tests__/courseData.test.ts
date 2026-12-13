@@ -61,6 +61,13 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
     expect(new Set(codes).size).toBe(codes.length);
   });
 
+  it("names every topic's chapter, where its chapters are parts of the syllabus", () => {
+    const of = course.TOPIC_CHAPTER;
+    if (!of) return;
+    expect(Object.keys(of).sort()).toEqual([...topics].sort());
+    for (const chapter of Object.values(of)) expect(chapters.has(chapter), chapter).toBe(true);
+  });
+
   // `source` ties an exam to its file in the HUJI exam library, for the exam loader
   // (matan0810/huji_tests_loader): `<course>_<year>_<semester>_<session>_<form>`, of this course.
   it('names a library file of this course as an exam source, once', () => {

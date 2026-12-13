@@ -197,6 +197,29 @@ async function main() {
   await page.getByRole('heading', { level: 1 }).waitFor();
   step('saved data: the names of older releases move to the new ones, nothing lost');
 
+  // A renamed exam: a saved mark and a shared address that use its old code still work.
+  const beforeRename = page.url();
+  // The mark moves when the site starts; the address also when it changes in an open tab.
+  await page.evaluate(() => localStorage.setItem('pastpaper:progress_80135', '["2024_א_I__Q1"]'));
+  await page.reload();
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  await page.goto(`${url}#/course/algebra2?tab=exams&exam=${encodeURIComponent('2024_א_I')}`);
+  await page.locator('.paper-nav').waitFor();
+  assert.equal(
+    new URL(page.url()).hash.includes(encodeURIComponent('2024w_א_I')),
+    true,
+    'the old address opens the exam under its new code',
+  );
+  assert.equal(
+    await page.evaluate(() => localStorage.getItem('pastpaper:progress_80135')),
+    '["2024w_א_I__Q1"]',
+  );
+  await page.evaluate(() => localStorage.removeItem('pastpaper:progress_80135'));
+  await page.goto(beforeRename);
+  await page.reload();
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  step('renamed exams: an old address and an old saved mark move to the new code');
+
   await page.getByRole('button', { name: 'שיתוף הקורס' }).click();
   await page.getByRole('status').filter({ hasText: 'הקישור הועתק' }).waitFor();
   assert.equal(

@@ -1,7 +1,8 @@
 // The course registry. A course is three modules in its own folder (config, topics, exams);
 // `npm run scaffold:course` writes them and adds the course here at the @scaffold markers.
 
-import type { CourseData } from './types';
+import type { CourseData, ExamEntry } from './types';
+import { examsWithChapters } from '../utils/examChapters';
 
 import * as infi2Config from './infi2/config';
 import * as infi2Topics from './infi2/topics';
@@ -26,13 +27,14 @@ type Config = Pick<
   | 'TRAPS'
   | 'EXAM_FORMAT'
   | 'QUESTION_TYPES'
+  | 'RENAMED'
 >;
 
 const assemble = (
   id: string,
   config: Config,
-  topics: Pick<CourseData, 'TOPIC_HE' | 'isExcluded'>,
-  exams: Pick<CourseData, 'EXAMS'>,
+  topics: Pick<CourseData, 'TOPIC_HE' | 'isExcluded' | 'TOPIC_CHAPTER'>,
+  exams: { EXAMS: readonly ExamEntry[] },
 ): CourseData => ({
   id,
   COURSE: config.COURSE,
@@ -42,9 +44,11 @@ const assemble = (
   TRAPS: config.TRAPS,
   EXAM_FORMAT: config.EXAM_FORMAT,
   QUESTION_TYPES: config.QUESTION_TYPES,
+  ...(config.RENAMED ? { RENAMED: config.RENAMED } : {}),
   TOPIC_HE: topics.TOPIC_HE,
+  ...(topics.TOPIC_CHAPTER ? { TOPIC_CHAPTER: topics.TOPIC_CHAPTER } : {}),
   isExcluded: topics.isExcluded,
-  EXAMS: exams.EXAMS,
+  EXAMS: examsWithChapters(exams.EXAMS, topics.TOPIC_CHAPTER),
 });
 
 // Order on the home page follows the order here.

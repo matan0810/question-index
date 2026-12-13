@@ -35,7 +35,8 @@ export const questionTypes = (q: Question): string[] =>
 // topics it touches is not excluded. A question is "לא בחומר" only when every
 // topic it covers has been dropped from the course.
 /** The chapters a question belongs to: its own and any it also draws on. */
-export const questionChapters = (q: FullQuestion): string[] => [q.chapter, ...(q.chapters ?? [])];
+export const questionChapters = (q: FullQuestion): string[] =>
+  distinct([q.chapter, ...(q.chapters ?? [])]);
 
 export const questionInSyllabus = (q: Question, isExcluded: (topic: string) => boolean): boolean =>
   questionTopics(q).some((t) => !isExcluded(t));

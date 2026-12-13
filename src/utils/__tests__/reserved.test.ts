@@ -17,7 +17,7 @@ describe('reservedCodes, on the real courses', () => {
   // The newest two of each course, read off its source PDFs' dates.
   const expected: Record<string, string[]> = {
     discrete: ['2025_קיץ_ב_I', '2025_קיץ_א_I'],
-    algebra2: ['2026_ב_I', '2026_א_I'],
+    algebra2: ['2026w_ב_I', '2026w_א_I'],
     infi2: ['2026_א_I', '2023_ב_II'],
   };
   for (const [id, codes] of Object.entries(expected)) {

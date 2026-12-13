@@ -34,17 +34,30 @@ import { ThemeProvider } from './context/ThemeContext';
 import { COURSE_REGISTRY } from './courses';
 import { registerServiceWorker } from './security/scriptUrl';
 import { courseOfPagePath } from './utils/coursePage';
-import { moveLegacyKeys } from './utils/savedKeys';
+import { renameAddress, renameSaved, renamer } from './utils/renames';
+import { courseSavedKeys, moveLegacyKeys } from './utils/savedKeys';
 
-// Before anything reads them: names saved by releases up to 1.9 move to their new ones.
+// Before anything reads them: names saved by releases up to 1.9 move to their new ones, and
+// renamed exams, topics and types are renamed in what was saved and in the address.
 try {
   moveLegacyKeys(
     localStorage,
     Object.values(COURSE_REGISTRY).map((c) => c.COURSE.number),
   );
+  for (const course of Object.values(COURSE_REGISTRY))
+    if (course.RENAMED)
+      renameSaved(localStorage, courseSavedKeys(course.COURSE.number), renamer(course.RENAMED));
 } catch {
   // Storage blocked: nothing saved to move.
 }
+const renameThisAddress = () => {
+  const renamed = renameAddress(location.hash, (id) => COURSE_REGISTRY[id]?.RENAMED);
+  if (renamed) history.replaceState(history.state, '', renamed);
+};
+renameThisAddress();
+// An old address pasted into an open tab: added before the router's own listener, so the
+// router reads the renamed address.
+addEventListener('popstate', renameThisAddress);
 
 // A course's shared page, answered by the service worker with the site itself: open the course.
 const shared = courseOfPagePath(location.pathname, import.meta.env.BASE_URL);

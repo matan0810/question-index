@@ -13,8 +13,8 @@ them is made here first (CLAUDE.md, section 4).
 | Several courses, each in its own folder                   | Courses without verified source exams                    |
 
 The data is classified by hand from the exam PDFs ("סיווג ידני" in the footer): every question
-has a primary topic, optional secondary topics, a chapter, a type and a one-line summary with
-formulas in LaTeX.
+has a primary topic, optional secondary topics, a chapter (given, or from its topics: section 6),
+a type and a one-line summary with formulas in LaTeX.
 
 ## 2. Look
 
@@ -735,7 +735,7 @@ The shape is `Exam` in `src/courses/types.ts`; a new course starts with
 | Topics           | In syllabus order; those that left the syllabus marked excluded              |
 | Question types   | Each with a label and a kind                                                 |
 | Exam             | A unique code, a year from 1990 to this year, a session, at least a question |
-| Question         | An id unique in its exam; a declared chapter, type and topic; its text       |
+| Question         | An id unique in its exam; a chapter (see below), type and topic; its text    |
 | Secondary topics | Declared topics only, on the question or its subparts                        |
 | Subpart points   | Together no more than the question's points                                  |
 | Parts            | Point only at questions of their exam                                        |
@@ -760,3 +760,40 @@ The shape is `Exam` in `src/courses/types.ts`; a new course starts with
 | No question left to check (`check`)        | Trust in those questions; `check` says what to look at           |
 | Families of recurring questions            | Recurring questions in Insights and on each question             |
 | 4 exams or more in recent years and before | What rose and fell; how questions are asked now                  |
+
+### Chapters from topics
+
+A course whose chapters are parts of its syllabus names each topic's chapter once, by listing
+its topics under their chapters (`TOPIC_CHAPTER` in its `topics.ts`), and its exams name no
+chapters: a question belongs to its main topic's chapter, and to those of its subparts'
+topics as well (`examsWithChapters` in `src/utils/examChapters.ts`). Its secondary topics are
+tools it uses and add no chapter. So a topic and a chapter can never disagree. A course whose
+chapters are the parts of its exam paper (Calculus 2's "פרק א: הוכחות" and so on) names each
+question's chapter in its exams. Linear Algebra 2 is the first course of the first kind.
+
+### Exam codes and renaming
+
+An exam's code is `<year><w|s>_<moed>_<form>`: the year, the semester (winter or spring), the
+moed (א, ב, ג) and the paper's form (I, II). A code is part of every question's key, which is
+saved on the device and sent with a report, so it is never reused. A course that renames an
+exam, a topic or a question type lists the old name and the new one (`RENAMED` in its
+`config.ts`). On every start, before anything reads them, the site rewrites the old names in
+what it saved and in the address it opened with, or that is opened in a tab already open
+(`src/utils/renames.ts`); the Worker still accepts a report that names an old key. A new name
+never equals an old one, so this can run any number of times (a test checks both). Linear
+Algebra 2 follows the scheme (`examCodes.test.ts`); the other courses do not yet (issue #19).
+
+### Linear Algebra 2: what a question's tags mean
+
+- **Type.** "הוכחה מהקורס": a theorem or lemma proved in the course, by its content, whatever
+  the paper calls it. "הוכחה": any other proof. "חישוב": a question about a concrete, given
+  object, solved by computing, even when it asks "האם" or "הוכיחו". "הוכח או הפרך": a general
+  claim to prove or refute.
+- **Main topic** is what the grader checks; **secondary topics** are the tools the solution
+  needs. A similarity question takes the method as its main topic (Jordan form,
+  diagonalization, the characteristic polynomial) and similarity as secondary; an orthogonal or
+  unitary diagonalization is not also tagged diagonalization.
+- **Diagonalization** ("לכסינות") is whether and when: the conditions, multiplicities, the
+  minimal-polynomial test; "לכסון: חישוב P, D" is finding the matrices.
+- **Projection and reflection** ($f^2=f$, $f^2=I$, without an inner product) belong to chapter
+  א; the orthogonal projection to chapter ג.

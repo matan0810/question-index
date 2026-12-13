@@ -22,6 +22,10 @@ export const SAVED = {
 
 const PER_COURSE = ['progress', 'labels', 'plan', 'sim', 'reserved', 'yearFrom', 'yearTo'] as const;
 
+/** The names a course saves under, by its number. */
+export const courseSavedKeys = (course: string): string[] =>
+  PER_COURSE.map((kind) => SAVED[kind](course));
+
 /**
  * Each name releases up to 1.9 saved under (the bare name), with the name it has now. Saved
  * per course under the course's number (`COURSE.number`), as the hooks do.
@@ -29,7 +33,7 @@ const PER_COURSE = ['progress', 'labels', 'plan', 'sim', 'reserved', 'yearFrom',
 export function legacyKeys(courses: readonly string[]): [old: string, now: string][] {
   const bare = (now: string) => now.slice(SAVED_PREFIX.length);
   const fixed = [SAVED.theme, SAVED.lastCourse, SAVED.guideSeen];
-  const perCourse = courses.flatMap((course) => PER_COURSE.map((kind) => SAVED[kind](course)));
+  const perCourse = courses.flatMap(courseSavedKeys);
   return [...fixed, ...perCourse].map((now) => [bare(now), now]);
 }
 

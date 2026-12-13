@@ -1,13 +1,13 @@
-import type { Exam } from '../types';
+import type { ExamEntry } from '../types';
 
 // The exams, oldest first; the shape is Exam in ../types.ts.
 
-export const EXAMS: Exam[] = [
+export const EXAMS: ExamEntry[] = [
   // ════════════════════════════════════════════════════════════════
   //  2006 (תשס"ו) — Moed A.  Source: full PDF pp. 1–3.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2006_א_I',
+    code: '2006s_א_I',
     source: '80135_2006_2_1_1',
     year: 2006,
     moed: 'א',
@@ -44,7 +44,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'volume_function',
         points: 25,
@@ -73,7 +72,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'spectral_theorem_complex',
         points: 25,
@@ -82,10 +80,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
         type: 'proof_theorem',
         topic: 'diagonalization',
-        topics: ['alg_geo_multiplicity'],
         points: 25,
         summary:
           '$T$ לכסינה ⟺ הפולינום האופייני מתפרק לגורמים ליניאריים והריבוי הגאומטרי = האלגברי לכל ע"ע',
@@ -93,7 +89,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ג',
         type: 'compute',
         topic: 'spectral_theorem_real',
         points: 10,
@@ -103,7 +98,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
         type: 'compute',
         topic: 'orthogonal_projection',
         points: 10,
@@ -112,8 +106,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'compute',
         topic: 'diagonalization',
         points: 5,
         summary: '$B=\\begin{pmatrix}1&5&7\\\\0&2&6\\\\0&0&3\\end{pmatrix}$ — האם לכסינה?',
@@ -121,7 +114,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q7',
         number: 7,
-        chapter: 'א',
         type: 'compute',
         topic: 'minimal_polynomial',
         points: 5,
@@ -130,7 +122,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q8',
         number: 8,
-        chapter: 'א',
         type: 'compute',
         topic: 'char_polynomial',
         topics: ['trace_basics', 'determinant_basics'],
@@ -141,8 +132,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q9',
         number: 9,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'compute',
         topic: 'spectral_theorem_real',
         points: 5,
         summary:
@@ -151,7 +141,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q10',
         number: 10,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'bilinear_form',
         points: 5,
@@ -161,8 +150,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q11',
         number: 11,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'self_adjoint',
         points: 5,
         summary: '$T$ צמוד לעצמו, $\\langle Tv,v\\rangle=0\\,\\forall v$ ⟹ $T=0$?',
@@ -170,8 +158,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q12',
         number: 12,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'compute',
         topic: 'orthogonal_operator',
         points: 5,
         summary:
@@ -184,7 +171,7 @@ export const EXAMS: Exam[] = [
   //  2006 (תשס"ו) — Moed B.  Source: full PDF pp. 4–5.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2006_ב_I',
+    code: '2006s_ב_I',
     source: '80135_2006_2_2_1',
     year: 2006,
     moed: 'ב',
@@ -221,7 +208,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'volume_function',
         points: 25,
@@ -231,7 +217,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'spectral_theorem_complex',
         points: 25,
@@ -240,7 +225,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'sylvester_inertia',
         points: 25,
@@ -249,7 +233,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ג',
         type: 'compute',
         topic: 'orthogonal_complement',
         topics: ['orthogonal_projection'],
@@ -274,7 +257,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'א',
         type: 'compute',
         topic: 'minimal_polynomial',
         topics: ['char_polynomial', 'diagonalization'],
@@ -285,9 +267,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'א',
         type: 'compute',
-        topic: 'char_polynomial',
+        topic: 'eigenvalue_definition',
+        topics: ['char_polynomial'],
         points: 5,
         summary:
           '$A=\\begin{pmatrix}1&4&17\\\\0&2&15\\\\0&0&3\\end{pmatrix}$, $B=A^{100}+A^{80}$; ע"ע של $B$',
@@ -295,8 +277,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q7',
         number: 7,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'compute',
         topic: 'diagonalization',
         points: 5,
         summary: '$A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ — האם לכסינה?',
@@ -304,8 +285,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q8',
         number: 8,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'compute',
         topic: 'diagonalization',
         points: 5,
         summary:
@@ -314,8 +294,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q9',
         number: 9,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'compute',
         topic: 'bilinear_form',
         points: 5,
         summary:
@@ -324,8 +303,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q10',
         number: 10,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'normal_operator',
         points: 5,
         summary:
@@ -334,7 +312,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q11',
         number: 11,
-        chapter: 'ג',
         type: 'compute',
         topic: 'bilinear_form',
         points: 5,
@@ -344,8 +321,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q12',
         number: 12,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'dual_space',
         points: 5,
         summary:
@@ -358,7 +334,7 @@ export const EXAMS: Exam[] = [
   //  2007 (תשס"ז) — Moed A.  Source: full PDF pp. 6–7.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2007_א_I',
+    code: '2007s_א_I',
     source: '80135_2007_2_1_1',
     year: 2007,
     moed: 'א',
@@ -395,7 +371,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
         type: 'proof_theorem',
         topic: 'determinant_basics',
         points: 20,
@@ -404,7 +379,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'self_adjoint',
         points: 20,
@@ -417,23 +391,20 @@ export const EXAMS: Exam[] = [
             summary:
               '$V$ ממ"פ מעל $\\mathbb{C}$, $\\langle T\\alpha,\\alpha\\rangle=0$ לכל $\\alpha$ ⟹ $T=0$',
           },
-          { id: 'ב', type: 'true_false', summary: 'האם הטענה נכונה גם מעל $\\mathbb{R}$?' },
+          { id: 'ב', type: 'counterexample', summary: 'האם הטענה נכונה גם מעל $\\mathbb{R}$?' },
         ],
       },
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
         type: 'proof_theorem',
         topic: 'diagonalization',
-        topics: ['alg_geo_multiplicity'],
         points: 20,
         summary: 'פולינום אופייני מתפרק לינארית + ריבוי אלגברי=גאומטרי לכל ע"ע ⟹ $A$ לכסינה',
       },
       {
         id: 'Q4',
         number: 4,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'dual_space',
         points: 15,
@@ -443,8 +414,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'compute',
         topic: 'diagonalization',
         points: 15,
         summary: '$V=\\mathbb{R}_{\\leq2}[x]$, $(Tp)(x)=p(x+1)$ ⟹ $T$ אינה לכסינה',
@@ -452,7 +422,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_operator',
         points: 15,
@@ -461,16 +430,15 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q7',
         number: 7,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'char_polynomial',
+        topics: ['matrix_similarity'],
         points: 10,
         summary: '$A,B\\in M_n(\\mathbb{C})$ רגולריות ⟹ ל-$AB$ ו-$BA$ אותם ע"ע',
       },
       {
         id: 'Q8',
         number: 8,
-        chapter: 'א',
         type: 'compute',
         topic: 'determinant_basics',
         points: 10,
@@ -479,7 +447,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q9',
         number: 9,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_complement',
         points: 10,
@@ -488,7 +455,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q10',
         number: 10,
-        chapter: 'א',
         type: 'compute',
         topic: 'dual_space',
         points: 10,
@@ -502,7 +468,7 @@ export const EXAMS: Exam[] = [
   //  2007 (תשס"ז) — Moed B.  Source: full PDF pp. 8–9.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2007_ב_I',
+    code: '2007s_ב_I',
     source: '80135_2007_2_2_1',
     year: 2007,
     moed: 'ב',
@@ -539,8 +505,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'eigenvectors_independent',
         topics: ['diagonalization'],
         points: 20,
@@ -549,7 +514,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'unitary_operator',
         points: 20,
@@ -559,8 +523,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'dual_space',
         points: 20,
         summary: '$U\\leq V$, $U^0=\\{\\ell\\in V^*:\\ell|_U=0\\}$ ⟹ $\\dim U+\\dim U^0=n$',
@@ -568,7 +531,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'א',
         type: 'compute',
         topic: 'determinant_basics',
         points: 15,
@@ -578,7 +540,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'minimal_polynomial',
         points: 15,
@@ -587,16 +548,15 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'א',
         type: 'proof_short',
-        topic: 'invariant_subspace',
+        topic: 'commuting_operators',
+        topics: ['invariant_subspace'],
         points: 15,
         summary: '$A,B\\in M_n(\\mathbb{C})$ מתחלפות ($AB=BA$) ⟹ יש ו"ע משותף',
       },
       {
         id: 'Q7',
         number: 7,
-        chapter: 'א',
         type: 'compute',
         topic: 'determinant_basics',
         points: 10,
@@ -606,39 +566,41 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q8',
         number: 8,
-        chapter: 'א',
         type: 'compute',
         topic: 'minimal_polynomial',
+        topics: ['unitary_operator'],
         points: 10,
         summary: '$A$ אוניטרית לא סקלרית, $A^5(A^4-I)=0$, $\\pm1$ אינם ע"ע; הפולינום המינימלי',
       },
       {
         id: 'Q9',
         number: 9,
-        chapter: 'ג',
-        type: 'proof_short',
-        topic: 'unitary_diagonalization',
-        topics: ['spectral_theorem_real'],
+        type: 'compute',
+        topic: 'spectral_theorem_real',
         points: 10,
         summary:
           '$A=\\begin{pmatrix}1&2&3\\\\2&3&5\\\\3&5&8\\end{pmatrix}$: (א) דומה לאלכסונית; (ב) אינה דומה לאוניטרית',
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'compute',
             topic: 'spectral_theorem_real',
             summary: '$A$ דומה למטריצה אלכסונית',
           },
-          { id: 'ב', type: 'proof_short', summary: '$A$ אינה דומה למטריצה אוניטרית' },
+          {
+            id: 'ב',
+            type: 'compute',
+            topic: 'unitary_operator',
+            summary: '$A$ אינה דומה למטריצה אוניטרית',
+          },
         ],
       },
       {
         id: 'Q10',
         number: 10,
-        chapter: 'א',
-        type: 'true_false',
-        topic: 'matrix_similarity',
-        topics: ['diagonalization'],
+        type: 'compute',
+        topic: 'diagonalization',
+        topics: ['matrix_similarity'],
         points: 10,
         summary:
           'האם $\\begin{pmatrix}1&2&3\\\\0&4&5\\\\0&0&6\\end{pmatrix}$ ו-$\\begin{pmatrix}6&5&3\\\\0&4&2\\\\0&0&1\\end{pmatrix}$ דומות מעל $\\mathbb{Z}_{11}$?',
@@ -650,7 +612,7 @@ export const EXAMS: Exam[] = [
   //  2008 (תשס"ח) — Moed B.  Source: full PDF p. 10.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2008_ב_I',
+    code: '2008s_ב_I',
     source: '80135_2008_2_2_1',
     year: 2008,
     moed: 'ב',
@@ -673,8 +635,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'determinant_basics',
         points: 25,
         summary: '$\\det A\\neq0$ ⟺ שורות $A$ בת"ל',
@@ -682,7 +643,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'spectral_theorem_complex',
         points: 25,
@@ -691,7 +651,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
         type: 'compute',
         topic: 'determinant_basics',
         points: 25,
@@ -710,7 +669,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'determinant_basics',
         points: 25,
@@ -720,9 +678,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'א',
-        type: 'true_false',
-        topic: 'matrix_similarity',
+        type: 'compute',
+        topic: 'diagonalization',
+        topics: ['matrix_similarity'],
         points: 25,
         summary:
           'אילו מבין $\\begin{pmatrix}2&8\\\\2&2\\end{pmatrix},\\begin{pmatrix}2&0\\\\2&2\\end{pmatrix},\\begin{pmatrix}2&4\\\\4&2\\end{pmatrix},\\begin{pmatrix}6&0\\\\0&-2\\end{pmatrix}$ דומות?',
@@ -734,7 +692,7 @@ export const EXAMS: Exam[] = [
   //  2009 (תשס"ט) — Moed A.  Source: full PDF pp. 11–14.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2009_א_I',
+    code: '2009s_א_I',
     source: '80135_2009_2_1_1',
     year: 2009,
     moed: 'א',
@@ -771,8 +729,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'orthogonal_complement',
         points: 20,
         summary:
@@ -781,7 +738,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'unitary_operator',
         points: 20,
@@ -791,7 +747,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
         type: 'proof_theorem',
         topic: 'cayley_hamilton',
         topics: ['minimal_polynomial'],
@@ -807,7 +762,7 @@ export const EXAMS: Exam[] = [
           },
           {
             id: 'ב',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'minimal_polynomial',
             summary: 'הגדירו פולינום מינימלי והוכיחו שהוא מחלק את הפולינום האופייני',
           },
@@ -816,7 +771,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'jordan_form',
         points: 15,
@@ -826,7 +780,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
         type: 'compute',
         topic: 'gram_schmidt',
         points: 15,
@@ -836,7 +789,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'ג',
         type: 'compute',
         topic: 'spectral_theorem_real',
         points: 15,
@@ -846,8 +798,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q7',
         number: 7,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'normal_operator',
         points: 6,
         summary: '$A$ נורמלית, $p\\in\\mathbb{C}[t]$ ⟹ $p(A)$ נורמלית?',
@@ -855,17 +806,16 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q8',
         number: 8,
-        chapter: 'א',
-        type: 'true_false',
-        topic: 'matrix_similarity',
+        type: 'counterexample',
+        topic: 'diagonalization',
+        topics: ['matrix_similarity'],
         points: 6,
         summary: 'ל-$A$ יש $n$ ע"ע שונים, $A,B$ אותו פולינום אופייני ⟹ דומות?',
       },
       {
         id: 'Q9',
         number: 9,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'nilpotent_basic',
         points: 6,
         summary: 'לכל $v$ קיים $k$: $T^kv=0$ ⟹ $T$ נילפוטנטי?',
@@ -873,9 +823,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q10',
         number: 10,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'jordan_form',
+        topics: ['matrix_similarity'],
         points: 6,
         summary:
           '$A,B\\in M_n(\\mathbb{C})$ עם $f_A=f_B=(t-1)^3(t-2)^2(t-3)$ ו-$m_A=m_B=(t-1)^2(t-2)(t-3)$ ⟹ דומות?',
@@ -883,8 +833,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q11',
         number: 11,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'diagonalization',
         points: 6,
         summary: '(א) $T$ לכסינה ⟹ $T^2$ לכסינה? (ב) $T^2$ לכסינה ⟹ $T$ לכסינה?',
@@ -896,7 +845,7 @@ export const EXAMS: Exam[] = [
   //  2009 (תשס"ט) — Moed B.  Source: full PDF pp. 15–18.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2009_ב_I',
+    code: '2009s_ב_I',
     source: '80135_2009_2_2_1',
     year: 2009,
     moed: 'ב',
@@ -933,8 +882,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'cauchy_schwarz',
         topics: ['orthonormal_basis'],
         points: 20,
@@ -949,7 +897,7 @@ export const EXAMS: Exam[] = [
           },
           {
             id: 'ב',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'orthonormal_basis',
             summary: 'קבוצה אורתונורמלית היא בלתי תלויה לינארית',
           },
@@ -958,8 +906,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'bilinear_form',
         points: 20,
         summary:
@@ -968,7 +915,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'normal_operator',
         points: 20,
@@ -978,9 +924,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'compute',
         topic: 'jordan_form',
+        topics: ['matrix_similarity'],
         points: 15,
         summary:
           "האם $A=\\begin{pmatrix}1&1&0&0\\\\0&-1&1&0\\\\0&0&1&1\\\\0&0&0&-1\\end{pmatrix}$ ו-$B=\\begin{pmatrix}0&1&0&1\\\\1&0&0&0\\\\0&0&0&1\\\\0&0&1&0\\end{pmatrix}$ דומות? (רמז: צורות ז'ורדן)",
@@ -988,7 +934,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
         type: 'compute',
         topic: 'adjoint_operator',
         points: 15,
@@ -998,9 +943,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'ג',
         type: 'compute',
-        topic: 'unitary_diagonalization',
+        topic: 'spectral_theorem_complex',
         points: 15,
         summary:
           '$A=\\begin{pmatrix}1&0&i\\\\0&1&0\\\\-i&0&1\\end{pmatrix}$; מצאו $U$ אוניטרית ו-$D$ אלכסונית: $A=UDU^{-1}$',
@@ -1008,7 +952,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q7',
         number: 7,
-        chapter: 'א',
         type: 'compute',
         topic: 'char_polynomial',
         topics: ['trace_basics', 'determinant_basics'],
@@ -1019,17 +962,16 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q8',
         number: 8,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'jordan_form',
+        topics: ['matrix_similarity'],
         points: 6,
         summary: '$A,B\\in M_4(\\mathbb{C})$ אותו פולינום אופייני ומינימלי ⟹ דומות?',
       },
       {
         id: 'Q9',
         number: 9,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'unitary_operator',
         points: 6,
         summary: '$A$ אוניטרית וצמודה לעצמה ⟹ $A^2=I$?',
@@ -1037,8 +979,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q10',
         number: 10,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'nilpotent_basic',
         points: 6,
         summary: '(א) מכפלת נילפוטנטיות נילפוטנטית? (ב) סכום נילפוטנטיות נילפוטנטי?',
@@ -1046,8 +987,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q11',
         number: 11,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'unitary_operator',
         points: 6,
         summary:
@@ -1060,7 +1000,7 @@ export const EXAMS: Exam[] = [
   //  2010 (תש"ע)
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2010_א_I',
+    code: '2010s_א_I',
     source: '80135_2010_2_1_1',
     year: 2010,
     moed: 'א',
@@ -1085,7 +1025,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'א1',
         number: 1,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'cayley_hamilton',
         points: 7,
@@ -1094,7 +1033,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'א2',
         number: 2,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'primary_decomposition',
         points: 7,
@@ -1104,7 +1042,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'א3',
         number: 3,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'trace_basics',
         points: 7,
@@ -1113,7 +1050,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג1',
         number: 4,
-        chapter: 'ב',
         type: 'counterexample',
         topic: 'nilpotent_classify',
         points: 7,
@@ -1123,7 +1059,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב1',
         number: 5,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'unitary_operator',
         points: 7,
@@ -1132,7 +1067,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג2',
         number: 6,
-        chapter: 'ב',
         type: 'counterexample',
         topic: 'nilpotent_basic',
         points: 7,
@@ -1141,7 +1075,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג3',
         number: 7,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'cauchy_schwarz',
         points: 16,
@@ -1150,7 +1083,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג4',
         number: 8,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'sylvester_inertia',
         points: 16,
@@ -1159,7 +1091,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג5',
         number: 9,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'spectral_theorem_complex',
         points: 16,
@@ -1169,8 +1100,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'א4',
         number: 10,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'triangulation',
         points: 17,
         summary:
@@ -1179,7 +1109,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג6',
         number: 11,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'self_adjoint',
         points: 17,
@@ -1202,7 +1131,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב2',
         number: 12,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'inner_product_axioms',
         topics: ['bilinear_form'],
@@ -1213,7 +1141,7 @@ export const EXAMS: Exam[] = [
     ],
   },
   {
-    code: '2010_ב_I',
+    code: '2010s_ב_I',
     source: '80135_2010_2_2_1',
     year: 2010,
     moed: 'ב',
@@ -1238,16 +1166,14 @@ export const EXAMS: Exam[] = [
       {
         id: 'א1',
         number: 1,
-        chapter: 'א',
         type: 'counterexample',
-        topic: 'primary_decomposition',
+        topic: 'projection_reflection',
         points: 7,
         summary: '$P:V\\to V$ ל"ל המקיים $P^2=P$ ⟹ $V=\\ker P\\oplus \\mathrm{Im}\\, P$',
       },
       {
         id: 'ג1',
         number: 2,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'self_adjoint',
         points: 7,
@@ -1256,7 +1182,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג2',
         number: 3,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'normal_operator',
         points: 7,
@@ -1265,7 +1190,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב1',
         number: 4,
-        chapter: 'ב',
         type: 'counterexample',
         topic: 'nilpotent_classify',
         points: 7,
@@ -1275,7 +1199,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג3',
         number: 5,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'adjoint_operator',
         points: 7,
@@ -1284,18 +1207,17 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב2',
         number: 6,
-        chapter: 'ב',
         type: 'counterexample',
-        topic: 'nilpotent_basic',
+        topic: 'nilpotent_classify',
+        topics: ['matrix_similarity'],
         points: 7,
         summary: '$A$ נילפוטנטית ⟹ $A$ דומה ל-$A^t$',
       },
       {
         id: 'ג4',
         number: 7,
-        chapter: 'ג',
         type: 'proof_theorem',
-        topic: 'riesz_representation',
+        topic: 'adjoint_operator',
         points: 16,
         summary:
           '$\\varphi\\in V^*$ פונקציונל לינארי על מ"מ פנימית ממ"ס ⟹ קיים $u\\in V$ יחיד עם $\\varphi(v)=\\langle u,v\\rangle$',
@@ -1303,7 +1225,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב3',
         number: 8,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'bilinear_form',
         points: 16,
@@ -1313,10 +1234,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'א2',
         number: 9,
-        chapter: 'ב',
-        type: 'proof_short',
-        topic: 'generalized_eigenspace',
-        topics: ['primary_decomposition'],
+        type: 'proof_theorem',
+        topic: 'primary_decomposition',
         points: 16,
         summary:
           '$\\lambda_1\\neq\\lambda_2$ ע"ע שונים של $T$ ⟹ $V_{\\lambda_1}+V_{\\lambda_2}=V_{\\lambda_1}\\oplus V_{\\lambda_2}$ (מרחבים מוכללים)',
@@ -1324,7 +1243,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג5',
         number: 10,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_operator',
         points: 17,
@@ -1333,17 +1251,16 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג6',
         number: 11,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'adjoint_operator',
-        topics: ['invariant_subspace', 'self_adjoint_invariant'],
+        topics: ['invariant_subspace'],
         points: 17,
         summary:
           '$V$ אוניטרי, $U\\leq V$: (א) $U$ הוא $T$-אינווריאנטי ⟺ $U^\\perp$ הוא $T^*$-אינווריאנטי; (ב) דוגמה ל-$U$ שהוא $T$-אינווריאנטי ולא $T^*$-אינווריאנטי',
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             summary: '$U$ הוא $T$-אינווריאנטי ⟺ $U^\\perp$ הוא $T^*$-אינווריאנטי',
           },
           {
@@ -1356,7 +1273,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'א3',
         number: 12,
-        chapter: 'א',
         type: 'compute',
         topic: 'cyclic_subspace',
         points: 17,
@@ -1370,7 +1286,7 @@ export const EXAMS: Exam[] = [
   //  2011 (תשע"א)
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2011_א_I',
+    code: '2011s_א_I',
     source: '80135_2011_2_1_1',
     year: 2011,
     moed: 'א',
@@ -1394,7 +1310,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'א1',
         number: 1,
-        chapter: 'א',
         type: 'proof_theorem',
         topic: 'cayley_hamilton',
         points: 20,
@@ -1403,7 +1318,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג1',
         number: 2,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'gram_schmidt',
         points: 20,
@@ -1419,7 +1333,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'ב',
             points: 5,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'orthonormal_basis',
             summary: 'כל מ"מ פנימית ממ"ס יש לה בסיס אורתונורמלי',
           },
@@ -1428,7 +1342,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג2',
         number: 3,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'spectral_theorem_complex',
         points: 20,
@@ -1437,8 +1350,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג3',
         number: 4,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'compute',
         topic: 'spectral_theorem_real',
         points: 15,
@@ -1464,8 +1375,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב1',
         number: 5,
-        chapter: 'ב',
-        chapters: ['ב', 'א'],
         type: 'compute',
         topic: 'jordan_form',
         points: 15,
@@ -1497,8 +1406,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג4',
         number: 6,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'compute',
         topic: 'orthogonal_projection',
         points: 15,
@@ -1516,7 +1423,7 @@ export const EXAMS: Exam[] = [
             id: 'ב',
             points: 4,
             type: 'compute',
-            topic: 'diagonalization',
+            topic: 'orthogonal_projection',
             summary: 'ע"ע, בסיס למרחבים העצמיים, האם $P_U$ לכסינה?',
           },
           {
@@ -1531,7 +1438,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג5',
         number: 7,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'spectral_theorem_real',
         points: 6,
@@ -1540,16 +1446,14 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב2',
         number: 8,
-        chapter: 'א',
         type: 'proof_short',
-        topic: 'primary_decomposition',
+        topic: 'projection_reflection',
         points: 6,
         summary: '$P:V\\to V$ עם $P^2=P$ ⟹ $V=\\ker P\\oplus\\mathrm{Im}\\,P$',
       },
       {
         id: 'ב3',
         number: 9,
-        chapter: 'ב',
         type: 'compute',
         topic: 'nilpotent_classify',
         points: 6,
@@ -1559,16 +1463,15 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג6',
         number: 10,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'unitary_operator',
+        topics: ['cauchy_schwarz'],
         points: 6,
         summary: '$T:V\\to V$ אוניטרי ⟹ $|\\langle Tv,v\\rangle|\\leq\\|v\\|^2$',
       },
       {
         id: 'א2',
         number: 11,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'invariant_subspace',
         points: 6,
@@ -1577,7 +1480,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'א3',
         number: 12,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'self_adjoint',
         points: 6,
@@ -1586,7 +1488,7 @@ export const EXAMS: Exam[] = [
     ],
   },
   {
-    code: '2011_ב_I',
+    code: '2011s_ב_I',
     source: '80135_2011_2_2_1',
     year: 2011,
     moed: 'ב',
@@ -1610,8 +1512,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'א1',
         number: 1,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'eigenvectors_independent',
         points: 20,
         summary:
@@ -1620,14 +1521,14 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             points: 15,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'eigenvectors_independent',
             summary: 'ו"ע השייכים לע"ע שונים בת"ל',
           },
           {
             id: 'ב',
             points: 5,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'diagonalization',
             summary: '$\\dim V$ ע"ע שונים ⟹ $T$ לכסין',
           },
@@ -1636,9 +1537,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג1',
         number: 2,
-        chapter: 'ג',
         type: 'proof_theorem',
-        topic: 'riesz_representation',
+        topic: 'adjoint_operator',
         points: 20,
         summary:
           'א) משפט רייס: $\\varphi(u)=\\langle u, v\\rangle$ עם $v$ יחיד; ב) $(T^*)^*=T$ ו-$(TS)^* = S^*T^*$',
@@ -1647,14 +1547,14 @@ export const EXAMS: Exam[] = [
             id: 'א',
             points: 12,
             type: 'proof_theorem',
-            topic: 'riesz_representation',
+            topic: 'adjoint_operator',
             summary:
               '$\\varphi\\in V^*$ ⟹ קיים $v\\in V$ יחיד עם $\\varphi(u)=\\langle u,v\\rangle$',
           },
           {
             id: 'ב',
             points: 8,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'adjoint_operator',
             summary: 'הוכיחו $(T^*)^*=T$ ו-$(TS)^*=S^*T^*$',
           },
@@ -1663,8 +1563,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב1',
         number: 3,
-        chapter: 'ב',
-        chapters: ['ב', 'א'],
         type: 'proof_short',
         topic: 'nilpotent_basic',
         points: 20,
@@ -1690,8 +1588,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג2',
         number: 4,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'compute',
         topic: 'spectral_theorem_real',
         points: 15,
@@ -1717,7 +1613,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב2',
         number: 5,
-        chapter: 'א',
         type: 'compute',
         topic: 'diagonalization',
         topics: ['char_polynomial'],
@@ -1743,7 +1638,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב3',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
         topic: 'jordan_form',
         points: 15,
@@ -1753,7 +1647,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג3',
         number: 7,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'normal_operator',
         points: 6,
@@ -1762,8 +1655,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג4',
         number: 8,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'adjoint_operator',
         points: 6,
         summary: 'הוכיחו $(\\mathrm{Im}\\,T)^\\perp=\\ker(T^*)$',
@@ -1771,7 +1663,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב4',
         number: 9,
-        chapter: 'א',
         type: 'compute',
         topic: 'char_polynomial',
         topics: ['trace_basics', 'determinant_basics'],
@@ -1782,8 +1673,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג5',
         number: 10,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'self_adjoint',
         points: 6,
         summary:
@@ -1792,19 +1682,18 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג6',
         number: 11,
-        chapter: 'א',
         type: 'proof_short',
-        topic: 'invariant_subspace',
+        topic: 'commuting_operators',
+        topics: ['invariant_subspace'],
         points: 6,
         summary: '$S,T$ מתחלפות ⟹ $\\ker S$ הוא $T$-אינווריאנטי',
       },
       {
         id: 'ב5',
         number: 12,
-        chapter: 'ב',
-        type: 'true_false',
-        topic: 'matrix_similarity',
-        topics: ['jordan_form'],
+        type: 'compute',
+        topic: 'nilpotent_classify',
+        topics: ['matrix_similarity'],
         points: 6,
         summary:
           'האם $A=\\begin{pmatrix}0&1&0&0\\\\0&0&0&0\\\\0&0&0&1\\\\0&0&0&0\\end{pmatrix}$ ו-$B=\\begin{pmatrix}0&1&0&0\\\\0&0&1&0\\\\0&0&0&0\\\\0&0&0&0\\end{pmatrix}$ דומות?',
@@ -1812,7 +1701,7 @@ export const EXAMS: Exam[] = [
     ],
   },
   {
-    code: '2011_ג_I',
+    code: '2011s_ג_I',
     source: '80135_2011_2_3_1',
     year: 2011,
     moed: 'ג',
@@ -1836,8 +1725,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג1',
         number: 1,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'cauchy_schwarz',
         points: 20,
         summary:
@@ -1846,14 +1734,14 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             points: 12,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'cauchy_schwarz',
             summary: 'אי-שוויון קושי-שוורץ',
           },
           {
             id: 'ב',
             points: 8,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'triangle_inequality',
             summary: 'אי-שוויון המשולש',
           },
@@ -1862,8 +1750,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג2',
         number: 2,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'self_adjoint',
         points: 20,
         summary:
@@ -1872,21 +1759,21 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             points: 6,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'self_adjoint',
             summary: '$T$ צמוד לעצמו ⟹ ע"ע ממשי',
           },
           {
             id: 'ב',
             points: 8,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'normal_operator',
             summary: '$T$ נורמלי, $Tv=\\lambda v$ ⟹ $T^*v=\\bar\\lambda v$',
           },
           {
             id: 'ג',
             points: 6,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'normal_operator',
             summary: '$T$ נורמלי ⟹ ו"ע לע"ע שונים אורתוגונליים',
           },
@@ -1895,7 +1782,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'א1',
         number: 3,
-        chapter: 'א',
         type: 'proof_theorem',
         topic: 'triangulation',
         points: 20,
@@ -1905,10 +1791,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג3',
         number: 4,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'compute',
-        topic: 'unitary_diagonalization',
+        topic: 'spectral_theorem_complex',
         points: 15,
         summary:
           '$A=\\begin{pmatrix}-1&2&0&0&0\\\\2&2&0&0&0\\\\0&0&0&0&0\\\\0&0&0&3&-i\\\\0&0&0&i&3\\end{pmatrix}$: לכסון אוניטרי + חישוב $\\mathrm{tr}(A^{32})$',
@@ -1917,7 +1801,7 @@ export const EXAMS: Exam[] = [
             id: 'א',
             points: 10,
             type: 'compute',
-            topic: 'unitary_diagonalization',
+            topic: 'spectral_theorem_complex',
             summary: 'מצאו $U$ אוניטרית ו-$D$ אלכסונית: $U^{-1}AU=D$',
           },
           {
@@ -1932,10 +1816,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב1',
         number: 5,
-        chapter: 'ב',
-        type: 'proof_short',
-        topic: 'matrix_similarity',
-        topics: ['jordan_form'],
+        type: 'compute',
+        topic: 'jordan_form',
+        topics: ['matrix_similarity'],
         points: 15,
         summary:
           "הוכיחו שאף אחת מהמטריצות $\\begin{pmatrix}1&0&1\\\\0&1&0\\\\0&0&1\\end{pmatrix}$, $\\begin{pmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{pmatrix}$, $\\begin{pmatrix}1&0&1\\\\1&1&0\\\\0&1&1\\end{pmatrix}$, $\\begin{pmatrix}-1&0&1\\\\1&-1&0\\\\0&1&1\\end{pmatrix}$ אינה דומה לאחרת (רמז: צורת ז'ורדן)",
@@ -1943,7 +1826,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג4',
         number: 6,
-        chapter: 'ג',
         type: 'compute',
         topic: 'gram_schmidt',
         points: 15,
@@ -1953,7 +1835,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג5',
         number: 7,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'self_adjoint',
         points: 6,
@@ -1979,7 +1860,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג6',
         number: 8,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_operator',
         points: 6,
@@ -1988,7 +1868,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב2',
         number: 9,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'diagonalization',
         points: 6,
@@ -1997,7 +1876,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב3',
         number: 10,
-        chapter: 'א',
         type: 'compute',
         topic: 'char_polynomial',
         points: 6,
@@ -2023,7 +1901,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג7',
         number: 11,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'invariant_subspace',
         points: 6,
@@ -2033,8 +1910,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג8',
         number: 12,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'unitary_operator',
         points: 6,
         summary:
@@ -2047,7 +1923,7 @@ export const EXAMS: Exam[] = [
   //  2012 (תשע"ב)
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2012_א_I',
+    code: '2012s_א_I',
     source: '80135_2012_2_1_1',
     year: 2012,
     moed: 'א',
@@ -2071,7 +1947,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'א1',
         number: 1,
-        chapter: 'א',
         type: 'proof_theorem',
         topic: 'triangulation',
         points: 16,
@@ -2081,8 +1956,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג1',
         number: 2,
-        chapter: 'ג',
-        type: 'definition_apply',
+        type: 'proof_theorem',
         topic: 'adjoint_operator',
         points: 16,
         summary: 'א) הגדירו את האופרטור הצמוד $T^*$; ב) הוכיחו שקיים יחיד והוא לינארי',
@@ -2090,7 +1964,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             points: 6,
-            type: 'definition_apply',
+            type: 'proof_theorem',
             topic: 'adjoint_operator',
             summary: 'הגדירו את האופרטור הצמוד $T^*$',
           },
@@ -2106,7 +1980,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'א2',
         number: 3,
-        chapter: 'א',
         type: 'proof_theorem',
         topic: 'diagonalization',
         points: 16,
@@ -2116,7 +1989,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג2',
         number: 4,
-        chapter: 'ג',
         type: 'compute',
         topic: 'spectral_theorem_real',
         points: 19,
@@ -2126,7 +1998,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג3',
         number: 5,
-        chapter: 'ג',
         type: 'compute',
         topic: 'gram_schmidt',
         points: 19,
@@ -2159,7 +2030,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב1',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
         topic: 'jordan_form',
         topics: ['minimal_polynomial'],
@@ -2170,7 +2040,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג4',
         number: 7,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'spectral_theorem_real',
         points: 6,
@@ -2179,7 +2048,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג5',
         number: 8,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'self_adjoint',
         points: 6,
@@ -2188,7 +2056,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג6',
         number: 9,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'spectral_theorem_real',
         points: 6,
@@ -2197,7 +2064,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב2',
         number: 10,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'nilpotent_basic',
         points: 6,
@@ -2206,7 +2072,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'א3',
         number: 11,
-        chapter: 'ב',
         type: 'compute',
         topic: 'nilpotent_classify',
         points: 6,
@@ -2215,8 +2080,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב3',
         number: 12,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'jordan_form',
         points: 6,
         summary:
@@ -2225,7 +2089,7 @@ export const EXAMS: Exam[] = [
     ],
   },
   {
-    code: '2012_ב_I',
+    code: '2012s_ב_I',
     source: '80135_2012_2_2_1',
     year: 2012,
     moed: 'ב',
@@ -2249,7 +2113,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג1',
         number: 1,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'orthogonal_complement',
         points: 16,
@@ -2259,14 +2122,14 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             points: 8,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'orthogonal_complement',
             summary: '$V=U\\oplus U^\\perp$',
           },
           {
             id: 'ב',
             points: 8,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'orthogonal_complement',
             summary: '$(U^\\perp)^\\perp=U$',
           },
@@ -2275,8 +2138,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'א1',
         number: 2,
-        chapter: 'א',
-        type: 'definition_apply',
+        type: 'proof_theorem',
         topic: 'minimal_polynomial',
         points: 16,
         summary:
@@ -2285,21 +2147,21 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             points: 4,
-            type: 'definition_apply',
+            type: 'proof_theorem',
             topic: 'minimal_polynomial',
             summary: 'הגדירו פולינום מינימלי של $T$',
           },
           {
             id: 'ב',
             points: 6,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'minimal_polynomial',
             summary: '$m_T|q$ אמ"מ $q(T)=0$',
           },
           {
             id: 'ג',
             points: 6,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'minimal_polynomial',
             summary: '$\\lambda$ ע"ע ⟺ $\\lambda$ שורש של $m_T$',
           },
@@ -2308,7 +2170,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב1',
         number: 3,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'bilinear_form',
         points: 16,
@@ -2318,7 +2179,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג2',
         number: 4,
-        chapter: 'ג',
         type: 'compute',
         topic: 'spectral_theorem_real',
         points: 19,
@@ -2336,7 +2196,7 @@ export const EXAMS: Exam[] = [
             id: 'ב',
             points: 7,
             type: 'compute',
-            topic: 'unitary_diagonalization',
+            topic: 'spectral_theorem_complex',
             summary: '$U$ אוניטרית, $D$ אלכסונית: $U^*AU=D$',
           },
           {
@@ -2352,10 +2212,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב2',
         number: 5,
-        chapter: 'ב',
-        type: 'proof_short',
-        topic: 'matrix_similarity',
-        topics: ['jordan_form'],
+        type: 'compute',
+        topic: 'jordan_form',
+        topics: ['matrix_similarity'],
         points: 19,
         summary:
           'הוכיחו שאף אחת מהמטריצות אינה דומה לאחרות: $\\begin{pmatrix}1&0&1\\\\0&1&0\\\\0&0&1\\end{pmatrix},\\begin{pmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{pmatrix},\\begin{pmatrix}1&0&1\\\\1&1&0\\\\0&1&1\\end{pmatrix},\\begin{pmatrix}-1&0&1\\\\1&-1&0\\\\0&1&1\\end{pmatrix}$',
@@ -2363,7 +2222,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב3',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
         topic: 'jordan_form',
         points: 19,
@@ -2373,19 +2231,18 @@ export const EXAMS: Exam[] = [
       {
         id: 'א2',
         number: 7,
-        chapter: 'א',
         type: 'proof_short',
-        topic: 'invariant_subspace',
+        topic: 'commuting_operators',
+        topics: ['invariant_subspace'],
         points: 6,
         summary: '$S,T:V\\to V$ ל"ל מתחלפות ⟹ $\\ker S$ הוא $T$-אינווריאנטי',
       },
       {
         id: 'ג3',
         number: 8,
-        chapter: 'ג',
         type: 'counterexample',
-        topic: 'self_adjoint_invariant',
-        topics: ['orthogonal_complement'],
+        topic: 'adjoint_operator',
+        topics: ['invariant_subspace', 'orthogonal_complement'],
         points: 6,
         summary:
           '$V$ מ"פ, $T$ ל"ל כלשהי, $U\\subseteq V$ $T$-אינווריאנטי ⟹ $U^\\perp$ $T$-אינווריאנטי?',
@@ -2393,7 +2250,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג4',
         number: 9,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'self_adjoint',
         points: 6,
@@ -2402,7 +2258,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג5',
         number: 10,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'spectral_theorem_real',
         points: 6,
@@ -2411,7 +2266,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב4',
         number: 11,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'nilpotent_basic',
         points: 6,
@@ -2420,9 +2274,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג6',
         number: 12,
-        chapter: 'ב',
         type: 'proof_short',
-        topic: 'generalized_eigenspace',
+        topic: 'primary_decomposition',
         topics: ['nilpotent_classify'],
         points: 6,
         summary:
@@ -2435,7 +2288,7 @@ export const EXAMS: Exam[] = [
   //  2013 (תשע"ג) — Moed B only
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2013_ב_I',
+    code: '2013s_ב_I',
     source: '80135_2013_2_2_1',
     year: 2013,
     moed: 'ב',
@@ -2459,8 +2312,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'א1',
         number: 1,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'eigenvectors_independent',
         points: 30,
         summary:
@@ -2469,7 +2321,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             points: 20,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'eigenvectors_independent',
             summary: 'ו"ע לע"ע שונים בת"ל',
           },
@@ -2486,7 +2338,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב1',
         number: 2,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'sylvester_inertia',
         points: 30,
@@ -2496,7 +2347,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג1',
         number: 3,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_operator',
         points: 20,
@@ -2529,7 +2379,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג2',
         number: 4,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'inner_product_axioms',
         points: 20,
@@ -2555,10 +2404,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב2',
         number: 5,
-        chapter: 'ב',
-        chapters: ['ב', 'א'],
         type: 'compute',
-        topic: 'generalized_eigenspace',
+        topic: 'primary_decomposition',
         points: 20,
         summary:
           '$A=\\begin{pmatrix}-1&0&0&0\\\\0&2&0&0\\\\0&1&2&0\\\\0&0&1&2\\end{pmatrix}$: א) בסיסים לכל המ"ע ולמ"ע מוכללים; ב) $W=\\{B: AB=BA\\}\\subseteq M_4(\\mathbb{R})$ — מ"ו ומימד',
@@ -2567,14 +2414,14 @@ export const EXAMS: Exam[] = [
             id: 'א',
             points: 10,
             type: 'compute',
-            topic: 'generalized_eigenspace',
+            topic: 'primary_decomposition',
             summary: 'בסיסים לכל המ"ע ולמ"ע מוכללים',
           },
           {
             id: 'ב',
             points: 10,
             type: 'compute',
-            topic: 'matrix_similarity',
+            topic: 'commuting_operators',
             summary: '$W=\\{B:AB=BA\\}$ — הוכיחו שמ"ו ומצאו מימד',
           },
         ],
@@ -2582,8 +2429,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב3',
         number: 6,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'bilinear_form',
         topics: ['dual_space'],
         points: 5,
@@ -2593,8 +2439,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'א2',
         number: 7,
-        chapter: 'א',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'dual_space',
         points: 5,
         summary: '$V$ מ"ו: גרעיני שני פונקציונלים בת"ל חייבים להיות שונים?',
@@ -2602,8 +2447,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג3',
         number: 8,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'self_adjoint',
         points: 5,
         summary: '$V$ ממ"פ מעל $\\mathbb{C}$, $T:V\\to V$ עם כל הע"ע ממשיים ⟹ $T$ צמוד לעצמו?',
@@ -2611,9 +2455,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג4',
         number: 9,
-        chapter: 'ג',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'orthonormal_basis',
+        topics: ['gram_schmidt'],
         points: 5,
         summary:
           'יש אינסוף בסיסים אורתונורמליים $(f_1,\\ldots,f_{10})$ של $\\mathbb{R}^{10}$ עם $\\mathrm{span}(f_1,\\ldots,f_i)=\\mathrm{span}(e_1,\\ldots,e_i)$ לכל $i$?',
@@ -2621,17 +2465,16 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג5',
         number: 10,
-        chapter: 'א',
-        type: 'true_false',
-        topic: 'invariant_subspace',
+        type: 'counterexample',
+        topic: 'commuting_operators',
+        topics: ['invariant_subspace'],
         points: 5,
         summary: '$S,T$ ל"ל מ"ס מתחלפות, $W$ $T$-אינווריאנטי ⟹ $W$ $S$-אינווריאנטי?',
       },
       {
         id: 'ב4',
         number: 11,
-        chapter: 'ב',
-        type: 'true_false',
+        type: 'counterexample',
         topic: 'jordan_form',
         topics: ['nilpotent_classify'],
         points: 5,
@@ -2645,7 +2488,7 @@ export const EXAMS: Exam[] = [
   //  2014 (תשע"ד)
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2014_א_I',
+    code: '2014s_א_I',
     source: '80135_2014_2_1_1',
     year: 2014,
     moed: 'א',
@@ -2669,8 +2512,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'א1',
         number: 1,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'eigenvectors_independent',
         points: 15,
         summary:
@@ -2679,7 +2521,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג1',
         number: 2,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'spectral_theorem_complex',
         topics: ['self_adjoint'],
@@ -2690,7 +2531,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב1',
         number: 3,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'sylvester_inertia',
         points: 15,
@@ -2700,7 +2540,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב2',
         number: 4,
-        chapter: 'ג',
         type: 'compute',
         topic: 'dual_space',
         points: 20,
@@ -2710,8 +2549,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג2',
         number: 5,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'compute',
         topic: 'orthogonal_projection',
         points: 20,
@@ -2753,7 +2590,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב3',
         number: 6,
-        chapter: 'ג',
         type: 'compute',
         topic: 'bilinear_form',
         points: 20,
@@ -2763,7 +2599,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'א2',
         number: 7,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'dual_space',
         points: 6,
@@ -2773,7 +2608,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'א3',
         number: 8,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'cayley_hamilton',
         points: 6,
@@ -2782,7 +2616,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב4',
         number: 9,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'triangulation',
         points: 6,
@@ -2792,7 +2625,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב5',
         number: 10,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'bilinear_form',
         points: 6,
@@ -2802,9 +2634,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'א4',
         number: 11,
-        chapter: 'א',
         type: 'counterexample',
-        topic: 'primary_decomposition',
+        topic: 'diagonalization',
+        topics: ['minimal_polynomial'],
         points: 6,
         summary:
           '$f:\\mathbb{C}^2\\to\\mathbb{C}^2$, $h(t)=(t-1)(t-2)\\in\\mathbb{C}[t]$. אם $h(f)=0$ ⟹ $f$ ניתן ללכסון',
@@ -2812,7 +2644,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג3',
         number: 12,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'normal_operator',
         topics: ['self_adjoint'],
@@ -2823,7 +2654,7 @@ export const EXAMS: Exam[] = [
     ],
   },
   {
-    code: '2014_ב_I',
+    code: '2014s_ב_I',
     source: '80135_2014_2_2_1',
     year: 2014,
     moed: 'ב',
@@ -2847,8 +2678,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב1',
         number: 1,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'dual_space',
         points: 15,
         summary:
@@ -2857,7 +2687,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב2',
         number: 2,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'bilinear_form',
         points: 15,
@@ -2867,7 +2696,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'א1',
         number: 3,
-        chapter: 'א',
         type: 'proof_theorem',
         topic: 'minimal_polynomial_vec',
         points: 15,
@@ -2876,19 +2704,19 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'minimal_polynomial_vec',
             summary: '$(v,fv,\\ldots,f^{k-1}v)$ בת"ל',
           },
           {
             id: 'ב',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'cyclic_subspace',
             summary: '$f^\\ell v\\in U$ לכל $\\ell$',
           },
           {
             id: 'ג',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'invariant_subspace',
             summary: '$U$ הוא $f$-אינווריאנטי',
           },
@@ -2897,7 +2725,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב3',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'dual_space',
         points: 20,
@@ -2907,8 +2734,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג1',
         number: 5,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'compute',
         topic: 'spectral_theorem_real',
         points: 20,
@@ -2938,8 +2763,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב4',
         number: 6,
-        chapter: 'ב',
-        chapters: ['ב', 'א'],
         type: 'compute',
         topic: 'jordan_form',
         points: 20,
@@ -2955,7 +2778,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'ב',
             type: 'compute',
-            topic: 'generalized_eigenspace',
+            topic: 'primary_decomposition',
             summary: 'ע"ע ומימדי המ"ע המוכללים',
           },
           {
@@ -2972,9 +2795,8 @@ export const EXAMS: Exam[] = [
         // ($\ker(f-\lambda I)^k$), הממוקם בפרק הנילפוטנטיות.
         id: 'א2',
         number: 7,
-        chapter: 'ב',
         type: 'counterexample',
-        topic: 'generalized_eigenspace',
+        topic: 'primary_decomposition',
         points: 6,
         summary:
           '$V$ ממ"ס, $f:V\\to V$ ל"ל, $\\lambda\\in\\mathbb{F}$. $\\ker(f-\\lambda\\mathrm{Id}_V)^k\\neq\\{0\\}$ עבור $k\\in\\mathbb{N}$ כלשהו ⟹ $\\lambda$ ע"ע של $f$',
@@ -2982,7 +2804,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב5',
         number: 8,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'bilinear_form',
         points: 6,
@@ -2992,7 +2813,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'א3',
         number: 9,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'matrix_similarity',
         points: 6,
@@ -3002,7 +2822,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'א4',
         number: 10,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'diagonalization',
         points: 6,
@@ -3011,7 +2830,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג2',
         number: 11,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'self_adjoint',
         topics: ['diagonalization'],
@@ -3022,7 +2840,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב6',
         number: 12,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'bilinear_form',
         topics: ['sylvester_inertia'],
@@ -3033,7 +2850,7 @@ export const EXAMS: Exam[] = [
     ],
   },
   {
-    code: '2014_ג_I',
+    code: '2014s_ג_I',
     source: '80135_2014_2_3_1',
     year: 2014,
     moed: 'ג',
@@ -3057,7 +2874,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג1',
         number: 1,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'orthonormal_basis',
         topics: ['gram_schmidt'],
@@ -3068,22 +2884,16 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג2',
         number: 2,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'unitary_operator',
         points: 15,
         summary:
           '$V$ אוניטרי ממ"ס מעל $\\mathbb{C}$ עם מ"פ מרוכבת, $f:V\\to V$ אוניטרי, $\\lambda$ ע"ע. א) $|\\lambda|=1$; ב) $v,w$ ו"ע לע"ע שונים ⟹ $\\langle v,w\\rangle=0$',
         subparts: [
-          {
-            id: 'א',
-            type: 'proof_short',
-            topic: 'unitary_operator',
-            summary: '$|\\lambda|=1$',
-          },
+          { id: 'א', type: 'proof_theorem', topic: 'unitary_operator', summary: '$|\\lambda|=1$' },
           {
             id: 'ב',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'unitary_operator',
             summary: 'ו"ע לע"ע שונים אורתוגונליים',
           },
@@ -3092,7 +2902,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב1',
         number: 3,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'bilinear_form',
         points: 15,
@@ -3102,7 +2911,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג3',
         number: 4,
-        chapter: 'ג',
         type: 'compute',
         topic: 'orthogonal_projection',
         topics: ['gram_schmidt'],
@@ -3123,7 +2931,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג4',
         number: 5,
-        chapter: 'א',
         type: 'compute',
         topic: 'diagonalization_compute',
         points: 20,
@@ -3159,37 +2966,20 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב2',
         number: 6,
-        chapter: 'ב',
         type: 'compute',
         topic: 'jordan_form',
         points: 20,
         summary:
           "$A=\\begin{pmatrix}0&1&2\\\\0&0&0\\\\0&0&0\\end{pmatrix}\\in M_3(\\mathbb{C})$ (שימו לב $A^2=0$). א) מצאו $v\\in\\mathbb{C}^3$ עם $v\\notin\\ker A$; ב) $J\\in M_3(\\mathbb{C})$ ז'ורדן הדומה ל-$A$; ג) $P$ הפיכה: $J=P^{-1}AP$",
         subparts: [
-          {
-            id: 'א',
-            type: 'compute',
-            topic: 'jordan_form',
-            summary: 'וקטור $v\\notin\\ker A$',
-          },
-          {
-            id: 'ב',
-            type: 'compute',
-            topic: 'jordan_form',
-            summary: "$J$ ז'ורדן הדומה ל-$A$",
-          },
-          {
-            id: 'ג',
-            type: 'compute',
-            topic: 'jordan_form',
-            summary: '$P$ הפיכה: $J=P^{-1}AP$',
-          },
+          { id: 'א', type: 'compute', topic: 'jordan_chain', summary: 'וקטור $v\\notin\\ker A$' },
+          { id: 'ב', type: 'compute', topic: 'jordan_form', summary: "$J$ ז'ורדן הדומה ל-$A$" },
+          { id: 'ג', type: 'compute', topic: 'jordan_form', summary: '$P$ הפיכה: $J=P^{-1}AP$' },
         ],
       },
       {
         id: 'א1',
         number: 7,
-        chapter: 'א',
         type: 'counterexample',
         topic: 'eigenvalue_definition',
         points: 6,
@@ -3199,10 +2989,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'א2',
         number: 8,
-        chapter: 'א',
         type: 'counterexample',
-        topic: 'primary_decomposition',
-        topics: ['minimal_polynomial', 'diagonalization'],
+        topic: 'diagonalization',
+        topics: ['minimal_polynomial'],
         points: 6,
         summary:
           '$f:\\mathbb{R}^2_{col}\\to\\mathbb{R}^2_{col}$ ל"ל, $h(t)=(t-1)^2(t-2)\\in\\mathbb{R}[t]$. אם $h(f)=0$ ⟹ $f$ ניתן ללכסון',
@@ -3210,9 +2999,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג5',
         number: 9,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'orthogonal_operator',
+        topics: ['invariant_subspace'],
         points: 6,
         summary:
           '$f:\\mathbb{R}^3_{col}\\to\\mathbb{R}^3_{col}$ אורתוגונלי ביחס למ"פ פנימית הסטנ\' ⟹ קיים $W\\leq\\mathbb{R}^3_{col}$ ת"מ $f$-אינווריאנטי ממימד 2',
@@ -3220,7 +3009,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג6',
         number: 10,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'bilinear_form',
         points: 6,
@@ -3230,7 +3018,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב3',
         number: 11,
-        chapter: 'ב',
         type: 'counterexample',
         topic: 'dual_space',
         points: 6,
@@ -3240,7 +3027,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב4',
         number: 12,
-        chapter: 'ב',
         type: 'counterexample',
         topic: 'dual_space',
         points: 6,
@@ -3254,7 +3040,7 @@ export const EXAMS: Exam[] = [
   //  2015 (תשע"ה)
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2015_א_I',
+    code: '2015s_א_I',
     source: '80135_2015_2_1_1',
     year: 2015,
     moed: 'א',
@@ -3273,28 +3059,28 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג1',
         number: 1,
-        chapter: 'ג',
-        type: 'proof_short',
-        topic: 'self_adjoint_invariant',
+        type: 'proof_theorem',
+        topic: 'spectral_theorem_real',
+        topics: ['self_adjoint'],
         points: 23,
         summary:
           '$V$ ממ"ס מעל $\\mathbb{F}=\\mathbb{C}$ או $\\mathbb{R}$, $T:V\\to V$ צמוד לעצמו. הניחו פולינום אופייני מתפרק לגורמים. א) $U\\subseteq V$ $T$-אינווריאנטי ⟹ $T(U^\\perp)\\subseteq U^\\perp$ (כלומר $U^\\perp$ $T$-אינווריאנטי); ב) קיים בסיס אורתונורמלי של ו"ע של $T$; ג) במקרה $\\mathbb{F}=\\mathbb{C}$, ע"ע ממשיים',
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
-            topic: 'self_adjoint_invariant',
+            type: 'proof_theorem',
+            topic: 'self_adjoint',
             summary: '$U$ $T$-אינווריאנטי ⟹ $U^\\perp$ $T$-אינווריאנטי',
           },
           {
             id: 'ב',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'spectral_theorem_real',
             summary: 'קיים בסיס אורתונורמלי של ו"ע של $T$',
           },
           {
             id: 'ג',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'self_adjoint',
             summary: '(אם $\\mathbb{F}=\\mathbb{C}$) ע"ע ממשיים',
           },
@@ -3303,23 +3089,23 @@ export const EXAMS: Exam[] = [
       {
         id: 'א1',
         number: 2,
-        chapter: 'א',
-        type: 'proof_short',
-        topic: 'alg_geo_multiplicity',
+        type: 'proof_theorem',
+        topic: 'diagonalization',
+        topics: ['invariant_subspace'],
         points: 23,
         summary:
           '$V$ ממ"ס, $T:V\\to V$, $U\\subseteq V$ ת"מ $T$-אינווריאנטי, $S=T|_U$. א) $\\chi_S(t)|\\chi_T(t)$; ב) הסיקו: ריבוי אלגברי של $\\lambda\\geq$ ריבוי גאומטרי',
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'char_polynomial',
             summary: '$\\chi_S|\\chi_T$',
           },
           {
             id: 'ב',
-            type: 'proof_short',
-            topic: 'alg_geo_multiplicity',
+            type: 'proof_theorem',
+            topic: 'diagonalization',
             summary: 'ריבוי אלגברי $\\geq$ גאומטרי',
           },
         ],
@@ -3327,7 +3113,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב1',
         number: 3,
-        chapter: 'ג',
         type: 'compute',
         topic: 'dual_space',
         points: 21,
@@ -3337,7 +3122,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג2',
         number: 4,
-        chapter: 'א',
         type: 'compute',
         topic: 'diagonalization_compute',
         points: 21,
@@ -3373,20 +3157,13 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג3',
         number: 5,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'compute',
         topic: 'orthogonal_projection',
         points: 21,
         summary:
           '$V=\\mathbb{R}^3_{col}$, $U=\\{x+y+z=0\\}$. א) בסיס אורתוגונלי ל-$U$; ב) בסיס ל-$U^\\perp$; ג) הטלה של $(2,1,3)^t$ על $U$; ד) מרחק $(2,1,3)^t$ מ-$U$; ה) $p_U:V\\to V$ ע"ע, מרחבים עצמיים, האם לכסין?',
         subparts: [
-          {
-            id: 'א',
-            type: 'compute',
-            topic: 'gram_schmidt',
-            summary: 'בסיס אורתוגונלי ל-$U$',
-          },
+          { id: 'א', type: 'compute', topic: 'gram_schmidt', summary: 'בסיס אורתוגונלי ל-$U$' },
           {
             id: 'ב',
             type: 'compute',
@@ -3408,7 +3185,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'ה',
             type: 'compute',
-            topic: 'diagonalization_compute',
+            topic: 'projection_reflection',
             summary: 'ע"ע ומ"ע של $p_U$, האם לכסין?',
           },
         ],
@@ -3416,7 +3193,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג4',
         number: 6,
-        chapter: 'ג',
         type: 'compute',
         topic: 'bilinear_form',
         topics: ['sylvester_inertia'],
@@ -3427,7 +3203,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג5',
         number: 7,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'bilinear_form',
         topics: ['dual_space'],
@@ -3438,10 +3213,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג6',
         number: 8,
-        chapter: 'ג',
         type: 'proof_short',
-        topic: 'self_adjoint_invariant',
-        topics: ['spectral_theorem_complex'],
+        topic: 'commuting_operators',
+        topics: ['self_adjoint', 'spectral_theorem_complex'],
         points: 20,
         summary:
           '$V$ מ"פ פנימית ממ"ס מעל $\\mathbb{C}$, $T,S$ צמודים לעצמם. א) אם $TS=ST$: 1. $V_\\lambda$ של $T$ הוא $S$-אינווריאנטי; 2. $(V_\\lambda)^\\perp$ הוא $T$- ו-$S$-אינווריאנטי; ב) $TS=ST$ ⟺ יש בסיס של ו"ע משותפים ל-$S$ ול-$T$',
@@ -3449,7 +3223,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             type: 'proof_short',
-            topic: 'self_adjoint_invariant',
+            topic: 'commuting_operators',
             summary:
               '$TS=ST$ ⟹ $V_\\lambda$ הוא $S$-אינווריאנטי ו-$(V_\\lambda)^\\perp$ הוא $T$- ו-$S$-אינווריאנטי',
           },
@@ -3464,7 +3238,7 @@ export const EXAMS: Exam[] = [
     ],
   },
   {
-    code: '2015_ב_I',
+    code: '2015s_ב_I',
     source: '80135_2015_2_2_1',
     year: 2015,
     moed: 'ב',
@@ -3483,7 +3257,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג1',
         number: 1,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'gram_schmidt',
         points: 23,
@@ -3493,8 +3266,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'א1',
         number: 2,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'eigenvectors_independent',
         points: 23,
         summary:
@@ -3503,7 +3275,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג2',
         number: 3,
-        chapter: 'ג',
         type: 'compute',
         topic: 'dual_space',
         points: 21,
@@ -3513,8 +3284,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג3',
         number: 4,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'compute',
         topic: 'spectral_theorem_real',
         points: 21,
@@ -3550,7 +3319,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג4',
         number: 5,
-        chapter: 'ג',
         type: 'compute',
         topic: 'gram_schmidt',
         points: 21,
@@ -3586,7 +3354,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג5',
         number: 6,
-        chapter: 'ג',
         type: 'compute',
         topic: 'bilinear_form',
         points: 21,
@@ -3596,7 +3363,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ב1',
         number: 7,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'dual_space',
         points: 20,
@@ -3606,7 +3372,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'ג6',
         number: 8,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_operator',
         topics: ['adjoint_operator'],
@@ -3641,7 +3406,7 @@ export const EXAMS: Exam[] = [
   //  2016 (תשע"ו) — new format: single block, no part division
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2016_א_I',
+    code: '2016s_א_I',
     source: '80135_2016_2_1_1',
     year: 2016,
     moed: 'א',
@@ -3663,8 +3428,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'cyclic_subspace',
         points: 25,
@@ -3700,8 +3463,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'diagonalization_compute',
         points: 25,
@@ -3737,8 +3498,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ב',
-        chapters: ['ב', 'ג'],
         type: 'compute',
         topic: 'jordan_form',
         points: 25,
@@ -3774,8 +3533,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'primary_decomposition',
         points: 25,
@@ -3805,20 +3562,13 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'cyclic_subspace',
         points: 25,
         summary:
           'א) $g(x,y)=x^tAy$ עם $A=\\begin{pmatrix}1&2&-1\\\\2&5&-1\\\\-1&-1&1\\end{pmatrix}$: בסיס אורתוגונלי, $G$ המייצגת, $0\\neq v$ עם $g(v,v)=0$; ב) $(v,Tv,\\ldots,T^{k-1}v)$ בת"ל ו-$T^kv\\in\\mathrm{Span}(v,\\ldots,T^{k-1}v)$ ⟹ $T^mv\\in\\mathrm{Span}(v,\\ldots,T^{k-1}v)$ לכל $m>k$',
         subparts: [
-          {
-            id: 'א.i',
-            type: 'compute',
-            topic: 'bilinear_form',
-            summary: 'בסיס אורתוגונלי ל-$g$',
-          },
+          { id: 'א.i', type: 'compute', topic: 'bilinear_form', summary: 'בסיס אורתוגונלי ל-$g$' },
           {
             id: 'א.ii',
             type: 'compute',
@@ -3833,7 +3583,7 @@ export const EXAMS: Exam[] = [
           },
           {
             id: 'ב',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'cyclic_subspace',
             summary: '$T^mv\\in\\mathrm{Span}(v,\\ldots,T^{k-1}v)$ לכל $m$',
           },
@@ -3842,7 +3592,7 @@ export const EXAMS: Exam[] = [
     ],
   },
   {
-    code: '2016_ב_I',
+    code: '2016s_ב_I',
     source: '80135_2016_2_2_1',
     year: 2016,
     moed: 'ב',
@@ -3864,8 +3614,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'ב',
-        chapters: ['ב', 'א', 'ג'],
         type: 'compute',
         topic: 'jordan_form',
         points: 25,
@@ -3907,10 +3655,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'compute',
         topic: 'gram_schmidt',
+        topics: ['commuting_operators'],
         points: 25,
         summary:
           'א) ב-$\\mathbb{R}^4_{col}$ עם המ"פ הסטנ\', $v_0=(2,1,2,0)^t, v_1=(3,1,1,0)^t, v_2=(1,1,3,1)^t$: גרם-שמידט לבסיס אורתונורמלי $B$ של $\\mathrm{Span}(v_0,v_1,v_2)$; חשבו $[v_2]_B$; ב) $V$ ממ"ס, $T,S:V\\to V$, $T$ לכסין עם $n$ ע"ע שונים ⟹ $TS=ST$ ⟺ כל ו"ע של $T$ הוא ו"ע של $S$',
@@ -3921,16 +3668,11 @@ export const EXAMS: Exam[] = [
             topic: 'gram_schmidt',
             summary: 'גרם-שמידט על $(v_0,v_1,v_2)$',
           },
-          {
-            id: 'א.ii',
-            type: 'compute',
-            topic: 'orthonormal_basis',
-            summary: 'חשבו $[v_2]_B$',
-          },
+          { id: 'א.ii', type: 'compute', topic: 'orthonormal_basis', summary: 'חשבו $[v_2]_B$' },
           {
             id: 'ב',
             type: 'proof_short',
-            topic: 'diagonalization',
+            topic: 'commuting_operators',
             summary: '$TS=ST$ ⟺ ו"ע של $T$ הם ו"ע של $S$',
           },
         ],
@@ -3938,10 +3680,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'compute',
         topic: 'orthogonal_projection',
+        topics: ['invariant_subspace'],
         points: 25,
         summary:
           "א) מצאו $(x,y)^t\\in\\mathbb{R}^2$ כך שהמרחק בין $(10,3,2)^t$ ל-$\\begin{pmatrix}1&1\\\\1&2\\\\1&3\\end{pmatrix}\\binom{x}{y}$ ב-$\\mathbb{R}^3_{col}$ מינימלי; ב) $T$ אופ\\' על $V$, $U\\subseteq V$ $T$-אינווריאנטי ⟹ $\\chi_{T|_U}|\\chi_T$",
@@ -3954,7 +3695,7 @@ export const EXAMS: Exam[] = [
           },
           {
             id: 'ב',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'char_polynomial',
             summary: '$\\chi_{T|_U}|\\chi_T$',
           },
@@ -3963,8 +3704,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'compute',
         topic: 'spectral_theorem_real',
         points: 25,
@@ -4000,7 +3739,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
         type: 'compute',
         topic: 'unitary_operator',
         points: 25,
@@ -4027,7 +3765,7 @@ export const EXAMS: Exam[] = [
           },
           {
             id: 'ב',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'unitary_operator',
             summary: '$|\\lambda|=1$ עבור ע"ע אוניטרי',
           },
@@ -4040,7 +3778,7 @@ export const EXAMS: Exam[] = [
   //  2017 (תשע"ז)
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2017_א_I',
+    code: '2017s_א_I',
     source: '80135_2017_2_1_1',
     year: 2017,
     moed: 'א',
@@ -4062,8 +3800,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'counterexample',
         topic: 'eigenvalue_definition',
         points: 25,
@@ -4099,9 +3835,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'orthogonal_operator',
         points: 25,
         summary:
@@ -4109,7 +3843,7 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'orthogonal_operator',
             summary: '(i)⟺(ii) שמירת מ"פ ⟺ שמירת נורמה',
           },
@@ -4119,12 +3853,7 @@ export const EXAMS: Exam[] = [
             topic: 'char_polynomial',
             summary: 'פולינום אופייני של $A$',
           },
-          {
-            id: 'ב.ii',
-            type: 'compute',
-            topic: 'diagonalization_compute',
-            summary: 'ע"ע של $A$',
-          },
+          { id: 'ב.ii', type: 'compute', topic: 'diagonalization_compute', summary: 'ע"ע של $A$' },
           {
             id: 'ב.iii',
             type: 'compute',
@@ -4136,7 +3865,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_projection',
         points: 25,
@@ -4172,8 +3900,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ב',
-        chapters: ['ב', 'ג'],
         type: 'compute',
         topic: 'jordan_form',
         topics: ['adjoint_operator', 'nilpotent_basic'],
@@ -4183,22 +3909,12 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'adjoint_operator',
             summary: "$W$ $f$-אינ' ⟹ $W^\\perp$ $f^*$-אינ'",
           },
-          {
-            id: 'ב.i',
-            type: 'compute',
-            topic: 'nilpotent_basic',
-            summary: '$k$ מינימלי: $A^k=0$',
-          },
-          {
-            id: 'ב.ii',
-            type: 'compute',
-            topic: 'jordan_form',
-            summary: "$J$ ז'ורדן",
-          },
+          { id: 'ב.i', type: 'compute', topic: 'nilpotent_basic', summary: '$k$ מינימלי: $A^k=0$' },
+          { id: 'ב.ii', type: 'compute', topic: 'jordan_form', summary: "$J$ ז'ורדן" },
           {
             id: 'ב.iii',
             type: 'compute',
@@ -4210,7 +3926,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'spectral_theorem_real',
         points: 25,
@@ -4246,7 +3961,7 @@ export const EXAMS: Exam[] = [
     ],
   },
   {
-    code: '2017_ב_I',
+    code: '2017s_ב_I',
     source: '80135_2017_2_2_1',
     year: 2017,
     moed: 'ב',
@@ -4268,7 +3983,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'ג',
         type: 'proof_theorem',
         topic: 'gram_schmidt',
         points: 25,
@@ -4292,9 +4006,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'orthogonal_projection',
         points: 25,
         summary:
@@ -4302,29 +4014,18 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'orthogonal_projection',
             summary: '$\\|v-P_U(v)\\|\\leq\\|v-u\\|$',
           },
-          {
-            id: 'ב.i',
-            type: 'compute',
-            topic: 'eigenvalue_definition',
-            summary: 'ע"ע של $f$',
-          },
-          {
-            id: 'ב.ii',
-            type: 'compute',
-            topic: 'diagonalization',
-            summary: 'האם $f$ לכסין?',
-          },
+          { id: 'ב.i', type: 'compute', topic: 'eigenvalue_definition', summary: 'ע"ע של $f$' },
+          { id: 'ב.ii', type: 'compute', topic: 'diagonalization', summary: 'האם $f$ לכסין?' },
         ],
       },
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'self_adjoint',
         points: 25,
         summary:
@@ -4332,23 +4033,16 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'self_adjoint',
             summary: 'ו"ע לע"ע שונים אורתוגונליים',
           },
-          {
-            id: 'ב',
-            type: 'compute',
-            topic: 'bilinear_form',
-            summary: '$P$: $P^tAP=I$',
-          },
+          { id: 'ב', type: 'compute', topic: 'bilinear_form', summary: '$P$: $P^tAP=I$' },
         ],
       },
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'proof_short',
         topic: 'orthogonal_operator',
         points: 25,
@@ -4364,7 +4058,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'ב.i',
             type: 'compute',
-            topic: 'alg_geo_multiplicity',
+            topic: 'diagonalization',
             summary: '$a-1$ ע"ע, מימד $V_{a-1}$',
           },
           {
@@ -4384,8 +4078,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'counterexample',
         topic: 'cauchy_schwarz',
         topics: ['eigenvalue_definition'],
@@ -4420,7 +4112,7 @@ export const EXAMS: Exam[] = [
   //  2018 (תשע"ח)
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2018_א_I',
+    code: '2018s_א_I',
     source: '80135_2018_2_1_1',
     year: 2018,
     moed: 'א',
@@ -4442,8 +4134,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'proof_theorem',
         topic: 'adjoint_operator',
         points: 25,
@@ -4467,9 +4157,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ב',
-        chapters: ['ב', 'ג'],
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'nilpotent_basic',
         points: 25,
         summary:
@@ -4477,7 +4165,7 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'nilpotent_basic',
             summary: '$\\{v,Tv,\\ldots,T^{k-1}v\\}$ בת"ל',
           },
@@ -4487,22 +4175,15 @@ export const EXAMS: Exam[] = [
             topic: 'inner_product_axioms',
             summary: '$\\langle\\cdot|\\cdot\\rangle$ מ"פ פנימית',
           },
-          {
-            id: 'ב.ii',
-            type: 'compute',
-            topic: 'gram_schmidt',
-            summary: "גרם-שמידט על בסיס סטנ'",
-          },
+          { id: 'ב.ii', type: 'compute', topic: 'gram_schmidt', summary: "גרם-שמידט על בסיס סטנ'" },
         ],
       },
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ב',
-        chapters: ['ב', 'ג'],
         type: 'proof_short',
-        topic: 'matrix_similarity',
-        topics: ['jordan_form'],
+        topic: 'jordan_form',
+        topics: ['matrix_similarity'],
         points: 25,
         summary:
           'א) $V$ ממ"ס, $\\mathrm{char}\\,F\\neq 2$, $g$ ביליניארית סימטרית, $q$ ריבועית. (i) $g(u,v)=(q(u+v)-q(u-v))/4$; (ii) $g\\neq0$ ⟹ קיים $0\\neq v: q(v)\\neq0$; ב) $A=\\begin{pmatrix}0&0&0\\\\1&0&-4\\\\0&0&2\\end{pmatrix}, B=\\begin{pmatrix}0&-2&0\\\\0&2&0\\\\1&-3&0\\end{pmatrix}$: האם דומות?',
@@ -4519,19 +4200,12 @@ export const EXAMS: Exam[] = [
             topic: 'bilinear_form',
             summary: '$g\\neq0$ ⟹ קיים $v: q(v)\\neq0$',
           },
-          {
-            id: 'ב',
-            type: 'compute',
-            topic: 'matrix_similarity',
-            summary: 'האם $A,B$ דומות?',
-          },
+          { id: 'ב', type: 'compute', topic: 'jordan_form', summary: 'האם $A,B$ דומות?' },
         ],
       },
       {
         id: 'Q4',
         number: 4,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'eigenvectors_independent',
         points: 25,
@@ -4561,7 +4235,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'cauchy_schwarz',
         points: 25,
@@ -4597,7 +4270,7 @@ export const EXAMS: Exam[] = [
     ],
   },
   {
-    code: '2018_ב_I',
+    code: '2018s_ב_I',
     source: '80135_2018_2_2_1',
     year: 2018,
     moed: 'ב',
@@ -4619,10 +4292,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'ג',
-        chapters: ['ג', 'ב'],
         type: 'proof_theorem',
-        topic: 'riesz_representation',
+        topic: 'adjoint_operator',
         points: 25,
         summary:
           'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{R}$, $l:V\\to\\mathbb{R}$ פונקציונל. הוכיחו: קיים $u$ יחיד עם $l(v)=\\langle u|v\\rangle$; ב) המספר המקסימלי של $A\\in M_5(\\mathbb{C})$ אי-דומות זו לזו עם $\\mathrm{rk}(A+2I)=4$ ופ"א $p(x)=(x-1)^3(x+2)^2$, ולכל אחת מהן רשמו צורת ז\'ורדן',
@@ -4630,7 +4301,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             type: 'proof_theorem',
-            topic: 'riesz_representation',
+            topic: 'adjoint_operator',
             summary: 'משפט רייס',
           },
           {
@@ -4650,8 +4321,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'invariant_subspace',
         points: 25,
@@ -4685,7 +4354,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'ב.iii',
             type: 'compute',
-            topic: 'unitary_diagonalization',
+            topic: 'spectral_theorem_complex',
             summary: '$U$ אוניטרית: $U^{-1}AU$ אלכסונית',
           },
         ],
@@ -4693,8 +4362,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'orthogonal_operator',
         points: 25,
         summary:
@@ -4702,22 +4370,12 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'orthogonal_operator',
             summary: '$T$ אורתוגונלי ⟺ ממפה בסיס אורתונורמלי',
           },
-          {
-            id: 'ב.i',
-            type: 'compute',
-            topic: 'bilinear_form',
-            summary: 'מטריצת $g$',
-          },
-          {
-            id: 'ב.ii',
-            type: 'compute',
-            topic: 'bilinear_form',
-            summary: 'בסיס לגרעין',
-          },
+          { id: 'ב.i', type: 'compute', topic: 'bilinear_form', summary: 'מטריצת $g$' },
+          { id: 'ב.ii', type: 'compute', topic: 'bilinear_form', summary: 'בסיס לגרעין' },
           {
             id: 'ב.iii',
             type: 'compute',
@@ -4729,8 +4387,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'cyclic_subspace',
         points: 25,
@@ -4798,9 +4454,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'spectral_theorem_real',
         points: 25,
         summary:
@@ -4808,7 +4462,7 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'spectral_theorem_real',
             summary: '$A$ סימטרית $2\\times2$ ⟹ בסיס אורתונורמלי של ו"ע',
           },
@@ -4829,24 +4483,22 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
-        type: 'definition_apply',
-        topic: 'diagonalization',
+        type: 'proof_theorem',
+        topic: 'projection_reflection',
         points: 25,
         summary:
           'א) $V$ ממ"ס מעל $\\mathbb{F}$, $\\mathrm{char}\\,F\\neq 2$, $f:V\\to V$. (i) הגדירו $f$ שיקוף; (ii) $f$ שיקוף ⟺ $f^2=\\mathrm{Id}_V$; ב) $V=\\mathbb{R}_{\\leq 2}[X]$ עם $\\langle p|q\\rangle:=p(-1)q(-1)+p(0)q(0)+p(1)q(1)$. (i) גרם-שמידט על $(1,X,X^2)$; (ii) $d(X^2,\\mathrm{Span}(1,X))$',
         subparts: [
           {
             id: 'א.i',
-            type: 'definition_apply',
-            topic: 'diagonalization',
+            type: 'proof_theorem',
+            topic: 'projection_reflection',
             summary: 'הגדרת $f$ שיקוף',
           },
           {
             id: 'א.ii',
             type: 'proof_short',
-            topic: 'diagonalization',
+            topic: 'projection_reflection',
             summary: '$f^2=\\mathrm{Id}$ ⟺ שיקוף',
           },
           {
@@ -4866,9 +4518,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
-        chapters: ['א', 'ב'],
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'minimal_polynomial_vec',
         points: 25,
         summary:
@@ -4876,7 +4526,7 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'nilpotent_basic',
             summary: 'שרשרת ו"ע של $f$ נילפוטנטי בת"ל',
           },
@@ -4891,11 +4541,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
-        topic: 'invariant_subspace',
-        topics: ['unitary_diagonalization'],
+        topic: 'commuting_operators',
+        topics: ['invariant_subspace', 'spectral_theorem_complex'],
         points: 25,
         summary:
           'א) $V$, $g,f:V\\to V$ מתחלפים. $V_\\lambda(f)=\\{v:fv=\\lambda v\\}$. (i) $gV_\\lambda(f)\\subseteq V_\\lambda(f)$; (ii) (מעל $\\mathbb{C}$) קיים $0\\neq v$ ו"ע משותף ל-$f$ ול-$g$; ב) $A=\\begin{pmatrix}&-i\\\\i&\\end{pmatrix}$. $U$ אוניטרית, $D$ אלכסונית: $D=U^*AU$',
@@ -4903,19 +4551,19 @@ export const EXAMS: Exam[] = [
           {
             id: 'א.i',
             type: 'proof_short',
-            topic: 'invariant_subspace',
+            topic: 'commuting_operators',
             summary: '$gV_\\lambda(f)\\subseteq V_\\lambda(f)$',
           },
           {
             id: 'א.ii',
             type: 'proof_short',
-            topic: 'invariant_subspace',
+            topic: 'commuting_operators',
             summary: 'ו"ע משותף ל-$f,g$ מעל $\\mathbb{C}$',
           },
           {
             id: 'ב',
             type: 'compute',
-            topic: 'unitary_diagonalization',
+            topic: 'spectral_theorem_complex',
             summary: '$U$ אוניטרית, $D$: $D=U^*AU$',
           },
         ],
@@ -4923,9 +4571,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
-        chapters: ['ג', 'א', 'ב'],
-        type: 'definition_apply',
+        type: 'proof_theorem',
         topic: 'orthogonal_operator',
         points: 25,
         summary:
@@ -4933,13 +4579,13 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א.i',
-            type: 'definition_apply',
+            type: 'proof_theorem',
             topic: 'orthogonal_operator',
             summary: 'הגדרת $f$ אורתוגונלי',
           },
           {
             id: 'א.ii',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'orthogonal_operator',
             summary: 'אורתוגונלי ⟺ שמירת בסיס אורתונורמלי',
           },
@@ -4949,12 +4595,7 @@ export const EXAMS: Exam[] = [
             topic: 'diagonalization_compute',
             summary: 'בסיס $\\mathbb{R}^3$ של ו"ע של $A$',
           },
-          {
-            id: 'ב.ii',
-            type: 'compute',
-            topic: 'jordan_form',
-            summary: "$J$ ז'ורדן",
-          },
+          { id: 'ב.ii', type: 'compute', topic: 'jordan_form', summary: "$J$ ז'ורדן" },
           {
             id: 'ב.iii',
             type: 'compute',
@@ -4988,9 +4629,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'minimal_polynomial',
         points: 25,
         summary:
@@ -4998,7 +4637,7 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'minimal_polynomial',
             summary: '$\\lambda$ ע"ע ⟺ שורש $m_T$',
           },
@@ -5011,7 +4650,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'ב.ii',
             type: 'compute',
-            topic: 'unitary_diagonalization',
+            topic: 'spectral_theorem_complex',
             summary: '$a$ עבורו $D=U^*AU$',
           },
         ],
@@ -5019,47 +4658,33 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ב',
-        chapters: ['ב', 'א'],
         type: 'compute',
         topic: 'jordan_form',
-        topics: ['diagonalization'],
+        topics: ['projection_reflection'],
         points: 25,
         summary:
           'א) $V$ ממ"ס מעל $\\mathbb{F}$, $f:V\\to V$. (i) הגדירו: $f$ הטלה; (ii) $f^2=f$ ⟹ $f$ הטלה; ב) $A=\\begin{pmatrix}1&0&0\\\\0&4&-1\\\\0&1&2\\end{pmatrix}$. (i) $J$ ז\'ורדן; (ii) $P$ הפיכה: $J=P^{-1}AP$',
         subparts: [
           {
             id: 'א.i',
-            type: 'definition_apply',
-            topic: 'diagonalization',
+            type: 'proof_theorem',
+            topic: 'projection_reflection',
             summary: 'הגדרת $f$ הטלה',
           },
           {
             id: 'א.ii',
             type: 'proof_short',
-            topic: 'diagonalization',
+            topic: 'projection_reflection',
             summary: '$f^2=f$ ⟹ $f$ הטלה',
           },
-          {
-            id: 'ב.i',
-            type: 'compute',
-            topic: 'jordan_form',
-            summary: "$J$ ז'ורדן",
-          },
-          {
-            id: 'ב.ii',
-            type: 'compute',
-            topic: 'jordan_form',
-            summary: '$P$: $J=P^{-1}AP$',
-          },
+          { id: 'ב.i', type: 'compute', topic: 'jordan_form', summary: "$J$ ז'ורדן" },
+          { id: 'ב.ii', type: 'compute', topic: 'jordan_form', summary: '$P$: $J=P^{-1}AP$' },
         ],
       },
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'primary_decomposition',
         topics: ['orthogonal_projection'],
         points: 25,
@@ -5068,30 +4693,18 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'primary_decomposition',
             summary: '$V=\\ker p(f)\\oplus\\ker q(f)$',
           },
-          {
-            id: 'ב.i',
-            type: 'compute',
-            topic: 'norm_basics',
-            summary: 'נורמה של מטריצה',
-          },
-          {
-            id: 'ב.ii',
-            type: 'compute',
-            topic: 'orthogonal_projection',
-            summary: 'מרחק מ-Span',
-          },
+          { id: 'ב.i', type: 'compute', topic: 'norm_basics', summary: 'נורמה של מטריצה' },
+          { id: 'ב.ii', type: 'compute', topic: 'orthogonal_projection', summary: 'מרחק מ-Span' },
         ],
       },
       {
         id: 'Q4',
         number: 4,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'eigenvectors_independent',
         points: 25,
         summary:
@@ -5099,14 +4712,14 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'eigenvectors_independent',
             summary: 'ו"ע לע"ע שונים בת"ל',
           },
           {
             id: 'ב',
             type: 'compute',
-            topic: 'unitary_diagonalization',
+            topic: 'spectral_theorem_complex',
             summary: '$U$ אוניטרית: $D=U^*AU$',
           },
         ],
@@ -5114,9 +4727,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
-        chapters: ['ג', 'א', 'ב'],
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'self_adjoint',
         points: 25,
         summary:
@@ -5124,13 +4735,13 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א.i',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'eigenvalue_definition',
             summary: '$V$ הרמיטי ⟹ $\\sigma(f)\\neq\\emptyset$',
           },
           {
             id: 'א.ii',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'self_adjoint',
             summary: '$f^*=f$ ⟹ ע"ע ממשי',
           },
@@ -5140,18 +4751,8 @@ export const EXAMS: Exam[] = [
             topic: 'nilpotent_basic',
             summary: 'גובה של $f$ נילפוטנטי',
           },
-          {
-            id: 'ב.ii',
-            type: 'compute',
-            topic: 'jordan_chain',
-            summary: 'בסיס שרשרות ל-$f^2$',
-          },
-          {
-            id: 'ב.iii',
-            type: 'compute',
-            topic: 'jordan_form',
-            summary: 'מטריצת $f^2$ בבסיס',
-          },
+          { id: 'ב.ii', type: 'compute', topic: 'jordan_chain', summary: 'בסיס שרשרות ל-$f^2$' },
+          { id: 'ב.iii', type: 'compute', topic: 'jordan_form', summary: 'מטריצת $f^2$ בבסיס' },
         ],
       },
     ],
@@ -5161,7 +4762,7 @@ export const EXAMS: Exam[] = [
   //  2019 (תשע"ט) — spring
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2019_א_I',
+    code: '2019s_א_I',
     source: '80135_2019_2_1_1',
     year: 2019,
     moed: 'א',
@@ -5184,11 +4785,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'ג',
-        chapters: ['ג', 'א', 'ב'],
         type: 'proof_theorem',
         topic: 'cauchy_schwarz',
-        topics: ['jordan_form'],
+        topics: ['matrix_similarity'],
         points: 25,
         summary:
           'א) $V$ ממ"פ מעל $\\mathbb{C}$: נסחו והוכיחו את אי-שוויון קושי-שוורץ; ב) $A=\\begin{pmatrix}7&-4&0&0\\\\9&-5&0&0\\\\-5&3&1&0\\\\-10&6&0&1\\end{pmatrix}, B=\\begin{pmatrix}-7&-5&0&8\\\\4&3&0&-4\\\\1&0&1&-1\\\\-6&-4&0&7\\end{pmatrix}\\in M_4(\\mathbb{C})$. האם $A,B$ דומות?',
@@ -5204,7 +4803,7 @@ export const EXAMS: Exam[] = [
             id: 'ב',
             points: 12.5,
             type: 'compute',
-            topic: 'matrix_similarity',
+            topic: 'jordan_form',
             summary: 'האם $A,B$ דומות?',
           },
         ],
@@ -5212,7 +4811,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'adjoint_operator',
         topics: ['sylvester_inertia'],
@@ -5249,9 +4847,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'primary_decomposition',
         points: 25,
         summary:
@@ -5260,44 +4856,27 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             points: 12.5,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'primary_decomposition',
             summary: '$V=\\ker Q(T)\\oplus\\ker R(T)$',
           },
-          {
-            id: 'ב.i',
-            type: 'compute',
-            topic: 'bilinear_form',
-            summary: 'ו"ע ניצבים לעצמם',
-          },
-          {
-            id: 'ב.ii',
-            type: 'compute',
-            topic: 'bilinear_form',
-            summary: 'מימד ה-Span',
-          },
+          { id: 'ב.i', type: 'compute', topic: 'bilinear_form', summary: 'ו"ע ניצבים לעצמם' },
+          { id: 'ב.ii', type: 'compute', topic: 'bilinear_form', summary: 'מימד ה-Span' },
         ],
       },
       {
         id: 'Q4',
         number: 4,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
-        type: 'definition_apply',
+        type: 'proof_theorem',
         topic: 'minimal_polynomial',
         points: 25,
         summary:
           'א) (i) הגדירו פ"מ של $T$; (ii) הפ"מ מחלק כל פולינום שמאפס את $T$; ב) $\\mathbb{R}^4$ עם מ"פ סטנ\', $v_1=(1,2,-2,0), v_2=(-1,2,0,0), v_3=(1,0,-1,1)$. (i) בסיס אורתונורמלי $(b_1,b_2,b_3)$ של $\\mathrm{sp}(v_1,v_2,v_3)$ עם $\\mathrm{sp}(b_1)=\\mathrm{sp}(v_1)$, $\\mathrm{sp}(b_1,b_2)=\\mathrm{sp}(v_1,v_2)$; (ii) השלימו ל-$(b_1,b_2,b_3,b_4)$',
         subparts: [
-          {
-            id: 'א.i',
-            type: 'definition_apply',
-            topic: 'minimal_polynomial',
-            summary: 'הגדרת פ"מ',
-          },
+          { id: 'א.i', type: 'proof_theorem', topic: 'minimal_polynomial', summary: 'הגדרת פ"מ' },
           {
             id: 'א.ii',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'minimal_polynomial',
             summary: '$m_T|q$ עבור $q(T)=0$',
           },
@@ -5318,8 +4897,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'eigenvectors_independent',
         topics: ['diagonalization'],
         points: 25,
@@ -5329,7 +4907,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             points: 12.5,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'eigenvectors_independent',
             summary: 'ו"ע לע"ע שונים בת"ל',
           },
@@ -5345,7 +4923,7 @@ export const EXAMS: Exam[] = [
     ],
   },
   {
-    code: '2019_ב_I',
+    code: '2019s_ב_I',
     source: '80135_2019_2_2_1',
     year: 2019,
     moed: 'ב',
@@ -5368,11 +4946,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'ג',
-        chapters: ['ג', 'א', 'ב'],
         type: 'proof_theorem',
         topic: 'triangle_inequality',
-        topics: ['jordan_form'],
+        topics: ['matrix_similarity'],
         points: 25,
         summary:
           'א) $(V,\\langle\\cdot,\\cdot\\rangle)$ ממ"פ מעל $\\mathbb{C}$ (לאו דווקא ממ"ס). נסחו והוכיחו את אי-שוויון המשולש, כולל מתי יש שוויון; ב) תנו דוגמה ל-$A,B\\in M_n(\\mathbb{C})$ עם אותו פולינום אופייני, אותו פולינום מינימלי ואותו ריבוי גאומטרי לכל ע"ע, שאינן דומות',
@@ -5388,7 +4964,7 @@ export const EXAMS: Exam[] = [
             id: 'ב',
             points: 12.5,
             type: 'compute',
-            topic: 'matrix_similarity',
+            topic: 'jordan_form',
             summary: '$A,B$: זהים בכל סטטיסטיקה אך לא דומות',
           },
         ],
@@ -5396,8 +4972,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'self_adjoint',
         topics: ['sylvester_inertia'],
         points: 25,
@@ -5406,19 +4981,19 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א.i',
-            type: 'definition_apply',
+            type: 'proof_theorem',
             topic: 'self_adjoint',
             summary: 'הגדירו $T$ צמוד לעצמו',
           },
           {
             id: 'א.ii',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'self_adjoint',
             summary: 'ע"ע של $T^*=T$ ממשיים',
           },
           {
             id: 'א.iii',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'self_adjoint',
             summary: 'ו"ע לע"ע שונים ניצבים',
           },
@@ -5434,8 +5009,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'char_polynomial',
         points: 25,
@@ -5452,7 +5025,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'ב',
             points: 12.5,
-            type: 'true_false',
+            type: 'counterexample',
             topic: 'bilinear_form',
             summary: 'בסיס אורתוגונלי עם וקטור איזוטרופי לא בגרעין?',
           },
@@ -5461,9 +5034,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
-        type: 'definition_apply',
+        type: 'proof_theorem',
         topic: 'orthogonal_projection',
         points: 25,
         summary:
@@ -5471,13 +5042,13 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א.i',
-            type: 'definition_apply',
+            type: 'proof_theorem',
             topic: 'orthogonal_projection',
             summary: 'הגדרת $v_W$',
           },
           {
             id: 'א.ii',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'orthogonal_projection',
             summary: '$\\|v-v_W\\|\\leq\\|v-w\\|$',
           },
@@ -5498,8 +5069,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'א',
-        type: 'definition_apply',
+        type: 'proof_theorem',
         topic: 'primary_decomposition',
         topics: ['diagonalization'],
         points: 25,
@@ -5508,13 +5078,13 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א.i',
-            type: 'definition_apply',
+            type: 'proof_theorem',
             topic: 'primary_decomposition',
             summary: 'הגדרת תתי-מרחב ל"י',
           },
           {
             id: 'א.ii',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'primary_decomposition',
             summary: 'אינם בת"ל ⟹ $\\dim U<\\sum\\dim U_i$',
           },
@@ -5534,7 +5104,7 @@ export const EXAMS: Exam[] = [
   //  2020 (תש"ף) — Moed A only (COVID)
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2020_א_I',
+    code: '2020w_א_I',
     source: '80135_2020_1_1_1',
     year: 2020,
     moed: 'א',
@@ -5556,7 +5126,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'char_polynomial',
         points: 25,
@@ -5586,8 +5155,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'eigenvalue_definition',
         points: 25,
@@ -5611,7 +5178,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'normal_operator',
         points: 25,
@@ -5635,8 +5201,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'proof_short',
         topic: 'normal_operator',
         points: 25,
@@ -5678,31 +5242,29 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'self_adjoint',
-        topics: ['diagonalization'],
+        topics: ['projection_reflection', 'diagonalization'],
         points: 25,
         summary:
           'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{F}$, $T$ צמוד לעצמו. (i) ע"ע ב-$\\mathbb{R}$; (ii) ו"ע לע"ע שונים — אורתוגונליים; ב) $A\\in M_n(\\mathbb{F}_2)$. $A$ לכסינה ⟺ $A$ הטלה',
         subparts: [
           {
             id: 'א.i',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'self_adjoint',
             summary: 'ע"ע של $T^*=T$ ב-$\\mathbb{R}$',
           },
           {
             id: 'א.ii',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'self_adjoint',
             summary: 'ו"ע לע"ע שונים — אורתוגונליים',
           },
           {
             id: 'ב',
             type: 'proof_short',
-            topic: 'diagonalization',
+            topic: 'projection_reflection',
             summary: '$A\\in M_n(\\mathbb{F}_2)$ לכסינה ⟺ הטלה',
           },
         ],
@@ -5744,7 +5306,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
         type: 'compute',
         topic: 'diagonalization_compute',
         points: 17,
@@ -5754,11 +5315,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'א',
-        chapters: ['א', 'ב'],
         type: 'compute',
-        topic: 'matrix_similarity',
-        topics: ['jordan_form'],
+        topic: 'jordan_form',
+        topics: ['matrix_similarity'],
         points: 17,
         summary:
           '$A=\\begin{pmatrix}1&0&1\\\\-1&0&-1\\\\1&2&3\\end{pmatrix}, B=\\begin{pmatrix}2&3&1\\\\0&0&3\\\\0&0&2\\end{pmatrix}\\in M_3(\\mathbb{C})$. קבעו האם דומות',
@@ -5766,9 +5325,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
         type: 'compute',
-        topic: 'inner_product_axioms',
+        topic: 'gram_schmidt',
+        topics: ['inner_product_axioms', 'adjoint_operator'],
         points: 17,
         summary:
           '$Q=\\begin{pmatrix}1&-1\\\\-1&4\\end{pmatrix}$, $g(u,v)=u^tQv$ על $\\mathbb{R}^2$. (א) בסיס אורתונורמלי ביחס ל-$g$; (ב) $A=\\begin{pmatrix}1&0\\\\0&4\\end{pmatrix}$, חשבו $f_A^*\\binom{1}{1}$',
@@ -5792,8 +5351,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'א',
-        type: 'definition_apply',
+        type: 'proof_theorem',
         topic: 'diagonalization',
         points: 17,
         summary:
@@ -5802,14 +5360,14 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             points: 5,
-            type: 'definition_apply',
+            type: 'proof_theorem',
             topic: 'diagonalization',
             summary: 'הגדירו אופרטור לכסין, סכום וסכום ישר של תתי-מרחבים',
           },
           {
             id: 'ב',
             points: 12,
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'diagonalization',
             summary: '$f$ לכסין אמ"מ $V=\\bigoplus_{i=1}^k V_{\\lambda_i}$',
           },
@@ -5818,9 +5376,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'minimal_polynomial',
+        topics: ['char_polynomial'],
         points: 17,
         summary:
           '$V$ ממ"ס מעל $\\mathbb{F}$, $f:V\\to V$, $m_f$ הפ"מ, $\\chi_f$ הפ"א, $\\lambda\\in\\mathbb{F}$. הוכיחו את הגרירות (i)⟹(ii)⟹(iii)⟹(i): (i) $\\lambda$ ע"ע של $f$; (ii) $m_f(\\lambda)=0$; (iii) $\\chi_f(\\lambda)=0$',
@@ -5828,7 +5386,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'inner_product_axioms',
         points: 17,
@@ -5838,8 +5395,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q7',
         number: 7,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'proof_short',
         topic: 'adjoint_operator',
         points: 17,
@@ -5865,7 +5420,7 @@ export const EXAMS: Exam[] = [
     ],
   },
   {
-    code: '2021_א_I',
+    code: '2021s_א_I',
     source: '80135_2021_2_1_1',
     year: 2021,
     moed: 'א',
@@ -5887,33 +5442,25 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'ב',
-        chapters: ['ב', 'ג'],
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'nilpotent_basic',
+        topics: ['triangulation'],
         points: 25,
         summary:
           'א) $T:V\\to V$ נילפוטנטי ⟺ קיים בסיס שמיוצג ע"י משולשת עליונה עם 0 על אלכסון; ב) $A=\\begin{pmatrix}0&1&1\\\\1&0&1\\\\1&1&0\\end{pmatrix}$. $O$ אורתוגונלית, $D$ אלכסונית: $D=O^tAO$',
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'nilpotent_basic',
             summary: '$T$ נילפוטנטי ⟺ משולש עליון עם 0 על אלכסון',
           },
-          {
-            id: 'ב',
-            type: 'compute',
-            topic: 'spectral_theorem_real',
-            summary: '$D=O^tAO$',
-          },
+          { id: 'ב', type: 'compute', topic: 'spectral_theorem_real', summary: '$D=O^tAO$' },
         ],
       },
       {
         id: 'Q2',
         number: 2,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'cyclic_subspace',
         points: 25,
@@ -5938,9 +5485,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
         type: 'proof_short',
-        topic: 'orthogonal_projection',
+        topic: 'orthogonal_operator',
+        topics: ['orthogonal_projection', 'projection_reflection'],
         points: 25,
         summary:
           'א) $V$ ממ"פ מעל $\\mathbb{R}$, $U\\subseteq V$. $R_U=2P_U-\\mathrm{Id}$ אורתוגונלי; ב) קושי-שוורץ משוקלל: $\\left(\\sum x_jy_j\\right)^2\\leq\\left(\\sum jx_j^2\\right)\\left(\\sum y_j^2/j\\right)$',
@@ -5951,21 +5498,15 @@ export const EXAMS: Exam[] = [
             topic: 'orthogonal_operator',
             summary: '$R_U=2P_U-\\mathrm{Id}$ אורתוגונלי',
           },
-          {
-            id: 'ב',
-            type: 'proof_short',
-            topic: 'cauchy_schwarz',
-            summary: 'אי-שוויון משוקלל',
-          },
+          { id: 'ב', type: 'proof_short', topic: 'cauchy_schwarz', summary: 'אי-שוויון משוקלל' },
         ],
       },
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ג',
-        chapters: ['ג', 'ב'],
         type: 'proof_short',
         topic: 'self_adjoint',
+        topics: ['matrix_similarity'],
         points: 25,
         summary:
           'א) $A\\in M_n(\\mathbb{C})$. הוכיחו $\\ker(I_n+AA^*)=\\{0\\}$; ב) מצאו שתי מטריצות נילפוטנטיות $A,B\\in M_7(\\mathbb{R})$ שאינן דומות, עם אותו פולינום מינימלי ו-$\\mathrm{rk}(A)=\\mathrm{rk}(B)$',
@@ -5987,11 +5528,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
-        topic: 'matrix_similarity',
-        topics: ['bilinear_form', 'diagonalization'],
+        topic: 'diagonalization',
+        topics: ['matrix_similarity', 'bilinear_form'],
         points: 25,
         summary:
           'א) $V$ מ"ו מעל $\\mathbb{F}$, $g$ ביליניארית, $S=(s_1,\\ldots,s_k)$ סדרת וקטורים, $A=(g(s_i,s_j))$. הוכיחו: $A$ הפיכה ⟹ $S$ בת"ל; ב) $a,b,d\\in\\mathbb{R}$, $b\\neq0$: $\\begin{pmatrix}a&b\\\\0&d\\end{pmatrix}$ ו-$\\begin{pmatrix}a&0\\\\0&d\\end{pmatrix}$ דומות ⟺ $a\\neq d$',
@@ -6005,7 +5544,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'ב',
             type: 'proof_short',
-            topic: 'matrix_similarity',
+            topic: 'diagonalization',
             summary: 'דמיון מטריצה משולשת לאלכסונית',
           },
         ],
@@ -6013,7 +5552,7 @@ export const EXAMS: Exam[] = [
     ],
   },
   {
-    code: '2021_ב_I',
+    code: '2021s_ב_I',
     source: '80135_2021_2_2_1',
     year: 2021,
     moed: 'ב',
@@ -6035,8 +5574,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'diagonalization',
         points: 25,
@@ -6066,8 +5603,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ב',
-        chapters: ['ב', 'ג'],
         type: 'compute',
         topic: 'nilpotent_basic',
         topics: ['orthogonal_projection'],
@@ -6089,7 +5624,7 @@ export const EXAMS: Exam[] = [
           },
           {
             id: 'ב.1',
-            type: 'proof_short',
+            type: 'compute',
             topic: 'orthogonal_projection',
             summary: '$f=P_U$ הטלה אורתוגונלית',
           },
@@ -6104,7 +5639,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_projection',
         points: 25,
@@ -6128,8 +5662,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ב',
-        chapters: ['ב', 'ג'],
         type: 'proof_short',
         topic: 'jordan_form',
         topics: ['orthogonal_operator'],
@@ -6160,7 +5692,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'spectral_theorem_real',
         points: 25,
@@ -6182,7 +5713,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'ב.ii',
             type: 'compute',
-            topic: 'unitary_diagonalization',
+            topic: 'spectral_theorem_complex',
             summary: '$D=U^*AU$',
           },
         ],
@@ -6225,8 +5756,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
-        chapters: ['א', 'ב'],
         type: 'compute',
         topic: 'minimal_polynomial_vec',
         points: 16,
@@ -6256,9 +5785,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
         type: 'compute',
-        topic: 'unitary_diagonalization',
+        topic: 'spectral_theorem_complex',
         points: 14,
         summary:
           '$H=\\begin{pmatrix}2&i\\\\-i&2\\end{pmatrix}\\in M_2(\\mathbb{C})$. נמקו: $H$ נורמלית; ע"ע של $H$; $D,U\\in M_2(\\mathbb{C})$, $U$ אוניטרית, $D$ אלכסונית: $D=U^*HU$',
@@ -6266,7 +5794,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
         type: 'compute',
         topic: 'orthogonal_projection',
         points: 14,
@@ -6276,7 +5803,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ג',
         type: 'compute',
         topic: 'bilinear_form',
         points: 14,
@@ -6286,8 +5812,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'spectral_theorem_real',
         points: 14,
         summary:
@@ -6296,7 +5821,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'invariant_subspace',
         points: 14,
@@ -6306,8 +5830,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q7',
         number: 7,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'unitary_operator',
         points: 14,
         summary:
@@ -6316,8 +5839,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q8',
         number: 8,
-        chapter: 'ב',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'nilpotent_basic',
         points: 14,
         summary:
@@ -6326,8 +5848,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q9',
         number: 9,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'eigenvectors_independent',
         points: 14,
         summary:
@@ -6367,8 +5888,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'char_polynomial',
         points: 16,
@@ -6398,9 +5917,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
         type: 'compute',
-        topic: 'unitary_diagonalization',
+        topic: 'spectral_theorem_complex',
         points: 14,
         summary:
           '$A=\\begin{pmatrix}1&i\\\\i&1\\end{pmatrix}\\in M_2(\\mathbb{C})$. נמקו: $A$ נורמלית. מצאו ע"ע של $A$. $D,U\\in M_2(\\mathbb{C})$, $U$ אוניטרית, $D$ אלכסונית: $D=U^*AU$',
@@ -6408,7 +5926,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
         type: 'compute',
         topic: 'orthogonal_projection',
         points: 14,
@@ -6418,7 +5935,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ג',
         type: 'compute',
         topic: 'bilinear_form',
         points: 14,
@@ -6428,8 +5944,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'spectral_theorem_complex',
         points: 14,
         summary:
@@ -6438,9 +5953,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'א',
-        type: 'proof_short',
-        topic: 'diagonalization',
+        type: 'proof_theorem',
+        topic: 'projection_reflection',
+        topics: ['diagonalization'],
         points: 14,
         summary:
           '$V$ מ"מ ממ"ס מעל שדה $\\mathbb{F}$, $f:V\\to V$ אופ\' לינארי עם $f^2=\\mathrm{id}_V$. יהיו $V_{-1}=\\{v\\in V:f(v)=-v\\}$, $V_1=\\{v\\in V:f(v)=v\\}$. הוכיחו: $V=V_{-1}\\oplus V_1$',
@@ -6448,8 +5963,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q7',
         number: 7,
-        chapter: 'ג',
-        type: 'definition_apply',
+        type: 'proof_theorem',
         topic: 'orthogonal_complement',
         points: 14,
         summary:
@@ -6458,8 +5972,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q8',
         number: 8,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'minimal_polynomial_vec',
         points: 14,
         summary:
@@ -6468,7 +5981,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q9',
         number: 9,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'char_polynomial',
         points: 14,
@@ -6482,7 +5994,7 @@ export const EXAMS: Exam[] = [
   //  2022 (תשפ"ב) — spring
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2022_א_I',
+    code: '2022s_א_I',
     source: '80135_2022_2_1_1',
     year: 2022,
     moed: 'א',
@@ -6504,8 +6016,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'proof_short',
         topic: 'self_adjoint',
         points: 25,
@@ -6529,10 +6039,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'counterexample',
-        topic: 'matrix_similarity',
+        topic: 'jordan_form',
+        topics: ['matrix_similarity', 'bilinear_form'],
         points: 25,
         summary:
           'א) $A,B\\in M_n(\\mathbb{F})$ הפיכות. הוכיחו או תנו דוגמא נגדית: $A,B$ בהכרח חופפות כאשר: (i) $\\mathbb{F}=\\mathbb{C}$; (ii) $\\mathbb{F}=\\mathbb{R}$; ב) $B=\\begin{pmatrix}1&0&0\\\\a&1&0\\\\b&c&1\\end{pmatrix}, A=\\begin{pmatrix}1&0&0\\\\1&1&0\\\\0&1&1\\end{pmatrix}$. קבעו עבור אילו ערכי $a,b,c\\in\\mathbb{R}$ המטריצות $A$ ו-$B$ דומות',
@@ -6549,21 +6058,15 @@ export const EXAMS: Exam[] = [
             topic: 'bilinear_form',
             summary: '$A,B$ הפיכות בהכרח חופפות מעל $\\mathbb{R}$?',
           },
-          {
-            id: 'ב',
-            type: 'compute',
-            topic: 'matrix_similarity',
-            summary: '$a,b,c$ עבורם $A,B$ דומות',
-          },
+          { id: 'ב', type: 'compute', topic: 'jordan_form', summary: '$a,b,c$ עבורם $A,B$ דומות' },
         ],
       },
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'diagonalization',
+        topics: ['minimal_polynomial'],
         points: 25,
         summary:
           'א) $A\\in M_n(\\mathbb{C})$ עם $A^m=I_n$ עבור $m\\in\\mathbb{N}$. בנוסף נתון של-$A$ יש ע"ע $\\lambda$ יחיד. הוכיחו $A=\\lambda I_n$; ב) $q:\\mathbb{R}^3\\to\\mathbb{R}$ תבנית ריבועית $q(x,y,z)=x^2+10y^2+3z^2+6xy+4yz$. האם קיים $0\\neq v\\in\\mathbb{R}^3$ עם $q(v)=0$?',
@@ -6585,7 +6088,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_projection',
         points: 25,
@@ -6609,8 +6111,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ב',
-        chapters: ['ב', 'א'],
         type: 'compute',
         topic: 'jordan_form',
         topics: ['invariant_subspace'],
@@ -6635,7 +6135,7 @@ export const EXAMS: Exam[] = [
     ],
   },
   {
-    code: '2022_ב_I',
+    code: '2022s_ב_I',
     source: '80135_2022_2_2_1',
     year: 2022,
     moed: 'ב',
@@ -6657,11 +6157,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
-        topic: 'matrix_similarity',
-        topics: ['jordan_form'],
+        topic: 'jordan_form',
+        topics: ['matrix_similarity', 'normal_operator'],
         points: 25,
         summary:
           'א) $A\\in M_n(\\mathbb{C})$. הוכיחו $A$ דומה ל-$A^t$ (השחלוף); ב) הוכיחו לכל $x,y,z\\in\\mathbb{C}$ המקיימים $|y|=|z|$ קיים $a\\in\\mathbb{C}$ כך ש-$\\begin{pmatrix}x&y\\\\z&a\\end{pmatrix}$ ניתנת ללכסון אוניטרי',
@@ -6669,13 +6167,13 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             type: 'proof_short',
-            topic: 'matrix_similarity',
+            topic: 'jordan_form',
             summary: '$A$ דומה ל-$A^t$ (שחלוף)',
           },
           {
             id: 'ב',
             type: 'proof_short',
-            topic: 'unitary_diagonalization',
+            topic: 'spectral_theorem_complex',
             summary: 'קיום $a$: $\\begin{pmatrix}x&y\\\\z&a\\end{pmatrix}$ לכסינה אוניטרית',
           },
         ],
@@ -6683,8 +6181,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ב',
-        chapters: ['ב', 'ג'],
         type: 'proof_short',
         topic: 'jordan_form',
         points: 25,
@@ -6708,8 +6204,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'proof_short',
         topic: 'gram_schmidt',
         points: 25,
@@ -6733,7 +6227,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_projection',
         points: 25,
@@ -6757,8 +6250,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ב',
-        chapters: ['ב', 'א'],
         type: 'proof_short',
         topic: 'nilpotent_basic',
         points: 25,
@@ -6824,8 +6315,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
-        chapters: ['א', 'ב'],
         type: 'compute',
         topic: 'minimal_polynomial_vec',
         points: 16,
@@ -6855,10 +6344,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'compute',
-        topic: 'unitary_diagonalization',
+        topic: 'spectral_theorem_complex',
         points: 14,
         summary:
           '$A=\\begin{pmatrix}&i\\\\i&\\end{pmatrix}\\in M_2(\\mathbb{C})$. מצאו ע"ע של $A$. $D,U\\in M_2(\\mathbb{C})$ אוניטרית, $D$ אלכסונית: $D=U^*AU$. חשבו $A^{203}$',
@@ -6872,7 +6359,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'ii',
             type: 'compute',
-            topic: 'unitary_diagonalization',
+            topic: 'spectral_theorem_complex',
             summary: '$U$ אוניטרית: $D=U^*AU$',
           },
           {
@@ -6886,7 +6373,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
         type: 'compute',
         topic: 'orthogonal_projection',
         topics: ['gram_schmidt'],
@@ -6897,7 +6383,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'jordan_form',
         points: 14,
@@ -6921,8 +6406,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'spectral_theorem_real',
         points: 14,
         summary:
@@ -6931,8 +6415,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'ב',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'jordan_chain',
         points: 14,
         summary:
@@ -6941,8 +6424,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q7',
         number: 7,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'primary_decomposition',
         points: 14,
         summary:
@@ -6951,8 +6433,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q8',
         number: 8,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'minimal_polynomial',
         points: 14,
         summary:
@@ -6961,9 +6442,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q9',
         number: 9,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'unitary_operator',
         points: 14,
         summary:
@@ -6971,13 +6450,13 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'eigenvalue_definition',
             summary: 'קיים ע"ע מעל $\\mathbb{C}$',
           },
           {
             id: 'ב',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'unitary_operator',
             summary: '$f$ אוניטרי, $\\lambda$ ע"ע ⟹ $|\\lambda|=1$',
           },
@@ -7024,8 +6503,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'ב',
-        chapters: ['ב', 'א'],
         type: 'compute',
         topic: 'jordan_form',
         points: 16,
@@ -7055,8 +6532,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'compute',
         topic: 'spectral_theorem_real',
         points: 14,
@@ -7086,7 +6561,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
         type: 'compute',
         topic: 'orthogonal_projection',
         points: 14,
@@ -7096,8 +6570,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ב',
-        chapters: ['ב', 'א'],
         type: 'compute',
         topic: 'jordan_form',
         points: 14,
@@ -7113,7 +6585,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'ב',
             type: 'compute',
-            topic: 'alg_geo_multiplicity',
+            topic: 'diagonalization',
             summary: 'פ"א וריבוי גאומטרי לכל ז\'ורדן',
           },
         ],
@@ -7121,8 +6593,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'spectral_theorem_complex',
         points: 14,
         summary:
@@ -7131,9 +6602,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'א',
-        type: 'proof_short',
-        topic: 'primary_decomposition',
+        type: 'proof_theorem',
+        topic: 'projection_reflection',
+        topics: ['primary_decomposition'],
         points: 14,
         summary:
           '$V$ מ"מ מעל שדה $\\mathbb{F}$, $f:V\\to V$ אופ\' לינארי המקיים $f^2=f$. הוכיחו כי קיימים תת-מרחבים $U,W\\leq V$ כך ש-$f$ ההטלה על $U$ במקביל ל-$W$',
@@ -7141,8 +6612,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q7',
         number: 7,
-        chapter: 'ג',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'orthogonal_operator',
         points: 14,
         summary:
@@ -7151,9 +6621,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q8',
         number: 8,
-        chapter: 'א',
-        type: 'proof_short',
-        topic: 'minimal_polynomial',
+        type: 'proof_theorem',
+        topic: 'diagonalization',
+        topics: ['minimal_polynomial'],
         points: 14,
         summary:
           '$V$ מ"מ ממ"ד 2 מעל $\\mathbb{C}$, $f:V\\to V$ אופ\' לינארי. הוכיחו כי $f$ לכסין אמ"מ הפ"מ של $f$ לינארי או מהצורה $\\mu(T)=(T-\\lambda)(T-\\delta)$ עם $\\lambda\\neq\\delta$',
@@ -7161,9 +6631,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q9',
         number: 9,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'self_adjoint',
         points: 14,
         summary:
@@ -7171,13 +6639,13 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: 'א',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'eigenvalue_definition',
             summary: 'קיום ע"ע מעל $\\mathbb{C}$',
           },
           {
             id: 'ב',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'self_adjoint',
             summary: '$f$ צמוד לעצמו ⟹ ע"ע ב-$\\mathbb{R}$',
           },
@@ -7190,7 +6658,7 @@ export const EXAMS: Exam[] = [
   //  2024 (תשפ"ד) — Moed A.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2024_א_I',
+    code: '2024w_א_I',
     source: '80135_2024_1_1_1',
     year: 2024,
     moed: 'א',
@@ -7212,8 +6680,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'diagonalization',
         points: 25,
@@ -7228,7 +6694,7 @@ export const EXAMS: Exam[] = [
           },
           {
             id: '2',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'orthogonal_operator',
             summary: '$T^*T=I_V$ ⟺ $\\|Tv\\|=\\|v\\|$ לכל $v$',
           },
@@ -7237,18 +6703,17 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
-        type: 'proof_short',
-        topic: 'primary_decomposition',
+        type: 'proof_theorem',
+        topic: 'projection_reflection',
+        topics: ['primary_decomposition'],
         points: 25,
         summary:
           '(1) $T:V\\to V$ ממ"ס, $T^2=T$. נסמן $\\mathrm{im}(T)=\\{T(v):v\\in V\\}$. הוכיחו $V=\\ker(T)\\oplus\\mathrm{im}(T)$; (2) $V=M_2(\\mathbb{R})$ עם $\\langle A,B\\rangle=\\mathrm{trace}(A^tB)$, $T(A)=\\tfrac12(A+A^t)$. מצאו בסיס אורתונורמלי $B$ כך ש-$[T]_B$ אלכסונית',
         subparts: [
           {
             id: '1',
-            type: 'proof_short',
-            topic: 'primary_decomposition',
+            type: 'proof_theorem',
+            topic: 'projection_reflection',
             summary: '$T^2=T$ ⟹ $V=\\ker T\\oplus\\mathrm{im}\\,T$',
           },
           {
@@ -7262,8 +6727,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'diagonalization_compute',
         points: 25,
@@ -7287,10 +6750,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'minimal_polynomial',
+        topics: ['cayley_hamilton'],
         points: 25,
         summary:
           '(1) $A\\in M_n(\\mathbb{F})$, $Z=\\mathrm{span}\\{I,A,A^2,A^3,\\ldots\\}\\leq M_n(\\mathbb{F})$. הוכיחו $\\dim(Z)\\leq n$; (2) $A=\\begin{pmatrix}2&-1&0\\\\-1&2&-1\\\\0&-1&2\\end{pmatrix}\\in M_3(\\mathbb{R})$. מצאו $D$ אלכסונית ו-$O$ אורתוגונלית כך ש-$D=O^tAO$',
@@ -7312,8 +6774,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'diagonalization',
         points: 25,
@@ -7341,7 +6801,7 @@ export const EXAMS: Exam[] = [
   //  2024 (תשפ"ד) — Moed B.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2024_ב_I',
+    code: '2024w_ב_I',
     source: '80135_2024_1_2_1',
     year: 2024,
     moed: 'ב',
@@ -7363,8 +6823,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'diagonalization',
         points: 25,
@@ -7379,7 +6837,7 @@ export const EXAMS: Exam[] = [
           },
           {
             id: '2',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'unitary_operator',
             summary: '$T$ אוניטרי ⟺ $[T]_B$ אוניטרית',
           },
@@ -7388,8 +6846,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'diagonalization',
         points: 25,
@@ -7413,10 +6869,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'compute',
-        topic: 'matrix_similarity',
+        topic: 'diagonalization',
+        topics: ['matrix_similarity'],
         points: 25,
         summary:
           '(1) הראו שהמטריצות $A=\\begin{pmatrix}1&4&0\\\\0&2&0\\\\0&5&3\\end{pmatrix}, B=\\begin{pmatrix}3&0&0\\\\4&2&5\\\\0&0&1\\end{pmatrix}$ דומות; (2) הראו לכל $a,b,c\\in\\mathbb{R}$ מתקיים $(a^2b+b^2c+c^2a)(ab^2+bc^2+ca^2)\\geq 9a^2b^2c^2$',
@@ -7424,7 +6879,7 @@ export const EXAMS: Exam[] = [
           {
             id: '1',
             type: 'compute',
-            topic: 'matrix_similarity',
+            topic: 'diagonalization',
             summary: "$A,B$ דומות (בדיקת ז'ורדן/חיתוך)",
           },
           {
@@ -7438,8 +6893,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ג',
-        chapters: ['ג', 'א'],
         type: 'proof_short',
         topic: 'gram_schmidt',
         points: 25,
@@ -7448,7 +6901,7 @@ export const EXAMS: Exam[] = [
         subparts: [
           {
             id: '1',
-            type: 'proof_short',
+            type: 'proof_theorem',
             topic: 'eigenvectors_independent',
             summary: 'ו"ע לע"ע שונים בת"ל',
           },
@@ -7463,8 +6916,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'diagonalization_compute',
         points: 25,
@@ -7493,10 +6944,10 @@ export const EXAMS: Exam[] = [
   //  to distinguish it from Avraham's Moed B that year.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2024_ג_I',
+    code: '2024s_ב_I',
     source: '80135_2024_2_2_1',
     year: 2024,
-    moed: 'ג',
+    moed: 'ב',
     semester: 'spring',
     date: '03.09.24',
     lecturers: ["פרופ' אלכס גורביץ'", "אורי פרזנצ'בסקי"],
@@ -7516,7 +6967,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
         type: 'compute',
         topic: 'determinant_basics',
         summary:
@@ -7525,25 +6975,24 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'א',
         type: 'counterexample',
-        topic: 'invariant_subspace',
+        topic: 'commuting_operators',
+        topics: ['invariant_subspace'],
         summary:
           '$S\\circ T=T\\circ S$, $\\lambda$ ע"ע של $S$, $V_\\lambda$ המרחב העצמי. הוכיחו/הפריכו: (א) $\\lambda$ בהכרח ע"ע של $T$; (ב) $V_\\lambda$ בהכרח $T$-אינווריאנטי',
       },
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ב',
-        type: 'true_false',
-        topic: 'matrix_similarity',
+        type: 'compute',
+        topic: 'diagonalization',
+        topics: ['char_polynomial', 'matrix_similarity'],
         summary:
           'האם $A=\\begin{pmatrix}0&2&0\\\\3&0&2\\\\5&3&0\\end{pmatrix}$, $B=\\begin{pmatrix}0&2&0\\\\4&0&2\\\\5&2&0\\end{pmatrix}\\in M_3(\\mathbb{C})$ דומות? הסבירו',
       },
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_operator',
         summary:
@@ -7552,7 +7001,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'cauchy_schwarz',
         summary:
@@ -7561,7 +7009,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'ב',
         type: 'proof_short',
         topic: 'nilpotent_classify',
         summary:
@@ -7570,7 +7017,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q7',
         number: 7,
-        chapter: 'ג',
         type: 'compute',
         topic: 'gram_schmidt',
         summary:
@@ -7579,7 +7025,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q8',
         number: 8,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_projection',
         summary:
@@ -7588,7 +7033,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q9',
         number: 9,
-        chapter: 'ג',
         type: 'compute',
         topic: 'spectral_theorem_real',
         summary:
@@ -7602,7 +7046,7 @@ export const EXAMS: Exam[] = [
   //  is תשפ"ה (header typo).
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2025_א_I',
+    code: '2025w_א_I',
     source: '80135_2025_1_1_1',
     year: 2025,
     moed: 'א',
@@ -7624,8 +7068,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'diagonalization',
         points: 25,
@@ -7641,7 +7083,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'ב',
             type: 'proof_short',
-            topic: 'self_adjoint',
+            topic: 'normal_operator',
             summary: '$A$ נורמלית ⟹ ($A$ הרמיטית ⟺ הע"ע ממשיים)',
           },
         ],
@@ -7649,8 +7091,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'cyclic_subspace',
         topics: ['minimal_polynomial'],
@@ -7675,10 +7115,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'compute',
-        topic: 'matrix_similarity',
+        topic: 'diagonalization',
+        topics: ['matrix_similarity'],
         points: 25,
         summary:
           '(א) $A=\\begin{pmatrix}1&3\\\\0&2\\end{pmatrix}, B=\\begin{pmatrix}a&b\\\\4b&a\\end{pmatrix}\\in M_2(\\mathbb{C})$. עבור אילו ערכים של $a,b\\in\\mathbb{C}$ המטריצות דומות?; (ב) הוכיחו לכל $0<a,b,c,d\\in\\mathbb{R}$ מתקיים $\\frac{16}{a+b+c+d}\\leq\\frac{1}{a}+\\frac{1}{b}+\\frac{1}{c}+\\frac{1}{d}$ ותנו תנאי הכרחי ומספיק על $a,b,c,d$ למתי שוויון מתקיים',
@@ -7686,7 +7125,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             type: 'compute',
-            topic: 'matrix_similarity',
+            topic: 'diagonalization',
             summary: '$a,b\\in\\mathbb{C}$ עבורם $A,B$ דומות',
           },
           {
@@ -7700,8 +7139,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ב',
-        chapters: ['ב', 'ג'],
         type: 'compute',
         topic: 'jordan_form',
         points: 25,
@@ -7718,7 +7155,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'ב',
             type: 'proof_short',
-            topic: 'self_adjoint',
+            topic: 'spectral_theorem_real',
             summary: '$A\\in M_3(\\mathbb{R})$ צמודה לעצמה ⟹ קיימת $B$ צמודה לעצמה: $B^3=A$',
           },
         ],
@@ -7726,11 +7163,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
-        topic: 'matrix_similarity',
-        topics: ['jordan_form'],
+        topic: 'jordan_form',
+        topics: ['matrix_similarity'],
         points: 25,
         summary:
           '(א) $A\\in M_3(\\mathbb{C})$. הוכיחו כי $A$ דומה ל-$A^t$; (ב) $V$ ממ"פ פנימית מעל הממשיים ויהיו $v,u\\in V$. הוכיחו: $\\|v\\|=\\|u\\|$ אמ"מ $u+v\\perp u-v$. האם הטענה נכונה גם מעל המרוכבים? הוכיחו או תנו דוגמא נגדית',
@@ -7738,7 +7173,7 @@ export const EXAMS: Exam[] = [
           {
             id: 'א',
             type: 'proof_short',
-            topic: 'matrix_similarity',
+            topic: 'jordan_form',
             summary: '$A\\in M_3(\\mathbb{C})$ דומה ל-$A^t$',
           },
           {
@@ -7757,7 +7192,7 @@ export const EXAMS: Exam[] = [
   //  Distinct from Moed A (23.2.25): 5 questions, each with parts A/B.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2025_ב_I',
+    code: '2025w_ב_I',
     source: '80135_2025_1_2_1',
     year: 2025,
     moed: 'ב',
@@ -7780,8 +7215,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'char_polynomial',
         topics: ['trace_basics'],
@@ -7808,8 +7241,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'compute',
         topic: 'diagonalization_compute',
         points: 25,
@@ -7833,8 +7264,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'cayley_hamilton',
         points: 25,
@@ -7858,8 +7287,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'cyclic_subspace',
         points: 25,
@@ -7884,10 +7311,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'א',
-        chapters: ['א', 'ג'],
         type: 'proof_short',
         topic: 'diagonalization',
+        topics: ['minimal_polynomial'],
         points: 25,
         summary:
           '(א) $A\\in M_n(\\mathbb{R})$, $A^2=I$; אם $1$ הוא הע"ע היחיד של $A$ ⟹ $A=I$; (ב) $V=M_2(\\mathbb{R})$, $\\langle A,B\\rangle=\\mathrm{trace}(A^tB)$, $W=\\mathrm{span}\\left\\{\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}\\right\\}$; חשבו $P_W\\left(\\begin{pmatrix}1&2\\\\0&0\\end{pmatrix}\\right)$',
@@ -7938,7 +7364,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'eigenvalue_definition',
         summary:
@@ -7947,7 +7372,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'א',
         type: 'compute',
         topic: 'diagonalization',
         summary:
@@ -7956,20 +7380,19 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'diagonalization',
+        topics: ['projection_reflection'],
         summary:
           '$\\sigma:\\{1,\\ldots,n\\}\\to\\{1,\\ldots,n\\}$ תמורה עם $\\sigma^2=Id$, ו-$P_\\sigma=(p_{ij})\\in M_n(\\mathbb{R})$ מטריצת התמורה ($p_{ij}=1$ אם $i=\\sigma(j)$, אחרת $0$). א) הוכיחו: $P_\\sigma$ לכסינה ו-$1$ ע"ע של $P_\\sigma$; ב) הוכיחו: $\\dim(V_1)\\geq\\frac{n}{2}$, כאשר $V_1$ המרחב העצמי של $P_\\sigma$ לע"ע $1$',
         subparts: [
           { id: 'א', topic: 'diagonalization', summary: '$P_\\sigma$ לכסינה ו-$1$ ע"ע שלה' },
-          { id: 'ב', topic: 'alg_geo_multiplicity', summary: '$\\dim V_1\\geq\\frac{n}{2}$' },
+          { id: 'ב', topic: 'diagonalization', summary: '$\\dim V_1\\geq\\frac{n}{2}$' },
         ],
       },
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'jordan_form',
         summary:
@@ -7978,7 +7401,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
         type: 'compute',
         topic: 'orthogonal_projection',
         topics: ['orthogonal_complement'],
@@ -8003,7 +7425,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'cauchy_schwarz',
         summary:
@@ -8012,7 +7433,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q7',
         number: 7,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_complement',
         summary:
@@ -8021,7 +7441,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q8',
         number: 8,
-        chapter: 'ג',
         type: 'compute',
         topic: 'gram_schmidt',
         summary:
@@ -8030,10 +7449,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q9',
         number: 9,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'spectral_theorem_real',
-        topics: ['orthogonal_operator'],
+        topics: ['orthogonal_operator', 'projection_reflection'],
         summary:
           '$V$ ממ"פ נוצר סופית, $T:V\\to V$ אופ\' אורתוגונלי עם $T^2=Id$. הוכיחו: $T$ לכסין אורתוגונלית',
       },
@@ -8068,7 +7486,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'diagonalization',
         summary:
@@ -8077,7 +7494,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ב',
         type: 'compute',
         topic: 'nilpotent_basic',
         summary:
@@ -8086,7 +7502,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'minimal_polynomial',
         topics: ['char_polynomial'],
@@ -8096,7 +7511,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'jordan_form',
         summary:
@@ -8105,7 +7519,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'inner_product_axioms',
         topics: ['spectral_theorem_real'],
@@ -8123,7 +7536,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'cauchy_schwarz',
         summary:
@@ -8132,7 +7544,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q7',
         number: 7,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_operator',
         summary:
@@ -8141,7 +7552,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q8',
         number: 8,
-        chapter: 'ג',
         type: 'compute',
         topic: 'gram_schmidt',
         topics: ['orthogonal_complement'],
@@ -8151,7 +7561,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q9',
         number: 9,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_operator',
         topics: ['orthogonal_complement'],
@@ -8166,7 +7575,7 @@ export const EXAMS: Exam[] = [
   //  any project PDF. verified:false = not page-checked, but user-attested.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2026_ב_I',
+    code: '2026w_ב_I',
     year: 2026,
     moed: 'ב',
     semester: 'winter',
@@ -8188,7 +7597,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
         type: 'compute',
         topic: 'char_polynomial',
         summary:
@@ -8197,7 +7605,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_operator',
         summary:
@@ -8206,15 +7613,13 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'ג',
         type: 'compute',
-        topic: 'spectral_theorem_real',
+        topic: 'diagonalization_compute',
         summary: 'מצאו בסיס ו"ע לאופרטור $(x,y,z)\\mapsto(ax+by+bz,\\,bx+ay+bz,\\,bx+by+az)$',
       },
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_complement',
         summary: 'הוכיחו: $(U+W)^\\perp=U^\\perp\\cap W^\\perp$',
@@ -8222,7 +7627,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'cayley_hamilton',
         summary: 'הוכיחו: $A$ הפיכה ⟹ קיים $Q\\in F[x]$: $A^{-1}=Q(A)$ (קיילי-המילטון)',
@@ -8230,7 +7634,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'cauchy_schwarz',
         summary:
@@ -8239,7 +7642,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q7',
         number: 7,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'cyclic_subspace',
         summary: '$p_T=x^2+4\\in\\mathbb{R}[x]$ ⟹ $Z_{T,v}=V$ לכל $v\\neq0$ ($T$ פרימיטיבי)',
@@ -8247,7 +7649,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q8',
         number: 8,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'self_adjoint',
         summary:
@@ -8256,15 +7657,14 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q9',
         number: 9,
-        chapter: 'א',
         type: 'proof_short',
-        topic: 'eigenvalue_definition',
+        topic: 'diagonalization',
+        topics: ['minimal_polynomial'],
         summary: '$A^2=I$, הע"ע היחיד הוא $1$ ⟹ $A=I$',
       },
       {
         id: 'Q10',
         number: 10,
-        chapter: 'ג',
         type: 'compute',
         topic: 'orthogonal_projection',
         summary:
@@ -8278,7 +7678,7 @@ export const EXAMS: Exam[] = [
   //  questions only — the handwritten solution and grade report are not indexed.
   // ════════════════════════════════════════════════════════════════
   {
-    code: '2026_א_I',
+    code: '2026w_א_I',
     year: 2026,
     moed: 'א',
     semester: 'winter',
@@ -8307,8 +7707,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q1',
         number: 1,
-        chapter: 'א',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'minimal_polynomial',
         points: 20,
         summary:
@@ -8317,8 +7716,7 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q2',
         number: 2,
-        chapter: 'ב',
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'jordan_chain',
         points: 20,
         summary:
@@ -8327,9 +7725,9 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q3',
         number: 3,
-        chapter: 'א',
         type: 'proof_short',
         topic: 'diagonalization',
+        topics: ['minimal_polynomial', 'projection_reflection', 'commuting_operators'],
         points: 14,
         summary:
           '$T\\circ T\\circ T=T$; (א) הוכיחו $T$ לכסין; (ב) קיימים $T_1$ אידמפוטנטי ו-$T_2$ אינוולוציה מתחלפים עם $T=T_1\\circ T_2$',
@@ -8337,7 +7735,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q4',
         number: 4,
-        chapter: 'ב',
         type: 'compute',
         topic: 'jordan_form',
         points: 14,
@@ -8347,7 +7744,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q5',
         number: 5,
-        chapter: 'ג',
         type: 'counterexample',
         topic: 'norm_basics',
         points: 14,
@@ -8357,7 +7753,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q6',
         number: 6,
-        chapter: 'ג',
         type: 'compute',
         topic: 'cauchy_schwarz',
         points: 14,
@@ -8367,7 +7762,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q7',
         number: 7,
-        chapter: 'ג',
         type: 'compute',
         topic: 'orthogonal_projection',
         points: 14,
@@ -8393,7 +7787,6 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q8',
         number: 8,
-        chapter: 'ג',
         type: 'proof_short',
         topic: 'orthogonal_operator',
         points: 14,
@@ -8403,9 +7796,8 @@ export const EXAMS: Exam[] = [
       {
         id: 'Q9',
         number: 9,
-        chapter: 'ג',
         type: 'compute',
-        topic: 'unitary_diagonalization',
+        topic: 'spectral_theorem_complex',
         points: 14,
         summary:
           '$A=\\begin{pmatrix}2&i\\\\z&2\\end{pmatrix}\\in M_2(\\mathbb{C})$; (א) עבור אילו $z$ היא לכסינה אוניטרית; (ב) עבור $z=i$ מצאו $U$ אוניטרית עם $U^{-1}AU$ אלכסונית',

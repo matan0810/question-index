@@ -49,6 +49,18 @@ export interface MissingQuestion {
 
 export type Question = FullQuestion | MissingQuestion;
 
+/**
+ * A question as a course's exams.ts writes it. A course whose topics each name their chapter
+ * (`TOPIC_CHAPTER`) leaves the chapters out: they follow from the topics.
+ */
+export type QuestionEntry =
+  (Omit<FullQuestion, 'chapter'> & { chapter?: string }) | MissingQuestion;
+
+/** An exam as a course's exams.ts writes it (`QuestionEntry`). */
+export interface ExamEntry extends Omit<Exam, 'questions'> {
+  questions: QuestionEntry[];
+}
+
 export interface ExamPart {
   name: string;
   points?: number;
@@ -60,7 +72,12 @@ export interface ExamPart {
 }
 
 export interface Exam {
-  /** Unique in the course: `<year>[w]_[קיץ_]<session>_<form>`, such as `2024_א_I`. */
+  /**
+   * Unique in the course and never reused: `<year>[w|s]_[קיץ_]<session>_<form>`, such as
+   * `2024w_א_I`. `w` marks a winter exam, `s` a spring one, `קיץ_` a summer one; a course
+   * names the semester whenever it has exams of more than one. Saved progress and addresses
+   * name questions by it, so a change goes into the course's `RENAMED`.
+   */
   code: string;
   year: number;
   moed: Moed;
@@ -155,6 +172,17 @@ export interface ExamFormat {
   shape: ExamShape;
 }
 
+/**
+ * Old names and the names they have now, so what students saved and the addresses they shared
+ * keep working (`src/utils/renames.ts`). Kept for good: an old address can come back any time.
+ */
+export interface Renamed {
+  /** Exam codes. A question's key (`<code>__<id>`) follows its exam's code. */
+  exams?: Record<string, string>;
+  topics?: Record<string, string>;
+  types?: Record<string, string>;
+}
+
 export interface CourseData {
   id: string;
   COURSE: Course;
@@ -169,7 +197,14 @@ export interface CourseData {
   TRAPS: Trap[];
   EXAM_FORMAT: ExamFormat;
   QUESTION_TYPES: Record<string, QuestionType>;
+  RENAMED?: Renamed;
   TOPIC_HE: Record<string, string>;
+  /**
+   * Each topic's chapter, where the chapters are parts of the syllabus: then a question's
+   * chapter is its main topic's, and it is in every chapter its main topic and its parts'
+   * topics belong to. Without it, each question names its chapter.
+   */
+  TOPIC_CHAPTER?: Record<string, string>;
   isExcluded: (topic: string) => boolean;
   EXAMS: Exam[];
 }

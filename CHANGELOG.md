@@ -15,6 +15,24 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - Algebra 2 (80135): two new traps, "A is similar to its transpose" and "diagonalizable and
   ker ∩ Im", and the traps' question lists checked again: questions that did not fit removed,
   missed ones added.
+- Algebra 2 (80135): a third new trap, "$(v,fv,\ldots,f^{h-1}v)$ is independent", with the six
+  exams that asked it.
+
+### Changed
+
+- Algebra 2 (80135): four question types with written rules: "proof from the course" (a
+  theorem proved in the course), "proof", "computation" (a concrete object, even when it asks
+  "is it…") and "prove or refute". True/false questions joined "prove or refute", and
+  "applying a definition" joined "proof from the course". Every question was tagged again by
+  these rules and by "the main topic is what the grader checks".
+- Algebra 2 (80135): two new topics, commuting operators and projection and reflection
+  ($f^2=f$, $f^2=I$); small topics merged into their neighbours (generalized eigenspaces into
+  primary decomposition, multiplicities into diagonalizability, Riesz into the adjoint, unitary
+  diagonalization into the complex spectral theorem, and others), and empty ones removed. A
+  question's chapter now follows from its topics, so the two can no longer disagree.
+- Algebra 2 (80135): exam codes follow one scheme (year, winter or spring, moed). Saved marks,
+  plans and shared links that use the old codes, topics or types move to the new ones by
+  themselves. The 2024 exam listed as moed ג is moed ב, as its paper says.
 
 ### Fixed
 
