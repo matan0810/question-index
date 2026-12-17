@@ -14,6 +14,8 @@ server and its own sign-in; none depends on another.
 - **What both ends check** lives in `shared/` (`report.ts`: the kinds, the caps, the parsing),
   so the site and the Worker run the same code. The Worker knows every real question from the
   site's own course data (`worker/src/questions.ts`): a report of anything else is refused.
+  A report of an exam's format (kind `format`, `0002_format_reports.sql`) names a real course
+  and no question.
 
 ## How it is deployed
 

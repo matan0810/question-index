@@ -5,8 +5,11 @@ import { record } from './json.ts';
  * The same checks run on both ends (SERVER.md in project-template: `shared/`).
  */
 
-/** What can be wrong, a closed list; the interface names each in `src/strings.ts`. */
-export const REPORT_KINDS = ['topic', 'wording', 'other'] as const;
+/** What can be wrong in a question, a closed list; the interface names each in `src/strings.ts`. */
+export const QUESTION_REPORT_KINDS = ['topic', 'wording', 'other'] as const;
+export type QuestionReportKind = (typeof QUESTION_REPORT_KINDS)[number];
+/** Every kind: a question's, or "format", a lecturer's exam format the site does not know yet. */
+export const REPORT_KINDS = [...QUESTION_REPORT_KINDS, 'format'] as const;
 export type ReportKind = (typeof REPORT_KINDS)[number];
 
 /** The student's own words: optional, except for "other", and capped. */
@@ -23,7 +26,7 @@ export const REPORT_KEEP_DAYS = 90;
 export interface Report {
   /** The course's id, as in the site's addresses (`#/course/<id>`). */
   course: string;
-  /** The question's key (`questionKey`). */
+  /** The question's key (`questionKey`); empty for a report of the exam format. */
   question: string;
   kind: ReportKind;
   text: string;
@@ -47,8 +50,9 @@ export function cleanReportText(raw: string): string {
 }
 
 /**
- * A report from a request body, or undefined. `known` says whether a question exists: a
- * report names a real question of a real course, or none at all.
+ * A report from a request body, or undefined. `known` says whether a question exists, and for
+ * an empty question whether the course does: a report names a real question of a real course,
+ * or, about the exam format alone, a real course and no question.
  */
 export function parseReport(
   value: unknown,
@@ -60,9 +64,10 @@ export function parseReport(
   const raw = body.text ?? '';
   if (typeof course !== 'string' || typeof question !== 'string') return undefined;
   if (!isKind(kind) || typeof raw !== 'string') return undefined;
+  if ((kind === 'format') !== (question === '')) return undefined;
   if (course.length > 20 || question.length > 100 || !known(course, question)) return undefined;
   const text = cleanReportText(raw);
   if ([...text].length > REPORT_TEXT_MAX) return undefined;
-  if (kind === 'other' && !text) return undefined;
+  if ((kind === 'other' || kind === 'format') && !text) return undefined;
   return { course, question, kind, text };
 }

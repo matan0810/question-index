@@ -44,6 +44,12 @@ describe('reports', () => {
     expect(stored()).toEqual([good]);
   });
 
+  it('keeps a report of an exam format, which names a course and no question', async () => {
+    const body = { course: good.course, question: '', kind: 'format', text: '6 שאלות, עונים על 5' };
+    expect((await call('POST', '/reports', { body })).status).toBe(201);
+    expect(stored()).toEqual([body]);
+  });
+
   it('keeps it clean of hidden characters', async () => {
     const body = { ...good, text: ' a‮b\u0000c\n\n\n\nd ' };
     expect((await call('POST', '/reports', { body })).status).toBe(201);
@@ -58,6 +64,13 @@ describe('reports', () => {
     ['an unknown field', { ...good, name: 'x' }],
     ['text too long', { ...good, text: 'א'.repeat(REPORT_TEXT_MAX + 1) }],
     ['"other" with no words', { ...good, kind: 'other', text: '  ' }],
+    ['no question for a question kind', { ...good, question: '' }],
+    ['a question with a format report', { ...good, kind: 'format', text: 'x' }],
+    ['a format report with no words', { ...good, question: '', kind: 'format', text: '' }],
+    [
+      'a format report of an unknown course',
+      { course: 'nope', question: '', kind: 'format', text: 'x' },
+    ],
     ['text that is not text', { ...good, text: 5 }],
     ['not an object', [good]],
   ])('refuses %s', async (_, body) => {

@@ -19,5 +19,6 @@ const KNOWN = new Map(
   }),
 );
 
+/** Whether a question exists; for an empty question, whether the course does. */
 export const isKnownQuestion = (course: string, question: string): boolean =>
-  KNOWN.get(course)?.has(question) ?? false;
+  question === '' ? KNOWN.has(course) : (KNOWN.get(course)?.has(question) ?? false);

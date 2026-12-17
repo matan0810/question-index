@@ -15,7 +15,7 @@ export interface DigestRow {
 }
 
 const COURSE = /^[a-z0-9-]{1,40}$/;
-const QUESTION = /^[^\s`|<>]{1,100}$/;
+const QUESTION = /^[^\s`|<>]{0,100}$/;
 
 function row(value: unknown): DigestRow | undefined {
   if (!isJson(value)) return undefined;
@@ -42,6 +42,7 @@ const KIND_NAMES: Record<ReportKind, string> = {
   topic: 'Wrong topic',
   wording: 'Wrong wording',
   other: 'Other',
+  format: 'Exam format',
 };
 
 /** A code block that no text inside can close: its fence is longer than any run of backticks. */
@@ -55,9 +56,13 @@ function quoted(text: string): string {
 export function digestMarkdown(rows: readonly DigestRow[], site: string): string {
   const base = site.endsWith('/') ? site : `${site}/`;
   const items = rows.map((r) => {
+    const words = r.text ? `\n\n${quoted(r.text)}` : '';
+    if (r.question === '') {
+      const link = `${base}#/course/${r.course}`;
+      return `### ${KIND_NAMES[r.kind]}: ${r.course}\n\n[Open the course](${link})${words}`;
+    }
     const [code = '', id = ''] = r.question.split('__');
     const link = `${base}#/course/${r.course}?tab=exams&exam=${encodeURIComponent(code)}`;
-    const words = r.text ? `\n\n${quoted(r.text)}` : '';
     return `### ${KIND_NAMES[r.kind]}: ${r.course}, ${code}, question ${id}\n\n[Open the exam](${link})${words}`;
   });
   return [

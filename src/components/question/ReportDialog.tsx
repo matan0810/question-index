@@ -1,6 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import Dialog from '../ui/Dialog';
-import { REPORT_KINDS, REPORT_TEXT_MAX, type ReportKind } from '../../../shared/report';
+import {
+  QUESTION_REPORT_KINDS,
+  REPORT_TEXT_MAX,
+  type QuestionReportKind,
+} from '../../../shared/report';
 import { sendReport, type SendResult } from '../../api/server';
 import type { Exam } from '../../courses/types';
 import {
@@ -29,7 +33,7 @@ const CLOSE_AFTER_MS = 1200;
 // One question, "מה לא נכון?", answered in a tap, in a few words, or both, and one button.
 // Words alone are sent as "other", the one answer that needs them. Escape and the backdrop close it; once sent it closes by itself.
 export default function ReportDialog({ course, exams, questionKey, onClose }: Props) {
-  const [kind, setKind] = useState<ReportKind | null>(null);
+  const [kind, setKind] = useState<QuestionReportKind | null>(null);
   const [text, setText] = useState('');
   const [stage, setStage] = useState<Stage>('form');
   const textId = useId();
@@ -61,7 +65,7 @@ export default function ReportDialog({ course, exams, questionKey, onClose }: Pr
         </p>
       )}
       <div className="plan-chips report-kinds">
-        {REPORT_KINDS.map((k, i) => (
+        {QUESTION_REPORT_KINDS.map((k, i) => (
           <button
             key={k}
             ref={i === 0 ? first : undefined}

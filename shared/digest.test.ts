@@ -25,6 +25,14 @@ describe('the daily digest', () => {
     );
   });
 
+  it('links a report of an exam format to its course', () => {
+    const md = digestMarkdown([{ ...ok, question: '', kind: 'format' }], 'https://s/');
+    expect(md).toContain(
+      '### Exam format: discrete\n\n[Open the course](https://s/#/course/discrete)',
+    );
+    expect(parseRows([{ results: [{ ...ok, question: '', kind: 'format' }] }])).toHaveLength(1);
+  });
+
   it("keeps a student's words inert, however many backticks they hold", () => {
     const text = 'see ```\n@owner [x](https://evil.example)';
     const md = digestMarkdown([{ ...ok, kind: 'other', text }], 'https://s/');
