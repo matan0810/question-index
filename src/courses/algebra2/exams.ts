@@ -641,6 +641,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'determinant_basics',
         points: 25,
         summary: '$\\det A\\neq0$ ⟺ שורות $A$ בת"ל',
+        wording: {
+          text: 'תהי $A$ מטריצה ריבועית מעל שדה $F$. הוכיחו כי הדטרמיננטה של $A$ אינה אפס אם ורק אם השורות של $A$ בלתי תלויות לינארית.',
+        },
       },
       {
         id: 'Q2',
@@ -649,6 +652,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'spectral_theorem_complex',
         points: 25,
         summary: '$V$ ממ"פ מעל $\\mathbb{C}$, $T$ נורמלית ⟹ קיים בסיס אורתונורמלי של ו"ע',
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{C}$, ותהי $T:V\\to V$ העתקה נורמלית. הוכיחו כי קיים בסיס אורתונורמלי ל-$V$ המורכב מוקטורים עצמיים של $T$.',
+        },
       },
       {
         id: 'Q3',
@@ -671,6 +677,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$B=(i+j-1)_{i,j=1}^n$: $\\det B=0$ ⟺ $n>2$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'נתונה $A=\\begin{pmatrix}x&c&c&c\\\\c&x&c&c\\\\c&c&x&c\\\\c&c&c&x\\end{pmatrix}$ כאשר $c$ קבוע. תנו נוסחא מפורשת לדטרמיננטה של $A$, ופתרו את המשוואה $\\det(A)=0$.',
+            },
+            {
+              id: 'ב',
+              text: 'נתונה המטריצה $B=\\begin{pmatrix}1&2&\\cdots&n-1&n\\\\2&3&\\dots&n&n+1\\\\3&4&\\cdots&n+1&n+2\\\\\\vdots&\\vdots&\\cdots&\\vdots&\\vdots\\\\n&n+1&\\cdots&2n-2&2n-1\\end{pmatrix}$. הוכיחו שהדטרמיננטה של $B$ שווה ל-0 אם ורק אם $n>2$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -680,6 +698,9 @@ export const EXAMS: ExamEntry[] = [
         points: 25,
         summary:
           '$\\mathrm{rank}(\\mathrm{adj}(A))=n,1,0$ לפי $\\mathrm{rank}(A)=n,\\,n-1,\\,\\leq n-2$',
+        wording: {
+          text: 'תהי $A$ מטריצה ריבועית מסדר $n$. הוכיחו: $rank(adj(A))=\\begin{cases}n&rank(A)=n\\\\1&rank(A)=n-1\\\\0&rank(A)\\le n-2\\end{cases}$.',
+        },
       },
       {
         id: 'Q5',
@@ -690,6 +711,9 @@ export const EXAMS: ExamEntry[] = [
         points: 25,
         summary:
           'אילו מבין $\\begin{pmatrix}2&8\\\\2&2\\end{pmatrix},\\begin{pmatrix}2&0\\\\2&2\\end{pmatrix},\\begin{pmatrix}2&4\\\\4&2\\end{pmatrix},\\begin{pmatrix}6&0\\\\0&-2\\end{pmatrix}$ דומות?',
+        wording: {
+          text: 'אלו מבין המטריצות הבאות דומות? נמקו והסבירו את תשובתכם.\n$A=\\begin{pmatrix}2&8\\\\2&2\\end{pmatrix},\\ B=\\begin{pmatrix}2&0\\\\2&2\\end{pmatrix},\\ C=\\begin{pmatrix}2&4\\\\4&2\\end{pmatrix},\\ D=\\begin{pmatrix}6&0\\\\0&-2\\end{pmatrix}$',
+        },
       },
     ],
   },
@@ -740,6 +764,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           '(א) הגדירו משלים אורתוגונלי וסכום ישר; (ב) $V=U\\oplus U^\\perp$; (ג) $(U^\\perp)^\\perp=U$',
+        wording: {
+          text: "יהי $V$ מרחב מכפלה פנימית ממימד סופי ויהיו $U,U'\\subseteq V$ תתי-מרחבים.\nא. הגדר את המשלים האורתוגונלי של $U$ ואת המושג סכום ישר של $U$ ושל $U'$.\nב. הוכח ש-$U\\oplus U^\\perp=V$.\nג. הוכח ש-$(U^\\perp)^\\perp=U$.",
+        },
       },
       {
         id: 'Q2',
@@ -749,6 +776,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           'שקילות (מ"פ מרוכב): (א) $T$ אוניטרית; (ב) $T^{-1}=T^*$; (ג) שומרת בסיס אורתונורמלי',
+        wording: {
+          text: 'תהי $T:V\\to V$ העתקה לינארית במרחב מכפלה פנימית מרוכב. הוכח שהתנאים הבאים שקולים:\nא. $T$ אוניטארית (הגדר מושג זה).\nב. $T$ הפיכה ו-$T^{-1}=T^*$.\nג. $T$ מעבירה כל בסיס אורתונורמלי לבסיס אורתונורמלי.',
+        },
       },
       {
         id: 'Q3',
@@ -771,6 +801,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'הגדירו פולינום מינימלי והוכיחו שהוא מחלק את הפולינום האופייני',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'נסח והוכח את משפט קיילי-המילטון במקרה של מטריצות $A\\in M_n(\\mathbb{C})$.',
+            },
+            {
+              id: 'ב',
+              text: 'הגדר את הפולינום המינימלי של מטריצה $A\\in M_n(\\mathbb{C})$ והוכח שהוא מחלק את הפולינום האופייני.',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -780,6 +822,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           "$A=\\begin{pmatrix}5&0&0&0\\\\1&4&0&0\\\\2&3&3&0\\\\4&5&6&3\\end{pmatrix}$: (א) צורת ז'ורדן של $A$; (ב) $P$ הפיכה כך ש-$P^{-1}AP$ היא צורת ז'ורדן",
+        wording: {
+          text: "נתונה המטריצה $A=\\begin{pmatrix}5&0&0&0\\\\1&4&0&0\\\\2&3&3&0\\\\4&5&6&3\\end{pmatrix}$\nא. מצא את צורת ז'ורדן של $A$.\nב. מצא מטריצה הפיכה $P$ כך ש-$P^{-1}AP$ היא צורת ז'ורדן של $A$.",
+        },
       },
       {
         id: 'Q5',
@@ -789,6 +834,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           'מ"פ לא סטנדרטית $\\langle u,v\\rangle=v^tAu$, $A=\\begin{pmatrix}2&-1&0\\\\-1&2&0\\\\0&0&3\\end{pmatrix}$; בסיס אורתונורמלי',
+        wording: {
+          text: 'ב-$\\mathbb{R}^3$ נגדיר מכפלה פנימית לא סטנדרטית על ידי $\\langle v,u\\rangle=v^tAu$ כאשר $A=\\begin{pmatrix}2&-1&0\\\\-1&2&0\\\\0&0&3\\end{pmatrix}$\nמצא בסיס אורתונורמלי למרחב מכפלה פנימית זה (אין צורך להוכיח שזו אכן מכפלה פנימית).',
+        },
       },
       {
         id: 'Q6',
@@ -798,6 +846,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           '$A=\\begin{pmatrix}2&-1&-1\\\\-1&2&-1\\\\-1&-1&2\\end{pmatrix}$; מצאו $P$ אורתוגונלית ו-$D$ אלכסונית: $A=PDP^{-1}$',
+        wording: {
+          text: 'נתונה המטריצה $A=\\begin{pmatrix}2&-1&-1\\\\-1&2&-1\\\\-1&-1&2\\end{pmatrix}$\nמצא מטריצה אורתוגונלית $P$ ומטריצה אלכסונית $D$ כך ש-$A=PDP^{-1}$.',
+        },
       },
       {
         id: 'Q7',
@@ -806,6 +857,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'normal_operator',
         points: 6,
         summary: '$A$ נורמלית, $p\\in\\mathbb{C}[t]$ ⟹ $p(A)$ נורמלית?',
+        wording: {
+          text: 'נכון או לא נכון: אם $A\\in M_n(\\mathbb{C})$ מטריצה נורמלית, $p\\in\\mathbb{C}[t]$ פולינום, אז $p(A)$ נורמלית.',
+        },
       },
       {
         id: 'Q8',
@@ -815,6 +869,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['matrix_similarity'],
         points: 6,
         summary: 'ל-$A$ יש $n$ ע"ע שונים, $A,B$ אותו פולינום אופייני ⟹ דומות?',
+        wording: {
+          text: 'נכון או לא נכון: תהיינה $A,B\\in M_n(F)$ כך של-$A$ יש $n$ ערכים עצמיים שונים. אם ל-$A$ ול-$B$ יש אותו פולינום אופייני אז הן דומות.',
+        },
       },
       {
         id: 'Q9',
@@ -823,6 +880,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'nilpotent_basic',
         points: 6,
         summary: 'לכל $v$ קיים $k$: $T^kv=0$ ⟹ $T$ נילפוטנטי?',
+        wording: {
+          text: 'נכון או לא נכון: יהי $V$ מרחב ווקטורי ממימד $n$. אם $T:V\\to V$ העתקה לינארית כך שלכל $v\\in V$ קיים $k$ כך ש-$T^kv=0$ אז $T$ נילפוטנטית.',
+        },
       },
       {
         id: 'Q10',
@@ -833,6 +893,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$A,B\\in M_n(\\mathbb{C})$ עם $f_A=f_B=(t-1)^3(t-2)^2(t-3)$ ו-$m_A=m_B=(t-1)^2(t-2)(t-3)$ ⟹ דומות?',
+        wording: {
+          text: 'נכון או לא נכון: כל שתי מטריצות $A,B\\in M_n(\\mathbb{C})$ שמקיימות $f_A(t)=f_B(t)=(t-1)^3(t-2)^2(t-3)$, $m_A(t)=m_B(t)=(t-1)^2(t-2)(t-3)$. הן דומות.',
+        },
       },
       {
         id: 'Q11',
@@ -841,6 +904,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'diagonalization',
         points: 6,
         summary: '(א) $T$ לכסינה ⟹ $T^2$ לכסינה? (ב) $T^2$ לכסינה ⟹ $T$ לכסינה?',
+        wording: {
+          text: 'נכון או לא נכון: תהי $T$ העתקה לינארית.\nא. אם $T$ ניתנת לליכסון אז גם $T^2$ ניתנת לליכסון.\nב. אם $T^2$ ניתנת לליכסון אז גם $T$ ניתנת לליכסון.',
+        },
       },
     ],
   },
@@ -904,6 +970,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'קבוצה אורתונורמלית היא בלתי תלויה לינארית',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'נסח והוכח את אי-שיוויון קושי-שוורץ במרחב מכפלה פנימית. ציין במפורש מתי מתקיים שיוויון. (למי שמעדיף, מותר להניח שמרחב המכפלה הפנימית הוא מעל המספרים הממשיים).',
+            },
+            {
+              id: 'ב',
+              text: 'הוכח שקבוצה אורתונורמלית של וקטורים במרחב מכפלה פנימית היא בלתי תלויה לינארית.',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -913,6 +991,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           '$\\mathrm{char}\\,F\\neq2$: (א) לכל תבנית בילינארית קיים בסיס שבו $[f]_B$ אלכסונית; (ב) $F=\\mathbb{C}$ ⟹ ייצוג $I_r$, מספר ה-1-ים יחיד',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי ממימד סופי מעל שדה $F$ עם מציין שונה מ-2.\nא. הוכח שלכל תבנית בילינארית $f:V\\times V\\to F$ קיים בסיס $B$ של $V$ כך שמטריצת הייצוג $[f]_B$ היא אלכסונית.\nב. אם $F=\\mathbb{C}$, הוכח שניתן לבחור את הבסיס $B$ כך שמתקיים $[f]_B=\\left(\\begin{array}{c|c}\\begin{matrix}1&&\\\\&\\ddots&\\\\&&1\\end{matrix}&0\\\\\\hline0&0\\end{array}\\right)$ ומספר ה-1-ים נקבע ביחידות.',
+        },
       },
       {
         id: 'Q3',
@@ -923,6 +1004,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           'שקילות: (א) $T$ נורמלית; (ב) $T=R+iS$ הרמיטיות מתחלפות; (ג) $T=HU=UH$, $H$ הרמיטית $U$ אוניטרית',
+        wording: {
+          text: "תהי $T:V\\to V$ העתקה לינארית במרחב מכפלה פנימית מרוכב ממימד סופי. הוכח שהתנאים הבאים שקולים:\nא. $T$ נורמלית.\nב. קיימות העתקות הרמיטיות $R,S:V\\to V$ כך ש-$T=R+iS$ וכך ש-$R\\circ S=S\\circ R$.\nג. קיימות העתקות $H,U:V\\to V$ כך ש-$H$ הרמיטית, $U$ אוניטארית ו-$T=H\\circ U=U\\circ H$.\n(רמז: מומלץ להוכיח בנפרד את השקילויות בין א' ל-ב' ובין א' ל-ג'.)",
+        },
       },
       {
         id: 'Q4',
@@ -933,6 +1017,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           "האם $A=\\begin{pmatrix}1&1&0&0\\\\0&-1&1&0\\\\0&0&1&1\\\\0&0&0&-1\\end{pmatrix}$ ו-$B=\\begin{pmatrix}0&1&0&1\\\\1&0&0&0\\\\0&0&0&1\\\\0&0&1&0\\end{pmatrix}$ דומות? (רמז: צורות ז'ורדן)",
+        wording: {
+          text: "נתונות המטריצות $A=\\begin{pmatrix}1&1&0&0\\\\0&-1&1&0\\\\0&0&1&1\\\\0&0&0&-1\\end{pmatrix},\\quad B=\\begin{pmatrix}0&1&0&1\\\\1&0&0&0\\\\0&0&0&1\\\\0&0&1&0\\end{pmatrix}$\nהאם הן דומות? הוכח טענתך. (רמז: מצא צורות ז'ורדן...)",
+        },
       },
       {
         id: 'Q5',
@@ -942,6 +1029,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           'מ"פ $\\langle v,u\\rangle=v^tAu$, $A=\\mathrm{diag}(1,2,3)$, $T=\\begin{pmatrix}1&2&3\\\\4&5&6\\\\7&8&9\\end{pmatrix}$; חשבו $T^*$',
+        wording: {
+          text: 'ב-$\\mathbb{R}^3$, נגדיר מכפלה פנימית לא סטנדרטית על ידי $\\langle v,u\\rangle=v^tAu$ כאשר $A=\\begin{pmatrix}1&0&0\\\\0&2&0\\\\0&0&3\\end{pmatrix}$\n(אין צורך להוכיח שזו אכן מכפלה פנימית). נתונה ההעתקה הלינארית $T\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}1&2&3\\\\4&5&6\\\\7&8&9\\end{pmatrix}\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}$\nחשב את ההעתקה הצמודה $T^*$.',
+        },
       },
       {
         id: 'Q6',
@@ -951,6 +1041,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           '$A=\\begin{pmatrix}1&0&i\\\\0&1&0\\\\-i&0&1\\end{pmatrix}$; מצאו $U$ אוניטרית ו-$D$ אלכסונית: $A=UDU^{-1}$',
+        wording: {
+          text: 'נתונה המטריצה $A=\\begin{pmatrix}1&0&i\\\\0&1&0\\\\-i&0&1\\end{pmatrix}$. מצא מטריצה אוניטארית $U$ ומטריצה אלכסונית $D$ כך ש-$A=UDU^{-1}$.',
+        },
       },
       {
         id: 'Q7',
@@ -961,6 +1054,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$A=\\begin{pmatrix}1&2&i&i\\\\3&4&i&i\\\\0&0&5&1\\\\0&0&1&0\\end{pmatrix}\\in M_4(\\mathbb{C})$; חשבו $\\lambda_1\\lambda_2\\lambda_3\\lambda_4$ ו-$\\lambda_1+\\lambda_2+\\lambda_3+\\lambda_4$',
+        wording: {
+          text: 'תהי $A\\in M_4(\\mathbb{C})$ המוגדרת על ידי $A=\\begin{pmatrix}1&2&i&i\\\\3&4&i&i\\\\0&0&5&1\\\\0&0&1&0\\end{pmatrix}$\n(כאן $i=\\sqrt{-1}$). יהיו $\\lambda_1,\\lambda_2,\\lambda_3,\\lambda_4$ הערכים העצמיים של $A$ כולל ריבוי. חשב את $\\lambda_1\\lambda_2\\lambda_3\\lambda_4$ ואת $\\lambda_1+\\lambda_2+\\lambda_3+\\lambda_4$\n(רמז: ניתן לפתור כמעט בלי חישובים.)',
+        },
       },
       {
         id: 'Q8',
@@ -970,6 +1066,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['matrix_similarity'],
         points: 6,
         summary: '$A,B\\in M_4(\\mathbb{C})$ אותו פולינום אופייני ומינימלי ⟹ דומות?',
+        wording: {
+          text: 'נכון או לא נכון: אם $A,B$ שתי מטריצות ב-$M_4(\\mathbb{C})$ עם אותו פולינום אופייני ואותו פולינום מינימלי אז הן דומות.',
+        },
       },
       {
         id: 'Q9',
@@ -978,6 +1077,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'unitary_operator',
         points: 6,
         summary: '$A$ אוניטרית וצמודה לעצמה ⟹ $A^2=I$?',
+        wording: {
+          text: 'נכון או לא נכון: אם $A\\in M_n(\\mathbb{C})$ אוניטארית וצמודה לעצמה אז $A^2=I$.',
+        },
       },
       {
         id: 'Q10',
@@ -986,6 +1088,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'nilpotent_basic',
         points: 6,
         summary: '(א) מכפלת נילפוטנטיות נילפוטנטית? (ב) סכום נילפוטנטיות נילפוטנטי?',
+        wording: {
+          text: 'נכון או לא נכון:\nא. מכפלה של שתי מטריצות נילפוטנטיות היא מטריצה נילפוטנטית.\nב. סכום של שתי מטריצות נילפוטנטיות היא מטריצה נילפוטנטית.',
+        },
       },
       {
         id: 'Q11',
@@ -995,6 +1100,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$T$ אוניטרית: (א) קיים $\\lambda$: $T-\\lambda I$ לא הפיכה; (ב) הפיכה ל-$|\\lambda|\\neq1$; (ג) ל-$|\\lambda|=1$',
+        wording: {
+          text: 'נכון או לא נכון: תהי $T$ העתקה לינארית אוניטארית במרחב מכפלה פנימית מרוכב ממימד סופי.\nא. קיים $\\lambda\\in\\mathbb{C}$ כך ש-$T-\\lambda I$ אינה הפיכה.\nב. $T-\\lambda I$ הפיכה לכל $\\lambda$ כך ש-$|\\lambda|\\ne1$.\nג. $T-\\lambda I$ הפיכה לכל $\\lambda$ כך ש-$|\\lambda|=1$.',
+        },
       },
     ],
   },
