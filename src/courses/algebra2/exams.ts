@@ -6101,6 +6101,17 @@ export const EXAMS: ExamEntry[] = [
             summary: 'ת"מ מקסימלי שעליו $A$ לכסין',
           },
         ],
+        wording: {
+          text: 'יהיו $V=\\mathbb{Q}^3$ ו-$A=\\begin{bmatrix}1&&\\\\1&2&1\\\\-1&&1\\end{bmatrix}\\in M_3(\\mathbb{Q})$.',
+          parts: [
+            {
+              id: 'i',
+              text: 'מצאו את $\\min_{e_1}(T)\\in\\mathbb{Q}[T]$ הפולינום המינימלי של $e_1=\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$ ביחס ל-$A$.',
+            },
+            { id: 'ii', text: "מצאו בסיס ז'ורדן עבור $A$." },
+            { id: 'iii', text: 'מצאו תת מרחב ממימד מקסימלי אשר הצמצום של $A$ אליו ניתן ללכסון.' },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -6128,6 +6139,17 @@ export const EXAMS: ExamEntry[] = [
             summary: '$A^{203}$',
           },
         ],
+        wording: {
+          text: 'תהי $A=\\begin{bmatrix}&i\\\\i&\\end{bmatrix}\\in M_2(\\mathbb{C})$.',
+          parts: [
+            { id: 'i', text: 'מצאו את כל הערכים העצמיים של $A$.' },
+            {
+              id: 'ii',
+              text: 'מצאו $D,U\\in M_2(\\mathbb{C})$ עם $U$ אוניטרית ו-$D$ אלכסונית אשר $D=U^*AU$.',
+            },
+            { id: 'iii', text: 'חשבו $A^{203}$.' },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -6138,6 +6160,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           '$V=\\mathbb{R}^3$ עם המ"פ הסקלרית הסטנ\', $U=\\{x-2y+2z=0\\}\\subseteq V$. הפעילו תהליך גרם-שמידט על $\\left(\\binom{2}{2,1},\\binom{0}{1,1}\\right)$ כדי לקבל בסיס אורתונורמלי ל-$U$. מצאו את ההטלה האורתוגונלית של $\\binom{3}{3,0}$ על $U^\\perp$, המשלים האורתוגונלי של $U$. חשבו את המרחק מ-$\\binom{3}{3,0}$ ל-$U$',
+        wording: {
+          text: 'יהיו $V=\\mathbb{R}^3$ עם המכפלה הסקלרית הסטנדרטית ו-$U\\le V$ תת מרחב מוגדר על ידי $U:=\\left\\{\\begin{bmatrix}x\\\\y\\\\z\\end{bmatrix}\\in\\mathbb{R}^3:x-2y+2z=0\\right\\}$\nהפעילו את הליך Gram-Schmidt על $\\left(\\begin{bmatrix}2\\\\2\\\\1\\end{bmatrix},\\begin{bmatrix}0\\\\1\\\\1\\end{bmatrix}\\right)$ כדי להפיק בסיס אורתונורמלי של $U$.\nמצאו את ההטלה האורתוגונלית של $\\begin{bmatrix}3\\\\3\\\\0\\end{bmatrix}$ על $U^{\\perp}$, המשלים האורתוגונלי של $U$.\nחשבו את המרחק של הווקטור $\\begin{bmatrix}3\\\\3\\\\0\\end{bmatrix}$ מ-$U$.',
+        },
       },
       {
         id: 'Q4',
@@ -6159,6 +6184,18 @@ export const EXAMS: ExamEntry[] = [
             summary: "$M_4$: דוגמה ל-$\\chi,m$ זהים אך ז'ורדן שונה",
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: "נניח כי $A,B\\in M_2(\\mathbb{C})$ שתי מטריצות עם אותו פולינום אופייני ואותו פולינום מינימלי. הוכיחו כי לשתיהן יש אותה צורת ז'ורדן.",
+            },
+            {
+              id: 'ב',
+              text: "תנו דוגמה לשתי מטריצות ז'ורדן שונות $A,B\\in M_4(\\mathbb{C})$ עם אותו פולינום אופייני ואותו פולינום מינימלי. הסבירו את תשובתכם.",
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -6168,6 +6205,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           '$A\\in M_2(\\mathbb{R})$ סימטרית. הוכיחו כי קיים $(u_1,u_2)$ בסיס אורתונורמלי של $\\mathbb{R}^2$ של ו"ע של $A$',
+        wording: {
+          text: 'תהי $A\\in M_2(\\mathbb{R})$ מטריצה סימטרית.\nהוכיחו כי קיים $(u_1,u_2)$ בסיס אורתונורמלי של $\\mathbb{R}^2$ של וקטורים עצמיים של $A$.',
+        },
       },
       {
         id: 'Q6',
@@ -6177,6 +6217,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           '$V$ מ"מ ממ"ס מעל שדה $\\mathbb{F}$, $f:V\\to V$ אופ\'. יהי $0\\neq v\\in V$ עבורו מתקיים $f^2v\\neq0$, $f^3v=0$. הוכיחו $(v,fv,f^2v)$ בלתי תלויה לינארית ב-$V$',
+        wording: {
+          text: 'יהיו $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$ ו-$f:V\\to V$ אופרטור לינארי.\nיהי $0\\ne v\\in V$ עבורו מתקיים $f^3v=0$, $f^2v\\ne0$.\nהוכיחו כי $(v,fv,f^2v)$ סדרה בלתי תלויה לינארית ב-$V$.',
+        },
       },
       {
         id: 'Q7',
@@ -6186,6 +6229,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           '$V$ מ"מ ממ"ס מעל שדה $\\mathbb{F}$, $f:V\\to V$ אופ\'. יהיו $P,Q\\in\\mathbb{F}[T]$ זרים זה לזה, קרי $\\gcd(P,Q)=1$. הוכיחו: $V=\\ker P(f)\\oplus\\ker Q(f)$ אם $P(f)Q(f)=0$',
+        wording: {
+          text: 'יהיו $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$ ו-$f:V\\to V$ אופרטור לינארי.\nיהיו $P,Q\\in\\mathbb{F}[T]$ זרים זה לזה, קרי $\\gcd(P,Q)=1$.\nהוכיחו כי אם $P(f)Q(f)=0$ אז $V=\\ker P(f)\\oplus\\ker Q(f)$.',
+        },
       },
       {
         id: 'Q8',
@@ -6195,6 +6241,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           '$V$ מ"מ ממ"ס מעל שדה $\\mathbb{F}$, $f:V\\to V$ אופ\' לינארי. יהיו $\\lambda\\in\\mathbb{F}$ ו-$\\mu(T)\\in\\mathbb{F}[T]$ הפ"מ של $f$. הוכיחו $\\lambda$ ע"ע של $f$ אם ורק אם $\\lambda$ שורש של $\\mu(T)$',
+        wording: {
+          text: 'יהיו $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$ ו-$f:V\\to V$ אופרטור לינארי.\nיהיו $\\lambda\\in\\mathbb{F}$ ו-$\\mu(T)\\in\\mathbb{F}[T]$ הפולינום המינימלי של $f$.\nהוכיחו כי $\\lambda$ ערך עצמי של $f$ אם ורק אם $\\lambda$ שורש של $\\mu(T)$.',
+        },
       },
       {
         id: 'Q9',
@@ -6216,6 +6265,16 @@ export const EXAMS: ExamEntry[] = [
             summary: '$f$ אוניטרי, $\\lambda$ ע"ע ⟹ $|\\lambda|=1$',
           },
         ],
+        wording: {
+          text: 'יהיו $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{C}$ ו-$f:V\\to V$ אופרטור.',
+          parts: [
+            { id: 'א', text: 'הוכיחו כי קיים $\\lambda\\in\\mathbb{C}$ ערך עצמי של $f$.' },
+            {
+              id: 'ב',
+              text: 'הוכיחו כי אם $f$ אוניטרי ו-$\\lambda\\in\\mathbb{C}$ ערך עצמי של $f$ אז $|\\lambda|=1$.',
+            },
+          ],
+        },
       },
     ],
   },
@@ -6281,6 +6340,20 @@ export const EXAMS: ExamEntry[] = [
             summary: 'ו"ע ציקלי של $A$',
           },
         ],
+        wording: {
+          text: 'תהי $A=\\begin{bmatrix}1&0&0\\\\0&4&-1\\\\0&1&2\\end{bmatrix}\\in M_3(\\mathbb{R})$.',
+          parts: [
+            { id: 'i', text: "מצאו מטריצה $J$ בצורת ז'ורדן אשר דומה למטריצה $A$." },
+            {
+              id: 'ii',
+              text: 'מצאו מטריצה הפיכה $P\\in M_3(\\mathbb{R})$ כך שמתקיים $J=P^{-1}AP$.',
+            },
+            {
+              id: 'iii',
+              text: 'מצאו וקטור ציקלי של $A$, קרי וקטור שתת מרחב הציקלי שנוצר על ידו באמצעות $A$ הוא $\\mathbb{R}^3$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -6308,6 +6381,17 @@ export const EXAMS: ExamEntry[] = [
             summary: 'חשבו $A^{2023}\\binom{-2}{1}$',
           },
         ],
+        wording: {
+          text: 'תהי $A=\\begin{bmatrix}1&2\\\\2&4\\end{bmatrix}\\in M_2(\\mathbb{R})$.',
+          parts: [
+            { id: 'i', text: 'מצאו את כל הערכים העצמיים של $A$.' },
+            {
+              id: 'ii',
+              text: 'מצאו $D,O\\in M_2(\\mathbb{R})$ עם $O$ אורתוגונלית ו-$D$ אלכסונית אשר $D=O^tAO$.',
+            },
+            { id: 'iii', text: 'חשבו $A^{2023}\\begin{bmatrix}-2\\\\1\\end{bmatrix}$.' },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -6317,6 +6401,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           '$V=M_2(\\mathbb{R})$ עם המ"פ הפנימית $\\langle A|B\\rangle=\\mathrm{Tr}(A^tB)$. בסיס אורתונורמלי לתת-המרחב $U=\\mathrm{Span}\\left(\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\\begin{pmatrix}1&1\\\\0&0\\end{pmatrix}\\right)$. חשבו את $p_U\\left(\\begin{pmatrix}1&0\\\\2&0\\end{pmatrix}\\right)$, ההטלה האורתוגונלית של הוקטור על תת המרחב $U$. חשבו את המרחק מ-$\\begin{pmatrix}1&0\\\\2&0\\end{pmatrix}$ ל-$U$',
+        wording: {
+          text: 'יהי $V=M_2(\\mathbb{R})$ עם המכפלה הפנימית $\\langle A\\mid B\\rangle=\\mathrm{Tr}(A^tB)$\nמצאו בסיס אורתונורמלי לתת המרחב $U=\\mathrm{Span}\\left(\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix},\\begin{bmatrix}1&1\\\\0&0\\end{bmatrix}\\right)$.\nחשבו את $p_U\\left(\\begin{bmatrix}1&0\\\\2&0\\end{bmatrix}\\right)$ ההטלה האורתוגונלית של הווקטור $\\begin{bmatrix}1&0\\\\2&0\\end{bmatrix}$ על תת המרחב $U$.\nחשבו את המרחק של הווקטור $\\begin{bmatrix}1&0\\\\2&0\\end{bmatrix}$ מ-$U$.',
+        },
       },
       {
         id: 'Q4',
@@ -6338,6 +6425,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'פ"א וריבוי גאומטרי לכל ז\'ורדן',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: "כתבו את כל מטריצות ז'ורדן $J\\in M_6(\\mathbb{C})$ עד כדי סידור בלוקים המקיימות $\\mu_J(T)=(T-2)^2(T-3)^3$.",
+            },
+            {
+              id: 'ב',
+              text: "לכל אחת מהמטריצות שמצאתם בסעיף א', מצאו את הפולינום האופייני $\\chi_J(T)$ ואת הריבוי הגאומטרי של כל אחד מהערכים העצמיים. הסבירו את תשובתכם.",
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -6347,6 +6446,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           '$V$ ממ"פ פנימית ממ"ד 2 מעל $\\mathbb{C}$, $f:V\\to V$ אוניטרי. הוכיחו: קיים $B=(b_1,b_2)$ בסיס אורתונורמלי של $V$ כך ש-$D=[f]_B=\\begin{pmatrix}\\lambda&\\\\&\\mu\\end{pmatrix}\\in M_2(\\mathbb{C})$ אלכסונית',
+        wording: {
+          text: 'יהיו $V$ מרחב מכפלה פנימית ממימד 2 מעל $\\mathbb{C}$ ו-$f:V\\to V$ אופרטור אוניטרי.\nהוכיחו כי קיים $\\mathcal{B}=(b_1,b_2)$ בסיס אורתונורמלי כך ש-$D=[f]_{\\mathcal{B}}=\\begin{bmatrix}\\lambda&\\\\&\\mu\\end{bmatrix}\\in M_2(\\mathbb{C})$, קרי המטריצה המייצגת את $f$ בבסיס $\\mathcal{B}$ היא אלכסונית.',
+        },
       },
       {
         id: 'Q6',
@@ -6357,6 +6459,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           '$V$ מ"מ מעל שדה $\\mathbb{F}$, $f:V\\to V$ אופ\' לינארי המקיים $f^2=f$. הוכיחו כי קיימים תת-מרחבים $U,W\\leq V$ כך ש-$f$ ההטלה על $U$ במקביל ל-$W$',
+        wording: {
+          text: 'יהיו $V$ מרחב וקטורי מעל שדה $\\mathbb{F}$ ו-$f:V\\to V$ אופרטור לינארי אשר מקיים $f^2=f$.\nהוכיחו כי קיימים תת מרחבים $U,W\\le V$ כך ש-$f$ ההטלה על $U$ במקביל ל-$W$.',
+        },
       },
       {
         id: 'Q7',
@@ -6366,6 +6471,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           '$V$ ממ"פ אוקלידית ממ"ד 2, $f:V\\to V$ אופ\' לינארי. הגדירו $f$ אורתוגונלי. הוכיחו $f$ אורתוגונלי אמ"מ לכל $(u_1,u_2)$ בסיס אורתונורמלי של $V$, $(fu_1,fu_2)$ הוא בסיס אורתונורמלי של $V$',
+        wording: {
+          text: 'יהיו $V$ מרחב אוקלידי ממימד 2 ו-$f:V\\to V$ אופרטור לינארי.\nהגדירו: $f$ אופרטור אורתוגונלי.\nהוכיחו כי $f$ אורתוגונלי אם ורק אם לכל $(u_1,u_2)$ בסיס אורתונורמלי של $V$, $(fu_1,fu_2)$ הנו בסיס אורתונורמלי של $V$.',
+        },
       },
       {
         id: 'Q8',
@@ -6376,6 +6484,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           '$V$ מ"מ ממ"ד 2 מעל $\\mathbb{C}$, $f:V\\to V$ אופ\' לינארי. הוכיחו כי $f$ לכסין אמ"מ הפ"מ של $f$ לינארי או מהצורה $\\mu(T)=(T-\\lambda)(T-\\delta)$ עם $\\lambda\\neq\\delta$',
+        wording: {
+          text: 'יהיו $V$ מרחב וקטורי ממימד 2 מעל $\\mathbb{C}$ ו-$f:V\\to V$ אופרטור לינארי.\nהוכיחו כי $f$ אופרטור לכסין אם ורק אם הפולינום המינימלי של $f$ לינארי או מהצורה $\\mu(T)=(T-\\lambda)(T-\\delta)$ עם $\\lambda\\ne\\delta$.',
+        },
       },
       {
         id: 'Q9',
@@ -6397,6 +6508,16 @@ export const EXAMS: ExamEntry[] = [
             summary: '$f$ צמוד לעצמו ⟹ ע"ע ב-$\\mathbb{R}$',
           },
         ],
+        wording: {
+          text: 'יהיו $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{C}$ ו-$f:V\\to V$ אופרטור.',
+          parts: [
+            { id: 'א', text: 'הוכיחו כי קיים $\\lambda\\in\\mathbb{C}$ ערך עצמי של $f$.' },
+            {
+              id: 'ב',
+              text: 'הוכיחו כי אם $f$ צמוד לעצמו ו-$\\lambda\\in\\mathbb{C}$ ערך עצמי של $f$ אז $\\lambda\\in\\mathbb{R}$.',
+            },
+          ],
+        },
       },
     ],
   },
@@ -6444,6 +6565,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$T^*T=I_V$ ⟺ $\\|Tv\\|=\\|v\\|$ לכל $v$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: '1',
+              text: 'יהיו $a,b,c,d\\in\\mathbb{F}$. הוכיחו כי $A=\\begin{pmatrix}a&1&0\\\\0&a&0\\\\b&c&d\\end{pmatrix}$ איננה לכסינה.',
+            },
+            {
+              id: '2',
+              text: 'יהי $V$ מרחב מכפלה פנימית מעל $\\mathbb{R}$ ממימד סופי ו-$T:V\\to V$ אופרטור. הוכיחו כי $T$ אורתוגונלי ($T^*T=I_V$) אם ורק אם $\\|T(v)\\|=\\|v\\|$ לכל $v\\in V$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -6466,6 +6599,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$T(A)=\\tfrac12(A+A^t)$: בסיס אורתונורמלי שבו $[T]_B$ אלכסונית',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: '1',
+              text: 'יהי $V$ מרחב וקטורי סוף מימדי ויהי $T:V\\to V$ אופרטור המקיים $T^2=T$. נסמן $\\mathrm{im}(T)=\\{T(v)\\mid v\\in V\\}$. הוכיחו כי $V=\\ker(T)\\oplus\\mathrm{im}(T)$.',
+            },
+            {
+              id: '2',
+              text: 'יהי $V=M_2(\\mathbb{R})$ המרחב מכפלה פנימית ביחס למכפלה הפנימית $\\langle,\\rangle:V\\times V\\to\\mathbb{R},\\quad\\langle A,B\\rangle=\\mathrm{trace}(A^tB)=(A^tB)_{11}+(A^tB)_{22}$. נגדיר את האופרטור $T:V\\to V$ על ידי $T(A)=\\frac12(A+A^t)$. מצאו בסיס אורתונורמלי $B$ כך ש-$[T]_B$ מטריצה אלכסונית.',
+            },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -6487,6 +6632,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'מקסום $(x_1+2x_2+\\ldots+nx_n)^2/\\sum x_i^2$ (קושי-שוורץ)',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: '1',
+              text: 'תהי $A=\\begin{pmatrix}1&2&3\\\\4&4&4\\\\3&2&1\\end{pmatrix}\\in M_3(\\mathbb{R})$. מצאו זוג מטריצות $P,B\\in M_3(\\mathbb{R})$, כאשר $P$ הפיכה, כך ש-$A^{100}P=PB$.',
+            },
+            {
+              id: '2',
+              text: 'מצאו $0\\ne x=(x_1,x_2,\\dots,x_n)\\in\\mathbb{R}^n$ כך שהביטוי $\\frac{(x_1+2x_2+\\dots+nx_n)^2}{x_1^2+x_2^2+\\dots+x_n^2}$ מקבל את הערך המקסימלי האפשרי, והוכיחו שהוא אכן המקסימום.',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -6509,6 +6666,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'לכסון אורתוגונלי $D=O^tAO$ למטריצה סימטרית',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: '1',
+              text: 'תהי $A\\in M_n(\\mathbb{F})$ ונתבונן בתת מרחב $Z=\\mathrm{span}\\{I,A,A^2,A^3,\\dots\\}\\le M_n(\\mathbb{F})$. הוכיחו כי $\\dim(Z)\\le n$.',
+            },
+            {
+              id: '2',
+              text: 'יהי $A=\\begin{pmatrix}2&-1&0\\\\-1&2&-1\\\\0&-1&2\\end{pmatrix}\\in M_3(\\mathbb{R})$. מצאו $D\\in M_3(\\mathbb{R})$ אלכסונית ו-$O\\in M_3(\\mathbb{R})$ אורתוגונלית כך ש-$D=O^tAO$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -6530,6 +6699,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$[P_U]_E$ עבור $U=\\mathrm{span}\\{(1,2,-2),(1,5,1)\\}$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: '1',
+              text: 'תהי $A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\in M_2(\\mathbb{C})$ המקיימת $a+d=0$ ו-$ad-bc\\ne0$. הוכיחו כי קיימת $B\\in M_2(\\mathbb{C})$ כך ש-$B^2=A$.',
+            },
+            {
+              id: '2',
+              text: 'יהי $V=\\mathbb{R}^3$ עם המכפלה הפנימית הסקלרית, $U=\\mathrm{span}\\left\\{\\begin{pmatrix}1\\\\2\\\\-2\\end{pmatrix},\\begin{pmatrix}1\\\\5\\\\1\\end{pmatrix}\\right\\}$ ויהי $P_U$ החטלה האורתוגונלית על $U$. חשבו את $[P_U]_E$ המטריצה המייצגת של $P_U$ ביחס לבסיס הסטנדרטי.',
+            },
+          ],
+        },
       },
     ],
   },
@@ -6577,6 +6758,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$T$ אוניטרי ⟺ $[T]_B$ אוניטרית',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: '1',
+              text: 'תהי $A\\in M_5(\\mathbb{R})$ כך ש-$\\det(A)=20$ ו-$\\mathrm{rank}(I+A)=\\mathrm{rank}(2I-A)=3$. הוכיחו כי $A$ היא לכסינה ומצאו מטריצה אלכסונית הדומה לה.',
+            },
+            {
+              id: '2',
+              text: 'יהי $V$ מרחב מכפלה פנימית מעל $\\mathbb{C}$ ממימד סופי, יהי $B$ בסיס אורתונורמלי ויהי $T:V\\to V$ אופרטור. הוכיחו כי $T$ אוניטרי אם ורק אם $[T]_B$ אוניטרי.',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -6598,6 +6791,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$B\\in M_n(\\mathbb{R})$: $B^2=A^tA$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: '1',
+              text: 'יהי $V$ מרחב וקטורי סוף מימדי ויהי $T:V\\to V$ אופרטור לכסין. נסמן $\\mathrm{im}(T)=\\{T(v)\\mid v\\in V\\}$. הוכיחו כי $\\ker(T)\\cap\\mathrm{im}(T)=\\{0\\}$.',
+            },
+            {
+              id: '2',
+              text: 'תהי $A\\in M_n(\\mathbb{R})$. הראו שקיימת $B\\in M_n(\\mathbb{R})$ כך ש-$B^2=A^tA$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -6620,6 +6825,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$(a^2b+b^2c+c^2a)(ab^2+bc^2+ca^2)\\geq 9a^2b^2c^2$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: '1',
+              text: 'הראו שהמטריצות $A=\\begin{pmatrix}1&4&0\\\\0&2&0\\\\0&5&3\\end{pmatrix}$ ו-$B=\\begin{pmatrix}3&0&0\\\\4&2&5\\\\0&0&1\\end{pmatrix}$ דומות.',
+            },
+            {
+              id: '2',
+              text: 'הראו כי לכל $a,b,c\\in\\mathbb{R}$ מתקיים $(a^2b+b^2c+c^2a)(ab^2+bc^2+ca^2)\\ge9a^2b^2c^2$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -6641,6 +6858,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'גרם-שמידט עם מ"פ לא-סטנ\' על $\\mathbb{R}^2$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: '1',
+              text: 'יהי $V$ מרחב וקטורי מעל $\\mathbb{R}$, $T:V\\to V$ אופרטור, $\\alpha_1<\\dots<\\alpha_n\\in\\mathbb{R}$ ו-$v_1,\\dots,v_n\\in V$ כך ש-$T(v_k)=\\alpha_k\\cdot v_k$ לכל $k=1,\\dots,n$. הוכיחו כי $v_1,\\dots,v_n$ הם בלתי תלויים לינארית.',
+            },
+            {
+              id: '2',
+              text: 'יהי $V=\\mathbb{R}^2$ עם המכפלה הפנימית הבאה (אין צורך להוכיח שזאת מכ"פ) $\\langle,\\rangle:V\\times V\\to\\mathbb{R},\\quad\\langle v,u\\rangle=v^t\\begin{pmatrix}2&-3\\\\-3&6\\end{pmatrix}u$. הפעילו את תהליך גרם-שמידט על הבסיס הסטנדרטי.',
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -6662,6 +6891,15 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\ker(A)=\\ker(A^*A)$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: '1',
+              text: 'תהי $A=\\begin{pmatrix}2&1\\\\-6&7\\end{pmatrix}\\in M_2(\\mathbb{R})$. חשבו את $A^{100}$.',
+            },
+            { id: '2', text: 'תהי $A\\in M_n(\\mathbb{C})$. הראו כי $\\ker(A)=\\ker(A^*A)$.' },
+          ],
+        },
       },
     ],
   },
