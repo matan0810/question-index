@@ -69,6 +69,22 @@ export const EXAMS: ExamEntry[] = [
               '$\\Delta\\not\\equiv0$: $\\alpha_1,\\ldots,\\alpha_n$ בת"ל ⟺ $\\Delta(\\alpha_1,\\ldots,\\alpha_n)\\neq0$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $\\{\\varepsilon_1,\\varepsilon_2,\\dots,\\varepsilon_n\\}$ בסיס של מרחב וקטורי $V$, ויהיו נתונים $n$ וקטורים $\\alpha_i=\\sum_{j=1}^na_{ij}\\varepsilon_j$. אם $\\Delta$ היא פונקצית נפח על $r$ אזי הוכיחו כי $\\Delta(\\alpha_1,\\alpha_2,\\dots,\\alpha_n)=t\\Delta(\\varepsilon_1,\\varepsilon_2,\\dots,\\varepsilon_n)$ כאשר $t$ תלויה רק ב-$n^2$ הסקלרים $a_{ij}$ $1\\le i,j\\le n$, אבל לא ב-$\\Delta$.',
+            },
+            {
+              id: 'ב',
+              text: 'הוכיחו: אם $\\Delta$ פונקצית נפח המתאפסת על בסיס כלשהו אז $\\Delta$ היא זהותית אפס.',
+            },
+            {
+              id: 'ג',
+              text: 'הראו שאם $\\Delta$ פונקצית נפח שאינה זהותית אפס ו-$\\alpha_1,\\dots,\\alpha_n$ ב-$V$ אז $0\\ne\\Delta(\\alpha_1,\\alpha_2,\\dots,\\alpha_n)$ אם ורק אם $\\alpha_1,\\alpha_2,\\dots,\\alpha_n$ בלתי תלויים ליניארית.',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -77,6 +93,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'spectral_theorem_complex',
         points: 25,
         summary: '$V$ ממ"פ מעל $\\mathbb{C}$, $T$ נורמלית ⟹ קיים בסיס אורתונורמלי של ו"ע של $T$',
+        wording: {
+          text: 'הוכיחו: יהי $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{C}$, ותהי $T:V\\to V$ טרנספורמציה ליניארית נורמלית. אזי קיים ל-$V$ בסיס אורתונורמלי המורכב מוקטורים עצמיים של $T$.',
+        },
       },
       {
         id: 'Q3',
@@ -86,6 +105,9 @@ export const EXAMS: ExamEntry[] = [
         points: 25,
         summary:
           '$T$ לכסינה ⟺ הפולינום האופייני מתפרק לגורמים ליניאריים והריבוי הגאומטרי = האלגברי לכל ע"ע',
+        wording: {
+          text: 'הוכיחו: יהי $V$ מרחב וקטורי ממימד סופי מעל שדה $F$ ותהי $T$ טרנספורמציה ליניארית מ-$V$ ל-$V$. אזי $T$ לכסינה אם ורק אם הפולינום האופייני שלה מתפרק לגורמים ליניארים מעל $F$, ולכל ערך עצמי של $T$ הרבוי הגאומטרי שווה לרבוי האלגברי.',
+        },
       },
       {
         id: 'Q4',
@@ -95,6 +117,9 @@ export const EXAMS: ExamEntry[] = [
         points: 10,
         summary:
           '$A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$; מצאו $P$ אורתוגונלית כך ש-$P^{-1}AP$ אלכסונית',
+        wording: {
+          text: 'תהי $A\\in M_2(\\mathbb{R})$ $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$.\nמצאו $P\\in M_2(\\mathbb{R})$ אורתוגונלית כך ש-$P^{-1}AP$ אלכסונית. הסבירו את תהליך הפתרון.',
+        },
       },
       {
         id: 'Q5',
@@ -103,6 +128,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'orthogonal_projection',
         points: 10,
         summary: 'הוקטור ב-$U=\\mathrm{Span}((1,1,0),(1,-1,0))$ הקרוב ביותר ל-$(1,1,1)$',
+        wording: {
+          text: 'ב-$\\mathbb{R}^3$ עם המכפלה הפנימית הסטנדרטית מצאו את הוקטור הקרוב ביותר ל-$(1,1,1)$ ב-$U$, כאשר $U=\\mathrm{Span}((1,1,0),(1,-1,0))$. הסבירו את פתרונכם.',
+        },
       },
       {
         id: 'Q6',
@@ -111,6 +139,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'diagonalization',
         points: 5,
         summary: '$B=\\begin{pmatrix}1&5&7\\\\0&2&6\\\\0&0&3\\end{pmatrix}$ — האם לכסינה?',
+        wording: {
+          text: 'תהי $B\\in M_3(\\mathbb{R})$ $B=\\begin{pmatrix}1&5&7\\\\0&2&6\\\\0&0&3\\end{pmatrix}$. האם $B$ לכסינה? נמקו בקצרה.',
+        },
       },
       {
         id: 'Q7',
@@ -119,6 +150,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'minimal_polynomial',
         points: 5,
         summary: 'הפולינום המינימלי של $B^{100}$',
+        wording: {
+          text: 'תהי $B\\in M_3(\\mathbb{R})$ $B=\\begin{pmatrix}1&5&7\\\\0&2&6\\\\0&0&3\\end{pmatrix}$. מהו הפולינום המינימלי של $B^{100}$? נמקו בקצרה.',
+        },
       },
       {
         id: 'Q8',
@@ -129,6 +163,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$A=\\begin{pmatrix}1&2&3&4\\\\1&2&3&4\\\\i&0&17&15\\\\2&i&i&i\\end{pmatrix}\\in M_4(\\mathbb{C})$; מצאו $\\lambda_1\\lambda_2\\lambda_3\\lambda_4$ ו-$\\lambda_1+\\lambda_2+\\lambda_3+\\lambda_4$ (הערכים העצמיים, כולל ריבוי)',
+        wording: {
+          text: 'תהי $A\\in M_4(\\mathbb{C})$ $A=\\begin{pmatrix}1&2&3&4\\\\1&2&3&4\\\\i&0&17&15\\\\2&i&i&i\\end{pmatrix}$\nו-$\\lambda_1,\\lambda_2,\\lambda_3,\\lambda_4$ הערכים העצמיים של $A$ (כולל רבוי). מצאו את $\\lambda_1\\cdot\\lambda_2\\cdot\\lambda_3\\cdot\\lambda_4$ ואת $\\lambda_1+\\lambda_2+\\lambda_3+\\lambda_4$.\nרמז: חישבו לפני שתחשבו, ניתן לפתור את השאלה בעל פה.',
+        },
       },
       {
         id: 'Q9',
@@ -138,6 +175,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           'האם $\\begin{pmatrix}1&2&3&4&5\\\\2&1&0&1&7\\\\3&0&2&3&9\\\\4&1&3&3&0\\\\5&7&9&0&0\\end{pmatrix}$ דומה למטריצה אלכסונית ב-$M_5(\\mathbb{R})$?',
+        wording: {
+          text: 'האם המטריצה $\\begin{pmatrix}1&2&3&4&5\\\\2&1&0&1&7\\\\3&0&2&3&9\\\\4&1&3&3&0\\\\5&7&9&0&0\\end{pmatrix}$ דומה למטריצה אלכסונית ב-$M_5(\\mathbb{R})$? נמקו! רמז: עיינו היטב במטריצה.',
+        },
       },
       {
         id: 'Q10',
@@ -147,6 +187,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$(\\alpha_1,\\ldots,\\alpha_n)$ בסיס, $f$ תבנית בילינארית: אם $f(\\alpha_j,\\alpha_i)=f(\\alpha_i,\\alpha_j)$ לכל $i,j$, האם $f(\\beta,\\alpha)=f(\\alpha,\\beta)$ לכל $\\alpha,\\beta$?',
+        wording: {
+          text: 'יהי $(\\alpha_1,\\alpha_2,\\dots,\\alpha_n)$ בסיס למרחב וקטורי $V$ מעל שדה $F$, ותהי $f:V\\times V\\to F$ תבנית ביליניארית. הוכיחו או הפריכו: אם $f(\\alpha_i,\\alpha_j)=f(\\alpha_j,\\alpha_i)$ לכל $i,j$ אזי $f(\\alpha,\\beta)=f(\\beta,\\alpha)$ לכל $\\alpha,\\beta\\in V$.',
+        },
       },
       {
         id: 'Q11',
@@ -155,6 +198,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'self_adjoint',
         points: 5,
         summary: '$T$ צמוד לעצמו, $\\langle Tv,v\\rangle=0\\,\\forall v$ ⟹ $T=0$?',
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית ו-$T:V\\to V$ טרנספורמציה ליניארית צמודה לעצמה. האם $\\langle T\\alpha,\\alpha\\rangle=0$ לכל $\\alpha$ גורר $T=0$? הוכיחו את תשובתכם.',
+        },
       },
       {
         id: 'Q12',
@@ -164,6 +210,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$T:\\mathbb{R}^2\\to\\mathbb{R}^2$ אורתוגונלי המיוצג ע"י מטריצה אלכסונית — אילו מטריצות אפשריות?',
+        wording: {
+          text: '$T:\\mathbb{R}^2\\to\\mathbb{R}^2$ טרנספורמציה ליניארית אורתוגונלית. $A$ היא מטריצה אלכסונית המייצגת את $T$ ביחס לבסיס מסוים. מהן המטריצות $A$ האפשריות? נמקו!',
+        },
       },
     ],
   },
@@ -214,6 +263,9 @@ export const EXAMS: ExamEntry[] = [
         points: 25,
         summary:
           '$\\Delta$ פונקציית נפח, $A$ מייצגת את $T$ ⟹ $\\Delta(T\\alpha_1,\\ldots,T\\alpha_n)=|A|\\,\\Delta(\\alpha_1,\\ldots,\\alpha_n)$',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי $n$ מימדי, $T:V\\to V$ טרנספורמציה ליניארית ו-$\\Delta$ פונקצית נפח על $V$. תהי $A$ המטריצה המייצגת את $T$ ביחס לבסיס כלשהו. יהיו $\\alpha_1,\\dots,\\alpha_n\\in V$ וקטורים כלשהם. הוכיחו $\\Delta(T\\alpha_1,T\\alpha_2,\\dots,T\\alpha_n)=|A|\\Delta(\\alpha_1,\\alpha_2,\\dots,\\alpha_n)$.',
+        },
       },
       {
         id: 'Q2',
@@ -222,6 +274,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'spectral_theorem_complex',
         points: 25,
         summary: '$V$ ממ"פ מעל $\\mathbb{C}$, $T$ נורמלית ⟹ קיים בסיס אורתונורמלי של ו"ע',
+        wording: {
+          text: 'הוכיחו: יהי $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{C}$, ותהי $T:V\\to V$ טרנספורמציה ליניארית נורמלית. אזי קיים ל-$V$ בסיס אורתונורמלי המורכב מוקטורים עצמיים של $T$.',
+        },
       },
       {
         id: 'Q3',
@@ -230,6 +285,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'sylvester_inertia',
         points: 25,
         summary: 'נסחו והוכיחו את משפט ההתמדה של סילבסטר',
+        wording: { text: 'נסחו והוכיחו את משפט ההתמדה של סילבסטר.' },
       },
       {
         id: 'Q4',
@@ -252,6 +308,19 @@ export const EXAMS: ExamEntry[] = [
             summary: 'הוקטור ב-$U$ הקרוב ביותר ל-$\\alpha$, כאשר $\\alpha\\in U^\\perp$',
           },
         ],
+        wording: {
+          text: 'יהי $\\mathrm{Span}((1,0,3)(3,0,1))=U\\subseteq\\mathbb{R}^3$',
+          parts: [
+            {
+              id: 'א',
+              text: 'מצאו את $U^\\perp$ ביחס למכפלה הפנימית הסטנדרטית. הוכיחו את תשובתכם.',
+            },
+            {
+              id: 'ב',
+              text: 'מצאו את הוקטור ב-$U$ הקרוב ביותר ל-$\\alpha$ כאשר $\\alpha\\in U^\\perp$. הוכיחו את תשובתכם.',
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -262,6 +331,9 @@ export const EXAMS: ExamEntry[] = [
         points: 10,
         summary:
           '$A=\\begin{pmatrix}1&0&0&0\\\\1&2&0&0\\\\0&0&1&0\\\\0&0&0&1\\end{pmatrix}$; פולינום אופייני ומינימלי; האם לכסינה',
+        wording: {
+          text: '$A=\\begin{pmatrix}1&0&0&0\\\\1&2&0&0\\\\0&0&1&0\\\\0&0&0&1\\end{pmatrix}$\nמצאו את הפולינום האופייני של $A$ ואת הפולינום המינימלי של $A$. אם $A$ לכסינה, לכסנו אותה, ואם לאו, הוכיחו שאינה לכסינה.',
+        },
       },
       {
         id: 'Q6',
@@ -272,6 +344,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$A=\\begin{pmatrix}1&4&17\\\\0&2&15\\\\0&0&3\\end{pmatrix}$, $B=A^{100}+A^{80}$; ע"ע של $B$',
+        wording: {
+          text: 'תהי $A\\in M_3(\\mathbb{R})$ $A=\\begin{pmatrix}1&4&17\\\\0&2&15\\\\0&0&3\\end{pmatrix}$ ותהי $B=A^{100}+A^{80}$.\nמהם הערכים העצמיים של $B$? נמקו בקצרה.',
+        },
       },
       {
         id: 'Q7',
@@ -280,6 +355,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'diagonalization',
         points: 5,
         summary: '$A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ — האם לכסינה?',
+        wording: {
+          text: 'תהי $A\\in M_2(\\mathbb{R})$ $A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$. האם $A$ לכסינה? נמקו בקצרה.',
+        },
       },
       {
         id: 'Q8',
@@ -289,6 +367,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$A=\\begin{pmatrix}0&1\\\\1&1\\end{pmatrix}$ — לכסינה ב-$M_2(\\mathbb{R})$? וב-$M_2(\\mathbb{F}_2)$?',
+        wording: {
+          text: 'תהי $A=\\begin{pmatrix}0&1\\\\1&1\\end{pmatrix}$. האם $A$ לכסינה כמטריצה ב-$M_2(\\mathbb{R})$? האם $A$ לכסינה ב-$M_2(\\mathbb{F}_2)$? ($\\mathbb{F}_2$ הוא שדה בן שני איברים). נמקו את תשובתכם.',
+        },
       },
       {
         id: 'Q9',
@@ -298,6 +379,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           'האם $A=\\begin{pmatrix}1&1\\\\0&2\\end{pmatrix}$, $B=\\begin{pmatrix}1&1\\\\0&0\\end{pmatrix}$ חופפות?',
+        wording: {
+          text: 'האם המטריצות $A=\\begin{pmatrix}1&1\\\\0&2\\end{pmatrix}$ $B=\\begin{pmatrix}1&1\\\\0&0\\end{pmatrix}$ חופפות? נמקו.',
+        },
       },
       {
         id: 'Q10',
@@ -307,6 +391,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           'האם קיימת $T:\\mathbb{C}^n\\to\\mathbb{C}^n$ נורמלית שאינה אוניטרית ואינה הרמיטית?',
+        wording: {
+          text: 'האם קיימת $T:\\mathbb{C}^n\\to\\mathbb{C}^n$ טרנספורמציה ליניארית נורמלית שאינה אוניטרית ואינה הרמיטית? נמקו.',
+        },
       },
       {
         id: 'Q11',
@@ -316,6 +403,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$f((x,y),(z,w))=xz+2xw+3yz+4yw$: מטריצה מייצגת; בסיס שבו ייצוג סימטרי או נמקו מדוע אין',
+        wording: {
+          text: 'תהי $f$ התבנית הביליניארית המוגדרת על $\\mathbb{R}^2$ ע"י $f((x,y),(z,w))=xz+2xw+3yz+4yw$\nמהי המטריצה המייצגת את $f$ ביחס לבסיס הסטנדרטי? מצאו בסיס שביחס אליו המטריצה המייצגת את $f$ היא סימטרית, או נמקו מדוע אין בסיס כזה.',
+        },
       },
       {
         id: 'Q12',
@@ -325,6 +415,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$\\dim V=17$, $\\varphi_i(\\alpha_j)=\\delta_{ij}$ ⟹ האם $\\varphi_1,\\varphi_2,\\varphi_3$ בת"ל?',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי ממימד 17. יהיו $\\alpha_1,\\alpha_2,\\alpha_3\\in V$ $\\varphi_1,\\varphi_2,\\varphi_3\\in V^*$ כך ש-$\\varphi_i(\\alpha_j)=\\delta_{ij}$\nהאם נובע בהכרח ש-$\\varphi_1,\\varphi_2,\\varphi_3$ בלתי תלויים ליניארית? הוכיחו!',
+        },
       },
     ],
   },
@@ -374,6 +467,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'determinant_basics',
         points: 20,
         summary: 'נסחו והוכיחו את נוסחת קרמר לפתרון מערכת משוואות',
+        wording: { text: 'נסחו והוכיחו את נוסחת קרמר לפתרון מערכת משוואות.' },
       },
       {
         id: 'Q2',
@@ -396,6 +490,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'האם הטענה נכונה גם מעל $\\mathbb{R}$?',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $V$ מרחב מכפלה פנימית מעל $\\mathbb{C}$ ותהי $T:V\\to V$ העתקה לינארית המקיימת $\\langle T\\alpha,\\alpha\\rangle=0$ לכל $\\alpha\\in V$. הוכיחו כי $T=0$.',
+            },
+            {
+              id: 'ב',
+              text: 'האם טענה זו נכונה גם עבור מרחב מכפלה פנימית מעל $\\mathbb{R}$? הוכיחו תשובותיכם.',
+            },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -404,6 +510,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'diagonalization',
         points: 20,
         summary: 'פולינום אופייני מתפרק לינארית + ריבוי אלגברי=גאומטרי לכל ע"ע ⟹ $A$ לכסינה',
+        wording: {
+          text: 'נתונה $A\\in M_n(F)$ ($F$ שדה) ונתון כי הפולינום האופייני של $A$ מתפרק למכפלת גורמים לינאריים, ושלכל ערך עצמי $\\lambda$, הריבוי האלגברי שווה לריבוי הגאומטרי. הוכיחו $A$ לכסינה.',
+        },
       },
       {
         id: 'Q4',
@@ -413,6 +522,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           '$f$ פונקציונל $\\neq0$, $N=\\ker f$, $\\alpha_0\\notin N$ ⟹ לכל $\\alpha$ קיימים יחידים $c,\\beta\\in N$: $\\alpha=c\\alpha_0+\\beta$',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי ממימד סופי מעל שדה $F$. יהי $f$ פונקציונל לינארי על $V$ שאינו פונקציונל האפס. יהי $N$ המאפס של $f$ ב-$V$ ויהי $\\alpha_0$ וקטור ב-$V$ שאינו ב-$N$. הוכיחו שלכל $\\alpha\\in V$ קיים סקלר $c$ וקיים וקטור $\\beta\\in N$ כך ש-$\\alpha=c\\alpha_0+\\beta$. הוכיחו ש-$c$ ו-$\\beta$ הללו נקבעים באופן יחיד ע"י $\\alpha$.',
+        },
       },
       {
         id: 'Q5',
@@ -421,6 +533,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'diagonalization',
         points: 15,
         summary: '$V=\\mathbb{R}_{\\leq2}[x]$, $(Tp)(x)=p(x+1)$ ⟹ $T$ אינה לכסינה',
+        wording: {
+          text: 'יהי $V$ מרחב הפולינומים הממשיים במשתנה אחד ממעלה $\\le2$ (כולל פולינום האפס). נגדיר $T:V\\to V$ ע"י $(Tp)(x)=p(x+1)$. הראו כי $T$ אינה לכסינה.',
+        },
       },
       {
         id: 'Q6',
@@ -429,6 +544,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'orthogonal_operator',
         points: 15,
         summary: '$0\\neq v_1,v_2\\in\\mathbb{R}^n$ מאורך זהה ⟹ קיימת $T$ אוניטרית: $Tv_1=v_2$',
+        wording: {
+          text: 'יהיו $o\\ne v_1,v_2\\in\\mathbb{R}^n$ שני וקטורים מאורך זהה. הוכיחו כי קיימת העתקה לינארית אוניטרית $T:\\mathbb{R}^n\\to\\mathbb{R}^n$ כך ש-$Tv_1=v_2$.',
+        },
       },
       {
         id: 'Q7',
@@ -438,6 +556,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['matrix_similarity'],
         points: 10,
         summary: '$A,B\\in M_n(\\mathbb{C})$ רגולריות ⟹ ל-$AB$ ו-$BA$ אותם ע"ע',
+        wording: {
+          text: 'תהינה $A,B\\in M_n(\\mathbb{C})$ מטריצות רגולריות. הוכיחו כי ל-$AB$ ו-$BA$ אותם ערכים עצמיים.',
+        },
       },
       {
         id: 'Q8',
@@ -446,6 +567,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'determinant_basics',
         points: 10,
         summary: 'מטריצת תמורה $a_{ij}=1$ אם $j=\\sigma(i)$; דטרמיננטה; $A$ הפיכה',
+        wording: {
+          text: 'תהי $\\sigma$ תמורה על $\\{1,\\dots,n\\}$. נגדיר $A=(a_{ij})\\in M_n(\\mathbb{C})$ ע"י $a_{ij}=\\begin{cases}i&j=\\sigma(i)\\\\0&j\\ne\\sigma(i)\\end{cases}$. מהי הדטרמיננטה של $A$? הוכיחו ש-$A$ הפיכה.',
+        },
       },
       {
         id: 'Q9',
@@ -454,6 +578,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'orthogonal_complement',
         points: 10,
         summary: '$0\\neq v_1,v_2$, $v_1\\neq v_2$ ⟹ $v_1^\\perp=v_2^\\perp$ ⟺ $v_1,v_2$ ת"ל',
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{R}$. יהיו $o\\ne v_1,v_2\\in V$ כך ש-$v_1\\ne v_2$. הוכיחו שהמרחב הניצב ל-$v_1$ שווה למרחב הניצב ל-$v_2$ אם ורק אם $v_1,v_2$ תלויים לינארית.',
+        },
       },
       {
         id: 'Q10',
@@ -463,6 +590,9 @@ export const EXAMS: ExamEntry[] = [
         points: 10,
         summary:
           '$\\alpha_1=(2,1,3)$, $\\alpha_2=(0,1,2)$, $\\alpha_3=(2,2,6)$, $\\varphi_i(\\alpha_j)=\\delta_{ij}$; חשבו $\\varphi_2((12,14,16))$',
+        wording: {
+          text: 'יהיו $\\alpha_1,\\alpha_2,\\alpha_3\\in\\mathbb{R}^3$ הנתונים ע"י $\\alpha_1=\\begin{pmatrix}2\\\\1\\\\3\\end{pmatrix},\\ \\alpha_2=\\begin{pmatrix}0\\\\1\\\\2\\end{pmatrix},\\ \\alpha_3=\\begin{pmatrix}2\\\\2\\\\6\\end{pmatrix}$.\nיהיו $\\varphi_1,\\varphi_2,\\varphi_3\\in(\\mathbb{R}^3)^*$ המקיימים $\\varphi_i(\\alpha_j)=\\delta_{ij}$. חשבו את $\\varphi_2\\begin{pmatrix}12\\\\14\\\\16\\end{pmatrix}$. הסבירו תשובתכם.',
+        },
       },
     ],
   },
@@ -513,6 +643,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['diagonalization'],
         points: 20,
         summary: '$A\\in M_n(F)$ עם $n$ ע"ע שונים ⟹ הוכיחו ישירות ש-$A$ לכסינה',
+        wording: {
+          text: 'תהי $A\\in M_n(F)$ ($F$ שדה) ונתון כי ל-$A$ $n$ ערכים עצמיים שונים. הוכיחו ישירות כי $A$ לכסינה.',
+        },
       },
       {
         id: 'Q2',
@@ -522,6 +655,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           'שקילות: (א) $T$ אוניטרית; (ב) $TT^*=Id$; (ג) $T$ מעבירה בסיס אורתונורמלי לאורתונורמלי',
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית ותהי $T:V\\to V$ העתקה לינארית. הוכיחו כי שלושת התנאים הבאים שקולים:\nא. $T$ שומרת על המכפלה הפנימית ($T$ אוניטרית).\nב. $TT^*=Id$ כאשר $Id$ היא העתקת הזהות על $V$.\nג. $T$ מעבירה בסיס אורתונורמלי מסויים לבסיס אורתונורמלי.',
+        },
       },
       {
         id: 'Q3',
@@ -530,6 +666,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'dual_space',
         points: 20,
         summary: '$U\\leq V$, $U^0=\\{\\ell\\in V^*:\\ell|_U=0\\}$ ⟹ $\\dim U+\\dim U^0=n$',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי ממימד $n$ מעל שדה $F$ ויהי $U\\le V$ תת-מרחב. נגדיר $U^o=\\{\\ell\\in V^*:\\ \\ell(u)=0\\ \\forall u\\in U\\}$. הוכיחו: $\\dim U+\\dim U^o=n$.',
+        },
       },
       {
         id: 'Q4',
@@ -539,6 +678,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           '$F=\\mathbb{Z}_p$, $a_{ij}=i\\bmod p$ אם $j=\\sigma(i)$; דטרמיננטה; $A$ הפיכה ⟺ $p>n$',
+        wording: {
+          text: 'תהי $\\sigma$ תמורה על $\\{1,\\dots,n\\}$. ויהי $F=\\mathbb{Z}_p$ שדה השאריות מודול $p$. נגדיר $A=(a_{ij})\\in M_n(F)$ ע"י $a_{ij}=\\begin{cases}i\\bmod p&j=\\sigma(i)\\\\0&j\\ne\\sigma(i)\\end{cases}$. מהי הדטרמיננטה של $A$? הוכיחו ש-$A$ הפיכה אם ורק אם $p>n$.',
+        },
       },
       {
         id: 'Q5',
@@ -547,6 +689,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'minimal_polynomial',
         points: 15,
         summary: '$\\dim\\mathrm{sp}\\{I,A,A^2,\\ldots\\}$ = מעלת הפולינום המינימלי של $A$',
+        wording: {
+          text: 'תהי $A$ מטריצה ריבועית מעל שדה $F$. הוכיחו כי מימד המרחב $sp\\{I,A,A^2,\\dots\\}$ שווה למעלת הפולינום המינימלי של $A$.',
+        },
       },
       {
         id: 'Q6',
@@ -556,6 +701,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['invariant_subspace'],
         points: 15,
         summary: '$A,B\\in M_n(\\mathbb{C})$ מתחלפות ($AB=BA$) ⟹ יש ו"ע משותף',
+        wording: {
+          text: 'נתונות $A,B\\in M_n(\\mathbb{C})$ מתחלפות ($AB=BA$). הוכיחו כי ל-$A$ ו-$B$ יש וקטור עצמי משותף.',
+        },
       },
       {
         id: 'Q7',
@@ -565,6 +713,9 @@ export const EXAMS: ExamEntry[] = [
         points: 10,
         summary:
           '$A=\\begin{pmatrix}x&1&1&1\\\\0&2&y&1\\\\1&0&2&z\\\\1&2&2&2\\end{pmatrix}$, $|A|=8$; חשבו את $|B|$ עבור $B=\\begin{pmatrix}2x&2&2&2\\\\1&0&2&z\\\\0&2&y&1\\\\1+x&3&3&3\\end{pmatrix}$',
+        wording: {
+          text: 'נתונה המטריצה $A=\\begin{pmatrix}x&1&1&1\\\\0&2&y&1\\\\1&0&2&z\\\\1&2&2&2\\end{pmatrix}\\in M_4(\\mathbb{C})$ ונתון כי $|A|=8$.\nמהי הדטרמיננטה של המטריצה הבאה? $B=\\begin{pmatrix}2x&2&2&2\\\\1&0&2&z\\\\0&2&y&1\\\\1+x&3&3&3\\end{pmatrix}\\in M_4(\\mathbb{C})$',
+        },
       },
       {
         id: 'Q8',
@@ -574,6 +725,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['unitary_operator'],
         points: 10,
         summary: '$A$ אוניטרית לא סקלרית, $A^5(A^4-I)=0$, $\\pm1$ אינם ע"ע; הפולינום המינימלי',
+        wording: {
+          text: 'תהא $A\\in M_n(\\mathbb{C})$ מטריצה אוניטרית לא סקלרית המקיימת $A^5(A^4-I)=0$ וידוע כי $1,-1$ אינם ערכים עצמיים של $A$. מהו הפולינום המינימלי של $A$?',
+        },
       },
       {
         id: 'Q9',
@@ -596,6 +750,13 @@ export const EXAMS: ExamEntry[] = [
             summary: '$A$ אינה דומה למטריצה אוניטרית',
           },
         ],
+        wording: {
+          text: 'נתונה $A=\\begin{pmatrix}1&2&3\\\\2&3&5\\\\3&5&8\\end{pmatrix}\\in M_3(\\mathbb{C})$. הוכיחו:',
+          parts: [
+            { id: 'א', text: '$A$ דומה למטריצה אלכסונית.' },
+            { id: 'ב', text: '$A$ אינה דומה למטריצה אוניטרית.' },
+          ],
+        },
       },
       {
         id: 'Q10',
@@ -606,6 +767,9 @@ export const EXAMS: ExamEntry[] = [
         points: 10,
         summary:
           'האם $\\begin{pmatrix}1&2&3\\\\0&4&5\\\\0&0&6\\end{pmatrix}$ ו-$\\begin{pmatrix}6&5&3\\\\0&4&2\\\\0&0&1\\end{pmatrix}$ דומות מעל $\\mathbb{Z}_{11}$?',
+        wording: {
+          text: 'האם המטריצות הבאות מעל $\\mathbb{Z}_{11}$ דומות? ($\\mathbb{Z}_{11}=$ שדה השאריות מודולו 11).\n$\\begin{pmatrix}6&5&3\\\\0&4&2\\\\0&0&1\\end{pmatrix}\\quad\\begin{pmatrix}1&2&3\\\\0&4&5\\\\0&0&6\\end{pmatrix}$\nהוכיחו תשובתכם.',
+        },
       },
     ],
   },
