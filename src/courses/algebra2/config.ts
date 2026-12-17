@@ -379,6 +379,7 @@ export const RENAMED: Renamed = {
     riesz_representation: 'adjoint_operator',
     alg_geo_multiplicity: 'diagonalization',
     unitary_diagonalization: 'spectral_theorem_complex',
+    triangle_inequality: 'norm_basics',
   },
   types: {
     true_false: 'counterexample',

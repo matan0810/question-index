@@ -45,8 +45,7 @@ const SYLLABUS: [chapter: string, topics: Record<string, string>][] = [
     {
       // ── פרק 4: מרחבי מכפלה פנימית ואורתוגונליות ──
       inner_product_axioms: 'מ"פ פנימית: אקסיומות',
-      norm_basics: 'נורמה ופיתגורס',
-      triangle_inequality: 'אי-שוויון המשולש',
+      norm_basics: 'נורמה, פיתגורס ואי-שוויון המשולש',
       cauchy_schwarz: 'אי-שוויון קושי-שוורץ',
       orthogonal_complement: 'משלים אורתוגונלי',
       orthonormal_basis: 'בסיס אורתונורמלי',

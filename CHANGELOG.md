@@ -37,6 +37,13 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   takes a question one of whose parts is a proof, and a question is out of the syllabus only
   when all its topics are. Where one is needed, the question's topic and chapter are its first
   part's: the colour of 32 questions changed.
+- The four question types mean the same in every course (DESIGN.md), and questions tagged
+  against it were corrected: two Calculus 2 parts whose answer is read off a given function
+  are "חישוב", Discrete Mathematics' two isomorphism questions are both "הוכח או הפרך", and
+  two more types and the topic of three parts were made the same as their like. Two topics with one or
+  two questions joined a near one: "אי-שוויון המשולש" is part of "נורמה, פיתגורס ואי-שוויון
+  המשולש" (Linear Algebra 2), "פונקציות הפיכות" of "חח"ע, על והפיכות" (Discrete
+  Mathematics); saved addresses and progress follow.
 - Closed questions are of two kinds: "אמריקאית", one right answer of a few, and "רב-ברירה",
   judge every statement, any number true. Each carries its own tag and is its own choice under
   "צורת שאלה", which has a small ⓘ that tells them apart. Calculus 2 has 32 American questions

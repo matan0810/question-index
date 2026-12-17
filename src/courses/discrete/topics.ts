@@ -17,8 +17,7 @@ const SYLLABUS: [chapter: string, topics: Record<string, string>][] = [
       power_set: 'קבוצת החזקה',
       // ── 2. פונקציות ותמורות ──
       functions: 'פונקציות, תמונה ותמונה הפוכה',
-      injection_surjection: 'חח"ע ועל',
-      invertible_function: 'פונקציות הפיכות',
+      injection_surjection: 'חח"ע, על והפיכות',
       function_composition: 'הרכבת פונקציות',
       permutations: 'תמורות',
       // ── 3. יחסים ──

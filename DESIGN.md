@@ -824,6 +824,21 @@ ladder, its line in a simulation's result) it is the first part's, the paper's o
 (`examsWithChapters`). Secondary topics (`topics`) stay on the question: tools the solution
 needs, not a part's subject.
 
+### Question types, the same in every course
+
+One definition for every course (the owner, 2026-12-17), taken from Discrete Mathematics:
+
+- "הוכחה מהקורס": a theorem or lemma proved in the course, by its content whatever the paper
+  calls it, with its definitions, or a bare definition.
+- "הוכחה": a proof of a stated fact.
+- "הוכח או הפרך": a yes-or-no claim that needs a proof or a counterexample, about a family of
+  objects or a given one ("האם $G$ מישורי? הוכיחו").
+- "חישוב": the answer is a number, a formula, a list, a drawing, a value, a limit, a radius or
+  an integral, or a yes or no read off a given object by computing (degrees, a limit, a finite
+  check), even when the question asks "האם" or "הוכיחו".
+- A closed question takes the type of what it asks: a value to choose is "חישוב", a statement
+  to judge "הוכח או הפרך".
+
 ### Chapters from topics
 
 A course whose chapters are parts of its syllabus names each topic's chapter once, by listing
@@ -858,12 +873,7 @@ checks it): Discrete Mathematics' old type "recurrence" is not renamed, being st
   binomial and multinomial, lattice paths and reflection, Catalan, inclusion–exclusion), ג
   pigeonhole, induction and recursion, ד graph theory. Growth rates, Euler's φ, divisors,
   divisibility, generating functions and stable matching left the syllabus.
-- **Type.** "הוכחה מהקורס": a theorem from the course with its definitions, or a bare
-  definition. "הוכחה": a proof of a stated fact. "הוכח או הפרך": a yes-or-no claim that needs
-  a proof or a counterexample, about a family of objects or a given one ("האם $G$ מישורי?
-  הוכיחו"). "חישוב": the answer is a number, a formula, a list, a drawing, or a yes or no read
-  off a given object by computing (degrees, a finite check), even when the question asks
-  "האם" or "הוכיחו". A closed question takes the type of what it asks. "אמריקאית": circle
+- **Type** as in "Question types, the same in every course". "אמריקאית": circle
   the one right answer (2018–2020, 2022–2024 and most of 2006); "רב-ברירה": judge every item
   (2007, 2009, 2012, 2021 and a few questions of 2006).
 - **Main topic** is what the grader checks; **secondary topics** are the tools the solution
@@ -885,15 +895,12 @@ checks it): Discrete Mathematics' old type "recurrence" is not renamed, being st
   sequences and series of functions, power series and Taylor. Multivariable calculus (to 2009)
   and the applications (curves, areas, Fourier) left the syllabus. The 2024 and 2025 syllabi
   teach the units in another order; the chapters do not follow them.
-- **Type.** As in Discrete Mathematics: "הוכחה מהקורס" a theorem from the course,
-  "הוכחה" a proof of a stated fact, "הוכח או הפרך" a claim to prove or refute (a whole question
-  that asks "האם ... ? הוכיחו" included), "חישוב" a value, a limit, a radius or an integral.
-  A question with parts is tagged part by part (see "A question's tags").
+- **Type** as in "Question types, the same in every course"; a question with parts is
+  tagged part by part (see "A question's tags").
 - **Closed questions.** "אמריקאית": one right answer of four, 2006–2012. "רב-ברירה": the
   yes-or-no part of 2013 and Prof. Last's part ג from 2017 (mark every true statement; 2017
   has no library file and is taken to be like the rest). A true-or-false part that asks for a
-  proof (2014–2016, 2020) is "הוכח או הפרך" and open. A closed question takes the type of
-  what it asks: a value to choose is "חישוב", a statement to judge "הוכח או הפרך".
+  proof (2014–2016, 2020) is "הוכח או הפרך" and open.
 - **Main topic** is what the grader checks; **secondary topics** are the tools the solution
   needs. A limit of an integral with variable bounds is the fundamental theorem (L'Hôpital
   secondary when the limit is a 0/0 quotient); $\sum a_nb_n$ taken term by term (Dirichlet,
@@ -907,10 +914,7 @@ checks it): Discrete Mathematics' old type "recurrence" is not renamed, being st
 
 ### Linear Algebra 2: what a question's tags mean
 
-- **Type.** "הוכחה מהקורס": a theorem or lemma proved in the course, by its content, whatever
-  the paper calls it. "הוכחה": any other proof. "חישוב": a question about a concrete, given
-  object, solved by computing, even when it asks "האם" or "הוכיחו". "הוכח או הפרך": a general
-  claim to prove or refute.
+- **Type** as in "Question types, the same in every course".
 - **Main topic** is what the grader checks; **secondary topics** are the tools the solution
   needs. A similarity question takes the method as its main topic (Jordan form,
   diagonalization, the characteristic polynomial) and similarity as secondary; an orthogonal or

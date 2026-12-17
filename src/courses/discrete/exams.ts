@@ -298,7 +298,7 @@ export const EXAMS: ExamEntry[] = [
           {
             id: 'ב',
             topic: 'trees',
-            type: 'proof_short',
+            type: 'compute',
             summary: 'האם יש עץ יחיד המקיים את הדרישות? הסבירו',
           },
         ],
@@ -2949,7 +2949,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '15',
         number: 15,
-        type: 'proof_short',
+        type: 'counterexample',
         topic: 'graph_basic',
         topics: ['degree_sequence'],
         points: 6,
@@ -5561,7 +5561,7 @@ export const EXAMS: ExamEntry[] = [
         id: '2',
         number: 2,
         type: 'counterexample',
-        topic: 'invertible_function',
+        topic: 'injection_surjection',
         topics: ['function_composition'],
         points: 8,
         summary:
@@ -5946,7 +5946,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '12',
         number: 12,
-        type: 'proof_theorem',
+        type: 'proof_short',
         topic: 'ramsey',
         points: 8,
         summary: 'הוכיחו כי מספר רמזי $R(3,n)$ גדול ממש מ-$n$ לכל $n=2,3,4,\\ldots$',

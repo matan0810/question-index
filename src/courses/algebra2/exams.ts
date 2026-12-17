@@ -1728,7 +1728,7 @@ export const EXAMS: ExamEntry[] = [
             id: 'ב',
             points: 8,
             type: 'proof_theorem',
-            topic: 'triangle_inequality',
+            topic: 'norm_basics',
             summary: 'אי-שוויון המשולש',
           },
         ],
@@ -3232,7 +3232,7 @@ export const EXAMS: ExamEntry[] = [
           {
             id: 'ב',
             type: 'compute',
-            topic: 'gram_schmidt',
+            topic: 'spectral_theorem_real',
             summary: 'בסיס אורתונורמלי של ו"ע',
           },
           {
@@ -4652,7 +4652,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        topics: ['sylvester_inertia'],
         points: 25,
         summary:
           'א) $V$ ממ"פ (לאו דווקא ממ"ס), $T,S:V\\to V$. (i) $\\langle u,Tv\\rangle=\\langle u,Sv\\rangle$ לכל $u,v$ ⟹ $T=S$; (ii) $(S\\circ T)^*=T^*\\circ S^*$; ב) $A=\\begin{pmatrix}0&-1&-1\\\\-1&2&1\\\\-1&1&2\\end{pmatrix}, B=\\begin{pmatrix}1&-1&3\\\\-1&-2&2\\\\3&2&-6\\end{pmatrix}$. האם חופפות מעל $\\mathbb{R}$? מעל $\\mathbb{C}$?',
@@ -4672,13 +4671,13 @@ export const EXAMS: ExamEntry[] = [
           {
             id: 'ב.i',
             type: 'compute',
-            topic: 'bilinear_form',
+            topic: 'sylvester_inertia',
             summary: '$A,B$ חופפות מעל $\\mathbb{R}$?',
           },
           {
             id: 'ב.ii',
             type: 'compute',
-            topic: 'bilinear_form',
+            topic: 'sylvester_inertia',
             summary: '$A,B$ חופפות מעל $\\mathbb{C}$?',
           },
         ],
@@ -4788,7 +4787,7 @@ export const EXAMS: ExamEntry[] = [
             id: 'א',
             points: 12.5,
             type: 'proof_theorem',
-            topic: 'triangle_inequality',
+            topic: 'norm_basics',
             summary: 'אי-שוויון משולש + תנאי שוויון',
           },
           {

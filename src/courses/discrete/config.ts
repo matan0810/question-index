@@ -563,6 +563,7 @@ export const RENAMED: Renamed = {
   },
   topics: {
     set_identities: 'sets',
+    invertible_function: 'injection_surjection',
     countable: 'cardinality',
     cantor_diagonal: 'cardinality',
     fibonacci: 'recurrence',

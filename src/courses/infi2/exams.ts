@@ -5732,7 +5732,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '4',
         number: 4,
-        type: 'counterexample',
+        type: 'compute',
         topic: 'riemann_int',
         points: 17,
         summary: '$f=\\frac{\\ln(1+x^2)}{1-\\cos x}$ על $(0,1]$, $f(0)=0$: אינטגרבילית על $[0,1]$?',
@@ -6507,7 +6507,7 @@ export const EXAMS: ExamEntry[] = [
           },
           {
             id: 'ב',
-            type: 'counterexample',
+            type: 'compute',
             topic: 'uniform_continuity',
             points: 5,
             summary: '$\\frac{\\sin x}x$ רציפה במ"ש ב-$(0,1)$?',
