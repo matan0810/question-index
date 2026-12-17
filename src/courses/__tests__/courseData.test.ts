@@ -194,7 +194,12 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
     for (const [where, q] of allQuestions)
       for (const text of [q.summary, ...(q.subparts ?? []).map((s) => s.summary ?? '')]) {
         const prose = splitMath(text).filter((p) => !p.math);
-        for (const p of prose) expect(p.text, where).not.toMatch(/\\[a-zA-Z;,!]/);
+        for (const p of prose) expect(p.text, where).not.toMatch(/\\[a-zA-Z;,!"]/);
+      }
+    for (const trap of TRAPS)
+      for (const text of [trap.t, trap.n]) {
+        const prose = splitMath(text).filter((p) => !p.math);
+        for (const p of prose) expect(p.text, trap.id).not.toMatch(/\\[a-zA-Z;,!"]/);
       }
   });
 

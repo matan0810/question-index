@@ -3148,7 +3148,7 @@ export const EXAMS: ExamEntry[] = [
         type: 'proof_theorem',
         topic: 'func_sequences',
         points: 30,
-        summary: '$f_n\\to f$ במ"ש, כל $f_n$ רציפה ב-$x_0 \\Rightarrow f$ רציפה ב-$x_0$',
+        summary: '$f_n\\to f$ במ"ש, כל $f_n$ רציפה ב-$x_0$ ⟹ $f$ רציפה ב-$x_0$',
       },
       {
         id: 'ב3',
@@ -3219,7 +3219,7 @@ export const EXAMS: ExamEntry[] = [
         multipleChoice: true,
         topic: 'power_series',
         points: 7,
-        summary: '$\\sum a_n x^n$ עם $R>0$, $a_n\\neq 0 \\Rightarrow \\sum x^n/a_n$ יש רדיוס $1/R$',
+        summary: '$\\sum a_n x^n$ עם $R>0$, $a_n\\neq 0$ ⟹ ל-$\\sum x^n/a_n$ יש רדיוס $1/R$',
       },
     ],
   },
@@ -6960,7 +6960,7 @@ export const EXAMS: ExamEntry[] = [
         type: 'proof_theorem',
         topic: 'func_sequences',
         points: 26,
-        summary: '$f_n\\to f$ במ"ש, כל $f_n$ רציפה ב-$x_0 \\Rightarrow f$ רציפה ב-$x_0$',
+        summary: '$f_n\\to f$ במ"ש, כל $f_n$ רציפה ב-$x_0$ ⟹ $f$ רציפה ב-$x_0$',
       },
       {
         id: 'ב3',
