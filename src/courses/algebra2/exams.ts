@@ -2301,6 +2301,18 @@ export const EXAMS: ExamEntry[] = [
               'האם $A=\\begin{pmatrix}0&-2&2\\\\1&1&0\\\\1&-1&2\\end{pmatrix}$ לכסינה מעל $\\mathbb{R}$?',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיה $V$ מרחב וקטורי מעל שדה $F$, $T:V\\to V$ טרנספורמציה ליניארית, ויהיו $v_1,\\dots,v_k$ וקטורים עצמיים של $T$ שונים מ-0, עם $k$ ערכים עצמיים שונים. הוכיחו שהוקטורים בלתי תלויים ליניארית.',
+            },
+            {
+              id: 'ב',
+              text: 'האם המטריצה $\\begin{pmatrix}0&-2&2\\\\1&1&0\\\\1&-1&2\\end{pmatrix}$ דומה למטריצה אלכסונית מעל $\\mathbb{R}$? נמקו!',
+            },
+          ],
+        },
       },
       {
         id: 'ב1',
@@ -2310,6 +2322,9 @@ export const EXAMS: ExamEntry[] = [
         points: 30,
         summary:
           '$V$ מ"ו ממשי סוף-מימדי, $B$ תבנית ביליניארית סימטרית לא מנוונת ⟹ קיים בסיס שמטריצת $B$ אלכסונית עם $1$ או $-1$ באלכסון, ומספר ה-1 לא תלוי בבחירה',
+        wording: {
+          text: 'יהיה $V$ מרחב וקטורי ממשי סוף-מימדי ותהיה $B$ תבנית בילינארית סימטרית ולא מנוונת על $V$. הוכיחו שיש בסיס של $V$ שביחס אליו המטריצה של $B$ הנה אלכסונית עם 1 או $-1$ באלכסון ושמספר ה-1 אינו תלוי בבחירת הבסיס.',
+        },
       },
       {
         id: 'ג1',
@@ -2340,6 +2355,20 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\cos\\theta=\\frac{1}{2}(\\mathrm{tr}(A)-1)$',
           },
         ],
+        wording: {
+          text: 'תהיה $A\\in M_3(\\mathbb{R})$ מטריצה אורתוגונלית, $det(A)=1$.',
+          parts: [
+            { id: 'א', text: 'הוכיחו ש-1 הנו ערך עצמי של $A$.' },
+            {
+              id: 'ב',
+              text: 'הוכיחו שיש מטריצה הפיכה $P$ כך ש-$P^{-1}AP$ הנה מטריצת סיבוב סביב ציר $z$.',
+            },
+            {
+              id: 'ג',
+              text: 'הראו שאם $\\theta$ הנה זוית הסיבוב ב(ב), מתקיים $cos(\\theta)=\\frac{1}{2}(tr(A)-1)$ (תזכורת: העקבה $tr(A)$ הנה סכום אברי האלכסון של המטריצה $A$).',
+            },
+          ],
+        },
       },
       {
         id: 'ג2',
@@ -2363,6 +2392,19 @@ export const EXAMS: ExamEntry[] = [
             summary: 'האם $T$ צמוד לעצמו? (ביחס למ"פ מסעיף א\')',
           },
         ],
+        wording: {
+          text: 'יהיה $V$ מרחב וקטורי ממשי 2-מימדי, ויהיה $\\{e_1,e_2\\}$ בסיס של $V$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו שיש מכפלה פנימית $(u,v)$ על $V$ שמטריצת גרם שלה היא $\\begin{pmatrix}(e_1,e_1)&(e_1,e_2)\\\\(e_2,e_1)&(e_2,e_2)\\end{pmatrix}=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$.',
+            },
+            {
+              id: 'ב',
+              text: 'תהי $T$ טרנספורמציה ליניארית שהמטריצה המייצגת אותה בבסיס הנתון הנה $\\begin{pmatrix}-1&2\\\\2&1\\end{pmatrix}$. האם $T$ טרנספורמציה צמודה לעצמה (ביחס למכפלה הפנימית מ(א))?',
+            },
+          ],
+        },
       },
       {
         id: 'ב2',
@@ -2386,6 +2428,19 @@ export const EXAMS: ExamEntry[] = [
             summary: '$W=\\{B:AB=BA\\}$ — הוכיחו שמ"ו ומצאו מימד',
           },
         ],
+        wording: {
+          text: 'תהיה $A=\\begin{pmatrix}-1&0&0&0\\\\0&2&0&0\\\\0&1&2&0\\\\0&0&1&2\\end{pmatrix}$',
+          parts: [
+            {
+              id: 'א',
+              text: 'מצאו בסיסים לכל המרחבים העצמיים, והמרחבים העצמיים המוכללים של $A$ (תזכורת: אם $\\lambda$ הנו ערך עצמי, אזי המרחב העצמי המוכלל של $A$ עם ע"ע $\\lambda$ הנו האיחוד של הגרעינים של $(A-\\lambda I)^k$ לכל $k$).',
+            },
+            {
+              id: 'ב',
+              text: 'יהיה $W=\\{B\\in M_4(\\mathbb{R})\\mid AB=BA\\}$. הראו ש-$W$ מרחב וקטורי ומצאו את מימדו מעל $\\mathbb{R}$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב3',
@@ -2396,6 +2451,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$V$ מ"ו $n$-מימדי, $B:V\\times V^*\\to F$, $B(v,\\lambda)=\\lambda(v)$ ⟹ דרגת $B$ היא $n$?',
+        wording: {
+          text: 'נכון או לא נכון: אם $V$ מרחב וקטורי $n$ מימדי מעל שדה $F$, ו-$B:V\\times V^*\\to F$ התבנית הבילינארית $B(v,\\lambda)=\\lambda(v)$ אזי דרגת $B$ הנה $n$.',
+        },
       },
       {
         id: 'א2',
@@ -2404,6 +2462,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'dual_space',
         points: 5,
         summary: '$V$ מ"ו: גרעיני שני פונקציונלים בת"ל חייבים להיות שונים?',
+        wording: {
+          text: 'נכון או לא נכון: יהי $V$ מרחב וקטורי. הגרעינים של שני פונקציונלים ליניאריים בלתי תלויים ליניארית על $V$ חייבים להיות שונים.',
+        },
       },
       {
         id: 'ג3',
@@ -2412,6 +2473,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'self_adjoint',
         points: 5,
         summary: '$V$ ממ"פ מעל $\\mathbb{C}$, $T:V\\to V$ עם כל הע"ע ממשיים ⟹ $T$ צמוד לעצמו?',
+        wording: {
+          text: 'נכון או לא נכון: יהיו $V$ מרחב מכפלה פנימית מעל המרוכבים, $T:V\\to V$ ט"ל. אם כל הערכים העצמיים של $T$ ממשיים, אזי $T$ צמודה לעצמה.',
+        },
       },
       {
         id: 'ג4',
@@ -2422,6 +2486,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           'יש אינסוף בסיסים אורתונורמליים $(f_1,\\ldots,f_{10})$ של $\\mathbb{R}^{10}$ עם $\\mathrm{span}(f_1,\\ldots,f_i)=\\mathrm{span}(e_1,\\ldots,e_i)$ לכל $i$?',
+        wording: {
+          text: 'נכון או לא נכון: יש אינסוף בסיסים אורתונורמליים $(f_1,\\dots,f_{10})$ של $\\mathbb{R}^{10}$ המקיימים $span\\{f_1,\\dots,f_i\\}=span\\{e_1,\\dots,e_i\\}$ לכל $1\\le i\\le10$ כאשר $(e_1,\\dots,e_{10})$ הנו הבסיס הסטנדרטי.',
+        },
       },
       {
         id: 'ג5',
@@ -2431,6 +2498,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['invariant_subspace'],
         points: 5,
         summary: '$S,T$ ל"ל מ"ס מתחלפות, $W$ $T$-אינווריאנטי ⟹ $W$ $S$-אינווריאנטי?',
+        wording: {
+          text: 'נכון או לא נכון: אם $S,T$ הן שתי ט"ל במרחב וקטורי $V$ וקיים $ST=TS$ אזי כל תת-מרחב $T$-אינוריאנטי של $V$ הנו גם $S$-אינוריאנטי.',
+        },
       },
       {
         id: 'ב4',
@@ -2441,6 +2511,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           "$F$ שדה, $A\\in M_4(F)$, $A^4=0$, $A^3\\neq0$ ⟹ בצורת ז'ורדן של $A^2$ יש בדיוק 2 בלוקים מגודל 2?",
+        wording: {
+          text: "נכון או לא נכון: אם $F$ שדה ו-$A$ מטריצה $4\\times4$ מעל $F$ המקיימת $A^4=0,\\ A^3\\ne0$ אזי בצורת ז'ורדן של $A^2$ יש בדיוק 2 בלוקי ז'ורדן מגודל 2.",
+        },
       },
     ],
   },
@@ -2478,6 +2551,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           '$V$ ממ"ס מעל $\\mathbb{F}$, $f:V\\to V$ ל"ל, $(v^1,\\ldots,v^k)$ ו"ע שונים מאפס לע"ע שונים ⟹ $(v^1,\\ldots,v^k)$ בת"ל',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$ ויהי $f:V\\to V$ אופרטור ליניארי. תהי $(v^1,v^2,\\dots,v^k)$ סדרה של וקטורים עצמיים שונים מאפס של $f$ בעלי ערכים עצמיים שונים זה מזה. הוכיחו כי $(v^1,v^2,\\dots,v^k)$ בלתי תלויה ליניארית ב-$V$.',
+        },
       },
       {
         id: 'ג1',
@@ -2488,6 +2564,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           '$V$ אוניטרי ממ"ס מעל $\\mathbb{C}$, $f:V\\to V$ צמוד לעצמו ⟹ קיים בסיס אורתונורמלי של ו"ע של $f$',
+        wording: {
+          text: 'יהי $V$ מרחב אוניטרי (כלומר, מרחב וקטורי ממימד סופי מעל $\\mathbb{C}$ עם מכפלה פנימית מרוכבת) ויהי $f:V\\to V$ אופרטור ליניארי צמוד לעצמו. הוכיחו כי קיים ל-$V$ בסיס אורתונורמלי של וקטורים עצמיים של $f$.',
+        },
       },
       {
         id: 'ב1',
@@ -2497,6 +2576,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           '$V$ מ"ו $n$-מימדי, $g$ תבנית ביליניארית סימטרית; עבור בסיס $B=(b^1,\\ldots,b^n)$, $p_B$ מספר $i$ עם $g(b^i,b^i)>0$. הוכיחו $p_{B_1}=p_{B_2}$ לכל שני בסיסים אורתוגונליים',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי ממימד $n$ מעל $\\mathbb{R}$ ותהי $g$ תבנית בילינארית סימטרית על $V$. עבור בסיס $\\mathcal{B}=(b^1,b^2,\\dots,b^n)$ של $V$, נסמן ב-$p_{\\mathcal{B}}$ את מספר האינדקסים $i=1,\\dots,n$ עבורם $g(b^i,b^i)>0$. הוכיחו שלכל שני בסיסים אורתוגונליים $\\mathcal{B}_1,\\mathcal{B}_2$ של $V$ מתקיים $p_{\\mathcal{B}_1}=p_{\\mathcal{B}_2}$.',
+        },
       },
       {
         id: 'ב2',
@@ -2506,6 +2588,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           "$V=\\mathbb{R}^2_{col}$, $B=(b^1,b^2)=\\left(\\binom{5}{3}, \\binom{2}{1}\\right)$. א) $B^\\vee=(\\ell_1,\\ell_2)$ באמצעות הבסיס הסטנ' של $\\mathbb{R}_1[x,y]$; ב) $\\ell(x,y)=4x-7y$, $[\\ell]_{B^\\vee}$; ג) $f$ עם $[f]=\\begin{pmatrix}1&2\\\\1&0\\end{pmatrix}$, מצאו $[f^\\vee]_{B^\\vee}$",
+        wording: {
+          text: 'יהי $V=\\mathbb{R}^2_{col}$ ויהי $\\mathcal{B}=(b^1,b^2)=\\left(\\begin{bmatrix}5\\\\3\\end{bmatrix},\\begin{bmatrix}2\\\\1\\end{bmatrix}\\right)$ בסיס סדור של $V$. נזהה את $V^\\vee$ עם\n$\\mathbb{R}_1[x,y]=\\{cx+dy:c,d\\in\\mathbb{R}\\}$\n(כלומר, מרחב הפולינומים הליניאריים ההומוגניים במשתנים $x,y$).\nא. הציגו את איברי הבסיס הדואלי $\\mathcal{B}^\\vee=(\\ell_1,\\ell_2)$ באמצעות הבסיס הסטנדרטי $(x,y)$ של $\\mathbb{R}_1[x,y]$.\nב. יהי $\\ell\\in\\mathbb{R}_1[x,y]$ פונקציונל ליניארי (תבנית ליניארית) על $V$ הנתון על ידי $\\ell(x,y)=4x-7y$. מצאו את $[\\ell]_{\\mathcal{B}^\\vee}$ (כלומר, וקטור הקואורדינטות של $\\ell$ בבסיס הסדור $\\mathcal{B}^\\vee$).\nג. יהי $f:V\\to V$ האופרטור הליניארי הנתון על ידי המטריצה $\\begin{bmatrix}1&2\\\\1&0\\end{bmatrix}$ בבסיס הסטנדרטי. מצאו את המטריצה $[f^\\vee]_{\\mathcal{B}^\\vee}$ (כלומר, המטריצה שמייצגת את האופרטור הדואלי בבסיס $\\mathcal{B}^\\vee$).',
+        },
       },
       {
         id: 'ג2',
@@ -2545,6 +2630,25 @@ export const EXAMS: ExamEntry[] = [
             summary: 'ע"ע של $r_U$ ומימדי המ"ע',
           },
         ],
+        wording: {
+          text: 'יהי $V=\\mathbb{R}^3_{col}$ עם המכפלה הפנימית הסטנדרטית. יהי $U=\\mathrm{Span}\\left\\{\\begin{bmatrix}1\\\\-2\\\\-3\\end{bmatrix},\\begin{bmatrix}3\\\\-1\\\\1\\end{bmatrix}\\right\\}$ ו-$r_U:V\\to V$ השיקוף האורתוגונלי ביחס ל-$U$.',
+          parts: [
+            { id: 'א', text: 'מצאו בסיס אורתוגונלי עבור $U$.' },
+            { id: 'ב', text: 'מצאו בסיס עבור $U^\\perp$.' },
+            {
+              id: 'ג',
+              text: 'מצאו את הוקטור ב-$U^\\perp$ שהינו הקרוב ביותר לוקטור $\\begin{bmatrix}9\\\\5\\\\7\\end{bmatrix}$.',
+            },
+            {
+              id: 'ד',
+              text: 'מצאו את הוקטור $r_U\\left(\\begin{bmatrix}9\\\\5\\\\7\\end{bmatrix}\\right)$.',
+            },
+            {
+              id: 'ה',
+              text: 'מצאו את הערכים העצמיים של $r_U$ והמימדים של המרחבים העצמיים המתאימים להם.',
+            },
+          ],
+        },
       },
       {
         id: 'ב3',
@@ -2554,6 +2658,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           '$V=\\mathbb{R}_{\\leq2}[t]$, $g(p,q)=p(3)q(1)+p(1)q(3)$. א) $g$ סימטרית; ב) מטריצת Gram ב-$B=(1,t,t^2)$; ג) בסיס שבו מטריצת Gram אלכסונית; ד) $g$ מנוונת?; ה) קיים $U\\leq V$ דו-מימדי עם $g(u,w)=0$ לכל $u,w\\in U$?',
+        wording: {
+          text: 'יהי $V=\\mathbb{R}_{\\le2}[t]$ (כלומר, מרחב הפולינומים ממעלה לכל היותר 2 עם מקדמים ממשיים). עבור $p(t),q(t)\\in V$ נגדיר\n$g(p,q)=p(3)\\cdot q(1)+p(1)\\cdot q(3)$\nא. הוכיחו כי $g$ תבנית בילינארית סימטרית.\nב. מצאו את המטריצה המייצגת (מטריצת Gram) של $g$ ביחס לבסיס $\\mathcal{B}=(1,t,t^2)$.\nג. מצאו בסיס של $V$, כך שהמטריצה המייצגת את התבנית $g$ ביחס לבסיס זה הינה אלכסונית.\nד. האם $g$ מנוונת?\nה. האם קיים תת מרחב $U\\le V$ ממימד 2 כך ש-$g(u,w)=0$ לכל $u,w\\in U$?',
+        },
       },
       {
         id: 'א2',
@@ -2563,6 +2670,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$V$ ממ"ס מעל $\\mathbb{F}$, $f:V\\to V$ ל"ל. הוכיחו או הפריכו: לכל $W\\leq V$ $f$-אינווריאנטי, המאפס $W^\\circ\\leq V^\\vee$ הוא $f^\\vee$-אינווריאנטי',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהי $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$ ויהי $f:V\\to V$ אופרטור ליניארי. אז לכל תת-מרחב $W\\le V$ אינווריאנטי ביחס ל-$f$, תת-המרחב $W^\\circ\\le V^\\vee$ (המאפס של $W$) הינו תת-מרחב אינווריאנטי ביחס ל-$f^\\vee$.',
+        },
       },
       {
         id: 'א3',
@@ -2571,6 +2681,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'cayley_hamilton',
         points: 6,
         summary: '$F$ שדה: לכל $A\\in M_n(F)$, $A^n$ צירוף לינארי של $I,A,\\ldots,A^{n-1}$',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהי $\\mathbb{F}$ שדה. לכל $A\\in M_n(\\mathbb{F})$, המטריצה $A^n$ ניתנת להצגה כצירוף ליניארי של המטריצות $I,A,A^2,\\dots,A^{n-1}$.',
+        },
       },
       {
         id: 'ב4',
@@ -2580,6 +2693,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$F$ שדה, $\\dim V=4$, $f:V\\to V$ עם שלשת ו"ע בת"ל $(v^1,v^2,v^3)$ ⟹ קיים בסיס שבו מטריצת $f$ משולשית עליונה?',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהי $\\mathbb{F}$ שדה, $V$ מרחב וקטורי ממימד 4 מעל $\\mathbb{F}$ ו-$f:V\\to V$ אופרטור ליניארי. יהיו $(v^1,v^2,v^3)$ שלשה של וקטורים עצמיים של $f$ שהינם בלתי תלויים ליניארית. אזי קיים בסיס סדור של $V$, כך שהמטריצה המייצגת של $f$ ביחס לבסיס זה הינה משולשית עליונה.',
+        },
       },
       {
         id: 'ב5',
@@ -2589,6 +2705,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           "$V$ ממ\"ס, $g$ ביליניארית סימטרית: לכל $W\\subseteq V$ קיים $W'$ עם $V=W\\oplus W'$ עם $g(w,u)=0$ לכל $w\\in W, u\\in W'$",
+        wording: {
+          text: 'הוכיחו או הפריכו: יהי $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$ ותהי $g$ תבנית בילינארית סימטרית על $V$. אזי לכל תת-מרחב $W\\le V$, קיים תת-מרחב $U\\le V$ עבורו $W\\oplus U=V$ ולכל $w\\in W$ ו-$u\\in U$ מתקיים $g(w,u)=0$.',
+        },
       },
       {
         id: 'א4',
@@ -2599,6 +2718,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$f:\\mathbb{C}^2\\to\\mathbb{C}^2$, $h(t)=(t-1)(t-2)\\in\\mathbb{C}[t]$. אם $h(f)=0$ ⟹ $f$ ניתן ללכסון',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהי $f:\\mathbb{C}^2\\to\\mathbb{C}^2$ אופרטור ליניארי ויהי $h(t)=(t-1)(t-2)\\in\\mathbb{C}[t]$. אם $h(f)=0$, אז $f$ ניתן לליכסון.',
+        },
       },
       {
         id: 'ג3',
@@ -2609,6 +2731,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$V=\\mathbb{C}^3_{col}$ עם מ"פ סטנדרטית, $f:V\\to V$, $f^*=f^2$, $w=(1,1,0)^t,v=(1,0,0)^t$ ו"ע ל-$\\lambda,\\mu$ ⟹ $\\lambda=\\mu$',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהי $V=\\mathbb{C}^3_{col}$ עם המכפלה הפנימית המרוכבת (ההרמיטית) הסטנדרטית ויהי $f:V\\to V$ אופרטור ליניארי המקיים $f^*=f^2$. אם $v=\\begin{bmatrix}1\\\\0\\\\0\\end{bmatrix}$, $w=\\begin{bmatrix}1\\\\1\\\\0\\end{bmatrix}$ וקטורים עצמיים של $f$ עם ערכים עצמיים $\\lambda,\\mu\\in\\mathbb{C}$ בהתאמה, אז $\\lambda=\\mu$.',
+        },
       },
     ],
   },
@@ -2642,6 +2767,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           '$V$ מ"ו $n$-מימדי מעל $\\mathbb{F}$, $U\\leq V$ ת"מ $k$-מימדי, $U^\\circ\\subseteq V^\\vee$ המאפס. הוכיחו $\\dim U^\\circ=n-k$',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי ממימד $n$ מעל השדה $\\mathbb{F}$, ויהא $U\\le V$ תת-מרחב ממימד $k$. נסמן ב-$U^\\circ\\subset V^\\vee$ את המאפס של $U$. הוכיחו כי $\\dim U^\\circ=n-k$.',
+        },
       },
       {
         id: 'ב2',
@@ -2651,6 +2779,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           '$V$ מ"ו $n$-מימדי, $g$ תבנית ביליניארית סימטרית ⟹ קיים $V$-בסיס אורתוגונלי $(b^1,\\ldots,b^n)$ עם $g(b^i,b^j)=0$ לכל $i\\neq j$',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי ממימד $n$ מעל השדה $\\mathbb{F}$, ותהי $g$ תבנית בילינארית סימטרית על $V$. הוכיחו כי קיים ל-$V$ בסיס אורתוגונלי ביחס ל-$g$, כלומר בסיס $\\mathcal{B}=(b^1,\\dots,b^n)$ של $V$ כך שמתקיים $g(b^i,b^j)=0$ עבור $i\\ne j$.',
+        },
       },
       {
         id: 'א1',
@@ -2678,6 +2809,14 @@ export const EXAMS: ExamEntry[] = [
             summary: '$U$ הוא $f$-אינווריאנטי',
           },
         ],
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי סוף-מימדי מעל השדה $\\mathbb{F}$ ויהא $f:V\\to V$ אופרטור ליניארי על $V$.\nבהנתן $0\\ne v\\in V$, יהי $k\\in\\mathbb{N}$ המספר הטבעי המינימלי כך שהסדרה $(v,fv,f^2v,\\dots,f^kv)$ תלויה ליניארית.\nנסמן $U=\\mathrm{Span}\\,(v,fv,f^2v,\\dots,f^{k-1}v)$. הוכיחו כי:',
+          parts: [
+            { id: 'א', text: 'הסדרה $(v,fv,f^2v,\\dots,f^{k-1}v)$ בלתי תלויה ליניארית.' },
+            { id: 'ב', text: 'הוקטור $f^\\ell v$ שייך ל-$U$ לכל $\\ell\\in\\mathbb{N}$.' },
+            { id: 'ג', text: 'התת-מרחב $U$ הנו $f$-שמור (אינווריאנטי).' },
+          ],
+        },
       },
       {
         id: 'ב3',
@@ -2687,6 +2826,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           "$V=\\mathbb{R}_{\\leq2}[x]$, $\\mathcal{L}=(\\ell_1,\\ell_2,\\ell_3)$ עם $\\ell_1(p)=p(0), \\ell_2(p)=p'(1), \\ell_3(p)=p''(1)$. א) $\\ell\\in V^\\vee$ עם $\\ell(p)=p'(0)$, מצאו $[\\ell]_\\mathcal{L}$; ב) $f:V\\to V$, $f(p)=p'$, מטריצה $[f^\\vee]_\\mathcal{L}$; ג) בסיס $B$ ב-$V$: $\\mathcal{L}=B^\\vee$",
+        wording: {
+          text: "יהי $V=\\mathbb{R}_{\\le2}[x]$. נתון כי סדרת הפונקציונלים $\\mathcal{L}=(\\ell_1,\\ell_2,\\ell_3)$ המוגדרים על-ידי\n$\\ell_1(p)=p(0),\\quad \\ell_2(p)=p'(1),\\quad \\ell_3(p)=p''(1)$\nמהווה בסיס של $V^\\vee$ (אין צורך לוודא עובדה זו).\nא. נתון הפונקציונל $\\ell\\in V^\\vee$ המוגדר על-ידי $\\ell(p)=p'(0)$. מצאו את $[\\ell]_{\\mathcal{L}}$ (כלומר, וקטור הקואורדינטות של $\\ell$ בבסיס הסדור $\\mathcal{L}$).\nב. נתבונן באופרטור $f:V\\to V$ המוגדר על-ידי $f(p)=p'$ לכל $p\\in V$. מצאו את המטריצה $[f^\\vee]_{\\mathcal{L}}$ (כלומר, המטריצה המייצגת את האופרטור הדואלי בבסיס $\\mathcal{L}$).\nג. מצאו בסיס $\\mathcal{B}$ של $V$ כך שמתקיים $\\mathcal{L}=\\mathcal{B}^\\vee$.",
+        },
       },
       {
         id: 'ג1',
@@ -2714,6 +2856,23 @@ export const EXAMS: ExamEntry[] = [
             summary: 'בסיס אורתוגונלי $U$ ש-$[f]_U$ אלכסונית',
           },
         ],
+        wording: {
+          text: 'נביט ב-$\\mathbb{R}^3_{col}$ עם המכפלה הפנימית הסטנדרטית ויהא $f:\\mathbb{R}^3_{col}\\to\\mathbb{R}^3_{col}$ האופרטור הנתון על ידי $f\\left(\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}\\right)=\\begin{bmatrix}0&1&1\\\\1&0&1\\\\1&1&0\\end{bmatrix}\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הראו כי $(t-2)(t+1)^2\\in\\mathbb{R}[t]$ הנו הפולינום האופייני של $f$.',
+            },
+            {
+              id: 'ב',
+              text: 'מצאו בסיס סדור $\\mathcal{B}$ של $\\mathbb{R}^3_{col}$ כך שהמטריצה $[f]_{\\mathcal{B}}$ אלכסונית.',
+            },
+            {
+              id: 'ג',
+              text: 'מצאו בסיס אורתוגונלי סדור $\\mathcal{U}$ של $\\mathbb{R}^3_{col}$ עבורו המטריצה $[f]_{\\mathcal{U}}$ אלכסונית.',
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -2741,6 +2900,20 @@ export const EXAMS: ExamEntry[] = [
             summary: "צורת ז'ורדן $B$ הדומה ל-$A$",
           },
         ],
+        wording: {
+          text: 'נתונה המטריצה $A=\\begin{bmatrix}3&-4&1\\\\4&-5&2\\\\0&0&6\\end{bmatrix}\\in M_3(\\mathbb{C})$.',
+          parts: [
+            { id: 'א', text: 'מצאו את הפולינום האופייני של $A$.' },
+            {
+              id: 'ב',
+              text: 'מצאו את הערכים העצמיים של $A$ והמימדים של המרחבים העצמיים המוכללים המתאימים להם.',
+            },
+            {
+              id: 'ג',
+              text: "מצאו את צורת ז'ורדן של המטריצה $A$, כלומר מצאו $B\\in M_3(\\mathbb{C})$ מטריצת ז'ורדן אשר דומה למטריצה $A$.",
+            },
+          ],
+        },
       },
       {
         // הוכחה דרך נילפוטנטיות: עבור $k$ מינימלי, $(f-\lambda I)^{k-1}v\neq0$
@@ -2753,6 +2926,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$V$ ממ"ס, $f:V\\to V$ ל"ל, $\\lambda\\in\\mathbb{F}$. $\\ker(f-\\lambda\\mathrm{Id}_V)^k\\neq\\{0\\}$ עבור $k\\in\\mathbb{N}$ כלשהו ⟹ $\\lambda$ ע"ע של $f$',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהי $V$ מרחב וקטורי ממימד סופי מעל השדה $\\mathbb{F}$, ו-$f:V\\to V$ אופרטור ליניארי. אם עבור $\\lambda\\in\\mathbb{F}$ קיים $k\\in\\mathbb{N}$ כך שמתקיים $\\ker(f-\\lambda\\cdot\\mathrm{Id}_V)^k\\ne\\{0\\}$, אזי $\\lambda$ הנו ערך עצמי של $f$.',
+        },
       },
       {
         id: 'ב5',
@@ -2762,6 +2938,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$g$ ביליניארית סימטרית על $\\mathbb{R}^2_{col}$. אם קיים $0\\neq v$ עם $g(v,v)=0$ ⟹ $g$ מנוונת',
+        wording: {
+          text: 'הוכיחו או הפריכו: תהא $g$ תבנית בילינארית סימטרית על $\\mathbb{R}^2_{col}$. אם קיים $0\\ne v\\in\\mathbb{R}^2_{col}$ כך ש-$g(v,v)=0$, אזי $g$ מנוונת.',
+        },
       },
       {
         id: 'א3',
@@ -2771,6 +2950,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$A,B\\in M_2(\\mathbb{C})$ עם $\\det A=\\det B$ ו-$\\mathrm{tr}\\,A=\\mathrm{tr}\\,B$ ⟹ קיימת $P$ הפיכה: $B=P^{-1}AP$',
+        wording: {
+          text: 'הוכיחו או הפריכו: תהיינה $A,B\\in M_2(\\mathbb{C})$ מטריצות כך ש-$\\det A=\\det B$ וגם $\\mathrm{tr}\\,A=\\mathrm{tr}\\,B$. אזי קיימת מטריצה הפיכה $P\\in M_2(\\mathbb{C})$ כך שמתקיים $B=P^{-1}AP$.',
+        },
       },
       {
         id: 'א4',
@@ -2779,6 +2961,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'diagonalization',
         points: 6,
         summary: '$f:V\\to V$ ל"ל, $V$ ממ"ס. $f$ לכסין ⟹ $\\mathrm{Im}\\,f\\cap\\ker f=\\{0\\}$',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהי $V$ מרחב וקטורי ממימד סופי מעל השדה $\\mathbb{F}$, ויהא $f:V\\to V$ אופרטור ליניארי. אם $f$ לכסין, אזי $\\mathrm{Im}\\,f\\cap\\ker f=\\{0\\}$.',
+        },
       },
       {
         id: 'ג2',
@@ -2789,6 +2974,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$f$ ל"ל על $\\mathbb{R}^2_{col}$, $f$ עם $\\begin{pmatrix}-2&5\\\\-1&3\\end{pmatrix}$ ⟹ קיימת מ"פ פנימית על $\\mathbb{R}^2_{col}$ ביחס אליה $f$ צמוד לעצמו',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהי $f$ האופרטור הליניארי על $\\mathbb{R}^2_{col}$ המוגדר על-ידי הכפל במטריצה $\\begin{bmatrix}-2&5\\\\-1&3\\end{bmatrix}$. קיימת מכפלה פנימית על $\\mathbb{R}^2_{col}$ אשר ביחס אליה $f$ צמוד לעצמו.',
+        },
       },
       {
         id: 'ב6',
@@ -2799,6 +2987,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           'לכל $A\\in M_n(\\mathbb{R})$ סימטרית קיימת $P\\in M_n(\\mathbb{R})$ הפיכה: $A^3=P^tAP$',
+        wording: {
+          text: 'הוכיחו או הפריכו: לכל מטריצה סימטרית $A\\in M_n(\\mathbb{R})$ קיימת מטריצה הפיכה $P\\in M_n(\\mathbb{R})$ כך שמתקיים $A^3=P^tAP$.',
+        },
       },
     ],
   },
@@ -2833,6 +3024,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           '$V$ מ"מ אוקלידית (ממ"ס מעל $\\mathbb{R}$ עם מ"פ פנימית) ⟹ קיים ל-$V$ בסיס אורתונורמלי',
+        wording: {
+          text: 'יהי $V$ מרחב אוקלידי (כלומר, מרחב וקטורי ממימד סופי מעל $\\mathbb{R}$ עם מכפלה פנימית). הוכיחו כי קיים ל-$V$ בסיס אורתונורמלי.',
+        },
       },
       {
         id: 'ג2',
@@ -2849,6 +3043,13 @@ export const EXAMS: ExamEntry[] = [
             summary: 'ו"ע לע"ע שונים אורתוגונליים',
           },
         ],
+        wording: {
+          text: 'יהי $V$ מרחב אוניטרי (כלומר, מרחב וקטורי ממימד סופי מעל $\\mathbb{C}$ עם מכפלה פנימית מרוכבת $\\langle\\,,\\rangle$) ויהי $f:V\\to V$ אופרטור אוניטרי. יהיו $v,w\\in V$ וקטורים עצמיים של $f$ שונים מאפס עם ערכים עצמיים $\\lambda,\\mu\\in\\mathbb{C}$ בהתאמה.',
+          parts: [
+            { id: 'א', text: 'הוכיחו כי $|\\lambda|=1$.' },
+            { id: 'ב', text: 'הוכיחו כי אם $\\lambda\\ne\\mu$ אז $\\langle v,w\\rangle=0$.' },
+          ],
+        },
       },
       {
         id: 'ב1',
@@ -2858,6 +3059,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           '$g$ ביליניארית סימטרית על $\\mathbb{R}^n$, $B=(b^1,\\ldots,b^n)$ בסיס אורתוגונלי ביחס ל-$g$ עם $g(b^i,b^i)\\neq0$ עבור $i=1,\\ldots,r$ ו-$g(b^i,b^i)=0$ עבור $i=r+1,\\ldots,n$. הוכיחו $\\mathrm{Span}(b^{r+1},\\ldots,b^n)=\\{w\\in\\mathbb{R}^n: g(v,w)=0\\,\\forall v\\}$',
+        wording: {
+          text: 'תהי $g$ תבנית בילינארית סימטרית על $\\mathbb{R}^n$. יהי $B=(b^1,b^2,\\dots,b^n)$ בסיס אורתוגונלי של $\\mathbb{R}^n$ ביחס ל-$g$ כך ש-\n$g(b^i,b^i)\\ne0$ עבור $i=1,\\dots,r$,\n$g(b^i,b^i)=0$ עבור $i=r+1,\\dots,n$.\nהוכיחו כי $\\mathrm{span}(b^{r+1},\\dots,b^n)=\\{w\\in\\mathbb{R}^n\\mid g(v,w)=0,\\ \\forall v\\in\\mathbb{R}^n\\}$.',
+        },
       },
       {
         id: 'ג3',
@@ -2876,6 +3080,17 @@ export const EXAMS: ExamEntry[] = [
           },
           { id: 'ג', type: 'compute', topic: 'orthogonal_projection', summary: 'המרחק $d(w,U)$' },
         ],
+        wording: {
+          text: 'נביט במרחב המטריצות $M_2(\\mathbb{R})$ עם המכפלה הפנימית המוגדרת על-ידי $\\langle A,B\\rangle=\\mathrm{tr}(A^tB)$. יהי $U\\le M_2(\\mathbb{R})$ התת מרחב הנפרש על ידי $\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}$.',
+          parts: [
+            { id: 'א', text: 'מצאו בסיס אורתונורמלי ל-$U$.' },
+            {
+              id: 'ב',
+              text: 'מצאו את ההיטל האורתוגונלי של $w=\\begin{bmatrix}8&2\\\\2&8\\end{bmatrix}$ על $U$.',
+            },
+            { id: 'ג', text: 'חשבו את $d(w,U)$, כלומר המרחק מ-$w$ ל-$U$.' },
+          ],
+        },
       },
       {
         id: 'ג4',
@@ -2909,6 +3124,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$P^{-1}AP=D$',
           },
         ],
+        wording: {
+          text: 'יהא $f:\\mathbb{R}^2_{col}\\to\\mathbb{R}^2_{col}$ האופרטור הנתון על ידי $f\\left(\\begin{bmatrix}x_1\\\\x_2\\end{bmatrix}\\right)=\\begin{bmatrix}1&-6\\\\2&8\\end{bmatrix}\\begin{bmatrix}x_1\\\\x_2\\end{bmatrix}$.',
+          parts: [
+            { id: 'א', text: 'מצאו את הפולינום האופייני של $f$.' },
+            { id: 'ב', text: 'מצאו את הערכים העצמיים של $f$.' },
+            { id: 'ג', text: 'מצאו בסיס ל-$\\mathbb{R}^2_{col}$ המורכב מוקטורים עצמיים של $f$.' },
+            {
+              id: 'ד',
+              text: 'מצאו מטריצה הפיכה $P$ ומטריצה אלכסונית $D$, $D,P\\in M_2(\\mathbb{R})$ כך ש-$D=P^{-1}\\begin{bmatrix}1&-6\\\\2&8\\end{bmatrix}P$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב2',
@@ -2921,6 +3148,17 @@ export const EXAMS: ExamEntry[] = [
           { id: 'ב', type: 'compute', topic: 'jordan_form', summary: "$J$ ז'ורדן הדומה ל-$A$" },
           { id: 'ג', type: 'compute', topic: 'jordan_form', summary: '$P$ הפיכה: $J=P^{-1}AP$' },
         ],
+        wording: {
+          text: 'נתונה המטריצה $A=\\begin{bmatrix}0&1&2\\\\0&0&0\\\\0&0&0\\end{bmatrix}\\in M_3(\\mathbb{C})$. שימו לב כי $A^2=0\\in M_3(\\mathbb{C})$.',
+          parts: [
+            { id: 'א', text: 'מצאו וקטור $v\\in\\mathbb{C}^3_{col}$ כך ש-$v\\notin\\ker A$.' },
+            {
+              id: 'ב',
+              text: "מצאו את צורת ז'ורדן של המטריצה $A$, כלומר מצאו $J\\in M_3(\\mathbb{C})$ מטריצת ז'ורדן אשר דומה למטריצה $A$.",
+            },
+            { id: 'ג', text: 'מצאו $P\\in M_3(\\mathbb{C})$ הפיכה עם $J=P^{-1}AP$.' },
+          ],
+        },
       },
       {
         id: 'א1',
@@ -2930,6 +3168,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$V$ מ"ו מעל $\\mathbb{F}$, $f:V\\to V$ ל"ל. אם כל $v\\in V$ ו"ע של $f$ ⟹ $f$ סקלרי (קיים $k\\in\\mathbb{F}$: $f(v)=kv$ לכל $v$)',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהיו $V$ מרחב וקטורי מעל שדה $\\mathbb{F}$, ו-$f:V\\to V$ אופרטור ליניארי. אם כל $v\\in V$ הוא וקטור עצמי של $f$ אזי $f$ הינו אופרטור סקלרי, כלומר קיים $k\\in\\mathbb{F}$ עם $f(v)=kv$ לכל $v\\in V$.',
+        },
       },
       {
         id: 'א2',
@@ -2940,6 +3181,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$f:\\mathbb{R}^2_{col}\\to\\mathbb{R}^2_{col}$ ל"ל, $h(t)=(t-1)^2(t-2)\\in\\mathbb{R}[t]$. אם $h(f)=0$ ⟹ $f$ ניתן ללכסון',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהי $f:\\mathbb{R}^2_{col}\\to\\mathbb{R}^2_{col}$ אופרטור ליניארי ויהי $h(t)=(t-1)^2(t-2)\\in\\mathbb{R}[t]$. אם $h(f)=0$, אז $f$ ניתן לליכסון.',
+        },
       },
       {
         id: 'ג5',
@@ -2950,6 +3194,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$f:\\mathbb{R}^3_{col}\\to\\mathbb{R}^3_{col}$ אורתוגונלי ביחס למ"פ פנימית הסטנ\' ⟹ קיים $W\\leq\\mathbb{R}^3_{col}$ ת"מ $f$-אינווריאנטי ממימד 2',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהי $f:\\mathbb{R}^3_{col}\\to\\mathbb{R}^3_{col}$ אופרטור אורתוגונלי ביחס למכפלה הפנימית הסטנדרטית. אזי קיים $W\\le\\mathbb{R}^3_{col}$ תת-מרחב $f$-אינווריאנטי ממימד 2.',
+        },
       },
       {
         id: 'ג6',
@@ -2959,6 +3206,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$g$ ביליניארית סימטרית על $\\mathbb{C}^2_{col}$ ⟹ קיים $0\\neq v\\in\\mathbb{C}^2_{col}$: $g(v,v)=0$',
+        wording: {
+          text: 'הוכיחו או הפריכו: תהא $g$ תבנית בילינארית סימטרית על $\\mathbb{C}^2_{col}$. אז קיים $0\\ne v\\in\\mathbb{C}^2_{col}$ כך ש-$g(v,v)=0$.',
+        },
       },
       {
         id: 'ב3',
@@ -2968,6 +3218,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$V,W$ ממ"ס מעל $\\mathbb{F}$, $f:V\\to W$ ל"ל, $f^\\vee:W^\\vee\\to V^\\vee$ הדואלית ⟹ $\\dim\\ker f=\\dim\\ker f^\\vee$',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהיו $V,W$ מרחבים וקטוריים ממימד סופי מעל שדה $\\mathbb{F}$, $f:V\\to W$ העתקה ליניארית, ו-$f^\\vee:W^\\vee\\to V^\\vee$ ההעתקה הדואלית ל-$f$. אזי $\\dim\\ker f=\\dim\\ker f^\\vee$.',
+        },
       },
       {
         id: 'ב4',
@@ -2977,6 +3230,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$V,W$ ממ"ס מעל $\\mathbb{F}$, $f:V\\to W$ ל"ל ⟹ $\\dim\\mathrm{Im}\\,f=\\dim\\mathrm{Im}\\,f^\\vee$',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהיו $V,W$ מרחבים וקטוריים ממימד סופי מעל שדה $\\mathbb{F}$, $f:V\\to W$ העתקה ליניארית, ו-$f^\\vee:W^\\vee\\to V^\\vee$ ההעתקה הדואלית ל-$f$. אזי $\\dim\\mathrm{Im}f=\\dim\\mathrm{Im}f^\\vee$.',
+        },
       },
     ],
   },
