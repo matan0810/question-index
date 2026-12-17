@@ -115,7 +115,12 @@ small "i" that opens one line on how to read them, in the card, and folds it awa
 
 What the course is, read before studying; nothing to practise (that is Practice). On top, "what the exam looks like", from the course's latest exam: each chapter as a row in its
 colour with its points, what it asks and its warning, then the rules (time, material, points).
-It is read once before studying, so it sits here rather than on every tab.
+It is read once before studying, so it sits here rather than on every tab. Where the format
+depends on who sets the exam (`EXAM_FORMATS`, Calculus 2), the card shows the format of the
+latest exam's lecturer, from the latest year it fits (`fromYear`), its rows the parts of that
+lecturer's paper when the paper has parts, and below it one line for each other lecturer
+("אצל מרצים אחרים המבחן נראה אחרת"), since the next exam may be theirs
+(`src/utils/examFormat.ts`).
 
 Topics ranked by questions (ties by exams), each with its place, the chapter's colour, in how
 many of the exams in view it appears and a bar; 14 shown, the rest behind "more", and those out
@@ -622,9 +627,12 @@ A whole exam in real time (`src/utils/simulation.ts`, `useSimulation`; the owner
 It opens in Practice, from its card there and from the plan's last days, at its own address,
 and shows one of three screens by what is saved.
 
-- **The exam's shape** is written once per course, in `EXAM_FORMAT.shape` of its `config.ts`:
+- **The exam's shape** is written once per course, in `EXAM_FORMAT.shape` of its `config.ts`
+  (or once per lecturer, in `EXAM_FORMATS`, the latest exam's lecturer's being used):
   its length in hours and its parts, each with its questions by chapter, how many are answered
-  (`choose`) and what the part is worth. When the format changes, only it changes; the
+  (`choose`) and what the part is worth. A part may keep to some types (`types`) and to
+  multiple-choice or open questions (`multipleChoice`), as a paper whose last part is multiple
+  choice does. When the format changes, only it changes; the
   Overview's exam card takes its length from it. `courseData.test.ts` checks every chapter is
   the course's, every count is above 0, `choose` is no more than the part's questions and the
   parts are worth 100 or more. The shapes now follow each course's newest exam.
@@ -654,8 +662,8 @@ and shows one of three screens by what is saved.
 - **Summed up:** above "להתחיל", for a full exam or a quiz, one line: how many questions, in a
   quiz what each is worth, and the time ("4 שאלות · 25 נק׳ כל אחת · 1:30 שעות"). The
   explanation lives there, not beside the controls.
-- **Composing:** for each place of the shape, a whole question in that chapter alone, from an
-  exam not reserved: of the topic most likely to be asked (`topicPriority`) that this exam has
+- **Composing:** for each place of the shape, a whole question in that chapter alone, of the
+  part's types and answer format, from an exam not reserved: of the topic most likely to be asked (`topicPriority`) that this exam has
   not asked yet, the newest. First a question not solved and not in an earlier simulation,
   across the chapter's topics; then one not solved; then any. A chapter with more places than
   topics asks a topic again. The questions given are saved (up to 300), so the next
@@ -774,21 +782,23 @@ its topics under their chapters (`TOPIC_CHAPTER` in its `topics.ts`), and its ex
 chapters: a question belongs to its main topic's chapter, and to those of its subparts'
 topics as well (`examsWithChapters` in `src/utils/examChapters.ts`). Its secondary topics are
 tools it uses and add no chapter. So a topic and a chapter can never disagree. A course whose
-chapters are the parts of its exam paper (Calculus 2's "פרק א: הוכחות" and so on) names each
-question's chapter in its exams. Linear Algebra 2 and Discrete Mathematics are of the first kind.
+chapters are the parts of its exam paper names each question's chapter in its exams. All three
+courses are of the first kind; Calculus 2's chapters were the parts of Prof. Last's paper
+until it moved to the syllabus (issue #19), since other lecturers split the paper otherwise.
 
 ### Exam codes and renaming
 
 An exam's code is `<year><w|s>_<moed>_<form>`: the year, the semester (winter or spring), the
 moed (א, ב, ג) and the paper's form (I, II). A code is part of every question's key, which is
 saved on the device and sent with a report, so it is never reused. A course that renames an
-exam, a topic or a question type lists the old name and the new one (`RENAMED` in its
-`config.ts`). On every start, before anything reads them, the site rewrites the old names in
+exam, a topic, a question type or a question's id lists the old name and the new one
+(`RENAMED` in its `config.ts`). On every start, before anything reads them, the site rewrites the old names in
 what it saved and in the address it opened with, or that is opened in a tab already open
 (`src/utils/renames.ts`); the Worker still accepts a report that names an old key. A new name
-never equals an old one, so this can run any number of times (a test checks both). Linear
-Algebra 2 and Discrete Mathematics follow the scheme (`examCodes.test.ts`); Calculus 2 does not
-yet (issue #19). Discrete Mathematics' "מועד קיץ" papers are the spring semester's (`s`).
+never equals an old one, so this can run any number of times (a test checks both). Every
+course follows the scheme (`examCodes.test.ts`). Calculus 2's question ids are the paper's
+numbers, after the part when the paper has parts (`ג6`), so its part ג of 2006, numbered from 1
+before, was renamed. Discrete Mathematics' "מועד קיץ" papers are the spring semester's (`s`).
 Topics and types share one map of old names, so an old type is never a current topic (a test
 checks it): Discrete Mathematics' old type "recurrence" is not renamed, being still a topic.
 
@@ -814,6 +824,32 @@ checks it): Discrete Mathematics' old type "recurrence" is not renamed, being st
 - **Merged topics.** Set identities into sets; countable sets and Cantor's diagonal into
   cardinality; Fibonacci and Hanoi into recursion; the reflection principle into lattice
   paths; Euler's formula and polyhedra into planar graphs; Hall's theorem into matchings.
+
+### Calculus 2: what a question's tags mean
+
+- **Chapters** follow the syllabus of 2022 and 2026 (course 80132), in four: א what is completed
+  from Calculus 1 (lim sup, uniform continuity with Heine–Borel, derivatives with the mean value
+  theorems and convexity, L'Hôpital), ב series, ג the integral (Riemann, Riemann sums, the
+  fundamental theorem, techniques of integration, improper integrals, bounded variation), ד
+  sequences and series of functions, power series and Taylor. Multivariable calculus (to 2009)
+  and the applications (curves, areas, Fourier) left the syllabus. The 2024 and 2025 syllabi
+  teach the units in another order; the chapters do not follow them.
+- **Type.** As in Discrete Mathematics: "הוכחה מהקורס" a theorem from the course,
+  "הוכחה" a proof of a stated fact, "הוכח או הפרך" a claim to prove or refute (a whole question
+  that asks "האם ... ? הוכיחו" included), "חישוב" a value, a limit, a radius or an integral.
+- **Multiple choice** ("רב-ברירה") marks a question answered by choosing, without a
+  justification: Prof. Last's part ג (mark every true statement), the four options of 2006–2012
+  and the yes-or-no part of 2013. A true-or-false part that asks for a proof (2014–2016, 2020) is
+  "הוכח או הפרך" and open. A multiple-choice question takes the type of what it asks: a value
+  to choose is "חישוב", a statement to judge "הוכח או הפרך".
+- **Main topic** is what the grader checks; **secondary topics** are the tools the solution
+  needs. A limit of an integral with variable bounds is the fundamental theorem (L'Hôpital
+  secondary); the value of a definite integral is techniques of integration; a limit of sums
+  read as a Riemann sum is Riemann sums.
+- **Not in the library.** 2017 and 02.02.26 have no library file yet: their questions come from
+  earlier releases and are not marked checked. The scan of 10.08.21 lacks its last page
+  (questions 11–13, kept as missing) and that of 27.01.22 its last page (questions 13 and 14
+  kept from earlier releases, with a `check`).
 
 ### Linear Algebra 2: what a question's tags mean
 

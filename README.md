@@ -52,6 +52,9 @@ Live at https://matan0810.github.io/question-index/
 3. Set the exam's shape for a simulation in `EXAM_FORMAT.shape` of `config.ts` (the spec's
    `examFormat.shape`): its hours and its parts, each with its questions by chapter, how many
    are answered and what the part is worth. When the exam's format changes, change only that.
+   A course whose format depends on the lecturer lists one format for each in `EXAM_FORMATS`,
+   with a part of the lecturer's name as the exams write it (`lecturerMatch`) and the year of
+   their first exam in it (`fromYear`); a new lecturer or a new format is one more entry.
 4. `npm run check` validates the new data, and `npm run data:report` lists what it still
    lacks. What is required and what is recommended: `DESIGN.md`, "Course data".
 5. Run `node scripts/brand.ts` once the course is on the home page, and again after new

@@ -162,6 +162,10 @@ export interface ShapePart {
   /** What the part is worth: each question is worth this over `choose` (or over all). */
   points: number;
   chapters: { chapter: string; questions: number }[];
+  /** Only questions of these types (`QUESTION_TYPES` keys); any type when unset. */
+  types?: string[];
+  /** Only multiple-choice questions (true) or only open ones (false); either when unset. */
+  multipleChoice?: boolean;
 }
 
 /**

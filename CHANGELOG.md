@@ -9,6 +9,38 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- Calculus 2 (80132): every exam in the HUJI library, 40 papers from 2006 to 2025, read page by
+  page and marked checked: 43 exams and 407 questions, up from 17 and 198 (seven questions,
+  whose pages are lost, show only their place).
+- Calculus 2 (80132): "what the exam looks like" follows the latest exam's lecturer (Prof.
+  Last's three parts, the spring exams' five open questions, Prof. Mangoubi's and Yonatan
+  Breuer's formats), with a line for each other lecturer's format. A new lecturer or format is
+  one entry in the course's data.
+
+### Changed
+
+- Calculus 2 (80132): the chapters are the four units of the syllabus (Calculus 1 topics,
+  series, the integral, sequences and series of functions) instead of the parts of Prof.
+  Last's paper, and a question's chapter follows from its topics.
+- Calculus 2 (80132): four question types as in the other courses ("proof from the course",
+  "proof", "computation", "prove or refute"), with "רב-ברירה" on the 157 questions answered by
+  choosing; every question tagged again. New topics: derivatives, uniform continuity, Riemann
+  sums and techniques of integration; curves, areas and Fourier, no longer taught, are folded
+  away.
+- Calculus 2 (80132): exam codes follow the scheme of the other courses, and question numbers
+  follow the paper. Saved marks, plans and shared links move to the new names by themselves.
+- A simulation keeps each part to the kind of questions the paper asks there: in Prof. Last's
+  format, a proof from the course in part א and multiple choice in part ג.
+
+### Fixed
+
+- A new simulation no longer repeats a question from an earlier one while its chapter has
+  unused questions.
+- Calculus 2 (80132): exams filed under the wrong moed (2006, 2013, 2021, 2023) and questions
+  under the wrong part (2019 moed ב) are in their right place.
+
 ## [1.12.0] - 2026-12-13
 
 ### Added

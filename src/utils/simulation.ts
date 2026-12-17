@@ -1,7 +1,7 @@
 // A practice exam in real time: composed from past exams to the course's shape, or one kept
 // clean for it. Pure, so the screens only display. Rules: DESIGN.md, "Simulation".
 import { bump } from './aggregate';
-import type { Exam, ExamShape } from '../courses/types';
+import type { Exam, ExamShape, FullQuestion } from '../courses/types';
 import { paperSections } from './examPaper';
 import { examsNewestFirst } from './examTime';
 import { questionKey } from './keys';
@@ -74,8 +74,8 @@ export function chapterSupply(
 /**
  * An exam to the shape from past exams the student may see: in each chapter the topic most
  * likely to be asked that this exam has not asked yet, and of it the newest question. First
- * a question not solved and not in an earlier simulation, then one not solved, then any; a
- * chapter with more questions than topics asks a topic again.
+ * a question not solved and not in an earlier simulation, then one not solved, then any; within
+ * each, a topic not asked yet before a topic again.
  */
 export function composeExam(
   shape: ExamShape,
@@ -91,13 +91,15 @@ export function composeExam(
   const tiers = [(k: string) => !isDone(k) && !used.has(k), (k: string) => !isDone(k), () => true];
   const taken = new Set<string>();
   const asked = new Set<string>();
-  const pick = (chapter: string) => {
+  const pick = (chapter: string, fits: (q: FullQuestion) => boolean) => {
     const open = pool
-      .filter((f) => f.question.chapter === chapter && !taken.has(f.key))
+      .filter((f) => f.question.chapter === chapter && !taken.has(f.key) && fits(f.question))
       // The most likely topic first; within it the newest, as the pool already runs.
       .sort((a, b) => rank(a.question.topic) - rank(b.question.topic));
-    for (const fresh of [true, false])
-      for (const tier of tiers) {
+    // A question of an earlier simulation only when the chapter has no other: asking a topic
+    // twice is better than asking the same question again.
+    for (const tier of tiers)
+      for (const fresh of [true, false]) {
         const found = open.find((f) => tier(f.key) && (!fresh || !asked.has(f.question.topic)));
         if (found) return found;
       }
@@ -106,9 +108,12 @@ export function composeExam(
   return shape.parts.map((part) => {
     const points = pointsEach(part);
     const questions: SimQuestion[] = [];
+    const fits = (q: FullQuestion) =>
+      (!part.types || part.types.includes(q.type)) &&
+      (part.multipleChoice === undefined || part.multipleChoice === (q.multipleChoice === true));
     for (const { chapter, questions: count } of part.chapters)
       for (let i = 0; i < count; i++) {
-        const found = pick(chapter);
+        const found = pick(chapter, fits);
         if (!found) break;
         taken.add(found.key);
         questionTopics(found.question).forEach((t) => asked.add(t));

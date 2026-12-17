@@ -90,6 +90,37 @@ describe('composing an exam', () => {
     expect(compose(shape)).toEqual(['new__2']);
   });
 
+  it('keeps a part to its types and to multiple choice or open questions', () => {
+    const mixed = [
+      exam({
+        code: 'mix',
+        year: 2024,
+        questions: [
+          question({ id: '1', topic: 'a', type: 'proof_theorem' }),
+          question({ id: '2', topic: 'b', type: 'compute', multipleChoice: true }),
+          question({ id: '3', topic: 'c', type: 'compute' }),
+        ],
+      }),
+    ];
+    const part = (extra: Partial<ExamShape['parts'][number]>): ExamShape => ({
+      hours: 3,
+      parts: [{ points: 100, chapters: [{ chapter: 'א', questions: 3 }], ...extra }],
+    });
+    const keys = (shape: ExamShape) =>
+      composeExam(
+        shape,
+        mixed,
+        none,
+        () => false,
+        () => false,
+        none,
+      ).flatMap((p) => p.questions.map((q) => q.key));
+    expect(keys(part({ multipleChoice: true }))).toEqual(['mix__2']);
+    expect(keys(part({ multipleChoice: false })).sort()).toEqual(['mix__1', 'mix__3']);
+    expect(keys(part({ types: ['proof_theorem'] }))).toEqual(['mix__1']);
+    expect(keys(part({})).sort()).toEqual(['mix__1', 'mix__2', 'mix__3']);
+  });
+
   it('leaves out the reserved exams', () => {
     expect(compose(one(1), { reserved: ['new'] })).toEqual(['mid__1']);
   });
@@ -111,6 +142,33 @@ describe('composing an exam', () => {
     const first = compose(one(2));
     const second = compose(one(2), { used: first });
     expect(second.some((k) => first.includes(k))).toBe(false);
+  });
+
+  it('asks a topic again rather than a question of an earlier simulation', () => {
+    // Topic "b" has one question; once a simulation has used it, the next asks "a" twice.
+    const bank = [
+      exam({ code: 'x', year: 2024, questions: [question({ id: '1', topic: 'a' })] }),
+      exam({
+        code: 'y',
+        year: 2023,
+        questions: [question({ id: '1', topic: 'b' }), question({ id: '2', topic: 'a' })],
+      }),
+      exam({ code: 'z', year: 2022, questions: [question({ id: '1', topic: 'a' })] }),
+    ];
+    const run = (used: string[]) =>
+      simKeys(
+        composeExam(
+          one(2),
+          bank,
+          none,
+          () => false,
+          () => false,
+          new Set(used),
+        ),
+      );
+    const first = run([]);
+    expect(first).toEqual(['x__1', 'y__1']);
+    expect(run(first)).toEqual(['y__2', 'z__1']);
   });
 
   it('counts what each chapter can give', () => {
