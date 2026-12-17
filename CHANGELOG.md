@@ -9,6 +9,14 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- Calculus 2 (80132): the recurring questions checked again against all 43 exams. The 14 families
+  gained the questions found in the newly added exams, and 22 new families were added (Leibniz's
+  test, Mertens, the fundamental theorem, Newton-Leibniz, Riemann sums as limits, Taylor's
+  theorem and estimates, term-by-term differentiation and more): 36 families, up from 14. Two
+  questions that ask something else were taken out of their families.
+
 ## [1.13.0] - 2026-12-17
 
 ### Added
