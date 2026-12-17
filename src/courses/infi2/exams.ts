@@ -1803,6 +1803,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'lhopital',
         points: 25,
         summary: "לופיטל: $f,g\\to0$ ב-$a$, $g'\\ne0$, $f'/g'\\to L$ ⟹ $f/g\\to L$",
+        wording: {
+          text: "יהיו $a\\in\\mathbb{R}$ ו-$f$ ו-$g$ שתי פונקציות גזירות בסביבה מנוקבת של $a$ כך ש-$g'$ איננה מתאפסת בסביבה זו. נניח ש-$\\lim_{x\\to a}f(x)=\\lim_{x\\to a}g(x)=0$ ושקיים הגבול במובן הצר: $\\lim_{x\\to a}\\frac{f'(x)}{g'(x)}=L\\in\\mathbb{R}$. הוכיחו שאז גם קיים הגבול $\\lim_{x\\to a}\\frac{f(x)}{g(x)}$ ומתקיים השוויון: $\\lim_{x\\to a}\\frac{f(x)}{g(x)}=L$.",
+        },
       },
       {
         id: 'א2',
@@ -1811,6 +1814,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'ftoc',
         points: 25,
         summary: '$F(t)=\\int_a^tf$: $F$ רציפה; $f$ רציפה ב-$x_0$ ⟹ $F$ גזירה ב-$x_0$',
+        wording: {
+          text: 'תהי $f$ פונקציה חסומה ואינטגרבילית בקטע $[a,b]$. נגדיר $F:[a,b]\\to\\mathbb{R}$ על ידי $F(t)=\\int_a^xf(t)\\,dt$.\nא. הוכיחו ש-$F$ רציפה בקטע $[a,b]$.\nב. הוכיחו שאם $f$ רציפה בנקודה $x_0\\in(a,b)$ אז $F$ גזירה ב-$x_0$.',
+        },
       },
       {
         id: 'ב3',
@@ -1834,6 +1840,19 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\int_1^2\\frac{dx}{x\\sqrt{x-1}}$ מתכנס; חשבו',
           },
         ],
+        wording: {
+          text: 'הערה: אין קשר לוגי בין שני סעיפי השאלה.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו או הפריכו: $\\forall x_1,x_2\\in\\left(0,\\frac{\\pi}{2}\\right)\\quad x_1<x_2\\Rightarrow\\frac{x_1}{x_2}<\\frac{\\sin x_1}{\\sin x_2}$.',
+            },
+            {
+              id: 'ב',
+              text: 'הוכיחו שהאינטגרל $\\int_1^2\\frac{1}{x\\sqrt{x-1}}\\,dx$ מתכנס וחשבו את ערכו.',
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -1856,6 +1875,16 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\varphi$ חסומה: $\\sum(-1)^{n-1}\\frac{\\varphi(2n+(-1)^n)}n$ מתכנס',
           },
         ],
+        wording: {
+          text: 'הערה: אין קשר לוגי בין שני סעיפי השאלה.',
+          parts: [
+            { id: 'א', text: 'חשבו: $\\int_0^{\\pi^2}\\cos(\\sqrt{x})\\,dx$.' },
+            {
+              id: 'ב',
+              text: 'תהי $\\varphi:[1,\\infty)\\to\\mathbb{R}$ פונקציה חסומה. הוכיחו שהטור $\\sum_{n=1}^{\\infty}(-1)^{n-1}\\frac{\\varphi(2n+(-1)^n)}{n}$ מתכנס.',
+            },
+          ],
+        },
       },
       {
         id: 'ב5',
@@ -1877,6 +1906,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'במ"ש ⟹ $\\lim f_n(x_n)=f(\\lim x_n)$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תנו דוגמא לסדרת פונקציות רציפות $(f_n)_{n=1}^{\\infty}$ המתכנסת נקודתית לפונקציה רציפה $f$ בקטע $[a,b]$, ולסדרה מתכנסת $(x_n)_{n=1}^{\\infty}$ של נקודות בקטע $[a,b]$ כך ש-$\\lim_{n\\to\\infty}f_n(x_n)\\neq f\\left(\\lim_{n\\to\\infty}x_n\\right)$.',
+            },
+            {
+              id: 'ב',
+              text: 'הוכיחו שאם סדרה של פונקציות רציפות $(f_n)_{n=1}^{\\infty}$ מתכנסת במידה שווה לפונקציה $f$ בקטע $[a,b]$, ו-$(x_n)_{n=1}^{\\infty}$ סדרה מתכנסת של נקודות בקטע $[a,b]$, אזי $\\lim_{n\\to\\infty}f_n(x_n)=f\\left(\\lim_{n\\to\\infty}x_n\\right)$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -1886,6 +1927,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'series_rearr',
         points: 3,
         summary: '$\\sum a_n$ מתכנס ⟹ $a_2+a_1+a_4+a_3+\\cdots$ מתכנס',
+        wording: {
+          text: 'אם הטור $\\sum_{n=1}^{\\infty}a_n$ מתכנס, אזי מתכנס גם הטור $a_2+a_1+a_4+a_3+\\ldots+a_{2n}+a_{2n-1}+\\ldots$.',
+        },
       },
       {
         id: 'ג7',
@@ -1895,6 +1939,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'ftoc',
         points: 3,
         summary: '$\\int_0^xf=5x$ לכל $x\\in[0,1]$ ⟹ $f=5$ פרט אולי למספר סופי של נקודות',
+        wording: {
+          text: 'אם $f:[0,1]\\to\\mathbb{R}$ אינטגרבילית ו-$\\int_0^xf(t)\\,dt=5x$ עבור כל $x\\in[0,1]$, אזי $f(t)=5$ עבור כל $t\\in[0,1]$, פרט אולי למספר סופי של ערכי $t$.',
+        },
       },
       {
         id: 'ג8',
@@ -1905,6 +1952,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['lhopital'],
         points: 3,
         summary: '$y=2x+3$ אסימפטוטה של $f$ באינסוף ⟹ $u_n=e^{-2n}\\int_0^ne^{f}$ מתכנסת',
+        wording: {
+          text: 'אם הישר $y=2x+3$ הוא אסימפטוטה משופעת באינסוף לגרף הפונקציה הרציפה $f:[0,\\infty)\\to\\mathbb{R}$, אזי הסדרה $u_n=e^{-2n}\\int_0^ne^{f(t)}\\,dt$ מתכנסת.',
+        },
       },
       {
         id: 'ג9',
@@ -1914,6 +1964,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'integration_techniques',
         points: 3,
         summary: '$\\int_u^{1/u}\\frac{\\ln x}xdx=0$ לכל $u>0$',
+        wording: {
+          text: '$\\forall u\\in(0,\\infty)\\quad\\int_u^{1/u}\\frac{\\ln(x)}{x}\\,dx=0$.',
+        },
       },
       {
         id: 'ג10',
@@ -1924,6 +1977,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['taylor'],
         points: 3,
         summary: "$f$ גזירה ב-0, $f(0)=f'(0)=0$ ⟹ $\\sum f(1/n)$ מתכנס",
+        wording: {
+          text: "אם הפונקציה $f$ גזירה ב-$0$ ומקיימת $f(0)=f'(0)=0$, אזי הטור $\\sum_{n=1}^{\\infty}f\\left(\\frac{1}{n}\\right)$ מתכנס.",
+        },
       },
       {
         id: 'ג11',
@@ -1933,6 +1989,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'int_series_link',
         points: 3,
         summary: '$\\frac\\pi4<\\sum\\frac1{n^2+1}<\\frac\\pi2$',
+        wording: {
+          text: '$\\frac{\\pi}{4}<\\sum_{n=1}^{\\infty}\\frac{1}{n^2+1}<\\frac{\\pi}{2}$.',
+        },
       },
       {
         id: 'ג12',
@@ -1943,6 +2002,9 @@ export const EXAMS: ExamEntry[] = [
         points: 3,
         summary:
           '$f\\in C^\\infty(\\mathbb R)$, $s$ טור טיילור שלה סביב 0 ⟹ $\\{x: s(x)=f(x)\\}$ אינה חסומה',
+        wording: {
+          text: 'תהי $f$ פונקציה בעלת נגזרות מכל סדר על כל הישר ויהי $s(x)=\\sum_{k=0}^{\\infty}a_kx^k$ טור טיילור של $f$ סביב הנקודה $0$. אזי הקבוצה $\\{x\\in\\mathbb{R}\\mid s(x)=f(x)\\}$ איננה חסומה.',
+        },
       },
       {
         id: 'ג13',
@@ -1952,6 +2014,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'series_pos',
         points: 3,
         summary: '$\\sum3^{-\\ln n}$ מתבדר',
+        wording: { text: '$\\sum_{n=1}^{\\infty}3^{-\\ln(n)}$ מתבדר.' },
       },
       {
         id: 'ג14',
@@ -1963,6 +2026,9 @@ export const EXAMS: ExamEntry[] = [
         points: 3,
         summary:
           '$f_n$ רציפות, $f_n\\to f$ במ"ש ב-$J=[a,b)$, $f$ רציפה במ"ש ⟹ קיים $N$ שמעבר לו $f_n$ רציפות במ"ש ב-$J$',
+        wording: {
+          text: 'תהי $(f_n)_{n=1}^{\\infty}$ סדרה של פונקציות רציפות המתכנסת במידה שווה לפונקציה $f$ בקטע $J=[a,b)$. אם $f$ רציפה במ"ש ב-$J$ אזי קיים $N\\in\\mathbb{N}$ כך שלכל $N<n$, $f_n$ רציפה במ"ש ב-$J$.',
+        },
       },
     ],
   },
@@ -2005,6 +2071,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'series_alt',
         points: 25,
         summary: '$x_n$ חיובית יורדת לאפס ⟹ $\\sum(-1)^{n+1}x_n$ מתכנס וסכומו $0<S<x_1$',
+        wording: {
+          text: 'תהי $(x_n)_{n=1}^{\\infty}$ סדרה מונוטונית יורדת ממש של מספרים ממשיים חיוביים, כך ש-$\\lim_{n\\to\\infty}x_n=0$. הוכיחו כי הטור $\\sum_{n=1}^{\\infty}(-1)^{n+1}x_n$ מתכנס וסכומו $S$ מקיים $0<S<x_1$.',
+        },
       },
       {
         id: 'א2',
@@ -2013,6 +2082,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_sequences',
         points: 25,
         summary: 'גבול במ"ש של פונקציות רציפות על $[a,b]$ רציף',
+        wording: {
+          text: 'יהיו $f_n:[a,b]\\to\\mathbb{R}$ פונקציות רציפות בקטע $[a,b]$. בנוסף נניח שהסדרה $(f_n)_{n=1}^{\\infty}$ מתכנסת במידה שווה לפונקציה $f$ באותו קטע. הוכיחו ש-$f$ רציפה בקטע $[a,b]$.',
+        },
       },
       {
         id: 'ב3',
@@ -2035,6 +2107,19 @@ export const EXAMS: ExamEntry[] = [
             summary: 'האם $\\int_0^{1/2}\\frac{dx}{\\sin x\\ln x}$ מתכנס',
           },
         ],
+        wording: {
+          text: 'הערה: אין קשר לוגי בין שני סעיפי השאלה.',
+          parts: [
+            {
+              id: 'א',
+              text: 'חשבו את האינטגרל הלא מסוים (אוסף הפונקציות הקדומות) $\\int\\frac{1}{e^{2x}-e^x}\\,dx$ בקטע $(0,\\infty)$.',
+            },
+            {
+              id: 'ב',
+              text: 'האם האינטגרל הלא אמיתי $\\int_0^{\\frac{1}{2}}\\frac{1}{\\sin(x)\\ln(x)}\\,dx$ קיים (מתכנס)?',
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -2057,6 +2142,19 @@ export const EXAMS: ExamEntry[] = [
             summary: '$a_n>0$: $\\sum a_n$ מתכנס ⟺ $\\sum\\frac{a_n}{1+a_n}$ מתכנס',
           },
         ],
+        wording: {
+          text: 'הערה: אין קשר לוגי בין שני סעיפי השאלה.',
+          parts: [
+            {
+              id: 'א',
+              text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ הפונקציה המוגדרת ע"י $f(x)=\\sum_{n=0}^{\\infty}\\frac{\\cos(2^nx)}{4^n}$. הוכיחו ש-$f$ בעלת נגזרת רציפה ב-$\\mathbb{R}$ וחשבו את $f\'(\\pi)$.',
+            },
+            {
+              id: 'ב',
+              text: 'נתון: $\\forall n\\in\\mathbb{N}\\quad a_n>0$. הוכיחו: $\\sum_{n=1}^{\\infty}a_n$ מתכנס אם ורק אם $\\sum_{n=1}^{\\infty}\\frac{a_n}{1+a_n}$ מתכנס.',
+            },
+          ],
+        },
       },
       {
         id: 'ב5',
@@ -2079,6 +2177,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'טור חזקות במ"ש ב-$\\mathbb R$ ⟹ $a_n=0$ מ-$N$ מסוים',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תהי $f_n:\\mathbb{R}\\to\\mathbb{R}$ סדרה של פונקציות כך שהטור $\\sum_{n=1}^{\\infty}f_n(x)$ מתכנס במידה שווה ב-$\\mathbb{R}$. הוכיחו כי $\\lim_{n\\to\\infty}\\left(\\sup_{x\\in\\mathbb{R}}|f_n(x)|\\right)=0$.',
+            },
+            {
+              id: 'ב',
+              text: 'יהי $\\sum_{n=0}^{\\infty}a_n(x-x_0)^n$ טור חזקות אשר מתכנס במידה שווה ב-$\\mathbb{R}$. הוכיחו שקיים $N\\in\\mathbb{N}$ כך ש-$a_n=0$ עבור כל $N<n$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -2088,6 +2198,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'lhopital',
         points: 3,
         summary: '$\\lim_{x\\to0}\\frac{\\ln\\cos3x}{\\ln\\cos5x}=\\frac35$ ?',
+        wording: { text: '$\\lim_{x\\to0}\\frac{\\ln(\\cos(3x))}{\\ln(\\cos(5x))}=\\frac{3}{5}$.' },
       },
       {
         id: 'ג7',
@@ -2097,6 +2208,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_sequences',
         points: 3,
         summary: '$g$ רציפה מחזורית 1 עם $g(0)=0$ ו-$f_n(x)=g(x/n)$ מתכנסת במ"ש ⟹ הגבול $0$',
+        wording: {
+          text: 'תהי $g:\\mathbb{R}\\to\\mathbb{R}$ פונקציה רציפה ו-$1$ מחזורית (כלומר $g(x+1)=g(x)$ עבור כל $x$ ב-$\\mathbb{R}$). אם $g(0)=0$, אזי סדרת הפונקציות $f_n:\\mathbb{R}\\to\\mathbb{R}$ המוגדרת ע"י $f_n(x)=g\\left(\\frac{x}{n}\\right)$ מתכנסת במידה שווה ב-$\\mathbb{R}$ לפונקצית $f$ כך ש-$f(x)=0$ עבור כל $x$ ב-$\\mathbb{R}$.',
+        },
       },
       {
         id: 'ג8',
@@ -2106,6 +2220,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'improper_int',
         points: 3,
         summary: '$\\int_0^\\infty\\sin(e^{-x})dx$ מתכנס',
+        wording: { text: 'האינטגרל הלא אמיתי $\\int_0^{\\infty}\\sin(e^{-x})\\,dx$ קיים (מתכנס).' },
       },
       {
         id: 'ג9',
@@ -2115,6 +2230,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'power_series',
         points: 3,
         summary: '$p\\ne0$ פולינום ⟹ רדיוס ההתכנסות של $\\sum p(n)x^n$ הוא 1',
+        wording: {
+          text: 'יהי $p:\\mathbb{R}\\to\\mathbb{R}$ פולינום שונה מאפס. אזי רדיוס ההתכנסות של טור החזקות $\\sum_{n=1}^{\\infty}p(n)x^n$ הוא $1$.',
+        },
       },
       {
         id: 'ג10',
@@ -2124,6 +2242,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'ftoc',
         points: 3,
         summary: '$f$ רציפה ו-$\\int_{-x}^xf=0$ לכל $x$ ⟹ $f$ אי-זוגית',
+        wording: {
+          text: 'אם $f:\\mathbb{R}\\to\\mathbb{R}$ פונקציה רציפה המקיימת $\\int_{-x}^xf(t)\\,dt=0$ לכל $x\\in\\mathbb{R}$, אזי $f$ היא פונקציה אי-זוגית (כלומר $f(x)=-f(-x)$ עבור כל $x$ ב-$\\mathbb{R}$).',
+        },
       },
       {
         id: 'ג11',
@@ -2133,6 +2254,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'series_pos',
         points: 3,
         summary: '$\\sum\\frac{(n+1)^n}{n^{n+2}}$ מתכנס',
+        wording: { text: 'הטור $\\sum_{n=1}^{\\infty}\\frac{(n+1)^n}{n^{n+2}}$ מתכנס.' },
       },
       {
         id: 'ג12',
@@ -2143,6 +2265,9 @@ export const EXAMS: ExamEntry[] = [
         points: 3,
         summary:
           '$f=e^{-1/x^2}$ ל-$x>0$, 0 אחרת: קיים $\\delta$ שבו $f$ שווה לטור טיילור שלה סביב 0',
+        wording: {
+          text: 'אם $f:\\mathbb{R}\\to\\mathbb{R}$ מוגדרת ע"י: $f(x)=\\begin{cases}e^{-\\frac{1}{x^2}} & x>0\\\\ 0 & x\\le0\\end{cases}$, אזי קיים $0<\\delta$ כך שעבור כל $x\\in\\mathbb{R}$ עם $|x|<\\delta$ יתקיים $f(x)=\\sum_{n=0}^{\\infty}\\frac{f^{(n)}(0)}{n!}x^n$.',
+        },
       },
       {
         id: 'ג13',
@@ -2152,6 +2277,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'series_pos',
         points: 3,
         summary: '$\\sum a_n$ חיובי מתכנס ⟹ $\\sum2^na_{2^n}$ מתכנס',
+        wording: {
+          text: 'אם הטור $\\sum_{n=1}^{\\infty}a_n$ בעל איברים חיוביים ומתכנס אזי מתכנס גם הטור $\\sum_{n=1}^{\\infty}2^na_{2^n}$.',
+        },
       },
       {
         id: 'ג14',
@@ -2161,6 +2289,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'ftoc',
         points: 3,
         summary: '$\\int_a^bf>1$ ⟹ קיים $x_0$ עם $\\int_a^{x_0}f=1$ ($f$ אינטגרבילית)',
+        wording: {
+          text: 'אם $f:[a,b]\\to\\mathbb{R}$ אינטגרבילית ו-$\\int_a^bf(x)\\,dx>1$ אזי קיים $x_0\\in(a,b)$ כך ש-$\\int_a^{x_0}f(x)\\,dx=1$.',
+        },
       },
     ],
   },
@@ -2558,7 +2689,7 @@ export const EXAMS: ExamEntry[] = [
           },
         ],
         wording: {
-          text: 'תהי $f$ פונקציה אינטגרבילית בקטע $[a,b]$. נגדיר $F:[a,b]\\to\\mathbb{R}$ על ידי $F(t)=\\int_a^tf(t)\\,dt$.',
+          text: 'תהי $f$ פונקציה אינטגרבילית בקטע $[a,b]$. נגדיר $F:[a,b]\\to\\mathbb{R}$ על ידי $F(t)=\\int_a^xf(t)\\,dt$.',
           parts: [
             { id: 'א', text: 'הוכיחו ש-$F$ רציפה בקטע $[a,b]$.' },
             {
