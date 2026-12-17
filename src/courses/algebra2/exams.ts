@@ -1930,6 +1930,9 @@ export const EXAMS: ExamEntry[] = [
         points: 16,
         summary:
           'כל מטריצה $A\\in M_n(\\mathbb{F})$ מעל שדה סגור אלגברית דומה למטריצה משולשת עליונה',
+        wording: {
+          text: 'הוכיחו כי כל מטריצה ריבועית מעל שדה סגור אלגברית דומה למטריצה משולשית עליונה.',
+        },
       },
       {
         id: 'ג1',
@@ -1952,6 +1955,16 @@ export const EXAMS: ExamEntry[] = [
             summary: 'קיום ויחידות של $T^*$, ולינאריות',
           },
         ],
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית ממימד סופי, ותהי $T:V\\to V$ העתקה לינארית.',
+          parts: [
+            { id: 'א', text: 'הגדירו את הטרנספורמציה הצמודה ל-$T$.' },
+            {
+              id: 'ב',
+              text: 'הוכיחו כי ל-$T$ קיימת טרנספורמציה צמודה, ושטרנספורמציה זו היא יחידה ולינארית.',
+            },
+          ],
+        },
       },
       {
         id: 'א2',
@@ -1961,6 +1974,9 @@ export const EXAMS: ExamEntry[] = [
         points: 16,
         summary:
           '$\\lambda_1,\\ldots,\\lambda_k$ כל הע"ע של $T$: $T$ לכסינה ⟺ $\\sum_{i=1}^k\\dim V_{\\lambda_i}=\\dim V$',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי ממימד סופי על שדה $F$, ותהי $T:V\\to V$ טרנספורמציה לינארית. יהיו $\\lambda_1,\\dots,\\lambda_k$ כל הערכים העצמיים של $T$, ויהיו $\\{V_{\\lambda_i}\\}_{i=1}^k$ המרחבים העצמיים של $T$. הוכיחו כי $T$ לכסינה אם ורק אם $\\sum_{i=1}^k\\dim V_{\\lambda_i}=\\dim V$.',
+        },
       },
       {
         id: 'ג2',
@@ -1970,6 +1986,9 @@ export const EXAMS: ExamEntry[] = [
         points: 19,
         summary:
           '$A=\\begin{pmatrix}4&2&2\\\\2&4&2\\\\2&2&4\\end{pmatrix}$: פולינום אופייני, פולינום מינימלי, $D$ אלכסונית, $U$ אוניטרית: $U^*AU=D$',
+        wording: {
+          text: 'תהי $A$ המטריצה $A=\\begin{pmatrix}4&2&2\\\\2&4&2\\\\2&2&4\\end{pmatrix}$\nחשבו את הפולינום האופייני והמינימלי של $A$, ומצאו מטריצה אלכסונית $D\\in M_3(\\mathbb{C})$ ומטריצה אוניטרית $U\\in M_3(\\mathbb{C})$ כך ש-$U^*AU=D$.',
+        },
       },
       {
         id: 'ג3',
@@ -2000,6 +2019,20 @@ export const EXAMS: ExamEntry[] = [
             summary: 'המרחק של $(2,1,-1)^t$ מ-$U$',
           },
         ],
+        wording: {
+          text: 'יהי $V$ המרחב הווקטורי $\\mathbb{R}^3$ עם המכפלה הפנימית הסטנדרטית. יהיו $u_1=\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix},\\quad u_2=\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$, ויהי $U=\\mathrm{span}\\{u_1,u_2\\}$.',
+          parts: [
+            { id: 'א', text: 'מצאו בסיס אורתונורמלי ל-$U$ ול-$U^\\perp$.' },
+            {
+              id: 'ב',
+              text: 'מהי ההטלה הניצבת של הווקטור $\\begin{pmatrix}2\\\\1\\\\-1\\end{pmatrix}$ על $U$?',
+            },
+            {
+              id: 'ג',
+              text: 'מהו המרחק של הווקטור $\\begin{pmatrix}2\\\\1\\\\-1\\end{pmatrix}$ מהתת-מרחב $U$?',
+            },
+          ],
+        },
       },
       {
         id: 'ב1',
@@ -2010,6 +2043,9 @@ export const EXAMS: ExamEntry[] = [
         points: 19,
         summary:
           "$A=\\begin{pmatrix}-1&0&1&0&0\\\\0&0&0&0&1\\\\-1&0&1&0&0\\\\0&0&0&1&1\\\\0&0&0&-1&-1\\end{pmatrix}$ נילפוטנטית: פולינום אופייני ומינימלי, $J$ בצורת ז'ורדן ו-$P\\in M_5(\\mathbb{C})$ הפיכה כך ש-$P^{-1}AP=J$",
+        wording: {
+          text: "נתונה המטריצה הנילפוטנטית הבאה\n$A=\\begin{pmatrix}-1&0&1&0&0\\\\0&0&0&0&1\\\\-1&0&1&0&0\\\\0&0&0&1&1\\\\0&0&0&-1&-1\\end{pmatrix}$\nמצאו את הפולינום האופייני של $A$ ואת הפולינום המינימלי של $A$. כמו כן, מצאו מטריצה $J\\in M_5(\\mathbb{C})$ בצורת ז'ורדן, ומטריצה הפיכה $P\\in M_5(\\mathbb{C})$, כך ש-$P^{-1}AP=J$.",
+        },
       },
       {
         id: 'ג4',
@@ -2018,6 +2054,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'spectral_theorem_real',
         points: 6,
         summary: '$T:V\\to V$ ל"ל ממ"ס: בסיס של ו"ע קיים ⟹ קיים בסיס אורתונורמלי של ו"ע?',
+        wording: {
+          text: 'הוכיחו/הפריכו: יהי $V$ מרחב מכפלה פנימית ממימד סופי, ותהי $T:V\\to V$ העתקה לינארית. אם קיים ל-$V$ בסיס של וקטורים עצמיים של $T$, אז קיים בסיס אורתונורמלי של וקטורים עצמיים של $T$.',
+        },
       },
       {
         id: 'ג5',
@@ -2026,6 +2065,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'self_adjoint',
         points: 6,
         summary: 'לא קיים $T:V\\to V$ ל"ל המקיים $TT^*+I=T$',
+        wording: {
+          text: 'הוכיחו: יהי $V$ מרחב מכפלה פנימית ממימד סופי. לא קיימת העתקה לינארית $T:V\\to V$ המקיימת $TT^*+Id=T$.',
+        },
       },
       {
         id: 'ג6',
@@ -2034,6 +2076,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'spectral_theorem_real',
         points: 6,
         summary: '$A\\in M_n(\\mathbb{R})$ סימטרית ו-$A^k=I$ עבור $k>0$ ⟹ $A^2=I$',
+        wording: {
+          text: 'הוכיחו: תהי $A\\in M_n(\\mathbb{R})$ מטריצה סימטרית. אם קיים מספר טבעי $k>0$ כך ש-$A^k=I$, אזי $A^2=I$.',
+        },
       },
       {
         id: 'ב2',
@@ -2042,6 +2087,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'nilpotent_basic',
         points: 6,
         summary: '$N:V\\to V$ נילפוטנטי, $p(x)\\in F[x]$ ⟹ $p(N)$ נילפוטנטי אמ"מ $p(0)=0$',
+        wording: {
+          text: 'הוכיחו: יהי $V$ מרחב וקטורי ממימד סופי מעל שדה $F$, ותהי $N:V\\to V$ העתקה לינארית נילפוטנטית. יהי $p(x)\\in F[x]$ פולינום עם מקדמים בשדה $F$. אזי $p(N)$ נילפוטנטית אם ורק אם $p(0)=0$.',
+        },
       },
       {
         id: 'א3',
@@ -2050,6 +2098,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'nilpotent_classify',
         points: 6,
         summary: 'מספר מקסימלי של מטריצות נילפוטנטיות ב-$M_4(\\mathbb{C})$ שאף שתיים אינן דומות',
+        wording: {
+          text: 'מהו המספר המקסימלי של מטריצות נילפוטנטיות ב-$M_4(\\mathbb{C})$ שאף שתיים מהן אינן דומות?',
+        },
       },
       {
         id: 'ב3',
@@ -2059,6 +2110,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           'האם קיימות מטריצות ב-$M_4(\\mathbb{C})$ עם: (א) $p_A=(x+1)^2(x-2)^2$, $m_A=(x+1)^2(x-2)$; (ב) $p_A=(x+3)^2(x+1)(x-1)$, $m_A=(x+3)(x+1)$?',
+        wording: {
+          text: 'האם קיימות מטריצות ב-$M_4(\\mathbb{C})$ עם פולינום אופייני $p_A(x)$ ופולינום מינימלי $m_A(x)$, כאשר:\nא. $m_A(x)=(x+1)^2(x-2)\\qquad p_A(x)=(x+1)^2(x-2)^2$\nב. $m_A(x)=(x+3)(x+1)\\qquad p_A(x)=(x+3)^2(x+1)(x-1)$.\nהוכיחו את טענותכם.',
+        },
       },
     ],
   },
@@ -2106,6 +2160,13 @@ export const EXAMS: ExamEntry[] = [
             summary: '$(U^\\perp)^\\perp=U$',
           },
         ],
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית ממימד סופי, ויהי $U\\subseteq V$ תת-מרחב. הוכיחו:',
+          parts: [
+            { id: 'א', text: '$U\\oplus U^\\perp=V$.' },
+            { id: 'ב', text: '$\\left(U^\\perp\\right)^\\perp=U$.' },
+          ],
+        },
       },
       {
         id: 'א1',
@@ -2136,6 +2197,20 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\lambda$ ע"ע ⟺ $\\lambda$ שורש של $m_T$',
           },
         ],
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי ממימד סופי מעל שדה $F$, ותהי $T:V\\to V$ העתקה לינארית.',
+          parts: [
+            { id: 'א', text: 'הגדירו את הפולינום המינימלי של $T$.' },
+            {
+              id: 'ב',
+              text: 'יהי $m_T(x)$ הפולינום המינימלי של $T$. הראו כי פולינום $q(x)\\in F[x]$ מקיים $q(T)=0$ אם ורק אם $m_T(x)\\,|\\,q(x)$.',
+            },
+            {
+              id: 'ג',
+              text: 'הוכיחו כי $\\lambda$ הוא שורש של הפולינום המינימלי $m_T(x)$ אם ורק אם $\\lambda$ הוא ערך עצמי של $T$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב1',
@@ -2145,6 +2220,9 @@ export const EXAMS: ExamEntry[] = [
         points: 16,
         summary:
           '$F$ שדה במציין שונה מ-2: כל תבנית ביליניארית סימטרית מעל $V$ ניתנת לייצוג ע"י מטריצה אלכסונית',
+        wording: {
+          text: 'יהי $F$ שדה בעל מציין שונה מ-2. יהי $V$ מרחב וקטורי ממימד סופי מעל $F$. הוכיחו כי כל תבנית בילינארית סימטרית מעל $V\\times V$ ניתנת לייצוג על ידי מטריצה אלכסונית.',
+        },
       },
       {
         id: 'ג2',
@@ -2177,6 +2255,20 @@ export const EXAMS: ExamEntry[] = [
               '$O$ אורתוגונלית, $C$ בלוקים $1\\times1$ ו-$\\begin{pmatrix}a&b\\\\-b&a\\end{pmatrix}$: $O^tAO=C$',
           },
         ],
+        wording: {
+          text: 'נתונה המטריצה $A=\\begin{pmatrix}0&0&1\\\\0&0&1\\\\-1&-1&0\\end{pmatrix}$',
+          parts: [
+            { id: 'א', text: 'הוכיחו ש-$A$ נורמלית.' },
+            {
+              id: 'ב',
+              text: 'מצאו מטריצה אוניטרית $U\\in M_3(\\mathbb{C})$ ומטריצה אלכסונית $D\\in M_3(\\mathbb{C})$ כך ש-$U^*AU=D$.',
+            },
+            {
+              id: 'ג',
+              text: 'מצאו מטריצה אורתוגונלית $O\\in M_3(\\mathbb{R})$ ומטריצה $C\\in M_3(\\mathbb{R})$, כך ש-$O^tAO=C$ ו-$C$ מטריצת בלוקים, המורכבת מבלוקים מגודל $1\\times1$ ובלוקים מגודל $2\\times2$ מצורה $\\begin{pmatrix}a&b\\\\-b&a\\end{pmatrix}$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב2',
@@ -2187,6 +2279,9 @@ export const EXAMS: ExamEntry[] = [
         points: 19,
         summary:
           'הוכיחו שאף אחת מהמטריצות אינה דומה לאחרות: $\\begin{pmatrix}1&0&1\\\\0&1&0\\\\0&0&1\\end{pmatrix},\\begin{pmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{pmatrix},\\begin{pmatrix}1&0&1\\\\1&1&0\\\\0&1&1\\end{pmatrix},\\begin{pmatrix}-1&0&1\\\\1&-1&0\\\\0&1&1\\end{pmatrix}$',
+        wording: {
+          text: 'הוכיחו שאף אחת מהמטריצות הבאות אינה דומה לאחרות:\n$\\begin{pmatrix}1&0&1\\\\0&1&0\\\\0&0&1\\end{pmatrix},\\quad\\begin{pmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{pmatrix},\\quad\\begin{pmatrix}1&0&1\\\\1&1&0\\\\0&1&1\\end{pmatrix},\\quad\\begin{pmatrix}-1&0&1\\\\1&-1&0\\\\0&1&1\\end{pmatrix}.$',
+        },
       },
       {
         id: 'ב3',
@@ -2196,6 +2291,9 @@ export const EXAMS: ExamEntry[] = [
         points: 19,
         summary:
           "מצאו $J\\in M_5(\\mathbb{C})$ ז'ורדן ו-$P$ הפיכה: $P^{-1}AP=J$ עבור $A=\\begin{pmatrix}1&0&1&-2&-1\\\\1&1&0&-1&0\\\\0&0&3&-4&1\\\\0&0&1&-1&0\\\\0&0&0&0&1\\end{pmatrix}$",
+        wording: {
+          text: "נתונה המטריצה הבאה:\n$A=\\begin{pmatrix}1&0&1&-2&-1\\\\1&1&0&-1&0\\\\0&0&3&-4&1\\\\0&0&1&-1&0\\\\0&0&0&0&1\\end{pmatrix}.$\nמצאו מטריצה $J\\in M_5(\\mathbb{C})$ בצורת ז'ורדן, ומטריצה הפיכה $P\\in M_5(\\mathbb{C})$, כך ש-$P^{-1}AP=J$.",
+        },
       },
       {
         id: 'א2',
@@ -2205,6 +2303,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['invariant_subspace'],
         points: 6,
         summary: '$S,T:V\\to V$ ל"ל מתחלפות ⟹ $\\ker S$ הוא $T$-אינווריאנטי',
+        wording: {
+          text: 'הוכיחו: יהי $V$ מרחב וקטורי, ותהיינה $S,T:V\\to V$ העתקות לינאריות מתחלפות. אזי $\\ker S$ הוא תת-מרחב $T$-אינווריאנטי.',
+        },
       },
       {
         id: 'ג3',
@@ -2215,6 +2316,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$V$ מ"פ, $T$ ל"ל כלשהי, $U\\subseteq V$ $T$-אינווריאנטי ⟹ $U^\\perp$ $T$-אינווריאנטי?',
+        wording: {
+          text: 'הוכיחו/הפריכו: יהי $V$ מרחב מכפלה פנימית, ותהי $T:V\\to V$ העתקה לינארית. יהי $U\\subseteq V$ תת-מרחב $T$-אינווריאנטי. אזי $U^\\perp\\subseteq V$ הוא גם תת-מרחב $T$-אינווריאנטי.',
+        },
       },
       {
         id: 'ג4',
@@ -2223,6 +2327,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'self_adjoint',
         points: 6,
         summary: '$S,T$ צמודות לעצמן ⟹ $T\\circ S$ צמודה לעצמה?',
+        wording: {
+          text: 'הוכיחו/הפריכו: יהי $V$ מרחב מכפלה פנימית ממימד סופי, ותהיינה $S,T:V\\to V$ העתקות לינאריות צמודות לעצמן. אזי $T\\circ S$ צמודה לעצמה.',
+        },
       },
       {
         id: 'ג5',
@@ -2231,6 +2338,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'spectral_theorem_real',
         points: 6,
         summary: '$A\\in M_n(\\mathbb{R})$ סימטרית, $A^{13}=A^{12}$ ⟹ $A^2=A$',
+        wording: {
+          text: 'הוכיחו: תהי $A\\in M_n(\\mathbb{R})$ סימטרית. אם $A^{13}=A^{12}$ אזי $A^2=A$.',
+        },
       },
       {
         id: 'ב4',
@@ -2239,6 +2349,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'nilpotent_basic',
         points: 6,
         summary: '$T:V\\to V$ ל"ל מעל $\\mathbb{C}$ עם ע"ע יחיד $\\lambda=0$ ⟹ $T$ נילפוטנטי',
+        wording: {
+          text: 'הוכיחו/הפריכו: יהי $V$ מרחב וקטורי מעל $\\mathbb{C}$, ותהי $T:V\\to V$ העתקה לינארית בעלת ערך עצמי יחיד $\\lambda=0$. אזי $T$ נילפוטנטית.',
+        },
       },
       {
         id: 'ג6',
@@ -2249,6 +2362,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$T:V\\to V$ מעל $\\mathbb{C}$, $\\dim V=n$, $\\ker T^{n-2}\\neq\\ker T^{n-1}$ ⟹ ל-$T$ לכל היותר 2 ע"ע שונים',
+        wording: {
+          text: 'הוכיחו: יהי $V$ מרחב וקטורי ממימד $n$ מעל $\\mathbb{C}$, ותהי $T:V\\to V$ העתקה לינארית המקיימת $\\ker T^{n-2}\\ne\\ker T^{n-1}$. אז יש ל-$T$ לכל היותר 2 ערכים עצמיים שונים.',
+        },
       },
     ],
   },
