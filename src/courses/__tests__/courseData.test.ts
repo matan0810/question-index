@@ -24,8 +24,10 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
     exam.questions.filter((q) => !q.missing).map((q) => [`${exam.code}/${q.id}`, q] as const),
   );
 
-  it('sets a shape for a simulation that its chapters can fill', () => {
-    const { hours, parts } = course.EXAM_FORMAT.shape;
+  it.each(
+    [course.EXAM_FORMAT, ...(course.EXAM_FORMATS ?? [])].map((f, i) => [i, f] as const),
+  )('sets a shape for a simulation that its chapters can fill (format %i)', (_i, format) => {
+    const { hours, parts } = format.shape;
     expect(hours).toBeGreaterThan(0);
     expect(parts.length).toBeGreaterThan(0);
     const chapters = new Set(course.CHAPTERS.map((c) => c.key));

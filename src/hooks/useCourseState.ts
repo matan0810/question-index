@@ -43,7 +43,7 @@ export function useCourseState(course: CourseData) {
   const practice = usePracticeAddress(params, setParams);
   const exams = global.displayExams;
   const families = useFamilyIndex(course.TRAPS, exams, navigation.goToFamily);
-  const { derivedExamFormat } = useExamFormat(EXAMS, course.EXAM_FORMAT);
+  const { derivedExamFormat } = useExamFormat(EXAMS, course.EXAM_FORMAT, course.EXAM_FORMATS);
   const total = useMemo(() => countQuestions(exams), [exams]);
   const guideState = useGuide(params, setParams);
   useRememberCourse(course.id);

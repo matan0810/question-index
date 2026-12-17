@@ -5,6 +5,7 @@ import type { SimulationProps } from '../tabs/Practice/Simulation';
 import { chapterShortName } from '../utils/chapters';
 import { examSemesterLabel } from '../utils/sessions';
 import { quizDefaultTopic, shortPool, type QuizFocus } from '../utils/shortExam';
+import { latestExam, pickExamFormat } from '../utils/examFormat';
 import { chapterSupply } from '../utils/simulation';
 import type { SimulationState } from './useSimulation';
 import type { StudyPlanState } from './useStudyPlan';
@@ -20,6 +21,11 @@ export function useSimulationView(
 ): SimulationProps {
   const { EXAMS, CHAPTERS, TOPIC_HE } = course;
   const supply = useMemo(() => chapterSupply(EXAMS, reserved), [EXAMS, reserved]);
+  // The simulation is set like the next exam: the format of the latest exam's lecturer.
+  const shape = useMemo(
+    () => pickExamFormat(course.EXAM_FORMAT, course.EXAM_FORMATS, latestExam(EXAMS)).shape,
+    [course.EXAM_FORMAT, course.EXAM_FORMATS, EXAMS],
+  );
   const kept = useMemo(
     () =>
       EXAMS.filter((e) => reserved.has(e.code)).map((e) => ({
@@ -68,7 +74,7 @@ export function useSimulationView(
     quizSupply,
     hard,
     quizTopic,
-    shape: course.EXAM_FORMAT.shape,
+    shape,
     reserved: kept,
     supply,
     chapterName: (key) => {

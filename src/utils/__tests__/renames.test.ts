@@ -5,6 +5,7 @@ import { renameAddress, renameSaved, renameValue, renamer } from '../renames';
 
 const renamed = {
   exams: { '2024_א_I': '2024w_א_I' },
+  questions: { '2024_א_I__Q9': '2024w_א_I__Q4' },
   topics: { old_topic: 'new_topic' },
   types: { true_false: 'counterexample' },
 };
@@ -14,6 +15,8 @@ describe('renamer', () => {
   it('renames codes, question keys, topics and types, and nothing else', () => {
     expect(rename('2024_א_I')).toBe('2024w_א_I');
     expect(rename('2024_א_I__Q3')).toBe('2024w_א_I__Q3');
+    expect(rename('2024_א_I__Q9')).toBe('2024w_א_I__Q4');
+    expect(rename('2024w_א_I__Q4')).toBe('2024w_א_I__Q4');
     expect(rename('old_topic')).toBe('new_topic');
     expect(rename('true_false')).toBe('counterexample');
     expect(rename('2024_ב_I__Q3')).toBe('2024_ב_I__Q3');
@@ -129,6 +132,7 @@ describe("each course's renames", () => {
     const r = course.RENAMED;
     if (!r) continue;
     const codes = new Set(course.EXAMS.map((e) => e.code));
+    const keys = new Set(course.EXAMS.flatMap((e) => e.questions.map((q) => `${e.code}__${q.id}`)));
     const topics = new Set(Object.keys(course.TOPIC_HE));
     const types = new Set(Object.keys(course.QUESTION_TYPES));
     const usedTopics = new Set(course.EXAMS.flatMap((e) => e.questions.flatMap(questionTopics)));
@@ -138,6 +142,12 @@ describe("each course's renames", () => {
       for (const [old, now] of Object.entries(r.exams ?? {})) {
         expect(codes.has(now), now).toBe(true);
         expect(codes.has(old), old).toBe(false);
+      }
+      for (const [old, now] of Object.entries(r.questions ?? {})) {
+        expect(keys.has(now), now).toBe(true);
+        expect(keys.has(old), old).toBe(false);
+        // An old key's exam must be renamed too, or the key would still be in use.
+        expect(codes.has(old.split('__')[0] ?? ''), old).toBe(false);
       }
       for (const [old, now] of Object.entries(r.topics ?? {})) {
         expect(topics.has(now), now).toBe(true);

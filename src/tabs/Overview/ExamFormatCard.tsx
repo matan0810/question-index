@@ -22,7 +22,8 @@ export default function ExamFormatCard({ chapters, format }: Props) {
       </header>
       <ul className="format-rows">
         {format.chapters.map((ch) => {
-          const known = chapter(ch.key);
+          // A part of the paper has its own name and no chapter's colour.
+          const known = ch.label === undefined ? chapter(ch.key) : undefined;
           return (
             <li
               key={ch.key}
@@ -34,7 +35,8 @@ export default function ExamFormatCard({ chapters, format }: Props) {
                 <small>{STRINGS.topPoints}</small>
               </span>
               <b className="format-name">
-                {known ? chapterShortName(known.label) : `${STRINGS.formatChapter} ${ch.key}`}
+                {ch.label ??
+                  (known ? chapterShortName(known.label) : `${STRINGS.formatChapter} ${ch.key}`)}
               </b>
               <span className="format-desc">{ch.description}</span>
               {ch.warning && <span className="format-warning">{ch.warning}</span>}
@@ -50,6 +52,16 @@ export default function ExamFormatCard({ chapters, format }: Props) {
         ))}
         <li>{hoursText(format.shape.hours)}</li>
       </ul>
+      {format.elsewhere?.length ? (
+        <div className="format-elsewhere">
+          <b>{STRINGS.formatElsewhere}</b>
+          <ul>
+            {format.elsewhere.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </section>
   );
 }

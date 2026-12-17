@@ -26,6 +26,7 @@ type Config = Pick<
   | 'RECENT_FROM_YEAR'
   | 'TRAPS'
   | 'EXAM_FORMAT'
+  | 'EXAM_FORMATS'
   | 'QUESTION_TYPES'
   | 'RENAMED'
 >;
@@ -43,6 +44,7 @@ const assemble = (
   ...(config.RECENT_FROM_YEAR === undefined ? {} : { RECENT_FROM_YEAR: config.RECENT_FROM_YEAR }),
   TRAPS: config.TRAPS,
   EXAM_FORMAT: config.EXAM_FORMAT,
+  ...(config.EXAM_FORMATS ? { EXAM_FORMATS: config.EXAM_FORMATS } : {}),
   QUESTION_TYPES: config.QUESTION_TYPES,
   ...(config.RENAMED ? { RENAMED: config.RENAMED } : {}),
   TOPIC_HE: topics.TOPIC_HE,

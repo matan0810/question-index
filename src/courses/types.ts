@@ -140,6 +140,11 @@ export interface QuestionType {
 
 export interface FormatChapter {
   key: string;
+  /**
+   * A row that is a part of the paper rather than a chapter of the course (a course whose
+   * chapters follow the syllabus): shown under this name, without a chapter's colour.
+   */
+  label?: string;
   points: number;
   description: string;
   warning?: string;
@@ -171,7 +176,19 @@ export interface ExamShape {
 export interface ExamFormat {
   latestSession?: string;
   latestDate?: string;
+  /** Who sets this format, as the card names them; the latest exam's lecturers when chosen. */
   lecturer?: string;
+  /**
+   * For a course whose format depends on who sets the exam (`EXAM_FORMATS`): a part of the
+   * lecturer's name as the exams write it, looked for among the latest exam's lecturers.
+   */
+  lecturerMatch?: string;
+  /** The year of the first exam in this format (`Exam.year`); the latest that fits is chosen. */
+  fromYear?: number;
+  /** This format in one line, shown under the chosen one when another lecturer's. */
+  summary?: string;
+  /** The other lecturers' formats, one line each; set at runtime (`useExamFormat`). */
+  elsewhere?: string[];
   chapters: FormatChapter[];
   /** The rules of the exam; its length comes from `shape`. */
   badges: FormatBadge[];
@@ -185,6 +202,11 @@ export interface ExamFormat {
 export interface Renamed {
   /** Exam codes. A question's key (`<code>__<id>`) follows its exam's code. */
   exams?: Record<string, string>;
+  /**
+   * Question keys whose id changed (`<old code>__<old id>` → `<new code>__<new id>`), such as a
+   * question renumbered to match the paper. Checked before the exam codes.
+   */
+  questions?: Record<string, string>;
   topics?: Record<string, string>;
   types?: Record<string, string>;
   /**
@@ -206,7 +228,14 @@ export interface CourseData {
    */
   RECENT_FROM_YEAR?: number;
   TRAPS: Trap[];
+  /** The format when the course has one, or when none of `EXAM_FORMATS` fits the latest exam. */
   EXAM_FORMAT: ExamFormat;
+  /**
+   * Formats by lecturer and year, for a course whose format depends on who sets the exam: the
+   * one whose lecturer set the latest exam, from the latest year that fits, is shown and
+   * simulated (`src/utils/examFormat.ts`). Data only: a new format is a new entry here.
+   */
+  EXAM_FORMATS?: ExamFormat[];
   QUESTION_TYPES: Record<string, QuestionType>;
   RENAMED?: Renamed;
   TOPIC_HE: Record<string, string>;

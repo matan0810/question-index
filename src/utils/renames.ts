@@ -5,10 +5,14 @@ import type { Renamed } from '../courses/types';
 // one. A new name never equals an old one (a test checks), so running them again changes
 // nothing, and they run on every start.
 
-/** The new name of an exam code, a question key (`<code>__<id>`), a topic or a type. */
+/**
+ * The new name of an exam code, a question key (`<code>__<id>`, renamed whole or by its exam's
+ * code), a topic or a type.
+ */
 export function renamer(renamed: Renamed): (name: string) => string {
   const exams = new Map(Object.entries(renamed.exams ?? {}));
   const names = new Map([
+    ...Object.entries(renamed.questions ?? {}),
     ...Object.entries(renamed.topics ?? {}),
     ...Object.entries(renamed.types ?? {}),
     ...exams,

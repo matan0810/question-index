@@ -53,6 +53,7 @@ export const STRINGS = {
   lecturerLabel: 'מרצה',
   formatTitle: 'איך נראה המבחן',
   formatChapter: 'פרק',
+  formatElsewhere: 'אצל מרצים אחרים המבחן נראה אחרת:',
   tabsLabel: 'טאבים של הקורס',
   tabOverview: 'סקירה',
   tabExams: 'מבחנים',

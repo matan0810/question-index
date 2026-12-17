@@ -309,6 +309,19 @@
   font-weight: 800;
   color: var(--dark);
 }
+/* Where the format depends on the lecturer: the others, quietly, under the rules. */
+.format-elsewhere {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.format-elsewhere b {
+  font-weight: 700;
+}
+.format-elsewhere ul {
+  margin: 4px 0 0;
+  padding-inline-start: 18px;
+}
 @media (max-width: 640px) {
   .format-card {
     padding: 18px 16px;

@@ -1,27 +1,29 @@
 import { useMemo } from 'react';
 import type { Exam, ExamFormat } from '../courses/types';
 import { sessionName } from '../strings';
+import { latestExam, otherFormats, pickExamFormat } from '../utils/examFormat';
 
 // The exam format of the course's latest exam whatever the filters, stamped with that exam's
 // session, date and lecturer, so "what the exam looks like" always shows the current format.
-export function useExamFormat(exams: readonly Exam[], examFormat: ExamFormat) {
-  const latestExam = useMemo(() => {
-    return (
-      [...exams].sort((a, b) =>
-        b.year !== a.year ? b.year - a.year : b.moed > a.moed ? 1 : -1,
-      )[0] ?? null
-    );
-  }, [exams]);
-
+// Where the format depends on the lecturer, the other lecturers' formats come with it.
+export function useExamFormat(
+  exams: readonly Exam[],
+  examFormat: ExamFormat,
+  formats?: readonly ExamFormat[],
+) {
   const derivedExamFormat = useMemo(() => {
-    if (!latestExam) return examFormat;
+    const latest = latestExam(exams);
+    const chosen = pickExamFormat(examFormat, formats, latest);
+    const elsewhere = otherFormats(formats, chosen);
+    if (!latest) return { ...chosen, elsewhere };
     return {
-      ...examFormat,
-      latestSession: `${latestExam.year} ${sessionName(latestExam.moed)}`,
-      latestDate: latestExam.date ?? '',
-      lecturer: latestExam.lecturers?.join(' · ') ?? '',
+      ...chosen,
+      latestSession: `${latest.year} ${sessionName(latest.moed)}`,
+      latestDate: latest.date ?? '',
+      lecturer: latest.lecturers?.join(' · ') ?? '',
+      elsewhere,
     };
-  }, [examFormat, latestExam]);
+  }, [exams, examFormat, formats]);
 
   return { derivedExamFormat };
 }
