@@ -5297,6 +5297,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'רציפה על $[a,b]$ ⟹ אינטגרבילית רימן',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו שפונקציה מונוטונית על קטע סגור $[a,b]$ היא אינטגרבילית רימן על $[a,b]$.',
+            },
+            {
+              id: 'ב',
+              text: 'הוכיחו שפונקציה רציפה על קטע סגור $[a,b]$ היא אינטגרבילית רימן על $[a,b]$.',
+            },
+          ],
+        },
       },
       {
         id: 'א2',
@@ -5320,6 +5332,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'השתנות חסומה ⟹ הפרש של שתי מונוטוניות עולות',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו שפונקציה מונוטונית על קטע סגור $[a,b]$ היא בעלת השתנות חסומה על $[a,b]$.',
+            },
+            {
+              id: 'ב',
+              text: 'הוכיחו שכל פונקציה בעלת השתנות חסומה על קטע סגור $[a,b]$ ניתנת להצגה כהפרש של שתי פונקציות מונוטוניות עולות על $[a,b]$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב3',
@@ -5345,6 +5369,18 @@ export const EXAMS: ExamEntry[] = [
               "$f:[0,1]\\to(1,\\infty)$ גזירה ברציפות, $f(0)=3$, $f(1)=4$: $a_n=\\frac1n\\sum\\frac{f'(k/n)}{f(k/n)}$ מתכנסת; חשבו את הגבול בדיוק $\\frac15$",
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'חשבו את $\\ln\\left(\\frac{3}{4}\\right)$ ללא מחשבון בדיוק של עד $\\varepsilon=\\frac{1}{5}$. הוכיחו את טענתכם.',
+            },
+            {
+              id: 'ב',
+              text: "בהינתן פונקציה $f:[0,1]\\to(1,\\infty)$ שהיא גזירה ברציפות בתחום הגדרתה ומקיימת $f(0)=3$ ו-$f(1)=4$, הוכיחו כי הסדרה $a_n=\\frac{1}{n}\\sum_{k=1}^{n}\\frac{f'(\\frac{k}{n})}{f(\\frac{k}{n})}$ מתכנסת וחשבו את $\\lim_{n\\to\\infty}a_n$ ללא מחשבון בדיוק של עד $\\varepsilon=\\frac{1}{5}$.",
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -5369,6 +5405,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'האם יש סידור מחדש שסדרת סכומיו החלקיים שלילית ומתכנסת ל-0? הוכיחו',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו כי הטור $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{\\sqrt{n}}$ מתכנס לגבול ממשי $L$ ושמתקיים $L>0$.',
+            },
+            {
+              id: 'ב',
+              text: 'האם קיים סידור מחדש של אברי הטור שעבורו סדרת הסכומים החלקיים של הטור המתקבל היא סדרת מספרים שליליים המתכנסת לאפס? הוכיחו את תשובתכם.',
+            },
+          ],
+        },
       },
       {
         id: 'ג5',
@@ -5378,6 +5426,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'improper_int',
         points: 5,
         summary: '$\\int_0^1x^\\alpha\\sin(x^\\beta)dx$: מתכנס/מתבדר לפי $\\alpha$ ו-$-|\\beta|-1$',
+        wording: {
+          text: 'יהיו $\\alpha,\\beta\\in\\mathbb{R}$, אזי האינטגרל $\\int_0^1x^{\\alpha}\\sin(x^{\\beta})\\,dx$',
+          parts: [
+            { id: 'א', text: 'מתכנס אם $\\alpha>-1$.' },
+            { id: 'ב', text: 'מתבדר אם $\\alpha\\le-1$.' },
+            { id: 'ג', text: 'מתכנס אם $\\alpha>-|\\beta|-1$.' },
+            { id: 'ד', text: 'מתבדר אם $\\alpha\\le-|\\beta|-1$.' },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -5388,6 +5445,21 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$f$ רציפה ו-$\\int_{-\\infty}^\\infty f$ מתכנס: $\\lim f=0$? יש $x_n\\to\\infty$ עם $\\sum f(x_n)$ מתכנס? $\\int_{\\ln n}^n f\\to0$? $\\int_{-n}^nf$ ו-$\\int_{-n}^{2n}f$ שווי גבול?',
+        wording: {
+          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ פונקציה רציפה על $\\mathbb{R}$ כך שהאינטגרל $\\int_{-\\infty}^{\\infty}f(x)\\,dx$ מתכנס. אז בהכרח:',
+          parts: [
+            { id: 'א', text: '$\\lim_{x\\to\\infty}f(x)=0$.' },
+            {
+              id: 'ב',
+              text: 'קיימת סדרה $x_n\\to\\infty$ כך ש-$\\sum_{n=1}^{\\infty}f(x_n)$ מתכנס.',
+            },
+            { id: 'ג', text: '$\\lim_{n\\to\\infty}\\int_{\\ln n}^{n}f(x)\\,dx=0$.' },
+            {
+              id: 'ד',
+              text: '$\\lim_{n\\to\\infty}\\int_{-n}^{n}f(x)\\,dx=\\lim_{n\\to\\infty}\\int_{-n}^{2n}f(x)\\,dx$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג7',
@@ -5397,6 +5469,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'integration_techniques',
         points: 5,
         summary: '$\\int_0^{\\pi/4}\\frac{\\sin^3t}{\\cos^5t}dt$',
+        wording: {
+          text: 'ערכו של האינטגרל $\\int_0^{\\pi/4}\\frac{(\\sin(t))^3}{(\\cos(t))^5}\\,dt$ הוא',
+          parts: [
+            { id: 'א', text: '$\\frac{1}{4}$' },
+            { id: 'ב', text: '$4$' },
+            { id: 'ג', text: '$\\frac{1}{2}$' },
+            { id: 'ד', text: '$2$' },
+          ],
+        },
       },
       {
         id: 'ג8',
@@ -5406,6 +5487,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'ftoc',
         points: 5,
         summary: '$\\lim_{x\\to\\infty}\\int_x^{2x}\\sin\\frac1t\\cos\\frac1t\\,dt$',
+        wording: {
+          text: 'ערכו של הגבול $\\lim_{x\\to\\infty}\\int_x^{2x}\\sin\\left(\\frac{1}{t}\\right)\\cos\\left(\\frac{1}{t}\\right)dt$ הוא',
+          parts: [
+            { id: 'א', text: '$\\ln2$' },
+            { id: 'ב', text: '$1$' },
+            { id: 'ג', text: '$0$' },
+            { id: 'ד', text: '$\\infty$' },
+          ],
+        },
       },
       {
         id: 'ג9',
@@ -5416,6 +5506,18 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$f,g$ גזירות אינסוף פעמים: אותו טור טיילור ⟹ שוות בסביבה? $f^{(n)}(0)$ חסומה ⟹ אנליטית? $\\sup|f^{(n)}|\\to0$ ⟹ טור טיילור מתכנס במ"ש? $f=g$ על $[-1,1]$ ⟹ על $\\mathbb R$?',
+        wording: {
+          text: 'יהיו $g,f:\\mathbb{R}\\to\\mathbb{R}$ שתי פונקציות גזירות אינסוף פעמים על $\\mathbb{R}$. אז בהכרח:',
+          parts: [
+            { id: 'א', text: 'אם ל-$f$ ו-$g$ אותו טור טיילור סביב $0$ אז $f=g$ בסביבה של $0$.' },
+            { id: 'ב', text: 'אם $(f^{(n)}(0))_{n=1}^{\\infty}$ סדרה חסומה אז $f$ אנליטית ב-$0$.' },
+            {
+              id: 'ג',
+              text: 'אם $\\sup_{x\\in\\mathbb{R}}|f^{(n)}(x)|\\to0$ כש-$n\\to\\infty$, אז טור טיילור של $f$ סביב $0$ מתכנס ל-$f$ במ"ש על $[0,1]$.',
+            },
+            { id: 'ד', text: 'אם $f=g$ על $[-1,1]$ אז $f=g$ על $\\mathbb{R}$.' },
+          ],
+        },
       },
       {
         id: 'ג10',
@@ -5426,6 +5528,21 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$0<a_n<1$, $\\mathcal A$ אוסף הגבולות החלקיים: ייתכן $[0,1]$? $(0,1)$? תלות בגבולות החלקיים של $na_n$',
+        wording: {
+          text: 'תהי $(a_n)_{n=1}^{\\infty}$ סדרת מספרים ממשיים המקיימת $0<a_n<1$. נסמן ב-$\\mathcal{A}$ את אוסף הגבולות החלקיים של $(a_n)_{n=1}^{\\infty}$, אזי:',
+          parts: [
+            { id: 'א', text: 'ייתכן כי $\\mathcal{A}=[0,1]$.' },
+            { id: 'ב', text: 'ייתכן כי $\\mathcal{A}=(0,1)$.' },
+            {
+              id: 'ג',
+              text: 'אם לסדרה $(na_n)_{n=1}^{\\infty}$ יש גבול חלקי ב-$\\mathbb{R}$, אז $\\mathcal{A}=\\{0\\}$.',
+            },
+            {
+              id: 'ד',
+              text: 'אם לסדרה $(na_n)_{n=1}^{\\infty}$ אין גבולות חלקיים ב-$\\mathbb{R}$, אז $\\mathcal{A}\\neq\\{0\\}$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג11',
@@ -5435,6 +5552,24 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_sequences',
         points: 5,
         summary: '$f_n\\to f$ נקודתית על $[0,1]$, רציפות: אילו תנאים מבטיחים שההתכנסות אינה במ"ש',
+        wording: {
+          text: 'נתונה סדרה של פונקציות רציפות $f_n:[0,1]\\to\\mathbb{R}$ המתכנסת נקודתית לפונקציה $f:[0,1]\\to\\mathbb{R}$ על $[0,1]$. מי מהתנאים הבאים מבטיח שההתכנסות איננה במידה שווה:',
+          parts: [
+            {
+              id: 'א',
+              text: 'לכל $n\\in\\mathbb{N}$ קיימים $\\varepsilon_n>0$ ו-$x_n\\in[0,1]$ כך ש-$|f_n(x_n)-f(x_n)|>\\varepsilon_n$.',
+            },
+            {
+              id: 'ב',
+              text: 'קיימת סדרה $(x_n)_{n=1}^{\\infty}$ של נקודות ב-$[0,1]$ ולה תת סדרה $(x_{n_k})_{k=1}^{\\infty}$ המתכנסת ל-$x_0\\in[0,1]$ ומתקיים לכל $k$, $|f_{n_k}(x_{n_k})-f(x_0)|>1$.',
+            },
+            {
+              id: 'ג',
+              text: 'לכל $x\\in[0,1]$ ולכל $n$ מתקיים כי $|f_n(x)|<2$ וכן $|f(x)|\\ge2$.',
+            },
+            { id: 'ד', text: 'קיימת לפונקצייה $f$ נקודת אי רציפות בקטע $[0,1]$.' },
+          ],
+        },
       },
       {
         id: 'ג12',
@@ -5445,6 +5580,13 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           'רדיוס $R\\in(0,\\infty)$, $a_n\\ne0$: $\\sum a_n2^{-\\sqrt n}R^n$ מתכנס? $\\sum a_nn!R^n$ מתבדר? (סעיפים ג-ד חסרים בסריקה)',
+        wording: {
+          text: 'יהי $\\sum_{n=0}^{\\infty}a_nx^n$ טור חזקות בעל רדיוס התכנסות $0<R<\\infty$ ונניח בנוסף כי $a_n\\neq0$ לכל $n$ טבעי. אז בהכרח:',
+          parts: [
+            { id: 'א', text: '$\\sum_{n=0}^{\\infty}a_n2^{-\\sqrt{n}}R^n$ מתכנס.' },
+            { id: 'ב', text: '$\\sum_{n=0}^{\\infty}a_n\\,n!\\,R^n$ מתבדר.' },
+          ],
+        },
       },
       {
         id: 'ג13',
@@ -5512,6 +5654,9 @@ export const EXAMS: ExamEntry[] = [
         points: 26,
         summary:
           '$f:[a,b]\\to[c,d]$ אינטגרבילית, $g$ רציפה על $[c,d]$ ⟹ $g\\circ f$ אינטגרבילית רימן',
+        wording: {
+          text: 'תהי $f:[a,b]\\to[c,d]$ פונקציה אינטגרבילית רימן על הקטע הסגור $[a,b]$ ו-$g:[c,d]\\to\\mathbb{R}$ פונקציה רציפה על הקטע הסגור $[c,d]$. נגדיר לכל $x\\in[a,b]$, $h(x)=g(f(x))$. הוכיחו שהפונקציה $h:[a,b]\\to\\mathbb{R}$ היא אינטגרבילית רימן על $[a,b]$.',
+        },
       },
       {
         id: 'א2',
@@ -5535,6 +5680,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'השתנות חסומה ⟹ הפרש של שתי מונוטוניות עולות',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו שפונקציה מונוטונית על קטע סגור $[a,b]$ היא בעלת השתנות חסומה על $[a,b]$.',
+            },
+            {
+              id: 'ב',
+              text: 'הוכיחו שכל פונקציה בעלת השתנות חסומה על קטע סגור $[a,b]$ ניתנת להצגה כהפרש של שתי פונקציות מונוטוניות עולות על $[a,b]$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב3',
@@ -5560,6 +5717,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$f>0$ אינטגרבילית, רציפה ב-$\\frac{a+b}2$ ⟹ $\\int_a^bf>0$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: "תהי $f:[0,\\infty)\\to[0,\\infty)$ פונקציה רציפה שהיא גם גזירה ברציפות על הקטע $(0,\\infty)$ ומקיימת ש-$f(1)=1$ ו-$f'(x)\\le-\\frac{2}{x^3}$ לכל $x\\in(1,\\infty)$. הוכיחו שהאינטגרל $\\int_0^{\\infty}f(x)\\,dx$ מתכנס.",
+            },
+            {
+              id: 'ב',
+              text: 'תהי $f$ פונקציה אינטגרבילית רימן על $[a,b]$ המקיימת ש-$f(x)>0$ לכל $x\\in[a,b]$. נתון בנוסף כי $f$ רציפה בנקודה $\\frac{a+b}{2}$. הוכיחו כי $\\int_a^bf(x)\\,dx>0$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -5584,6 +5753,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'טור טיילור של $\\arcsin x$ סביב 0 ומתכנס אליה בסביבה של 0',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'חשבו את טור טיילור של הפונקציה $f(x)=\\frac{1}{\\sqrt{1-x}}$ סביב $0$. מהו תחום ההתכנסות של הטור? באיזה תחום הטור מתכנס לפונקציה $f$?',
+            },
+            {
+              id: 'ב',
+              text: 'חשבו את טור טיילור של הפונקציה $g(x)=\\arcsin(x)$ סביב $0$ והוכיחו שהטור מתכנס ל-$g$ בסביבה כלשהי של $0$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג5',
@@ -5593,6 +5774,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'improper_int',
         points: 5,
         summary: '$\\int_0^\\infty x^\\alpha\\sin(x^\\beta)dx$: תנאי התכנסות לפי $\\alpha,\\beta$',
+        wording: {
+          text: 'יהיו $\\alpha,\\beta\\in\\mathbb{R}$, אזי האינטגרל $\\int_0^{\\infty}x^{\\alpha}\\sin(x^{\\beta})\\,dx$',
+          parts: [
+            { id: 'א', text: 'מתכנס אם $-|\\beta|-1<\\alpha<|\\beta|-1$.' },
+            { id: 'ב', text: 'מתבדר לכל $\\alpha,\\beta\\in\\mathbb{R}$.' },
+            { id: 'ג', text: 'מתבדר אם $\\alpha\\ge|\\beta|-1$.' },
+            { id: 'ד', text: 'מתכנס אם $\\alpha<-|\\beta|+1$.' },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -5604,6 +5794,21 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$f$ רציפה על $(0,1]$ ו-$\\lim_{x\\downarrow0}f=0$: רציפה על $[0,1]$? אינטגרבילית? על $[\\varepsilon,1]$? $\\lim\\int_\\varepsilon^1f$ קיים?',
+        wording: {
+          text: 'תהי $f:[0,1]\\to\\mathbb{R}$ פונקציה רציפה על הקטע $(0,1]$ המקיימת $\\lim_{x\\downarrow0}f(x)=0$. אז בהכרח:',
+          parts: [
+            { id: 'א', text: '$f$ רציפה על הקטע $[0,1]$.' },
+            { id: 'ב', text: '$f$ אינטגרבילית רימן על הקטע $[0,1]$.' },
+            {
+              id: 'ג',
+              text: 'לכל $0<\\varepsilon<1$, $f$ אינטגרבילית רימן על הקטע $[\\varepsilon,1]$.',
+            },
+            {
+              id: 'ד',
+              text: 'קיים הגבול $\\lim_{\\varepsilon\\downarrow0}\\int_{\\varepsilon}^1f(x)\\,dx$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג7',
@@ -5613,6 +5818,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'integration_techniques',
         points: 5,
         summary: '$\\int_0^{\\pi/2}\\cos^3t\\,dt$',
+        wording: {
+          text: 'ערכו של האינטגרל $\\int_0^{\\pi/2}(\\cos(t))^3\\,dt$ הוא',
+          parts: [
+            { id: 'א', text: '$\\frac{1}{3}$' },
+            { id: 'ב', text: '$\\frac{1}{2}$' },
+            { id: 'ג', text: '$\\frac{2}{3}$' },
+            { id: 'ד', text: '$\\frac{3}{4}$' },
+          ],
+        },
       },
       {
         id: 'ג8',
@@ -5622,6 +5836,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'ftoc',
         points: 5,
         summary: '$\\lim_{x\\to\\infty}\\int_x^{x^2}\\sin\\frac1t\\cos\\frac1t\\,dt$',
+        wording: {
+          text: 'ערכו של הגבול $\\lim_{x\\to\\infty}\\int_x^{x^2}\\sin\\left(\\frac{1}{t}\\right)\\cos\\left(\\frac{1}{t}\\right)dt$ הוא',
+          parts: [
+            { id: 'א', text: '$\\ln2$' },
+            { id: 'ב', text: '$1$' },
+            { id: 'ג', text: '$0$' },
+            { id: 'ד', text: '$\\infty$' },
+          ],
+        },
       },
       {
         id: 'ג9',
@@ -5631,6 +5854,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'series_alt',
         points: 5,
         summary: '$\\sum\\sin\\frac{\\pi n}4n^{-1/2}$: מתבדר? בתנאי? בהחלט? סכומים חלקיים חיוביים?',
+        wording: {
+          text: 'הטור $\\sum_{n=1}^{\\infty}\\sin\\left(\\frac{\\pi n}{4}\\right)n^{-1/2}$ הוא:',
+          parts: [
+            { id: 'א', text: 'מתבדר.' },
+            { id: 'ב', text: 'מתכנס בתנאי.' },
+            { id: 'ג', text: 'מתכנס בהחלט.' },
+            { id: 'ד', text: 'בעל סדרת סכומים חלקיים שכל איבריה חיוביים.' },
+          ],
+        },
       },
       {
         id: 'ג10',
@@ -5641,6 +5873,24 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           'טור מתכנס בתנאי לגבול חיובי, $S_n$ סכומים חלקיים של סידור: מונוטונית לאינסוף? חיובית לאפס? גבולות חלקיים $\\{0,1\\}$? $[-1,1]$?',
+        wording: {
+          text: 'יהי $\\sum_{n=1}^{\\infty}a_n$ טור מספרים ממשיים המתכנס בתנאי לגבול חיובי ותהי $(S_n)_{n=1}^{\\infty}$ סדרת הסכומים החלקיים של טור שהתקבל מסידור מחדש של אברי הטור $\\sum_{n=1}^{\\infty}a_n$. אזי:',
+          parts: [
+            { id: 'א', text: 'ייתכן ש-$(S_n)_{n=1}^{\\infty}$ היא סדרה מונוטונית השואפת לאינסוף.' },
+            {
+              id: 'ב',
+              text: 'ייתכן ש-$(S_n)_{n=1}^{\\infty}$ היא סדרת מספרים חיוביים השואפת לאפס.',
+            },
+            {
+              id: 'ג',
+              text: 'ייתכן שקבוצת הגבולות החלקיים של הסדרה $(S_n)_{n=1}^{\\infty}$ היא בדיוק הזוג $\\{0,1\\}$.',
+            },
+            {
+              id: 'ד',
+              text: 'ייתכן שקבוצת הגבולות החלקיים של הסדרה $(S_n)_{n=1}^{\\infty}$ היא בדיוק הקטע $[-1,1]$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג11',
@@ -5650,6 +5900,27 @@ export const EXAMS: ExamEntry[] = [
         topic: 'taylor',
         points: 5,
         summary: '$f=e^{-x^{-2}}$ ל-$x>0$, 0 אחרת: טור טיילור סביב 0 מוגדר? מתכנס ל-$f$ בקטע פתוח?',
+        wording: {
+          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ הפונקציה המוגדרת ע"י $f(x)=\\begin{cases}e^{-x^{-2}} & x>0\\\\ 0 & x\\le0\\end{cases}$. אזי מתקיים:',
+          parts: [
+            {
+              id: 'א',
+              text: 'טור טיילור של $f$ סביב $0$ אינו מוגדר כי $f$ אינה גזירה בנקודה $0$.',
+            },
+            {
+              id: 'ב',
+              text: 'טור טיילור של $f$ סביב $0$ אינו מוגדר כי לא קיים קטע פתוח המכיל את $0$ שבו הוא מתכנס ל-$f$.',
+            },
+            {
+              id: 'ג',
+              text: 'טור טיילור של $f$ סביב $0$ מוגדר ומתכנס ל-$f$ בקטע פתוח המכיל את $0$.',
+            },
+            {
+              id: 'ד',
+              text: 'טור טיילור של $f$ סביב $0$ מוגדר אך לא קיים קטע פתוח המכיל את $0$ שבו הוא מתכנס ל-$f$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג12',
@@ -5660,6 +5931,27 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$f$ רציפה על $[1,\\infty)$: התכנסות $\\int_1^\\infty f(x)\\sin x\\,dx$ תחת $\\lim f=0$, $|f|\\le\\frac1x$, $\\lim f=L\\ne0$, $|f|\\ge\\frac1x$',
+        wording: {
+          text: 'תהי $f:[1,\\infty)\\to\\mathbb{R}$ פונקציה רציפה, אזי בהכרח:',
+          parts: [
+            {
+              id: 'א',
+              text: 'אם $\\lim_{x\\to\\infty}f(x)=0$ אז $\\int_1^{\\infty}f(x)\\sin(x)\\,dx$ מתכנס.',
+            },
+            {
+              id: 'ב',
+              text: 'אם $|f(x)|\\leqslant\\frac{1}{x}$ עבור כל $1\\leqslant x$ אז $\\int_1^{\\infty}f(x)\\sin(x)\\,dx$ מתכנס.',
+            },
+            {
+              id: 'ג',
+              text: 'אם $\\lim_{x\\to\\infty}f(x)=L\\in\\mathbb{R}$ ו-$L\\neq0$, אז $\\int_1^{\\infty}f(x)\\sin(x)\\,dx$ מתבדר.',
+            },
+            {
+              id: 'ד',
+              text: 'אם $|f(x)|\\geqslant\\frac{1}{x}$ עבור כל $1\\leqslant x$ אז $\\int_1^{\\infty}f(x)\\sin(x)\\,dx$ מתבדר.',
+            },
+          ],
+        },
       },
       {
         id: 'ג13',
@@ -5670,6 +5962,15 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           'פונקציית רימן $f$ ודיריכלה $D$: אילו אינטגרביליות על $[0,1]$: $D f$, $D(\\sqrt2x)$, $f(\\sqrt2x)$, $D(\\sqrt2x)f(x)$',
+        wording: {
+          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ פונקציית רימן: $f(x)=\\frac{1}{q}$ עבור $x=\\frac{p}{q}\\in\\mathbb{Q}$, כאשר $\\frac{p}{q}$ שבר מצומצם, ו-$f(x)=0$ עבור $x\\notin\\mathbb{Q}$, ותהי $D:\\mathbb{R}\\to\\mathbb{R}$ פונקציית דיריכלה: $D(x)=\\begin{cases}1 & x\\in\\mathbb{Q}\\\\ 0 & x\\notin\\mathbb{Q}\\end{cases}$.\nאילו מבין הפונקציות הבאות הן אינטגרביליות רימן על הקטע $[0,1]$?',
+          parts: [
+            { id: 'א', text: '$D(x)f(x)$' },
+            { id: 'ב', text: '$D(\\sqrt{2}x)$' },
+            { id: 'ג', text: '$f(\\sqrt{2}x)$' },
+            { id: 'ד', text: '$D(\\sqrt{2}x)f(x)$' },
+          ],
+        },
       },
       {
         id: 'ג14',
@@ -5679,6 +5980,27 @@ export const EXAMS: ExamEntry[] = [
         topic: 'series_product',
         points: 5,
         summary: '$\\sum a_n=A$, $\\sum b_n=B$: מכפלת קושי ו-$\\sum|a_n|$ — אילו טענות נכונות',
+        wording: {
+          text: 'יהיו $\\sum_{n=0}^{\\infty}a_n$ ו-$\\sum_{n=0}^{\\infty}b_n$ שני טורים המתכנסים ל-$A$ ול-$B$ בהתאמה. אז בהכרח:',
+          parts: [
+            {
+              id: 'א',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_n$ מתכנס בהחלט אז $\\sum_{n=0}^{\\infty}|a_n|=|A|$.',
+            },
+            {
+              id: 'ב',
+              text: 'אם $\\sum_{n=0}^{\\infty}|a_n|$ מתכנס אז $\\sum_{n=0}^{\\infty}\\left(\\sum_{k=0}^{n}a_kb_{n-k}\\right)=AB$.',
+            },
+            {
+              id: 'ג',
+              text: 'אם $\\sum_{n=0}^{\\infty}|a_n|$ מתבדר אז $\\sum_{n=0}^{\\infty}\\left(\\sum_{k=0}^{\\infty}a_kb_n\\right)=AB$.',
+            },
+            {
+              id: 'ד',
+              text: 'אם $\\sum_{n=0}^{\\infty}|a_n|$ מתכנס אז $\\sum_{n=0}^{\\infty}\\left(\\sum_{k=0}^{n}|a_k|b_{n-k}\\right)=|A|B$.',
+            },
+          ],
+        },
       },
     ],
   },
@@ -5710,6 +6032,9 @@ export const EXAMS: ExamEntry[] = [
         points: 17,
         summary:
           "$f$ גזירה על $(0,\\infty)$, $\\lim f(n)=L$ ו-$\\lim_{x\\to\\infty}f'(x)=0$ ⟹ $\\lim_{x\\to\\infty}f(x)=L$",
+        wording: {
+          text: "יהי $L\\in\\mathbb{R}$ ותהי $f:(0,\\infty)\\to\\mathbb{R}$ פונקציה גזירה המקיימת:\nא. $\\lim_{n\\to\\infty}f(n)=L$ (גבול של סדרה: $n\\in\\mathbb{N}$)\nב. $\\lim_{x\\to\\infty}f'(x)=0$ (גבול של פונקציה: $x\\in(0,\\infty)$)\nהוכיחו כי $\\lim_{x\\to\\infty}f(x)=L$.",
+        },
       },
       {
         id: '2',
@@ -5720,6 +6045,9 @@ export const EXAMS: ExamEntry[] = [
         points: 17,
         summary:
           '$f$ רציפה, $f_n(x)=\\frac n2\\int_{x-1/n}^{x+1/n}f$: מתכנסת נקודתית ל-$f$ ובמ"ש בכל קטע חסום',
+        wording: {
+          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ פונקציה רציפה. נגדיר סדרת פונקציות $f_n:\\mathbb{R}\\to\\mathbb{R}$ על ידי $f_n(x)=\\frac{n}{2}\\int_{x-\\frac{1}{n}}^{x+\\frac{1}{n}}f(t)\\,dt$.\nהוכיחו שסדרת הפונקציות $(f_n)_{n=1}^{\\infty}$ מתכנסת נקודתית לפונקציה $f$ בכל $\\mathbb{R}$ ושההתכנסות הינה במידה שווה בכל קטע פתוח וחסום $(a,b)$ (כלומר $a,b\\in\\mathbb{R}$ עם $a<b$).',
+        },
       },
       {
         id: '3',
@@ -5728,6 +6056,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'ftoc',
         points: 17,
         summary: '$f$ אינטגרבילית ו-$F$ קדומה שלה ב-$[a,b]$ ⟹ $\\int_a^bf=F(b)-F(a)$',
+        wording: {
+          text: 'יהיו $a,b\\in\\mathbb{R}$ עם $a<b$. הוכיחו את המשפט הבא:\nאם $f:[a,b]\\to\\mathbb{R}$ פונקציה אינטגרבילית ואם $F$ פונקציה קדומה של $f$ בקטע $[a,b]$ אז מתקיים $\\int_a^bf(x)\\,dx=F(b)-F(a)$.',
+        },
       },
       {
         id: '4',
@@ -5736,6 +6067,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'riemann_int',
         points: 17,
         summary: '$f=\\frac{\\ln(1+x^2)}{1-\\cos x}$ על $(0,1]$, $f(0)=0$: אינטגרבילית על $[0,1]$?',
+        wording: {
+          text: 'תהי $f:[0,1]\\to\\mathbb{R}$ הפונקציה המוגדרת על ידי $f(x)=\\begin{cases}\\frac{\\ln(1+x^2)}{1-\\cos(x)} & 0<x\\leqslant1\\\\ 0 & x=0\\end{cases}$.\nהאם $f$ אינטגרבילית בקטע $[0,1]$? הוכיחו את תשובתכם!',
+        },
       },
       {
         id: '5',
@@ -5744,6 +6078,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'riemann_sums',
         points: 17,
         summary: 'בעזרת סכומי רימן: $\\lim\\frac1n\\ln\\frac{(2n)!}{n!\\,n^n}$',
+        wording: {
+          text: 'חשבו בעזרת סכומי רימן את הגבול $\\lim_{n\\to\\infty}\\frac{1}{n}\\ln\\left(\\frac{(2n)!}{n!\\,n^n}\\right)$. הוכיחו את תשובתכם!',
+        },
       },
       {
         id: '6',
@@ -5752,6 +6089,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'taylor',
         points: 17,
         summary: '$A=\\int_0^1\\sin(x^2)dx$: טור רציונלי המתכנס ל-$A$ ו-$N$ עם שגיאה $\\le0.001$',
+        wording: {
+          text: 'נגדיר: $A=\\int_0^1\\sin(x^2)\\,dx$.\nהעזרו בטורי טיילור על מנת למצוא טור של מספרים רציונלים $\\sum_{n=0}^{\\infty}a_n$ המתכנס ל-$A$ ומצאו $N\\in\\mathbb{N}$ כך שמתקיים $\\left|A-\\sum_{n=0}^{N}a_n\\right|\\leqslant0.001$.\nהוכיחו את תשובתכם!',
+        },
       },
     ],
   },
@@ -5783,6 +6123,9 @@ export const EXAMS: ExamEntry[] = [
         points: 17,
         summary:
           "$f$ גזירה על $[a,b]$, $f(a)\\ne f(b)$, $f'_+(a)<0$, $f'_-(b)>0$ ⟹ יש $c\\in(a,b)$ עם $f(c)=f(a)$ או $f(c)=f(b)$",
+        wording: {
+          text: "תהי $f:[a,b]\\to\\mathbb{R}$ פונקציה גזירה המקיימת:\nא. $f(a)\\neq f(b)$.\nב. $f$ גזירה מימין ב-$a$ ומתקיים $f'_+(a)<0$.\nג. $f$ גזירה משמאל ב-$b$ ומתקיים $f'_-(b)>0$.\nהוכיחו שיש נקודה $c\\in(a,b)$ כך שמתקיים $f(c)=f(a)$ או $f(c)=f(b)$.",
+        },
       },
       {
         id: '2',
@@ -5792,6 +6135,9 @@ export const EXAMS: ExamEntry[] = [
         points: 17,
         summary:
           '$f\\ge0$ על $[0,\\infty)$, אינטגרבילית בכל $[0,b]$, $\\int_0^\\infty f$ מתכנס ⟹ יש $x_n\\to\\infty$ עם $\\sum f(x_n)$ מתכנס',
+        wording: {
+          text: 'תהי $f:[0,\\infty)\\to\\mathbb{R}$ פונקציה המקיימת:\nא. $f(x)\\geqslant0$ לכל $x\\in[0,\\infty)$.\nב. לכל $b>0$, $f$ אינטגרבילית בקטע $[0,b]$.\nג. האינטגרל הלא אמיתי $\\int_0^{\\infty}f(x)\\,dx$ מתכנס.\nהוכיחו כי קיימת סדרה $(x_n)_{n=1}^{\\infty}$ כך ש-$\\lim_{n\\to\\infty}x_n=\\infty$ והטור $\\sum_{n=1}^{\\infty}f(x_n)$ מתכנס.',
+        },
       },
       {
         id: '3',
@@ -5800,6 +6146,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'riemann_int',
         points: 17,
         summary: 'רציפה על $[a,b]$ ⟹ אינטגרבילית',
+        wording: {
+          text: 'יהיו $a,b\\in\\mathbb{R}$ עם $a<b$. הוכיחו את המשפט הבא:\nאם $f:[a,b]\\to\\mathbb{R}$ רציפה בקטע $[a,b]$ אז היא אינטגרבילית בקטע $[a,b]$.',
+        },
       },
       {
         id: '4',
@@ -5809,6 +6158,9 @@ export const EXAMS: ExamEntry[] = [
         points: 17,
         summary:
           '$f_n(x)=(\\alpha x(1-x))^n$ על $[0,1]$: לאילו $\\alpha$ מתכנסת נקודתית ולאילו במ"ש',
+        wording: {
+          text: 'בהינתן $\\alpha\\in\\mathbb{R}$ ו-$n\\in\\mathbb{N}$ נגדיר פונקציה $f_n:[0,1]\\to\\mathbb{R}$ על ידי $f_n(x)=(\\alpha x(1-x))^n$.\nמצאו את כל ערכי $\\alpha$ עבורם הסדרה $(f_n)_{n=1}^{\\infty}$ מתכנסת נקודתית בקטע $[0,1]$ ואת כל ערכי $\\alpha$ עבורם הסדרה $(f_n)_{n=1}^{\\infty}$ מתכנסת במידה שווה בקטע $[0,1]$. הוכיחו את תשובתכם.',
+        },
       },
       {
         id: '5',
@@ -5819,6 +6171,9 @@ export const EXAMS: ExamEntry[] = [
         points: 17,
         summary:
           '$f$ רציפה על $[0,1]$, $f(0)=0$, $f>0$ על $(0,1]$, גזירה מימין ב-0 ⟹ $\\int_0^1\\frac1f$ מתבדר',
+        wording: {
+          text: 'תהי $f:[0,1]\\to\\mathbb{R}$ פונקציה רציפה המקיימת:\nא. $f(0)=0$.\nב. $f(x)>0$ לכל $x\\in(0,1]$.\nג. $f$ גזירה מימין ב-$0$.\nהוכיחו שהאינטגרל הלא אמיתי $\\int_0^1\\frac{1}{f(x)}\\,dx$ אינו מתכנס.',
+        },
       },
       {
         id: '6',
@@ -5827,6 +6182,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'power_series',
         points: 17,
         summary: 'רדיוס ותחום התכנסות של $\\sum\\frac{(-1+2\\sin(n\\pi/2))^n}nx^n$',
+        wording: {
+          text: 'מצאו את רדיוס ההתכנסות ואת תחום ההתכנסות של הטור $\\sum_{n=0}^{\\infty}\\frac{\\left(-1+2\\sin\\left(n\\frac{\\pi}{2}\\right)\\right)^n}{n}x^n$. הוכיחו את תשובתכם.',
+        },
       },
     ],
   },
