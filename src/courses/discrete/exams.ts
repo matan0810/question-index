@@ -4168,7 +4168,7 @@ export const EXAMS: ExamEntry[] = [
         topics: ['functions'],
         points: 8,
         summary:
-          '$R_f=\\{(x,y)\\mid y=f(x)\\}$: האם $R_f$ אנטי-סימטרי $\\Rightarrow$ $f$ חח"ע או $\\exists x:f(x)=x$? הוכיחו או הפריכו',
+          '$R_f=\\{(x,y)\\mid y=f(x)\\}$: האם $R_f$ אנטי-סימטרי ⟹ $f$ חח"ע או $\\exists x:f(x)=x$? הוכיחו או הפריכו',
       },
       {
         id: '4',

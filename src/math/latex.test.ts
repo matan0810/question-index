@@ -12,6 +12,18 @@ describe('splitMath', () => {
     ]);
   });
 
+  it('turns an implication arrow in prose to point the way a right-to-left line reads', () => {
+    // Neither arrow is mirrored by the bidi algorithm, so "A ⟹ B" in a Hebrew line would point
+    // from B back to A.
+    expect(splitMath('$f\\ge0$ רציפה ⟹ $f\\equiv0$')).toEqual([
+      { math: true, text: 'f\\ge0' },
+      { math: false, text: ' רציפה ⟸ ' },
+      { math: true, text: 'f\\equiv0' },
+    ]);
+    expect(splitMath('$a$ ⟸ $b$, $c$ ⟺ $d$')[1]).toEqual({ math: false, text: ' ⟹ ' });
+    expect(splitMath('$a\\implies b$')).toEqual([{ math: true, text: 'a\\implies b' }]);
+  });
+
   it('treats a lone dollar sign as prose', () => {
     expect(splitMath('עלות 5$')).toEqual([{ math: false, text: 'עלות 5$' }]);
   });

@@ -40,7 +40,13 @@ export function renderLatex(latex: string): MathHtml | null {
   return result;
 }
 
-/** Splits text into prose and $…$ math islands, in order. */
+// The bidi algorithm does not mirror arrows, and in a right-to-left line "A ⟹ B" sets A on the
+// right and B on the left, so the arrow would point back at A. Prose is always shown in a
+// right-to-left line (MathText), so its implication arrows are turned to point the way it reads.
+const RTL_ARROW: Record<string, string> = { '⟹': '⟸', '⟸': '⟹' };
+const forRtl = (prose: string) => prose.replace(/[⟹⟸]/g, (arrow) => RTL_ARROW[arrow] ?? arrow);
+
+/** Splits text into prose and $…$ math islands, in order, with prose ready for a right-to-left line. */
 export function splitMath(text: string): { math: boolean; text: string }[] {
   return text
     .split(/(\$[^$]+\$)/g)
@@ -48,6 +54,6 @@ export function splitMath(text: string): { math: boolean; text: string }[] {
     .map((part) =>
       part.startsWith('$') && part.endsWith('$') && part.length > 2
         ? { math: true, text: part.slice(1, -1) }
-        : { math: false, text: part },
+        : { math: false, text: forRtl(part) },
     );
 }

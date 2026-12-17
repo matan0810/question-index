@@ -198,6 +198,25 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
       }
   });
 
+  // A formula is a left-to-right island in a right-to-left line: an arrow at its edge points
+  // away from the words it leads to. Between Hebrew and a formula the arrow is written as ⟹ in
+  // the prose, which MathText turns to read right to left.
+  it('keeps an implication arrow off the edge of a formula', () => {
+    const edge =
+      /^\s*\\(Rightarrow|implies|Longrightarrow)\b|\\(Rightarrow|implies|Longrightarrow)\s*$/;
+    const texts: [string, string][] = [
+      ...allQuestions.flatMap(([where, q]) =>
+        [q.summary, ...(q.subparts ?? []).map((s) => s.summary ?? '')].map(
+          (t) => [where, t] as [string, string],
+        ),
+      ),
+      ...TRAPS.flatMap((t) => [t.t, t.n].map((x) => [t.id, x] as [string, string])),
+    ];
+    for (const [where, text] of texts)
+      for (const p of splitMath(text).filter((p) => p.math))
+        expect(p.text, where).not.toMatch(edge);
+  });
+
   // Families of recurring questions are curated by hand (scripts/families.ts only suggests).
   it('gives every trap a unique, address-safe id', () => {
     const ids = TRAPS.map((t) => t.id);

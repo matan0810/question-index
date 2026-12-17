@@ -3210,7 +3210,7 @@ export const EXAMS: ExamEntry[] = [
         multipleChoice: true,
         topic: 'improper_int',
         points: 7,
-        summary: '$\\lim f=L\\in\\mathbb{R}$, $\\int_1^\\infty f$ מתכנס $\\Rightarrow L=0$',
+        summary: '$\\lim f=L\\in\\mathbb{R}$, $\\int_1^\\infty f$ מתכנס ⟹ $L=0$',
       },
       {
         id: 'ג10',
@@ -3285,7 +3285,7 @@ export const EXAMS: ExamEntry[] = [
         multipleChoice: true,
         topic: 'func_sequences',
         points: 7,
-        summary: '$f>m>0$ במ"ש $\\Rightarrow 1/f$ במ"ש',
+        summary: '$f>m>0$ במ"ש ⟹ $1/f$ במ"ש',
       },
       {
         id: 'ג6',
@@ -3322,7 +3322,7 @@ export const EXAMS: ExamEntry[] = [
         multipleChoice: true,
         topic: 'riemann_int',
         points: 7,
-        summary: '$f$ אי-שלילית, $\\int f=0 \\Rightarrow$ קיימת $A$ צפופה עם $f=0$',
+        summary: '$f$ אי-שלילית, $\\int f=0$ ⟹ קיימת $A$ צפופה עם $f=0$',
       },
       {
         id: 'ג10',
@@ -6969,7 +6969,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'series_pos',
         points: 26,
         summary:
-          'א. $a_n\\searrow 0$, $\\sum a_n$ מתכנס $\\Rightarrow \\sum a_n/n^p$ מתכנס לכל $p\\in\\mathbb{N}$ · ב. $\\sum\\sqrt[3]{a_n a_{n+1} a_{n+2}}$ מתכנס',
+          'א. $a_n\\searrow 0$, $\\sum a_n$ מתכנס ⟹ $\\sum a_n/n^p$ מתכנס לכל $p\\in\\mathbb{N}$ · ב. $\\sum\\sqrt[3]{a_n a_{n+1} a_{n+2}}$ מתכנס',
       },
       {
         id: 'ב4',
@@ -7039,7 +7039,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'series_alt',
         points: 5,
         summary:
-          '$\\sum a_n$ — בהחלט/בתנאי $\\Rightarrow \\sum a_n/n$ מתכנס? $\\liminf\\geq 0$? $\\limsup<\\infty$?',
+          '$\\sum a_n$ — בהחלט/בתנאי ⟹ $\\sum a_n/n$ מתכנס? $\\liminf\\geq 0$? $\\limsup<\\infty$?',
       },
       {
         id: 'ג11',
@@ -7059,7 +7059,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'power_series',
         points: 5,
         summary:
-          '$\\sum a_n x^n$, $R>0$ — ב-$[-R,R] \\Rightarrow \\sum(n+1)a_{n+1}x^n$? $\\Rightarrow \\sum|a_n|R^n$? $\\Rightarrow \\sum a_n x^{n+1}/(n+1)$? $\\sum a_n R^n \\Rightarrow$ בהחלט ב-$(-R,R)$?',
+          '$\\sum a_n x^n$, $R>0$ — ב-$[-R,R]$ ⟹ $\\sum(n+1)a_{n+1}x^n$? ⟹ $\\sum|a_n|R^n$? ⟹ $\\sum a_n x^{n+1}/(n+1)$? $\\sum a_n R^n$ ⟹ בהחלט ב-$(-R,R)$?',
       },
       {
         id: 'ג13',
@@ -7069,7 +7069,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_series',
         points: 5,
         summary:
-          '$\\sum u_n(x)$ נגזרות רציפות על $[a,b]$: $\\sum u_n(a)$ מתכנס $+\\sum u\'_n$ מ"ש $\\Rightarrow \\sum u_n$ מ"ש?',
+          '$\\sum u_n(x)$ נגזרות רציפות על $[a,b]$: $\\sum u_n(a)$ מתכנס $+\\sum u\'_n$ מ"ש ⟹ $\\sum u_n$ מ"ש?',
       },
       {
         id: 'ג14',

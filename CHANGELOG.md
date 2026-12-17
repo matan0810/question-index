@@ -17,6 +17,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   theorem and estimates, term-by-term differentiation and more): 36 families, up from 14. Two
   questions that ask something else were taken out of their families.
 
+### Fixed
+
+- An implication arrow (⟹) between Hebrew words and a formula pointed backwards, from the
+  conclusion to the premise, in Calculus 2 and Linear Algebra 2 (about 350 places); it now
+  points the way the line reads.
+
 ## [1.13.0] - 2026-12-17
 
 ### Added

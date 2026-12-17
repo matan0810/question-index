@@ -14,7 +14,10 @@ them is made here first (CLAUDE.md, section 4).
 
 The data is classified by hand from the exam PDFs ("סיווג ידני" in the footer): every question
 has a primary topic, optional secondary topics, a chapter (given, or from its topics: section 6),
-a type and a one-line summary with formulas in LaTeX.
+a type and a one-line summary with formulas in LaTeX. A formula is a left-to-right island in the
+right-to-left line, and the bidi algorithm does not mirror arrows: an implication between
+words and a formula is written ⟹ in the words, which the page shows as ⟸ so that it points the
+way the line reads.
 
 ## 2. Look
 
@@ -755,6 +758,7 @@ The shape is `Exam` in `src/courses/types.ts`; a new course starts with
 | Parts            | Point only at questions of their exam                                        |
 | Families         | A unique address-safe id; real questions, each once, from 3 exams or more    |
 | Text             | No notes for the data, no LaTeX outside formulas, no answer at its end       |
+| Arrows           | An implication between words and a formula is ⟹ in the words, not in $…$     |
 | Practice         | An exam shape its chapters can fill; a topic with a ladder (exams reserved)  |
 | Source           | If set, a library file name of this course, each once                        |
 
