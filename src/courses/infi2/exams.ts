@@ -46,6 +46,9 @@ export const EXAMS: ExamEntry[] = [
         points: 25,
         summary:
           '$f$ גזירה $n$ פעמים ב-$a$: קיים ויחיד פולינום $P$ ממעלה $\\le n$ עם $\\lim_{x\\to a}\\frac{f(x)-P(x)}{(x-a)^n}=0$, ונוסחה מפורשת (טיילור); קיום ויחידות',
+        wording: {
+          text: 'תהי $f$ פונקציה ממשית גזירה $n$ פעמים בנקודה $a$. הוכיחו שקיים פולינום $P(x)$ אחד ויחיד ממעלה קטנה או שווה ל-$n$ המקיים $\\lim_{x\\to a}\\frac{f(x)-P(x)}{(x-a)^n}=0$ וכתבו נוסחה מפורשת עבורו (נוסחת טיילור).\nהערה: יש להוכיח גם קיום וגם יחידות.',
+        },
       },
       {
         id: 'א2',
@@ -55,6 +58,9 @@ export const EXAMS: ExamEntry[] = [
         points: 25,
         summary:
           'משפט Dini: סדרה מונוטונית של פונקציות רציפות על $[a,b]$ המתכנסת נקודתית לרציפה מתכנסת במ"ש',
+        wording: {
+          text: 'הוכיחו את משפט Dini: תהי $(f_n)_{n=1}^{\\infty}$ סדרה מונוטונית לא יורדת של פונקציות רציפות ב-$[a,b]$ (דהיינו $\\forall x\\in[a,b],\\ f_n(x)\\le f_{n+1}(x)$), המתכנסת נקודתית לפונקציה $f$ שהיא רציפה ב-$[a,b]$. אזי $(f_n)_{n=1}^{\\infty}$ מתכנסת ל-$f$ במידה שווה ב-$[a,b]$.',
+        },
       },
       {
         id: 'ב3',
@@ -82,6 +88,17 @@ export const EXAMS: ExamEntry[] = [
             summary: 'הסיקו $I_n=O(1/n)$',
           },
         ],
+        wording: {
+          text: 'יהי $n$ מספר טבעי. נסמן $I_n=\\int_0^{\\frac{\\pi}{4}}\\tan^{2n}x\\,dx$.',
+          parts: [
+            { id: 'א', text: 'הוכיחו ש-$(I_n)_{n=1}^{\\infty}$ סדרה מונוטונית יורדת.' },
+            {
+              id: 'ב',
+              text: 'הוכיחו: $\\forall n\\in\\mathbb{N},\\ I_{n+1}+I_n=\\frac{1}{2n+1}$.',
+            },
+            { id: 'ג', text: 'הסיקו ש-$I_n=O(1/n)$.' },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -110,6 +127,16 @@ export const EXAMS: ExamEntry[] = [
             summary: 'באילו נקודות מתכנס טור טיילור של $f$ סביב 0',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'הראו כי הטור $\\sum_{n=1}^{\\infty}\\frac{\\sin(2^nx)}{n!}$ מתכנס לכל $x\\in\\mathbb{R}$ וכי הפונקציה $f(x)=\\sum_{n=1}^{\\infty}\\frac{\\sin(2^nx)}{n!}$ גזירה מכל סדר לכל $x\\in\\mathbb{R}$.',
+            },
+            { id: 'ב', text: 'חשבו את $f(0)$ ואת $f^{(k)}(0)$ לכל $k\\in\\mathbb{N}$.' },
+            { id: 'ג', text: 'באילו נקודות מתכנס טור Taylor של הפונקציה $f$ סביב $a=0$?' },
+          ],
+        },
       },
       {
         id: 'ב5',
@@ -119,6 +146,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           '$f(x,y)=\\frac{\\sin x^2-\\sin y^2}{\\sqrt{x^2+y^2}}$, $f(0,0)=0$: נקודות רציפות, נגזרות חלקיות, דיפרנציאביליות',
+        wording: {
+          text: 'תהי $f(x,y)=\\begin{cases}\\frac{\\sin(x^2)-\\sin(y^2)}{\\sqrt{x^2+y^2}} & (x,y)\\neq(0,0)\\\\ 0 & (x,y)=(0,0)\\end{cases}$.\nא. מצאו את כל הנקודות $(x,y)$ בהן $f$ רציפה.\nב. מצאו את כל הנקודות $(x,y)$ בהן שתי הנגזרות החלקיות של $f$ קיימות וחשבו אותן.\nג. מצאו את כל הנקודות $(x,y)$ בהן $f$ דיפרנציאבילית.',
+        },
       },
       {
         id: 'ג6',
@@ -129,6 +159,15 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$f$ חסומה על $[a,b]$; (i) תנאי קושי לסכומי רימן, (ii) תנאי הסכום העליון פחות התחתון: מה גורר מה',
+        wording: {
+          text: 'תהי $f:[a,b]\\to\\mathbb{R}$ פונקציה חסומה. נתבונן בשני התנאים הבאים:\n(i) לכל $0<\\varepsilon$ קיים $0<\\delta$ כך שלכל שני סכומי רימן $R_1,R_2$ של $f$ שפרמטר החלוקה שלהם קטן מ-$\\delta$ מתקיים $|R_1-R_2|<\\varepsilon$.\n(ii) לכל $0<\\varepsilon$ יש חלוקה $a=a_0<a_1<\\cdots<a_n=b$ כך ש-$\\sum_{i=1}^{n}(a_i-a_{i-1})\\left(\\sup_{x\\in[a_{i-1},a_i]}f(x)-\\inf_{x\\in[a_{i-1},a_i]}f(x)\\right)<\\varepsilon$.\nאזי',
+          parts: [
+            { id: 'א', text: '(i) לא גורר (ii) ו-(ii) לא גורר (i)' },
+            { id: 'ב', text: '(i) לא גורר (ii) ו-(ii) גורר (i)' },
+            { id: 'ג', text: '(i) גורר (ii) ו-(ii) לא גורר (i)' },
+            { id: 'ד', text: '(i) גורר (ii) ו-(ii) גורר (i)' },
+          ],
+        },
       },
       {
         id: 'ג7',
@@ -139,6 +178,15 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           'איזה תנאי מספיק להתכנסות $\\int_0^\\infty f(x^2)dx$ (מחזורית, $\\int f(x^4)$ מתכנס, $\\int_0^t f$ מחזורית, $|f|\\le|\\sin x|$)',
+        wording: {
+          text: 'איזה תנאי מספיק להתכנסות $\\int_0^{\\infty}f(x^2)\\,dx$?',
+          parts: [
+            { id: 'א', text: '$f$ מחזורית.' },
+            { id: 'ב', text: '$\\int_0^{\\infty}f(x^4)\\,dx$ מתכנס.' },
+            { id: 'ג', text: '$g(t)=\\int_0^tf(x)\\,dx$ פונקציה מחזורית.' },
+            { id: 'ד', text: '$|f(x)|\\le|\\sin x|$ לכל $x$.' },
+          ],
+        },
       },
       {
         id: 'ג8',
@@ -149,6 +197,15 @@ export const EXAMS: ExamEntry[] = [
         topics: ['lhopital'],
         points: 5,
         summary: "$F(x)=\\int_x^{x^2}\\frac{\\sin t}{t}dt$: $\\lim_{x\\to0}F$ ו-$\\lim_{x\\to0}F'$",
+        wording: {
+          text: 'נתבונן בפונקציה: $F(x)=\\int_x^{x^2}\\frac{\\sin t}{t}\\,dt$. אזי:',
+          parts: [
+            { id: 'א', text: "$\\lim_{x\\to0}F(x)=1$ ו-$\\lim_{x\\to0}F'(x)=0$." },
+            { id: 'ב', text: "$\\lim_{x\\to0}F(x)=1$ ו-$\\lim_{x\\to0}F'(x)=-1$." },
+            { id: 'ג', text: "$\\lim_{x\\to0}F(x)=0$ ו-$\\lim_{x\\to0}F'(x)=0$." },
+            { id: 'ד', text: "$\\lim_{x\\to0}F(x)=0$ ו-$\\lim_{x\\to0}F'(x)=-1$." },
+          ],
+        },
       },
       {
         id: 'ג9',
@@ -158,6 +215,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'integration_techniques',
         points: 5,
         summary: '$\\int_0^{\\pi/2}\\frac{dx}{a\\sin x+b}=1$: ערכים אפשריים ל-$a,b$',
+        wording: {
+          text: 'נתון ש-$\\int_0^{\\pi/2}\\frac{dx}{a\\sin x+b}=1$. ערכים אפשריים עבור $a,b$ הם:',
+          parts: [
+            { id: 'א', text: '$a=b=1$.' },
+            { id: 'ב', text: '$a=1,b=2$.' },
+            { id: 'ג', text: '$a=2,b=1$.' },
+            { id: 'ד', text: '$a=b=2$.' },
+          ],
+        },
       },
       {
         id: 'ג10',
@@ -168,6 +234,27 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$f_n$ גזירות אי-שליליות, $f_n\\to f$ נקודתית: מה נכון בהכרח על $f_n\'$ ועל התכנסות במ"ש',
+        wording: {
+          text: 'תהי $(f_n:[a,b]\\to\\mathbb{R})_{n=1}^{\\infty}$ סדרת פונקציות גזירות אי-שליליות המתכנסת נקודתית לפונקציה גזירה $f:[a,b]\\to R$. איזה מבין הבאים נכון בהכרח:',
+          parts: [
+            {
+              id: 'א',
+              text: "אם $f_n\\xrightarrow[n\\to\\infty]{}f$ במ\"ש ב-$[a,b]$ אזי $f_n'\\xrightarrow[n\\to\\infty]{}f'$ נקודתית.",
+            },
+            {
+              id: 'ב',
+              text: "אם לכל $x\\in[a,b]$ $|f_{n+1}'(x)-f_n'(x)|\\le\\frac{1}{n^2}$ אזי $f_n\\xrightarrow[n\\to\\infty]{}f$ במ\"ש ב-$[a,b]$.",
+            },
+            {
+              id: 'ג',
+              text: "אם $f_n'\\xrightarrow[n\\to\\infty]{}f'$ נקודתית אזי $f_n\\xrightarrow[n\\to\\infty]{}f$ במ\"ש ב-$[a,b]$.",
+            },
+            {
+              id: 'ד',
+              text: 'אם $(f_n\')_{n=1}^{\\infty}$ היא סדרה של פונקציות חסומות אזי $f_n\\xrightarrow[n\\to\\infty]{}f$ במ"ש ב-$[a,b]$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג11',
@@ -179,6 +266,21 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           'איזו טענה נכונה: $\\frac{x}{(1-x)^2}=\\sum nx^n$; $x^n(1-x^n)$ במ"ש ב-$[0,1]$; $\\sum\\frac{n!}{n^n}x^n$ לכל $x$; קירוב בפולינומים ⟹ אנליטית',
+        wording: {
+          text: 'איזו מבין הטענות הבאות נכונה:',
+          parts: [
+            { id: 'א', text: '$\\frac{x}{(1-x)^2}=\\sum_{n=1}^{\\infty}nx^n$ לכל $-1<x<1$.' },
+            { id: 'ב', text: 'סדרת הפונקציות $f_n(x)=x^n(1-x^n)$ מתכנסת במ"ש ב-$[0,1]$.' },
+            {
+              id: 'ג',
+              text: 'הטור $\\sum_{n=1}^{\\infty}\\frac{n!}{n^n}x^n$ מתכנס לכל $x\\in\\mathbb{R}$.',
+            },
+            {
+              id: 'ד',
+              text: 'תהי $f:[a,b]\\to\\mathbb{R}$. אם לכל $0<\\varepsilon$ קיים $n$ טבעי ומספרים ממשיים $a_0,a_1,\\ldots,a_n$ כך ש-$\\sup_{x\\in[a,b]}\\left|f(x)-\\sum_{k=0}^{n}a_kx^k\\right|<\\varepsilon$ אזי $f$ אנליטית בקטע $[a,b]$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג12',
@@ -188,6 +290,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'multivariable',
         points: 5,
         summary: '$f=x^2\\sin(y+\\pi/2)$: הפרש הגבולות הנשנים',
+        wording: {
+          text: 'תהי $f(x,y)=x^2\\sin(y+\\frac{\\pi}{2})$. ערכו של ההפרש $\\lim_{y\\to0}\\lim_{x\\to\\pi/2}f(x,y)-\\lim_{x\\to\\pi/2}\\lim_{y\\to0}f(x,y)$ הוא:',
+          parts: [
+            { id: 'א', text: '$-\\pi^2/4$' },
+            { id: 'ב', text: '$\\pi^2/4$' },
+            { id: 'ג', text: '$0$' },
+            { id: 'ד', text: '$1$' },
+          ],
+        },
       },
     ],
   },
@@ -231,6 +342,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'ftoc',
         points: 25,
         summary: "המשפט היסודי: $F(x)=\\int_a^xf$ רציפה, ואם $f$ רציפה ב-$x$ אז $F'(x)=f(x)$",
+        wording: {
+          text: "הוכיחו את המשפט: תהי $f$ פונקציה ממשית אינטגרבילית ב-$[a,b]$ ונגדיר $F(x)=\\int_a^xf(t)\\,dt$ לכל $x\\in[a,b]$. אזי $F$ פונקציה רציפה ב-$[a,b]$. יתר על כן, לכל $x\\in[a,b]$, אם $f$ רציפה ב-$x$ אזי $F$ גזירה ב-$x$ ומתקיים $F'(x)=f(x)$.",
+        },
       },
       {
         id: 'א2',
@@ -240,6 +354,9 @@ export const EXAMS: ExamEntry[] = [
         points: 25,
         summary:
           "כלל לופיטל: $f,g$ גזירות ב-$(a,b)$, $g'\\ne0$, $f,g\\to0$ ו-$f'/g'\\to l$ כש-$x\\to a^+$ ⟹ $f/g\\to l$",
+        wording: {
+          text: "הוכיחו את כלל לופיטל הבא: יהיו $f,g$ גזירות ב-$(a,b)$ כאשר $-\\infty<a<b<+\\infty$. נניח ש-: $g'(x)\\neq0$ לכל $x\\in(a,b)$, $\\lim_{\\substack{x\\to a\\\\a<x}}f(x)=0=\\lim_{\\substack{x\\to a\\\\a<x}}g(x)$, $\\lim_{\\substack{x\\to a\\\\a<x}}\\frac{f'(x)}{g'(x)}=l$ $l\\in\\mathbb{R}$. אזי $\\lim_{\\substack{x\\to a\\\\a<x}}\\frac{f(x)}{g(x)}=l$.",
+        },
       },
       {
         id: 'ב3',
@@ -262,6 +379,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'בדקו התכנסות $\\int_0^\\infty\\frac{x+1}{\\sqrt{x+x^3}}dx$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'חשבו: $\\int_{-\\frac{1}{2}}^{\\frac{1}{2}}\\frac{3x+5}{(x+1)(x-1)^2}\\,dx$.',
+            },
+            {
+              id: 'ב',
+              text: 'בדקו את התכנסות האינטגרל הלא אמיתי: $\\int_0^{\\infty}\\frac{x+1}{\\sqrt{x+x^3}}\\,dx$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -296,6 +425,24 @@ export const EXAMS: ExamEntry[] = [
             summary: 'האם ההתכנסות במ"ש?',
           },
         ],
+        wording: {
+          text: 'תהי $f_0:[0,1]\\to\\mathbb{R}$ פונקציה אינטגרבילית אי-שלילית. נגדיר $f_n(x)=\\int_0^xf_{n-1}(t)\\,dt$ עבור $n\\in\\mathbb{N}$, $x\\in[0,1]$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הראו ש-$f_n$ אי-שלילית, וכן שקיים $N_1$ טבעי כך שלכל $n>N_1$ טבעי מתקיים ש-$f_n$ גזירה ברציפות.',
+            },
+            {
+              id: 'ב',
+              text: 'הראו שקיים $N_2$ טבעי כך שלכל $n>N_2$ הפונקציה $f_n$ מונוטונית עולה בקטע $[0,1]$.',
+            },
+            {
+              id: 'ג',
+              text: 'הוכיחו כי קיים $N_3$ טבעי כך שלכל $n>N_3$ טבעי ולכל $x\\in[0,1]$ מתקיים $f_{n+1}(x)\\le xf_n(x)$. הסיקו כי $f_n\\xrightarrow[n\\to\\infty]{}0$ נקודתית.',
+            },
+            { id: 'ד', text: 'האם ההתכנסות היא במידה שווה?' },
+          ],
+        },
       },
       {
         id: 'ב5',
@@ -323,6 +470,20 @@ export const EXAMS: ExamEntry[] = [
             summary: "הסיקו $|f'(a)|\\le\\sqrt{2Mf(a)}$",
           },
         ],
+        wording: {
+          text: "תהי $f:\\mathbb{R}\\to\\mathbb{R}$ פונקציה אי-שלילית ($\\forall x\\in\\mathbb{R}\\ \\ 0\\le f(x)$) בעלת נגזרת שנייה רציפה וחסומה: $\\forall x\\in\\mathbb{R}\\ \\ |f''(x)|\\le M$. יהי $a\\in\\mathbb{R}$.",
+          parts: [
+            {
+              id: 'א',
+              text: "הוכיחו: $f(x)\\le f(a)+f'(a)(x-a)+\\frac{M}{2}(x-a)^2\\quad\\forall x\\in\\mathbb{R}$.",
+            },
+            {
+              id: 'ב',
+              text: "הוכיחו: $0\\le f(a)+f'(a)t+\\frac{M}{2}t^2\\quad\\forall t\\in\\mathbb{R}$",
+            },
+            { id: 'ג', text: "הסיקו: $|f'(a)|\\le\\sqrt{2Mf(a)}$." },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -333,6 +494,15 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$f=x^2+2x+3xy$: הגבול $\\lim_{(x,y)\\to(1,2)}\\frac{f-9-10(x-1)-3(y-2)}{\\sqrt{(x-1)^2+(y-2)^2}}$',
+        wording: {
+          text: 'תהי $f(x,y)=x^2+2x+3xy$. אזי $\\lim_{(x,y)\\to(1,2)}\\frac{f(x,y)-9-10(x-1)-3(y-2)}{\\sqrt{(x-1)^2+(y-2)^2}}$ שווה ל-:',
+          parts: [
+            { id: 'א', text: '$1$.' },
+            { id: 'ב', text: '$0$.' },
+            { id: 'ג', text: '$\\infty$.' },
+            { id: 'ד', text: 'הגבול לא קיים.' },
+          ],
+        },
       },
       {
         id: 'ג7',
@@ -342,6 +512,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'multivariable',
         points: 5,
         summary: '$f=x/y$: באילו נקודות $f_x=f_y$',
+        wording: {
+          text: 'תהי $f(x,y)=\\frac{x}{y}$. עבור אלו נקודות $(x_0,y_0)$ מתקיים השוויון: $\\frac{\\partial f}{\\partial x}(x_0,y_0)=\\frac{\\partial f}{\\partial y}(x_0,y_0)$?',
+          parts: [
+            { id: 'א', text: '$0\\neq y_0=-x_0$.' },
+            { id: 'ב', text: '$x_0=0,y_0\\neq0$.' },
+            { id: 'ג', text: '$x_0=1,y_0\\neq0$.' },
+            { id: 'ד', text: '$x_0=-1,y_0\\neq0$.' },
+          ],
+        },
       },
       {
         id: 'ג8',
@@ -351,6 +530,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'riemann_sums',
         points: 5,
         summary: '$L=\\lim\\sum_{i=1}^n\\frac{1}{n+i}$',
+        wording: {
+          text: 'נתון: $L=\\lim_{n\\to\\infty}\\sum_{i=1}^{n}\\frac{1}{n+i}$, אזי:',
+          parts: [
+            { id: 'א', text: '$L=\\frac{e}{3}$.' },
+            { id: 'ב', text: '$L=\\frac{\\sqrt{3}}{2}$.' },
+            { id: 'ג', text: '$L=\\frac{\\pi}{4}$.' },
+            { id: 'ד', text: '$L=\\ln2$.' },
+          ],
+        },
       },
       {
         id: 'ג9',
@@ -361,6 +549,21 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           "איזה תנאי מספיק להתכנסות $\\int_0^\\infty f$ (תנאים על $\\int_x^{x+1}f$, $\\int_x^{x^2}f$ וכו')",
+        wording: {
+          text: 'איזה מהתנאים הבאים מספיק להתכנסות $\\int_0^{\\infty}f(x)\\,dx$?',
+          parts: [
+            { id: 'א', text: '$\\int_x^{x+1}f(t)\\,dt=0\\quad\\forall x>0$.' },
+            { id: 'ב', text: '$\\int_x^{x+1}|f(t)|\\,dt<\\frac{1}{x}\\quad\\forall x>0$.' },
+            {
+              id: 'ג',
+              text: '$\\left|\\int_x^{x^2}f(t)\\,dt\\right|<\\frac{1}{x}\\quad\\forall x>0$.',
+            },
+            {
+              id: 'ד',
+              text: '$\\int_x^{x+1}f(t)\\,dt=\\int_{x+1}^{x+2}f(t)\\,dt\\quad\\forall x>0$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג10',
@@ -371,6 +574,21 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           'טור חזקות $S(x)=\\sum a_nx^n$ עם רדיוס $R$: איזו טענה על $x=R$ אינה נכונה (אינטגרציה וגזירה איבר-איבר, במ"ש, אבל)',
+        wording: {
+          text: 'נתון טור חזקות $S(x)=\\sum_{n=1}^{\\infty}a_nx^n$ עם רדיוס התכנסות $R$. אילו מהטענות הבאות איננה נכונה?',
+          parts: [
+            {
+              id: 'א',
+              text: 'אם הטור $S(x)$ מתכנס ב-$x=R$ אז גם הטור $\\sum_{n=2}^{\\infty}\\frac{a_{n-1}}{n}x^n$ מתכנס בנקודה $x=R$ ל-$\\int_0^RS(x)\\,dx$.',
+            },
+            {
+              id: 'ב',
+              text: "אם הטור $S(x)$ מתכנס ב-$x=R$ אז גם הטור $\\sum_{n=0}^{\\infty}(n+1)a_{n+1}x^n$ מתכנס בנקודה $x=R$ ל-$S'(R)$.",
+            },
+            { id: 'ג', text: 'אם הטור $S(x)$ מתכנס ב-$x=R$ אז הוא מתכנס במידה שווה ב-$[0,R]$.' },
+            { id: 'ד', text: 'אם הטור $S(x)$ מתכנס במידה שווה ב-$(0,R)$ אז הוא מתכנס ב-$x=R$.' },
+          ],
+        },
       },
       {
         id: 'ג11',
@@ -382,6 +600,15 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$F(x)=\\int_0^{x^2-1}\\arctan t\\,dt$ ב-$[-\\pi,\\pi]$: מספר נקודות הקיצון המקומי',
+        wording: {
+          text: 'בקטע $[-\\pi,\\pi]$ לפונקציה $F(x)=\\int_0^{x^2-1}\\arctan(t)\\,dt$:',
+          parts: [
+            { id: 'א', text: 'אין אף נקודת קיצון מקומי.' },
+            { id: 'ב', text: 'יש נקודת קיצון מקומי אחת ויחידה.' },
+            { id: 'ג', text: 'יש בדיוק שתי נקודות קיצון מקומי.' },
+            { id: 'ד', text: 'יש בדיוק שלוש נקודות קיצון מקומי.' },
+          ],
+        },
       },
       {
         id: 'ג12',
@@ -392,6 +619,21 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$f_n\\to f$ נקודתית, $f=\\cos x$ ל-$x\\ge0$ ו-$-\\cos x$ ל-$x<0$: מה נכון (אינטגרלים, במ"ש, גזירות, רציפות)',
+        wording: {
+          text: 'תהי $(f_n)_{n=1}^{\\infty}$ סדרת פונקציות ב-$\\mathbb{R}$ המתכנסת נקודתית לפונקציה $f(x)=\\begin{cases}\\cos x & x\\ge0\\\\ -\\cos x & x<0\\end{cases}$. אזי',
+          parts: [
+            {
+              id: 'א',
+              text: 'אם כל $f_n$ אינטגרבילית אז $\\lim_{n\\to\\infty}\\int_{-1}^1f_n(x)\\,dx=0$.',
+            },
+            {
+              id: 'ב',
+              text: 'יתכן שכל $f_n$ רציפה ושההתכנסות היא במידה שווה ב-$(-\\infty,\\varepsilon]$ לכל $\\varepsilon>0$.',
+            },
+            { id: 'ג', text: 'אם כל $f_n$ גזירה, אז ההתכנסות היא לא במידה שווה ב-$[-1,1]$.' },
+            { id: 'ד', text: 'בהכרח $f_n$ לא רציפה עבור $n$ מספיק גדול.' },
+          ],
+        },
       },
     ],
   },
