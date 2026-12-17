@@ -9,7 +9,18 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- Calculus 2: the lecturer's name on "איך נראה המבחן" opens "מי מלמד אתכם?". Choose your
+  lecturer and the card and the simulation follow their exam; until you choose, it is the
+  latest exam's lecturer's, as before. A lecturer who is not listed: "המרצה שלי לא ברשימה"
+  takes the number of questions, how many to answer and the hours, and can send them to us to
+  add for every student. The choice is forgotten when a newer exam reaches the site.
+
 ### Changed
+
+- The list of the other lecturers' formats under the Calculus 2 exam card is gone: the choice
+  of lecturer replaces it. The simulation's line now says "במבנה של המבחן", without "האחרון".
 
 - Calculus 2 (80132): the recurring questions checked again against all 43 exams. The 14 families
   gained the questions found in the newly added exams, and 22 new families were added (Leibniz's

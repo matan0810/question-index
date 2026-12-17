@@ -1,5 +1,5 @@
 import { daysBetween, weekday } from './utils/days.ts';
-import type { ReportKind } from '../shared/report';
+import type { QuestionReportKind } from '../shared/report';
 
 /**
  * Every text the interface shows, in one place.
@@ -53,7 +53,22 @@ export const STRINGS = {
   lecturerLabel: 'מרצה',
   formatTitle: 'איך נראה המבחן',
   formatChapter: 'פרק',
-  formatElsewhere: 'אצל מרצים אחרים המבחן נראה אחרת:',
+  formatPickTitle: 'מי מלמד אתכם?',
+  formatLatestTag: 'המבחן האחרון',
+  formatOwnAdd: '+ המרצה שלי לא ברשימה',
+  formatOwnTitle: 'המבחן שלכם',
+  formatOwnName: 'שם המרצה (לא חובה)',
+  formatOwnQuestions: 'כמה שאלות במבחן',
+  formatOwnAnswer: 'על כמה עונים',
+  formatOwnHours: 'כמה שעות',
+  formatOwnShare: 'לשלוח לנו, כדי שנעדכן לכל הסטודנטים',
+  formatOwnSave: 'שמירה',
+  formatOwnBack: 'חזרה לרשימה',
+  formatOwnLabel: 'המבנה שלי',
+  formatOwnRow: 'המבחן',
+  formatOwnLess: 'פחות',
+  formatOwnMore: 'יותר',
+  formatChange: 'החלפת מרצה',
   tabsLabel: 'טאבים של הקורס',
   tabOverview: 'סקירה',
   tabExams: 'מבחנים',
@@ -433,13 +448,13 @@ export const REPORT_KIND_NAMES = {
   topic: 'הנושא',
   wording: 'הנוסח',
   other: 'משהו אחר',
-} satisfies Record<ReportKind, string>;
+} satisfies Record<QuestionReportKind, string>;
 /** The box under the answers: what would help to fix it, by the answer chosen, or before one. */
 export const REPORT_TEXT_HINTS = {
   topic: 'איזה נושא מתאים?',
   wording: 'מה צריך לתקן?',
   other: 'מה לא נכון?',
-} satisfies Record<ReportKind, string>;
+} satisfies Record<QuestionReportKind, string>;
 export const REPORT_TEXT_HINT = 'אפשר גם לכתוב במילים שלך';
 export const reportQuestion = (n: number | string) => `שאלה ${n}`;
 export const examTitle = (year: number, session: string, semester: string) =>
@@ -452,7 +467,7 @@ export const clockText = (seconds: number, withSeconds = false) => {
   return withSeconds ? `${h}:${pad(m)}:${pad(seconds % 60)}` : `${h}:${pad(m)}`;
 };
 export const simMixHint = (questions: number) =>
-  `${questions} שאלות במבנה של המבחן האחרון, מהנושאים הצפויים, קודם כאלה שעוד לא פתרתם.`;
+  `${questions} שאלות במבנה של המבחן, מהנושאים הצפויים, קודם כאלה שעוד לא פתרתם.`;
 export const simPartText = (choose: number | undefined, questions: number) =>
   choose !== undefined && choose < questions
     ? `ענו על ${choose} מתוך ${questions}`
@@ -486,6 +501,15 @@ export const sectionText = (choose: number | undefined, of: number, points: numb
 export const chapterShare = (chapter: string, weight: number, byPoints: boolean) =>
   `פרק ${chapter}׳ · ${byPoints ? pointsText(weight) : questionCount(weight)}`;
 export const formatSource = (exam: string) => `לפי המבחן האחרון · ${exam}`;
+/** The one row of an exam a student described: how many questions, how many to answer. */
+export const formatOwnRowText = (questions: number, answer: number) =>
+  answer < questions
+    ? `${questions} שאלות, עונים על ${answer}`
+    : `${questions} שאלות, עונים על כולן`;
+export const formatPerQuestion = (points: number) => `${points} נק׳ לשאלה`;
+/** What a student sends of their exam's format, for the owner to add it for everyone. */
+export const formatReportText = (name: string, questions: number, answer: number, hours: number) =>
+  [name, formatOwnRowText(questions, answer), hoursText(hours)].filter(Boolean).join(' · ');
 export const practisedText = (done: number, total: number) => `תרגלת ${done} מתוך ${total}`;
 export const examCountLine = (exams: number) => (exams === 1 ? 'מבחן אחד' : `${exams} מבחנים`);
 export const questionCount = (n: number) => (n === 1 ? 'שאלה אחת' : `${n} שאלות`);

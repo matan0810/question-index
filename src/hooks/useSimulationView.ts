@@ -1,11 +1,10 @@
 import { useCallback, useMemo } from 'react';
-import type { CourseData } from '../courses/types';
+import type { CourseData, ExamShape } from '../courses/types';
 import { examTitle, planScopeSome, sessionName } from '../strings';
 import type { SimulationProps } from '../tabs/Practice/Simulation';
 import { chapterShortName } from '../utils/chapters';
 import { examSemesterLabel } from '../utils/sessions';
 import { quizDefaultTopic, shortPool, type QuizFocus } from '../utils/shortExam';
-import { latestExam, pickExamFormat } from '../utils/examFormat';
 import { chapterSupply } from '../utils/simulation';
 import type { SimulationState } from './useSimulation';
 import type { StudyPlanState } from './useStudyPlan';
@@ -13,6 +12,8 @@ import type { StudyPlanState } from './useStudyPlan';
 /** What the simulation's screens need of the course, its reserved exams and the plan. */
 export function useSimulationView(
   course: CourseData,
+  /** The shape of the exam the student sits: their lecturer's, or the latest exam's. */
+  shape: ExamShape,
   state: SimulationState,
   reserved: ReadonlySet<string>,
   plan: StudyPlanState,
@@ -21,11 +22,6 @@ export function useSimulationView(
 ): SimulationProps {
   const { EXAMS, CHAPTERS, TOPIC_HE } = course;
   const supply = useMemo(() => chapterSupply(EXAMS, reserved), [EXAMS, reserved]);
-  // The simulation is set like the next exam: the format of the latest exam's lecturer.
-  const shape = useMemo(
-    () => pickExamFormat(course.EXAM_FORMAT, course.EXAM_FORMATS, latestExam(EXAMS)).shape,
-    [course.EXAM_FORMAT, course.EXAM_FORMATS, EXAMS],
-  );
   const kept = useMemo(
     () =>
       EXAMS.filter((e) => reserved.has(e.code)).map((e) => ({

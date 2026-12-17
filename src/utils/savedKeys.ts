@@ -16,11 +16,22 @@ export const SAVED = {
   plan: (course: string) => saved(`plan_${course}`),
   sim: (course: string) => saved(`sim_${course}`),
   reserved: (course: string) => saved(`reserved_${course}`),
+  format: (course: string) => saved(`format_${course}`),
   yearFrom: (course: string) => saved(`yearFrom:${course}`),
   yearTo: (course: string) => saved(`yearTo:${course}`),
 };
 
-const PER_COURSE = ['progress', 'labels', 'plan', 'sim', 'reserved', 'yearFrom', 'yearTo'] as const;
+// What a course saved under in releases up to 1.9, when the names were bare.
+const PER_COURSE_1_9 = [
+  'progress',
+  'labels',
+  'plan',
+  'sim',
+  'reserved',
+  'yearFrom',
+  'yearTo',
+] as const;
+const PER_COURSE = [...PER_COURSE_1_9, 'format'] as const;
 
 /** The names a course saves under, by its number. */
 export const courseSavedKeys = (course: string): string[] =>
@@ -33,7 +44,7 @@ export const courseSavedKeys = (course: string): string[] =>
 export function legacyKeys(courses: readonly string[]): [old: string, now: string][] {
   const bare = (now: string) => now.slice(SAVED_PREFIX.length);
   const fixed = [SAVED.theme, SAVED.lastCourse, SAVED.guideSeen];
-  const perCourse = courses.flatMap(courseSavedKeys);
+  const perCourse = courses.flatMap((course) => PER_COURSE_1_9.map((kind) => SAVED[kind](course)));
   return [...fixed, ...perCourse].map((now) => [bare(now), now]);
 }
 

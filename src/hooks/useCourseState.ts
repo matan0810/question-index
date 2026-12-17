@@ -43,7 +43,7 @@ export function useCourseState(course: CourseData) {
   const practice = usePracticeAddress(params, setParams);
   const exams = global.displayExams;
   const families = useFamilyIndex(course.TRAPS, exams, navigation.goToFamily);
-  const { derivedExamFormat } = useExamFormat(EXAMS, course.EXAM_FORMAT, course.EXAM_FORMATS);
+  const examFormat = useExamFormat(course);
   const total = useMemo(() => countQuestions(exams), [exams]);
   const guideState = useGuide(params, setParams);
   useRememberCourse(course.id);
@@ -79,6 +79,7 @@ export function useCourseState(course: CourseData) {
   const sim = useSimulation(course, reserved.set, isDone, marks, hardKeys);
   const simulation = useSimulationView(
     course,
+    examFormat.format.shape,
     sim,
     reserved.set,
     plan,
@@ -113,7 +114,7 @@ export function useCourseState(course: CourseData) {
     practice,
     exams,
     families,
-    examFormat: derivedExamFormat,
+    examFormat,
     guideState,
     study,
     marked,

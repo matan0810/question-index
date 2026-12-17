@@ -446,9 +446,46 @@ async function main() {
   );
   step('questions: filtered by answer format, tagged multiple choice; old type links follow');
 
+  // Who sets the exam: the lecturer's name on the card opens the choice, at its own address;
+  // a lecturer chosen changes the card, and so does an exam the student describes.
+  await page.goto(`${url}#/course/infi2`);
+  const formatPill = page.locator('.format-lecturer');
+  const latestName = await formatPill.innerText();
+  await formatPill.click();
+  await page.waitForFunction(() => /[?&]format=1/.test(location.hash));
+  const options = page.locator('.format-option');
+  await options.first().waitFor();
+  assert.ok((await options.count()) > 1, 'several lecturers to choose from');
+  assert.match(await options.first().innerText(), /המבחן האחרון/, 'the latest exam first');
+  await page.keyboard.press('Escape');
+  await page.locator('.format-picker').waitFor({ state: 'detached' });
+  await formatPill.click();
+  const other = options.nth(1);
+  const otherName = (await other.locator('b').innerText()).trim();
+  await other.click();
+  await page.locator('.format-picker').waitFor({ state: 'detached' });
+  assert.equal((await formatPill.innerText()).trim(), otherName, 'the card names the choice');
+  assert.doesNotMatch(page.url(), /format=1/, 'and the choice closed');
+  await formatPill.click();
+  await page.locator('.format-add').click();
+  await page.locator('.format-own-name').fill('ד"ר בדיקה');
+  await page.locator('.format-own-save').click();
+  await page.locator('.format-picker').waitFor({ state: 'detached' });
+  assert.equal((await formatPill.innerText()).trim(), 'ד"ר בדיקה', 'the own exam on the card');
+  assert.equal(await page.locator('.format-card .format-row').count(), 1, 'one row: the exam');
+  // A choice made before a newer exam reached the site is forgotten.
+  await page.evaluate(() => {
+    const key = Object.keys(localStorage).find((k) => k.startsWith('pastpaper:format_'));
+    if (key) localStorage.setItem(key, JSON.stringify({ asOf: 'older', lecturer: 'לסט' }));
+  });
+  await page.reload();
+  assert.equal((await formatPill.innerText()).trim(), latestName.trim(), 'back to the latest');
+  step('exam format: the lecturer chosen, or an own exam, and forgotten on a newer exam');
+
   // The year range: "from" and "until" menus open from the chip; Escape closes the innermost.
   await page.goto(`${url}#/course/discrete`);
   await page.locator('.format-card .format-row').first().waitFor();
+  assert.equal(await page.locator('.format-lecturer').count(), 0, 'one format: no lecturers');
   const yearButton = page.locator('.year-filter-button');
   await yearButton.click();
   const fromMenu = page.getByRole('button', { name: /^משנת/ });
@@ -1107,9 +1144,9 @@ async function main() {
   // runs from the saved start; only the questions show; checking marks them.
   await page.goto(`${url}#/course/discrete?tab=practice`);
   await page.getByRole('button', { name: 'להתחיל סימולציה' }).click();
-  await page.getByText(/^9 שאלות במבנה של המבחן האחרון/).waitFor();
+  await page.getByText(/^9 שאלות במבנה של המבחן/).waitFor();
   await page.getByRole('button', { name: /^פחות שאלות: פרק ב/ }).click();
-  await page.getByText(/^8 שאלות במבנה של המבחן האחרון/).waitFor();
+  await page.getByText(/^8 שאלות במבנה של המבחן/).waitFor();
   await page.getByLabel('שעות').fill('0');
   await page.getByLabel('דקות').fill('1');
   await page.locator('.sim-start').getByRole('button', { name: 'להתחיל' }).click();

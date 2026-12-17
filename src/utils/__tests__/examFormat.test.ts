@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Exam, ExamFormat } from '../../courses/types';
-import { latestExam, otherFormats, pickExamFormat } from '../examFormat';
+import { latestExam, pickExamFormat } from '../examFormat';
 
 const exam = (code: string, extra: Partial<Exam>): Exam => ({
   code,
@@ -53,13 +53,5 @@ describe('pickExamFormat', () => {
     );
     expect(pickExamFormat(fallback, undefined, exam('x', { lecturers: ['לסט'] }))).toBe(fallback);
     expect(pickExamFormat(fallback, formats, null)).toBe(fallback);
-  });
-});
-
-describe('otherFormats', () => {
-  it("names each other lecturer's newest format once", () => {
-    expect(otherFormats(formats, last2022)).toEqual(['ד"ר גודין: 5 open']);
-    expect(otherFormats(formats, godin)).toEqual(['לסט: L22']);
-    expect(otherFormats(undefined, fallback)).toEqual([]);
   });
 });

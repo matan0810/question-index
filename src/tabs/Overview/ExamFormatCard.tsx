@@ -1,24 +1,50 @@
 import type { CSSProperties } from 'react';
+import Icon from '../../components/ui/Icon';
 import type { Chapter, ExamFormat } from '../../courses/types';
+import { useAddressedPanel } from '../../hooks/useAddressedPanel';
+import type { ExamFormatChoice } from '../../hooks/useExamFormat';
 import { STRINGS, formatSource, hoursText } from '../../strings';
 import { chapterShortName } from '../../utils/chapters';
+import FormatPicker from './FormatPicker';
+
+/** The address of "who teaches you?" (`?format=1`): Back closes it. */
+export const FORMAT_PARAM = 'format';
 
 interface Props {
   chapters: readonly Chapter[];
   format: ExamFormat;
+  /** Where the format depends on the lecturer: who sets the student's exam. */
+  choice?: ExamFormatChoice;
+  /** The course's id, as in its address. */
+  course: string;
 }
 
-// What the next exam will look like, from the latest one: each chapter with its points, what
-// it asks and its warning, then the rules. Read once before studying, so it opens Overview.
-export default function ExamFormatCard({ chapters, format }: Props) {
+// What the next exam will look like, from the latest one or the lecturer the student chose:
+// each chapter with its points, what it asks and its warning, then the rules. Read once before
+// studying, so it opens Overview. Where the lecturer matters, their name opens the choice.
+export default function ExamFormatCard({ chapters, format, choice, course }: Props) {
+  const picker = useAddressedPanel(FORMAT_PARAM);
   if (!format.chapters.length) return null;
   const chapter = (key: string) => chapters.find((c) => c.key === key);
   const source = [format.latestSession, format.latestDate].filter(Boolean).join(' · ');
   return (
     <section className="format-card" aria-labelledby="format-title">
       <header className="format-card-head">
-        <h2 id="format-title">{STRINGS.formatTitle}</h2>
-        {source && <small>{formatSource(source)}</small>}
+        <div>
+          <h2 id="format-title">{STRINGS.formatTitle}</h2>
+          {source && <small>{formatSource(source)}</small>}
+        </div>
+        {choice && (
+          <button
+            type="button"
+            className="format-lecturer"
+            aria-label={`${STRINGS.formatChange}: ${choice.name}`}
+            onClick={picker.show}
+          >
+            {choice.name}
+            <Icon name="chevronDown" size={14} />
+          </button>
+        )}
       </header>
       <ul className="format-rows">
         {format.chapters.map((ch) => {
@@ -52,16 +78,9 @@ export default function ExamFormatCard({ chapters, format }: Props) {
         ))}
         <li>{hoursText(format.shape.hours)}</li>
       </ul>
-      {format.elsewhere?.length ? (
-        <div className="format-elsewhere">
-          <b>{STRINGS.formatElsewhere}</b>
-          <ul>
-            {format.elsewhere.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+      {choice && picker.open && (
+        <FormatPicker course={course} choice={choice} onClose={picker.close} />
+      )}
     </section>
   );
 }

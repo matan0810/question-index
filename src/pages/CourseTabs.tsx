@@ -2,7 +2,8 @@ import { chapterColorOf } from '../utils/chapters';
 import type { StartHereProps } from '../components/layout/CourseHero/StartHere';
 import type { Found } from '../utils/questionSearch';
 import type { StudyMarks } from '../components/question/StudyMenu';
-import type { CourseData, Exam, ExamFormat } from '../courses/types';
+import type { CourseData, Exam } from '../courses/types';
+import type { useExamFormat } from '../hooks/useExamFormat';
 import type { useExamFilters } from '../hooks/useExamFilters';
 import type { SearchFilterState } from '../hooks/useSearchFilters';
 import type { useTabNavigation } from '../hooks/useTabNavigation';
@@ -33,8 +34,8 @@ interface Props {
   hidden: ReadonlySet<string> | null;
   /** How the settings show them, the default of every tab. */
   reservedView: ReservedView;
-  /** The latest exam's shape, for Overview. */
-  examFormat: ExamFormat;
+  /** The exam's format, and the student's choice of it, for Overview. */
+  examFormat: ReturnType<typeof useExamFormat>;
   study: StudyMarks;
   /** The student has marked a question of the course. */
   marked: boolean;
@@ -152,7 +153,9 @@ export default function CourseTabs(props: Props) {
       return (
         <Overview
           {...data}
-          format={state.examFormat}
+          format={props.examFormat.format}
+          formatChoice={props.examFormat.choice}
+          courseId={course.id}
           goToTopic={goToTopic}
           goToChapter={navigation.goToChapter}
           goToType={goToType}

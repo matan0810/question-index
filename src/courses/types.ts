@@ -189,10 +189,8 @@ export interface ExamFormat {
   lecturerMatch?: string;
   /** The year of the first exam in this format (`Exam.year`); the latest that fits is chosen. */
   fromYear?: number;
-  /** This format in one line, shown under the chosen one when another lecturer's. */
+  /** This format in one line, shown where the student chooses their lecturer. */
   summary?: string;
-  /** The other lecturers' formats, one line each; set at runtime (`useExamFormat`). */
-  elsewhere?: string[];
   chapters: FormatChapter[];
   /** The rules of the exam; its length comes from `shape`. */
   badges: FormatBadge[];

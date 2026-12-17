@@ -121,9 +121,17 @@ colour with its points, what it asks and its warning, then the rules (time, mate
 It is read once before studying, so it sits here rather than on every tab. Where the format
 depends on who sets the exam (`EXAM_FORMATS`, Calculus 2), the card shows the format of the
 latest exam's lecturer, from the latest year it fits (`fromYear`), its rows the parts of that
-lecturer's paper when the paper has parts, and below it one line for each other lecturer
-("אצל מרצים אחרים המבחן נראה אחרת"), since the next exam may be theirs
-(`src/utils/examFormat.ts`).
+lecturer's paper when the paper has parts (`src/utils/examFormat.ts`). The next exam may be set
+by another, so the lecturer's name sits at the end of the card's head and opens "מי מלמד
+אתכם?" (`?format=1`): each lecturer with their exam in one line (`summary`), the latest exam's
+first and tagged, a tap chooses. Below, "המרצה שלי לא ברשימה" describes an exam the site does
+not know in three numbers (questions, how many to answer, hours, with an optional name): the
+card shows it as one row, and the simulation spreads its questions over the chapters as the
+exams ask them, every question worth the same. Ticked by default, it is also sent as a report
+(kind `format`) so the owner can add the lecturer for everyone. The choice is saved per course
+(`format_<course>`) with the latest exam's code, and forgotten once a newer exam is on the
+site: a new exam is news that may change the answer (`src/utils/formatChoice.ts`). A course
+with one format has no choice.
 
 Topics ranked by questions (ties by exams), each with its place, the chapter's colour, in how
 many of the exams in view it appears and a bar; 14 shown, the rest behind "more", and those out
@@ -631,7 +639,8 @@ It opens in Practice, from its card there and from the plan's last days, at its 
 and shows one of three screens by what is saved.
 
 - **The exam's shape** is written once per course, in `EXAM_FORMAT.shape` of its `config.ts`
-  (or once per lecturer, in `EXAM_FORMATS`, the latest exam's lecturer's being used):
+  (or once per lecturer, in `EXAM_FORMATS`: the lecturer the student chose, else the latest
+  exam's; or the exam the student described):
   its length in hours and its parts, each with its questions by chapter, how many are answered
   (`choose`) and what the part is worth. A part may keep to some types (`types`) and to
   multiple-choice or open questions (`multipleChoice`), as a paper whose last part is multiple

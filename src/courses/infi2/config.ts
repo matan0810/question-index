@@ -531,7 +531,7 @@ export const QUESTION_TYPES: Record<string, QuestionType> = {
 
 // The exam's format depends on who sets it. Each lecturer's format is written once, from the
 // first year they set it (`fromYear`); the card and the simulation take the format of the
-// latest exam's lecturer, and name the others in a line each (`src/utils/examFormat.ts`).
+// latest exam's lecturer until the student chooses theirs (`src/utils/formatChoice.ts`).
 // A new lecturer or a new format is one more entry here (README, "A new exam format").
 
 // Prof. Last, winter 2022–2026: a proof from the course, a shorter proof or computation, and
@@ -595,7 +595,7 @@ const LAST: ExamFormat = {
 // Spring 2022–2025 (Prof. Goral-Gurevich or Prof. Sela, with Dr. Godin): five or six open
 // questions, all of them answered. The shape is the exam of 14.08.25.
 const SPRING: ExamFormat = {
-  lecturer: 'סמסטר ב׳ (ד״ר איב גודין)',
+  lecturer: 'ד״ר איב גודין',
   lecturerMatch: 'גודין',
   fromYear: 2022,
   summary: '5 שאלות פתוחות, עונים על כולן, 20 נק׳ לשאלה',
