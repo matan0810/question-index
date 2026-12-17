@@ -3386,6 +3386,21 @@ export const EXAMS: ExamEntry[] = [
             summary: '$(U^\\perp)^\\perp=U$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $T:\\mathbb{R}^4\\to\\mathbb{R}^4$ אופרטור לינארי המוגדר על ידי $T(x,y,z,w)=(2y-z,-x+w,2w+x,3z-y)$. נסמן ב-$U$ את התת מרחב הציקלי ביחס ל-$T$ שנוצר על ידי $(0,0,0,1)$.',
+            },
+            { id: 'א.i', text: 'מצאו בסיס של $U$.' },
+            { id: 'א.ii', text: 'חשבו את הפולינום האופייני של $T|_U$, קרי הצמצום של $T$ ל-$U$.' },
+            { id: 'א.iii', text: 'הוכיחו כי ל-$T$ קיים ערך עצמי.' },
+            {
+              id: 'ב',
+              text: 'יהיו $V$ מרחב מכפלה פנימית ממימד סופי ו-$U\\subseteq V$ תת מרחב. הוכיחו: $(U^{\\perp})^{\\perp}=U$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -3415,6 +3430,21 @@ export const EXAMS: ExamEntry[] = [
             summary: '$P^2=P$, $P$ צמוד ⟺ $P$ הטלה אורתוגונלית',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $T:\\mathbb{C}^4\\to\\mathbb{C}^4$ אופרטור לינארי המוגדר על ידי $T(x_1,x_2,x_3,x_4)=(x_4,x_1,x_2,x_3)$',
+            },
+            { id: 'א.i', text: 'חשבו את הפולינום האופייני של $T$.' },
+            { id: 'א.ii', text: 'מצאו את הערכים העצמיים של $T$.' },
+            { id: 'א.iii', text: 'מצאו בסיס של $\\mathbb{C}^4$ של וקטורים עצמיים של $T$.' },
+            {
+              id: 'ב',
+              text: 'יהיו $V$ מרחב מכפלה פנימית ממימד סופי ו-$P$ אופרטור על $V$ אשר מקיים $P^2=P$. הראו כי $P$ צמוד לעצמו אם ורק אם $P$ הטלה אורתוגונלית, קרי קיים תת מרחב $U\\subseteq V$ כך ש-$P$ הינו ההטלה האורתוגונלית על $U$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -3448,6 +3478,24 @@ export const EXAMS: ExamEntry[] = [
             summary: "$G,G'$ מטריצות מייצגות חופפות",
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'נתונה המטריצה הנילפוטנטית $A=\\begin{bmatrix}1&1&1\\\\-1&-1&-1\\\\1&1&0\\end{bmatrix}\\in M_3(\\mathbb{R})$.',
+            },
+            { id: 'א.i', text: 'מצאו $k\\in\\mathbb{N}$ מינימלי אשר מקיים $A^k=0$.' },
+            { id: 'א.ii', text: "מצאו מטריצה $J$ בצורת ז'ורדן אשר דומה למטריצה $A$." },
+            {
+              id: 'א.iii',
+              text: 'מצאו מטריצה הפיכה $P\\in M_3(\\mathbb{R})$ כך שמתקיים $J=P^{-1}AP$.',
+            },
+            {
+              id: 'ב',
+              text: "יהיו $V$ מרחב ממימד סופי $n$ מעל שדה $\\mathbb{F}$ ו-$g$ תבנית בילינארית על $V$. כמו כן יהיו $\\mathcal{B},\\mathcal{B}'$ בסיסים של $V$ ו-$G,G'\\in M_n(\\mathbb{F})$ המטריצות המייצגות את $g$ ביחס ל-$\\mathcal{B},\\mathcal{B}'$ בהתאמה. הוכיחו: $G,G'$ מטריצות חופפות.",
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -3470,6 +3518,23 @@ export const EXAMS: ExamEntry[] = [
             summary: '$V=\\ker p_1(T)\\oplus\\ker p_2(T)$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $\\langle\\cdot\\mid\\cdot\\rangle:\\mathbb{R}^2_{col}\\times\\mathbb{R}^2_{col}\\to\\mathbb{R}$ מכפלה פנימית מוגדרת על $\\mathbb{R}^2_{col}$ על ידי $\\left\\langle\\begin{bmatrix}x_1\\\\x_2\\end{bmatrix}\\middle|\\begin{bmatrix}y_1\\\\y_2\\end{bmatrix}\\right\\rangle=x_1y_1-x_1y_2-x_2y_1+4x_2y_2$ (אין צורך לבדוק שזה אכן מכפלה פנימית), $T:\\mathbb{R}^2_{col}\\to\\mathbb{R}^2_{col}$ אופרטור על $\\mathbb{R}^2_{col}$ מוגדר על ידי $T\\left(\\begin{bmatrix}x_1\\\\x_2\\end{bmatrix}\\right)=\\begin{bmatrix}4x_1\\\\x_2\\end{bmatrix}$ ו-$T^*:\\mathbb{R}^2_{col}\\to\\mathbb{R}^2_{col}$ האופרטור הצמוד לאופרטור $T$ ביחס ל-$\\langle\\cdot\\mid\\cdot\\rangle$.',
+            },
+            {
+              id: 'א.i',
+              text: 'מצאו בסיס $\\mathcal{B}$ של $\\mathbb{R}^2_{col}$ אורתונורמלי ביחס ל-$\\langle\\cdot\\mid\\cdot\\rangle$.',
+            },
+            { id: 'א.ii', text: 'מצאו את המטריצה של $T^*$ ביחס ל-$\\mathcal{B}$.' },
+            {
+              id: 'ב',
+              text: 'יהיו $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$, $T$ אופרטור על $V$ ו-$p\\in\\mathbb{F}[X]$ פולינום כך ש-$p(T)=0$. הוכיחו: אם קיימים $p_1,p_2\\in\\mathbb{F}[X]$ עם $p=p_1p_2$ ו-$\\gcd(p_1,p_2)=1$ אז $V=\\ker\\,p_1(T)\\oplus\\ker\\,p_2(T)$',
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -3498,6 +3563,27 @@ export const EXAMS: ExamEntry[] = [
             summary: '$T^mv\\in\\mathrm{Span}(v,\\ldots,T^{k-1}v)$ לכל $m$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'נתונה $g:\\mathbb{R}^3_{col}\\times\\mathbb{R}^3_{col}\\to\\mathbb{R}$ תבנית בילינארית על $\\mathbb{R}^3_{col}$ מוגדרת על ידי $g(x,y)=x^t\\begin{bmatrix}1&2&-1\\\\2&5&-1\\\\-1&-1&1\\end{bmatrix}y$ לכל $x,y\\in\\mathbb{R}^3_{col}$.',
+            },
+            {
+              id: 'א.i',
+              text: 'מצאו $\\mathcal{B}$ בסיס של $\\mathbb{R}^3_{col}$ אורתוגונלי ביחס ל-$g$.',
+            },
+            {
+              id: 'א.ii',
+              text: 'מצאו את $G\\in M_3(\\mathbb{R})$ המטריצה המייצגת את $g$ בבסיס $\\mathcal{B}$.',
+            },
+            { id: 'א.iii', text: 'מצאו $0\\ne v\\in\\mathbb{R}^3_{col}$ אשר מקיים $g(v,v)=0$.' },
+            {
+              id: 'ב',
+              text: 'יהיו $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$, $T$ אופרטור על $V$, $v\\in V$. כמו כן יהי $k\\in\\mathbb{N}$ כך ש-$(v,Tv,\\dots,T^{k-1}v)$ סדרה בלתי תלויה לינארית ובו זמנית $T^kv\\in\\mathrm{Span}(v,Tv,\\dots,T^{k-1}v)$. הוכיחו: $T^mv\\in\\mathrm{Span}(v,Tv,\\dots,T^{k-1}v)$ לכל $k<m\\in\\mathbb{N}$.',
+            },
+          ],
+        },
       },
     ],
   },
@@ -3559,6 +3645,32 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\langle v|w\\rangle=\\overline{[v]_B}^t[w]_B$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'נתונה המטריצה $A=\\begin{bmatrix}0&-1\\\\9&6\\end{bmatrix}\\in M_2(\\mathbb{C})$.',
+            },
+            { id: 'א.i', text: 'מצאו את הערכים העצמיים של $A$.' },
+            { id: 'א.ii', text: "מצאו מטריצה $J$ בצורת ז'ורדן אשר דומה למטריצה $A$." },
+            {
+              id: 'א.iii',
+              text: 'מצאו מטריצה הפיכה $P\\in M_3(\\mathbb{R})$ כך שמתקיים $J=P^{-1}AP$.',
+            },
+            {
+              id: 'ב',
+              text: 'יהיו $V$ מרחב מכפלה פנימית ממימד סופי $n$ ו-$\\mathcal{B}=(b_1,\\dots,b_n)$ בסיס אורתונורמלי. הוכיחו כי לכל $v,w\\in V$ מתקיים:',
+            },
+            {
+              id: 'ב.i',
+              text: '$[v]_{\\mathcal{B}}=\\begin{bmatrix}\\langle b_1\\mid v\\rangle\\\\\\vdots\\\\\\langle b_n\\mid v\\rangle\\end{bmatrix}$,',
+            },
+            {
+              id: 'ב.ii',
+              text: '$\\langle v\\mid w\\rangle=\\overline{[v]}_{\\mathcal{B}}^t[w]_{\\mathcal{B}}$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -3582,6 +3694,23 @@ export const EXAMS: ExamEntry[] = [
             summary: '$TS=ST$ ⟺ ו"ע של $T$ הם ו"ע של $S$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'במרחב הוקטורי $\\mathbb{R}^4_{col}$ עם המכפלה הסקלרית נתונה סדרה $(v_0,v_1,v_2)$ של הוקטורים: $v_0=\\begin{bmatrix}2\\\\1\\\\2\\\\0\\end{bmatrix},v_1=\\begin{bmatrix}3\\\\1\\\\1\\\\0\\end{bmatrix},v_2=\\begin{bmatrix}1\\\\1\\\\3\\\\1\\end{bmatrix}$',
+            },
+            {
+              id: 'א.i',
+              text: 'הפעילו את הליך גרם-שמידט על הסדרה $(v_0,v_1,v_2)$ כדי לקבל בסיס אורתונורמלי $\\mathcal{B}$ של $\\mathrm{Span}(v_0,v_1,v_2)$.',
+            },
+            { id: 'א.ii', text: 'חשבו את $[v_2]_{\\mathcal{B}}$.' },
+            {
+              id: 'ב',
+              text: 'יהיו $V$ מרחב וקטורי ממימד סופי $n$, ו-$T,S$ אופרטורים על $V$. נניח כי $T$ לכסין עם $n$ ערכים עצמיים שונים זה מזה. הראו כי $TS=ST$ אם ורק אם כל וקטור עצמי של $T$ הוא וקטור עצמי של $S$ (אולי עם ערך עצמי שונה).',
+            },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -3604,6 +3733,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\chi_{T|_U}|\\chi_T$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'מצאו $\\begin{bmatrix}x\\\\y\\end{bmatrix}\\in\\mathbb{R}^2_{col}$ כך שהמרחק בין $\\begin{bmatrix}1&1\\\\1&2\\\\1&3\\end{bmatrix}\\begin{bmatrix}x\\\\y\\end{bmatrix}$ לבין $\\begin{bmatrix}10\\\\3\\\\2\\end{bmatrix}$ ב-$\\mathbb{R}^3_{col}$ ביחס למכפלה הסקלרית יהיה מינימלי.',
+            },
+            {
+              id: 'ב',
+              text: 'יהי $T$ אופרטור על מרחב וקטורי $V$ ממימד סופי. יהי $U$ תת מרחב $T$-אינווריאנטי של $V$. הראו כי הפולינום האופייני $\\chi_{T|_U}$ של הצמצום $T|_U$ של $T$ ל-$U$ מחלק את הפולינום האופייני $\\chi_T$ של $T$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -3637,6 +3778,31 @@ export const EXAMS: ExamEntry[] = [
             summary: '$q(T)=T^{-1}$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'נתונה המטריצה $A=\\begin{bmatrix}1&2&0\\\\2&0&2\\\\0&2&-1\\end{bmatrix}\\in M_3(\\mathbb{R})$ עם ערכים עצמיים $-3,0,3$.',
+            },
+            {
+              id: 'א.i',
+              text: 'מצאו בסיס של $\\mathbb{R}^3_{col}$ המורכב מוקטורים עצמיים של $A$.',
+            },
+            {
+              id: 'א.ii',
+              text: 'מצאו מטריצה אורתוגונלית $O\\in M_3(\\mathbb{R})$ כך שהמטריצה $O^{-1}AO$ היא אלכסונית.',
+            },
+            {
+              id: 'ב',
+              text: 'יהיו $V$ מרחב וקטורי מעל שדה $\\mathbb{F}$. יהיו $p(X)\\in\\mathbb{F}[X]$ פולינום ו-$T:V\\to V$ אופרטור אשר מקיים $T^2+T+I=0$ כאשר $I$ אופרטור הזהות על $V$.',
+            },
+            { id: 'ב.i', text: 'הוכיחו כי קיימים $a,b\\in\\mathbb{F}$ כך ש-$p(T)=aI+bT$.' },
+            {
+              id: 'ב.ii',
+              text: 'הוכיחו כי $T$ הפיך ומצאו $q(X)\\in\\mathbb{F}[X]$ כך ש-$q(T)$ הינו האופרטור ההופכי של $T$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -3670,6 +3836,27 @@ export const EXAMS: ExamEntry[] = [
             summary: '$|\\lambda|=1$ עבור ע"ע אוניטרי',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'נתונה התבנית הריבועית $q\\left(\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix}\\right)=x_1^2-4x_1x_2+3x_2^2-6x_2x_3-9x_3^2$ המוגדרת על $\\mathbb{R}^3_{col}$. נסמן ב-$g$ את התבנית הבילינארית הסימטרית המוגדרת על $\\mathbb{R}^3_{col}$ המתאימה ל-$q$.',
+            },
+            {
+              id: 'א.i',
+              text: 'מצאו את המטריצה המייצגת של $g$ ביחס לבסיס הסטנדרטי של $\\mathbb{R}^3_{col}$.',
+            },
+            {
+              id: 'א.ii',
+              text: 'מצאו בסיס של המשלים הניצב של הוקטור $\\begin{bmatrix}3\\\\1\\\\0\\end{bmatrix}$ ביחס ל-$g$, קרי בסיס של התת-מרחב $\\left\\{v\\in\\mathbb{R}^3\\mid g\\left(\\begin{bmatrix}3\\\\1\\\\0\\end{bmatrix},v\\right)=0\\right\\}$.',
+            },
+            { id: 'א.iii', text: 'האם $g$ מנוונת? אם כן, מצאו בסיס של הגרעין של $g$.' },
+            {
+              id: 'ב',
+              text: 'יהיו $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{C}$ ו-$T:V\\to V$ אופרטור אוניטרי עם ערך עצמי $\\lambda$. הוכיחו כי $|\\lambda|=1$.',
+            },
+          ],
+        },
       },
     ],
   },
