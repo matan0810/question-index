@@ -130,14 +130,15 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
           expect(renderLatex(p.text), `${where}: ${p.text}`).not.toBeNull();
   });
 
-  // The wording's parts are the paper's; a tagged part is named the same, so a filter can
-  // single it out in either form.
+  // The wording's parts are the paper's; a tagged part is named the same, or its items are
+  // worded under it ("א.i"), so a filter can single it out in either form.
   it.each(allQuestions.filter(([, q]) => q.wording?.parts && q.subparts))(
     '%s words every tagged part',
     (_key, q) => {
       const worded = new Set((q.wording?.parts ?? []).map((p) => p.id));
       expect(worded.size, 'each part once').toBe(q.wording?.parts?.length);
-      for (const sp of q.subparts ?? []) expect(worded, sp.id).toContain(sp.id);
+      const items = [...worded].map((id) => id.split('.')[0]);
+      for (const sp of q.subparts ?? []) expect([...worded, ...items], sp.id).toContain(sp.id);
     },
   );
 
