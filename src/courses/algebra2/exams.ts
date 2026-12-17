@@ -1032,6 +1032,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'cayley_hamilton',
         points: 7,
         summary: 'תהי $A$ מטריצה רגולרית. אזי $A^{-1}$ צירוף לינארי של $I, A, \\ldots, A^{n-1}$',
+        wording: {
+          text: 'הוכיחו או הפריכו: תהי $A$ מטריצה רגולרית. אזי $A^{-1}$ היא צירוף ליניארי של $I,A,\\dots,A^{n-1}$.',
+        },
       },
       {
         id: 'א2',
@@ -1041,6 +1044,9 @@ export const EXAMS: ExamEntry[] = [
         points: 7,
         summary:
           '$V_1, V_2, V_3$ ת"מ של $V$. אם $V_1+V_2+V_3=V$ וגם $\\sum\\dim V_i=\\dim V$ אז $V=V_1\\oplus V_2\\oplus V_3$',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהיו $V_1,V_2,V_3$ תתי-מרחבים של מרחב וקטורי $V$. אם $V_1+V_2+V_3=V$ ו-$\\sum_{i=1}^3\\dim(V_i)=\\dim(V)$ אזי: $V=V_1\\oplus V_2\\oplus V_3$.',
+        },
       },
       {
         id: 'א3',
@@ -1049,6 +1055,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'trace_basics',
         points: 7,
         summary: '$A,B\\in M_n(\\mathbb{C})$ ⟹ סכום הע"ע של $AB$ שווה לסכום הע"ע של $BA$',
+        wording: {
+          text: 'הוכיחו או הפריכו: תהיינה $A,B\\in M_n(\\mathbb{C})$. אזי סכום הע"ע של $AB$ שווה לסכום הע"ע של $BA$.',
+        },
       },
       {
         id: 'ג1',
@@ -1058,6 +1067,9 @@ export const EXAMS: ExamEntry[] = [
         points: 7,
         summary:
           '$A,B\\in M_5(\\mathbb{C})$ נילפוטנטיות ⟹ $A\\sim B$ אמ"מ הן מאותו סדר נילפוטנטיות',
+        wording: {
+          text: 'הוכיחו או הפריכו: תהיינה $A,B\\in M_5(\\mathbb{C})$ מטריצות נילפוטנטיות. אזי $A$ ו-$B$ דומות אם ורק אם הן מאותו סדר נילפוטנטיות.',
+        },
       },
       {
         id: 'ב1',
@@ -1066,6 +1078,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'unitary_operator',
         points: 7,
         summary: '$T:V\\to V$ אוניטרי בעל ע"ע יחיד $\\lambda$ על מעגל היחידה ⟹ $\\lambda$ ממשי',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהי $V$ מרחב אוניטרי ותהיה $T:V\\to V$ טרנספורמציה אוניטרית בעלת ע"ע יחיד $\\lambda$ על מעגל היחידה (במישור המרוכב). אזי $\\lambda$ ממשי.',
+        },
       },
       {
         id: 'ג2',
@@ -1075,6 +1090,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['commuting_operators'],
         points: 7,
         summary: '$T,S$ נילפוטנטיות מתחלפות ⟹ $T+S$ נילפוטנטית',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהי $V$ מ"ו ותהיינה $T,S$ טרנספורמציות נילפוטנטיות מתחלפות מ-$V$ לעצמו. אזי $R=T+T+S$ היא טרנספורמציה נילפוטנטית.',
+        },
       },
       {
         id: 'ג3',
@@ -1083,6 +1101,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'cauchy_schwarz',
         points: 16,
         summary: 'נסחו והוכיחו את אי-שוויון קושי-שוורץ',
+        wording: { text: 'נסחו והוכיחו את אי-שוויון קושי-שוורץ.' },
       },
       {
         id: 'ג4',
@@ -1091,6 +1110,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'sylvester_inertia',
         points: 16,
         summary: 'נסחו והוכיחו את משפט ההתמדה של סילבסטר (לתבניות ביליניאריות סימטריות ממשיות)',
+        wording: {
+          text: 'נסחו והוכיחו את משפט ההתמדה של Sylvester (לתבניות בליניאריות סימטריות ממשיות).',
+        },
       },
       {
         id: 'ג5',
@@ -1100,6 +1122,9 @@ export const EXAMS: ExamEntry[] = [
         points: 16,
         summary:
           '$T:V\\to V$ נורמלי על מ"מ פנימית מרוכבת ממ"ס ⟹ קיים בסיס אורתונורמלי שמלכסן את $T$',
+        wording: {
+          text: 'הוכיחו: יהי $V$ מרחב אוניטרי ממימד סופי, ותהי $T:V\\to V$ טרנספורמציה נורמלית. אזי קיים ל-$V$ בסיס אורתונורמלי שביחס אליו $T$ מיוצגת על-ידי מטריצה אלכסונית.',
+        },
       },
       {
         id: 'א4',
@@ -1109,6 +1134,9 @@ export const EXAMS: ExamEntry[] = [
         points: 17,
         summary:
           '$A\\in M_n(\\mathbb{F})$ דומה למשולשת עליונה אמ"מ הפולינום האופייני שלה מתפרק לגורמים לינאריים',
+        wording: {
+          text: 'הראו כי מטריצה $A\\in M_n(F)$ דומה למטריצה משולשית עליונה אם ורק אם הפולינום האופייני שלה מתפרק לגורמים ליניאריים.',
+        },
       },
       {
         id: 'ג6',
@@ -1132,6 +1160,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'ע"ע של $T,S$ ב-$[a,b]$ ו-$[c,d]$ ⟹ ע"ע של $T+S$ ב-$[a+c,b+d]$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תהא $T$ העתקה הרמיטית על מרחב אוניטרי $V$. אזי קיימים ע"ע $\\lambda,\\mu$ של $T$ כך ש: $\\lambda\\le\\frac{(Tv,v)}{(v,v)}\\le\\mu\\quad\\forall v\\ne0$',
+            },
+            {
+              id: 'ב',
+              text: '$S,T$ הרמיטיות כך שהע"ע של $T$ נמצאים בקטע $[a,b]$ ושל $S$ בקטע $[c,d]$. אזי $T+S$ הרמיטית וערכיה העצמיים בקטע $[a+c,b+d]$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב2',
@@ -1142,6 +1182,9 @@ export const EXAMS: ExamEntry[] = [
         points: 17,
         summary:
           '$V$ אוקלידי עם בסיס $v_1,\\ldots,v_n$, $a_{ij}=\\langle v_i,v_j\\rangle$: הראו ש-$A=(a_{ij})$ מייצגת תבנית בילינארית סימטרית מוגדרת חיובית',
+        wording: {
+          text: 'יהי $V$ מרחב אוקלידי עם בסיס $v_1,\\dots,v_n$. נגדיר מטריצה $A=(a_{ij})$ על-ידי $a_{ij}=(v_i,v_j)$. הראו כי המטריצה $A$ מייצגת תבנית בילינארית סימטרית מוגדרת חיובית.',
+        },
       },
     ],
   },
@@ -1175,6 +1218,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'projection_reflection',
         points: 7,
         summary: '$P:V\\to V$ ל"ל המקיים $P^2=P$ ⟹ $V=\\ker P\\oplus \\mathrm{Im}\\, P$',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהי $V$ מרחב וקטורי ותהי $P:V\\to V$ טרנספורמציה המקיימת $P^2=P$. אזי: $V=\\ker P\\oplus\\mathrm{Im}\\,P$.',
+        },
       },
       {
         id: 'ג1',
@@ -1183,6 +1229,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'self_adjoint',
         points: 7,
         summary: 'לא קיימת $A\\in M_n(\\mathbb{C})$ כך ש-$AA^*+I=\\frac{3}{2}A$',
+        wording: {
+          text: 'הוכיחו או הפריכו: לא קיימת מטריצה $A\\in M_n(\\mathbb{C})$ כך ש: $AA^*+I=\\frac{3}{2}A$.',
+        },
       },
       {
         id: 'ג2',
@@ -1192,6 +1241,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['commuting_operators'],
         points: 7,
         summary: '$T,S$ נורמליות מתחלפות ⟹ $TS$ נורמלית',
+        wording: {
+          text: 'הוכיחו או הפריכו: תהיינה $T,S$ טרנספורמציות נורמליות ממרחב $V$ לעצמו. אזי $TS$ היא טרנספורמציה נורמלית.',
+        },
       },
       {
         id: 'ב1',
@@ -1201,6 +1253,9 @@ export const EXAMS: ExamEntry[] = [
         points: 7,
         summary:
           '$A\\in M_n(\\mathbb{C})$ נילפוטנטית מסדר $r>\\frac{n}{4}$ ⟹ לא קיימת $B\\in M_n(\\mathbb{C})$ עם $B^3=A$',
+        wording: {
+          text: 'הוכיחו או הפריכו: תהי $A\\in M_n(\\mathbb{C})$ נילפוטנטית מסדר $\\frac{n}{4}<r$. אזי לא קיימת מטריצה $B\\in M_n(\\mathbb{C})$ כך ש: $B^3=A$.',
+        },
       },
       {
         id: 'ג3',
@@ -1209,6 +1264,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'adjoint_operator',
         points: 7,
         summary: '$V$ מרחב אוניטרי, $T:V\\to V$ ⟹ $(\\mathrm{Im}\\,T)^\\perp=\\ker T^*$',
+        wording: {
+          text: 'הוכיחו או הפריכו: יהי $V$ מרחב אוניטרי, $T:V\\to V$. אזי: $(\\mathrm{Im}\\,T)^\\perp=\\ker T^*$.',
+        },
       },
       {
         id: 'ב2',
@@ -1218,6 +1276,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['matrix_similarity'],
         points: 7,
         summary: '$A$ נילפוטנטית ⟹ $A$ דומה ל-$A^t$',
+        wording: {
+          text: 'הוכיחו או הפריכו: תהי $A\\in M_n(\\mathbb{C})$ מטריצה נילפוטנטית. אזי $A$ דומה ל-$A^t$.',
+        },
       },
       {
         id: 'ג4',
@@ -1227,6 +1288,9 @@ export const EXAMS: ExamEntry[] = [
         points: 16,
         summary:
           '$\\varphi\\in V^*$ פונקציונל לינארי על מ"מ פנימית ממ"ס ⟹ קיים $u\\in V$ יחיד עם $\\varphi(v)=\\langle u,v\\rangle$',
+        wording: {
+          text: 'הוכיחו: יהי $V$ מרחב אוניטרי ממימד סופי, ויהיה $\\varphi\\in V^*$ פונקציונל ליניארי. אזי קיים וקטור $u\\in V$ יחיד כך שלכל $v\\in V$: $\\varphi(v)=(u,v)$',
+        },
       },
       {
         id: 'ב3',
@@ -1236,6 +1300,9 @@ export const EXAMS: ExamEntry[] = [
         points: 16,
         summary:
           'כל תבנית בילינארית מרוכבת מיוצגת על-ידי מטריצה $D_r\\in M_{m\\times n}(\\mathbb{C})$ שבפינה השמאלית העליונה שלה $I_r$ ואפסים בשאר',
+        wording: {
+          text: 'הראו כי כל תבנית בילינארית מרוכבת מיוצגת על-ידי מטריצה מהצורה $D_r$. $D_r\\in M_{m\\times n}(\\mathbb{C})$ שבפינה השמאלית העליונה שלה מטריצת יחידה $I_r$.',
+        },
       },
       {
         id: 'א2',
@@ -1245,6 +1312,9 @@ export const EXAMS: ExamEntry[] = [
         points: 16,
         summary:
           '$\\lambda_1\\neq\\lambda_2$ ע"ע שונים של $T$ ⟹ $V_{\\lambda_1}+V_{\\lambda_2}=V_{\\lambda_1}\\oplus V_{\\lambda_2}$ (מרחבים מוכללים)',
+        wording: {
+          text: 'הוכיחו: יהיו $\\lambda_1,\\lambda_2$ ע"ע שונים של טרנספורמציה ליניארית $T:V\\to V$. יהי $V_{\\lambda_i}=\\{v\\in V\\mid\\exists m\\ (T-\\lambda_iI)^mv=0\\}$. אזי: $V_{\\lambda_1}+V_{\\lambda_2}=V_{\\lambda_1}\\oplus V_{\\lambda_2}$.',
+        },
       },
       {
         id: 'ג5',
@@ -1253,6 +1323,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'orthogonal_operator',
         points: 17,
         summary: '$A\\in M_3(\\mathbb{R})$ אורתוגונלית, $\\det A=-1$ ⟹ $-1$ הוא ע"ע של $A$',
+        wording: {
+          text: 'תהא $A\\in M_3(\\mathbb{R})$ מטריצה אורתוגונלית. הראו כי אם $det(A)=-1$ אזי $-1$ הוא ע"ע של $A$.',
+        },
       },
       {
         id: 'ג6',
@@ -1275,6 +1348,19 @@ export const EXAMS: ExamEntry[] = [
             summary: 'מצאו $T,U,V$ כך ש-$U$ הוא $T$-אינווריאנטי אך לא $T^*$-אינווריאנטי',
           },
         ],
+        wording: {
+          text: 'יהי $V$ מרחב אוניטרי. $T:V\\to V$.',
+          parts: [
+            {
+              id: 'א',
+              text: '$U\\le V$ הוא $T$ אינוריאנטי אם ורק אם $U^\\perp$ הוא $T^*$ אינוריאנטי.',
+            },
+            {
+              id: 'ב',
+              text: 'מצאו דוגמה ל-$T,U,V$ כנ"ל כך ש-$U$ הוא $T$ אינוריאנטי אך לא $T^*$ אינוריאנטי.',
+            },
+          ],
+        },
       },
       {
         id: 'א3',
@@ -1284,6 +1370,9 @@ export const EXAMS: ExamEntry[] = [
         points: 17,
         summary:
           '$T:V\\to V$ דו-מימדי, לא סקלרי, $\\mathrm{tr}\\,T=b$, $\\det T=a$ ⟹ קיים $\\alpha$: $\\{\\alpha, T\\alpha\\}$ בסיס; כתבו את המטריצה ב-$\\{\\alpha, T\\alpha\\}$',
+        wording: {
+          text: 'יהי $V$ מ"ו דו-מימדי ו: $T:V\\to V$ טרנספורמציה לינארית לא סקלרית שעבורה $det(T)=a$, $tr(T)=b$. הראו כי קיים וקטור $\\alpha\\in V$ כך ש: $\\{\\alpha,T\\alpha\\}$ מהווים בסיס. רשמו את המטריצה המתאימה ל-$T$ לפי בסיס זה.',
+        },
       },
     ],
   },
