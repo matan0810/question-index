@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-17
+
 ### Added
 
 - Calculus 2 (80132): every exam in the HUJI library, 40 papers from 2006 to 2025, read page by
