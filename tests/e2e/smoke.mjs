@@ -503,14 +503,6 @@ async function main() {
   assert.equal((await formatPill.innerText()).trim(), latestName.trim(), 'back to the latest');
   step('exam format: the lecturer chosen, or an own exam of parts, and forgotten on a newer exam');
 
-  // A chapter the lecturer's latest exam left out stays on the card, and says so.
-  await page.goto(`${url}#/course/algebra2`);
-  assert.match(
-    await page.locator('.format-not-asked').innerText(),
-    /לא הופיע במבחן האחרון \(19\.03\.26\)/,
-  );
-  assert.equal(await page.locator('.format-not-asked').count(), 1, 'one chapter left out');
-
   // The year range: "from" and "until" menus open from the chip; Escape closes the innermost.
   await page.goto(`${url}#/course/discrete`);
   await page.locator('.format-card .format-row').first().waitFor();

@@ -401,9 +401,9 @@ export const QUESTION_TYPES: Record<string, QuestionType> = {
 // 2026, in the winter: two formats under one name, the newer from 2026.
 
 // Prof. Gurevich, winter 2026: ten questions, seven answered. The rows are the course's
-// chapters by their weight in his papers: chapter ב (Jordan form) had two questions in the moed
-// א of 13.02.26 and none in the moed ב of 19.03.26, so the card keeps it and says it was not
-// asked last time (`chaptersNotAsked`). The shape is the exam of 19.03.26.
+// chapters by their weight in his papers, for the next exam: chapter ב (Jordan form) had two
+// questions in the moed א of 13.02.26 and none in the moed ב of 19.03.26, so it keeps its
+// place, and the simulation asks one of it (the owner, 2026-12-17).
 const GUREVICH_WINTER: ExamFormat = {
   lecturer: 'פרופ׳ אלכס גורביץ׳ (חורף)',
   lecturerMatch: 'גורביץ',
@@ -434,7 +434,8 @@ const GUREVICH_WINTER: ExamFormat = {
         choose: 7,
         points: 100,
         chapters: [
-          { chapter: 'א', questions: 5 },
+          { chapter: 'א', questions: 4 },
+          { chapter: 'ב', questions: 1 },
           { chapter: 'ג', questions: 5 },
         ],
       },

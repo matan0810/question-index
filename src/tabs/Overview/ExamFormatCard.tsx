@@ -3,7 +3,7 @@ import Icon from '../../components/ui/Icon';
 import type { Chapter, ExamFormat } from '../../courses/types';
 import { useAddressedPanel } from '../../hooks/useAddressedPanel';
 import type { ExamFormatChoice } from '../../hooks/useExamFormat';
-import { STRINGS, formatNotAsked, formatSource, hoursText } from '../../strings';
+import { STRINGS, formatSource, hoursText } from '../../strings';
 import { chapterShortName } from '../../utils/chapters';
 import FormatPicker from './FormatPicker';
 
@@ -62,9 +62,6 @@ export default function ExamFormatCard({ chapters, format, choice }: Props) {
               </b>
               <span className="format-desc">{ch.description}</span>
               {ch.warning && <span className="format-warning">{ch.warning}</span>}
-              {choice.notAsked?.keys.includes(ch.key) && (
-                <span className="format-not-asked">{formatNotAsked(choice.notAsked.date)}</span>
-              )}
             </li>
           );
         })}

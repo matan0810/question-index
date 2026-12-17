@@ -288,10 +288,6 @@
 .format-warning::before {
   content: '⚠ ';
 }
-.format-not-asked {
-  font-size: 13px;
-  color: var(--subdued);
-}
 .format-rules {
   display: flex;
   flex-wrap: wrap;

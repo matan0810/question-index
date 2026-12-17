@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import type { CourseData, ExamFormat } from '../courses/types';
 import { STRINGS, sessionName } from '../strings';
-import { chaptersNotAsked, latestExam } from '../utils/examFormat';
+import { latestExam } from '../utils/examFormat';
 import {
   type CourseVocab,
   type FormatChoice,
@@ -67,22 +67,15 @@ export function useExamFormat(course: CourseData) {
     [EXAMS],
   );
 
-  const { format, notAsked } = useMemo(() => {
+  const format = useMemo(() => {
     const own = (o: OwnFormat): ExamFormat =>
       ownExamFormat(o, vocab.chapters, supply, ownText(names));
     const resolved = resolveFormat(EXAM_FORMAT, EXAM_FORMATS, EXAMS, saved, own);
-    // A chapter the format's latest exam left out stays on the card, marked.
-    const gap =
-      resolved.source === 'own' ? null : chaptersNotAsked(resolved.format, EXAM_FORMATS, EXAMS);
-    const notAsked = gap ? { keys: gap.keys, date: gap.exam.date ?? '' } : undefined;
-    if (resolved.source !== 'latest' || !latest) return { format: resolved.format, notAsked };
+    if (resolved.source !== 'latest' || !latest) return resolved.format;
     return {
-      format: {
-        ...resolved.format,
-        latestSession: `${latest.year} ${sessionName(latest.moed)}`,
-        latestDate: latest.date ?? '',
-      },
-      notAsked,
+      ...resolved.format,
+      latestSession: `${latest.year} ${sessionName(latest.moed)}`,
+      latestDate: latest.date ?? '',
     };
   }, [EXAM_FORMAT, EXAM_FORMATS, EXAMS, saved, supply, latest, vocab, names]);
 
@@ -123,7 +116,6 @@ export function useExamFormat(course: CourseData) {
       vocab,
       names,
       hasChoice,
-      notAsked,
       topicChapter: course.TOPIC_CHAPTER,
       chooseLecturer,
       chooseOwn,
