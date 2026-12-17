@@ -826,6 +826,18 @@ ladder, its line in a simulation's result) it is the first part's, the paper's o
 (`examsWithChapters`). Secondary topics (`topics`) stay on the question: tools the solution
 needs, not a part's subject.
 
+### Full wording
+
+A question's `summary` is the short form every list shows. Its `wording` is the paper's own,
+copied from the source PDF in every course, newest exams first (the owner, 2026-12-17): the
+opening (`text`, one line per line of the paper) and each part by the same id as its tagged
+part ("א", or "א.i" for an item under a part), so a filter singles out the same parts in
+either form. Wording keeps the paper's words, formulas and order, with the point headings and
+the exam's instructions left out. A card with a wording offers "לנוסח המלא" under its text and
+"לתקציר" back, per card, starting from the summary; a covered question offers neither until
+shown. A simulation shows the wording where there is one, as the paper did. The course-data
+test checks that every tagged part is worded once and that every formula renders.
+
 ### Question types, the same in every course
 
 One definition for every course (the owner, 2026-12-17), taken from Discrete Mathematics:

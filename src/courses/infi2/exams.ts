@@ -7234,6 +7234,16 @@ export const EXAMS: ExamEntry[] = [
             summary: 'הזנב $|r_N|\\le a_{N+1}$',
           },
         ],
+        wording: {
+          text: 'תהי $(a_n)_{n=1}^{\\infty}$ סדרה יורדת ואפסה של מספרים ממשיים אי-שליליים.',
+          parts: [
+            { id: 'א', text: 'הוכיחו שהטור $\\sum_n(-1)^{n+1}a_n$ מתכנס.' },
+            {
+              id: 'ב',
+              text: 'יהי $N\\in\\mathbb{N}$ ו-$r_N=\\sum_{n=N+1}^{\\infty}(-1)^{n+1}a_n$ הסכום של טור ה-$N$-זנב של $\\sum_n(-1)^{n+1}a_n$. הוכיחו ש-$|r_N|\\leqslant a_{N+1}$.',
+            },
+          ],
+        },
       },
       {
         id: '2',
@@ -7255,6 +7265,19 @@ export const EXAMS: ExamEntry[] = [
             summary: '$|\\int f|=\\int|f|$ ⟹ $f$ לא מחליפה סימן',
           },
         ],
+        wording: {
+          text: 'יהיו $a,b\\in\\mathbb{R}$ כך ש-$a<b$ ותהי $f:[a,b]\\to\\mathbb{R}$ פונקציה רציפה ב-$[a,b]$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו שאם $\\int_a^b f(x)\\,dx=\\int_a^b|f(x)|\\,dx$, אז $f(x)\\geqslant0$ $\\forall x\\in[a,b]$.',
+            },
+            {
+              id: 'ב',
+              text: 'הוכיחו שאם $\\left|\\int_a^b f(x)\\,dx\\right|=\\int_a^b|f(x)|\\,dx$, אז $f$ לא מחליפה סימן ב-$[a,b]$ (כלומר $f(x)\\geqslant0$ $\\forall x\\in[a,b]$ או $f(x)\\leqslant0$ $\\forall x\\in[a,b]$).',
+            },
+          ],
+        },
       },
       {
         id: '3',
@@ -7265,6 +7288,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           'בעזרת פולינומי טיילור: כל $a$ עבורם $\\sum(\\frac1{\\sqrt[n]e}-\\cos\\frac a{\\sqrt n})$ מתכנס',
+        wording: {
+          text: 'היעזרו בפולינומי טיילור כדי למצוא את כל הערכים של $a\\in\\mathbb{R}$ עבורם הטור $\\sum_n\\left(\\frac{1}{\\sqrt[n]{e}}-\\cos\\left(\\frac{a}{\\sqrt{n}}\\right)\\right)$ מתכנס.',
+        },
       },
       {
         id: '4',
@@ -7286,6 +7312,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'דוגמה: רציפה במ"ש בלי גבול במובן הרחב',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $L\\in\\mathbb{R}$ ותהי $f:[0,\\infty)\\to\\mathbb{R}$ פונקציה רציפה המקיימת $\\lim_{x\\to\\infty}f(x)=L$. הוכיחו ש-$f$ רציפה במידה שווה ב-$[0,\\infty)$.',
+            },
+            {
+              id: 'ב',
+              text: 'תנו דוגמה לפונקציה רציפה $f:[0,\\infty)\\to\\mathbb{R}$ אשר רציפה במידה שווה ב-$[0,\\infty)$ אך $\\lim_{x\\to\\infty}f(x)$ לא קיים במובן הרחב.',
+            },
+          ],
+        },
       },
       {
         id: '5',
@@ -7313,6 +7351,23 @@ export const EXAMS: ExamEntry[] = [
             summary: 'דוגמה עם $g$ לא רציפה שבה אין התכנסות במ"ש',
           },
         ],
+        wording: {
+          text: 'תהי $g:[0,1]\\to\\mathbb{R}$ פונקציה המקיימת $g(1)=0$.\nלכל $n\\in\\mathbb{N}$ נגדיר את הפונקציה $f_n:[0,1]\\to\\mathbb{R}$ על ידי $f_n(x)=x^n\\cdot g(x)$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו ש-$(f_n)_{n=1}^{\\infty}$ מתכנסת נקודתית לפונקציה $f:[0,1]\\to\\mathbb{R}$. חשבו את $f$ בצורה מפורשת.',
+            },
+            {
+              id: 'ב',
+              text: 'הוכיחו שאם $g$ רציפה בקטע $[0,1]$, אז $(f_n)_{n=1}^{\\infty}$ מתכנסת במידה שווה ל-$f$ ב-$[0,1]$.',
+            },
+            {
+              id: 'ג',
+              text: 'תנו דוגמה לפונקציה $g$ המקיימת $g(1)=0$ ולא רציפה ב-$[0,1]$ כך ש-$(f_n)_{n=1}^{\\infty}$ לא מתכנסת במידה שווה ל-$f$ ב-$[0,1]$.',
+            },
+          ],
+        },
       },
     ],
   },

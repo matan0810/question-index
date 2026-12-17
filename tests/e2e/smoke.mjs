@@ -467,6 +467,27 @@ async function main() {
   );
   step('questions: each topic names its parts; a filter dims the parts it does not choose');
 
+  // A question whose paper was copied swaps its summary for the full wording and back.
+  await page.goto(`${url}#/course/infi2?tab=exams&exam=${encodeURIComponent('2025s_ב_I')}`);
+  await page.locator('.paper-question').first().waitFor();
+  const coveredOver = page.locator('.covered-over');
+  for (let i = 0; i < 6 && (await coveredOver.count()); i++) await coveredOver.first().click();
+  const wordingToggle = page.locator('.question-wording-toggle').first();
+  await wordingToggle.waitFor();
+  const paperQuestion = page.locator('.paper-question', { has: wordingToggle }).first();
+  const short = await paperQuestion.locator('.question-text').innerText();
+  await wordingToggle.click();
+  await page.waitForFunction(
+    (before) =>
+      document.querySelector('.paper-question .question-text')?.textContent.length > before.length,
+    short,
+    { timeout: 3000 },
+  );
+  assert.equal(await wordingToggle.getAttribute('aria-pressed'), 'true');
+  await wordingToggle.click();
+  assert.equal(await paperQuestion.locator('.question-text').innerText(), short, 'back to it');
+  step('questions: the full wording of the paper, and back to the summary');
+
   // Who sets the exam: the lecturer's name on the card opens the choice, at its own address;
   // a lecturer chosen changes the card, and so does an exam the student describes.
   await page.goto(`${url}#/course/infi2`);

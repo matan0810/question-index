@@ -3,6 +3,7 @@ import QuestionBody from '../../../components/question/QuestionBody';
 import type { FullQuestion } from '../../../courses/types';
 import { pointsText } from '../../../strings';
 import { questionLayout } from '../../../utils/parts';
+import { wordingLayout } from '../../../utils/wording';
 
 interface Props {
   number: number;
@@ -12,11 +13,15 @@ interface Props {
   children?: ReactNode;
 }
 
-// A question as the exam sets it: its number, its text and its points, and nothing that hints
+// A question as the exam sets it: its number, its text (the paper's own wording, where it was
+// copied) and its points, and nothing that hints
 // at how to solve it.
 export default function SimQuestion({ number, question, points, children }: Props) {
   const layout = useMemo(
-    () => questionLayout(question.summary, question.subparts ?? []),
+    () =>
+      question.wording
+        ? wordingLayout(question.wording, question.subparts ?? [])
+        : questionLayout(question.summary, question.subparts ?? []),
     [question],
   );
   return (

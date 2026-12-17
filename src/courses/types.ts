@@ -17,6 +17,21 @@ export interface Subpart {
   summary?: string;
 }
 
+/** One part of a question as the paper words it: "א", or "א.i" for an item under a part. */
+export interface WordedPart {
+  id: string;
+  text: string;
+}
+
+/**
+ * A question as the paper words it, copied from the source PDF: its opening, then each part.
+ * `summary` stays the short form the lists show.
+ */
+export interface Wording {
+  text?: string;
+  parts?: WordedPart[];
+}
+
 export interface FullQuestion {
   id: string;
   number?: number;
@@ -36,6 +51,8 @@ export interface FullQuestion {
   topics?: string[];
   points?: number;
   summary: string;
+  /** The full wording of the paper, when it was copied (DESIGN.md, "Full wording"). */
+  wording?: Wording;
   /** The answer, kept with the data and never shown, so practice is not spoiled. */
   answer?: string;
   /** A doubt about this entry, to check against the source PDF; never shown. */
@@ -57,6 +74,7 @@ export interface MissingQuestion {
   topic?: string;
   topics?: undefined;
   summary?: undefined;
+  wording?: undefined;
   answer?: undefined;
   check?: undefined;
   subparts?: undefined;

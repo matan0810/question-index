@@ -5,12 +5,26 @@
 import { describe, it, expect } from 'vitest';
 import { COURSE_LIST } from '../index';
 import { FAMILY_ID, familyMembers, questionKey } from '../../utils/families';
-import { splitMath } from '../../math/latex';
+import { renderLatex, splitMath } from '../../math/latex';
+import type { FullQuestion } from '../types';
 import { questionKeysByTopic } from '../../utils/insights';
 import { courseLadders } from '../../utils/ladder';
 import { topicPriority } from '../../utils/priority';
 import { reservedCodes } from '../../utils/reserved';
 import { practiceTopics } from '../../utils/studyPlan';
+
+/** The paper's full wording of a question, where it was copied. */
+const wordingTexts = (q: FullQuestion): string[] => [
+  q.wording?.text ?? '',
+  ...(q.wording?.parts ?? []).map((p) => p.text),
+];
+
+/** Every text of a question a student reads: its summary, its parts' and its full wording. */
+const shownTexts = (q: FullQuestion): string[] => [
+  q.summary,
+  ...(q.subparts ?? []).map((s) => s.summary ?? ''),
+  ...wordingTexts(q),
+];
 
 describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
   const { EXAMS, TOPIC_HE, QUESTION_TYPES, CHAPTERS, TRAPS } = course;
@@ -108,6 +122,25 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
     },
   );
 
+  // Every formula of the paper's wording renders, so a student never meets raw LaTeX.
+  it('renders every formula of its full wording', () => {
+    for (const [where, q] of allQuestions)
+      for (const text of wordingTexts(q))
+        for (const p of splitMath(text).filter((p) => p.math))
+          expect(renderLatex(p.text), `${where}: ${p.text}`).not.toBeNull();
+  });
+
+  // The wording's parts are the paper's; a tagged part is named the same, so a filter can
+  // single it out in either form.
+  it.each(allQuestions.filter(([, q]) => q.wording?.parts && q.subparts))(
+    '%s words every tagged part',
+    (_key, q) => {
+      const worded = new Set((q.wording?.parts ?? []).map((p) => p.id));
+      expect(worded.size, 'each part once').toBe(q.wording?.parts?.length);
+      for (const sp of q.subparts ?? []) expect(worded, sp.id).toContain(sp.id);
+    },
+  );
+
   it.each(allQuestions)('%s has its text', (_key, q) => {
     expect(q.summary.trim()).not.toBe('');
   });
@@ -178,7 +211,7 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
   // note in the text itself would reach the student as English.
   it('keeps notes for the data out of the text a student reads', () => {
     for (const [where, q] of allQuestions)
-      for (const text of [q.summary, ...(q.subparts ?? []).map((s) => s.summary ?? '')])
+      for (const text of shownTexts(q))
         for (const p of splitMath(text).filter((p) => !p.math))
           expect(p.text, where).not.toMatch(/EXCLUDED|TODO|\[[A-Z]+\]/);
   });
@@ -192,7 +225,7 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
   // Outside $…$ the text is shown as it is: a LaTeX command there reaches the student raw.
   it('keeps LaTeX inside its formulas', () => {
     for (const [where, q] of allQuestions)
-      for (const text of [q.summary, ...(q.subparts ?? []).map((s) => s.summary ?? '')]) {
+      for (const text of shownTexts(q)) {
         const prose = splitMath(text).filter((p) => !p.math);
         for (const p of prose) expect(p.text, where).not.toMatch(/\\[a-zA-Z;,!"]/);
       }
@@ -211,9 +244,7 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
       /^\s*\\(Rightarrow|implies|Longrightarrow)\b|\\(Rightarrow|implies|Longrightarrow)\s*$/;
     const texts: [string, string][] = [
       ...allQuestions.flatMap(([where, q]) =>
-        [q.summary, ...(q.subparts ?? []).map((s) => s.summary ?? '')].map(
-          (t) => [where, t] as [string, string],
-        ),
+        shownTexts(q).map((t) => [where, t] as [string, string]),
       ),
       ...TRAPS.flatMap((t) => [t.t, t.n].map((x) => [t.id, x] as [string, string])),
     ];

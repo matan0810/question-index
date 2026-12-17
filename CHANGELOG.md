@@ -24,6 +24,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   until opened. The card and the simulation follow it.
 - "כתבו לנו" in the settings: a few words to us about the course, a lecturer missing or a
   format that changed.
+- The full wording of the paper: a question copied from its exam shows "לנוסח המלא" under
+  its summary, and the simulation sets it as the paper did. Calculus 2 starts, newest exams
+  first; the other courses follow.
 - Calculus 2 (80132): every part of a question (351 parts) has its own type and topic, as in
   the other courses, so a question whose parts ask different things is found and counted under
   each.

@@ -376,6 +376,8 @@ export const STRINGS = {
   examsPager: 'מעבר בין מבחנים',
   examsVerified: 'נבדק מול המקור',
   examsMissing: 'תוכן השאלה אבד ואינו זמין במקורות',
+  wordingFull: 'לנוסח המלא',
+  wordingShort: 'לתקציר',
   examsExcluded: 'לא בחומר',
   studyDone: 'פתרתי',
   studyHard: 'קשה',
