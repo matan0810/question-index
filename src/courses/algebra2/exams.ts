@@ -3729,6 +3729,30 @@ export const EXAMS: ExamEntry[] = [
             summary: 'בסיס $B$ עם מטריצת גרם אלכסונית',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'נתונה מטריצה $A=[a_j^i]\\in M_n(\\mathbb{R})$. אלו מהטענות הבאות נכונות? אם הטענה נכונה, הוכיחו אותה. אם לא, הביאו דוגמה נגדית.',
+            },
+            {
+              id: 'א.i',
+              text: 'אם $a_1^i+a_2^i+\\dots+a_n^i=a_1^k+a_2^k+\\dots+a_n^k$ לכל $1\\le i,k\\le n$, אז ל-$A$ יש ערך עצמי.',
+            },
+            {
+              id: 'א.ii',
+              text: 'אם $a_l^1+a_l^2+\\dots+a_l^n=a_j^1+a_j^2+\\dots+a_j^n$ לכל $1\\le l,j\\le n$, אז ל-$A$ יש ערך עצמי.',
+            },
+            {
+              id: 'א.iii',
+              text: 'אם $(a_l^1)^2+(a_l^2)^2+\\dots+(a_l^n)^2=(a_j^1)^2+(a_j^2)^2+\\dots+(a_j^n)^2$ לכל $1\\le l,j\\le n$, אז ל-$A$ יש ערך עצמי.',
+            },
+            {
+              id: 'ב',
+              text: 'תבנית בילינארית סימטרית $g:\\mathbb{R}^3_{col}\\times\\mathbb{R}^3_{col}\\to\\mathbb{R}$ מוגדרת ע"י $g\\left(\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\end{bmatrix},\\begin{bmatrix}y_1\\\\y_2\\\\y_3\\end{bmatrix}\\right)=x_1y_1+3x_2y_1+3x_1y_2+9x_2y_2+2x_3y_2+2x_2y_3$. מצאו בסיס $B$ של $\\mathbb{R}^3_{col}$ כך שמטריצת גרם (Gram) של $g$ בבסיס $B$ היא אלכסונית.',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -3757,6 +3781,21 @@ export const EXAMS: ExamEntry[] = [
             summary: 'האם $A$ לכסינה ב-$M_4(\\mathbb{C})$?',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב מכפלה פנימית ו-$f:V\\to V$ אופרטור לינארי. הוכיחו כי התנאים הבאים שקולים: תנאי 1: $\\langle f(v)\\mid f(w)\\rangle=\\langle v\\mid w\\rangle$ לכל $v,w\\in V$. תנאי 2: $\\langle f(v)\\mid f(v)\\rangle=\\langle v\\mid v\\rangle$ לכל $v\\in V$, קרי הנורמה של $f(v)$ שווה לנורמה של $v$ לכל $v\\in V$.',
+            },
+            {
+              id: 'ב',
+              text: 'נתונה $A=\\begin{bmatrix}1&1&1&-1\\\\-1&1&-1&1\\\\0&0&-1&1\\\\0&0&-1&-1\\end{bmatrix}\\in M_4(\\mathbb{C})$.',
+            },
+            { id: 'ב.i', text: 'חשבו את הפולינום האופייני של $A$.' },
+            { id: 'ב.ii', text: 'מצאו את כל הערכים העצמיים של $A$ ב-$\\mathbb{C}$.' },
+            { id: 'ב.iii', text: 'האם $A$ דומה למטריצה אלכסונית ב-$M_4(\\mathbb{C})$?' },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -3790,6 +3829,28 @@ export const EXAMS: ExamEntry[] = [
             summary: 'מטריצת $P_W$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב מכפלה פנימית ממימד סופי, $U\\subseteq V$ תת מרחב של $V$, $U^{\\perp}$ המשלים הניצב ל-$U$, $P_U$ ההטלה האורתוגונלית על $U$, ו-$P_{U^{\\perp}}$ ההטלה האורתוגונלית על $U^{\\perp}$. הוכיחו כי:',
+            },
+            { id: 'א.i', text: '$P_U+P_{U^{\\perp}}=Id_V$' },
+            { id: 'א.ii', text: '$P_U\\circ P_{U^{\\perp}}=0$' },
+            {
+              id: 'ב',
+              text: 'נתבונן ב-$\\mathbb{R}^5_{col}$ עם המכפלה הפנימית הסטנדרטית. נגדיר $U=\\mathrm{Span}\\left(\\begin{bmatrix}1\\\\1\\\\1\\\\1\\\\1\\end{bmatrix}\\right)$, $W=\\left\\{\\begin{bmatrix}x_1\\\\x_2\\\\x_3\\\\x_4\\\\x_5\\end{bmatrix}\\in\\mathbb{R}^5_{col}\\mid x_1+x_2+x_3+x_4+x_5=0\\right\\}$.',
+            },
+            {
+              id: 'ב.i',
+              text: 'חשבו את המטריצה של $P_U$ ביחס לבסיס הסטנדרטי של $\\mathbb{R}^5_{col}$, כאשר $P_U$ היא ההטלה האורתוגונלית על $U$.',
+            },
+            {
+              id: 'ב.ii',
+              text: 'חשבו את המטריצה של $P_W$ ביחס לבסיס הסטנדרטי של $\\mathbb{R}^5_{col}$, כאשר $P_W$ היא ההטלה האורתוגונלית על $W$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -3814,6 +3875,24 @@ export const EXAMS: ExamEntry[] = [
             summary: '$P$ הפיכה: $J=P^{-1}AP$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב מכפלה פנימית ממימד סופי, $f:V\\to V$ אופרטור לינארי על $V$, ו-$W\\subseteq V$ תת-מרחב $f$-אינווריאנטי. הוכיחו כי $W^{\\perp}$ הוא תת-מרחב $f^*$-אינווריאנטי.',
+            },
+            {
+              id: 'ב',
+              text: 'נתונה המטריצה הנילפוטנטית $A=\\begin{bmatrix}-2&1&0&-1\\\\-2&1&0&-1\\\\-2&1&0&-1\\\\2&-1&0&1\\end{bmatrix}\\in M_4(\\mathbb{R})$.',
+            },
+            { id: 'ב.i', text: 'מצאו $k\\in\\mathbb{N}$ מינימלי אשר מקיים $A^k=0$.' },
+            { id: 'ב.ii', text: "מצאו מטריצה $J$ בצורת ז'ורדן אשר דומה למטריצה $A$." },
+            {
+              id: 'ב.iii',
+              text: 'מצאו מטריצה הפיכה $P\\in M_4(\\mathbb{R})$ כך שמתקיים $J=P^{-1}AP$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -3847,6 +3926,28 @@ export const EXAMS: ExamEntry[] = [
             summary: '$O$ אורתוגונלית: $O^{-1}AO$ אלכסונית',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $V=\\mathbb{R}_{\\le3}[X]$ מרחב הפולינומים מדרגה לכל היותר 3 מעל $\\mathbb{R}$. ידוע כי הנוסחה $\\langle P\\mid Q\\rangle=\\int_{-1}^1P(t)Q(t)\\,dt$ מגדירה מכפלה פנימית על $V$ (אין צורך להוכיח זאת). אלו מהנוסחאות הבאות מגדירות מכפלה פנימית? אם הנוסחה מגדירה מכפלה פנימית, הוכיחו זאת. אם לא, נמקו מדוע.',
+            },
+            { id: 'א.i', text: "$h(P,Q):=\\int_{-1}^1[P'(t)Q(t)+P(t)Q'(t)]\\,dt$" },
+            { id: 'א.ii', text: "$k(P,Q):=P(0)Q(0)+\\int_{-1}^1P'(t)Q'(t)dt$" },
+            {
+              id: 'ב',
+              text: 'נתונה המטריצה $A=\\begin{bmatrix}0&2&2\\\\2&0&2\\\\2&2&0\\end{bmatrix}\\in M_3(\\mathbb{R})$ עם ערכים עצמיים $-2,4$.',
+            },
+            {
+              id: 'ב.i',
+              text: 'מצאו בסיס של $\\mathbb{R}^3_{col}$ שמורכב מוקטורים עצמיים של $A$.',
+            },
+            {
+              id: 'ב.ii',
+              text: 'מצאו מטריצה אורתוגונלית $O\\in M_3(\\mathbb{R})$ ומטריצה אלכסונית $D\\in M_3(\\mathbb{R})$ כך ש-$D=O^{-1}AO$.',
+            },
+          ],
+        },
       },
     ],
   },
@@ -3890,6 +3991,18 @@ export const EXAMS: ExamEntry[] = [
             summary: "מטריצת $P_U$ ב-בסיס סטנ'",
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב מכפלה פנימית ו-$(b_1,b_2,b_3)$ סדרה בלתי תלויה לינארית של וקטורים ב-$V$. הוכיחו כי קיימת סדרה אורתונורמלית $(u_1,u_2,u_3)$ כך ש-$\\mathrm{Span}(u_1)=\\mathrm{Span}(b_1)$, $\\mathrm{Span}(u_1,u_2)=\\mathrm{Span}(b_1,b_2)$, ו-$\\mathrm{Span}(u_1,u_2,u_3)=\\mathrm{Span}(b_1,b_2,b_3)$.',
+            },
+            {
+              id: 'ב',
+              text: 'נתבונן ב-$\\mathbb{R}^4_{\\mathrm{col}}$ עם המכפלה הפנימית הסטנדרטית. יהי $U\\subset\\mathbb{R}^4_{\\mathrm{col}}$ אוסף הפתרונות של המערכת ההומוגנית $\\begin{cases}x+y+z+t&=0\\\\x-t&=0\\end{cases}$. תהי $P_U$ ההטלה האורתוגונלית של $\\mathbb{R}^4_{\\mathrm{col}}$ על $U$. מצאו את המטריצה $A$ המייצגת את $P_U$ ביחס לבסיס הסטנדרטי של $\\mathbb{R}^4_{\\mathrm{col}}$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -3907,6 +4020,20 @@ export const EXAMS: ExamEntry[] = [
           { id: 'ב.i', type: 'compute', topic: 'eigenvalue_definition', summary: 'ע"ע של $f$' },
           { id: 'ב.ii', type: 'compute', topic: 'diagonalization', summary: 'האם $f$ לכסין?' },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{R}$, $U\\subseteq V$ תת-מרחב, ו-$P_U$ ההטלה האורתוגונלית של $V$ על $U$. הוכיחו כי לכל $u\\in U$ ו-$v\\in V$ מתקיים $|v-P_U(v)|\\le|v-u|$, כאשר $|w|$ מסמנת את הנורמה של וקטור $w$.',
+            },
+            {
+              id: 'ב',
+              text: 'יהיו $V=\\mathbb{R}_{\\le3}[X]$ מרחב הפולינומים מדרגה לכל היותר 3 ו-$f:V\\to V$ האופרטור המוגדר על ידי $f(a+bX+cX^2+dX^3):=aX+bX^2+cX^3$.',
+            },
+            { id: 'ב.i', text: 'הכריעו האם יש ל-$f$ ערכים עצמיים.' },
+            { id: 'ב.ii', text: 'הכריעו האם האופרטור $f$ לכסין.' },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -3923,6 +4050,18 @@ export const EXAMS: ExamEntry[] = [
           },
           { id: 'ב', type: 'compute', topic: 'bilinear_form', summary: '$P$: $P^tAP=I$' },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{C}$, $f:V\\to V$ אופרטור לינארי צמוד לעצמו, ו-$\\lambda,\\mu\\in\\mathbb{C}$ שני ערכים עצמיים שונים זה מזה של $f$ עם $u,v\\in V$ וקטורים עצמיים בהתאמה. הוכיחו כי $\\langle u|v\\rangle=0$.',
+            },
+            {
+              id: 'ב',
+              text: 'תהי $A=\\begin{bmatrix}1&\\alpha\\\\\\alpha&0\\end{bmatrix}\\in M_2(\\mathbb{C})$ עם $\\alpha=1+i\\sqrt3$. מצאו $P\\in M_2(\\mathbb{C})$ הפיכה כך ש-$P^tAP=\\begin{bmatrix}1&0\\\\0&1\\end{bmatrix}$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -3956,6 +4095,24 @@ export const EXAMS: ExamEntry[] = [
             summary: '$A$ לכסינה',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{R}$ ו-$f:V\\to V$ אופרטור לינארי על $V$ המקיים $f^3=Id_V$. הוכיחו כי $g(u,v):=\\langle u|v\\rangle+\\langle fu|fv\\rangle+\\langle f^2u|f^2v\\rangle$ עבור $u,v\\in V$ מגדירה מכפלה פנימית על $V$ וש-$f$ אופרטור אורתוגונלי ביחס ל-$g$.',
+            },
+            {
+              id: 'ב',
+              text: 'נתונה $A=\\begin{bmatrix}a&1&1&1&1\\\\1&a&1&1&1\\\\1&1&a&1&1\\\\1&1&1&a&1\\\\1&1&1&1&a\\end{bmatrix}\\in M_5(\\mathbb{R})$.',
+            },
+            {
+              id: 'ב.i',
+              text: 'הראו כי $a-1$ הינו ערך עצמי של $A$ וחשבו את המימד של המרחב העצמי $V_{a-1}$ המתאים לערך עצמי זה.',
+            },
+            { id: 'ב.ii', text: 'הראו כי $a+4$ הינו ערך עצמי של $A$.' },
+            { id: 'ב.iii', text: 'הראו כי $A$ מטריצה לכסינה.' },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -3984,6 +4141,20 @@ export const EXAMS: ExamEntry[] = [
             summary: '$100a+10b+c<101\\sqrt{a^2+b^2+c^2}$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$, $f,g:V\\to V$ שני אופרטורים לינאריים על $V$, ו-$v\\in V$ וקטור עצמי של $f$ ושל $g\\circ f$ בו זמנית (לא בהכרח עם אותו ערך עצמי). אילו מהטענות הבאות נכונות? אם הטענה נכונה, הוכיחו אותה. אם לא, הביאו דוגמה נגדית.',
+            },
+            { id: 'א.i', text: 'אם $g$ הפיך, אז $v$ וקטור עצמי של $g$.' },
+            { id: 'א.ii', text: 'אם $f$ הפיך, אז $v$ וקטור עצמי של $g$.' },
+            {
+              id: 'ב',
+              text: 'הוכיחו כי אי-השוויון $100a+10b+c<101\\sqrt{a^2+b^2+c^2}$ מתקיים לכל $a,b,c\\in\\mathbb{R}$ שאינם כולם $0$.',
+            },
+          ],
+        },
       },
     ],
   },
@@ -4031,6 +4202,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$a,b,c$ עבורם $A$ לכסינה',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב מכפלה פנימית ממימד סופי, $T:V\\to V$ אופרטור לינארי. הוכיחו כי קיים אופרטור לינארי $T^*:V\\to V$ כך ש-$\\langle T^*(u)\\mid v\\rangle=\\langle u\\mid T(v)\\rangle$ לכל $u,v\\in V$.',
+            },
+            {
+              id: 'ב',
+              text: 'נתונה $A=\\begin{pmatrix}1&a&1&0\\\\0&1&b&2\\\\0&0&2&c\\\\0&0&0&2\\end{pmatrix}\\in M_4(\\mathbb{R})$. קבעו עבור אלו $a,b,c\\in\\mathbb{R}$ המטריצה $A$ לכסינה.',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -4053,6 +4236,26 @@ export const EXAMS: ExamEntry[] = [
           },
           { id: 'ב.ii', type: 'compute', topic: 'gram_schmidt', summary: "גרם-שמידט על בסיס סטנ'" },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב וקטורי מעל שדה $\\mathbb{F}$, $T:V\\to V$ אופרטור נילפוטנטי, $0\\ne v\\in V$, $k\\in\\mathbb{N}$ מינימלי כך ש-$T^k(v)=0$. הוכיחו כי $\\{v,\\dots,T^{k-1}(v)\\}$ בת"ל.',
+            },
+            {
+              id: 'ב',
+              text: 'העתקה דו-מקומית $\\langle\\cdot\\mid\\cdot\\rangle:\\mathbb{R}^2\\times\\mathbb{R}^2\\to\\mathbb{R}$ נתונה על ידי $\\left\\langle\\begin{pmatrix}x_1\\\\x_2\\end{pmatrix}\\middle|\\begin{pmatrix}y_1\\\\y_2\\end{pmatrix}\\right\\rangle:=5x_1y_1+2x_2y_1+2x_1y_2+x_2y_2$.',
+            },
+            {
+              id: 'ב.i',
+              text: 'הראו כי $\\langle\\cdot\\mid\\cdot\\rangle$ מגדירה מכפלה פנימית על $\\mathbb{R}^2$.',
+            },
+            {
+              id: 'ב.ii',
+              text: 'הפעילו את תהליך גראם-שמידט על הבסיס הסטנדרטי של $\\mathbb{R}^2$ כדי לקבל בסיס אורתונורמלי של $\\mathbb{R}^2$ ביחס ל-$\\langle\\cdot\\mid\\cdot\\rangle$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -4076,6 +4279,20 @@ export const EXAMS: ExamEntry[] = [
           },
           { id: 'ב', type: 'compute', topic: 'jordan_form', summary: 'האם $A,B$ דומות?' },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב וקטורי מעל שדה $\\mathbb{F}$ עם $char\\,\\mathbb{F}\\ne2$, $g$ תבנית בילינארית סימטרית על $V$, ו-$q$ התבנית הריבועית שמתאימה ל-$g$. הוכיחו כי',
+            },
+            { id: 'א.i', text: '$g(u,v)=\\frac{q(u+v)-q(u-v)}{4}$ לכל $u,v\\in V$.' },
+            { id: 'א.ii', text: 'אם $g\\ne0$, אז קיים $v\\in V$ כך ש-$q(v)\\ne0$.' },
+            {
+              id: 'ב',
+              text: 'נתונות $A=\\begin{pmatrix}0&0&0\\\\1&0&-4\\\\0&0&2\\end{pmatrix},B=\\begin{pmatrix}0&-2&0\\\\0&2&0\\\\1&-3&0\\end{pmatrix}\\in M_3(\\mathbb{C})$. האם המטריצות $A,B$ דומות?',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -4103,6 +4320,26 @@ export const EXAMS: ExamEntry[] = [
             summary: '$B$ סימטרית אי-שלילית: $B^2=A$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב וקטורי מעל שדה $\\mathbb{F}$, $T:V\\to V$ אופרטור לינארי, $\\lambda\\ne\\mu$ ערכים עצמיים של $T$, $v$ וקטור עצמי של $T$ (לאו דווקא שייך ל-$\\lambda$ או $\\mu$). הוכיחו כי אם $V_\\lambda+V_\\mu=V$ אז $v\\in V_\\lambda\\cup V_\\mu$.',
+            },
+            {
+              id: 'ב',
+              text: 'נתונה המטריצה $A=\\begin{pmatrix}9&12\\\\12&16\\end{pmatrix}\\in M_2(\\mathbb{R})$.',
+            },
+            {
+              id: 'ב.i',
+              text: 'מצאו מטריצה אורתוגונלית $O\\in M_2(\\mathbb{R})$ כך ש-$O^{-1}AO$ אלכסונית.',
+            },
+            {
+              id: 'ב.ii',
+              text: 'הראו כי $A$ אי-שלילית ומצאו מטריצה סימטרית אי-שלילית $B\\in M_2(\\mathbb{R})$ כך ש-$B^2=A$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -4136,6 +4373,26 @@ export const EXAMS: ExamEntry[] = [
             summary: '$3\\leq\\sqrt{(\\sum a^2)(\\sum b^2)}$ — קושי-שוורץ למטריצות',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א.i',
+              text: 'הוכיחו כי אם $A\\in M_n(\\mathbb{C})$ אז המטריצות $A$ ו-$-A$ חופפות.',
+            },
+            {
+              id: 'א.ii',
+              text: 'הביאו דוגמא של $0\\ne A\\in M_3(\\mathbb{R})$ כך שהמטריצות $A$ ו-$-A$ חופפות.',
+            },
+            {
+              id: 'א.iii',
+              text: 'הביאו דוגמא של $A\\in M_3(\\mathbb{R})$ כך שהמטריצות $A$ ו-$-A$ אינן חופפות.',
+            },
+            {
+              id: 'ב',
+              text: 'יהיו $B=(b_{i,j})_{i,j=1}^3,\\ A=(a_{i,j})_{i,j=1}^3\\in M_3(\\mathbb{R})$ מטריצות כך שמתקיים $A^tB=I$. הוכיחו כי $3\\le\\sqrt{\\left(\\sum_{i=1}^3\\sum_{i=1}^3a_{i,j}^2\\right)}\\sqrt{\\left(\\sum_{i=1}^3\\sum_{i=1}^3b_{i,j}^2\\right)}$',
+            },
+          ],
+        },
       },
     ],
   },
@@ -4185,6 +4442,23 @@ export const EXAMS: ExamEntry[] = [
             summary: "צורות ז'ורדן ספציפיות",
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{R}$, $l:V\\to\\mathbb{R}$ פונקציונל לינארי. הוכיחו כי קיים $u\\in V$ יחיד כך ש-$l(v)=\\langle u\\mid v\\rangle$ לכל $v\\in V$.',
+            },
+            {
+              id: 'ב',
+              text: 'מהו המספר המקסימלי של מטריצות $A\\in M_5(\\mathbb{C})$ אשר לא דומות זו לזו ומקיימות את התנאים הבאים:',
+            },
+            { id: 'ב.i', text: '$rk(A+2I)=4$,' },
+            {
+              id: 'ב.ii',
+              text: "הפולינום האופייני של $A$ הנו $p(x)=(x-1)^3(x+2)^2$? לכל אחת מהמטריצות הללו כתבו את צורת ז'ורדן שלה.",
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -4224,6 +4498,26 @@ export const EXAMS: ExamEntry[] = [
             summary: '$U$ אוניטרית: $U^{-1}AU$ אלכסונית',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$, $T:V\\to V$ אופרטור לינארי, $k\\in\\mathbb{N}$ כך ש-$Im\\,T^k=Im\\,T^{k+1}$. נסמן $Im\\,T^k=U$. הוכיחו כי',
+            },
+            { id: 'א.i', text: '$U$ תת-מרחב $T$ אינווריאנטי.' },
+            { id: 'א.ii', text: '$T_U:U\\to U$ הפיך.' },
+            {
+              id: 'ב',
+              text: 'תהי $A=\\begin{bmatrix}\\alpha&i\\alpha\\\\i\\alpha&\\alpha\\end{bmatrix}\\in M_2(\\mathbb{C})$ עם $\\alpha=\\frac{1}{\\sqrt2}$.',
+            },
+            { id: 'ב.i', text: 'האם $A$ צמודה לעצמה? נמקו.' },
+            { id: 'ב.ii', text: 'האם $A$ אוניטרית? נמקו.' },
+            {
+              id: 'ב.iii',
+              text: 'האם קיימת מטריצה אוניטרית $U\\in M_2(\\mathbb{C})$ כך ש-$U^{-1}AU$ אלכסונית? אם כן, מצאו מטריצה $U$ שכזאת.',
+            },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -4247,6 +4541,27 @@ export const EXAMS: ExamEntry[] = [
             summary: '$D$ אלכסונית, $B$: $g$ מיוצגת ע"י $D$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{R}$, $(b_1,\\dots,b_n)$ בסיס אורתונורמלי של $V$, $T:V\\to V$ אופרטור לינארי. הוכיחו כי $T$ אורתוגונלי אם ורק אם $(T(b_1),\\dots,T(b_n))$ בסיס אורתונורמלי של $V$.',
+            },
+            {
+              id: 'ב',
+              text: 'תבנית בילינארית סימטרית $g$ על $\\mathbb{R}^{2n}$ מוגדרת באופן הבא $g(e_i,e_j)=-1$ כאשר $1\\le i,j\\le n$ או $n+1\\le i,j\\le2n$, ו-$g(e_i,e_j)=1$ אחרת. כאן $(e_1,\\dots,e_{2n})$ מסמן את הבסיס הסטנדרטי של $\\mathbb{R}^{2n}$.',
+            },
+            { id: 'ב.i', text: 'כתבו את המטריצה המייצגת של $g$ ביחס לבסיס הסטנדרטי.' },
+            {
+              id: 'ב.ii',
+              text: 'מצאו בסיס עבור הגרעין של $g$ (כלומר, עבור $\\{u\\in\\mathbb{R}^{2n}\\mid\\forall v\\in\\mathbb{R}^{2n},\\ g(u,v)=0\\}$).',
+            },
+            {
+              id: 'ב.iii',
+              text: 'מצאו מטריצה אלכסונית $D$ ובסיס $B$ של $\\mathbb{R}^{2n}$ כך שהמטריצה המייצגת של $g$ ביחס ל-$B$ תהיה שווה ל-$D$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -4280,6 +4595,27 @@ export const EXAMS: ExamEntry[] = [
             summary: 'בסיס אורתונורמלי ל-$\\mathbb{R}[X]_{\\leq 2}$ עם מ"פ אינטגרל',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב וקטורי מעל שדה $\\mathbb{F}$, $T:V\\to V$ אופרטור לינארי, $v\\in V$. נסמן $\\dim Z(T,v)=k$ (כלומר, המימד של התת-מרחב ה-$T$-צקלי הנוצר ע"י $v$).',
+            },
+            { id: 'א.i', text: 'הוכיחו כי $\\dim Z(T,T(v))=k$ או $\\dim Z(T,T(v))=k-1$.' },
+            {
+              id: 'א.ii',
+              text: 'הביאו דוגמא של $T:\\mathbb{R}^2\\to\\mathbb{R}^2$, $v\\in\\mathbb{R}^2$ כך ש-$k=2$ וגם $\\dim Z(T,T(v))=2$.',
+            },
+            {
+              id: 'א.iii',
+              text: 'הביאו דוגמא של $T:\\mathbb{R}^2\\to\\mathbb{R}^2$, $v\\in\\mathbb{R}^2$ כך ש-$k=2$ וגם $\\dim Z(T,T(v))=1$.',
+            },
+            {
+              id: 'ב',
+              text: 'נתבונן ב-$\\mathbb{R}[X]_{\\le2}$ (כלומר, מרחב הפולינומים הממשיים מדרגה קטנה או שווה ל-2) עם המכפלה הפנימית $\\langle\\cdot\\mid\\cdot\\rangle$ המוגדרת ע"י $\\langle P(X)\\mid Q(X)\\rangle=\\int_0^1P(X)\\cdot Q(X)dX$. מצאו בסיס אורתונורמלי כלשהו עבור $\\mathbb{R}[X]_{\\le2}$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
