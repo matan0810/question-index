@@ -4339,6 +4339,23 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\mathrm{Im}\\,p(f)=\\ker q(f)$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תהי $A\\in M_2(\\mathbb{R})$ מטריצה סימטרית. הוכיחו כי קיים $(u_1,u_2)$ בסיס אורתונורמלי של $\\mathbb{R}^2$ של וקטורים עצמיים של $A$.',
+            },
+            {
+              id: 'ב',
+              text: 'יהיו $p,q\\in\\mathbb{R}[X]$ נתונים על ידי $p(X)=(X-1)^2,\\ q(X)=(X-2)$',
+            },
+            { id: 'ב.i', text: 'מצאו $r,s\\in\\mathbb{R}[X]$ אשר מקיימים $rp+sq=1$' },
+            {
+              id: 'ב.ii',
+              text: 'יהי $f:V\\to V$ אופרטור לינארי על מרחב וקטורי מעל $\\mathbb{R}$ אשר מקיים $p(f)q(f)=0$. הוכיחו כי $\\mathrm{im}\\,p(f)=\\ker q(f)$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -4372,6 +4389,25 @@ export const EXAMS: ExamEntry[] = [
             summary: '$d(X^2,\\mathrm{Span}(1,X))$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$ כאשר $\\mathrm{char}(\\mathbb{F})\\ne2$ ו-$f:V\\to V$ אופרטור לינארי.',
+            },
+            { id: 'א.i', text: 'הגדירו: $f$ הינו שיקוף.' },
+            {
+              id: 'א.ii',
+              text: 'הוכיחו כי אם $f^2=1_V$ ($1_V$ הינו אופרטור הזהות על $V$) אזי $f$ הינו שיקוף.',
+            },
+            {
+              id: 'ב',
+              text: 'יהי $V=\\mathbb{R}_{\\le2}[X]$ מרחב הפולינומים עם מקדמים ממשיים מדרגה קטנה או שווה ל-2. על $V$ מוגדר מבנה של מרחב אוקלידי באמצעות המכפלה הפנימית $\\langle p\\mid q\\rangle:=p(-1)q(-1)+p(0)q(0)+p(1)q(1)$ לכל $p,q\\in\\mathbb{R}[X]$ (אין צורך להוכיח זאת).',
+            },
+            { id: 'ב.i', text: 'הפעילו את הליך Gram-Schmidt על הבסיס הסטנדרטי $(1,X,X^2)$.' },
+            { id: 'ב.ii', text: 'חשבו את המרחק $d(X^2,\\mathrm{Span}(1,X))$.' },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -4394,6 +4430,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'חשבו $A^{2019}\\binom{3}{1}$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$ ו-$f:V\\to V$ אופרטור לינארי. יהי $0\\ne v\\in V$ ו-$h\\in\\mathbb{N}$ כך שמתקיים $f^hv=0$, $f^{h-1}v\\ne0$. הוכיחו כי $(v,fv,\\dots,f^{h-1}v)$ סדרה בלתי תלויה לינארית ב-$V$.',
+            },
+            {
+              id: 'ב',
+              text: 'תהי $A=\\begin{bmatrix}1&2\\\\2&4\\end{bmatrix}\\in M_2(\\mathbb{R})$. חשבו את $A^{2019}\\begin{bmatrix}3\\\\1\\end{bmatrix}$',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -4422,6 +4470,26 @@ export const EXAMS: ExamEntry[] = [
             summary: '$U$ אוניטרית, $D$: $D=U^*AU$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$ ו-$g,f:V\\to V$ אופרטורים לינאריים מתחלפים, קרי מקיימים $gf=fg$. יהיו $\\lambda\\in\\sigma(f)$ ערך עצמי של $f$ ו-$V_\\lambda(f)=\\{v\\in V:fv=\\lambda v\\}$.',
+            },
+            {
+              id: 'א.i',
+              text: 'הוכיחו כי $V_\\lambda(f)$ הינו $g$-אינווריאנטי, קרי $gV_\\lambda(f)\\subseteq V_\\lambda(f)$.',
+            },
+            {
+              id: 'א.ii',
+              text: 'אם $\\mathbb{F}=\\mathbb{C}$ הוכיחו כי קיים $0\\ne v\\in V$ אשר הינו בו זמנית וקטור עצמי של $f$ ושל $g$ (לאו דווקא עם אותו ערך עצמי).',
+            },
+            {
+              id: 'ב',
+              text: 'נתונה המטריצה $A=\\begin{bmatrix}&-i\\\\i&\\end{bmatrix}\\in M_2(\\mathbb{C})$. מצאו מטריצה אוניטרית $U\\in M_2(\\mathbb{C})$ ומטריצה אלכסונית $D\\in M_2(\\mathbb{C})$ אשר מקיימות $D=U^*AU$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -4456,6 +4524,26 @@ export const EXAMS: ExamEntry[] = [
             summary: '$P$ הפיכה: $J=P^{-1}AP$',
           },
         ],
+        wording: {
+          parts: [
+            { id: 'א', text: 'יהיו $V$ מרחב אוקלידי ו-$f:V\\to V$ אופרטור לינארי.' },
+            { id: 'א.i', text: 'הגדירו: $f$ אופרטור אורתוגונלי.' },
+            {
+              id: 'א.ii',
+              text: 'הוכיחו כי $f$ אורתוגונלי אם ורק אם לכל $(u_1,\\dots,u_n)$ בסיס אורתונורמלי של $V$, $(fu_1,\\dots,fu_n)$ הינו בסיס אורתונורמלי של $V$.',
+            },
+            {
+              id: 'ב',
+              text: 'נתונה המטריצה $A=\\begin{bmatrix}5&2&1\\\\-1&2&-1\\\\-1&-2&3\\end{bmatrix}\\in M_3(\\mathbb{C})$. מתברר כי $m_{e_1}=m_{e_2}=m_{e_3}$, קרי שלושת הפולינומים המינימליים ביחס ל-$A$ של איברי הבסיס הסטנדרטי שווים.',
+            },
+            { id: 'ב.i', text: 'מצאו בסיס של $\\mathbb{R}^3$ שמורכב מוקטורים עצמיים של $A$.' },
+            { id: 'ב.ii', text: "מצאו מטריצה $J$ בצורת ז'ורדן אשר דומה למטריצה $A$." },
+            {
+              id: 'ב.iii',
+              text: 'מצאו מטריצה הפיכה $P\\in M_3(\\mathbb{C})$ כך שמתקיים $J=P^{-1}AP$.',
+            },
+          ],
+        },
       },
     ],
   },
@@ -4505,6 +4593,26 @@ export const EXAMS: ExamEntry[] = [
             summary: '$a$ עבורו $D=U^*AU$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$ ו-$f:V\\to V$ אופרטור לינארי. יהיו $\\lambda\\in\\mathbb{F}$ ו-$m(X)\\in\\mathbb{F}[X]$ הפולינום המינימלי של $f$. הוכיחו כי $\\lambda$ ערך עצמי של $f$ אם ורק אם $\\lambda$ שורש של $m(X)$.',
+            },
+            {
+              id: 'ב',
+              text: 'תהי $A=\\begin{bmatrix}1&-1\\\\1&a\\end{bmatrix}\\in M_2(\\mathbb{R})$.',
+            },
+            {
+              id: 'ב.i',
+              text: 'מצאו את קבוצת המספרים $a\\in\\mathbb{R}$ עבורם קיימת מטריצה אורתוגונלית $O\\in M_2(\\mathbb{R})$ ומטריצה אלכסונית $D\\in M_2(\\mathbb{R})$ כך ש-$D=O^tAO$.',
+            },
+            {
+              id: 'ב.ii',
+              text: 'מצאו את קבוצת המספרים $a\\in\\mathbb{R}$ עבורם קיימת מטריצה אוניטרית $U\\in M_2(\\mathbb{C})$ ומטריצה אלכסונית $D\\in M_2(\\mathbb{C})$ כך ש-$D=U^*AU$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -4529,6 +4637,25 @@ export const EXAMS: ExamEntry[] = [
           { id: 'ב.i', type: 'compute', topic: 'jordan_form', summary: "$J$ ז'ורדן" },
           { id: 'ב.ii', type: 'compute', topic: 'jordan_form', summary: '$P$: $J=P^{-1}AP$' },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$ ו-$f:V\\to V$ אופרטור לינארי.',
+            },
+            { id: 'א.i', text: 'הגדירו: $f$ הינו הטלה.' },
+            { id: 'א.ii', text: 'הוכיחו כי אם $f^2=f$ אזי $f$ הינו הטלה.' },
+            {
+              id: 'ב',
+              text: 'תהי $A=\\begin{bmatrix}1&0&0\\\\0&4&-1\\\\0&1&2\\end{bmatrix}\\in M_3(\\mathbb{R})$.',
+            },
+            { id: 'ב.i', text: "מצאו מטריצה $J$ בצורת ז'ורדן אשר דומה למטריצה $A$." },
+            {
+              id: 'ב.ii',
+              text: 'מצאו מטריצה הפיכה $P\\in M_3(\\mathbb{R})$ כך שמתקיים $J=P^{-1}AP$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -4547,6 +4674,23 @@ export const EXAMS: ExamEntry[] = [
           { id: 'ב.i', type: 'compute', topic: 'norm_basics', summary: 'נורמה של מטריצה' },
           { id: 'ב.ii', type: 'compute', topic: 'orthogonal_projection', summary: 'מרחק מ-Span' },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$ ו-$f:V\\to V$ אופרטור לינארי. יהיו $p,q\\in\\mathbb{F}[X]$ זרים זה לזה, קרי $\\gcd(p,q)=1$. הוכיחו כי אם $p(f)q(f)=0$ אז $V=\\ker p(f)\\oplus\\ker q(f)$.',
+            },
+            {
+              id: 'ב',
+              text: 'יהי $V=M_2(\\mathbb{R})$ עם המבנה של מרחב אוקלידי שמוגדר באמצעות המכפלה הפנימית $\\langle A\\mid B\\rangle:=\\mathrm{tr}(A^tB)$ לכל $A,B\\in M_2(\\mathbb{R})$.',
+            },
+            { id: 'ב.i', text: 'חשבו את הנורמה של $\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}$.' },
+            {
+              id: 'ב.ii',
+              text: 'חשבו את המרחק $d\\left(\\begin{bmatrix}8&2\\\\2&8\\end{bmatrix},\\mathrm{Span}\\left(\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}\\right)\\right)$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -4568,6 +4712,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$U$ אוניטרית: $D=U^*AU$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$ ו-$f:V\\to V$ אופרטור לינארי. תהי $(v_1,\\dots,v_n)$ סדרת וקטורים עצמיים של $f$ עם $(\\lambda_1,\\dots,\\lambda_n)$ סדרת ערכים עצמיים בהתאמה. הוכיחו כי אם כל הערכים העצמיים שונים זה מזה אז $(v_1,\\dots,v_n)$ סדרה בלתי תלויה לינארית.',
+            },
+            {
+              id: 'ב',
+              text: 'נתונה המטריצה $A=\\begin{bmatrix}1&1-i\\\\1+i&0\\end{bmatrix}\\in M_2(\\mathbb{C})$. מצאו מטריצה אוניטרית $U\\in M_2(\\mathbb{C})$ ומטריצה אלכסונית $D\\in M_2(\\mathbb{C})$ אשר מקיימות $D=U^*AU$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -4597,6 +4753,32 @@ export const EXAMS: ExamEntry[] = [
           { id: 'ב.ii', type: 'compute', topic: 'jordan_chain', summary: 'בסיס שרשרות ל-$f^2$' },
           { id: 'ב.iii', type: 'compute', topic: 'jordan_form', summary: 'מטריצת $f^2$ בבסיס' },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $V$ מרחב הרמיטי (מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{C}$) ו-$f:V\\to V$ אופרטור לינארי.',
+            },
+            {
+              id: 'א.i',
+              text: 'הוכיחו כי $\\sigma(f)\\ne\\emptyset$, קרי ל-$f$ יש ערך עצמי ב-$\\mathbb{C}$.',
+            },
+            { id: 'א.ii', text: 'הוכיחו כי אם $f^*=f$ אז כל הערכים העצמיים של $f$ הם ממשיים.' },
+            {
+              id: 'ב',
+              text: 'יהיו $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$ ו-$f:V\\to V$ אופרטור נילפוטנטי. נתון כי הסדרה $(v_1,v_2,v_3,v_4,v_5,v_6)$ הינה בסיס שרשראות של $f$: $v_1\\mapsto v_2\\mapsto v_3\\mapsto0$, $v_4\\mapsto v_5\\mapsto v_6\\mapsto0$',
+            },
+            { id: 'ב.i', text: 'מהו הגובה של האופרטור $f$?' },
+            {
+              id: 'ב.ii',
+              text: 'צרו בסיס שרשראות לאופרטור $f^2$ באמצעות הסדרה $(v_1,v_2,v_3,v_4,v_5,v_6)$.',
+            },
+            {
+              id: 'ב.iii',
+              text: 'מצאו את המטריצה המייצגת את האופרטור $f^2$ בבסיס שמצאתם בסעיף הקודם.',
+            },
+          ],
+        },
       },
     ],
   },
@@ -4648,6 +4830,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'האם $A,B$ דומות?',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $V$ מרחב מכפלה פנימית מעל $\\mathbb{C}$. נסחו והוכיחו את אי-שוויון קושי שוורץ.',
+            },
+            {
+              id: 'ב',
+              text: 'נתונות שתי המטריצות $A=\\begin{bmatrix}7&-4&0&0\\\\9&-5&0&0\\\\-5&3&1&0\\\\-10&6&0&1\\end{bmatrix}$ ו-$B=\\begin{bmatrix}-7&-5&0&8\\\\4&3&0&-4\\\\1&0&1&-1\\\\-6&-4&0&7\\end{bmatrix}$ ב-$M_4(\\mathbb{C})$. האם $A$ ו-$B$ דומות? נמקו!',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -4681,6 +4875,25 @@ export const EXAMS: ExamEntry[] = [
             summary: '$A,B$ חופפות מעל $\\mathbb{C}$?',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $V$ מרחב מכפלה פנימית לאו דווקא ממימד סופי. יהיו $T,S:V\\to V$ שני אופרטורים לינאריים.',
+            },
+            {
+              id: 'א.i',
+              text: 'נניח שלכל $u,v\\in V$ מתקיים $\\langle u,Tv\\rangle=\\langle u,Sv\\rangle$. הוכיחו כי $T=S$.',
+            },
+            { id: 'א.ii', text: 'הוכיחו: $(S\\circ T)^*=T^*\\circ S^*$.' },
+            {
+              id: 'ב',
+              text: 'נתונות שתי המטריצות $A=\\begin{bmatrix}0&-1&-1\\\\-1&2&1\\\\-1&1&2\\end{bmatrix}$ ו-$B=\\begin{bmatrix}1&-1&3\\\\-1&-2&2\\\\3&2&-6\\end{bmatrix}$.',
+            },
+            { id: 'ב.i', text: 'האם $A$ ו-$B$ חופפות על $\\mathbb{R}$?' },
+            { id: 'ב.ii', text: 'האם $A$ ו-$B$ חופפות על $\\mathbb{C}$?' },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -4699,6 +4912,26 @@ export const EXAMS: ExamEntry[] = [
           { id: 'ב.i', type: 'compute', topic: 'bilinear_form', summary: 'ו"ע ניצבים לעצמם' },
           { id: 'ב.ii', type: 'compute', topic: 'bilinear_form', summary: 'מימד ה-Span' },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $V$ מרחב וקטורי מעל שדה $\\mathbb{F}$ ו-$T:V\\to V$ אופרטור לינארי. יהיו $P,Q,R\\in\\mathbb{F}[X]$ כך ש-$P=Q\\cdot R$ ו-$\\gcd(Q,R)=1$. הוכיחו: אם $P(T)=0$ אז $V=\\ker Q(T)\\oplus\\ker R(T)$.',
+            },
+            {
+              id: 'ב',
+              text: 'התבנית הריבועית $q:\\mathbb{R}^4\\to\\mathbb{R}$ נתונה על ידי $q\\left(\\begin{bmatrix}x\\\\y\\\\z\\\\w\\end{bmatrix}\\right)=x^2+y^2-z^2$. תהי $g:\\mathbb{R}^4\\times\\mathbb{R}^4\\to\\mathbb{R}$ התבנית הבילינארית הסימטרית המתאימה ל-$q$.',
+            },
+            {
+              id: 'ב.i',
+              text: 'מצאו שני וקטורים בת"ל שכל אחד מהם ניצב לעצמו ואף אחד מהם איננו בגרעין של $g$.',
+            },
+            {
+              id: 'ב.ii',
+              text: 'מהו המימד של ה-Span של כל הוקטורים שניצבים לעצמם וגם אינם בגרעין של $g$? נמקו!',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -4727,6 +4960,25 @@ export const EXAMS: ExamEntry[] = [
             summary: 'השלמה לבסיס אורתונורמלי של $\\mathbb{R}^4$',
           },
         ],
+        wording: {
+          parts: [
+            { id: 'א', text: 'יהי $V$ מרחב וקטורי ממימד סופי ויהי $T:V\\to V$ אופרטור לינארי.' },
+            { id: 'א.i', text: 'הגדירו את המושג פולינום מינימלי של $T$.' },
+            { id: 'א.ii', text: 'הראו שהפולינום המינימלי של $T$ מחלק כל פולינום שמאפס את $T$.' },
+            {
+              id: 'ב',
+              text: 'ב-$\\mathbb{R}^4$ המצויד עם המכפלה הסקלרית נתונים הווקטורים $v_1=\\begin{bmatrix}1\\\\2\\\\-2\\\\0\\end{bmatrix},v_2=\\begin{bmatrix}-1\\\\2\\\\0\\\\0\\end{bmatrix},v_3=\\begin{bmatrix}1\\\\0\\\\-1\\\\1\\end{bmatrix}$.',
+            },
+            {
+              id: 'ב.i',
+              text: 'מצאו ל-$\\mathrm{sp}(v_1,v_2,v_3)$ בסיס אורתונורמלי $(b_1,b_2,b_3)$ כך ש-$\\mathrm{sp}(b_1)=\\mathrm{sp}(v_1)$ ו-$\\mathrm{sp}(b_1,b_2)=\\mathrm{sp}(v_1,v_2)$.',
+            },
+            {
+              id: 'ב.ii',
+              text: 'השלימו את $(b_1,b_2,b_3)$ לבסיס אורתונורמלי $(b_1,b_2,b_3,b_4)$ של $\\mathbb{R}^4$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -4751,6 +5003,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$A$ לכסינה ב-$\\mathbb{F}_3$?',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $V$ מרחב וקטורי מעל שדה $\\mathbb{F}$ ו-$T:V\\to V$ אופרטור לינארי. יהי $k\\in\\mathbb{N}$ ו-$\\{v_1,\\dots,v_k\\}\\subseteq V$ כך ש-$v_i$ וקטור עצמי של $T$ המתאים לערך העצמי $\\lambda_i$. הוכיחו: אם $\\lambda_i\\ne\\lambda_j$ עבור כל $1\\leqslant i\\ne j\\leqslant k$ אזי $\\{v_1,\\dots,v_k\\}$ בלתי תלויה לינארית.',
+            },
+            {
+              id: 'ב',
+              text: 'נתונה $A=\\begin{bmatrix}0&2&2\\\\2&1&2\\\\2&1&0\\end{bmatrix}\\in M_3(\\mathbb{F}_3)$ ($\\mathbb{F}_3$ הוא השדה עם 3 איברים). האם $A$ לכסינה? נמקו!',
+            },
+          ],
+        },
       },
     ],
   },
@@ -4798,6 +5062,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$A,B$: זהים בכל סטטיסטיקה אך לא דומות',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $(V,\\langle\\cdot,\\cdot\\rangle)$ ממ"פ מעל $\\mathbb{C}$ (לאו דווקא ממימד סופי). נסחו והוכיחו את אי-שוויון המשולש, כולל מתי יש שוויון.',
+            },
+            {
+              id: 'ב',
+              text: 'תנו דוגמה ל-$A,B\\in M_{n\\times n}(\\mathbb{C})$ בעלות אותו פולינום אופייני, אותו פולינום מינימלי ואותו ריבוי גיאומטרי לכל ערך עצמי, כך ש-$A$ ו-$B$ אינן דומות מעל $\\mathbb{C}$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -4833,6 +5109,23 @@ export const EXAMS: ExamEntry[] = [
             summary: '$A,B$ חופפות מעל $\\mathbb{R}$?',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א.i',
+              text: 'יהי $(V,\\langle\\cdot,\\cdot\\rangle)$ ממ"פ ממימד סופי מעל $\\mathbb{C}$ ויהי $T:V\\to V$ אופרטור לינארי. הגדירו: $T$ צמוד לעצמו.',
+            },
+            { id: 'א.ii', text: 'הוכיחו שהערכים העצמיים של אופרטור צמוד לעצמו הם ממשיים.' },
+            {
+              id: 'א.iii',
+              text: 'הוכיחו: וקטורים עצמיים המתאימים לערכים עצמיים שונים של אופרטור צמוד לעצמו ניצבים זה לזה.',
+            },
+            {
+              id: 'ב',
+              text: 'האם שתי המטריצות $A=\\begin{bmatrix}0&2&1&1\\\\2&0&1&-1\\\\1&1&0&0\\\\1&-1&0&-1\\end{bmatrix}$ ו-$B=\\begin{bmatrix}-1&0&-1&-1\\\\0&0&0&-1\\\\-1&0&-1&-2\\\\-1&-1&-2&-2\\end{bmatrix}$ ב-$M_{4\\times4}(\\mathbb{R})$ חופפות מעל $\\mathbb{R}$?',
+            },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -4856,6 +5149,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'בסיס אורתוגונלי עם וקטור איזוטרופי לא בגרעין?',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $\\mathbb{F}$ שדה, $n\\in\\mathbb{N}$ ו-$P=a_0+a_1X+\\dots+a_{n-1}X^{n-1}+X^n\\in\\mathbb{F}[X]$. תהי $A=\\begin{bmatrix}0&0&\\cdots&0&-a_0\\\\1&0&\\cdots&0&-a_1\\\\0&1&\\cdots&0&-a_2\\\\\\vdots&\\vdots&\\ddots&\\vdots&\\vdots\\\\0&0&\\cdots&1&-a_{n-1}\\end{bmatrix}\\in M_{n\\times n}(\\mathbb{F})$ המטריצה המלווה של $P$. הוכיחו ש-$P(A)=O_n$ וש-$Q(A)\\ne O_n$ עבור כל פולינום $Q\\in\\mathbb{F}[X]$ עם $0\\leqslant\\deg(Q)<n$.',
+            },
+            {
+              id: 'ב',
+              text: 'יהי $V$ מרחב וקטורי מעל שדה $\\mathbb{F}$, כאשר $\\mathrm{char}(\\mathbb{F})\\ne2$. תהי $g:V\\times V\\to\\mathbb{F}$ תבנית בילינארית על $V$. האם קיים בסיס $B$ של $V$ כך ש-$B$ אורתוגונלי ביחס ל-$g$ ומכיל וקטור $b_i$ שניצב לעצמו ואיננו בגרעין של $g$?',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -4889,6 +5194,28 @@ export const EXAMS: ExamEntry[] = [
             summary: '$T(P)=$ השארית של $P$ בחלוקה ב-$S$ — העתקה לינארית?',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $V$ ממ"פ מעל שדה $\\mathbb{F}$ (לאו דווקא ממימד סופי) ויהי $W$ תת-מרחב של $V$.',
+            },
+            { id: 'א.i', text: 'יהי $v\\in V$. הגדירו: $v_W$ הטלה אורתוגונלית של $v$ על $W$.' },
+            {
+              id: 'א.ii',
+              text: 'הוכיחו שאם $v_W$ הטלה אורתוגונלית של $v$ על $W$ אזי לכל $w\\in W$ מתקיים $\\|v-v_W\\|\\leqslant\\|v-w\\|$.',
+            },
+            { id: 'ב', text: 'הוכיחו או הפריכו את הטענות הבאות (אין קשר לוגי בין סעיפים):' },
+            {
+              id: 'ב.i',
+              text: 'נתון פולינום $P\\in\\mathbb{R}[X]$ שמקיים $P(1)=0$ ו-$P(-2)=5$. אזי $\\gcd(P,X^2+X-2)=X-1$.',
+            },
+            {
+              id: 'ב.ii',
+              text: 'יהי $\\mathbb{F}$ שדה ויהי $S\\in\\mathbb{F}[X]$ פולינום נתון. אזי הפונקציה $T:\\mathbb{F}[X]\\to\\mathbb{F}[X]$ המתאימה לכל פולינום $P$ את השארית של החילוק האוקלידי של $P$ ב-$S$ היא העתקה לינארית.',
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -4918,6 +5245,26 @@ export const EXAMS: ExamEntry[] = [
             summary: '$A$ לכסינה ב-$\\mathbb{F}_5$?',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $V$ מרחב וקטורי ממימד סופי ויהיו $U_1,\\dots,U_k$ תת-מרחבים שונים מ-$\\{\\vec0\\}$ של $V$. נסמן $U=U_1+\\dots+U_k$.',
+            },
+            {
+              id: 'א.i',
+              text: 'הגדירו: המשפחה של תת-מרחבים $(U_1,\\dots,U_k)$ בלתי תלויה לינארית.',
+            },
+            {
+              id: 'א.ii',
+              text: 'הוכיחו: אם $U_1,\\dots,U_k$ אינם בלתי תלויים לינארית אז $\\dim U<\\dim U_1+\\dots+\\dim U_k$. (זהו חלק ממשפט של ההרצאה. אסור כמובן להשתמש באותו המשפט.)',
+            },
+            {
+              id: 'ב',
+              text: 'נתונה $A=\\begin{bmatrix}3&0&0\\\\1&1&3\\\\2&1&4\\end{bmatrix}\\in M_{3\\times3}(\\mathbb{F}_5)$ ($\\mathbb{F}_5$ הוא השדה עם 5 איברים). האם $A$ לכסינה? נמקו!',
+            },
+          ],
+        },
       },
     ],
   },
