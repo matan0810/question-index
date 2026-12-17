@@ -436,6 +436,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_sequences',
         points: 25,
         summary: '$f_n$ רציפות על $[a,b]$ ו-$f_n\\to f$ במ"ש ⟹ $f$ רציפה',
+        wording: {
+          text: 'יהיו $f_n:[a,b]\\to\\mathbb{R}$ פונקציות רציפות בקטע $[a,b]$. בנוסף נניח שהסדרה $(f_n)$ מתכנסת במידה שווה לפונקציה $f$ באותו קטע. הוכיחו ש-$f$ רציפה בקטע $[a,b]$.',
+        },
       },
       {
         id: 'א2',
@@ -445,6 +448,9 @@ export const EXAMS: ExamEntry[] = [
         points: 25,
         summary:
           '$a_n$ חיובית יורדת לאפס ⟹ $\\sum(-1)^na_n$ מתכנס וסכומו $S$ מקיים $a_0-a_1\\le S\\le a_0$ (לייבניץ)',
+        wording: {
+          text: 'תהי $(a_n)_{n=0}^{\\infty}$ סדרה ב-$\\mathbb{R}$, חיובית ומונוטונית יורדת לאפס. הוכיחו כי הטור $\\sum_{n=0}^{\\infty}(-1)^na_n$ מתכנס וסכומו $S$ מקיים $a_0-a_1\\le S\\le a_0$.',
+        },
       },
       {
         id: 'ב3',
@@ -466,6 +472,16 @@ export const EXAMS: ExamEntry[] = [
             summary: '$g,h$ גזירות ⟹ $f$ דיפרנציאבילית',
           },
         ],
+        wording: {
+          text: 'יהיו $h$ ו-$g$ פונקציות מ-$\\mathbb{R}$ ל-$\\mathbb{R}$, ותהי $f:\\mathbb{R}^2\\to\\mathbb{R}$ הפונקציה המוגדרת על ידי $f(x,y)=g(x)+h(y)$.',
+          parts: [
+            { id: 'א', text: 'הוכיחו שאם $h$ ו-$g$ רציפות בכל נקודה אז $f$ רציפה בכל נקודה.' },
+            {
+              id: 'ב',
+              text: 'הוכיחו שאם $h$ ו-$g$ גזירות בכל נקודה אז $f$ גזירה (דיפרנציאבילית) בכל נקודה.',
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -489,6 +505,18 @@ export const EXAMS: ExamEntry[] = [
               '$\\frac{2}{3\\pi}\\le\\int_{2\\pi}^{3\\pi}\\frac{\\sin x}{x}dx\\le\\frac1\\pi$ (בלי פונקציה קדומה)',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תהי $f(x)=\\frac{-2x+2}{x^2+6x+13}$. מצאו פונקציה קדומה $F$ ל-$f$ כך ש-$F(-1)=-3\\ln2$.',
+            },
+            {
+              id: 'ב',
+              text: 'הראו ש-$\\frac{2}{3\\pi}\\le\\int_{2\\pi}^{3\\pi}\\frac{\\sin x}{x}\\,dx\\le\\frac{1}{\\pi}$. הערה: מומלץ לא לנסות לחשב את האינטגרל באמצעות פונקציה קדומה.',
+            },
+          ],
+        },
       },
       {
         id: 'ב5',
@@ -497,6 +525,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'power_series',
         points: 20,
         summary: 'רדיוס ותחום ההתכנסות של $\\sum\\frac{\\ln n}{\\sqrt{n^3-n+1}}x^n$',
+        wording: {
+          text: 'מצאו את רדיוס ההתכנסות ואת תחום ההתכנסות של טור החזקות $\\sum_{n=1}^{\\infty}\\frac{\\ln n}{\\sqrt{n^3-n+1}}x^n$.',
+        },
       },
       {
         id: 'ג6',
@@ -507,6 +538,21 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$f$ רציפה על $[0,\\infty)$: מה גורר התכנסות $\\int_0^\\infty f^2$ ($\\int f$ מתכנס וקיים $\\lim f$; $\\int f^3$; $f\\ge0$ יורדת; $\\int|f|$ ו-$\\int f^4$)',
+        wording: {
+          text: 'תהי $f:[0,\\infty)\\to\\mathbb{R}$ פונקציה רציפה. איזה מההיגדים הבאים גורר בהכרח שהאינטגרל $\\int_0^{\\infty}f^2(x)\\,dx$ מתכנס?',
+          parts: [
+            {
+              id: 'א',
+              text: '$\\int_0^{\\infty}f(x)\\,dx$ מתכנס וקיים הגבול $\\lim_{x\\to\\infty}f(x)$ ב-$\\mathbb{R}$.',
+            },
+            { id: 'ב', text: '$\\int_0^{\\infty}f^3(x)\\,dx$ מתכנס' },
+            { id: 'ג', text: '$0\\le f$ ומונוטונית יורדת במובן החזק (יורדת ממש).' },
+            {
+              id: 'ד',
+              text: '$\\int_0^{\\infty}|f(x)|\\,dx$ ו-$\\int_0^{\\infty}f^4(x)\\,dx$ מתכנסים.',
+            },
+          ],
+        },
       },
       {
         id: 'ג7',
@@ -516,6 +562,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'taylor',
         points: 5,
         summary: '$\\cos x=\\sum a_n(x-\\pi)^n$: מהו $a_2$',
+        wording: {
+          text: 'נרשום $\\cos x=\\sum_{n=0}^{\\infty}a_n(x-\\pi)^n$. מה הוא ערכו של $a_2$?',
+          parts: [
+            { id: 'א', text: '$1/2$' },
+            { id: 'ב', text: '$0$' },
+            { id: 'ג', text: '$-1/2$' },
+            { id: 'ד', text: '$-1$' },
+          ],
+        },
       },
       {
         id: 'ג8',
@@ -525,6 +580,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'improper_int',
         points: 5,
         summary: '$\\int_{-\\infty}^\\infty e^{-|x|}dx$',
+        wording: {
+          text: 'למה שווה $\\int_{-\\infty}^{\\infty}e^{-|x|}\\,dx$?',
+          parts: [
+            { id: 'א', text: 'האינטגרל איננו מתכנס.' },
+            { id: 'ב', text: '$1$' },
+            { id: 'ג', text: '$2$' },
+            { id: 'ד', text: '$3$' },
+          ],
+        },
       },
       {
         id: 'ג9',
@@ -535,6 +599,21 @@ export const EXAMS: ExamEntry[] = [
         topics: ['series_alt'],
         points: 5,
         summary: '$\\sum a_n$ מתכנס: מה נכון בהכרח על $\\sum a_na_{n+1}$ ו-$\\sum(-1)^na_na_{n+1}$',
+        wording: {
+          text: 'יהי $\\sum_{n=1}^{\\infty}a_n$ טור מתכנס. איזה מההיגדים הבאים נכון בהכרח?',
+          parts: [
+            { id: 'א', text: '$\\sum_{n=1}^{\\infty}a_na_{n+1}$ אף פעם לא מתכנס בהחלט.' },
+            {
+              id: 'ב',
+              text: 'אם $\\lim_{n\\to\\infty}a_n^2=0$ אז $\\sum_{n=1}^{\\infty}a_na_{n+1}$ מתכנס.',
+            },
+            { id: 'ג', text: '$\\sum_{n=1}^{\\infty}(-1)^na_na_{n+1}$ מתכנס.' },
+            {
+              id: 'ד',
+              text: 'אם $\\sum_{n=1}^{\\infty}a_n$ טור מתכנס בהחלט אז $\\sum_{n=1}^{\\infty}a_na_{n+1}$ מתכנס בהחלט.',
+            },
+          ],
+        },
       },
       {
         id: 'ג10',
@@ -545,6 +624,15 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$g=(x^2+y^2)\\sin\\frac{1}{x^2+y^2}$, $g(0)=0$: רציפות, נגזרות חלקיות ודיפרנציאביליות בראשית',
+        wording: {
+          text: 'נגדיר $g:\\mathbb{R}^2\\to\\mathbb{R}$ ע"י $0$ בראשית ו-$g(x,y)=(x^2+y^2)\\sin\\left(\\frac{1}{x^2+y^2}\\right)$ בכל נקודה אחרת. איזה מההיגדים הבאים נכון?',
+          parts: [
+            { id: 'א', text: '$g$ איננה רציפה בראשית.' },
+            { id: 'ב', text: 'ל-$g$ נגזרות חלקיות רציפות בראשית.' },
+            { id: 'ג', text: '$g$ גזירה בראשית, אך נגזרותיה החלקיות אינן רציפות שם.' },
+            { id: 'ד', text: '$g$ רציפה ובעלת נגזרות חלקיות בראשית, אולם אינה דיפרנציאבילית שם.' },
+          ],
+        },
       },
       {
         id: 'ג11',
@@ -554,6 +642,24 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_sequences',
         points: 5,
         summary: '$f_n(x)=e^{-(x-n)^2}$: איפה ההתכנסות במ"ש',
+        wording: {
+          text: 'נגדיר את סדרת הפונקציות $f_n(x)=e^{-(x-n)^2}$. איזה מההיגדים הבאים נכון?',
+          parts: [
+            { id: 'א', text: 'הסדרה מתכנסת במידה שווה ב-$\\mathbb{R}$.' },
+            {
+              id: 'ב',
+              text: 'הסדרה $(f_n)$ מתכנסת לכל $x\\in\\mathbb{R}$, אך לא מתכנסת במידה שווה באף קטע פתוח.',
+            },
+            {
+              id: 'ג',
+              text: 'הסדרה מתכנסת במידה שווה בכל קטע חסום ופתוח המוכל ב-$\\mathbb{R}$ אך איננה מתכנסת במידה שווה בכל $\\mathbb{R}$.',
+            },
+            {
+              id: 'ד',
+              text: 'הסדרה מתכנסת במידה שווה בכל קרן מהצורה $[a,\\infty)$ המוכלת ב-$\\mathbb{R}$ אך איננה מתכנסת במידה שווה בכל $\\mathbb{R}$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג12',
@@ -563,6 +669,24 @@ export const EXAMS: ExamEntry[] = [
         topic: 'riemann_sums',
         points: 5,
         summary: '$f$ רציפה על $[0,1]$: איזה ביטוי שווה ל-$\\int_0^1f$ (סכומי רימן)',
+        wording: {
+          text: 'תהי $f:[0,1]\\to\\mathbb{R}$ פונקציה רציפה. איזה מהביטויים הבאים מתאר את $\\int_0^1f(x)\\,dx$?',
+          parts: [
+            { id: 'א', text: '$\\lim_{n\\to\\infty}\\sum_{k=1}^{n}f\\left(\\frac{k}{n}\\right)$' },
+            {
+              id: 'ב',
+              text: '$\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{1}{n}f\\left(\\frac{k^2}{n^2}\\right)$',
+            },
+            {
+              id: 'ג',
+              text: '$\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{1}{k}f\\left(\\frac{k}{n}\\right)$',
+            },
+            {
+              id: 'ד',
+              text: '$\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{1}{n}f\\left(\\frac{2k-1}{2n}\\right)$',
+            },
+          ],
+        },
       },
     ],
   },
@@ -620,6 +744,13 @@ export const EXAMS: ExamEntry[] = [
             summary: '$f$ רציפה ב-$x_0$ ⟹ $F$ גזירה ב-$x_0$',
           },
         ],
+        wording: {
+          text: 'תהי $f$ פונקציה חסומה ואינטגרבילית בקטע $[a,b]$. נגדיר $F:[a,b]\\to\\mathbb{R}$ על ידי $F(t)=\\int_a^xf(t)\\,dt$.',
+          parts: [
+            { id: 'א', text: 'הוכיחו ש-$F$ רציפה בקטע $[a,b]$.' },
+            { id: 'ב', text: 'הוכיחו שאם $f$ רציפה בנקודה $x_0\\in(a,b)$ אז $F$ גזירה ב-$x_0$.' },
+          ],
+        },
       },
       {
         id: 'א2',
@@ -628,6 +759,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'multivariable',
         points: 25,
         summary: 'נגזרות חלקיות רציפות בסביבה של $(a,b)$ ⟹ $f$ דיפרנציאבילית ב-$(a,b)$',
+        wording: {
+          text: 'תהי $f:U\\subset\\mathbb{R}^2\\to\\mathbb{R}$ בעלת נגזרות חלקיות רציפות בסביבה פתוחה של הנקודה $(a,b)\\in U$. הוכיחו כי $f$ דיפרנציאבילית ב-$(a,b)$.',
+        },
       },
       {
         id: 'ב3',
@@ -655,6 +789,20 @@ export const EXAMS: ExamEntry[] = [
             summary: 'הראשית אינה קיצון מקומי (בלי משפט המיון)',
           },
         ],
+        wording: {
+          text: 'תהי $f:\\mathbb{R}^2\\to\\mathbb{R}$ מוגדרת על ידי $f(x,y)=\\begin{cases}\\frac{x^5y^3}{x^4+y^2}; & (x,y)\\neq(0,0)\\\\ 0; & x=0=y\\end{cases}$.',
+          parts: [
+            { id: 'א', text: 'מצאו את כל הנקודות בהן $f$ דיפרנציאבילית.' },
+            {
+              id: 'ב',
+              text: 'חשבו את הנגזרת הכיוונית של $f$ בכיוון הווקטור $\\vec{u}=\\begin{bmatrix}0.8\\\\-0.6\\end{bmatrix}$ בכל נקודה.',
+            },
+            {
+              id: 'ג',
+              text: 'הראו ללא שימוש במשפט המיון שהראשית איננה נקודת מקסימום מקומי ואיננה נקודת מינימום מקומי.',
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -678,6 +826,15 @@ export const EXAMS: ExamEntry[] = [
             summary: 'חשבו $\\int_0^1\\ln(1+x^2)dx$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'מצאו את כל הערכים של $a,b\\in\\mathbb{R}$ עבורם הטור $\\frac{1}{1^b}+\\frac{1}{2^b}+\\frac{a}{3^b}+\\cdots+\\frac{1}{(3k-2)^b}+\\frac{1}{(3k-1)^b}+\\frac{a}{(3k)^b}+\\cdots$ מתכנס.',
+            },
+            { id: 'ב', text: 'חשבו את $\\int_0^1\\ln(1+x^2)\\,dx$.' },
+          ],
+        },
       },
       {
         id: 'ב5',
@@ -705,6 +862,22 @@ export const EXAMS: ExamEntry[] = [
             summary: 'האם $(\\sin x)^n-(\\sin x)^{2n}$ מתכנסת במ"ש ב-$[\\pi/4,3\\pi/4]$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'מצאו את כל הערכים של $x\\in\\mathbb{R}$ עבורם סדרת הפונקציות $\\left((\\sin x)^n-(\\sin x)^{2n}\\right)_{n=1}^{\\infty}$ מתכנסת נקודתית.',
+            },
+            {
+              id: 'ב',
+              text: 'האם סדרת הפונקציות $(x^n-x^{2n})_{n=1}^{\\infty}$ מתכנסת במידה שווה ב-$[0,1]$?',
+            },
+            {
+              id: 'ג',
+              text: 'האם הסדרה $\\left((\\sin x)^n-(\\sin x)^{2n}\\right)_{n=1}^{\\infty}$ מתכנסת במידה שווה ב-$\\left[\\frac{\\pi}{4},\\frac{3\\pi}{4}\\right]$?',
+            },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -715,6 +888,15 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$h=g\\circ f$, $f:[0,1]\\to[2,3]$: מתי $h$ אינטגרבילית בהכרח (מונוטונית, רציפה, אינטגרבילית)',
+        wording: {
+          text: 'יהיו $f:[0,1]\\to[2,3]$ ו-$g:[2,3]\\to\\mathbb{R}$. תהי $h:[0,1]\\to\\mathbb{R}$ מוגדרת על ידי $h(x)=g(f(x))$. איזה מההיגדים הבאים בהכרח נכון?',
+          parts: [
+            { id: 'א', text: 'אם $g$ מונוטונית ו-$f$ אינטגרבילית אז $h$ אינטגרבילית.' },
+            { id: 'ב', text: 'אם $f$ אינטגרבילית ו-$g$ רציפה אז $h$ אינטגרבילית.' },
+            { id: 'ג', text: 'אם $f$ רציפה ו-$g$ אינטגרבילית אז $h$ אינטגרבילית.' },
+            { id: 'ד', text: 'אם $g$ אינטגרבילית ו-$f$ מונוטונית אז $h$ אינטגרבילית.' },
+          ],
+        },
       },
       {
         id: 'ג7',
@@ -725,6 +907,15 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           'רדיוסי ההתכנסות של $\\sum a_nx^n$ ו-$\\sum b_nx^n$ הם 1 ו-2: הרדיוס של $\\sum(a_n+b_n)x^n$',
+        wording: {
+          text: 'רדיוס ההתכנסות של $\\sum_{n=0}^{\\infty}a_nx^n$ הוא $1$ ורדיוס ההתכנסות של $\\sum_{n=0}^{\\infty}b_nx^n$ הוא $2$. מהו רדיוס ההתכנסות של $\\sum_{n=0}^{\\infty}(a_n+b_n)x^n$?',
+          parts: [
+            { id: 'א', text: 'אי אפשר לדעת מהנתונים.' },
+            { id: 'ב', text: '$1$' },
+            { id: 'ג', text: '$3/2$' },
+            { id: 'ד', text: '$2$' },
+          ],
+        },
       },
       {
         id: 'ג8',
@@ -735,6 +926,18 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$f_n\\to f$ במ"ש ב-$[0,1]$: מה אינו נכון בהכרח (חסומה, רציפה, גזירה, אינטגרבילית)',
+        wording: {
+          text: 'תהי $(f_n)_{n=1}^{\\infty}$ סדרה של פונקציות מ-$[0,1]$ ל-$\\mathbb{R}$. נניח שהסדרה מתכנסת במידה שווה ב-$[0,1]$ לפונקציה $f$. איזה מההיגדים הבאים איננו בהכרח נכון?',
+          parts: [
+            { id: 'א', text: 'אם $f_n$ חסומה לכל $n\\in\\mathbb{N}$ אז $f$ חסומה.' },
+            { id: 'ב', text: 'אם $f_n$ רציפה לכל $n\\in\\mathbb{N}$ אז $f$ רציפה.' },
+            { id: 'ג', text: 'אם $f_n$ גזירה לכל $n\\in\\mathbb{N}$ אז $f$ גזירה.' },
+            {
+              id: 'ד',
+              text: 'אם $f_n$ אינטגרבילית ב-$[0,1]$ לכל $n\\in\\mathbb{N}$ אז $f$ אינטגרבילית ב-$[0,1]$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג9',
@@ -744,6 +947,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'power_series',
         points: 5,
         summary: '$A(x)=\\sum a_nx^n$: איזה תרחיש אינו אפשרי (התכנסות ב-1, ב-2, ב-$x>1$)',
+        wording: {
+          text: 'יהי $A(x)=\\sum_{n=0}^{\\infty}a_nx^n$. איזה מהתרחישים הבאים איננו אפשרי?',
+          parts: [
+            { id: 'א', text: '$A(1)$ מתכנס, $A(x)$ מתכנס עבור $1<x$.' },
+            { id: 'ב', text: '$A(1)$ מתכנס, $A(2)$ מתבדר.' },
+            { id: 'ג', text: '$A(x)$ מתכנס עבור $-1<x<1$, $A(1)$ מתבדר.' },
+            { id: 'ד', text: '$A(x)$ מתכנס עבור $1<x$, $A(1)$ מתבדר.' },
+          ],
+        },
       },
       {
         id: 'ג10',
@@ -753,6 +965,27 @@ export const EXAMS: ExamEntry[] = [
         topic: 'multivariable',
         points: 5,
         summary: '$g$ דיפרנציאבילית עם $\\|\\nabla g\\|<1$: מה אינו נכון בהכרח',
+        wording: {
+          text: 'תהי $g:\\mathbb{R}^2\\to\\mathbb{R}$ פונקציה דיפרנציאבילית עם התכונה שלכל $z=(x,y)\\in\\mathbb{R}^2$ מתקיים $\\|\\nabla g(x,y)\\|<1$. איזה מההיגדים הבאים איננו בהכרח נכון?',
+          parts: [
+            {
+              id: 'א',
+              text: 'לכל $z\\in\\mathbb{R}^2$ קיים כיוון $\\vec{u}$ עבורו $D_{\\vec{u}}g(z)=0$.',
+            },
+            {
+              id: 'ב',
+              text: 'לכל שתי נקודות $z_1\\neq z_2\\in\\mathbb{R}^2$ מתקיים $|g(z_1)-g(z_2)|\\le\\|z_1-z_2\\|$.',
+            },
+            {
+              id: 'ג',
+              text: 'לכל נקודה $z\\in\\mathbb{R}^2$ ולכל כיוון $\\vec{u}$ מתקיים $|D_{\\vec{u}}g(z)|<1$.',
+            },
+            {
+              id: 'ד',
+              text: 'לכל שתי נקודות $z_1,z_2\\in\\mathbb{R}^2$, אם $g(z_1)=g(z_2)$. אז קיימת $z_3\\in\\mathbb{R}^2$ בקטע הישר שביניהן כך ש-$\\nabla g(z_3)=0$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג11',
@@ -763,6 +996,15 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$\\int_0^{\\pi/2}\\frac{x^\\alpha}{(\\sin x)^\\beta}dx$: ההתכנסות תלויה רק ב-? ($\\beta$, $\\alpha-\\beta$, $\\alpha+\\beta$, $\\alpha$)',
+        wording: {
+          text: 'נתבונן באינטגרל הלא אמיתי $\\int_0^{\\frac{\\pi}{2}}\\frac{x^{\\alpha}}{(\\sin x)^{\\beta}}\\,dx$ ($\\alpha,\\beta$ פרמטרים ממשיים חיוביים). איזה מההיגדים הבאים נכון?',
+          parts: [
+            { id: 'א', text: 'התכנסות האינטגרל תלויה רק ב-$\\beta$.' },
+            { id: 'ב', text: 'התכנסות האינטגרל תלויה רק ב-$\\alpha-\\beta$.' },
+            { id: 'ג', text: 'התכנסות האינטגרל תלויה רק ב-$\\alpha+\\beta$.' },
+            { id: 'ד', text: 'התכנסות האינטגרל תלויה רק ב-$\\alpha$.' },
+          ],
+        },
       },
       {
         id: 'ג12',
@@ -773,6 +1015,15 @@ export const EXAMS: ExamEntry[] = [
         topics: ['integration_techniques'],
         points: 5,
         summary: '$g(x)=f(cx)$, $I=\\int_{ca}^{cb}f$: הקשר בין $I$ ל-$\\int_a^bg$ (הצבה)',
+        wording: {
+          text: 'יהיו $a,b,c\\in\\mathbb{R}$ כך ש-$a<b$ ו-$0<c$. תהי $f:[ca,cb]\\to\\mathbb{R}$ פונקציה אינטגרבילית. נסמן $I=\\int_{ca}^{cb}f(x)\\,dx$ ותהי $g(x)=f(cx)$. איזה מההיגדים הבאים נכון?',
+          parts: [
+            { id: 'א', text: 'אי אפשר לקבוע אם $g$ אינטגרבילית ב-$[a,b]$.' },
+            { id: 'ב', text: '$g$ אינטגרבילית ב-$[a,b]$ ו-$I=\\int_a^bg(x)\\,dx$.' },
+            { id: 'ג', text: '$g$ אינטגרבילית ב-$[a,b]$ ו-$cI=\\int_a^bg(x)\\,dx$.' },
+            { id: 'ד', text: '$g$ אינטגרבילית ב-$[a,b]$ ו-$\\frac{I}{c}=\\int_a^bg(x)\\,dx$.' },
+          ],
+        },
       },
     ],
   },
