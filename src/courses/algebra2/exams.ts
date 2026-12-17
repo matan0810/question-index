@@ -6698,6 +6698,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'determinant_basics',
         summary:
           '$a\\in\\mathbb{R}$; חשבו דטרמיננטה של המטריצה הטרי-דיאגונלית $A\\in M_5(\\mathbb{R})$ ($a$ באלכסון, $1$ מעליו ומתחתיו); עבור אילו ערכי $a$ היא הפיכה',
+        wording: {
+          text: 'יהי $a\\in\\mathbb{R}$. המטריצה $A\\in M_{5\\times5}(\\mathbb{R})$ מוגדרת באופן הבא: $A=\\begin{bmatrix}a&1&0&0&0\\\\1&a&1&0&0\\\\0&1&a&1&0\\\\0&0&1&a&1\\\\0&0&0&1&a\\end{bmatrix}$\nחשבו את הדטרמיננטה של $A$ וקבעו עבור אילו ערכי $a$ המטריצה $A$ הפיכה.',
+        },
       },
       {
         id: 'Q2',
@@ -6707,6 +6710,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['invariant_subspace'],
         summary:
           '$S\\circ T=T\\circ S$, $\\lambda$ ע"ע של $S$, $V_\\lambda$ המרחב העצמי. הוכיחו/הפריכו: (א) $\\lambda$ בהכרח ע"ע של $T$; (ב) $V_\\lambda$ בהכרח $T$-אינווריאנטי',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי מעל $\\mathbb{F}$, ויהיו $T,S:V\\longrightarrow V$ אופרטורים לינאריים כך ש-$S\\circ T=T\\circ S$, $\\lambda\\in\\mathbb{F}$ ערך עצמי של $S$, $V_\\lambda$ המרחב העצמי של $\\lambda$ ביחס ל-$S$.\nעבור כל אחת מהטענות הבאות, קבעו אם היא נכונה או שגויה והוכיחו/הפריכו אותה בהתאם.\nא) $\\lambda$ הוא בהכרח ערך עצמי של $T$.\nב) $V_\\lambda$ הוא בהכרח תת-מרחב $T$-אינווריאנטי.',
+        },
       },
       {
         id: 'Q3',
@@ -6716,6 +6722,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['char_polynomial', 'matrix_similarity'],
         summary:
           'האם $A=\\begin{pmatrix}0&2&0\\\\3&0&2\\\\5&3&0\\end{pmatrix}$, $B=\\begin{pmatrix}0&2&0\\\\4&0&2\\\\5&2&0\\end{pmatrix}\\in M_3(\\mathbb{C})$ דומות? הסבירו',
+        wording: {
+          text: 'האם המטריצות $A=\\begin{bmatrix}0&2&0\\\\3&0&2\\\\5&3&0\\end{bmatrix},B=\\begin{bmatrix}0&2&0\\\\4&0&2\\\\5&2&0\\end{bmatrix}\\in M_{3\\times3}(\\mathbb{C})$ דומות? הסבירו את תשובתכם.',
+        },
       },
       {
         id: 'Q4',
@@ -6724,6 +6733,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'orthogonal_operator',
         summary:
           '$V$ ממ"פ ממשי ממ"ס, $T:V\\to V$ כך שלכל וקטור יחידה $v$ גם $T(v)$ וקטור יחידה ⟹ $T$ אורתוגונלי',
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית מעל $\\mathbb{R}$, $T:V\\to V$ אופרטור לינארי כך שלכל וקטור יחידה $v\\in V$ מתקיים כי גם $T(v)$ הוא וקטור יחידה.\nהוכיחו כי $T$ אורתוגונלי.\nתזכורת: וקטור $u\\in V$ נקרא וקטור יחידה כאשר $\\|u\\|=1$.',
+        },
       },
       {
         id: 'Q5',
@@ -6732,6 +6744,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'cauchy_schwarz',
         summary:
           'הוכיחו לכל $x,y\\in\\mathbb{R}$: $x^2+xy+y^2\\leq\\sqrt{(2x^2+y^2)(x^2+2y^2)}$; קבעו עבור אילו $x,y$ מתקיים שוויון',
+        wording: {
+          text: 'הוכיחו כי לכל $x,y\\in\\mathbb{R}$ מתקיים $x^2+xy+y^2\\le\\sqrt{(2x^2+y^2)(x^2+2y^2)}$\nוקבעו עבור אלו $x,y$ מתקיים השוויון.',
+        },
       },
       {
         id: 'Q6',
@@ -6740,6 +6755,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'nilpotent_classify',
         summary:
           '$A\\in M_{n\\times n}(\\mathbb{R})$, $A^k=0$ ⟹ הוכיחו $\\mathrm{rk}\\,A\\leq\\frac{(k-1)n}{k}$',
+        wording: {
+          text: 'נתונה $A\\in M_{n\\times n}(\\mathbb{R})$ כך ש-$A^k=0$. הוכיחו כי $\\mathrm{rk}\\,A\\le\\frac{(k-1)n}{k}$.',
+        },
       },
       {
         id: 'Q7',
@@ -6748,6 +6766,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'gram_schmidt',
         summary:
           '$\\mathbb{R}^4$ (מ"פ סטנדרטית), $S=\\{(1,1,-1,-2),(-2,-2,1,1)\\}$: (א) בסיס כלשהו ל-$S^\\perp$; (ב) בסיס אורתונורמלי ל-$\\mathrm{Span}(S)$',
+        wording: {
+          text: 'נתבונן ב-$\\mathbb{R}^4$ עם המכפלה הסקלרית (המכפלה הפנימית הסטנדרטית). נסמן $S=\\left\\{\\begin{bmatrix}1\\\\1\\\\-1\\\\-2\\end{bmatrix},\\begin{bmatrix}-2\\\\-2\\\\1\\\\1\\end{bmatrix}\\right\\}\\subseteq\\mathbb{R}^4$.\nא) מצאו בסיס כלשהו ל-$S^{\\perp}$.\nב) מצאו בסיס אורתונורמלי ל-$\\mathrm{Span}(S)$.',
+        },
       },
       {
         id: 'Q8',
@@ -6756,6 +6777,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'orthogonal_projection',
         summary:
           '$u_1,u_2$ ההיטלים האורתוגונליים של $v_1,v_2$ על תת-מרחב $U$; הוכיחו $\\langle u_1\\mid v_2\\rangle=\\langle v_1\\mid u_2\\rangle$',
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית ממימד סופי, $v_1,v_2\\in V$, $U$ תת-מרחב של $V$, $u_1$ הוא ההיטל האורתוגונלי של $v_1$ על $U$, $u_2$ הוא ההיטל האורתוגונלי של $v_2$ על $U$. הוכיחו כי $\\langle u_1\\mid v_2\\rangle=\\langle v_1\\mid u_2\\rangle$.',
+        },
       },
       {
         id: 'Q9',
@@ -6764,6 +6788,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'spectral_theorem_real',
         summary:
           '$A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}\\in M_2(\\mathbb{R})$; מצאו $O$ אורתוגונלית כך ש-$O^{-1}AO$ אלכסונית; קבעו האם קיים $x\\in\\mathbb{R}^2$: $(Ax)^tx<0$',
+        wording: {
+          text: 'נתונה $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}\\in M_{2\\times2}(\\mathbb{R})$. מצאו מטריצה אורתוגונלית $O\\in M_{2\\times2}(\\mathbb{R})$ כך ש-$O^{-1}AO$ אלכסונית\nוקבעו האם קיים $x\\in\\mathbb{R}^2$ כך ש-$(Ax)^tx<0$, כלומר המכפלה הסקלרית של $Ax$ ו-$x$ שלילית.',
+        },
       },
     ],
   },
@@ -6812,6 +6839,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$A$ נורמלית ⟹ ($A$ הרמיטית ⟺ הע"ע ממשיים)',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $\\mathbb{F}$ שדה, יהי $a\\in\\mathbb{F}$ ותהי $A=\\begin{pmatrix}-a+4&a-2&0\\\\-a+2&a&2\\\\0&0&3\\end{pmatrix}\\in M_3(\\mathbb{F})$. מצאו עבור אילו ערכים של $a$ המטריצה הנ"ל היא לכסינה.',
+            },
+            {
+              id: 'ב',
+              text: 'תהי $A\\in M_n(\\mathbb{C})$ נורמלית ויהיו $\\lambda_1,\\dots,\\lambda_n\\in\\mathbb{C}$ הערכים העצמיים של $A$. הוכיחו כי $\\lambda_1,\\dots,\\lambda_n\\in\\mathbb{R}$ אם ורק אם $A$ הרמיטית.',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -6834,6 +6873,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'בסיס אורתונורמלי ל-$W\\subseteq\\mathbb{R}^4$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $T$ אופרטור על מרחב וקטורי $V$, יהי $m_T$ הפולינום המינימלי של $T$ ולכל $v\\in V$ יהי $Z_v$ המרחב הציקלי שלו ביחס ל-$T$. הוכיחו כי $\\deg m_T=1\\iff(\\forall0\\ne v\\in V,\\ \\dim Z_v=1)$',
+            },
+            {
+              id: 'ב',
+              text: 'יהי $V=\\mathbb{R}^4$ מרחב המכפלה הפנימית ביחס למכפלה הסקלרית ויהי $W=\\mathrm{Span}\\left\\{\\begin{pmatrix}1\\\\-1\\\\0\\\\0\\end{pmatrix},\\begin{pmatrix}0\\\\0\\\\1\\\\-1\\end{pmatrix},\\begin{pmatrix}0\\\\1\\\\-1\\\\0\\end{pmatrix}\\right\\}\\subseteq V$. מצאו בסיס אורתונורמלי ל-$W$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -6856,6 +6907,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$16/(a+b+c+d)\\leq 1/a+1/b+1/c+1/d$ + שוויון',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $A=\\begin{pmatrix}1&3\\\\0&2\\end{pmatrix},B=\\begin{pmatrix}a&b\\\\4b&a\\end{pmatrix}\\in M_2(\\mathbb{C})$. עבור אילו ערכים של $a,b\\in\\mathbb{C}$ המטריצות דומות?',
+            },
+            {
+              id: 'ב',
+              text: 'יהיו $0<a,b,c,d\\in\\mathbb{R}$. הוכיחו כי $\\frac{16}{a+b+c+d}\\le\\frac1a+\\frac1b+\\frac1c+\\frac1d$ ותנו תנאי הכרחי ומספיק על $a,b,c,d$ למתי שוויון מתקיים.',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -6878,6 +6941,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$A\\in M_3(\\mathbb{R})$ צמודה לעצמה ⟹ קיימת $B$ צמודה לעצמה: $B^3=A$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: "הוכיחו כי קיימת צורת ז'ורדן למטריצה הבאה ומצאו אותה $A=\\begin{pmatrix}2&1&1&1&1\\\\0&2&0&1&1\\\\0&0&2&1&1\\\\0&0&0&2&1\\\\0&0&0&0&2\\end{pmatrix}\\in M_5(\\mathbb{C})$",
+            },
+            {
+              id: 'ב',
+              text: 'תהי $A\\in M_3(\\mathbb{R})$ צמודה עצמית. הוכיחו שקיימת $B\\in M_3(\\mathbb{R})$ צמודה עצמית כך ש-$B^3=A$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -6900,6 +6975,15 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\|v\\|=\\|u\\|$ ⟺ $u+v\\perp u-v$ (ממשי vs מרוכב)',
           },
         ],
+        wording: {
+          parts: [
+            { id: 'א', text: 'תהי $A\\in M_3(\\mathbb{C})$. הוכיחו כי $A$ דומה ל-$A^t$.' },
+            {
+              id: 'ב',
+              text: 'יהי $V$ מרחב מכפלה פנימית מעל הממשיים ויהיו $v,u\\in V$. הוכיחו כי אם $\\|v\\|=\\|u\\|$ אז $u+v\\perp u-v$. האם הטענה נכונה גם מעל המרוכבים? הוכיחו או תנו דוגמא נגדית.',
+            },
+          ],
+        },
       },
     ],
   },
@@ -6952,6 +7036,18 @@ export const EXAMS: ExamEntry[] = [
               '$T$ אורתוגונלי+צמוד לעצמו, ממד אי-זוגי, $\\det=1$ ⟹ $\\exists v\\neq0$: $Tv=v$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תהי $A\\in M_6(\\mathbb{Q})$ מדרגה $\\mathrm{rank}A=2$ ועם פולינום אופייני $P_A$ המקיים $x^2-2x-15\\mid P_A$. חשבו את העקבה של ריבוע המטריצה $\\mathrm{tr}(A^2)$.',
+            },
+            {
+              id: 'ב',
+              text: 'יהי $V$ מרחב מכפלה פנימית ממשי ממימד אי זוגי. יהי $T$ אופרטור אורתוגונלי וצמוד עצמית על $V$. יהי $B\\subset V$ בסיס ונניח $\\det[T]_B=1$. הוכיחו שקיים $0\\ne v\\in V$ כך ש-$T(v)=v$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q2',
@@ -6973,6 +7069,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$(U+W)^\\perp=U^\\perp\\cap W^\\perp$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $a,b\\in\\mathbb{Q}$, $a\\ne b$. מצאו בסיס של וקטורים עצמיים לאופרטור הבא $T:\\mathbb{Q}^3\\to\\mathbb{Q}^3,\\quad T\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}=\\begin{pmatrix}ax+by+bz\\\\bx+ay+bz\\\\bx+by+az\\end{pmatrix}$',
+            },
+            {
+              id: 'ב',
+              text: 'יהי $V$ מרחב מכפלה פנימית ו-$U,W\\subseteq V$ תתי-מרחבים. הראו כי $(U+W)^{\\perp}=U^{\\perp}\\cap W^{\\perp}$',
+            },
+          ],
+        },
       },
       {
         id: 'Q3',
@@ -6994,6 +7102,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$f(x)=(\\sum\\sqrt{k}x_k)^2/\\sum x_k^2\\leq 15$ — עבור אילו $n$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תהי $A\\in M_n(\\mathbb{F})$ הפיכה. הוכיחו כי קיים $Q\\in\\mathbb{F}[x]$ כך ש-$A^{-1}=Q(A)$.',
+            },
+            {
+              id: 'ב',
+              text: 'עבור איזה ערכי $1\\le n\\in\\mathbb{Z}$ הפונקציה הבאה $f:\\mathbb{R}^n\\setminus\\{0\\}\\to\\mathbb{R},\\quad f(x_1,\\dots,x_n)=\\frac{\\left(\\sum_{k=1}^n\\sqrt{k}x_k\\right)^2}{\\sum_{k=1}^n x_k^2}$ מקיימת $f(x)\\le15$ לכל $0\\ne x\\in\\mathbb{R}^n$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -7016,6 +7136,18 @@ export const EXAMS: ExamEntry[] = [
               '$T$ הרמיטי: ע"ע ממשיים ו-$0<\\lambda_i\\Leftrightarrow 0<\\langle v,Tv\\rangle$ (אופרטור חיובי)',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $T$ אופרטור מעל מרחב וקטורי ממשי $V$ עם פולינום אופייני $P_T=x^2+4\\in\\mathbb{R}[x]$. הוכיחו כי לכל $0\\ne v\\in V$ המרחב הציקלי של $v$ ביחס ל-$T$ הוא כל המרחב $V$.',
+            },
+            {
+              id: 'ב',
+              text: 'יהי $V$ מרחב מכפלה פנימית מעל המרוכבים, יהי $T$ אופרטור הרמיטי על $V$ ויהיו $\\lambda_1,\\dots,\\lambda_n\\in\\mathbb{C}$ הערכים העצמיים של $T$. הוכיחו כי: (1) $\\langle v,Tv\\rangle\\in\\mathbb{R}$ לכל $v\\in V$, (2) $\\lambda_1,\\dots,\\lambda_n\\in\\mathbb{R}$ ו-(3) שתי התכונות הבאות שקולות $0<\\lambda_1,\\dots,\\lambda_n\\iff(\\forall0\\ne v\\in V,\\ 0<\\langle v,Tv\\rangle)$',
+            },
+          ],
+        },
       },
       {
         id: 'Q5',
@@ -7039,6 +7171,18 @@ export const EXAMS: ExamEntry[] = [
               '$P_W\\left(\\begin{pmatrix}1&2\\\\0&0\\end{pmatrix}\\right)$ ב-$M_2(\\mathbb{R})$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תהי $A\\in M_n(\\mathbb{R})$ כך ש-$A^2=I$. הוכיחו כי אם $1$ הוא הע"ע היחיד של $A$ אז $A=I$.',
+            },
+            {
+              id: 'ב',
+              text: 'יהי $V=M_2(\\mathbb{R})$ עם המכפלה הפנימית (אין צורך להוכיח עובדה זו) $\\langle,\\rangle:V\\times V\\to\\mathbb{R},\\quad\\langle A,B\\rangle=\\mathrm{trace}(A^tB)$. נסמן $W=\\mathrm{span}\\left\\{\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix},\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}\\right\\}\\le V$ ויהי $P_W$ ההטלה האורתוגונלית על $W$. חשבו את $P_W\\left(\\begin{pmatrix}1&2\\\\0&0\\end{pmatrix}\\right)$ (ניתן לתת תשובה שהיא צירוף לינארי של 2 או 3 וקטורים).',
+            },
+          ],
+        },
       },
     ],
   },
