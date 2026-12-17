@@ -31,10 +31,15 @@ export interface OwnPart {
 }
 
 /** An exam the student builds: its parts and length, and the lecturer's name if they gave it. */
+/** What the exam lets the student bring: not said, allowed, or nothing. */
+export const MATERIALS = ['unknown', 'allowed', 'none'] as const;
+export type Material = (typeof MATERIALS)[number];
+
 export interface OwnFormat {
   name: string;
   hours: number;
   parts: OwnPart[];
+  material: Material;
 }
 
 export type FormatChoice = { asOf: string; lecturer: string } | { asOf: string; own: OwnFormat };
@@ -68,7 +73,12 @@ export const newPart = (points: number, questions = 1): OwnPart => ({
 });
 
 /** What a new own exam starts from before the student changes it: one part, as most exams. */
-export const OWN_DEFAULT: OwnFormat = { name: '', hours: 3, parts: [newPart(100, 5)] };
+export const OWN_DEFAULT: OwnFormat = {
+  name: '',
+  hours: 3,
+  parts: [newPart(100, 5)],
+  material: 'unknown',
+};
 
 const whole = (n: unknown, min: number, max: number): n is number =>
   typeof n === 'number' && Number.isInteger(n) && n >= min && n <= max;
@@ -119,7 +129,9 @@ export function parseOwnFormat(value: unknown, vocab: CourseVocab): OwnFormat | 
     kept.push(part);
   }
   if (kept.reduce((n, p) => n + p.questions, 0) > OWN_LIMITS.total) return undefined;
-  return { name: cleanName(value.name), hours, parts: kept };
+  // Saved before the material was asked, or unknown: not said.
+  const material = MATERIALS.find((m) => m === value.material) ?? 'unknown';
+  return { name: cleanName(value.name), hours, parts: kept, material };
 }
 
 /** A saved choice, checked against the course's formats and names; anything else is none. */

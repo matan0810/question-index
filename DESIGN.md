@@ -130,14 +130,18 @@ fits (`fromYear`), its rows the parts of that lecturer's paper when the paper ha
 papers): an option is a lecturer from a year (`lecturerMatch@fromYear`). The next exam may be
 set by another, so the lecturer's name sits at the end of the card's head, in every course, and
 opens "מי מלמד אתכם?" (`?format=1`): each format with its exam in one line (`summary`), the
-latest exam's first, tagged and marked, a tap chooses. A course with one format lists it alone,
+latest exam's first, tagged and marked, a tap chooses. A chapter of the format that its
+latest exam did not ask stays on the card with "לא הופיע במבחן האחרון" and that exam's date
+(`chaptersNotAsked`): a lecturer may leave a chapter out of one paper and ask it in the next
+(the owner, 2026-12-17, of Linear Algebra 2's Jordan form). A course with one format lists it alone,
 named by its latest exam's lecturers.
 
 Below, "המרצה שלי לא ברשימה" describes an exam the site does not know, simply by default and
 exactly if the student wants (the owner, 2026-12-17). It opens as one part: questions, how many
-to answer and the points, with the hours and an optional name. "+ הוספת חלק" adds parts (up to
-5, 40 questions in all), each with its own numbers; the points are typed or stepped (1–200 a
-part) and need not add up to 100 (Last's paper is 102). Each part reads "כל סוג, מכל הפרקים"
+to answer and the points, with the hours and an optional name; what material is allowed is
+one row folded under the hours (not said, allowed, none), shown on the card once said. "+ הוספת חלק" adds parts (up to
+5, 40 questions in all), each with its own numbers; the points are typed (1–200 a
+part) and need not add up to 100 (Last's paper is 102). Each part reads "שאלות מכל החומר"
 until "שינוי" opens what it asks: chapters, question types, open or multiple choice (where the
 course has both) and, behind one more tap, topics of the chosen chapters. The card shows a row
 per part with what it asks, and the total when it is not 100; the simulation spreads each

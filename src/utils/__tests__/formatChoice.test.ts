@@ -56,7 +56,12 @@ const vocab: CourseVocab = {
   types: ['proof', 'calc'],
   topics: ['t1', 't2'],
 };
-const own: OwnFormat = { name: 'ד"ר כהן', hours: 3, parts: [newPart(100, 6)] };
+const own: OwnFormat = {
+  name: 'ד"ר כהן',
+  hours: 3,
+  parts: [newPart(100, 6)],
+  material: 'unknown',
+};
 const text: OwnText = {
   row: (_, i, only) => ({ label: only ? 'המבחן' : `חלק ${i + 1}`, description: 'd' }),
   badges: () => [],
@@ -70,6 +75,7 @@ describe('parseOwnFormat', () => {
     const exact: OwnFormat = {
       name: '',
       hours: 2.5,
+      material: 'none',
       parts: [
         { ...newPart(26, 2), answer: 1, chapters: ['ג'], types: ['proof'], topics: ['t1'] },
         { ...newPart(50, 10), form: 'choice' },
@@ -101,6 +107,14 @@ describe('parseOwnFormat', () => {
     ]) {
       expect(parseOwnFormat(bad, vocab)).toBeUndefined();
     }
+  });
+
+  it('reads the material from a closed list; one saved before it was asked is not said', () => {
+    expect(parseOwnFormat({ ...own, material: 'allowed' }, vocab)?.material).toBe('allowed');
+    const older: Record<string, unknown> = { ...own };
+    delete older.material;
+    expect(parseOwnFormat(older, vocab)?.material).toBe('unknown');
+    expect(parseOwnFormat({ ...own, material: 'books' }, vocab)?.material).toBe('unknown');
   });
 
   it('cleans and caps the name, and keeps each chosen name once', () => {

@@ -70,7 +70,12 @@ export const STRINGS = {
   formatPartPoints: 'נקודות לחלק',
   formatPartRemove: 'הסרה',
   formatPartAdd: '+ הוספת חלק',
-  formatPartAny: 'כל סוג, מכל הפרקים',
+  formatPartAny: 'שאלות מכל החומר',
+  formatMaterial: 'חומר עזר',
+  formatMaterialUnknown: 'לא צוין',
+  formatMaterialAllowed: 'מותר',
+  formatMaterialNone: 'ללא חומר עזר',
+  formatMaterialAllowedBadge: 'מותר חומר עזר',
   formatPartChange: 'שינוי',
   formatPartClose: 'סגירה',
   formatAskChapter: 'פרק',
@@ -517,6 +522,9 @@ export const sectionText = (choose: number | undefined, of: number, points: numb
 export const chapterShare = (chapter: string, weight: number, byPoints: boolean) =>
   `פרק ${chapter}׳ · ${byPoints ? pointsText(weight) : questionCount(weight)}`;
 export const formatSource = (exam: string) => `לפי המבחן האחרון · ${exam}`;
+/** A chapter of the format that its latest exam left out. */
+export const formatNotAsked = (date: string) =>
+  date ? `לא הופיע במבחן האחרון (${date})` : 'לא הופיע במבחן האחרון';
 /** A part of an exam a student built: "חלק 2", or "המבחן" when it is the only one. */
 export const formatPartName = (n: number, only: boolean) =>
   only ? STRINGS.formatOwnRow : `חלק ${n}`;

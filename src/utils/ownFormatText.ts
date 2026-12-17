@@ -6,6 +6,7 @@ import {
   formatTopicsText,
   formatTotalPoints,
 } from '../strings';
+import type { FormatBadge } from '../courses/types';
 import type { OwnPart, OwnText } from './formatChoice';
 
 /** The course's names for what a part may ask. */
@@ -38,6 +39,12 @@ export const ownText = (names: CourseNames): OwnText => ({
   }),
   badges: (own) => {
     const total = own.parts.reduce((n, p) => n + p.points, 0);
-    return total === 100 ? [] : [{ label: formatTotalPoints(total), variant: 'accent' }];
+    const badges: FormatBadge[] =
+      total === 100 ? [] : [{ label: formatTotalPoints(total), variant: 'accent' }];
+    if (own.material === 'none')
+      badges.push({ label: STRINGS.formatMaterialNone, variant: 'neutral' });
+    if (own.material === 'allowed')
+      badges.push({ label: STRINGS.formatMaterialAllowedBadge, variant: 'neutral' });
+    return badges;
   },
 });

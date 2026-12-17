@@ -400,8 +400,10 @@ export const QUESTION_TYPES: Record<string, QuestionType> = {
 // Prof. Gurevich sets a different exam in the spring and, since
 // 2026, in the winter: two formats under one name, the newer from 2026.
 
-// Prof. Gurevich, winter 2026: ten questions, seven answered. The shape is the exam of
-// 19.03.26; its moed א (13.02.26) was in two parts, one of two and six of seven.
+// Prof. Gurevich, winter 2026: ten questions, seven answered. The rows are the course's
+// chapters by their weight in his papers: chapter ב (Jordan form) had two questions in the moed
+// א of 13.02.26 and none in the moed ב of 19.03.26, so the card keeps it and says it was not
+// asked last time (`chaptersNotAsked`). The shape is the exam of 19.03.26.
 const GUREVICH_WINTER: ExamFormat = {
   lecturer: 'פרופ׳ אלכס גורביץ׳ (חורף)',
   lecturerMatch: 'גורביץ',
@@ -410,13 +412,14 @@ const GUREVICH_WINTER: ExamFormat = {
   chapters: [
     {
       key: 'א',
-      points: 50,
-      description: '5 שאלות: פולינום אופייני, לכסינות, קיילי-המילטון, תת-מרחב ציקלי',
+      points: 40,
+      description: 'פולינום אופייני, קיילי-המילטון, לכסינות, ע"ע ומ"ע',
     },
+    { key: 'ב', points: 15, description: "צורת ז'ורדן, אופרטורים נילפוטנטיים" },
     {
       key: 'ג',
-      points: 50,
-      description: '5 שאלות: אופרטור אורתוגונלי וצמוד לעצמו, משלים אורתוגונלי, קושי-שוורץ, היטל',
+      points: 45,
+      description: 'מכפלה פנימית, אורתוגונליות, קושי-שוורץ, היטל, צמוד לעצמו, אורתוגונלי',
     },
   ],
   badges: [

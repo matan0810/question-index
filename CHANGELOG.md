@@ -19,7 +19,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - A lecturer who is not listed: "המרצה שלי לא ברשימה" builds your exam. Simply, one part of
   questions, how many to answer and the points; or exactly, in parts, each with its own
   points (they may add up to more than 100), and, if you open it, its chapters, question types,
-  open or multiple choice, and topics. The card and the simulation follow it.
+  open or multiple choice, and topics. Whether material is allowed is one more row, folded
+  until opened. The card and the simulation follow it.
+- A chapter the lecturer's latest exam left out stays on the exam card, with "לא הופיע במבחן
+  האחרון" and the date: Linear Algebra 2's Jordan form, absent from the exam of 19.03.26.
 - "כתבו לנו" in the settings: a few words to us about the course, a lecturer missing or a
   format that changed.
 
@@ -39,9 +42,6 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Fixed
 
-- Linear Algebra 2's exam card now follows the latest exam (19.03.26): 10 questions in two
-  parts of 50 points, answer 7, no material allowed. It showed three parts
-  whose points did not match it.
 - In a simulation, changing how many questions a chapter gives dropped what the part asks of
   them: Calculus 2's proof part could be given any question, and its multiple-choice part an
   open one.

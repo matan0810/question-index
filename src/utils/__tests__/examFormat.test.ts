@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Exam, ExamFormat } from '../../courses/types';
-import { latestExam, pickExamFormat } from '../examFormat';
+import { COURSE_REGISTRY } from '../../courses';
+import { chaptersNotAsked, latestExam, pickExamFormat } from '../examFormat';
 
 const exam = (code: string, extra: Partial<Exam>): Exam => ({
   code,
@@ -53,5 +54,29 @@ describe('pickExamFormat', () => {
     );
     expect(pickExamFormat(fallback, undefined, exam('x', { lecturers: ['לסט'] }))).toBe(fallback);
     expect(pickExamFormat(fallback, formats, null)).toBe(fallback);
+  });
+});
+
+describe('chaptersNotAsked', () => {
+  it("keeps a chapter the lecturer's latest exam left out, and names that exam", () => {
+    const a2 = COURSE_REGISTRY.algebra2;
+    const winter = a2?.EXAM_FORMATS?.find((f) => f.fromYear === 2026);
+    expect(winter).toBeDefined();
+    if (!a2 || !winter) return;
+    const notAsked = chaptersNotAsked(winter, a2.EXAM_FORMATS, a2.EXAMS);
+    expect(notAsked?.keys).toEqual(['ב']);
+    expect(notAsked?.exam.date).toBe('19.03.26');
+  });
+
+  it("says nothing of a part of the paper, or of a chapter every format's latest exam asked", () => {
+    const found: string[] = [];
+    for (const [id, course] of Object.entries(COURSE_REGISTRY)) {
+      for (const f of [course.EXAM_FORMAT, ...(course.EXAM_FORMATS ?? [])]) {
+        const n = chaptersNotAsked(f, course.EXAM_FORMATS, course.EXAMS);
+        if (n) found.push(`${id} ${f.lecturer ?? ''} ${n.keys.join(',')}`);
+      }
+    }
+    // Only Gurevich's winter format, also the course's fallback.
+    expect(new Set(found)).toEqual(new Set(['algebra2 פרופ׳ אלכס גורביץ׳ (חורף) ב']));
   });
 });

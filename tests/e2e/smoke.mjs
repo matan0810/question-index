@@ -469,6 +469,9 @@ async function main() {
   await formatPill.click();
   await page.locator('.format-add').click();
   await page.locator('.format-own-name').fill('ד"ר בדיקה');
+  // The material is folded away until asked for.
+  await page.locator('.format-material').click();
+  await page.locator('.format-own .plan-chip', { hasText: 'ללא חומר עזר' }).click();
   // A second part, worth 2 points more than the 100 left, asking for one chapter only.
   await page.locator('.format-add').click();
   const second = page.locator('.format-part').nth(1);
@@ -482,10 +485,12 @@ async function main() {
   assert.equal((await formatPill.innerText()).trim(), 'ד"ר בדיקה', 'the own exam on the card');
   assert.equal(await page.locator('.format-card .format-row').count(), 2, 'a row for each part');
   await page.locator('.format-card').getByText(/102/).first().waitFor();
+  await page.locator('.format-rules').getByText('ללא חומר עזר').waitFor();
   const savedFormat = await page.evaluate(() => {
     const key = Object.keys(localStorage).find((k) => k.startsWith('pastpaper:format_'));
     return key ? JSON.parse(localStorage.getItem(key) ?? 'null') : null;
   });
+  assert.equal(savedFormat.own.material, 'none', 'the material saved');
   assert.equal(savedFormat?.own?.parts?.length, 2, 'two parts saved');
   assert.equal(savedFormat.own.parts[1].points, 2);
   assert.equal(savedFormat.own.parts[1].chapters.length, 1, 'the second part asks for one chapter');
@@ -497,6 +502,14 @@ async function main() {
   await page.reload();
   assert.equal((await formatPill.innerText()).trim(), latestName.trim(), 'back to the latest');
   step('exam format: the lecturer chosen, or an own exam of parts, and forgotten on a newer exam');
+
+  // A chapter the lecturer's latest exam left out stays on the card, and says so.
+  await page.goto(`${url}#/course/algebra2`);
+  assert.match(
+    await page.locator('.format-not-asked').innerText(),
+    /לא הופיע במבחן האחרון \(19\.03\.26\)/,
+  );
+  assert.equal(await page.locator('.format-not-asked').count(), 1, 'one chapter left out');
 
   // The year range: "from" and "until" menus open from the chip; Escape closes the innermost.
   await page.goto(`${url}#/course/discrete`);

@@ -45,3 +45,37 @@ export function pickExamFormat(
   const fits = formats.filter((f) => setBy(f, exam) && (f.fromYear ?? 0) <= exam.year);
   return [...fits].sort(newestFirst)[0] ?? fallback;
 }
+
+/**
+ * The latest exam a format describes: of the exams whose format it is (their lecturer's, from
+ * the latest year that fits), else, for a course's one format, the latest.
+ */
+export function latestExamOf(
+  format: ExamFormat,
+  formats: readonly ExamFormat[] | undefined,
+  exams: readonly Exam[],
+): Exam | null {
+  if (format.lecturerMatch === undefined) return latestExam(exams);
+  return latestExam(exams.filter((e) => pickExamFormat(format, formats, e) === format));
+}
+
+/**
+ * The chapters a format shows that its latest exam did not ask, with that exam: a lecturer may
+ * leave a chapter out of one paper and ask it in the next, so the card keeps the chapter and
+ * says so rather than drop it. Rows of a paper's own parts (with a label) are not chapters.
+ */
+export function chaptersNotAsked(
+  format: ExamFormat,
+  formats: readonly ExamFormat[] | undefined,
+  exams: readonly Exam[],
+): { keys: string[]; exam: Exam } | null {
+  const exam = latestExamOf(format, formats, exams);
+  if (!exam) return null;
+  const asked = new Set(
+    exam.questions.flatMap((q) => q.chapters ?? (q.chapter ? [q.chapter] : [])),
+  );
+  const keys = format.chapters
+    .filter((row) => row.label === undefined && !asked.has(row.key))
+    .map((row) => row.key);
+  return keys.length ? { keys, exam } : null;
+}

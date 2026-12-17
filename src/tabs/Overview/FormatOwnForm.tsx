@@ -8,6 +8,7 @@ import {
   newPart,
   type OwnFormat,
 } from '../../utils/formatChoice';
+import FormatMaterial from './FormatMaterial';
 import FormatOwnPart from './FormatOwnPart';
 import FormatStepper from './FormatStepper';
 
@@ -50,6 +51,10 @@ export default function FormatOwnForm({ choice, save }: Props) {
         max={hours.max}
         step={hours.step}
         change={(n) => setDraft({ ...draft, hours: n })}
+      />
+      <FormatMaterial
+        value={draft.material}
+        change={(material) => setDraft({ ...draft, material })}
       />
       {parts.map((part, i) => (
         <FormatOwnPart
