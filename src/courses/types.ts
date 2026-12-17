@@ -7,11 +7,13 @@ export type AnswerForm = 'open' | ClosedForm;
 
 export type QuestionKind = 'proof' | 'theorem' | 'ts' | 'calc' | 'mixed';
 
+/** One part of a question: what it asks is tagged here, and the question's tags follow. */
 export interface Subpart {
   id: string;
   points?: number;
-  type?: string;
-  topic?: string;
+  type: string;
+  /** The topic the part is graded on: a key of the course's TOPIC_HE. */
+  topic: string;
   summary?: string;
 }
 
@@ -21,6 +23,7 @@ export interface FullQuestion {
   chapter: string;
   /** Set when the question spans more than one chapter. */
   chapters?: string[];
+  /** Its type: its own, or its first part's when it has parts (`examChapters`). */
   type: string;
   /**
    * The paper asks to choose, without a justification (open when unset): one answer of a few
@@ -28,7 +31,7 @@ export interface FullQuestion {
    * yes or no). Its type still says what the question asks.
    */
   closed?: ClosedForm;
-  /** The primary topic: a key of the course's TOPIC_HE. */
+  /** Its topic, a key of TOPIC_HE: its own, or its first part's when it has parts. */
   topic: string;
   topics?: string[];
   points?: number;
@@ -61,12 +64,20 @@ export interface MissingQuestion {
 
 export type Question = FullQuestion | MissingQuestion;
 
+type FullEntry = Omit<FullQuestion, 'chapter' | 'type' | 'topic' | 'subparts'> & {
+  chapter?: string;
+};
+
 /**
- * A question as a course's exams.ts writes it. A course whose topics each name their chapter
- * (`TOPIC_CHAPTER`) leaves the chapters out: they follow from the topics.
+ * A question as a course's exams.ts writes it. Its type and topic are written once: on the
+ * question when it has no parts, on every part when it has (DESIGN.md, "A question's tags").
+ * A course whose topics each name their chapter (`TOPIC_CHAPTER`) leaves the chapters out:
+ * they follow from the topics.
  */
 export type QuestionEntry =
-  (Omit<FullQuestion, 'chapter'> & { chapter?: string }) | MissingQuestion;
+  | (FullEntry & { type: string; topic: string; subparts?: undefined })
+  | (FullEntry & { type?: undefined; topic?: undefined; subparts: [Subpart, ...Subpart[]] })
+  | MissingQuestion;
 
 /** An exam as a course's exams.ts writes it (`QuestionEntry`). */
 export interface ExamEntry extends Omit<Exam, 'questions'> {

@@ -17,20 +17,21 @@ interface Props extends QuestionLinks {
   topics: readonly string[];
   /** Topics it touches besides, named after the others and quieter. */
   secondary: readonly string[];
-  type: string;
+  /** Every type it asks, its first part's first (questionTypes). */
+  types: readonly string[];
   /** Answered by choosing, without a justification: how; null when open. */
   closed: ClosedForm | null;
   study: Pick<StudyMarks, 'hasLabel'> | null;
 }
 
 // The line above a question's text: its topics (in its chapter's colour, set by the row) and
-// type, each opening its questions; "אמריקאית" or "רב-ברירה" when it was one; its family of
+// types, each opening its questions; "אמריקאית" or "רב-ברירה" when it was one; its family of
 // recurring questions; the student's labels.
 export default function QuestionTags({
   questionKey,
   topics,
   secondary,
-  type,
+  types,
   closed,
   study,
   ...links
@@ -56,11 +57,16 @@ export default function QuestionTags({
           </span>
         ))}
       </span>
-      {type && (
-        <button type="button" className="question-type" onClick={() => links.goToType(type)}>
+      {types.map((type) => (
+        <button
+          key={type}
+          type="button"
+          className="question-type"
+          onClick={() => links.goToType(type)}
+        >
           {links.typeName(type)}
         </button>
-      )}
+      ))}
       {closed && <small className="question-format">{FORMAT_NAME[closed]}</small>}
       <FamilyLink questionKey={questionKey} />
       {labels.map((label) => (

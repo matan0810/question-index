@@ -273,7 +273,8 @@ its own, an exam opens over it, and the back button returns to the list.
   questions of that topic or type), its family of recurring questions, its text and its
   subparts. Most questions with parts are about more than one topic (136 of Linear Algebra
   2's 147), so the head names every topic the parts name, the question's own first, and when
-  the parts differ each part names its own, the first one too; when they agree none does. A
+  the parts differ each part names its own, the first one too; when they agree none does. The
+  head names every type its parts ask, too. A
   subpart names its topic when it differs from its part's (`questionTopics`). Topics the
   question touches besides (its `topics`) come last, quieter: grey, not in the chapter's
   colour. The head so names every topic the question is counted under. A topic that left the syllabus is
@@ -339,8 +340,8 @@ line on top that says so, with "שינוי" leading to the filters. The numbers 
   years are the reason and every year would do, a button shows every year.
 - **A topic's share** is the fraction of exams it appears in. It **rose** when its recent share
   is at least .25 above its earlier one, and **fell** when at least .3 below.
-- **Points per topic.** A subpart with its own topic gives its points to that topic; the rest
-  of the question's points go to the question's topic. Per exam: the total over the number of
+- **Points per topic.** A part with points gives them to its topic; the points no part names
+  go to the question's topic (its first part's). Per exam: the total over the number of
   exams in view.
 - **Study standing** (once anything is marked): how many of the 8 top topics have at least one question
   in view marked done; next up is the first top topic neither practised nor marked hard.
@@ -784,7 +785,8 @@ The shape is `Exam` in `src/courses/types.ts`; a new course starts with
 | Topics           | In syllabus order; those that left the syllabus marked excluded              |
 | Question types   | Each with a label and a kind                                                 |
 | Exam             | A unique code, a year from 1990 to this year, a session, at least a question |
-| Question         | An id unique in its exam; a chapter (see below), type and topic; its text    |
+| Question         | An id unique in its exam; a chapter (see below); its text                    |
+| Type and topic   | Written once: on the question, or on every part when it has parts (below)    |
 | Secondary topics | Declared topics only, on the question or its subparts                        |
 | Subpart points   | Together no more than the question's points                                  |
 | Parts            | Point only at questions of their exam                                        |
@@ -801,7 +803,6 @@ The shape is `Exam` in `src/courses/types.ts`; a new course starts with
 | What                                       | Enables                                                          |
 | ------------------------------------------ | ---------------------------------------------------------------- |
 | Points on every question                   | Points per topic, "how much to learn", chapter weights by points |
-| A topic on every subpart                   | The subpart's own topic, its points counted under it             |
 | The text of every question                 | The question everywhere (a lost one shows a note)                |
 | Lecturers of every exam                    | The lecturer filter                                              |
 | The date of every exam                     | The order of exams within a year                                 |
@@ -811,12 +812,24 @@ The shape is `Exam` in `src/courses/types.ts`; a new course starts with
 | Families of recurring questions            | Recurring questions in Insights and on each question             |
 | 4 exams or more in recent years and before | What rose and fell; how questions are asked now                  |
 
+### A question's tags
+
+A question is tagged where it asks: a question without parts carries its type and topic; a
+question with parts carries none, and every part carries its own (the owner, 2026-12-17). So
+a tag is written once and the question can never disagree with its parts; the type in
+`QuestionEntry` enforces it. Wherever the site asks whether a question is of a type or about
+a topic (the filters, the card, the counts, the simulation's parts, the syllabus), it asks
+every part. Where one value is needed (its colour and first chapter, its rung in a topic's
+ladder, its line in a simulation's result) it is the first part's, the paper's order
+(`examsWithChapters`). Secondary topics (`topics`) stay on the question: tools the solution
+needs, not a part's subject.
+
 ### Chapters from topics
 
 A course whose chapters are parts of its syllabus names each topic's chapter once, by listing
 its topics under their chapters (`TOPIC_CHAPTER` in its `topics.ts`), and its exams name no
-chapters: a question belongs to its main topic's chapter, and to those of its subparts'
-topics as well (`examsWithChapters` in `src/utils/examChapters.ts`). Its secondary topics are
+chapters: a question belongs to its topic's chapter, and to those of its parts' topics, the
+first part's first (`examsWithChapters` in `src/utils/examChapters.ts`). Its secondary topics are
 tools it uses and add no chapter. So a topic and a chapter can never disagree. A course whose
 chapters are the parts of its exam paper names each question's chapter in its exams. All three
 courses are of the first kind; Calculus 2's chapters were the parts of Prof. Last's paper
@@ -875,9 +888,7 @@ checks it): Discrete Mathematics' old type "recurrence" is not renamed, being st
 - **Type.** As in Discrete Mathematics: "הוכחה מהקורס" a theorem from the course,
   "הוכחה" a proof of a stated fact, "הוכח או הפרך" a claim to prove or refute (a whole question
   that asks "האם ... ? הוכיחו" included), "חישוב" a value, a limit, a radius or an integral.
-  Every subpart carries its own type and main topic (the owner, 2026-12-17), so a question
-  whose parts ask different things counts under each; the question's own type and topic are
-  those it had before.
+  A question with parts is tagged part by part (see "A question's tags").
 - **Closed questions.** "אמריקאית": one right answer of four, 2006–2012. "רב-ברירה": the
   yes-or-no part of 2013 and Prof. Last's part ג from 2017 (mark every true statement; 2017
   has no library file and is taken to be like the rest). A true-or-false part that asks for a

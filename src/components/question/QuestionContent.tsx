@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { FullQuestion } from '../../courses/types';
 import { questionLayout, questionTopics } from '../../utils/parts';
+import { questionTypes } from '../../utils/questions';
 import CoveredText, { type Cover } from './CoveredText';
 import QuestionBody from './QuestionBody';
 import QuestionTags, { type QuestionLinks } from './QuestionTags';
@@ -37,7 +38,7 @@ export default function QuestionContent(props: Props) {
         questionKey={questionKey}
         topics={topics}
         secondary={secondary}
-        type={q.type}
+        types={questionTypes(q)}
         closed={q.closed ?? null}
         study={study}
         {...links}

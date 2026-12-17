@@ -44,16 +44,21 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'I',
         subparts: [
-          { id: 'א', summary: 'מתי נאמר ששתי קבוצות $A,B$ שוות ($A=B$)' },
+          {
+            id: 'א',
+            type: 'proof_short',
+            topic: 'sets',
+            summary: 'מתי נאמר ששתי קבוצות $A,B$ שוות ($A=B$)',
+          },
           {
             id: 'ב',
+            type: 'proof_short',
+            topic: 'sets',
             summary:
               'הוכיחו את הזהות $(A\\setminus B)\\cup(B\\setminus A)=(A\\cup B)\\setminus(A\\cap B)$',
           },
         ],
         number: 1,
-        type: 'proof_short',
-        topic: 'sets',
         points: 20,
         summary:
           'הגדרת שוויון קבוצות $A=B$; הוכחת הזהות $(A\\setminus B)\\cup(B\\setminus A)=(A\\cup B)\\setminus(A\\cap B)$',
@@ -262,12 +267,20 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'I',
         subparts: [
-          { id: 'א', summary: '$f(A\\cap B)=f(A)\\cap f(B)$ לכל $A,B\\subseteq X$' },
-          { id: 'ב', summary: '$f^{-1}(C\\cup D)=f^{-1}(C)\\cup f^{-1}(D)$ לכל $C,D\\subseteq Y$' },
+          {
+            id: 'א',
+            type: 'counterexample',
+            topic: 'functions',
+            summary: '$f(A\\cap B)=f(A)\\cap f(B)$ לכל $A,B\\subseteq X$',
+          },
+          {
+            id: 'ב',
+            type: 'counterexample',
+            topic: 'functions',
+            summary: '$f^{-1}(C\\cup D)=f^{-1}(C)\\cup f^{-1}(D)$ לכל $C,D\\subseteq Y$',
+          },
         ],
         number: 1,
-        type: 'counterexample',
-        topic: 'functions',
         topics: ['injection_surjection'],
         points: 20,
         summary:
@@ -278,13 +291,18 @@ export const EXAMS: ExamEntry[] = [
         subparts: [
           {
             id: 'א',
+            type: 'compute',
+            topic: 'trees',
             summary: 'ציירו עץ על $x_1,\\ldots,x_6$ שבו $x_3,x_5$ בדרגה 3 ויתר הקדקודים בדרגה 1',
           },
-          { id: 'ב', type: 'proof_short', summary: 'האם יש עץ יחיד המקיים את הדרישות? הסבירו' },
+          {
+            id: 'ב',
+            topic: 'trees',
+            type: 'proof_short',
+            summary: 'האם יש עץ יחיד המקיים את הדרישות? הסבירו',
+          },
         ],
         number: 2,
-        type: 'compute',
-        topic: 'trees',
         topics: ['degree_sequence'],
         points: 20,
         summary:
@@ -340,14 +358,18 @@ export const EXAMS: ExamEntry[] = [
         subparts: [
           {
             id: 'א',
+            type: 'compute',
             topic: 'counting_basic',
             summary: 'מספר האפשרויות לשים 7 מכתבים שונים ב-7 מעטפות שונות',
           },
-          { id: 'ב', summary: 'מספר האפשרויות שבהן לפחות מכתב אחד מגיע ליעדו' },
+          {
+            id: 'ב',
+            type: 'compute',
+            topic: 'derangement',
+            summary: 'מספר האפשרויות שבהן לפחות מכתב אחד מגיע ליעדו',
+          },
         ],
         number: 8,
-        type: 'compute',
-        topic: 'derangement',
         topics: ['inclusion_exclusion'],
         points: 5,
         summary:
@@ -366,14 +388,18 @@ export const EXAMS: ExamEntry[] = [
         subparts: [
           {
             id: 'א',
+            type: 'compute',
             topic: 'permutations_with_repetition',
             summary: 'מספר הסידורים האפשריים של פתקי ההצבעה (60 למנצח, 40 למפסיד)',
           },
-          { id: 'ב', summary: 'מספר הסידורים שבהם המנצח מוביל ממש לאורך כל הספירה' },
+          {
+            id: 'ב',
+            type: 'compute',
+            topic: 'lattice_paths',
+            summary: 'מספר הסידורים שבהם המנצח מוביל ממש לאורך כל הספירה',
+          },
         ],
         number: 10,
-        type: 'compute',
-        topic: 'lattice_paths',
         points: 5,
         summary:
           'בחירות עם 100 בוחרים, מנצח 60 ומפסיד 40: (א) מספר הסידורים של פתקי ההצבעה; (ב) מספר הסידורים שבהם המנצח מוביל ממש לכל אורך הספירה',
@@ -500,17 +526,21 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '2',
         subparts: [
-          { id: 'א', summary: 'בכמה דרכים יגיע פלוטו לעצם אם יתעלם מהחתולים' },
+          {
+            id: 'א',
+            type: 'compute',
+            topic: 'lattice_paths',
+            summary: 'בכמה דרכים יגיע פלוטו לעצם אם יתעלם מהחתולים',
+          },
           {
             id: 'ב',
+            type: 'compute',
             topic: 'inclusion_exclusion',
             summary: 'בכמה דרכים יגיע לעצם מבלי להיתקל בחתולים',
           },
         ],
         number: 2,
-        type: 'compute',
         closed: 'multi',
-        topic: 'lattice_paths',
         points: 8,
         summary:
           'הכלב פלוטו נע בסריג צעד ימינה או למעלה (רב-ברירה, 4 נק׳ לסעיף): (א) מספר המסלולים אל העצם; (ב) מספר המסלולים מבלי להיתקל בחתולים',
@@ -526,12 +556,10 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '4',
         subparts: [
-          { id: 'א', summary: '$A\\times B=B\\times A$' },
-          { id: 'ב', summary: '$|A\\times B|=24$' },
+          { id: 'א', type: 'counterexample', topic: 'sets', summary: '$A\\times B=B\\times A$' },
+          { id: 'ב', type: 'counterexample', topic: 'sets', summary: '$|A\\times B|=24$' },
         ],
         number: 4,
-        type: 'counterexample',
-        topic: 'sets',
         points: 8,
         summary:
           'מצאו קבוצות $A,B$ עם (א) $A\\times B=B\\times A$ ו-(ב) $|A\\times B|=24$, או הוכיחו שאין',
@@ -539,24 +567,40 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '5',
         subparts: [
-          { id: 'א', summary: 'חלוקת 33 ילדות לשלוש קבוצות בנות 11 (ללא שמות לקבוצות)' },
-          { id: 'ב', summary: 'חלוקת 33 ילדות לשלוש קבוצות בגדלים 12, 11, 10' },
+          {
+            id: 'א',
+            type: 'compute',
+            topic: 'permutations_combinations',
+            summary: 'חלוקת 33 ילדות לשלוש קבוצות בנות 11 (ללא שמות לקבוצות)',
+          },
+          {
+            id: 'ב',
+            type: 'compute',
+            topic: 'permutations_combinations',
+            summary: 'חלוקת 33 ילדות לשלוש קבוצות בגדלים 12, 11, 10',
+          },
         ],
         number: 5,
-        type: 'compute',
-        topic: 'permutations_combinations',
         points: 8,
         summary: 'חלוקת 33 ילדות לשלוש קבוצות: (א) שלוש קבוצות שוות בנות 11; (ב) בגדלים 12, 11, 10',
       },
       {
         id: '6',
         subparts: [
-          { id: 'א', summary: 'מספר הדרכים להושיב 10 גברים ו-10 נשים סביב שולחן עגול' },
-          { id: 'ב', summary: 'בכמה מהן אין גבר היושב לצד גבר אחר' },
+          {
+            id: 'א',
+            type: 'compute',
+            topic: 'permutations_combinations',
+            summary: 'מספר הדרכים להושיב 10 גברים ו-10 נשים סביב שולחן עגול',
+          },
+          {
+            id: 'ב',
+            type: 'compute',
+            topic: 'permutations_combinations',
+            summary: 'בכמה מהן אין גבר היושב לצד גבר אחר',
+          },
         ],
         number: 6,
-        type: 'compute',
-        topic: 'permutations_combinations',
         points: 8,
         summary:
           'הושבת 10 גברים ו-10 נשים סביב שולחן עגול: (א) מספר הסידורים; (ב) מספר הסידורים שבהם אין שני גברים סמוכים',
@@ -574,13 +618,16 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '8',
         subparts: [
-          { id: 'א', topic: 'functions', summary: 'מספר הפונקציות מקבוצה בגודל 10 לקבוצה בגודל 5' },
-          { id: 'ב', topic: 'inclusion_exclusion', summary: 'כמה מהן על' },
-          { id: 'ג', summary: 'כמה מהן חח"ע' },
+          {
+            id: 'א',
+            type: 'compute',
+            topic: 'functions',
+            summary: 'מספר הפונקציות מקבוצה בגודל 10 לקבוצה בגודל 5',
+          },
+          { id: 'ב', type: 'compute', topic: 'inclusion_exclusion', summary: 'כמה מהן על' },
+          { id: 'ג', type: 'compute', topic: 'injection_surjection', summary: 'כמה מהן חח"ע' },
         ],
         number: 8,
-        type: 'compute',
-        topic: 'injection_surjection',
         topics: ['inclusion_exclusion'],
         points: 8,
         summary:
@@ -694,12 +741,20 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '3',
         subparts: [
-          { id: 'א', summary: 'בכמה דרכים ניתן להושיב 10 גברים ו-10 נשים על ספסל' },
-          { id: 'ב', summary: 'בכמה מהסידורים יושבת אישה בקצה הימני של הספסל' },
+          {
+            id: 'א',
+            type: 'compute',
+            topic: 'permutations_combinations',
+            summary: 'בכמה דרכים ניתן להושיב 10 גברים ו-10 נשים על ספסל',
+          },
+          {
+            id: 'ב',
+            type: 'compute',
+            topic: 'permutations_combinations',
+            summary: 'בכמה מהסידורים יושבת אישה בקצה הימני של הספסל',
+          },
         ],
         number: 3,
-        type: 'compute',
-        topic: 'permutations_combinations',
         points: 8,
         summary:
           'הושבת 10 גברים ו-10 נשים על ספסל: (א) מספר הסידורים; (ב) כמה מהם עם אישה בקצה הימני',
@@ -5240,9 +5295,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '1',
         number: 1,
-        type: 'compute',
         closed: 'american',
-        topic: 'propositional_logic',
         topics: ['sets'],
         points: 8,
         summary:
@@ -5287,8 +5340,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '3',
         number: 3,
-        type: 'counterexample',
-        topic: 'permutations',
         topics: ['function_composition'],
         points: 8,
         summary:
@@ -5360,8 +5411,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '9',
         number: 9,
-        type: 'proof_short',
-        topic: 'inclusion_exclusion',
         points: 8,
         summary: 'הוכיחו את אי-שוויוני בונפרוני התחתונים עבור עוצמת איחוד קבוצות סופיות.',
         subparts: [
@@ -5424,8 +5473,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '14',
         number: 14,
-        type: 'counterexample',
-        topic: 'hamilton_path',
         topics: ['euler_path', 'graph_basic'],
         points: 8,
         summary:
@@ -5493,8 +5540,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '1',
         number: 1,
-        type: 'counterexample',
-        topic: 'propositional_logic',
         points: 8,
         summary: 'האם הפסוקים המורכבים $A,B$ שקולים?',
         subparts: [
@@ -5606,8 +5651,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '11',
         number: 11,
-        type: 'counterexample',
-        topic: 'permutations',
         topics: ['function_composition'],
         points: 8,
         summary: '$f,g$ תמורות של $[6]$ מסדר 3.',
@@ -5638,8 +5681,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '13',
         number: 13,
-        type: 'proof_short',
-        topic: 'degree_sequence',
         topics: ['pigeonhole', 'graph_basic'],
         points: 8,
         summary: 'גרף $G=(V,E)$ עם $|V|=8$ ו-$|E|=17$.',
@@ -5708,9 +5749,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '1',
         number: 1,
-        type: 'compute',
         closed: 'multi',
-        topic: 'propositional_logic',
         topics: ['sets'],
         points: 8,
         summary:
@@ -5745,8 +5784,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '2',
         number: 2,
-        type: 'proof_short',
-        topic: 'injection_surjection',
         topics: ['function_composition'],
         points: 8,
         summary: 'נתונות $f:A\\to B$ ו-$g:B\\to C$.',
@@ -5786,8 +5823,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '5',
         number: 5,
-        type: 'proof_short',
-        topic: 'relations',
         topics: ['partial_order'],
         points: 8,
         summary:
@@ -5830,8 +5865,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '7',
         number: 7,
-        type: 'compute',
-        topic: 'permutations_combinations',
         topics: ['counting_basic'],
         points: 8,
         summary: 'בכד 12 כדורים שונים: 4 כחולים, 3 אדומים, 5 צהובים. מוציאים 6 כדורים בבת אחת.',
@@ -5862,8 +5895,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '9',
         number: 9,
-        type: 'proof_short',
-        topic: 'pigeonhole',
         points: 8,
         summary: 'שריג $3\\times 7$ של נקודות; כל נקודה נצבעת באדום או בכחול.',
         subparts: [
@@ -5885,8 +5916,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '10',
         number: 10,
-        type: 'compute',
-        topic: 'prufer_sequence',
         topics: ['trees'],
         points: 8,
         summary: '$V=\\{v_1,\\ldots,v_6\\}$ — מנייה של עצים מסומנים על $V$.',
@@ -5983,8 +6012,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '3',
         number: 3,
-        type: 'counterexample',
-        topic: 'functions',
         points: 8,
         summary: '$f:A\\to B$ ו-$D\\subset B$.',
         subparts: [
@@ -6024,8 +6051,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '6',
         number: 6,
-        type: 'compute',
-        topic: 'multinomial',
         topics: ['permutations_combinations'],
         points: 8,
         summary: 'חלוקת 20 אנשים ל-4 קבוצות כדורסל בנות 5.',
@@ -6056,8 +6081,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '8',
         number: 8,
-        type: 'proof_short',
-        topic: 'erdos_szekeres',
         points: 8,
         summary: 'תת-סדרות מונוטוניות בסדרות של מספרים שונים.',
         subparts: [
@@ -6080,8 +6103,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '9',
         number: 9,
-        type: 'proof_short',
-        topic: 'equivalence_relation',
         topics: ['power_set'],
         points: 8,
         summary: '$A=\\{1,2,3,4\\}$ ו-$R=\\{(X,Y): X,Y\\in P(A),\\ |X|=|Y|\\}$ יחס על $P(A)$.',
@@ -6109,8 +6130,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '10',
         number: 10,
-        type: 'compute',
-        topic: 'fourth_problem',
         topics: ['asymptotics'],
         points: 8,
         summary: '$f(n)$ = מספר הדרכים לצבוע $n$ כדורים זהים ב-5 צבעים.',
@@ -6143,8 +6162,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '12',
         number: 12,
-        type: 'compute',
-        topic: 'derangement',
         topics: ['permutations_combinations'],
         points: 8,
         summary: 'נתונים $n$ גברים ו-$n$ נשים.',
@@ -7065,8 +7082,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '8',
         number: 8,
-        type: 'counterexample',
-        topic: 'euler_path',
         topics: ['bipartite', 'graph_basic'],
         points: 12,
         summary:
@@ -7121,8 +7136,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '12',
         number: 12,
-        type: 'proof_theorem',
-        topic: 'ramsey',
         topics: ['graph_coloring'],
         points: 12,
         summary: 'מספרי רמזי וצביעת צלעות $K_{30}$ בשלושה צבעים.',
@@ -7194,8 +7207,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '2',
         number: 2,
-        type: 'counterexample',
-        topic: 'injection_surjection',
         topics: ['function_composition'],
         points: 15,
         summary: '$f:A\\to A$ עם $f\\circ f=f$ ו-$f\\ne \\mathrm{id}_A$. אילו מהטענות נכונות?',
@@ -7401,8 +7412,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '8',
         number: 8,
-        type: 'counterexample',
-        topic: 'bipartite',
         topics: ['hamilton_path', 'degree_sequence'],
         points: 15,
         summary:
@@ -7474,8 +7483,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '1',
         number: 1,
-        type: 'counterexample',
-        topic: 'functions',
         points: 11,
         summary: '$f:A\\to B$ פונקציה לא הפיכה ו-$C\\subseteq A$.',
         subparts: [
@@ -7967,8 +7974,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '1',
         number: 1,
-        type: 'counterexample',
-        topic: 'injection_surjection',
         topics: ['function_composition'],
         points: 13,
         summary: '$f:A\\to B$ ו-$g:B\\to A$ מקיימות $f\\circ g=I_B$.',

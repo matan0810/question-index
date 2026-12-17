@@ -36,10 +36,11 @@ describe('examsWithChapters', () => {
           { id: 'Q1', type: 'compute', topic: 'c1', topics: ['a1'], summary: 'x' },
           {
             id: 'Q2',
-            type: 'compute',
-            topic: 'a1',
             summary: 'y',
-            subparts: [{ id: 'א', topic: 'c1' }],
+            subparts: [
+              { id: 'א', type: 'compute', topic: 'a1' },
+              { id: 'ב', type: 'proof_short', topic: 'c1' },
+            ],
           },
           { id: 'Q3', missing: true, topic: 'b1' },
         ]),
@@ -49,6 +50,8 @@ describe('examsWithChapters', () => {
     const [q1, q2, q3] = out?.questions ?? [];
     expect([q1?.chapter, q1?.chapters]).toEqual(['ג', undefined]);
     expect([q2?.chapter, q2?.chapters]).toEqual(['א', ['א', 'ג']]);
+    // A question with parts is tagged on its parts only, and takes its first part's tags.
+    expect(q2?.missing ? null : [q2?.type, q2?.topic]).toEqual(['compute', 'a1']);
     expect(q3?.chapter).toBe('ב');
   });
 

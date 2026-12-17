@@ -32,6 +32,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 - The list of the other lecturers' formats under the Calculus 2 exam card is gone: the choice
   of lecturer replaces it. The simulation's line now says "במבנה של המבחן", without "האחרון".
+- In every course a question with parts is tagged only on its parts: its card names every type
+  its parts ask (it named one, which could contradict them), a simulation's part of proofs
+  takes a question one of whose parts is a proof, and a question is out of the syllabus only
+  when all its topics are. Where one is needed, the question's topic and chapter are its first
+  part's: the colour of 32 questions changed.
 - Closed questions are of two kinds: "אמריקאית", one right answer of a few, and "רב-ברירה",
   judge every statement, any number true. Each carries its own tag and is its own choice under
   "צורת שאלה", which has a small ⓘ that tells them apart. Calculus 2 has 32 American questions

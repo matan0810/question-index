@@ -134,7 +134,10 @@ export interface QuestionLayout {
   parts: LaidPart[];
 }
 
-const laid = (label: string, sp: Subpart): LaidSubpart => ({
+/** What laying out needs of a subpart: its text and topic. */
+type LaySource = Pick<Subpart, 'id' | 'summary'> & { topic?: string };
+
+const laid = (label: string, sp: LaySource): LaidSubpart => ({
   label,
   text: sp.summary ?? '',
   ...(sp.topic ? { topic: sp.topic } : {}),
@@ -160,9 +163,9 @@ function spelledItems(text: string, subs: LaidSubpart[]): { text: string; subs: 
  * goes under the part it names, and one that is the part itself lends it only its topic,
  * since the text's wording is the fuller one. Subparts no part names follow at the end.
  */
-export function questionLayout(summary: string, subparts: readonly Subpart[]): QuestionLayout {
+export function questionLayout(summary: string, subparts: readonly LaySource[]): QuestionLayout {
   const split = subparts.length ? splitSummaryParts(summary) : null;
-  const used = new Set<Subpart>();
+  const used = new Set<LaySource>();
   const parts: LaidPart[] = (split?.parts ?? []).map(({ label, text }) => {
     const own = subparts.find((sp) => sp.id === label);
     if (own) used.add(own);

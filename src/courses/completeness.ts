@@ -18,7 +18,6 @@ type CourseInput = Pick<CourseData, 'EXAMS' | 'TRAPS' | 'RECENT_FROM_YEAR'>;
 export function dataGaps({ EXAMS, TRAPS, RECENT_FROM_YEAR }: CourseInput): Gap[] {
   const questions = EXAMS.flatMap((e) => e.questions);
   const present = questions.filter((q) => !q.missing);
-  const subparts = present.flatMap((q) => q.subparts ?? []);
   const families = TRAPS.filter((t) => t.questions?.length).length;
   const gaps: Gap[] = [
     {
@@ -26,12 +25,6 @@ export function dataGaps({ EXAMS, TRAPS, RECENT_FROM_YEAR }: CourseInput): Gap[]
       missing: present.filter((q) => q.points === undefined).length,
       of: present.length,
       enables: 'points per topic, the coverage curve, chapter weights by points',
-    },
-    {
-      field: 'subpart topic',
-      missing: subparts.filter((s) => !s.topic).length,
-      of: subparts.length,
-      enables: "a subpart's own topic, its points counted under it",
     },
     {
       field: 'question text',

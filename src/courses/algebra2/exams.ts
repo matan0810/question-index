@@ -44,8 +44,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_short',
-        topic: 'volume_function',
         points: 25,
         summary:
           'פונקציית נפח $\\Delta$: (א) $\\Delta(\\alpha_1,\\ldots,\\alpha_n)=t\\,\\Delta(\\varepsilon_1,\\ldots,\\varepsilon_n)$ עם $t$ תלוי רק ב-$a_{ij}$; (ב) מתאפסת על בסיס ⟹ זהותית אפס; (ג) $\\alpha_i$ בת"ל ⟺ $\\Delta\\neq0$',
@@ -236,8 +234,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'compute',
-        topic: 'orthogonal_complement',
         topics: ['orthogonal_projection'],
         points: 10,
         summary:
@@ -382,8 +378,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'proof_short',
-        topic: 'self_adjoint',
         points: 20,
         summary:
           '(א) $T$ מעל $\\mathbb{C}$, $\\langle Tv,v\\rangle=0\\,\\forall v$ ⟹ $T=0$; (ב) האם נכון גם מעל $\\mathbb{R}$?',
@@ -584,8 +578,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q9',
         number: 9,
-        type: 'compute',
-        topic: 'spectral_theorem_real',
         topics: ['unitary_operator'],
         points: 10,
         summary:
@@ -661,8 +653,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'compute',
-        topic: 'determinant_basics',
         points: 25,
         summary:
           '(א) $A$ עם $x$ באלכסון ו-$c$ אחרת: נוסחה ל-$\\det$, פתרו $\\det(A)=0$; (ב) $\\det B=0$ ⟺ $n>2$',
@@ -763,8 +753,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_theorem',
-        topic: 'cayley_hamilton',
         topics: ['minimal_polynomial'],
         points: 20,
         summary:
@@ -898,8 +886,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'cauchy_schwarz',
         topics: ['orthonormal_basis'],
         points: 20,
         summary:
@@ -1127,8 +1113,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג6',
         number: 11,
-        type: 'proof_short',
-        topic: 'self_adjoint',
         topics: ['spectral_theorem_complex'],
         points: 17,
         summary:
@@ -1273,8 +1257,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג6',
         number: 11,
-        type: 'proof_theorem',
-        topic: 'adjoint_operator',
         topics: ['invariant_subspace'],
         points: 17,
         summary:
@@ -1342,8 +1324,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג1',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'gram_schmidt',
         points: 20,
         summary: 'א) משפט גרם-שמידט; ב) כל מ"מ פנימית סוף-מימדית יש לה בסיס אורתונורמלי',
         subparts: [
@@ -1374,8 +1354,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג3',
         number: 4,
-        type: 'compute',
-        topic: 'spectral_theorem_real',
         points: 15,
         summary:
           '$A=\\begin{pmatrix}2&0&0&1\\\\0&1&0&0\\\\0&0&1&0\\\\1&0&0&2\\end{pmatrix}$: לכסון אורתוגונלי + חישוב $\\mathrm{tr}(A^{2011})$',
@@ -1399,8 +1377,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב1',
         number: 5,
-        type: 'compute',
-        topic: 'jordan_form',
         points: 15,
         summary: "$T(p(x))=p'(x)+p(x+1)$ על $\\mathbb{C}_2[x]$: פולינום אופייני, ע\"ע, צורת ז'ורדן",
         subparts: [
@@ -1430,8 +1406,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג4',
         number: 6,
-        type: 'compute',
-        topic: 'orthogonal_projection',
         points: 15,
         summary:
           'ההטלה האורתוגונלית $P_U$ על $U=\\{x-2z=0\\}\\subset\\mathbb{R}^3$: מטריצה בבסיס סטנ\', ע"ע, נקודה הקרובה ל-$(1,2,3)$',
@@ -1536,8 +1510,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'eigenvectors_independent',
         points: 20,
         summary:
           'א) $v_1,\\ldots,v_n$ ו"ע לע"ע שונים ⟹ בת"ל; ב) $T:V\\to V$ עם $\\dim V$ ע"ע שונים ⟹ $T$ לכסין',
@@ -1561,8 +1533,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג1',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'adjoint_operator',
         points: 20,
         summary:
           'א) משפט רייס: $\\varphi(u)=\\langle u, v\\rangle$ עם $v$ יחיד; ב) $(T^*)^*=T$ ו-$(TS)^* = S^*T^*$',
@@ -1587,8 +1557,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב1',
         number: 3,
-        type: 'proof_short',
-        topic: 'nilpotent_basic',
         points: 20,
         summary:
           'א) $N$ נילפוטנטי ⟹ $I+N$ יש שורש ריבועי; ב) $T$ הפיכה (מעל $\\mathbb{C}$) ⟹ $T$ יש שורש ריבועי',
@@ -1612,8 +1580,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג2',
         number: 4,
-        type: 'compute',
-        topic: 'spectral_theorem_real',
         points: 15,
         summary:
           '$A=\\begin{pmatrix}2&-1&-1\\\\-1&2&-1\\\\-1&-1&2\\end{pmatrix}$: לכסון אורתוגונלי, חישוב הפולינום האופייני של $A^{23}$',
@@ -1637,8 +1603,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב2',
         number: 5,
-        type: 'compute',
-        topic: 'diagonalization',
         topics: ['char_polynomial'],
         points: 15,
         summary: '$T(A)=A^t$ על $M_2(\\mathbb{R})$: פולינום אופייני, ע"ע, לכסינות',
@@ -1749,8 +1713,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'cauchy_schwarz',
         points: 20,
         summary:
           '$V$ מ"מ פנימית ממ"ס: א) $|\\langle u,v\\rangle|\\leq\\|u\\|\\|v\\|$; ב) $\\|u+v\\|\\leq\\|u\\|+\\|v\\|$',
@@ -1774,8 +1736,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'self_adjoint',
         points: 20,
         summary:
           'א) $T$ צמוד לעצמו ⟹ ע"ע ממשיים; ב) $T$ נורמלי, $v$ ו"ע ל-$\\lambda$ ⟹ $v$ ו"ע של $T^*$ ל-$\\bar\\lambda$; ג) $T$ נורמלי ⟹ ו"ע לע"ע שונים אורתוגונליים',
@@ -1815,8 +1775,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג3',
         number: 4,
-        type: 'compute',
-        topic: 'spectral_theorem_complex',
         points: 15,
         summary:
           '$A=\\begin{pmatrix}-1&2&0&0&0\\\\2&2&0&0&0\\\\0&0&0&0&0\\\\0&0&0&3&-i\\\\0&0&0&i&3\\end{pmatrix}$: לכסון אוניטרי + חישוב $\\mathrm{tr}(A^{32})$',
@@ -1859,8 +1817,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג5',
         number: 7,
-        type: 'proof_short',
-        topic: 'self_adjoint',
         points: 6,
         summary:
           '$V$ מ"מ פנימית: א) סכום אופרטורים חיוביים חיובי; ב) $T$ חיובי ⟹ $T^k$ חיובי לכל $k$ שלם חיובי',
@@ -1900,8 +1856,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 10,
-        type: 'compute',
-        topic: 'char_polynomial',
         points: 6,
         summary:
           '$B=\\begin{pmatrix}1&5&7\\\\0&2&6\\\\0&0&3\\end{pmatrix}\\in M_3(\\mathbb{R})$: לכסינה? פולינום אופייני של $B^{100}$',
@@ -1980,8 +1934,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג1',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'adjoint_operator',
         points: 16,
         summary: 'א) הגדירו את האופרטור הצמוד $T^*$; ב) הוכיחו שקיים יחיד והוא לינארי',
         subparts: [
@@ -2022,8 +1974,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג3',
         number: 5,
-        type: 'compute',
-        topic: 'gram_schmidt',
         points: 19,
         summary:
           '$\\mathbb{R}^3$ עם המכפלה הסטנדרטית, $u_1=(1,1,0)^t$, $u_2=(1,0,1)^t$, $U=\\mathrm{span}\\{u_1,u_2\\}$: (א) בסיס אורתונורמלי ל-$U$ ול-$U^\\perp$; (ב) ההטלה הניצבת של $(2,1,-1)^t$ על $U$; (ג) המרחק של $(2,1,-1)^t$ מ-$U$',
@@ -2137,8 +2087,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'orthogonal_complement',
         points: 16,
         summary:
           '$V$ מ"מ פנימית ממ"ס, $U\\subseteq V$ ת"מ: א) $U\\oplus U^\\perp=V$; ב) $(U^\\perp)^\\perp=U$',
@@ -2162,8 +2110,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'minimal_polynomial',
         points: 16,
         summary:
           'א) הגדירו פולינום מינימלי; ב) $m_T(x)|q(x)$ עבור $q(T)=0$; ג) $\\lambda$ ע"ע ⟺ שורש של $m_T$',
@@ -2203,8 +2149,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג2',
         number: 4,
-        type: 'compute',
-        topic: 'spectral_theorem_complex',
         topics: ['normal_operator', 'spectral_theorem_real'],
         points: 19,
         summary:
@@ -2337,8 +2281,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'eigenvectors_independent',
         points: 30,
         summary:
           'א) $v_1,\\ldots,v_k$ ו"ע ל-$T$ עם $k$ ע"ע שונים ⟹ בת"ל; ב) האם המטריצה $\\begin{pmatrix}0&-2&2\\\\1&1&0\\\\1&-1&2\\end{pmatrix}$ דומה למטריצה אלכסונית מעל $\\mathbb{R}$?',
@@ -2372,8 +2314,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג1',
         number: 3,
-        type: 'proof_short',
-        topic: 'orthogonal_operator',
         points: 20,
         summary:
           '$A\\in M_3(\\mathbb{R})$ אורתוגונלית, $\\det A=1$. א) $1$ ע"ע של $A$; ב) $P$ הפיכה: $P^{-1}AP$ מטריצת סיבוב סביב $z$; ג) $\\cos\\theta=\\frac{1}{2}(\\mathrm{tr}(A)-1)$',
@@ -2404,8 +2344,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג2',
         number: 4,
-        type: 'proof_short',
-        topic: 'inner_product_axioms',
         points: 20,
         summary:
           '$V$ מ"ו ממשי 2-מימדי עם $\\{e_1,e_2\\}$. א) קיימת מ"פ פנימית עם מטריצת גרם $\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$; ב) $T$ ל"ל עם $[T]=\\begin{pmatrix}-1&2\\\\2&1\\end{pmatrix}$ — האם צמוד לעצמו?',
@@ -2429,8 +2367,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב2',
         number: 5,
-        type: 'compute',
-        topic: 'primary_decomposition',
         points: 20,
         summary:
           '$A=\\begin{pmatrix}-1&0&0&0\\\\0&2&0&0\\\\0&1&2&0\\\\0&0&1&2\\end{pmatrix}$: א) בסיסים לכל המ"ע ולמ"ע מוכללים; ב) $W=\\{B: AB=BA\\}\\subseteq M_4(\\mathbb{R})$ — מ"ו ומימד',
@@ -2574,8 +2510,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג2',
         number: 5,
-        type: 'compute',
-        topic: 'orthogonal_projection',
         points: 20,
         summary:
           '$V=\\mathbb{R}^3$, $U=\\mathrm{Span}\\{(1,-2,-3),(3,-1,1)\\}$, $r_U$ שיקוף אורתוגונלי ביחס ל-$U$. א) בסיס אורתוגונלי ל-$U$; ב) בסיס ל-$U^\\perp$; ג) ב-$U^\\perp$ הקרוב ל-$(9,5,7)^t$; ד) $r_U((9,5,7)^t)$; ה) ע"ע ומימדים',
@@ -2721,8 +2655,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 3,
-        type: 'proof_theorem',
-        topic: 'minimal_polynomial_vec',
         points: 15,
         summary:
           '$V$ ממ"ס מעל $\\mathbb{F}$, $f:V\\to V$ ל"ל, $0\\neq v\\in V$, $k\\in\\mathbb{N}$ מינימלי כך ש-$(v,fv,\\ldots,f^kv)$ תלויה לינארית. נסמן $U=\\mathrm{Span}(v,fv,\\ldots,f^{k-1}v)$. הוכיחו: א) $(v,fv,\\ldots,f^{k-1}v)$ בת"ל; ב) $f^\\ell v\\in U$ לכל $\\ell\\in\\mathbb{N}$; ג) $U$ הוא $f$-אינווריאנטי',
@@ -2759,8 +2691,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג1',
         number: 5,
-        type: 'compute',
-        topic: 'spectral_theorem_real',
         points: 20,
         summary:
           '$\\mathbb{R}^3_{col}$ עם מ"פ סטנ\', $f$: $f(x_1,x_2,x_3)=\\begin{pmatrix}0&1&1\\\\1&0&1\\\\1&1&0\\end{pmatrix}\\cdot x$. א) $(t-2)(t+1)^2$ פולינום אופייני; ב) בסיס $B$ של $\\mathbb{R}^3_{col}$ ש-$[f]_B$ אלכסונית; ג) בסיס אורתוגונלי $U$ של $\\mathbb{R}^3_{col}$ ש-$[f]_U$ אלכסונית',
@@ -2788,8 +2718,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 6,
-        type: 'compute',
-        topic: 'jordan_form',
         points: 20,
         summary:
           '$A=\\begin{pmatrix}3&-4&1\\\\4&-5&2\\\\0&0&6\\end{pmatrix}\\in M_3(\\mathbb{C})$. א) פולינום אופייני; ב) ע"ע, מימדי המ"ע המוכללים; ג) צורת ז\'ורדן $B$, כלומר $B$ דומה ל-$A$',
@@ -2909,8 +2837,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'unitary_operator',
         points: 15,
         summary:
           '$V$ אוניטרי ממ"ס מעל $\\mathbb{C}$ עם מ"פ מרוכבת, $f:V\\to V$ אוניטרי, $\\lambda$ ע"ע. א) $|\\lambda|=1$; ב) $v,w$ ו"ע לע"ע שונים ⟹ $\\langle v,w\\rangle=0$',
@@ -2936,8 +2862,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג3',
         number: 4,
-        type: 'compute',
-        topic: 'orthogonal_projection',
         topics: ['gram_schmidt'],
         points: 20,
         summary:
@@ -2956,8 +2880,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג4',
         number: 5,
-        type: 'compute',
-        topic: 'diagonalization_compute',
         points: 20,
         summary:
           '$f:\\mathbb{R}^2_{col}\\to\\mathbb{R}^2_{col}$, $A=\\begin{pmatrix}1&-6\\\\2&8\\end{pmatrix}$. א) פולינום אופייני; ב) ע"ע; ג) בסיס ל-$\\mathbb{R}^2$ של ו"ע; ד) $D,P\\in M_2(\\mathbb{R})$, $D$ אלכסונית: $P^{-1}AP=D$',
@@ -2991,8 +2913,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב2',
         number: 6,
-        type: 'compute',
-        topic: 'jordan_form',
         points: 20,
         summary:
           "$A=\\begin{pmatrix}0&1&2\\\\0&0&0\\\\0&0&0\\end{pmatrix}\\in M_3(\\mathbb{C})$ (שימו לב $A^2=0$). א) מצאו $v\\in\\mathbb{C}^3$ עם $v\\notin\\ker A$; ב) $J\\in M_3(\\mathbb{C})$ ז'ורדן הדומה ל-$A$; ג) $P$ הפיכה: $J=P^{-1}AP$",
@@ -3084,8 +3004,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'spectral_theorem_real',
         topics: ['self_adjoint'],
         points: 23,
         summary:
@@ -3114,8 +3032,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'diagonalization',
         topics: ['invariant_subspace'],
         points: 23,
         summary:
@@ -3147,8 +3063,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג2',
         number: 4,
-        type: 'compute',
-        topic: 'diagonalization_compute',
         points: 21,
         summary:
           '$A=\\begin{pmatrix}1&0\\\\1+i&i\\end{pmatrix}\\in M_2(\\mathbb{C})$. א) פולינום אופייני, $A$ ניתנת ללכסון; ב) $D,P\\in M_2(\\mathbb{C})$, $P$ הפיכה, $D$ אלכסונית: $D=P^{-1}AP$; ג) בסיס $\\mathbb{C}^2$ המורכב מו"ע של $A$; ד) חשבו $A^{100}$',
@@ -3182,8 +3096,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג3',
         number: 5,
-        type: 'compute',
-        topic: 'orthogonal_projection',
         points: 21,
         summary:
           '$V=\\mathbb{R}^3_{col}$, $U=\\{x+y+z=0\\}$. א) בסיס אורתוגונלי ל-$U$; ב) בסיס ל-$U^\\perp$; ג) הטלה של $(2,1,3)^t$ על $U$; ד) מרחק $(2,1,3)^t$ מ-$U$; ה) $p_U:V\\to V$ ע"ע, מרחבים עצמיים, האם לכסין?',
@@ -3238,8 +3150,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג6',
         number: 8,
-        type: 'proof_short',
-        topic: 'commuting_operators',
         topics: ['self_adjoint', 'spectral_theorem_complex'],
         points: 20,
         summary:
@@ -3309,8 +3219,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג3',
         number: 4,
-        type: 'compute',
-        topic: 'spectral_theorem_real',
         points: 21,
         summary:
           '$A=\\begin{pmatrix}2&-1&-1\\\\-1&2&-1\\\\-1&-1&2\\end{pmatrix}\\in M_3(\\mathbb{R})$. א) ע"ע ופולינום אופייני $\\chi_A$; ב) לכל ע"ע, בסיס אורתונורמלי למרחב העצמי (ביחס למ"פ הסטנ\'); ג) $O,D\\in M_3(\\mathbb{R})$, $O$ אורתוגונלית, $D$ אלכסונית: $D=O^{-1}AO$; ד) חשבו $\\mathrm{tr}(A^{10})$',
@@ -3344,8 +3252,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג4',
         number: 5,
-        type: 'compute',
-        topic: 'gram_schmidt',
         points: 21,
         summary:
           '$V=\\mathbb{R}_{\\leq2}[x]$, $\\langle p,q\\rangle=\\int_{-1}^1 p(x)q(x)dx$. $p_1(x)=1, p_2(x)=\\alpha+x, p_3(x)=\\beta+\\gamma x+x^2$. א) ערכים $\\alpha,\\beta,\\gamma\\in\\mathbb{R}$ עבורם $(p_1,p_2,p_3)$ בסיס אורתוגונלי ל-$V$; ב) $W=\\mathrm{span}\\{x,x^2\\}$, $P_W:V\\to V$ הטלה אורתוגונלית, חשבו $P_W(1)$; ג) בסיס ל-$W^\\perp$; ד) מרחק הפולינום הקבוע 1 מ-$W$',
@@ -3397,8 +3303,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג6',
         number: 8,
-        type: 'proof_short',
-        topic: 'orthogonal_operator',
         topics: ['adjoint_operator'],
         points: 20,
         summary:
@@ -3453,8 +3357,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'compute',
-        topic: 'cyclic_subspace',
         points: 25,
         summary:
           'א) $T:\\mathbb{R}^4\\to\\mathbb{R}^4$, $T(x,y,z,w)=(2y-z,-x+w,2w+x,3z-y)$, $U$ ת"מ הציקלי ביחס ל-$T$ ע"י $(0,0,0,1)$: בסיס, פולינום אופייני של $T|_U$, קיום ע"ע; ב) $V$ ממ"פ ממ"ס, $U\\subseteq V$ ⟹ $(U^\\perp)^\\perp=U$',
@@ -3488,8 +3390,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'compute',
-        topic: 'diagonalization_compute',
         topics: ['projection_reflection'],
         points: 25,
         summary:
@@ -3519,8 +3419,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'compute',
-        topic: 'jordan_form',
         points: 25,
         summary:
           "א) $A=\\begin{pmatrix}1&1&1\\\\-1&-1&-1\\\\1&1&0\\end{pmatrix}$ נילפוטנטית: $k$ מינימלי, $J$ ז'ורדן, $P$ הפיכה: $J=P^{-1}AP$; ב) $V$, $g$ ביליניארית סימטרית, $B,B'$ בסיסים — $G,G'$ חופפות",
@@ -3554,8 +3452,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'compute',
-        topic: 'primary_decomposition',
         points: 25,
         summary:
           'א) מ"פ $\\langle\\binom{x_1}{x_2}|\\binom{y_1}{y_2}\\rangle=x_1y_1-x_1y_2-x_2y_1+4x_2y_2$ על $\\mathbb{R}^2$, $T(x_1,x_2)=(4x_1,x_2)$: בסיס אורתונורמלי, מטריצת $T^*$; ב) $V$ ממ"ס, $T$, $p=p_1p_2$ עם $\\gcd(p_1,p_2)=1$, $p(T)=0$ ⟹ $V=\\ker p_1(T)\\oplus\\ker p_2(T)$',
@@ -3578,8 +3474,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'compute',
-        topic: 'cyclic_subspace',
         points: 25,
         summary:
           'א) $g(x,y)=x^tAy$ עם $A=\\begin{pmatrix}1&2&-1\\\\2&5&-1\\\\-1&-1&1\\end{pmatrix}$: בסיס אורתוגונלי, $G$ המייצגת, $0\\neq v$ עם $g(v,v)=0$; ב) $(v,Tv,\\ldots,T^{k-1}v)$ בת"ל ו-$T^kv\\in\\mathrm{Span}(v,\\ldots,T^{k-1}v)$ ⟹ $T^mv\\in\\mathrm{Span}(v,\\ldots,T^{k-1}v)$ לכל $m>k$',
@@ -3630,8 +3524,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'compute',
-        topic: 'jordan_form',
         points: 25,
         summary:
           'א) $A=\\begin{pmatrix}0&-1\\\\9&6\\end{pmatrix}\\in M_2(\\mathbb{C})$: ע"ע, $J$ ז\'ורדן, $P$ הפיכה: $J=P^{-1}AP$; ב) $V$ ממ"פ ממ"ס, $B=(b_1,\\ldots,b_n)$ בסיס אורתונורמלי. הוכיחו: (i) $[v]_B=(\\langle b_1|v\\rangle,\\ldots,\\langle b_n|v\\rangle)^t$; (ii) $\\langle v|w\\rangle=\\overline{[v]_B}^t[w]_B$',
@@ -3671,8 +3563,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'compute',
-        topic: 'gram_schmidt',
         topics: ['commuting_operators'],
         points: 25,
         summary:
@@ -3696,8 +3586,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'compute',
-        topic: 'orthogonal_projection',
         topics: ['invariant_subspace'],
         points: 25,
         summary:
@@ -3720,8 +3608,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'compute',
-        topic: 'spectral_theorem_real',
         points: 25,
         summary:
           'א) $A=\\begin{pmatrix}1&2&0\\\\2&0&2\\\\0&2&-1\\end{pmatrix}$ עם ע"ע $-3,0,3$: בסיס אורתונורמלי של ו"ע, $O$: $O^{-1}AO$ אלכסונית; ב) $V$, $T:V\\to V$, $T^2+T+I=0$. (i) $a,b\\in F$: $p(T)=aI+bT$; (ii) $T$ הפיך, $q(X)$: $q(T)=T^{-1}$',
@@ -3755,8 +3641,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'compute',
-        topic: 'unitary_operator',
         points: 25,
         summary:
           'א) $q(x_1,x_2,x_3)=x_1^2-4x_1x_2+3x_2^2-6x_2x_3-9x_3^2$: מטריצת $g$, בסיס למשלים $\\binom{3}{1,0}^\\perp$, גרעין; ב) $V$ ממ"פ ממ"ס מעל $\\mathbb{C}$, $T$ אוניטרי, $\\lambda$ ע"ע ⟹ $|\\lambda|=1$',
@@ -3816,8 +3700,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'counterexample',
-        topic: 'eigenvalue_definition',
         points: 25,
         summary:
           'א) $A=[a^i_j]\\in M_n(\\mathbb{R})$, אילו נכונות (הוכחה או דוגמה נגדית): (i) סכומי כל השורות שווים ⟹ ל-$A$ יש ע"ע; (ii) סכומי כל העמודות שווים ⟹ יש ע"ע; (iii) סכומי ריבועי האיברים בכל העמודות שווים ⟹ יש ע"ע; ב) $g(x,y)=x_1y_1+3x_2y_1+3x_1y_2+9x_2y_2+2x_3y_2+2x_2y_3$ על $\\mathbb{R}^3_{col}$: מצאו בסיס $B$ שבו מטריצת גרם של $g$ אלכסונית',
@@ -3851,8 +3733,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'orthogonal_operator',
         points: 25,
         summary:
           'א) $f:V\\to V$ ל"ל, $V$ ממ"פ. הוכיחו שקילות: (i) $\\langle f(v)|f(w)\\rangle=\\langle v|w\\rangle$ לכל $v,w$; (ii) $\\|f(v)\\|=\\|v\\|$ לכל $v$; ב) $A=\\begin{pmatrix}1&1&1&-1\\\\-1&1&-1&1\\\\0&0&-1&1\\\\0&0&-1&-1\\end{pmatrix}\\in M_4(\\mathbb{C})$: פולינום אופייני, ע"ע, האם $A$ לכסינה?',
@@ -3881,8 +3761,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_short',
-        topic: 'orthogonal_projection',
         points: 25,
         summary:
           'א) $V$ ממ"פ ממ"ס, $U\\subseteq V$, $U^\\perp$ המשלים. (i) $P_U+P_{U^\\perp}=\\mathrm{Id}$; (ii) $P_U\\circ P_{U^\\perp}=0$; ב) $\\mathbb{R}^5_{col}$ עם מ"פ סטנ\', $U=\\mathrm{Span}((1,1,1,1,1)^t), W=\\{x_1+\\ldots+x_5=0\\}$. חשבו (i) מטריצת $P_U$; (ii) מטריצת $P_W$',
@@ -3916,8 +3794,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'compute',
-        topic: 'jordan_form',
         topics: ['adjoint_operator', 'nilpotent_basic'],
         points: 25,
         summary:
@@ -3942,8 +3818,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'counterexample',
-        topic: 'spectral_theorem_real',
         points: 25,
         summary:
           "א) $V=\\mathbb{R}_{\\leq3}[X]$, 2 ניסיונות תיקון של $\\langle P|Q\\rangle=\\int P'Q+PQ'$ ו-$\\langle P|Q\\rangle=P(0)Q(0)+\\int P'Q'$ — מ\"פ פנימיות?; ב) $A=\\begin{pmatrix}0&2&2\\\\2&0&2\\\\2&2&0\\end{pmatrix}$ עם ע\"ע $-2,4$: בסיס אורתונורמלי של ו\"ע, $O$ אורתוגונלית: $O^{-1}AO$ אלכסונית",
@@ -3999,8 +3873,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'gram_schmidt',
         points: 25,
         summary:
           'א) $V$ ממ"פ פנימית, $(b_1,b_2,b_3)$ בת"ל ⟹ קיים $(u_1,u_2,u_3)$ אורתונורמלי עם $\\mathrm{Span}(u_1,\\ldots,u_i)=\\mathrm{Span}(b_1,\\ldots,b_i)$ לכל $i$; ב) $\\mathbb{R}^4_{col}$ עם מ"פ סטנ\', $U=\\{x+y+z+t=0,x-t=0\\}$, $P_U$ — מצאו מטריצת $P_U$ ב-בסיס סטנ\'',
@@ -4022,8 +3894,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'orthogonal_projection',
         points: 25,
         summary:
           'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{R}$, $U$ ת"מ, $P_U$ הטלה. הוכיחו $\\|v-P_U(v)\\|\\leq\\|v-u\\|$ לכל $u\\in U$; ב) $V=\\mathbb{R}_{\\leq3}[X]$, $f(a+bX+cX^2+dX^3):=aX+bX^2+cX^3$. (i) האם יש ל-$f$ ע"ע? (ii) האם $f$ לכסין?',
@@ -4041,8 +3911,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_theorem',
-        topic: 'self_adjoint',
         points: 25,
         summary:
           'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{C}$, $f$ צמוד לעצמו, $\\lambda\\neq\\mu$ ע"ע, $u,v$ ו"ע ⟹ $\\langle u|v\\rangle=0$; ב) $A=\\begin{pmatrix}1&\\alpha\\\\\\alpha&0\\end{pmatrix}$ עם $\\alpha=1+i\\sqrt{3}$, מצאו $P\\in M_2(\\mathbb{C})$: $P^tAP=I$',
@@ -4059,8 +3927,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_short',
-        topic: 'orthogonal_operator',
         points: 25,
         summary:
           'א) $V$ ממ"פ פנימית מעל $\\mathbb{R}$, $f^3=\\mathrm{Id}_V$. הוכיחו $g(u,v):=\\langle u|v\\rangle+\\langle fu|fv\\rangle+\\langle f^2u|f^2v\\rangle$ מ"פ ש-$f$ אורתוגונלי ביחס אליה; ב) $A=\\begin{pmatrix}a&1&1&1&1\\\\1&a&1&1&1\\\\1&1&a&1&1\\\\1&1&1&a&1\\\\1&1&1&1&a\\end{pmatrix}$. (i) $a-1$ ע"ע, מימד $V_{a-1}$; (ii) $a+4$ ע"ע; (iii) $A$ לכסינה',
@@ -4094,8 +3960,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'counterexample',
-        topic: 'cauchy_schwarz',
         topics: ['eigenvalue_definition'],
         points: 25,
         summary:
@@ -4150,8 +4014,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'adjoint_operator',
         points: 25,
         summary:
           'א) $V$ ממ"פ ממ"ס, $T:V\\to V$. הוכיחו קיום $T^*$ ל"ל יחיד עם $\\langle T^*(u)|v\\rangle=\\langle u|T(v)\\rangle$; ב) $A=\\begin{pmatrix}1&a&1&0\\\\0&1&b&2\\\\0&0&2&c\\\\0&0&0&2\\end{pmatrix}$. קבעו $a,b,c$ עבורם $A$ לכסינה',
@@ -4173,8 +4035,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'nilpotent_basic',
         points: 25,
         summary:
           'א) $V$, $T$ נילפוטנטי, $0\\neq v$, $k$ מינימלי $T^k v=0$ ⟹ $\\{v,Tv,\\ldots,T^{k-1}v\\}$ בת"ל; ב) $\\langle\\binom{x_1}{x_2}|\\binom{y_1}{y_2}\\rangle=5x_1y_1+2x_2y_1+2x_1y_2+x_2y_2$ על $\\mathbb{R}^2$. (i) מ"פ פנימית?; (ii) גרם-שמידט על בסיס סטנ\'',
@@ -4197,8 +4057,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_short',
-        topic: 'jordan_form',
         topics: ['matrix_similarity'],
         points: 25,
         summary:
@@ -4222,8 +4080,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_short',
-        topic: 'eigenvectors_independent',
         points: 25,
         summary:
           'א) $T:V\\to V$, $\\lambda\\neq\\mu$ ע"ע, $v$ ו"ע כלשהו של $T$: $V_\\lambda+V_\\mu=V$ ⟹ $v\\in V_\\lambda\\cup V_\\mu$; ב) $A=\\begin{pmatrix}9&12\\\\12&16\\end{pmatrix}$. (i) $O$ אורתוגונלית: $O^{-1}AO$ אלכסונית; (ii) $A$ אי-שלילית, $B$ סימטרית אי-שלילית: $B^2=A$',
@@ -4251,8 +4107,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'proof_short',
-        topic: 'cauchy_schwarz',
         points: 25,
         summary:
           'א) (i) $A\\in M_n(\\mathbb{C})$ ⟹ $A$ ו-$-A$ חופפות; (ii) דוגמה ל-$0\\neq A\\in M_3(\\mathbb{R})$ עם $A,-A$ חופפות; (iii) דוגמה ל-$A\\in M_3(\\mathbb{R})$ עם $A,-A$ לא חופפות; ב) $A,B\\in M_3(\\mathbb{R})$ עם $A^tB=I$ ⟹ $3\\leq\\sqrt{\\sum a_{ij}^2}\\sqrt{\\sum b_{ij}^2}$',
@@ -4308,8 +4162,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'adjoint_operator',
         points: 25,
         summary:
           'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{R}$, $l:V\\to\\mathbb{R}$ פונקציונל. הוכיחו: קיים $u$ יחיד עם $l(v)=\\langle u|v\\rangle$; ב) המספר המקסימלי של $A\\in M_5(\\mathbb{C})$ אי-דומות זו לזו עם $\\mathrm{rk}(A+2I)=4$ ופ"א $p(x)=(x-1)^3(x+2)^2$, ולכל אחת מהן רשמו צורת ז\'ורדן',
@@ -4337,8 +4189,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'proof_short',
-        topic: 'invariant_subspace',
         points: 25,
         summary:
           'א) $V$ ממ"ס, $T:V\\to V$, $k\\in\\mathbb{N}$ עם $\\mathrm{Im}\\,T^k=\\mathrm{Im}\\,T^{k+1}$. נסמן $U=\\mathrm{Im}\\,T^k$. (i) $U$ $T$-אינווריאנטי; (ii) $T|_U$ הפיך; ב) $A=\\begin{pmatrix}\\alpha&i\\alpha\\\\i\\alpha&\\alpha\\end{pmatrix}$, $\\alpha=1/\\sqrt{2}$. (i) $A$ צמודה לעצמה? (ii) $A$ אוניטרית? (iii) $U$ אוניטרית: $U^{-1}AU$ אלכסונית?',
@@ -4378,8 +4228,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_theorem',
-        topic: 'orthogonal_operator',
         points: 25,
         summary:
           'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{R}$, $(b_i)$ בסיס אורתונורמלי, $T$ ⟹ $T$ אורתוגונלי אמ"מ $(T(b_i))$ בסיס אורתונורמלי; ב) $g$ ביליניארית סימטרית על $\\mathbb{R}^{2n}$ עם $g(e_i,e_j)=-1$ עבור $1\\leq i,j\\leq n$ או $n+1\\leq i,j\\leq 2n$, אחרת $g(e_i,e_j)=1$.',
@@ -4403,8 +4251,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_short',
-        topic: 'cyclic_subspace',
         points: 25,
         summary:
           'א) $V$ ממ"ס, $T:V\\to V$, $v\\in V$, $\\dim Z(T,v)=k$. (i) $\\dim Z(T,Tv)\\in\\{k,k-1\\}$; (ii) דוגמה $T:\\mathbb{R}^2\\to\\mathbb{R}^2$ ו-$v$: $k=2$, $\\dim Z(T,Tv)=2$; (iii) דוגמה $k=2$, $\\dim Z(T,Tv)=1$; ב) $\\mathbb{R}[X]_{\\leq 2}$ עם $\\langle P|Q\\rangle=\\int_0^1 PQ$, מצאו בסיס אורתונורמלי',
@@ -4470,8 +4316,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'spectral_theorem_real',
         points: 25,
         summary:
           'א) $A\\in M_2(\\mathbb{R})$ סימטרית ⟹ קיים $(u_1,u_2)$ בסיס אורתונורמלי של $\\mathbb{R}^2$ של ו"ע של $A$; ב) $p,q\\in\\mathbb{R}[X]$, $p(X)=(X-1)^2, q(X)=(X-2)$. (i) $r,s\\in\\mathbb{R}[X]$: $rp+sq=1$; (ii) $f$ ל"ל מעל $\\mathbb{R}$ עם $p(f)q(f)=0$ ⟹ $\\mathrm{Im}\\,p(f)=\\ker q(f)$',
@@ -4499,8 +4343,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'projection_reflection',
         points: 25,
         summary:
           'א) $V$ ממ"ס מעל $\\mathbb{F}$, $\\mathrm{char}\\,F\\neq 2$, $f:V\\to V$. (i) הגדירו $f$ שיקוף; (ii) $f$ שיקוף ⟺ $f^2=\\mathrm{Id}_V$; ב) $V=\\mathbb{R}_{\\leq 2}[X]$ עם $\\langle p|q\\rangle:=p(-1)q(-1)+p(0)q(0)+p(1)q(1)$. (i) גרם-שמידט על $(1,X,X^2)$; (ii) $d(X^2,\\mathrm{Span}(1,X))$',
@@ -4534,8 +4376,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_theorem',
-        topic: 'minimal_polynomial_vec',
+        topics: ['minimal_polynomial_vec'],
         points: 25,
         summary:
           'א) $V$ ממ"ס מעל $F$, $f:V\\to V$, $0\\neq v$, $h\\in\\mathbb{N}$ עם $f^{h-1}v\\neq0$ ו-$f^hv=0$ ⟹ $(v,fv,\\ldots,f^{h-1}v)$ בת"ל; ב) $A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$. חשבו $A^{2019}\\binom{3}{1}$',
@@ -4557,8 +4398,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_short',
-        topic: 'commuting_operators',
         topics: ['invariant_subspace', 'spectral_theorem_complex'],
         points: 25,
         summary:
@@ -4587,8 +4426,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'proof_theorem',
-        topic: 'orthogonal_operator',
         points: 25,
         summary:
           'א) $V$ אוקלידי ממ"ס, $f:V\\to V$. (i) הגדירו $f$ אורתוגונלי; (ii) $f$ אורתוגונלי ⟺ ממפה בסיס אורתונורמלי לבסיס אורתונורמלי; ב) $A=\\begin{pmatrix}5&2&1\\\\-1&2&-1\\\\-1&-2&3\\end{pmatrix}$ עם $m_{e_1}=m_{e_2}=m_{e_3}$. (i) בסיס $\\mathbb{R}^3$ של ו"ע של $A$; (ii) $J$ ז\'ורדן; (iii) $P$ הפיכה: $J=P^{-1}AP$',
@@ -4645,8 +4482,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'minimal_polynomial',
         points: 25,
         summary:
           'א) $V$ ממ"ס, $f:V\\to V$, $\\lambda\\in F$, $m(X)$ הפ"מ ⟹ $\\lambda$ ע"ע ⟺ $\\lambda$ שורש $m$; ב) $A=\\begin{pmatrix}1&-1\\\\1&a\\end{pmatrix}$. (i) $a$ עם $O$ אורתוגונלית: $D=O^tAO$; (ii) $a$ עם $U$ אוניטרית: $D=U^*AU$',
@@ -4674,8 +4509,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'compute',
-        topic: 'jordan_form',
         topics: ['projection_reflection'],
         points: 25,
         summary:
@@ -4700,8 +4533,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_theorem',
-        topic: 'primary_decomposition',
         topics: ['orthogonal_projection'],
         points: 25,
         summary:
@@ -4720,8 +4551,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_theorem',
-        topic: 'eigenvectors_independent',
         points: 25,
         summary:
           'א) $V$, $f:V\\to V$, $(v_1,\\ldots,v_n)$ ו"ע לע"ע שונים $\\lambda_1,\\ldots,\\lambda_n$ ⟹ בת"ל; ב) $A=\\begin{pmatrix}1&1-i\\\\1+i&0\\end{pmatrix}$. $U$ אוניטרית, $D$: $D=U^*AU$',
@@ -4743,8 +4572,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'proof_theorem',
-        topic: 'self_adjoint',
         points: 25,
         summary:
           'א) $V$ מ"פ הרמיטי ממ"ס, $f:V\\to V$ ל"ל. (i) $\\sigma(f)\\neq\\emptyset$; (ii) $f^*=f$ ⟹ כל הע"ע ממשיים; ב) $f$ נילפוטנטי עם בסיס שרשראות $v_1\\mapsto v_2\\mapsto v_3\\mapsto0$, $v_4\\mapsto v_5\\mapsto v_6\\mapsto0$. (i) הגובה של $f$; (ii) בסיס שרשראות ל-$f^2$ מתוך $(v_1,\\ldots,v_6)$; (iii) מטריצת $f^2$ בבסיס זה',
@@ -4801,8 +4628,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'cauchy_schwarz',
         topics: ['matrix_similarity'],
         points: 25,
         summary:
@@ -4827,8 +4652,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'proof_short',
-        topic: 'adjoint_operator',
         topics: ['sylvester_inertia'],
         points: 25,
         summary:
@@ -4863,8 +4686,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_theorem',
-        topic: 'primary_decomposition',
         points: 25,
         summary:
           'א) $V$ ממ"ס, $T:V\\to V$, $P=QR$ עם $\\gcd(Q,R)=1$, $P(T)=0$ ⟹ $V=\\ker Q(T)\\oplus\\ker R(T)$; ב) $q(x,y,z,w)=x^2+y^2-z^2$ על $\\mathbb{R}^4$, $g$ התבנית הסימטרית המתאימה. (i) שני וקטורים בת"ל, כל אחד ניצב לעצמו ואינו בגרעין; (ii) מימד ה-Span של כל הווקטורים הניצבים לעצמם שאינם בגרעין',
@@ -4883,8 +4704,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_theorem',
-        topic: 'minimal_polynomial',
         points: 25,
         summary:
           'א) (i) הגדירו פ"מ של $T$; (ii) הפ"מ מחלק כל פולינום שמאפס את $T$; ב) $\\mathbb{R}^4$ עם מ"פ סטנ\', $v_1=(1,2,-2,0), v_2=(-1,2,0,0), v_3=(1,0,-1,1)$. (i) בסיס אורתונורמלי $(b_1,b_2,b_3)$ של $\\mathrm{sp}(v_1,v_2,v_3)$ עם $\\mathrm{sp}(b_1)=\\mathrm{sp}(v_1)$, $\\mathrm{sp}(b_1,b_2)=\\mathrm{sp}(v_1,v_2)$; (ii) השלימו ל-$(b_1,b_2,b_3,b_4)$',
@@ -4913,8 +4732,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'proof_theorem',
-        topic: 'eigenvectors_independent',
         topics: ['diagonalization'],
         points: 25,
         summary:
@@ -4962,8 +4779,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'triangle_inequality',
         topics: ['matrix_similarity'],
         points: 25,
         summary:
@@ -4988,8 +4803,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'self_adjoint',
         topics: ['sylvester_inertia'],
         points: 25,
         summary:
@@ -5025,8 +4838,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_short',
-        topic: 'char_polynomial',
         points: 25,
         summary:
           'א) $\\mathbb{F}$ שדה, $P=a_0+\\ldots+a_{n-1}X^{n-1}+X^n$. $A$ המטריצה המלווה של $P$. הוכיחו $P(A)=O_n$ ו-$Q(A)\\neq O_n$ לכל $0\\leq\\deg Q<n$; ב) $V$ ממ"ס מעל $F$, $\\mathrm{char}(F)\\neq 2$, $g$ ביליניארית סימטרית. האם קיים בסיס $B$ אורתוגונלי ביחס ל-$g$ המכיל וקטור $b_i$ ניצב לעצמו שאינו בגרעין?',
@@ -5050,8 +4861,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_theorem',
-        topic: 'orthogonal_projection',
         points: 25,
         summary:
           'א) $V$ ממ"פ פנימית, $W\\subseteq V$. (i) הגדירו $v_W$ הטלה אורתוגונלית; (ii) $\\|v-v_W\\|\\leq\\|v-w\\|$ לכל $w\\in W$; ב) (i) $P(1)=0,P(-2)=5$ ⟹ $\\gcd(P,X^2+X-2)=X-1$; (ii) $T(P)=$ שארית $P/S$ — לינארי?',
@@ -5085,8 +4894,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'proof_theorem',
-        topic: 'primary_decomposition',
         topics: ['diagonalization'],
         points: 25,
         summary:
@@ -5142,8 +4949,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_short',
-        topic: 'char_polynomial',
         points: 25,
         summary:
           'א) (i) $P(a)=0$ ⟺ $X-a|P$; (ii) $\\deg P=n$ ⟹ לכל היותר $n$ שורשים; ב) $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$. חשבו $A^{2020}$',
@@ -5171,8 +4976,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'proof_short',
-        topic: 'eigenvalue_definition',
         points: 25,
         summary:
           'א) $T:\\mathbb{R}^2\\to\\mathbb{R}^2$ עם ע"ע $\\lambda\\neq\\mu$, $0\\neq v$ ⟹ מתקיים בדיוק אחד: $v\\in V_\\mu$, או $(T-\\mu\\,\\mathrm{id})v\\in V_\\lambda$; ב) ב-$\\mathbb{C}^3$ עם המ"פ הסטנ\', $u_1=(1,i,-1)^t, u_2=(0,2,-i)^t$: בסיס אורתונורמלי ל-$\\mathrm{span}\\{u_1,u_2\\}$',
@@ -5194,8 +4997,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_short',
-        topic: 'normal_operator',
         points: 25,
         summary:
           'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{C}$, $T,U:V\\to V$ עם $U$ אוניטרי, $T$ צמוד ⟹ $UT$ נורמלי ⟺ $UT^2=T^2U$; ב) $V=M_2(\\mathbb{R})$, $g(A,B)=\\mathrm{tr}(AB)$ — סימטרית, מטריצה ב-בסיס סטנ\'',
@@ -5217,8 +5018,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_short',
-        topic: 'normal_operator',
         points: 25,
         summary:
           'א) $V$ ממ"פ ממ"ס מעל $\\mathbb{C}$, $T$ נורמלי ונילפוטנטי. (i) $\\lambda$ ע"ע ⟹ $\\lambda=0$; (ii) $T=0$; ב) $\\mathbb{R}^n$ סטנ\', $0\\neq u$, $M=uu^t$. (i) $\\ker M=\\{u\\}^\\perp$; (ii) $u$ ו"ע של $M$; (iii) פ"א של $M$',
@@ -5258,8 +5057,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'proof_theorem',
-        topic: 'self_adjoint',
         topics: ['projection_reflection', 'diagonalization'],
         points: 25,
         summary:
@@ -5341,8 +5138,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'compute',
-        topic: 'gram_schmidt',
         topics: ['inner_product_axioms', 'adjoint_operator'],
         points: 17,
         summary:
@@ -5367,8 +5162,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_theorem',
-        topic: 'diagonalization',
         points: 17,
         summary:
           '$V$ ממ"ס מעל $\\mathbb{F}$, $f:V\\to V$, $\\lambda_1,\\ldots,\\lambda_k$ כל הע"ע השונים. (א) הגדירו אופרטור לכסין, סכום וסכום ישר של תתי-מרחבים; (ב) הוכיחו $f$ לכסין אמ"מ $V=\\bigoplus_{i=1}^k V_{\\lambda_i}$',
@@ -5411,8 +5204,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q7',
         number: 7,
-        type: 'proof_short',
-        topic: 'adjoint_operator',
         points: 17,
         summary:
           '$V$ ממ"פ ממ"ס מעל $\\mathbb{R}$, $f:V\\to V$ אופ\' הפיך. (א) $v\\perp f(v)$ לכל $v$ ⟹ ל-$f$ אין ע"ע; (ב) $f^*=-f$ ⟹ ל-$f$ אין ע"ע',
@@ -5458,8 +5249,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'nilpotent_basic',
         topics: ['triangulation'],
         points: 25,
         summary:
@@ -5477,8 +5266,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'proof_short',
-        topic: 'cyclic_subspace',
         points: 25,
         summary:
           '(א) $V$ ממ"ס מעל $\\mathbb{F}$, $f:V\\to V$ עם $\\ell\\geq2$ טבעי כך ש-$f^\\ell=f$. הוכיחו: אם $W\\subseteq V$ תת-מרחב $f$-ציקלי אז $\\dim W\\leq\\ell$; (ב) $\\langle x|y\\rangle=4x_1y_1-2x_1y_2-2x_2y_1+2x_2y_2+x_3y_3$ על $\\mathbb{R}^3$. (1) הוכיחו שזו מ"פ פנימית; (2) מצאו בסיס אורתונורמלי ל-$U=\\mathrm{Span}\\{e_1,e_2\\}$',
@@ -5501,8 +5288,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_short',
-        topic: 'orthogonal_operator',
         topics: ['orthogonal_projection', 'projection_reflection'],
         points: 25,
         summary:
@@ -5520,8 +5305,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_short',
-        topic: 'self_adjoint',
         topics: ['matrix_similarity'],
         points: 25,
         summary:
@@ -5544,8 +5327,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'proof_short',
-        topic: 'diagonalization',
         topics: ['matrix_similarity', 'bilinear_form'],
         points: 25,
         summary:
@@ -5590,8 +5371,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_short',
-        topic: 'diagonalization',
         points: 25,
         summary:
           'א) $A\\in M_n(\\mathbb{C})$ עם $A^n=I_n$. (i) ע"ע מקיים $\\lambda^n=1$; (ii) $A$ לכסינה; ב) $f:\\mathbb{R}^2\\to\\mathbb{R}^2$ אורתוגונלי. $f^*=f$ ⟺ $f=\\pm\\mathrm{Id}$ או $\\det f=-1$',
@@ -5619,9 +5398,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'compute',
-        topic: 'nilpotent_basic',
-        topics: ['orthogonal_projection'],
+        topics: ['nilpotent_basic', 'orthogonal_projection'],
         points: 25,
         summary:
           'א) $T$ אוניפוטנטי אם $T-\\mathrm{id}_V$ נילפוטנטי; $V$ ממ"ס מעל $\\mathbb{C}$, $T$ אוניפוטנטי. (1) מהו הפ"א של $T$? (2) מהם הע"ע של $T$?; ב) $f:\\mathbb{R}^3\\to\\mathbb{R}^3$, $f(x,y,z)=\\frac13(2x-y+z,\\,-x+2y+z,\\,x+y+2z)$. (1) $f=P_U$ הטלה אורתוגונלית על ת"מ כלשהו; (2) בסיס אורתונורמלי $B$ עם $[f]_B=\\mathrm{diag}(1,1,0)$',
@@ -5655,8 +5432,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_short',
-        topic: 'orthogonal_projection',
         points: 25,
         summary:
           'א) $W\\subseteq U$ ⟹ $P_W\\circ P_U=P_W$; ב) $|x_1x_2+x_2x_3+\\ldots+x_6x_1|\\leq x_1^2+\\ldots+x_6^2$',
@@ -5678,8 +5453,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_short',
-        topic: 'jordan_form',
         topics: ['orthogonal_operator'],
         points: 25,
         summary:
@@ -5708,8 +5481,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'proof_short',
-        topic: 'spectral_theorem_real',
+        topics: ['spectral_theorem_real'],
         points: 25,
         summary:
           'א) $A$ סימטרית עם $(Ax)\\cdot x\\geq 0$ ⟹ חופפת ל-$D$ עם 0,1; ב) $A=\\begin{pmatrix}1&i\\\\i&1\\end{pmatrix}$. (i) $A$ נורמלית; (ii) $U$ אוניטרית, $D$: $D=U^*AU$',
@@ -5772,8 +5544,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'compute',
-        topic: 'minimal_polynomial_vec',
         points: 16,
         summary:
           "$V=\\mathbb{Q}^3$, $A=\\begin{pmatrix}1&-1&\\\\1&3&\\\\&&1\\end{pmatrix}\\in M_3(\\mathbb{Q})$. (i) פולינום מינימלי $\\min_{e_1}(T)\\in\\mathbb{Q}[T]$ של $e_1=\\binom{1}{0,0}$ ביחס ל-$A$; (ii) בסיס ז'ורדן עבור $A$; (iii) תת-מרחב מקסימלי שצמצום $A$ אליו ניתן ללכסון",
@@ -5904,8 +5674,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'compute',
-        topic: 'char_polynomial',
         points: 16,
         summary:
           '$V=\\mathbb{R}^3$, $f:V\\to V$ נתון ע"י $f(x)=Ax$ עם $A=\\begin{pmatrix}0&1&1\\\\1&0&1\\\\1&1&0\\end{pmatrix}\\in M_3(\\mathbb{R})$. (i) הוכיחו $\\chi_A(T)=(T+1)^2(T-2)\\in\\mathbb{R}[T]$ הוא הפ"א של $A$; (ii) מצאו בסיס סדור $U$ של $V$ אורתוגונלי ביחס למ"פ הסטנ\' כך ש-$[f]_U$ אלכסונית; (iii) מצאו תת-מרחב ציקלי ביחס ל-$A$ ממימד מקסימלי',
@@ -6032,8 +5800,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_short',
-        topic: 'self_adjoint',
         points: 25,
         summary:
           'א) $A\\in M_n(\\mathbb{C})$ אנטי-סימטרית ($A=-A^t$) עם איברים ממשיים. הוכיחו ע"ע של $A$ הם מדומים טהורים (כלומר $\\lambda=ai$, $a\\in\\mathbb{R}$); ב) מצאו מטריצה לא-לכסינה $A\\in M_2(\\mathbb{R})$ עם ע"ע $\\lambda=1$ וו"ע $\\binom{1}{1}$',
@@ -6055,8 +5821,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'counterexample',
-        topic: 'jordan_form',
         topics: ['matrix_similarity', 'bilinear_form'],
         points: 25,
         summary:
@@ -6080,8 +5844,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_short',
-        topic: 'diagonalization',
         topics: ['minimal_polynomial'],
         points: 25,
         summary:
@@ -6104,8 +5866,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_short',
-        topic: 'orthogonal_projection',
         points: 25,
         summary:
           'א) $V$ ממ"פ ממ"ס, $U,W\\subseteq V$ ת"מ עם $U\\perp W$. יהי $v\\in V$ ו-$v_U,v_W$ ההטלות האורתוגונליות שלו על $U,W$ בהתאמה. הוכיחו $\\|v\\|^2\\geq\\|v_U\\|^2+\\|v_W\\|^2$; ב) הוכיחו $x,y,z\\in\\mathbb{R}$ חיוביים, $x+y+z=1$ ⟹ $(x\\sqrt{z}+y\\sqrt{x}+z\\sqrt{y})^2\\leq xyz(\\frac{1}{x}+\\frac{1}{y}+\\frac{1}{z})$',
@@ -6127,8 +5887,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'compute',
-        topic: 'jordan_form',
         topics: ['invariant_subspace'],
         points: 25,
         summary:
@@ -6173,8 +5931,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_short',
-        topic: 'jordan_form',
         topics: ['matrix_similarity', 'normal_operator'],
         points: 25,
         summary:
@@ -6197,8 +5953,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'proof_short',
-        topic: 'jordan_form',
         points: 25,
         summary:
           "א) $V$ ממ\"ס, $g:V\\times V\\to\\mathbb{R}$ תבנית ביליניארית סימטרית עם סיגנטורה (חתימה) שאינה $(0,n)$ ואינה $(n,0)$. הוכיחו שקיים $0\\neq v\\in V$ כך ש-$g(v,v)=0$; ב) $B=(v_1,\\ldots,v_n)$ בסיס $V$ מעל $\\mathbb{C}$, $f:V\\to V$ אופ' עם $f(v_i)=v_{i+1}$ עבור $1\\leq i<n$ ו-$f(v_n)=v_1$. חשבו את צורת ז'ורדן של $f$",
@@ -6220,8 +5974,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_short',
-        topic: 'gram_schmidt',
         points: 25,
         summary:
           'א) $V$ מ"מ מעל $\\mathbb{C}$, $f:V\\to V$ ל"ל מקיים $f^2=-\\mathrm{id}_V$. מצאו את כל הע"ע של $f$ והוכיחו $f$ לכסין; ב) נתון מ"פ פנימית $\\langle\\cdot|\\cdot\\rangle$ על $\\mathbb{R}^3$ כך שלכל $x,y,z\\in\\mathbb{R}$ מתקיים $\\left\\|\\binom{x}{y,z}\\right\\|^2=x^2+11y^2+12z^2+6xy+2yz-2xz$. מצאו בסיס אורתוגונלי של $\\mathbb{R}^3$ ביחס ל-$\\langle\\cdot|\\cdot\\rangle$',
@@ -6243,8 +5995,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_short',
-        topic: 'orthogonal_projection',
         points: 25,
         summary:
           'א) $V,\\langle\\cdot|\\cdot\\rangle$ ממ"פ ממ"ס, $W\\subseteq V$ ת"מ. $u,v\\in V$, $u_W,v_W$ ההטלות האורתוגונליות שלהן על $W$. הוכיחו $d(u_W,v_W)\\leq d(u,v)$ ($d$ פונקציית המרחק $d(x,y)=\\|x-y\\|$); ב) הוכיחו לכל $x_1,\\ldots,x_{2n}\\in\\mathbb{R}$ מתקיים $(x_1+\\ldots+x_{2n})^2\\leq(x_1^2+\\ldots+x_n^2+n)(x_{n+1}^2+\\ldots+x_{2n}^2+n)$ ומצאו את כל הערכים $x_1,\\ldots,x_{2n}$ עבורם מתקיים שוויון',
@@ -6266,8 +6016,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'proof_short',
-        topic: 'nilpotent_basic',
         points: 25,
         summary:
           "א) $0\\neq f:V\\to V$ אופ' נילפוטנטי. הוכיחו לא קיים תת-מרחב $f$-אינווריאנטי $U\\neq\\{0_V\\}$ עם $U\\oplus\\ker f=V$; ב) מצאו את כל הערכים $a\\in\\mathbb{C}$ עבורם המטריצה $\\begin{pmatrix}2&a&1\\\\0&2&0\\\\0&4&3+a\\end{pmatrix}\\in M_3(\\mathbb{C})$ ניתנת ללכסון",
@@ -6331,8 +6079,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'compute',
-        topic: 'minimal_polynomial_vec',
         points: 16,
         summary:
           "$V=\\mathbb{Q}^3$, $A=\\begin{pmatrix}1&&\\\\1&2&1\\\\-1&&1\\end{pmatrix}\\in M_3(\\mathbb{Q})$. (i) פולינום מינימלי $\\min_{e_1}(T)\\in\\mathbb{Q}[T]$ של $e_1=\\binom{1}{0,0}$ ביחס ל-$A$; (ii) בסיס ז'ורדן עבור $A$; (iii) תת-מרחב מקסימלי שצמצום $A$ אליו ניתן ללכסון",
@@ -6360,8 +6106,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'compute',
-        topic: 'spectral_theorem_complex',
         points: 14,
         summary:
           '$A=\\begin{pmatrix}&i\\\\i&\\end{pmatrix}\\in M_2(\\mathbb{C})$. מצאו ע"ע של $A$. $D,U\\in M_2(\\mathbb{C})$ אוניטרית, $D$ אלכסונית: $D=U^*AU$. חשבו $A^{203}$',
@@ -6399,8 +6143,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_short',
-        topic: 'jordan_form',
         points: 14,
         summary:
           "(א) הניחו ש-$A,B\\in M_2(\\mathbb{C})$ שתי מטריצות עם אותו פולינום אופייני ואותו פולינום מינימלי. הוכיחו כי לשתיהן יש אותה צורת ז'ורדן; (ב) תנו דוגמא לשתי מטריצות ז'ורדן שונות $A,B\\in M_4(\\mathbb{C})$ עם אותו פולינום אופייני ואותו פולינום מינימלי. הסבירו את תשובתכם",
@@ -6458,8 +6200,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q9',
         number: 9,
-        type: 'proof_theorem',
-        topic: 'unitary_operator',
         points: 14,
         summary:
           '$V$ ממ"פ ממ"ס מעל $\\mathbb{C}$, $f:V\\to V$ אופ\'. (א) הוכיחו כי קיים $\\lambda\\in\\mathbb{C}$ ע"ע של $f$; (ב) הוכיחו: אם $f$ אוניטרי ו-$\\lambda\\in\\mathbb{C}$ ע"ע של $f$ אז $|\\lambda|=1$',
@@ -6519,8 +6259,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'compute',
-        topic: 'jordan_form',
         points: 16,
         summary:
           "$A=\\begin{pmatrix}1&0&0\\\\0&4&-1\\\\0&1&2\\end{pmatrix}\\in M_3(\\mathbb{R})$. (i) מצאו מטריצה $J$ בצורת ז'ורדן הדומה למטריצה $A$; (ii) מצאו מטריצה הפיכה $P\\in M_3(\\mathbb{R})$ כך שמתקיים $J=P^{-1}AP$; (iii) מצאו וקטור ציקלי של $A$, קרי וקטור שתת-מרחב הציקלי שנוצר על ידו באמצעות $A$ הוא $\\mathbb{R}^3$",
@@ -6548,8 +6286,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'compute',
-        topic: 'spectral_theorem_real',
         points: 14,
         summary:
           '$A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}\\in M_2(\\mathbb{R})$. מצאו ע"ע של $A$. $D,O\\in M_2(\\mathbb{R})$, $O$ אורתוגונלית, $D$ אלכסונית: $D=O^tAO$. חשבו $A^{2023}\\binom{-2}{1}$',
@@ -6586,8 +6322,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'compute',
-        topic: 'jordan_form',
         points: 14,
         summary:
           "(א) כתבו את כל מטריצות ז'ורדן $J\\in M_6(\\mathbb{C})$ עד כדי סידור בלוקים, המקיימות $\\mu_J(T)=(T-2)^2(T-3)^3$; (ב) לכל אחת מהמטריצות שמצאתם בסעיף א', מצאו את הפולינום האופייני $\\chi_J(T)$ ואת הריבוי הגאומטרי של כל אחד מהערכים העצמיים. הסבירו את תשובתכם",
@@ -6647,8 +6381,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q9',
         number: 9,
-        type: 'proof_theorem',
-        topic: 'self_adjoint',
         points: 14,
         summary:
           '$V$ ממ"פ ממ"ס מעל $\\mathbb{C}$, $f:V\\to V$ אופ\'. (א) הוכיחו כי קיים $\\lambda\\in\\mathbb{C}$ ע"ע של $f$; (ב) הוכיחו: אם $f$ צמוד לעצמו ו-$\\lambda\\in\\mathbb{C}$ ע"ע של $f$ אז $\\lambda\\in\\mathbb{R}$',
@@ -6696,8 +6428,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_short',
-        topic: 'diagonalization',
         points: 25,
         summary:
           '(1) $\\mathbb{F}$ שדה, $a,b,c,d\\in\\mathbb{F}$. הוכיחו כי $A=\\begin{pmatrix}a&1&0\\\\0&a&0\\\\b&c&d\\end{pmatrix}$ אינה לכסינה; (2) $V$ ממ"פ פנימית מעל $\\mathbb{R}$ ממ"ס, $T:V\\to V$ אופרטור. הוכיחו $T$ אורתוגונלי ($T^*T=I_V$) אמ"מ $\\|T(v)\\|=\\|v\\|$ לכל $v\\in V$',
@@ -6719,8 +6449,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'projection_reflection',
         topics: ['primary_decomposition'],
         points: 25,
         summary:
@@ -6743,8 +6471,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'compute',
-        topic: 'diagonalization_compute',
         points: 25,
         summary:
           '(1) $A=\\begin{pmatrix}1&2&3\\\\4&4&4\\\\3&2&1\\end{pmatrix}\\in M_3(\\mathbb{R})$. מצאו $P,B\\in M_3(\\mathbb{R})$, $P$ הפיכה, כך ש-$A^{100}P=PB$; (2) מצאו $0\\neq x\\in\\mathbb{R}^n$ שעבורו $\\frac{(x_1+2x_2+\\ldots+nx_n)^2}{x_1^2+\\ldots+x_n^2}$ מקבל ערך מקסימלי, והוכיחו שהוא המקסימום',
@@ -6766,8 +6492,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_short',
-        topic: 'minimal_polynomial',
         topics: ['cayley_hamilton'],
         points: 25,
         summary:
@@ -6790,8 +6514,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'proof_short',
-        topic: 'diagonalization',
         points: 25,
         summary:
           '(1) $A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\in M_2(\\mathbb{C})$ המקיימת $a+d=0$ ו-$ad-bc\\neq0$. הוכיחו כי קיימת $B\\in M_2(\\mathbb{C})$ כך ש-$B^2=A$; (2) $V=\\mathbb{R}^3$ עם המ"פ הסקלרית, $U=\\mathrm{span}\\left\\{\\begin{pmatrix}1\\\\2\\\\-2\\end{pmatrix},\\begin{pmatrix}1\\\\5\\\\1\\end{pmatrix}\\right\\}$, $P_U$ ההטלה האורתוגונלית על $U$. חשבו את $[P_U]_E$, המטריצה המייצגת של $P_U$ ביחס לבסיס הסטנדרטי',
@@ -6839,8 +6561,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'proof_short',
-        topic: 'diagonalization',
         points: 25,
         summary:
           '(1) $A\\in M_5(\\mathbb{R})$ עם $\\mathrm{rank}(I+A)=\\mathrm{rank}(2I-A)=3$ ו-$\\det(A)=20$. הוכיחו $A$ לכסינה ומצאו מטריצה אלכסונית הדומה לה; (2) $V$ ממ"פ פנימית ממ"ס מעל $\\mathbb{C}$, יהי $B$ בסיס אורתונורמלי, $T:V\\to V$ אופרטור. הוכיחו: $T$ אוניטרי אמ"מ $[T]_B$ אוניטרית',
@@ -6862,8 +6582,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'proof_short',
-        topic: 'diagonalization',
         points: 25,
         summary:
           '(1) $V$ ממ"ס, $T:V\\to V$ אופ\' לכסין. נסמן $\\mathrm{im}(T)=\\{T(v)|v\\in V\\}$. הוכיחו $\\ker(T)\\cap\\mathrm{im}(T)=\\{0\\}$; (2) $A\\in M_n(\\mathbb{R})$. הראו שקיימת $B\\in M_n(\\mathbb{R})$ עם $B^2=A^tA$',
@@ -6885,8 +6603,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'compute',
-        topic: 'diagonalization',
         topics: ['matrix_similarity'],
         points: 25,
         summary:
@@ -6909,8 +6625,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_short',
-        topic: 'gram_schmidt',
         points: 25,
         summary:
           '(1) $V$ מ"מ מעל $\\mathbb{R}$, $T:V\\to V$ אופ\', $\\alpha_1<\\ldots<\\alpha_n\\in\\mathbb{R}$, $v_1,\\ldots,v_n\\in V$ עם $T(v_k)=\\alpha_k\\cdot v_k$ לכל $k=1,\\ldots,n$. הוכיחו $v_1,\\ldots,v_n$ בלתי תלויים לינארית; (2) $V=\\mathbb{R}^2$ עם המ"פ הפנימית "הבאה" (אין צורך להוכיח שזאת מכ"פ): $\\langle,\\rangle:V\\times V\\to\\mathbb{R}$, $\\langle v,u\\rangle=v^t\\begin{pmatrix}2&-3\\\\-3&6\\end{pmatrix}u$. הפעילו את תהליך גרם-שמידט על הבסיס הסטנדרטי',
@@ -6932,8 +6646,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'compute',
-        topic: 'diagonalization_compute',
         points: 25,
         summary:
           '(1) $A=\\begin{pmatrix}2&1\\\\-6&7\\end{pmatrix}\\in M_2(\\mathbb{R})$. חשבו את $A^{100}$; (2) $A\\in M_n(\\mathbb{C})$. הראו כי $\\ker(A)=\\ker(A^*A)$',
@@ -7084,8 +6796,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'compute',
-        topic: 'diagonalization',
         points: 25,
         summary:
           '(א) $\\mathbb{F}$ שדה, $a\\in\\mathbb{F}$, $A=\\begin{pmatrix}-a+4&a-2&0\\\\-a+2&a&2\\\\0&0&3\\end{pmatrix}\\in M_3(\\mathbb{F})$. מצאו עבור אילו ערכים של $a$ המטריצה הנ"ל היא לכסינה; (ב) $A\\in M_n(\\mathbb{C})$ נורמלית עם ע"ע $\\lambda_1,\\ldots,\\lambda_n$. הוכיחו כי $A$ הרמיטית אם ורק אם כל הערכים העצמיים ממשיים',
@@ -7107,8 +6817,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'proof_short',
-        topic: 'cyclic_subspace',
         topics: ['minimal_polynomial'],
         points: 25,
         summary:
@@ -7131,8 +6839,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'compute',
-        topic: 'diagonalization',
         topics: ['matrix_similarity'],
         points: 25,
         summary:
@@ -7155,8 +6861,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'compute',
-        topic: 'jordan_form',
         points: 25,
         summary:
           "(א) הוכיחו כי קיימת צורת ז'ורדן למטריצה הבאה ומצאו אותה: $A=\\begin{pmatrix}2&1&1&1&1\\\\0&2&0&1&1\\\\0&0&2&1&1\\\\0&0&0&2&1\\\\0&0&0&0&2\\end{pmatrix}\\in M_5(\\mathbb{C})$; (ב) $A\\in M_3(\\mathbb{R})$ צמודה לעצמה. הוכיחו שקיימת $B\\in M_3(\\mathbb{R})$ צמודה לעצמה כך ש-$B^3=A$",
@@ -7179,8 +6883,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'proof_short',
-        topic: 'jordan_form',
         topics: ['matrix_similarity'],
         points: 25,
         summary:
@@ -7231,8 +6933,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
-        type: 'compute',
-        topic: 'char_polynomial',
         topics: ['trace_basics'],
         points: 25,
         summary:
@@ -7257,8 +6957,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
-        type: 'compute',
-        topic: 'diagonalization_compute',
         points: 25,
         summary:
           '(א) $a\\neq b\\in\\mathbb{Q}$; מצאו בסיס של וקטורים עצמיים לאופרטור $T:\\mathbb{Q}^3\\to\\mathbb{Q}^3$, $T(x,y,z)=(ax+by+bz,\\,bx+ay+bz,\\,bx+by+az)$; (ב) $U,W\\subseteq V$ תתי-מרחבים ⟹ $(U+W)^\\perp=U^\\perp\\cap W^\\perp$',
@@ -7280,8 +6978,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_short',
-        topic: 'cayley_hamilton',
         points: 25,
         summary:
           '(א) $A\\in M_n(\\mathbb{F})$ הפיכה ⟹ קיים $Q\\in\\mathbb{F}[x]$: $A^{-1}=Q(A)$; (ב) עבור אילו $1\\leq n\\in\\mathbb{Z}$ הפונקציה $f(x_1,\\ldots,x_n)=\\frac{\\left(\\sum_{k=1}^n\\sqrt{k}\\,x_k\\right)^2}{\\sum_{k=1}^n x_k^2}$ מקיימת $f(x)\\leq 15$ לכל $x\\neq0$',
@@ -7303,8 +6999,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
-        type: 'proof_short',
-        topic: 'cyclic_subspace',
         points: 25,
         summary:
           '(א) $T$ אופרטור ממשי עם $p_T=x^2+4$ ⟹ לכל $0\\neq v\\in V$ המרחב הציקלי $Z_{T,v}=V$; (ב) $T$ הרמיטי עם ע"ע $\\lambda_1,\\ldots,\\lambda_n$ ⟹ $\\langle v,Tv\\rangle\\in\\mathbb{R}$, $\\lambda_i\\in\\mathbb{R}$, ושקילות $0<\\lambda_i\\Leftrightarrow 0<\\langle v,Tv\\rangle\\,\\forall v\\neq0$',
@@ -7327,8 +7021,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'proof_short',
-        topic: 'diagonalization',
         topics: ['minimal_polynomial', 'projection_reflection'],
         points: 25,
         summary:
@@ -7396,8 +7088,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
-        type: 'proof_short',
-        topic: 'diagonalization',
         topics: ['projection_reflection'],
         summary:
           '$\\sigma:\\{1,\\ldots,n\\}\\to\\{1,\\ldots,n\\}$ תמורה עם $\\sigma^2=Id$, ו-$P_\\sigma=(p_{ij})\\in M_n(\\mathbb{R})$ מטריצת התמורה ($p_{ij}=1$ אם $i=\\sigma(j)$, אחרת $0$). א) הוכיחו: $P_\\sigma$ לכסינה ו-$1$ ע"ע של $P_\\sigma$; ב) הוכיחו: $\\dim(V_1)\\geq\\frac{n}{2}$, כאשר $V_1$ המרחב העצמי של $P_\\sigma$ לע"ע $1$',
@@ -7427,8 +7117,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'compute',
-        topic: 'orthogonal_projection',
         topics: ['orthogonal_complement'],
         summary:
           '$M_n(\\mathbb{R})$ עם המ"פ $\\langle A,B\\rangle=\\mathrm{tr}(A^TB)$. א) $A,B\\in M_n(\\mathbb{R})$, $A$ סימטרית ($A=A^T$) ו-$B$ אנטי-סימטרית ($B=-B^T$). הוכיחו $A\\perp B$; ב) $U=\\{B\\in M_3(\\mathbb{R})\\mid B=-B^T\\}$. מצאו $K\\in U$ כך ש-$d\\left(K,\\begin{pmatrix}1&2&3\\\\4&5&6\\\\7&8&9\\end{pmatrix}\\right)$ מינימלי',
@@ -7545,8 +7233,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
-        type: 'proof_short',
-        topic: 'inner_product_axioms',
         topics: ['spectral_theorem_real'],
         summary:
           'א) $A\\in M_n(\\mathbb{R})$ כך ש-$\\langle x,y\\rangle=x^TAy$ מגדירה מ"פ על $\\mathbb{R}^n$. הוכיחו: $A$ סימטרית וכל ע"ע שלה חיובי; ב) $A=\\begin{pmatrix}-2&a&1\\\\a&2&0\\\\1&0&2\\end{pmatrix}$. הוכיחו: לכל $a\\in\\mathbb{R}$, $\\langle x,y\\rangle=x^TAy$ אינה מ"פ על $\\mathbb{R}^3$',
@@ -7794,8 +7480,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q7',
         number: 7,
-        type: 'compute',
-        topic: 'orthogonal_projection',
         points: 14,
         summary:
           'מ"פ ב-$\\mathbb{R}^3$: $\\langle x,y\\rangle=2x_1y_1+x_2y_1+x_1y_2+2x_2y_2+3x_3y_3$, $W=\\{x_1+x_2+x_3=0\\}$',

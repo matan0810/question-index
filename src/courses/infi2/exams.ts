@@ -59,8 +59,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'proof_short',
-        topic: 'integration_techniques',
         points: 20,
         summary:
           '$I_n=\\int_0^{\\pi/4}\\tan^{2n}x\\,dx$: א. $(I_n)$ מונוטונית יורדת · ב. $I_{n+1}+I_n=\\frac{1}{2n+1}$ · ג. הסיקו $I_n=O(1/n)$',
@@ -88,8 +86,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
-        topic: 'func_series',
         topics: ['taylor'],
         points: 20,
         summary:
@@ -248,8 +244,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'compute',
-        topic: 'integration_techniques',
         topics: ['improper_int'],
         points: 20,
         summary:
@@ -272,8 +266,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'proof_short',
-        topic: 'func_sequences',
         topics: ['ftoc'],
         points: 20,
         summary:
@@ -308,8 +300,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'proof_short',
-        topic: 'taylor',
         points: 20,
         summary:
           "$f\\ge0$ עם $f''$ רציפה ו-$|f''|\\le M$: א. $f(x)\\le f(a)+f'(a)(x-a)+\\frac M2(x-a)^2$ · ב. $0\\le f(a)+f'(a)t+\\frac M2t^2$ לכל $t$ · ג. הסיקו $|f'(a)|\\le\\sqrt{2Mf(a)}$",
@@ -459,8 +449,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'proof_short',
-        topic: 'multivariable',
         points: 20,
         summary:
           '$f(x,y)=g(x)+h(y)$: א. $g,h$ רציפות ⟹ $f$ רציפה · ב. $g,h$ גזירות ⟹ $f$ דיפרנציאבילית',
@@ -482,8 +470,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
-        topic: 'integration_techniques',
         topics: ['riemann_int'],
         points: 20,
         summary:
@@ -617,8 +603,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'ftoc',
         points: 25,
         summary:
           '$f$ חסומה ואינטגרבילית, $F(t)=\\int_a^tf$: א. $F$ רציפה ב-$[a,b]$ · ב. $f$ רציפה ב-$x_0$ ⟹ $F$ גזירה ב-$x_0$',
@@ -648,8 +632,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'compute',
-        topic: 'multivariable',
         points: 20,
         summary:
           '$f=\\frac{x^5y^3}{x^4+y^2}$, $f(0,0)=0$: א. נקודות דיפרנציאביליות · ב. נגזרת כיוונית בכיוון $(0.8,-0.6)$ · ג. הראשית אינה קיצון מקומי (בלי משפט המיון)',
@@ -677,8 +659,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
-        topic: 'series_alt',
         topics: ['integration_techniques'],
         points: 20,
         summary:
@@ -702,8 +682,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'compute',
-        topic: 'func_sequences',
         points: 20,
         summary:
           'א. ערכי $x$ שבהם $(\\sin x)^n-(\\sin x)^{2n}$ מתכנסת נקודתית · ב. האם $x^n-x^{2n}$ מתכנסת במ"ש ב-$[0,1]$ · ג. האם $(\\sin x)^n-(\\sin x)^{2n}$ מתכנסת במ"ש ב-$[\\pi/4,3\\pi/4]$',
@@ -822,8 +800,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'ftoc',
         points: 25,
         summary:
           "א. המשפט היסודי: $f$ רציפה בקטע פתוח ⟹ $F(x)=\\int_a^xf\\in C^1$ ו-$F'=f$ · ב. $f$ רציפה ו-$\\int_{-x}^xf=0$ לכל $x$ ⟹ $f$ אי-זוגית",
@@ -847,8 +823,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'riemann_int',
         points: 25,
         summary:
           'א. הגדרת אינטגרביליות והוכחת התנאי: לכל $\\varepsilon$ חלוקה עם $\\sum(\\sup f-\\inf f)\\Delta x_k<\\varepsilon$ · ב. $f(p/q)=e^{1/q}-1$, $f=0$ באי-רציונליים: אינטגרבילית ב-$[0,1]$',
@@ -873,8 +847,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '3',
         number: 3,
-        type: 'proof_short',
-        topic: 'taylor',
         points: 25,
         summary:
           'פולינומים: א. $p(x)=\\sum\\frac{p^{(k)}(0)}{k!}x^k$ בלי משפט טיילור · ב. שני פולינומים שווים בכל $x$ ⟹ אותם מקדמים · ג. $p(2x+1)=p(x^2)$ לכל $x$ ⟹ $p$ קבוע',
@@ -905,8 +877,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '4',
         number: 4,
-        type: 'proof_theorem',
-        topic: 'func_sequences',
         topics: ['func_series'],
         points: 25,
         summary:
@@ -939,8 +909,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '5',
         number: 5,
-        type: 'proof_short',
-        topic: 'taylor',
         topics: ['riemann_int'],
         points: 25,
         summary:
@@ -972,8 +940,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '6',
         number: 6,
-        type: 'proof_theorem',
-        topic: 'func_series',
         topics: ['power_series'],
         points: 25,
         summary:
@@ -1028,8 +994,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '1',
         number: 1,
-        type: 'proof_short',
-        topic: 'series_pos',
         points: 25,
         summary:
           'טורים חיוביים: א. $p<a_k/b_k^2<q$ ו-$\\sum b_k$ מתכנס ⟹ $\\sum a_k$ מתכנס · ב. האם ההיפך נכון · ג. האם $\\sum(e^{1-\\cos(1/k)}-1)$ מתכנס',
@@ -1060,8 +1024,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '2',
         number: 2,
-        type: 'proof_short',
-        topic: 'derivatives',
         points: 25,
         summary:
           "שיטת ניוטון: א. $f\\in C^2$, $f(r)=0$, $f'(r),f''(r)>0$, $x_{n+1}=x_n-f(x_n)/f'(x_n)$: מ-$x_0$ קרוב מימין הסדרה יורדת ו-$x_n\\to r$ · ב. $x_{n+1}-r\\le M(x_n-r)^2$ · ג. $x_{n+1}=\\frac23x_n+\\frac r{3x_n^2}$ מתכנסת; מצאו גבול",
@@ -1093,8 +1055,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '3',
         number: 3,
-        type: 'proof_short',
-        topic: 'improper_int',
         points: 25,
         summary:
           'א. $f$ רציפה חיובית יורדת ו-$\\int_1^\\infty f$ מתכנס ⟹ $\\int_1^\\infty f^2$ מתכנס · ב. דוגמה: $f>0$ רציפה, $\\int f$ מתכנס ו-$\\int f^2$ מתבדר · ג. $\\int_1^\\infty\\frac{\\sin x}x dx$ מתכנס',
@@ -1126,8 +1086,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '4',
         number: 4,
-        type: 'proof_short',
-        topic: 'applications',
         points: 25,
         summary:
           "אורך עקומה ושטח: א. אורך מצולע חסום מתכנס ל-$\\int_a^b\\sqrt{1+f'^2}$ כשהפרמטר שואף ל-0 · ב. משוואת המשיק לאליפסה בנקודת החיתוך עם $y=x$ · ג. שטח האליפסה $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$",
@@ -1158,8 +1116,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '5',
         number: 5,
-        type: 'proof_theorem',
-        topic: 'riemann_int',
         topics: ['taylor'],
         points: 25,
         summary:
@@ -1192,8 +1148,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '6',
         number: 6,
-        type: 'compute',
-        topic: 'power_series',
         points: 25,
         summary:
           'א. $\\sum\\frac{c_n}{n+1}x^{n+1}$ אותו רדיוס כמו $\\sum c_nx^n$ · ב. רדיוס ההתכנסות של $\\sum(n+1)x^{2n+2}$ · ג. מצאו במפורש $f$ שנגזרתה הטור הקודם ו-$f(0)=0$',
@@ -1254,8 +1208,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'riemann_int',
         points: 25,
         summary:
           'א. הגדרת אינטגרביליות בעזרת סכומי דרבו · ב. מונוטונית ⟹ אינטגרבילית · ג. לכל $\\varepsilon$ קיים $\\delta$: חלוקה עם פרמטר $<\\delta$ מקיימת $U(h,P\\cup\\{c\\})-U(h,P)<\\varepsilon$',
@@ -1287,8 +1239,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'ftoc',
         topics: ['lhopital'],
         points: 25,
         summary:
@@ -1321,8 +1271,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א3',
         number: 3,
-        type: 'proof_theorem',
-        topic: 'func_sequences',
         topics: ['func_series'],
         points: 25,
         summary:
@@ -1354,8 +1302,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
-        topic: 'integration_techniques',
         topics: ['improper_int'],
         points: 25,
         summary:
@@ -1388,8 +1334,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'counterexample',
-        topic: 'series_pos',
         topics: ['series_alt', 'improper_int'],
         points: 25,
         summary:
@@ -1421,8 +1365,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב6',
         number: 6,
-        type: 'compute',
-        topic: 'applications',
         points: 25,
         summary:
           'המסילה $\\gamma(t)=(\\sin t,\\cos t+\\log\\tan(t/2))$: א. וקטור המשיק · ב. חיתוך הישר המשיק עם ציר $y$ · ג. אורך קטע המשיק עד ציר $y$ הוא 1',
@@ -1483,8 +1425,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'riemann_int',
         points: 25,
         summary:
           'סכומי רימן ודרבו: א. הגדרת אינטגרביליות בעזרת סכומי רימן · ב. אינטגרבילית ⟹ חסומה · ג. $g$ חסומה: לכל $\\varepsilon$ ולכל חלוקה יש בחירה עם $U(g,P)<\\sigma(g,P,\\xi)+\\varepsilon$',
@@ -1516,8 +1456,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'riemann_int',
         topics: ['ftoc'],
         points: 25,
         summary:
@@ -1549,8 +1487,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א3',
         number: 3,
-        type: 'proof_theorem',
-        topic: 'applications',
         points: 25,
         summary:
           'אורך מסילה: א. מסילה רציפה רציפה במ"ש · ב. $l(\\gamma,P\\cup\\{c\\})-l(\\gamma,P)<\\varepsilon$ כשהפרמטר קטן · ג. $\\gamma(t)=(e^{-t}\\cos t,e^{-t}\\sin t)$: $\\lim_{T\\to\\infty}l(T)$',
@@ -1581,8 +1517,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
-        topic: 'func_series',
         points: 25,
         summary:
           '$\\sum xne^{-nx}$: א. במ"ש ב-$[\\delta,\\infty)$ · ב. לא במ"ש ב-$[0,\\infty)$ · ג. חשבו את סכום הטור',
@@ -1613,8 +1547,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'proof_short',
-        topic: 'improper_int',
         points: 25,
         summary:
           '$\\int_0^\\infty|f|$ מתכנס: א. קיימת $x_n\\to\\infty$ עם $f(x_n)\\to0$ · ב. המסקנה נשארת אם רק $\\int f$ מתכנס ו-$f$ רציפה · ג. האם נשארת בלי רציפות',
@@ -1645,8 +1577,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב6',
         number: 6,
-        type: 'proof_short',
-        topic: 'int_series_link',
         points: 25,
         summary:
           'מבחן האינטגרל: א. $2\\sqrt{n+1}-2\\le\\sum_1^n\\frac1{\\sqrt k}\\le2\\sqrt n-1$ · ב. $a_n=2\\sqrt n-\\sum\\frac1{\\sqrt k}$ מתכנסת ל-$1<L\\le2$ · ג. $L<2$',
@@ -1747,8 +1677,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'proof_short',
-        topic: 'func_series',
         points: 20,
         summary:
           '$f_k(x)=\\frac1{k(1+kx)}$ על $(0,\\infty)$: א. $\\sum f_k$ מתכנס נקודתית · ב. במ"ש ב-$[a,\\infty)$ ולא ב-$(0,\\infty)$ · ג. האם הסכום רציף ב-$(0,\\infty)$',
@@ -1776,8 +1704,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב6',
         number: 6,
-        type: 'compute',
-        topic: 'power_series',
         points: 20,
         summary:
           '$\\sum\\frac{x^{2n+1}}{2n+1}$: א. רדיוס ותחום ההתכנסות · ב. בטאו את הסכום בעזרת הלוגריתם, דרך הנגזרת',
@@ -1889,8 +1815,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'compute',
-        topic: 'derivatives',
         topics: ['improper_int'],
         points: 26,
         summary:
@@ -1914,8 +1838,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
-        topic: 'integration_techniques',
         topics: ['series_alt'],
         points: 26,
         summary:
@@ -1938,8 +1860,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'proof_short',
-        topic: 'func_sequences',
         points: 26,
         summary:
           'א. דוגמה: $f_n\\to f$ נקודתית, $x_n\\to x$ ו-$\\lim f_n(x_n)\\ne f(\\lim x_n)$ · ב. במ"ש ⟹ $\\lim f_n(x_n)=f(\\lim x_n)$',
@@ -2097,8 +2017,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'compute',
-        topic: 'integration_techniques',
         topics: ['improper_int'],
         points: 26,
         summary:
@@ -2121,8 +2039,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'proof_short',
-        topic: 'func_series',
         topics: ['series_pos'],
         points: 26,
         summary:
@@ -2145,8 +2061,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'proof_short',
-        topic: 'func_series',
         topics: ['power_series'],
         points: 26,
         summary:
@@ -2287,8 +2201,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'riemann_int',
         points: 30,
         summary:
           'א. הגדירו סכום דרבו עליון והאינטגרל העליון · ב. מונוטונית ⟹ אינטגרבילית · ג. רציפה ⟹ אינטגרבילית',
@@ -2319,8 +2231,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'func_sequences',
         points: 30,
         summary:
           '$f_n\\to f$ במ"ש ב-$[a,b]$: א. $f_n$ חסומות ⟹ $f$ חסומה · ב. $f_n$ אינטגרביליות ⟹ $f$ אינטגרבילית ו-$\\int f_n\\to\\int f$',
@@ -2344,8 +2254,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'compute',
-        topic: 'integration_techniques',
         topics: ['series_pos'],
         points: 25,
         summary:
@@ -2370,8 +2278,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
-        topic: 'integration_techniques',
         topics: ['riemann_int'],
         points: 25,
         summary:
@@ -2403,8 +2309,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'proof_short',
-        topic: 'func_sequences',
         topics: ['uniform_continuity'],
         points: 25,
         summary:
@@ -2505,8 +2409,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'series_alt',
         points: 30,
         summary:
           '$a_k$ חיובית יורדת לאפס: א. $\\sum(-1)^{k-1}a_k$ מתכנס · ב. $a_1-a_2\\le S\\le a_1$ · ג. $|S-S_n|\\le a_{n+1}$',
@@ -2537,8 +2439,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'ftoc',
         points: 30,
         summary:
           "א. $F(t)=\\int_a^tf$ רציפה · ב. $f$ רציפה מימין ב-$x_0$ ⟹ $F$ גזירה מימין ב-$x_0$ · ג. $G'$ רציפה ⟹ $\\int_a^bG'=G(b)-G(a)$",
@@ -2569,8 +2469,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'compute',
-        topic: 'integration_techniques',
         topics: ['series_pos'],
         points: 25,
         summary:
@@ -2595,8 +2493,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'proof_short',
-        topic: 'taylor',
         points: 25,
         summary:
           '$f\\in C^\\infty$: א. $|f^{(k)}(0)|\\le Mk!/\\rho^k$ ⟹ טור טיילור מתכנס ב-$(-\\rho,\\rho)$ · ב. $|f^{(k)}(x)|\\le Mk!/\\rho^k$ בכל הקטע ⟹ טור טיילור מתכנס ל-$f$ · ג. דוגמה: החסם ב-0 בלבד והטור אינו מתכנס ל-$f$',
@@ -2627,8 +2523,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'proof_short',
-        topic: 'func_sequences',
         points: 25,
         summary:
           '$g_n(x)=f(x/n)$: א. $f$ רציפה ב-0 ⟹ $g_n\\to f(0)$ במ"ש ב-$[a,b]$ · ב. דוגמה: $f$ לא רציפה ב-0 ו-$g_n$ לא מתכנסת נקודתית ב-$[-1,1]$ · ג. דוגמה: $f$ לא רציפה ב-0 ו-$g_n$ מתכנסת במ"ש ב-$\\mathbb R$',
@@ -2729,8 +2623,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'riemann_int',
         points: 30,
         summary:
           'א. הגדירו אינטגרביליות של $g$ חסומה · ב. $m\\le f\\le M$, פרמטר $<\\delta$: $U(f,P\\cup\\{t_0\\})\\le U(f,P)\\le U(f,P\\cup\\{t_0\\})+(M-m)\\delta$',
@@ -2761,8 +2653,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'proof_short',
-        topic: 'series_pos',
         points: 25,
         summary:
           '$a_n>0$, $S_n=\\sum_1^na_k$: א. $\\frac{a_{p+1}}{S_{p+1}}+\\cdots+\\frac{a_q}{S_q}\\ge1-\\frac{S_p}{S_q}$ · ב. $\\sum a_k=\\infty$ ⟹ $\\sum\\frac{a_k}{S_k}$ מתבדר',
@@ -2784,8 +2674,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'proof_short',
-        topic: 'func_sequences',
         points: 25,
         summary:
           'א. $x^n-x^{n+1}$ מתכנסת במ"ש ב-$(0,1)$ · ב. $g_n\\to g$ במ"ש ב-$[0,1]$ ו-$g$ רציפה ב-0 ⟹ $g_n(1/n)\\to g(0)$',
@@ -2807,8 +2695,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'compute',
-        topic: 'lhopital',
         topics: ['improper_int'],
         points: 25,
         summary:
@@ -2901,8 +2787,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'taylor',
         points: 30,
         summary:
           "א. הגדירו את פולינום טיילור $P_n$ סביב 0; מהי נוסחתו · ב. שארית לגראנז': $R_n(x_1)=\\frac{f^{(n+1)}(c)}{(n+1)!}x_1^{n+1}$",
@@ -2924,8 +2808,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'func_series',
         topics: ['power_series'],
         points: 30,
         summary: 'א. מבחן M של ויירשטראס · ב. טור חזקות ברדיוס $R$ מתכנס במ"ש ב-$[-r,r]$ ל-$r<R$',
@@ -2947,8 +2829,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'compute',
-        topic: 'taylor',
         topics: ['riemann_sums'],
         points: 25,
         summary:
@@ -2971,8 +2851,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
-        topic: 'integration_techniques',
         topics: ['func_sequences'],
         points: 25,
         summary:
@@ -2995,8 +2873,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'proof_short',
-        topic: 'series_pos',
         points: 25,
         summary:
           '$a_k\\ge0$ ו-$\\sum a_k$ מתבדר: א. אם $\\lim ka_k$ קיים במובן הרחב אז $\\sum\\frac{a_k}{1+ka_k}$ מתבדר · ב. דוגמה שבה $\\sum\\frac{a_k}{1+ka_k}$ מתכנס',
@@ -3087,8 +2963,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'func_sequences',
         points: 30,
         summary:
           'א. הגדירו התכנסות במ"ש · ב. גבול במ"ש של רציפות רציף · ג. דוגמה: $g_n$ לא רציפות, $g_n\\to g$ במ"ש ו-$g$ רציפה',
@@ -3119,8 +2993,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'ftoc',
         points: 30,
         summary:
           "א. $f$ רציפה מימין ב-$x_0$ ⟹ $F$ גזירה מימין ו-$F'_+(x_0)=f(x_0)$ · ב. דוגמה: $G=\\int_a^xg$ גזירה אבל $G'\\ne g$",
@@ -3144,8 +3016,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'compute',
-        topic: 'integration_techniques',
         topics: ['riemann_int'],
         points: 25,
         summary:
@@ -3170,8 +3040,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'proof_short',
-        topic: 'func_series',
         topics: ['series_alt'],
         points: 25,
         summary:
@@ -3196,8 +3064,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'proof_short',
-        topic: 'power_series',
         topics: ['series_alt'],
         points: 25,
         summary:
@@ -3297,8 +3163,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'ftoc',
         points: 30,
         summary:
           'א. $F$ קדומה ל-$f$ אינטגרבילית ⟹ $\\int_a^bf=F(b)-F(a)$ · ב. דוגמה: $g$ אינטגרבילית ו-$G=\\int_a^xg$ לא גזירה; האם ל-$g$ יש קדומה',
@@ -3322,8 +3186,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'power_series',
         points: 30,
         summary:
           'א. קיים רדיוס התכנסות $R$: בהחלט ל-$|x|<R$, מתבדר ל-$|x|>R$ · ב. במ"ש ב-$[-r,r]$ ל-$r<R$',
@@ -3347,8 +3209,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'compute',
-        topic: 'taylor',
         topics: ['power_series'],
         points: 25,
         summary:
@@ -3380,8 +3240,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
-        topic: 'integration_techniques',
         topics: ['series_pos'],
         points: 25,
         summary:
@@ -3408,8 +3266,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'counterexample',
-        topic: 'func_series',
         topics: ['series_alt'],
         points: 25,
         summary:
@@ -3749,8 +3605,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'riemann_int',
         points: 30,
         summary:
           '$W_i$ התנודה בקטע ה-$i$: א. $f$ אינטגרבילית ⟺ $\\lim_{\\lambda(P)\\to0}\\sum W_i\\Delta x_i=0$ · ב. מונוטונית ⟹ אינטגרבילית · ג. רציפה ⟹ אינטגרבילית',
@@ -3781,8 +3635,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'proof_short',
-        topic: 'series_pos',
         points: 20,
         summary:
           'א. $\\sum_{n\\ge2}\\frac1{n^p}$ מתכנס ל-$p\\ge2$ · ב. $a_p=\\sum_{n\\ge2}\\frac1{n^p}$: $\\sum_pa_p$ מתכנס',
@@ -3806,8 +3658,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
-        topic: 'integration_techniques',
         topics: ['riemann_sums'],
         points: 20,
         summary:
@@ -3832,8 +3682,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'proof_short',
-        topic: 'func_sequences',
         topics: ['uniform_continuity'],
         points: 20,
         summary:
@@ -3976,8 +3824,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'series_alt',
         points: 30,
         summary:
           '$a_n$ חיובית יורדת לאפס: א. $\\sum(-1)^{n+1}a_n$ מתכנס ו-$0\\le S\\le a_1$ · ב. הזנב $r_m$: $0\\le(-1)^mr_m$ ו-$|r_m|\\le a_{m+1}$',
@@ -4001,8 +3847,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'func_sequences',
         points: 30,
         summary:
           '$f_n$ אינטגרביליות, $f_n\\to f$ במ"ש ב-$[a,b]$: א. $f$ חסומה · ב. $f$ אינטגרבילית ו-$\\int f_n\\to\\int f$',
@@ -4026,8 +3870,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'proof_short',
-        topic: 'series_pos',
         points: 20,
         summary:
           '$a_n$ חיובית יורדת: א. $n_{k+1}-n_k\\le M(n_k-n_{k-1})$ ⟹ $\\sum a_n$ מתכנס ⟺ $\\sum(n_{k+1}-n_k)a_{n_k}$ מתכנס (עיבוי מוכלל) · ב. הוכיחו או הפריכו: $\\sum a_n$ מתכנס ⟺ $\\sum k^2a_{k^2}$ מתכנס',
@@ -4052,8 +3894,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
-        topic: 'integration_techniques',
         points: 20,
         summary:
           '$I_n=\\int_{-1}^1(1-x^2)^ndx$: א. נוסחת נסיגה בחלקים וביטוי מפורש · ב. $\\int_a^b(t-a)^n(t-b)^ndt$ בהצבה ליניארית',
@@ -4077,8 +3917,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'proof_short',
-        topic: 'func_sequences',
         topics: ['riemann_sums', 'uniform_continuity'],
         points: 20,
         summary:
@@ -4203,8 +4041,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'riemann_int',
         topics: ['improper_int'],
         points: 25,
         summary:
@@ -4227,8 +4063,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'ftoc',
         topics: ['taylor'],
         points: 25,
         summary:
@@ -4251,8 +4085,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '3',
         number: 3,
-        type: 'proof_theorem',
-        topic: 'func_sequences',
         topics: ['uniform_continuity', 'series_alt'],
         points: 25,
         summary:
@@ -4275,8 +4107,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '4',
         number: 4,
-        type: 'compute',
-        topic: 'taylor',
         topics: ['power_series'],
         points: 25,
         summary:
@@ -4300,8 +4130,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '5',
         number: 5,
-        type: 'proof_short',
-        topic: 'series_basic',
         topics: ['integration_techniques'],
         points: 25,
         summary:
@@ -4347,8 +4175,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'riemann_int',
         topics: ['improper_int'],
         points: 25,
         summary:
@@ -4371,8 +4197,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'ftoc',
         topics: ['taylor'],
         points: 25,
         summary:
@@ -4395,8 +4219,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '3',
         number: 3,
-        type: 'proof_theorem',
-        topic: 'func_sequences',
         topics: ['taylor'],
         points: 25,
         summary:
@@ -4419,8 +4241,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '4',
         number: 4,
-        type: 'proof_theorem',
-        topic: 'taylor',
         topics: ['series_basic'],
         points: 25,
         summary:
@@ -4444,8 +4264,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '5',
         number: 5,
-        type: 'proof_theorem',
-        topic: 'power_series',
         topics: ['integration_techniques'],
         points: 25,
         summary:
@@ -4521,8 +4339,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'compute',
-        topic: 'integration_techniques',
         points: 20,
         summary: 'א. $\\int_0^9e^{\\sqrt x}dx$ · ב. $\\int_0^1\\frac{dx}{\\sqrt{3-2x-x^2}}$',
         subparts: [
@@ -4545,8 +4361,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'proof_short',
-        topic: 'riemann_int',
         points: 20,
         summary:
           'א. $f:[0,1]\\to[0,1]$ ו-$\\{f>\\varepsilon\\}$ סופית לכל $\\varepsilon$ ⟹ אינטגרבילית; חשבו $\\int_0^1f$ · ב. $f=1$ ב-$x=1/n$ ו-0 אחרת: אינטגרבילית; חשבו',
@@ -4571,8 +4385,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'proof_short',
-        topic: 'func_series',
         topics: ['series_alt'],
         points: 20,
         summary:
@@ -4709,8 +4521,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'series_alt',
         points: 30,
         summary:
           '$a_n$ חיובית יורדת לאפס: א. $\\sum(-1)^{n+1}a_n$ מתכנס ו-$0\\le S\\le a_1$ · ב. הזנב: $0\\le(-1)^mr_m$, $|r_m|\\le a_{m+1}$',
@@ -4752,8 +4562,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'proof_short',
-        topic: 'integration_techniques',
         points: 20,
         summary:
           'סימטריה: א. $h$ אי-זוגית ⟹ $\\int_{-1}^1h=0$ · ב. $g$ זוגית ⟹ $\\int_{-1}^1(u+1)g=\\int_{-1}^1g$ · ג. $f(2-x)=f(x)$ ⟹ $\\int_0^2xf=\\int_0^2f$',
@@ -4784,8 +4592,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'proof_short',
-        topic: 'func_sequences',
         topics: ['uniform_continuity', 'ftoc'],
         points: 20,
         summary:
@@ -4920,8 +4726,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'func_sequences',
         topics: ['ftoc'],
         points: 25,
         summary:
@@ -4965,8 +4769,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
-        topic: 'taylor',
         points: 20,
         summary: 'א. טור טיילור של $\\ln x$ סביב 1 · ב. $a$ רציונלי עם $|\\ln2-a|<\\frac1{100}$',
         subparts: [
@@ -5097,8 +4899,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'compute',
-        topic: 'ftoc',
         topics: ['lhopital', 'riemann_sums'],
         points: 20,
         summary:
@@ -5123,8 +4923,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'proof_short',
-        topic: 'riemann_int',
         points: 20,
         summary:
           'א. $\\{f>\\varepsilon\\}$ סופית לכל $\\varepsilon$ ⟹ אינטגרבילית; חשבו $\\int_0^1f$ · ב. $f=1$ ב-$x=1/n$ ו-$x^2$ אחרת: אינטגרבילית; חשבו',
@@ -5149,8 +4947,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'proof_short',
-        topic: 'taylor',
         topics: ['series_pos'],
         points: 20,
         summary:
@@ -5308,8 +5104,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'proof_short',
-        topic: 'func_sequences',
         topics: ['uniform_continuity'],
         points: 20,
         summary:
@@ -5334,8 +5128,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'proof_short',
-        topic: 'riemann_int',
         points: 20,
         summary:
           'א. $\\{f>\\varepsilon\\}$ סופית לכל $\\varepsilon$ ⟹ אינטגרבילית; חשבו $\\int_0^1f$ · ב. $f=1$ ב-$x=1/n$ ו-$x^3$ אחרת: אינטגרבילית; חשבו',
@@ -5360,8 +5152,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'proof_short',
-        topic: 'ftoc',
         topics: ['derivatives'],
         points: 20,
         summary:
@@ -5488,8 +5278,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'riemann_int',
         points: 26,
         summary:
           'א. מונוטונית על $[a,b]$ ⟹ אינטגרבילית רימן · ב. רציפה על $[a,b]$ ⟹ אינטגרבילית רימן',
@@ -5513,8 +5301,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'bv',
         points: 26,
         summary:
           'א. מונוטונית ⟹ בעלת השתנות חסומה · ב. השתנות חסומה ⟹ הפרש של שתי מונוטוניות עולות',
@@ -5538,8 +5324,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'compute',
-        topic: 'taylor',
         topics: ['riemann_sums'],
         points: 26,
         summary:
@@ -5565,8 +5349,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'proof_short',
-        topic: 'series_alt',
         topics: ['series_rearr'],
         points: 26,
         summary:
@@ -5734,8 +5516,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א2',
         number: 2,
-        type: 'proof_theorem',
-        topic: 'bv',
         points: 26,
         summary:
           'א. מונוטונית ⟹ בעלת השתנות חסומה · ב. השתנות חסומה ⟹ הפרש של שתי מונוטוניות עולות',
@@ -5759,8 +5539,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'proof_short',
-        topic: 'improper_int',
         topics: ['riemann_int'],
         points: 26,
         summary:
@@ -5786,8 +5564,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
-        topic: 'taylor',
         topics: ['power_series'],
         points: 26,
         summary:
@@ -6109,8 +5885,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'proof_short',
-        topic: 'riemann_int',
         points: 26,
         summary:
           '$f,g$ רציפות, $g>0$: א. יש $c$ עם $\\frac{\\int_a^bfg}{\\int_a^bg}=f(c)$ · ב. $\\lim_{\\delta\\to0}\\frac{\\int_{x_0-\\delta}^{x_0+\\delta}fg}{\\int_{x_0-\\delta}^{x_0+\\delta}g}=f(x_0)$',
@@ -6135,8 +5909,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'proof_short',
-        topic: 'func_series',
         points: 26,
         summary:
           "א. $f(x)=\\sum\\frac{\\sin(3^nx)+\\cos(2^nx)}{5^n}$ מתכנס על $\\mathbb R$ לפונקציה גזירה ברציפות · ב. חשבו $f'(0)$",
@@ -6312,8 +6084,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'proof_short',
-        topic: 'improper_int',
         topics: ['taylor'],
         points: 26,
         summary:
@@ -6339,8 +6109,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
-        topic: 'func_series',
         topics: ['power_series'],
         points: 26,
         summary:
@@ -6487,8 +6255,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'power_series',
         topics: ['limsup'],
         points: 20,
         summary:
@@ -6511,8 +6277,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '2',
         number: 2,
-        type: 'proof_short',
-        topic: 'derivatives',
         topics: ['improper_int'],
         points: 20,
         summary:
@@ -6593,8 +6357,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '2',
         number: 2,
-        type: 'compute',
-        topic: 'derivatives',
         points: 20,
         summary:
           "$f=\\frac{x^3}{x^2+1}$: א. $f$ הפיכה · ב. תחום הגזירות של $f^{-1}$ · ג. $(f^{-1})'(f(1))$",
@@ -6630,8 +6392,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '4',
         number: 4,
-        type: 'compute',
-        topic: 'power_series',
         points: 20,
         summary:
           'רדיוס $R>0$ של $\\sum a_nx^n$: א. רדיוס $\\sum a_ne^{\\sqrt n}x^n$ · ב. רדיוס $\\sum a_nx^{n^2}$',
@@ -6653,8 +6413,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '5',
         number: 5,
-        type: 'proof_short',
-        topic: 'func_series',
         points: 20,
         summary:
           'א. $\\sum(\\frac1n-\\frac1{n+x})$ מתכנס על $(-1,\\infty)$ ו-$f$ גזירה · ב. $f(m)=\\sum_{n=1}^m\\frac1n$ לכל $m$ טבעי והסיקו $f\\to\\infty$',
@@ -6705,8 +6463,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'riemann_int',
         topics: ['ftoc', 'riemann_sums'],
         points: 20,
         summary:
@@ -6738,8 +6494,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א2',
         number: 2,
-        type: 'proof_short',
-        topic: 'uniform_continuity',
         points: 20,
         summary:
           'א. הגדירו רציפות במ"ש · ב. $\\frac{\\sin x}x$ רציפה במ"ש ב-$(0,1)$? · ג. הוכיחו/הפריכו: $f$ רציפה במ"ש ב-$[0,\\infty)$, $g$ רציפה, $g-f\\to0$ ⟹ $g$ רציפה במ"ש',
@@ -6771,8 +6525,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א3',
         number: 3,
-        type: 'proof_short',
-        topic: 'improper_int',
         topics: ['series_alt'],
         points: 20,
         summary:
@@ -6797,8 +6549,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א4',
         number: 4,
-        type: 'proof_short',
-        topic: 'series_pos',
         topics: ['series_alt'],
         points: 20,
         summary:
@@ -6830,8 +6580,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'compute',
-        topic: 'integration_techniques',
         points: 20,
         summary:
           'א. $I_n=\\int_0^{\\pi/2}\\sin^nt\\,dt$: $I_n=\\frac{n-1}nI_{n-2}$ · ב. מצאו $R$ רציונלית ו-$a,b$ עם $\\int_0^{\\pi/4}\\sqrt{\\tan x}=\\int_a^bR$',
@@ -6855,8 +6603,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב6',
         number: 6,
-        type: 'proof_short',
-        topic: 'riemann_sums',
         points: 20,
         summary:
           '$\\varphi$ קמורה: א. נסחו את אי-שוויון ינסן · ב. בעזרת סכומי רימן: $\\varphi(\\int_0^1f)\\le\\int_0^1\\varphi(f)$',
@@ -6909,8 +6655,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'riemann_int',
         topics: ['ftoc'],
         points: 20,
         summary:
@@ -6942,8 +6686,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א2',
         number: 2,
-        type: 'proof_short',
-        topic: 'uniform_continuity',
         topics: ['improper_int'],
         points: 20,
         summary:
@@ -6975,8 +6717,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א3',
         number: 3,
-        type: 'proof_short',
-        topic: 'series_pos',
         topics: ['improper_int'],
         points: 20,
         summary:
@@ -7008,8 +6748,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'א4',
         number: 4,
-        type: 'proof_short',
-        topic: 'series_pos',
         topics: ['taylor'],
         points: 20,
         summary:
@@ -7041,8 +6779,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'compute',
-        topic: 'integration_techniques',
         points: 20,
         summary:
           'א. $I_n=\\int_0^x\\frac{dt}{(1+t^2)^n}$: $I_{n+1}=\\frac{2n-1}{2n}I_n+\\frac1{2n}\\frac x{(1+x^2)^n}$ · ב. מצאו $R$ רציונלית ו-$a,b$ עם $\\int_1^2\\frac{4^x+1}{2^x+1}=\\int_a^bR$',
@@ -7067,8 +6803,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב6',
         number: 6,
-        type: 'proof_short',
-        topic: 'derivatives',
         points: 20,
         summary:
           'א. הגדירו פונקציה קמורה · ב. נסחו את טענת שיפועי המיתרים · ג. $f$ קמורה ו-$\\lim_{x\\to\\infty}f$ קיים ⟹ $f$ יורדת',
@@ -7138,8 +6872,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '3',
         number: 3,
-        type: 'compute',
-        topic: 'ftoc',
         points: 20,
         summary:
           'א. $\\frac1{\\ln t}-\\frac1{t-1}$ ניתנת להמשכה רציפה מימין ב-1 · ב. $\\lim_{x\\to1^+}\\int_x^{x^2}\\frac{dt}{\\ln t}$ קיים; חשבו',
@@ -7170,8 +6902,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '5',
         number: 5,
-        type: 'compute',
-        topic: 'integration_techniques',
         topics: ['improper_int'],
         points: 20,
         summary:
@@ -7217,8 +6947,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '1',
         number: 1,
-        type: 'proof_short',
-        topic: 'uniform_continuity',
         topics: ['riemann_int'],
         points: 25,
         summary:
@@ -7242,8 +6970,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '2',
         number: 2,
-        type: 'proof_short',
-        topic: 'derivatives',
         topics: ['series_pos'],
         points: 25,
         summary:
@@ -7267,8 +6993,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '3',
         number: 3,
-        type: 'proof_short',
-        topic: 'derivatives',
         topics: ['func_sequences'],
         points: 25,
         summary:
@@ -7291,8 +7015,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '4',
         number: 4,
-        type: 'proof_short',
-        topic: 'riemann_sums',
         topics: ['power_series'],
         points: 25,
         summary:
@@ -7315,8 +7037,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '5',
         number: 5,
-        type: 'proof_short',
-        topic: 'improper_int',
         topics: ['taylor'],
         points: 25,
         summary:
@@ -7363,8 +7083,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '1',
         number: 1,
-        type: 'proof_short',
-        topic: 'derivatives',
         topics: ['func_sequences'],
         points: 25,
         summary:
@@ -7387,8 +7105,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '2',
         number: 2,
-        type: 'compute',
-        topic: 'taylor',
         topics: ['riemann_int'],
         points: 25,
         summary:
@@ -7412,8 +7128,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '3',
         number: 3,
-        type: 'proof_short',
-        topic: 'riemann_int',
         topics: ['func_sequences'],
         points: 25,
         summary: 'א. אינטגרבילית רימן ⟹ חסומה · ב. $f_n$ חסומות, $f_n\\to f$ במ"ש ⟹ חסומות במשותף',
@@ -7435,8 +7149,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '4',
         number: 4,
-        type: 'proof_short',
-        topic: 'series_alt',
         topics: ['derivatives'],
         points: 25,
         summary:
@@ -7460,8 +7172,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '5',
         number: 5,
-        type: 'proof_short',
-        topic: 'uniform_continuity',
         topics: ['improper_int'],
         points: 25,
         summary:
@@ -7507,8 +7217,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '1',
         number: 1,
-        type: 'proof_theorem',
-        topic: 'series_alt',
         points: 20,
         summary:
           '$a_n\\ge0$ יורדת לאפס: א. $\\sum(-1)^{n+1}a_n$ מתכנס · ב. הזנב $|r_N|\\le a_{N+1}$',
@@ -7530,8 +7238,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '2',
         number: 2,
-        type: 'proof_short',
-        topic: 'riemann_int',
         points: 20,
         summary:
           '$f$ רציפה על $[a,b]$: א. $\\int f=\\int|f|$ ⟹ $f\\ge0$ · ב. $|\\int f|=\\int|f|$ ⟹ $f$ לא מחליפה סימן',
@@ -7563,8 +7269,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '4',
         number: 4,
-        type: 'proof_short',
-        topic: 'uniform_continuity',
         points: 20,
         summary:
           'א. $f$ רציפה על $[0,\\infty)$ עם $\\lim f=L$ ⟹ רציפה במ"ש · ב. דוגמה: רציפה במ"ש בלי גבול במובן הרחב',
@@ -7586,8 +7290,6 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '5',
         number: 5,
-        type: 'proof_short',
-        topic: 'func_sequences',
         points: 20,
         summary:
           '$g(1)=0$, $f_n=x^ng(x)$ על $[0,1]$: א. מתכנסת נקודתית; חשבו $f$ · ב. $g$ רציפה ⟹ במ"ש · ג. דוגמה עם $g$ לא רציפה שבה אין התכנסות במ"ש',

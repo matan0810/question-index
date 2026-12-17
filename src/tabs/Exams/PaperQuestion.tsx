@@ -7,7 +7,7 @@ import Icon from '../../components/ui/Icon';
 import type { Exam, Question } from '../../courses/types';
 import { STRINGS, pointsText } from '../../strings';
 import { questionKey } from '../../utils/keys';
-import { questionDisplayNumber } from '../../utils/questions';
+import { questionDisplayNumber, questionInSyllabus } from '../../utils/questions';
 
 export interface PaperContext extends QuestionLinks {
   chapterColor: (chapter: string) => string;
@@ -36,7 +36,7 @@ export default function PaperQuestion(props: Props) {
 
   const key = questionKey(exam, q);
   const done = study?.isDone(key) ?? false;
-  const excluded = links.isExcluded(q.topic);
+  const excluded = !questionInSyllabus(q, links.isExcluded);
   return (
     <li
       className={`paper-question${done ? ' is-done' : ''}${excluded ? ' is-excluded' : ''}`}

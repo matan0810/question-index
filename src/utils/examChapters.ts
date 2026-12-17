@@ -12,7 +12,7 @@ const distinct = (values: readonly string[]): string[] => [...new Set(values.fil
  * its parts' topics. Its secondary topics are tools it uses, not chapters it belongs to.
  */
 export function chaptersOfTopics(
-  question: Pick<QuestionEntry, 'topic' | 'subparts'>,
+  question: { topic?: string; subparts?: readonly { topic: string }[] },
   topicChapter: Readonly<Record<string, string>>,
 ): string[] {
   const of = (topic: string | undefined) => (topic ? (topicChapter[topic] ?? '') : '');
@@ -24,10 +24,15 @@ function withChapter(q: QuestionEntry, topicChapter?: Readonly<Record<string, st
     const chapter = topicChapter ? chaptersOfTopics(q, topicChapter)[0] : q.chapter;
     return chapter ? { ...q, chapter } : q;
   }
-  if (!topicChapter) return { ...q, chapter: q.chapter ?? '' };
+  // A question with parts takes its first part's tags, the paper's order, where one is needed.
+  const { type, topic } = q.subparts ? q.subparts[0] : q;
+  const tagged = { ...q, type, topic };
+  if (!topicChapter) return { ...tagged, chapter: q.chapter ?? '' };
   // Such a course's exams name no chapters (a course-data test checks it), so none is dropped.
   const [chapter = '', ...more] = chaptersOfTopics(q, topicChapter);
-  return more.length ? { ...q, chapter, chapters: [chapter, ...more] } : { ...q, chapter };
+  return more.length
+    ? { ...tagged, chapter, chapters: [chapter, ...more] }
+    : { ...tagged, chapter };
 }
 
 /** The course's exams with every question's chapters set (see above). */

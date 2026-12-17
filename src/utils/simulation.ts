@@ -6,7 +6,7 @@ import { paperSections } from './examPaper';
 import { examsNewestFirst } from './examTime';
 import { questionKey } from './keys';
 import { topicPriority } from './priority';
-import { questionTopics } from './questions';
+import { questionInSyllabus, questionTopics, questionTypes } from './questions';
 import { presentQuestions, questionFormat } from './questionSearch';
 
 export interface SimQuestion {
@@ -75,7 +75,7 @@ export type PartFilter = Pick<ShapePart, 'types' | 'form' | 'topics'>;
 
 /** Whether a question may stand in a part. */
 export const fitsPart = (part: PartFilter, q: FullQuestion): boolean =>
-  (!part.types || part.types.includes(q.type)) &&
+  (!part.types || questionTypes(q).some((t) => part.types?.includes(t))) &&
   (!part.form || part.form === questionFormat(q)) &&
   (!part.topics || questionTopics(q).some((t) => part.topics?.includes(t)));
 
@@ -107,7 +107,9 @@ export function composeExam(
 ): SimPart[] {
   const ranked = new Map(topicPriority(exams, isExcluded).map((t, i) => [t.topic, i]));
   const rank = (topic: string) => ranked.get(topic) ?? ranked.size;
-  const pool = drawable(exams, reserved).filter((f) => !isExcluded(f.question.topic));
+  // A question's likeliest topic ranks it; one with any topic in the syllabus may be drawn.
+  const best = (q: FullQuestion) => Math.min(...questionTopics(q).map(rank));
+  const pool = drawable(exams, reserved).filter((f) => questionInSyllabus(f.question, isExcluded));
   const tiers = [(k: string) => !isDone(k) && !used.has(k), (k: string) => !isDone(k), () => true];
   const taken = new Set<string>();
   const asked = new Set<string>();
@@ -115,12 +117,14 @@ export function composeExam(
     const open = pool
       .filter((f) => f.question.chapter === chapter && !taken.has(f.key) && fits(f.question))
       // The most likely topic first; within it the newest, as the pool already runs.
-      .sort((a, b) => rank(a.question.topic) - rank(b.question.topic));
+      .sort((a, b) => best(a.question) - best(b.question));
     // A question of an earlier simulation only when the chapter has no other: asking a topic
     // twice is better than asking the same question again.
     for (const tier of tiers)
       for (const fresh of [true, false]) {
-        const found = open.find((f) => tier(f.key) && (!fresh || !asked.has(f.question.topic)));
+        const found = open.find(
+          (f) => tier(f.key) && (!fresh || !questionTopics(f.question).some((t) => asked.has(t))),
+        );
         if (found) return found;
       }
     return null;

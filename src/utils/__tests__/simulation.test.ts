@@ -5,6 +5,7 @@ import { exam, question } from '../../test/fixtures';
 import { questionKey } from '../keys';
 import {
   chapterSupply,
+  fitsPart,
   composeExam,
   examSim,
   parseSim,
@@ -395,5 +396,22 @@ describe('a running simulation after the course data changed', () => {
     expect(presentParts(parts, (key) => key === 'a')).toEqual([
       { choose: 1, questions: [{ key: 'a', points: 10 }] },
     ]);
+  });
+});
+
+describe('fitsPart', () => {
+  // A question with parts asks what each part asks: a proof in its part ב lets it stand in a
+  // part of proofs, though its part א is a computation.
+  it('takes a question when any of its parts is of a type the part asks', () => {
+    const q = question({
+      type: 'compute',
+      subparts: [
+        { id: 'א', type: 'compute', topic: 't' },
+        { id: 'ב', type: 'proof_theorem', topic: 't' },
+      ],
+    });
+    if (q.missing) throw new Error('fixture');
+    expect(fitsPart({ types: ['proof_theorem'] }, q)).toBe(true);
+    expect(fitsPart({ types: ['counterexample'] }, q)).toBe(false);
   });
 });
