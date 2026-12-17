@@ -1,18 +1,17 @@
 import { useRef, useState } from 'react';
 import Dialog from '../../components/ui/Dialog';
 import type { ExamFormatChoice } from '../../hooks/useExamFormat';
-import { STRINGS, formatOwnRowText, hoursText } from '../../strings';
+import { STRINGS, formatOwnSummary } from '../../strings';
 import FormatOwnForm from './FormatOwnForm';
 
 interface Props {
-  course: string;
   choice: ExamFormatChoice;
   onClose: () => void;
 }
 
 // "Who teaches you?": the lecturers the site knows, each with their exam in a line, the latest
 // exam's marked; a tap chooses and closes. Below, the student's own exam when theirs is not listed.
-export default function FormatPicker({ course, choice, onClose }: Props) {
+export default function FormatPicker({ choice, onClose }: Props) {
   const { options, current, latestKey, own } = choice;
   const [describing, setDescribing] = useState(false);
   const first = useRef<HTMLButtonElement>(null);
@@ -34,8 +33,7 @@ export default function FormatPicker({ course, choice, onClose }: Props) {
       {describing ? (
         <>
           <FormatOwnForm
-            course={course}
-            own={own}
+            choice={choice}
             save={(o) => {
               choice.chooseOwn(o);
               onClose();
@@ -75,7 +73,12 @@ export default function FormatPicker({ course, choice, onClose }: Props) {
                 >
                   <b>{own.name || STRINGS.formatOwnLabel}</b>
                   <small>
-                    {formatOwnRowText(own.questions, own.answer)} · {hoursText(own.hours)}
+                    {formatOwnSummary(
+                      own.parts.reduce((n, p) => n + p.questions, 0),
+                      own.parts.reduce((n, p) => n + p.answer, 0),
+                      own.parts.length,
+                      own.hours,
+                    )}
                   </small>
                 </button>
               </li>

@@ -11,11 +11,17 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Added
 
-- Calculus 2: the lecturer's name on "איך נראה המבחן" opens "מי מלמד אתכם?". Choose your
+- In every course, the lecturer's name on "איך נראה המבחן" opens "מי מלמד אתכם?". Choose your
   lecturer and the card and the simulation follow their exam; until you choose, it is the
-  latest exam's lecturer's, as before. A lecturer who is not listed: "המרצה שלי לא ברשימה"
-  takes the number of questions, how many to answer and the hours, and can send them to us to
-  add for every student. The choice is forgotten when a newer exam reaches the site.
+  latest exam's lecturer's, as before. Linear Algebra 2 and Discrete Mathematics now list
+  their lecturers' formats since 2024, as Calculus 2 does. The choice is forgotten when a newer
+  exam reaches the site.
+- A lecturer who is not listed: "המרצה שלי לא ברשימה" builds your exam. Simply, one part of
+  questions, how many to answer and the points; or exactly, in parts, each with its own
+  points (they may add up to more than 100), and, if you open it, its chapters, question types,
+  open or multiple choice, and topics. The card and the simulation follow it.
+- "כתבו לנו" in the settings: a few words to us about the course, a lecturer missing or a
+  format that changed.
 
 ### Changed
 
@@ -33,6 +39,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Fixed
 
+- Linear Algebra 2's exam card now follows the latest exam (19.03.26): 10 questions in two
+  parts of 50 points, answer 7, no material allowed. It showed three parts
+  whose points did not match it.
 - In a simulation, changing how many questions a chapter gives dropped what the part asks of
   them: Calculus 2's proof part could be given any question, and its multiple-choice part an
   open one.

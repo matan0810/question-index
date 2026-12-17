@@ -56,8 +56,8 @@ Live at https://matan0810.github.io/question-index/
    with a part of the lecturer's name as the exams write it (`lecturerMatch`) and the year of
    their first exam in it (`fromYear`); a new lecturer or a new format is one more entry, with
    its `lecturer` (the name students know) and `summary` (the exam in one line), which the
-   lecturer choice shows. A student's report of a format the site lacks arrives as kind
-   `format` in the daily reports issue.
+   lecturer choice shows. A student who writes from "כתבו לנו" in the settings (a lecturer
+   missing, a format that changed) arrives as kind `message` in the daily reports issue.
 4. `npm run check` validates the new data, and `npm run data:report` lists what it still
    lacks. What is required and what is recommended: `DESIGN.md`, "Course data".
 5. Run `node scripts/brand.ts` once the course is on the home page, and again after new

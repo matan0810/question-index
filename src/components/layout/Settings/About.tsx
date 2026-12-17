@@ -1,10 +1,18 @@
+import { API_ORIGIN } from '../../../api/server';
 import { STRINGS, versionText } from '../../../strings';
 import { APP_VERSION } from '../../../version';
+import WriteUs from './WriteUs';
 
 const MARK = `${import.meta.env.BASE_URL}favicon.svg`;
 
-// What the site is, what it keeps, and which version is open.
-export default function About({ showGuide }: { showGuide?: () => void }) {
+interface Props {
+  showGuide?: () => void;
+  /** In a course, with a server: where to write to the site about it. */
+  course?: string;
+}
+
+// What the site is, what it keeps, which version is open, and where to write to it.
+export default function About({ showGuide, course }: Props) {
   return (
     <section className="settings-section">
       <h3>{STRINGS.settingsAbout}</h3>
@@ -21,6 +29,7 @@ export default function About({ showGuide }: { showGuide?: () => void }) {
           {STRINGS.settingsGuide}
         </button>
       )}
+      {course && API_ORIGIN && <WriteUs course={course} />}
       <p className="settings-note">{versionText(APP_VERSION)}</p>
     </section>
   );

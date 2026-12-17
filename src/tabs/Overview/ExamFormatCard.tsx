@@ -13,16 +13,14 @@ export const FORMAT_PARAM = 'format';
 interface Props {
   chapters: readonly Chapter[];
   format: ExamFormat;
-  /** Where the format depends on the lecturer: who sets the student's exam. */
-  choice?: ExamFormatChoice;
-  /** The course's id, as in its address. */
-  course: string;
+  /** Who sets the student's exam: a format the course knows, or their own. */
+  choice: ExamFormatChoice;
 }
 
 // What the next exam will look like, from the latest one or the lecturer the student chose:
 // each chapter with its points, what it asks and its warning, then the rules. Read once before
-// studying, so it opens Overview. Where the lecturer matters, their name opens the choice.
-export default function ExamFormatCard({ chapters, format, choice, course }: Props) {
+// studying, so it opens Overview. The lecturer's name opens the choice of another, or their own.
+export default function ExamFormatCard({ chapters, format, choice }: Props) {
   const picker = useAddressedPanel(FORMAT_PARAM);
   if (!format.chapters.length) return null;
   const chapter = (key: string) => chapters.find((c) => c.key === key);
@@ -34,17 +32,15 @@ export default function ExamFormatCard({ chapters, format, choice, course }: Pro
           <h2 id="format-title">{STRINGS.formatTitle}</h2>
           {source && <small>{formatSource(source)}</small>}
         </div>
-        {choice && (
-          <button
-            type="button"
-            className="format-lecturer"
-            aria-label={`${STRINGS.formatChange}: ${choice.name}`}
-            onClick={picker.show}
-          >
-            {choice.name}
-            <Icon name="chevronDown" size={14} />
-          </button>
-        )}
+        <button
+          type="button"
+          className="format-lecturer"
+          aria-label={`${STRINGS.formatChange}: ${choice.name}`}
+          onClick={picker.show}
+        >
+          {choice.name}
+          <Icon name="chevronDown" size={14} />
+        </button>
       </header>
       <ul className="format-rows">
         {format.chapters.map((ch) => {
@@ -78,9 +74,7 @@ export default function ExamFormatCard({ chapters, format, choice, course }: Pro
         ))}
         <li>{hoursText(format.shape.hours)}</li>
       </ul>
-      {choice && picker.open && (
-        <FormatPicker course={course} choice={choice} onClose={picker.close} />
-      )}
+      {picker.open && <FormatPicker choice={choice} onClose={picker.close} />}
     </section>
   );
 }

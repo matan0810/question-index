@@ -20,10 +20,8 @@ export interface OverviewProps {
   goToType: (type: string) => void;
   /** The exam's format, shown on top. */
   format: ExamFormat;
-  /** Where the format depends on the lecturer: who sets the student's exam. */
-  formatChoice?: ExamFormatChoice;
-  /** The course's id, as in its address. */
-  courseId: string;
+  /** Who sets the student's exam. */
+  formatChoice: ExamFormatChoice;
 }
 
 // The course itself, the same for every student: what its exam looks like, the topics it asks
@@ -39,12 +37,7 @@ export default function Overview(props: OverviewProps) {
   const colorOf = (topic: string) => chapters.find((c) => c.key === chapterOf.get(topic))?.color;
   return (
     <>
-      <ExamFormatCard
-        chapters={chapters}
-        format={props.format}
-        choice={props.formatChoice}
-        course={props.courseId}
-      />
+      <ExamFormatCard chapters={chapters} format={props.format} choice={props.formatChoice} />
       <div className="overview">
         <TopicRanking
           topics={topics.filter((t) => !isExcluded(t.key))}

@@ -1,68 +1,143 @@
 import { isJson } from '../../shared/json';
 import { cleanReportText } from '../../shared/report';
-import type { Exam, ExamFormat, ShapePart } from '../courses/types';
+import type { Exam, ExamFormat, FormatBadge, ShapePart } from '../courses/types';
 import { latestExam, pickExamFormat } from './examFormat';
+import type { PartFilter } from './simulation';
 
-// The student's own answer to "who sets your exam?": one of the lecturers the course knows, or
-// an exam they describe themselves when theirs is not listed. Until they answer, the format is
+// The student's own answer to "who sets your exam?": one of the formats the course knows, or
+// an exam they build themselves when theirs is not listed. Until they answer, the format is
 // the latest exam's lecturer's. A choice holds while the latest exam it was made against is
 // still the latest: a new exam on the site is news that may change the answer.
+//
+// An own exam is built simply and refined only on request: one part of a few questions, then
+// as many parts as the paper has, each with its points and, when the student opens it, the
+// chapters, types, form and topics it asks (empty means any).
 
-/** An exam the student describes: how many questions, how many to answer, how long. */
-export interface OwnFormat {
-  /** The lecturer's name as the student wrote it; may be empty. */
-  name: string;
+/** Which questions a part asks: any, only open ones, or only multiple choice. */
+export type PartForm = 'any' | 'open' | 'choice';
+const FORMS: readonly PartForm[] = ['any', 'open', 'choice'];
+
+export interface OwnPart {
   questions: number;
   answer: number;
+  points: number;
+  /** The chapters it asks (`Chapter.key`); any when empty. */
+  chapters: string[];
+  /** The question types it asks (`QUESTION_TYPES` keys); any when empty. */
+  types: string[];
+  form: PartForm;
+  /** The topics it asks (`TOPIC_HE` keys); any when empty. */
+  topics: string[];
+}
+
+/** An exam the student builds: its parts and length, and the lecturer's name if they gave it. */
+export interface OwnFormat {
+  name: string;
   hours: number;
+  parts: OwnPart[];
 }
 
 export type FormatChoice = { asOf: string; lecturer: string } | { asOf: string; own: OwnFormat };
 
+/** The names a part may ask for: the course's own, so nothing else is kept. */
+export interface CourseVocab {
+  chapters: readonly string[];
+  types: readonly string[];
+  topics: readonly string[];
+}
+
 export const OWN_LIMITS = {
+  parts: 5,
   questions: { min: 1, max: 20 },
+  /** Questions in all parts together, so a simulation stays one exam. */
+  total: 40,
+  points: { min: 1, max: 200 },
   hours: { min: 1, max: 6, step: 0.5 },
   name: 40,
 } as const;
 
-/** What a new own exam starts from before the student changes it. */
-export const OWN_DEFAULT: OwnFormat = { name: '', questions: 5, answer: 5, hours: 3 };
+/** A part as it is added: one question asked of anything, worth `points`. */
+export const newPart = (points: number, questions = 1): OwnPart => ({
+  questions,
+  answer: questions,
+  points,
+  chapters: [],
+  types: [],
+  form: 'any',
+  topics: [],
+});
 
-const inRange = (n: unknown, min: number, max: number): n is number =>
-  typeof n === 'number' && Number.isFinite(n) && n >= min && n <= max;
+/** What a new own exam starts from before the student changes it: one part, as most exams. */
+export const OWN_DEFAULT: OwnFormat = { name: '', hours: 3, parts: [newPart(100, 5)] };
+
+const whole = (n: unknown, min: number, max: number): n is number =>
+  typeof n === 'number' && Number.isInteger(n) && n >= min && n <= max;
 
 /** The name as it is kept: no hidden characters, one line, capped. */
 export const cleanName = (raw: string): string =>
   [...cleanReportText(raw).replace(/\s+/g, ' ')].slice(0, OWN_LIMITS.name).join('');
 
-/** An own exam from saved or typed values, or undefined when any number is out of bounds. */
-export function parseOwnFormat(value: unknown): OwnFormat | undefined {
-  if (!isJson(value)) return undefined;
-  const { name, questions, answer, hours } = value;
-  const q = OWN_LIMITS.questions;
-  const h = OWN_LIMITS.hours;
-  if (typeof name !== 'string') return undefined;
-  if (!inRange(questions, q.min, q.max) || !Number.isInteger(questions)) return undefined;
-  if (!inRange(answer, 1, questions) || !Number.isInteger(answer)) return undefined;
-  if (!inRange(hours, h.min, h.max) || !Number.isInteger(hours / h.step)) return undefined;
-  return { name: cleanName(name), questions, answer, hours };
+/** Names from a closed list, each once, or undefined when any is not on it. */
+function known(value: unknown, list: readonly string[]): string[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const names: string[] = [];
+  for (const name of value) {
+    if (typeof name !== 'string' || !list.includes(name)) return undefined;
+    if (!names.includes(name)) names.push(name);
+  }
+  return names;
 }
 
-/** A saved choice, checked against the course's lecturers; anything else is none. */
+function parsePart(value: unknown, vocab: CourseVocab): OwnPart | undefined {
+  if (!isJson(value)) return undefined;
+  const { questions, answer, points, form } = value;
+  const q = OWN_LIMITS.questions;
+  const p = OWN_LIMITS.points;
+  if (!whole(questions, q.min, q.max) || !whole(answer, 1, questions)) return undefined;
+  if (!whole(points, p.min, p.max)) return undefined;
+  const chapters = known(value.chapters, vocab.chapters);
+  const types = known(value.types, vocab.types);
+  const topics = known(value.topics, vocab.topics);
+  const kind = FORMS.find((f) => f === form);
+  if (!chapters || !types || !topics || !kind) return undefined;
+  return { questions, answer, points, chapters, types, form: kind, topics };
+}
+
+/** An own exam from saved values, or undefined when anything is out of bounds or unknown. */
+export function parseOwnFormat(value: unknown, vocab: CourseVocab): OwnFormat | undefined {
+  if (!isJson(value) || typeof value.name !== 'string') return undefined;
+  const { hours, parts } = value;
+  const h = OWN_LIMITS.hours;
+  if (typeof hours !== 'number' || hours < h.min || hours > h.max) return undefined;
+  if (!Number.isInteger(hours / h.step)) return undefined;
+  if (!Array.isArray(parts) || parts.length < 1 || parts.length > OWN_LIMITS.parts)
+    return undefined;
+  const kept: OwnPart[] = [];
+  for (const raw of parts) {
+    const part = parsePart(raw, vocab);
+    if (!part) return undefined;
+    kept.push(part);
+  }
+  if (kept.reduce((n, p) => n + p.questions, 0) > OWN_LIMITS.total) return undefined;
+  return { name: cleanName(value.name), hours, parts: kept };
+}
+
+/** A saved choice, checked against the course's formats and names; anything else is none. */
 export function parseFormatChoice(
   value: unknown,
-  lecturers: readonly string[],
+  keys: readonly string[],
+  vocab: CourseVocab,
 ): FormatChoice | undefined {
   if (!isJson(value) || typeof value.asOf !== 'string' || value.asOf.length > 40) return undefined;
   const { asOf } = value;
-  if (typeof value.lecturer === 'string' && lecturers.includes(value.lecturer)) {
+  if (typeof value.lecturer === 'string' && keys.includes(value.lecturer)) {
     return { asOf, lecturer: value.lecturer };
   }
-  const own = parseOwnFormat(value.own);
+  const own = parseOwnFormat(value.own, vocab);
   return own ? { asOf, own } : undefined;
 }
 
-/** A lecturer the student may choose: the newest format of each, the newest first. */
+/** A format the student may choose: a lecturer's from a year, or the course's only one. */
 export interface LecturerOption {
   key: string;
   name: string;
@@ -70,17 +145,30 @@ export interface LecturerOption {
   format: ExamFormat;
 }
 
-export function lecturerOptions(formats: readonly ExamFormat[] | undefined): LecturerOption[] {
-  const newest = [...(formats ?? [])].sort((a, b) => (b.fromYear ?? 0) - (a.fromYear ?? 0));
-  const seen = new Set<string>();
-  const options: LecturerOption[] = [];
-  for (const format of newest) {
-    const key = format.lecturerMatch;
-    if (key === undefined || seen.has(key)) continue;
-    seen.add(key);
-    options.push({ key, name: format.lecturer ?? key, summary: format.summary ?? '', format });
-  }
-  return options;
+/** The key of the course's format when it has only one. */
+export const COURSE_FORMAT = 'course';
+
+/** A format's key: its lecturer and first year, so one lecturer may have two formats. */
+export const formatKey = (format: ExamFormat): string =>
+  format.lecturerMatch === undefined
+    ? COURSE_FORMAT
+    : `${format.lecturerMatch}@${format.fromYear ?? 0}`;
+
+/** Every format the course knows, the newest first; the course's own when it has one. */
+export function lecturerOptions(
+  formats: readonly ExamFormat[] | undefined,
+  fallback: ExamFormat,
+): LecturerOption[] {
+  const listed = (formats ?? []).filter((f) => f.lecturerMatch !== undefined);
+  const all = listed.length ? listed : [fallback];
+  return [...all]
+    .sort((a, b) => (b.fromYear ?? 0) - (a.fromYear ?? 0))
+    .map((format) => ({
+      key: formatKey(format),
+      name: format.lecturer ?? '',
+      summary: format.summary ?? '',
+      format,
+    }));
 }
 
 /**
@@ -102,38 +190,65 @@ export function spread(total: number, weights: readonly number[]): number[] {
   return counts;
 }
 
-/**
- * The format of an exam the student described: its questions spread over the chapters as the
- * course's exams ask them, every question worth the same, and `answer` of them to answer.
- */
-export function ownExamFormat(
-  own: OwnFormat,
-  supply: ReadonlyMap<string, number>,
-  text: { row: string; rowLabel: string; perQuestion: string },
-): ExamFormat {
-  const keys = [...supply.keys()];
-  const counts = spread(
-    own.questions,
-    keys.map((k) => supply.get(k) ?? 0),
-  );
-  const chapters = keys.flatMap((chapter, i) => {
-    const questions = counts[i] ?? 0;
-    return questions > 0 ? [{ chapter, questions }] : [];
-  });
-  const part: ShapePart = {
-    chapters,
-    points: 100,
-    ...(own.answer < own.questions ? { choose: own.answer } : {}),
-  };
+/** What a part asks of its questions, as a simulation reads it. */
+export function partFilter(part: OwnPart): PartFilter {
   return {
-    lecturer: own.name,
-    chapters: [{ key: 'own', label: text.rowLabel, points: 100, description: text.row }],
-    badges: [{ label: text.perQuestion, variant: 'neutral' }],
-    shape: { hours: own.hours, parts: [part] },
+    ...(part.types.length ? { types: part.types } : {}),
+    ...(part.form === 'any' ? {} : { multipleChoice: part.form === 'choice' }),
+    ...(part.topics.length ? { topics: part.topics } : {}),
   };
 }
 
-/** Where the shown format comes from: the latest exam, a lecturer chosen, or the student's own. */
+/** How the card names a part and says what it asks; the strings are the caller's. */
+export interface OwnText {
+  row: (part: OwnPart, index: number, only: boolean) => { label: string; description: string };
+  badges: (own: OwnFormat) => FormatBadge[];
+}
+
+/**
+ * The format of an exam the student built. Each part's questions are spread over its chapters
+ * (all of the course's when it names none) as the past exams ask such questions, by `supply`;
+ * where none fit, evenly, so the part keeps its size and a simulation gives what there is.
+ */
+export function ownExamFormat(
+  own: OwnFormat,
+  chapterKeys: readonly string[],
+  supply: (filter: PartFilter) => ReadonlyMap<string, number>,
+  text: OwnText,
+): ExamFormat {
+  const only = own.parts.length === 1;
+  const parts: ShapePart[] = own.parts.map((part) => {
+    const filter = partFilter(part);
+    const keys = part.chapters.length
+      ? chapterKeys.filter((k) => part.chapters.includes(k))
+      : chapterKeys;
+    const have = supply(filter);
+    const weights = keys.map((k) => have.get(k) ?? 0);
+    const counts = spread(part.questions, weights.some((w) => w > 0) ? weights : keys.map(() => 1));
+    const chapters = keys.flatMap((chapter, i) => {
+      const questions = counts[i] ?? 0;
+      return questions > 0 ? [{ chapter, questions }] : [];
+    });
+    return {
+      points: part.points,
+      chapters,
+      ...(part.answer < part.questions ? { choose: part.answer } : {}),
+      ...filter,
+    };
+  });
+  return {
+    lecturer: own.name,
+    chapters: own.parts.map((part, i) => ({
+      key: `own-${i}`,
+      points: part.points,
+      ...text.row(part, i, only),
+    })),
+    badges: text.badges(own),
+    shape: { hours: own.hours, parts },
+  };
+}
+
+/** Where the shown format comes from: the latest exam, a format chosen, or the student's own. */
 export type FormatSource = 'latest' | 'lecturer' | 'own';
 
 /** The choice if it still holds: made against the exam that is still the latest. */
@@ -156,23 +271,23 @@ export function resolveFormat(
   const live = liveChoice(choice, exams);
   if (live && 'own' in live) return { format: own(live.own), source: 'own' };
   if (live) {
-    const option = lecturerOptions(formats).find((o) => o.key === live.lecturer);
+    const option = lecturerOptions(formats, fallback).find((o) => o.key === live.lecturer);
     if (option) return { format: option.format, source: 'lecturer' };
   }
   return { format: pickExamFormat(fallback, formats, latestExam(exams)), source: 'latest' };
 }
 
-/** The latest exam's lecturers when the course knows no format of theirs, else empty. */
-export function unknownLecturer(
+/** The key of the format the latest exam was set in, unless its lecturer has none listed. */
+export function latestKey(
+  fallback: ExamFormat,
   formats: readonly ExamFormat[] | undefined,
   exams: readonly Exam[],
-): string {
+): string | undefined {
+  if (!formats?.length) return COURSE_FORMAT;
   const latest = latestExam(exams);
+  const picked = pickExamFormat(fallback, formats, latest);
   const names = latest?.lecturers ?? [];
-  if (!formats?.length || !names.length) return '';
-  const known = formats.some((f) => {
-    const match = f.lecturerMatch;
-    return match !== undefined && names.some((n) => n.includes(match));
-  });
-  return known ? '' : names.join(' · ');
+  const match = picked.lecturerMatch;
+  const setByThem = match !== undefined && names.some((n) => n.includes(match));
+  return setByThem ? formatKey(picked) : undefined;
 }

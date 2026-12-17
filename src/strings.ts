@@ -58,17 +58,33 @@ export const STRINGS = {
   formatOwnAdd: '+ המרצה שלי לא ברשימה',
   formatOwnTitle: 'המבחן שלכם',
   formatOwnName: 'שם המרצה (לא חובה)',
-  formatOwnQuestions: 'כמה שאלות במבחן',
-  formatOwnAnswer: 'על כמה עונים',
   formatOwnHours: 'כמה שעות',
-  formatOwnShare: 'לשלוח לנו, כדי שנעדכן לכל הסטודנטים',
   formatOwnSave: 'שמירה',
   formatOwnBack: 'חזרה לרשימה',
   formatOwnLabel: 'המבנה שלי',
   formatOwnRow: 'המבחן',
   formatOwnLess: 'פחות',
   formatOwnMore: 'יותר',
+  formatPartQuestions: 'שאלות בחלק',
+  formatPartAnswer: 'על כמה עונים',
+  formatPartPoints: 'נקודות לחלק',
+  formatPartRemove: 'הסרה',
+  formatPartAdd: '+ הוספת חלק',
+  formatPartAny: 'כל סוג, מכל הפרקים',
+  formatPartChange: 'שינוי',
+  formatPartClose: 'סגירה',
+  formatAskChapter: 'פרק',
+  formatAskType: 'סוג שאלה',
+  formatAskForm: 'צורה',
+  formatAskTopic: 'נושא',
+  formatAskAll: 'הכל',
+  formatFormOpen: 'פתוחות',
+  formatFormChoice: 'רב-ברירה',
+  formatTopicsAll: 'כל הנושאים',
+  formatTopicsChoose: 'בחירה',
   formatChange: 'החלפת מרצה',
+  writeUs: 'כתבו לנו',
+  writeUsHint: 'מרצה שחסר, מבנה מבחן שהשתנה, רעיון או טעות',
   tabsLabel: 'טאבים של הקורס',
   tabOverview: 'סקירה',
   tabExams: 'מבחנים',
@@ -501,15 +517,24 @@ export const sectionText = (choose: number | undefined, of: number, points: numb
 export const chapterShare = (chapter: string, weight: number, byPoints: boolean) =>
   `פרק ${chapter}׳ · ${byPoints ? pointsText(weight) : questionCount(weight)}`;
 export const formatSource = (exam: string) => `לפי המבחן האחרון · ${exam}`;
-/** The one row of an exam a student described: how many questions, how many to answer. */
-export const formatOwnRowText = (questions: number, answer: number) =>
-  answer < questions
-    ? `${questions} שאלות, עונים על ${answer}`
-    : `${questions} שאלות, עונים על כולן`;
-export const formatPerQuestion = (points: number) => `${points} נק׳ לשאלה`;
-/** What a student sends of their exam's format, for the owner to add it for everyone. */
-export const formatReportText = (name: string, questions: number, answer: number, hours: number) =>
-  [name, formatOwnRowText(questions, answer), hoursText(hours)].filter(Boolean).join(' · ');
+/** A part of an exam a student built: "חלק 2", or "המבחן" when it is the only one. */
+export const formatPartName = (n: number, only: boolean) =>
+  only ? STRINGS.formatOwnRow : `חלק ${n}`;
+/** How many of a part's questions are answered: "ענו על 1 מתוך 2", or "5 שאלות" for all. */
+export const formatAnswerText = (questions: number, answer: number) =>
+  answer < questions ? `ענו על ${answer} מתוך ${questions}` : questionCount(questions);
+/** The chapters a part asks: "פרק ג" or "פרקים ג, ד". */
+export const formatChaptersText = (keys: readonly string[]) =>
+  keys.length === 1 ? `פרק ${keys[0] ?? ''}` : `פרקים ${keys.join(', ')}`;
+/** The topics a part asks: their names when few, else how many. */
+export const formatTopicsText = (names: readonly string[]) =>
+  names.length <= 2 ? names.join(', ') : topicCount(names.length);
+export const formatTotalPoints = (points: number) => `${points} נק׳ אפשריות`;
+/** An exam a student built, in one line: its questions, how many answered, and its length. */
+export const formatOwnSummary = (questions: number, answer: number, parts: number, hours: number) =>
+  [formatAnswerText(questions, answer), parts > 1 ? `${parts} חלקים` : '', hoursText(hours)]
+    .filter(Boolean)
+    .join(' · ');
 export const practisedText = (done: number, total: number) => `תרגלת ${done} מתוך ${total}`;
 export const examCountLine = (exams: number) => (exams === 1 ? 'מבחן אחד' : `${exams} מבחנים`);
 export const questionCount = (n: number) => (n === 1 ? 'שאלה אחת' : `${n} שאלות`);

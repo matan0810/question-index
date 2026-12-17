@@ -1,11 +1,11 @@
--- A report may also be of a lecturer's exam format: kind "format", with an empty question.
+-- A report may also be a message about a course ("כתבו לנו"): kind "message", with an empty question.
 -- SQLite cannot change a CHECK in place, so the table is copied into a new one.
 
 CREATE TABLE reports_v2 (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   course TEXT NOT NULL,
   question TEXT NOT NULL,
-  kind TEXT NOT NULL CHECK (kind IN ('topic', 'wording', 'other', 'format')),
+  kind TEXT NOT NULL CHECK (kind IN ('topic', 'wording', 'other', 'message')),
   text TEXT NOT NULL,
   created_at INTEGER NOT NULL,
   -- Set once the daily workflow has put the report in an issue.

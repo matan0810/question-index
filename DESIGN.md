@@ -108,7 +108,11 @@ The gear in the top bar opens the settings, sliding in from the side of a wide s
 rising from the bottom of a phone (at once, when the device asks for less motion), with an address of its own (`?settings=1`), so Back closes them. They hold the theme
 (light and dark side by side, the one on plain to see), the student's progress in the course
 with two separate erases, "solved" (`איפוס ההתקדמות`) and the hard and later marks
-(`ניקוי הסימונים`), each asking first, and what the site is and its version.
+(`ניקוי הסימונים`), each asking first, and what the site is and its version. In a course,
+with a server (`API_URL`), "כתבו לנו" opens a box at its own address (`?write=1`) for words
+about the course: a lecturer missing, a format that changed, an idea. It goes as a report of
+kind `message` with no question. It lives here, where a student looks for it, and nowhere in
+the way of studying (the owner, 2026-12-17).
 Erasing lives there, away from the progress the student looks at every day.
 
 Cards whose reading is not obvious (topic ranking, heat map, and the Insights cards) carry a
@@ -119,19 +123,29 @@ small "i" that opens one line on how to read them, in the card, and folds it awa
 What the course is, read before studying; nothing to practise (that is Practice). On top, "what the exam looks like", from the course's latest exam: each chapter as a row in its
 colour with its points, what it asks and its warning, then the rules (time, material, points).
 It is read once before studying, so it sits here rather than on every tab. Where the format
-depends on who sets the exam (`EXAM_FORMATS`, Calculus 2), the card shows the format of the
-latest exam's lecturer, from the latest year it fits (`fromYear`), its rows the parts of that
-lecturer's paper when the paper has parts (`src/utils/examFormat.ts`). The next exam may be set
-by another, so the lecturer's name sits at the end of the card's head and opens "מי מלמד
-אתכם?" (`?format=1`): each lecturer with their exam in one line (`summary`), the latest exam's
-first and tagged, a tap chooses. Below, "המרצה שלי לא ברשימה" describes an exam the site does
-not know in three numbers (questions, how many to answer, hours, with an optional name): the
-card shows it as one row, and the simulation spreads its questions over the chapters as the
-exams ask them, every question worth the same. Ticked by default, it is also sent as a report
-(kind `format`) so the owner can add the lecturer for everyone. The choice is saved per course
-(`format_<course>`) with the latest exam's code, and forgotten once a newer exam is on the
-site: a new exam is news that may change the answer (`src/utils/formatChoice.ts`). A course
-with one format has no choice.
+depends on who sets the exam (`EXAM_FORMATS`: Calculus 2, Linear Algebra 2 and Discrete
+Mathematics), the card shows the format of the latest exam's lecturer, from the latest year it
+fits (`fromYear`), its rows the parts of that lecturer's paper when the paper has parts
+(`src/utils/examFormat.ts`). One lecturer may have two formats (Gurevich's winter and spring
+papers): an option is a lecturer from a year (`lecturerMatch@fromYear`). The next exam may be
+set by another, so the lecturer's name sits at the end of the card's head, in every course, and
+opens "מי מלמד אתכם?" (`?format=1`): each format with its exam in one line (`summary`), the
+latest exam's first, tagged and marked, a tap chooses. A course with one format lists it alone,
+named by its latest exam's lecturers.
+
+Below, "המרצה שלי לא ברשימה" describes an exam the site does not know, simply by default and
+exactly if the student wants (the owner, 2026-12-17). It opens as one part: questions, how many
+to answer and the points, with the hours and an optional name. "+ הוספת חלק" adds parts (up to
+5, 40 questions in all), each with its own numbers; the points are typed or stepped (1–200 a
+part) and need not add up to 100 (Last's paper is 102). Each part reads "כל סוג, מכל הפרקים"
+until "שינוי" opens what it asks: chapters, question types, open or multiple choice (where the
+course has both) and, behind one more tap, topics of the chosen chapters. The card shows a row
+per part with what it asks, and the total when it is not 100; the simulation spreads each
+part's questions over its chapters by how many questions fit, evenly when none do. Nothing is
+sent: a student studying is not asked to write to us (the settings have "כתבו לנו"). The choice
+is saved per course (`format_<course>`) with the latest exam's code, and forgotten once a newer
+exam is on the site: a new exam is news that may change the answer
+(`src/utils/formatChoice.ts`).
 
 Topics ranked by questions (ties by exams), each with its place, the chapter's colour, in how
 many of the exams in view it appears and a bar; 14 shown, the rest behind "more", and those out
@@ -640,11 +654,12 @@ and shows one of three screens by what is saved.
 
 - **The exam's shape** is written once per course, in `EXAM_FORMAT.shape` of its `config.ts`
   (or once per lecturer, in `EXAM_FORMATS`: the lecturer the student chose, else the latest
-  exam's; or the exam the student described):
+  exam's; or the exam the student described, part by part, each keeping to its chapters, types,
+  form and topics):
   its length in hours and its parts, each with its questions by chapter, how many are answered
   (`choose`) and what the part is worth. A part may keep to some types (`types`) and to
   multiple-choice or open questions (`multipleChoice`), as a paper whose last part is multiple
-  choice does. When the format changes, only it changes; the
+  choice does, and to some topics (`topics`, only from an exam the student described). When the format changes, only it changes; the
   Overview's exam card takes its length from it. `courseData.test.ts` checks every chapter is
   the course's, every count is above 0, `choose` is no more than the part's questions and the
   parts are worth 100 or more. The shapes now follow each course's newest exam.

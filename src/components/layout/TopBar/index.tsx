@@ -34,6 +34,7 @@ export default function TopBar({ course, courseId, progress, showGuide, reserved
           {...(progress ? { progress } : {})}
           {...(showGuide ? { showGuide } : {})}
           {...(reserved ? { reserved } : {})}
+          {...(courseId ? { courseId } : {})}
         />
       </div>
     </header>

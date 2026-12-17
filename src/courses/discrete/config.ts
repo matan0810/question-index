@@ -581,12 +581,20 @@ export const RENAMED: Renamed = {
   },
 };
 
-// EXAM_FORMAT — the format panel shown for the latest exam.
-// latestSession/latestDate/lecturer may be overridden at runtime from the
-// actual latest exam; only `chapters` and `badges` are used as written.
-export const EXAM_FORMAT: ExamFormat = {
-  latestSession: 'תשפ"ה מועד ב\'',
-  latestDate: '20.08.25',
+// The exam's format depends on who sets it: each spring's lecturer, and the winter's team.
+// Each format is written once, from the first year it was set (`fromYear`), its shape the
+// latest exam in it; the card and the simulation take the format of the latest exam's
+// lecturer until the student chooses theirs (`src/utils/formatChoice.ts`). A winter team is
+// known by a member it alone has: Prof. Raz in 2024, Dr. Nitzan from 2025 (Prof. Nevo, also
+// in it, set the spring of 2024). A row's points are its share of the paper's questions.
+
+// Dr. Peled, spring 2025: nine questions of 13 points, eight answered, at most 100. The shape
+// is the exam of 20.08.25.
+const PELED: ExamFormat = {
+  lecturer: 'ד״ר יובל פלד',
+  lecturerMatch: 'יובל פלד',
+  fromYear: 2025,
+  summary: '9 שאלות, עונים על 8, 13 נק׳ לשאלה',
   chapters: [
     { key: 'א', points: 33, description: 'פונקציות, יחסים וסדר חלקי, עוצמות' },
     { key: 'ב', points: 45, description: 'הכלה-הדחה, מולטינום, בינום, מסלולים בסריג' },
@@ -598,7 +606,6 @@ export const EXAM_FORMAT: ExamFormat = {
     { label: "13 נק' לשאלה · מקס' 100", variant: 'accent' },
     { label: 'מחשבון בלבד', variant: 'neutral' },
   ],
-  // The exam of 20.08.25: 9 questions of 13 points, 8 answered.
   shape: {
     hours: 3,
     parts: [
@@ -615,3 +622,124 @@ export const EXAM_FORMAT: ExamFormat = {
     ],
   },
 };
+
+// The winter team of 2025 (Dr. Nitzan, Prof. Nevo, Prof. Gurevich): ten questions of 10
+// points, all answered, each a short answer with its reason. The shape is the exam of 13.03.25.
+const WINTER_2025: ExamFormat = {
+  lecturer: 'צוות חורף 2025 (ניצן, נבו, גורביץ׳)',
+  lecturerMatch: 'נעה ניצן',
+  fromYear: 2025,
+  summary: '10 שאלות, עונים על כולן, 10 נק׳ לשאלה',
+  chapters: [
+    { key: 'א', points: 20, description: 'פונקציות' },
+    { key: 'ב', points: 20, description: 'מנייה, מסלולים בסריג' },
+    { key: 'ג', points: 30, description: 'נוסחאות נסיגה, שובך היונים' },
+    { key: 'ד', points: 30, description: 'גרף מישורי, מסלול אוילר, זיווגים' },
+  ],
+  badges: [
+    { label: '10 שאלות, עונים על כולן', variant: 'accent' },
+    { label: '10 נק׳ לשאלה: תשובה קצרה והסבר', variant: 'accent' },
+  ],
+  shape: {
+    hours: 3,
+    parts: [
+      {
+        points: 100,
+        chapters: [
+          { chapter: 'א', questions: 2 },
+          { chapter: 'ב', questions: 2 },
+          { chapter: 'ג', questions: 3 },
+          { chapter: 'ד', questions: 3 },
+        ],
+      },
+    ],
+  },
+};
+
+// Prof. Nevo, spring 2024: ten questions of 11 points, nine answered, and a point as a gift.
+// The shape is the exam of 18.09.24.
+const NEVO: ExamFormat = {
+  lecturer: 'פרופ׳ ערן נבו',
+  lecturerMatch: 'ערן נבו',
+  fromYear: 2024,
+  summary: '10 שאלות, עונים על 9, 11 נק׳ לשאלה ועוד נקודה',
+  chapters: [
+    { key: 'א', points: 30, description: 'פונקציות, סדר חלקי, קבוצות' },
+    { key: 'ב', points: 30, description: 'מולטינום, תמורות וצירופים, הכלה-הדחה' },
+    { key: 'ג', points: 10, description: 'אינדוקציה' },
+    { key: 'ד', points: 30, description: 'מסלול אוילר, זיווגים, רמזי' },
+  ],
+  badges: [
+    { label: '10 שאלות, ענו על 9', variant: 'accent' },
+    { label: '11 נק׳ לשאלה ועוד נקודת מתנה', variant: 'accent' },
+  ],
+  shape: {
+    hours: 3,
+    parts: [
+      {
+        choose: 9,
+        points: 100,
+        chapters: [
+          { chapter: 'א', questions: 3 },
+          { chapter: 'ב', questions: 3 },
+          { chapter: 'ג', questions: 1 },
+          { chapter: 'ד', questions: 3 },
+        ],
+      },
+    ],
+  },
+};
+
+// The winter team of 2024 (Prof. Gurevich, Dr. Nitzan, Prof. Raz): five open questions of 15
+// points and five multiple-choice of 6, in two hours. The shape is the exam of 10.05.24.
+const WINTER_2024: ExamFormat = {
+  lecturer: 'צוות חורף 2024 (גורביץ׳, ניצן, רז)',
+  lecturerMatch: 'אורית רז',
+  fromYear: 2024,
+  summary: '5 שאלות פתוחות ו-5 רב-ברירה, שעתיים',
+  chapters: [
+    {
+      key: 'open',
+      label: 'שאלות פתוחות',
+      points: 75,
+      description: '5 שאלות × 15 נק׳: פונקציות, נסיגה, קשירות, גרפים דו-צדדיים, רמזי',
+    },
+    {
+      key: 'choice',
+      label: 'רב-ברירה',
+      points: 30,
+      description: '5 שאלות × 6 נק׳: מנייה, תמורות, הבעיה הרביעית',
+    },
+  ],
+  badges: [
+    { label: '10 שאלות, עונים על כולן', variant: 'accent' },
+    { label: 'מקסימום 100', variant: 'accent' },
+  ],
+  shape: {
+    hours: 2,
+    parts: [
+      {
+        points: 75,
+        multipleChoice: false,
+        chapters: [
+          { chapter: 'א', questions: 1 },
+          { chapter: 'ג', questions: 1 },
+          { chapter: 'ד', questions: 3 },
+        ],
+      },
+      {
+        points: 30,
+        multipleChoice: true,
+        chapters: [
+          { chapter: 'א', questions: 1 },
+          { chapter: 'ב', questions: 4 },
+        ],
+      },
+    ],
+  },
+};
+
+export const EXAM_FORMATS: ExamFormat[] = [PELED, WINTER_2025, NEVO, WINTER_2024];
+
+// The format when the latest exam's lecturer has none of their own.
+export const EXAM_FORMAT: ExamFormat = PELED;

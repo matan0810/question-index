@@ -1,43 +1,38 @@
 import { useId, useState } from 'react';
-import { API_ORIGIN, sendReport } from '../../api/server';
-import { STRINGS, formatReportText } from '../../strings';
-import { OWN_DEFAULT, OWN_LIMITS, cleanName, type OwnFormat } from '../../utils/formatChoice';
+import type { ExamFormatChoice } from '../../hooks/useExamFormat';
+import { STRINGS, formatOwnSummary, formatTotalPoints } from '../../strings';
+import {
+  OWN_DEFAULT,
+  OWN_LIMITS,
+  cleanName,
+  newPart,
+  type OwnFormat,
+} from '../../utils/formatChoice';
+import FormatOwnPart from './FormatOwnPart';
 import FormatStepper from './FormatStepper';
 
 interface Props {
-  /** The course's id, as in its address. */
-  course: string;
-  /** What the student described before, to change it. */
-  own: OwnFormat | undefined;
+  choice: ExamFormatChoice;
   save: (own: OwnFormat) => void;
 }
 
-// The exam of a lecturer the site does not know: three numbers, and a name only to send it on.
-// Sent, it reaches the owner as a report, to add the lecturer for every student.
-export default function FormatOwnForm({ course, own, save }: Props) {
-  const [draft, setDraft] = useState<OwnFormat>(own ?? OWN_DEFAULT);
-  const [share, setShare] = useState(true);
+// The exam of a lecturer the site does not list, built simply: one part to start, more parts
+// for a paper that has them, and in each part what it asks for a student who wants it exact.
+export default function FormatOwnForm({ choice, save }: Props) {
+  const [draft, setDraft] = useState<OwnFormat>(choice.own ?? OWN_DEFAULT);
   const nameId = useId();
-  const set = (change: Partial<OwnFormat>) => {
-    const next = { ...draft, ...change };
-    setDraft({ ...next, answer: Math.min(next.answer, next.questions) });
-  };
-  const submit = () => {
-    const kept = { ...draft, name: cleanName(draft.name) };
-    if (share && API_ORIGIN) {
-      const text = formatReportText(kept.name, kept.questions, kept.answer, kept.hours);
-      // Saved whether or not it arrives: the student's exam does not wait on the server.
-      void sendReport({ course, question: '', kind: 'format', text });
-    }
-    save(kept);
-  };
-  const { questions, hours } = OWN_LIMITS;
+  const { parts } = draft;
+  const asked = parts.reduce((n, p) => n + p.questions, 0);
+  const answered = parts.reduce((n, p) => n + p.answer, 0);
+  const total = parts.reduce((n, p) => n + p.points, 0);
+  const setParts = (next: OwnFormat['parts']) => setDraft({ ...draft, parts: next });
+  const { hours } = OWN_LIMITS;
   return (
     <form
       className="format-own"
       onSubmit={(e) => {
         e.preventDefault();
-        submit();
+        save({ ...draft, name: cleanName(draft.name) });
       }}
     >
       <label htmlFor={nameId}>{STRINGS.formatOwnName}</label>
@@ -46,23 +41,7 @@ export default function FormatOwnForm({ course, own, save }: Props) {
         className="format-own-name"
         maxLength={OWN_LIMITS.name}
         value={draft.name}
-        onChange={(e) => set({ name: e.target.value })}
-      />
-      <FormatStepper
-        label={STRINGS.formatOwnQuestions}
-        value={draft.questions}
-        min={questions.min}
-        max={questions.max}
-        change={(n) =>
-          set({ questions: n, answer: draft.answer === draft.questions ? n : draft.answer })
-        }
-      />
-      <FormatStepper
-        label={STRINGS.formatOwnAnswer}
-        value={draft.answer}
-        min={1}
-        max={draft.questions}
-        change={(n) => set({ answer: n })}
+        onChange={(e) => setDraft({ ...draft, name: e.target.value })}
       />
       <FormatStepper
         label={STRINGS.formatOwnHours}
@@ -70,13 +49,35 @@ export default function FormatOwnForm({ course, own, save }: Props) {
         min={hours.min}
         max={hours.max}
         step={hours.step}
-        change={(n) => set({ hours: n })}
+        change={(n) => setDraft({ ...draft, hours: n })}
       />
-      {API_ORIGIN && (
-        <label className="format-own-share">
-          <input type="checkbox" checked={share} onChange={(e) => setShare(e.target.checked)} />
-          {STRINGS.formatOwnShare}
-        </label>
+      {parts.map((part, i) => (
+        <FormatOwnPart
+          key={i}
+          part={part}
+          index={i}
+          maxQuestions={Math.min(
+            OWN_LIMITS.questions.max,
+            OWN_LIMITS.total - asked + part.questions,
+          )}
+          choice={choice}
+          change={(next) => setParts(parts.map((p, j) => (j === i ? next : p)))}
+          {...(parts.length > 1 ? { remove: () => setParts(parts.filter((_, j) => j !== i)) } : {})}
+        />
+      ))}
+      {parts.length < OWN_LIMITS.parts && asked < OWN_LIMITS.total && (
+        <button
+          type="button"
+          className="format-add"
+          onClick={() => setParts([...parts, newPart(Math.max(1, 100 - total))])}
+        >
+          {STRINGS.formatPartAdd}
+        </button>
+      )}
+      {parts.length > 1 && (
+        <p className="format-total">
+          {formatTotalPoints(total)} · {formatOwnSummary(asked, answered, 1, draft.hours)}
+        </p>
       )}
       <button type="submit" className="pill-button format-own-save">
         {STRINGS.formatOwnSave}

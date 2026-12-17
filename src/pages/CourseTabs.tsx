@@ -155,7 +155,6 @@ export default function CourseTabs(props: Props) {
           {...data}
           format={props.examFormat.format}
           formatChoice={props.examFormat.choice}
-          courseId={course.id}
           goToTopic={goToTopic}
           goToChapter={navigation.goToChapter}
           goToType={goToType}

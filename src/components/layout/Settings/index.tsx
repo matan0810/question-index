@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { useSettingsAddress } from '../../../hooks/useSettingsAddress';
 import { STRINGS } from '../../../strings';
 import Icon from '../../ui/Icon';
@@ -16,15 +16,19 @@ interface Props {
   showGuide?: () => void;
   /** In a course: the exams kept clean for a practice exam. */
   reserved?: SettingsReserved;
+  /** In a course: its id, as in its address, to write to the site about it. */
+  courseId?: string;
 }
 
 // The gear in the top bar and what it opens: a native modal dialog, so the focus stays inside,
 // Escape closes it and the page behind is inert. It rises from the bottom of a phone and
 // stands at the side of a wider screen.
-export default function Settings({ progress, showGuide, reserved }: Props) {
+export default function Settings({ progress, showGuide, reserved, courseId }: Props) {
   const { open, show, close } = useSettingsAddress();
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  // Before any effect of the dialogs inside it: an address that opens one of them as well
+  // (`?settings=1&write=1`) must put the sheet in the top layer first, or it covers them.
+  useLayoutEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
     if (open && !dialog.open) dialog.showModal();
@@ -70,7 +74,10 @@ export default function Settings({ progress, showGuide, reserved }: Props) {
             </section>
             {reserved && <ReservedSettings reserved={reserved} />}
             {progress && <ProgressSettings progress={progress} />}
-            <About {...(showGuide ? { showGuide } : {})} />
+            <About
+              {...(showGuide ? { showGuide } : {})}
+              {...(courseId ? { course: courseId } : {})}
+            />
           </>
         )}
       </dialog>

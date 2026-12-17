@@ -42,7 +42,7 @@ const KIND_NAMES: Record<ReportKind, string> = {
   topic: 'Wrong topic',
   wording: 'Wrong wording',
   other: 'Other',
-  format: 'Exam format',
+  message: 'Message',
 };
 
 /** A code block that no text inside can close: its fence is longer than any run of backticks. */

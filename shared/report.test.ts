@@ -24,16 +24,16 @@ describe('a report', () => {
     });
   });
 
-  it('takes an exam format with words and no question, and no question only for it', () => {
-    expect(parseReport({ course: '1', question: '', kind: 'format', text: 'x' }, known)).toEqual({
+  it('takes a message with words and no question, and no question only for it', () => {
+    expect(parseReport({ course: '1', question: '', kind: 'message', text: 'x' }, known)).toEqual({
       course: '1',
       question: '',
-      kind: 'format',
+      kind: 'message',
       text: 'x',
     });
-    expect(parseReport({ course: '1', question: '', kind: 'format' }, known)).toBeUndefined();
+    expect(parseReport({ course: '1', question: '', kind: 'message' }, known)).toBeUndefined();
     expect(
-      parseReport({ course: '1', question: 'q', kind: 'format', text: 'x' }, known),
+      parseReport({ course: '1', question: 'q', kind: 'message', text: 'x' }, known),
     ).toBeUndefined();
     expect(parseReport({ course: '1', question: '', kind: 'topic' }, known)).toBeUndefined();
   });

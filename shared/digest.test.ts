@@ -25,12 +25,10 @@ describe('the daily digest', () => {
     );
   });
 
-  it('links a report of an exam format to its course', () => {
-    const md = digestMarkdown([{ ...ok, question: '', kind: 'format' }], 'https://s/');
-    expect(md).toContain(
-      '### Exam format: discrete\n\n[Open the course](https://s/#/course/discrete)',
-    );
-    expect(parseRows([{ results: [{ ...ok, question: '', kind: 'format' }] }])).toHaveLength(1);
+  it('links a message to its course', () => {
+    const md = digestMarkdown([{ ...ok, question: '', kind: 'message' }], 'https://s/');
+    expect(md).toContain('### Message: discrete\n\n[Open the course](https://s/#/course/discrete)');
+    expect(parseRows([{ results: [{ ...ok, question: '', kind: 'message' }] }])).toHaveLength(1);
   });
 
   it("keeps a student's words inert, however many backticks they hold", () => {

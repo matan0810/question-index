@@ -393,23 +393,30 @@ export const QUESTION_TYPES: Record<string, QuestionType> = {
   counterexample: { label: 'הוכח או הפרך', kind: 'ts' },
 };
 
-// EXAM_FORMAT — the format panel shown for the latest exam.
-// latestSession/latestDate/lecturer are overridden at runtime in CourseApp from
-// the actual latest exam; only `chapters` and `badges` below are used as written.
-export const EXAM_FORMAT: ExamFormat = {
-  latestSession: 'תשפ"ו מועד ב\'',
-  latestDate: '19.03.26',
+// The exam's format depends on who sets it. Each format is written once, from the first year
+// its lecturer set it (`fromYear`), its shape the lecturer's latest exam; the card and the
+// simulation take the format of the latest exam's lecturer until the student chooses theirs
+// (`src/utils/formatChoice.ts`). A row's points are its share of the paper's questions.
+// Prof. Gurevich sets a different exam in the spring and, since
+// 2026, in the winter: two formats under one name, the newer from 2026.
+
+// Prof. Gurevich, winter 2026: ten questions, seven answered. The shape is the exam of
+// 19.03.26; its moed א (13.02.26) was in two parts, one of two and six of seven.
+const GUREVICH_WINTER: ExamFormat = {
+  lecturer: 'פרופ׳ אלכס גורביץ׳ (חורף)',
+  lecturerMatch: 'גורביץ',
+  fromYear: 2026,
+  summary: '10 שאלות, עונים על 7 (במועד א׳: 1 מ-2 ו-6 מ-7)',
   chapters: [
     {
       key: 'א',
-      points: 40,
-      description: 'פולינום אופייני, קיילי-המילטון, לכסינות, ע"ע ומ"ע',
+      points: 50,
+      description: '5 שאלות: פולינום אופייני, לכסינות, קיילי-המילטון, תת-מרחב ציקלי',
     },
-    { key: 'ב', points: 15, description: "צורת ז'ורדן, אופרטורים נילפוטנטיים" },
     {
       key: 'ג',
-      points: 45,
-      description: 'מכפלה פנימית, אורתוגונליות, קושי-שוורץ, היטל, צמוד לעצמו, אורתוגונלי',
+      points: 50,
+      description: '5 שאלות: אופרטור אורתוגונלי וצמוד לעצמו, משלים אורתוגונלי, קושי-שוורץ, היטל',
     },
   ],
   badges: [
@@ -417,7 +424,6 @@ export const EXAM_FORMAT: ExamFormat = {
     { label: 'מקסימום 100 נקודות', variant: 'accent' },
     { label: 'ללא חומר עזר', variant: 'neutral' },
   ],
-  // The exam of 19.03.26: 10 questions, 7 answered, 100 points.
   shape: {
     hours: 3,
     parts: [
@@ -425,10 +431,75 @@ export const EXAM_FORMAT: ExamFormat = {
         choose: 7,
         points: 100,
         chapters: [
-          { chapter: 'א', questions: 4 },
-          { chapter: 'ג', questions: 6 },
+          { chapter: 'א', questions: 5 },
+          { chapter: 'ג', questions: 5 },
         ],
       },
     ],
   },
 };
+
+// Prof. Gurevich, spring 2024–2025: nine questions of 13 points, eight answered, at most 100.
+// The shape is the exam of 10.08.25.
+const GUREVICH_SPRING: ExamFormat = {
+  lecturer: 'פרופ׳ אלכס גורביץ׳ (אביב)',
+  lecturerMatch: 'גורביץ',
+  fromYear: 2024,
+  summary: '9 שאלות, עונים על 8, 13 נק׳ לשאלה',
+  chapters: [
+    { key: 'א', points: 22, description: '2 שאלות: לכסינות, פולינום מינימלי' },
+    { key: 'ב', points: 22, description: "2 שאלות: נילפוטנטיות, צורת ז'ורדן" },
+    {
+      key: 'ג',
+      points: 56,
+      description: '5 שאלות: מכפלה פנימית, קושי-שוורץ, גרם-שמידט, אופרטור אורתוגונלי',
+    },
+  ],
+  badges: [
+    { label: '9 שאלות, ענו על 8', variant: 'accent' },
+    { label: '13 נק׳ לשאלה · מקסימום 100', variant: 'accent' },
+  ],
+  shape: {
+    hours: 3,
+    parts: [
+      {
+        choose: 8,
+        points: 104,
+        chapters: [
+          { chapter: 'א', questions: 2 },
+          { chapter: 'ב', questions: 2 },
+          { chapter: 'ג', questions: 5 },
+        ],
+      },
+    ],
+  },
+};
+
+// Dr. Avra, winter 2024–2025: five questions of 25 points, four answered. The shape is the
+// exam of 19.03.25, all of it on chapter א; the one of 23.02.25 also asked two on Jordan form.
+const AVRA: ExamFormat = {
+  lecturer: 'ד״ר שי אברה',
+  lecturerMatch: 'אברה',
+  fromYear: 2024,
+  summary: '5 שאלות, עונים על 4, 25 נק׳ לשאלה',
+  chapters: [
+    {
+      key: 'א',
+      points: 100,
+      description: '5 שאלות: פולינום אופייני, לכסינות, קיילי-המילטון, תת-מרחב ציקלי',
+    },
+  ],
+  badges: [
+    { label: '5 שאלות, ענו על 4', variant: 'accent' },
+    { label: '25 נק׳ לשאלה', variant: 'accent' },
+  ],
+  shape: {
+    hours: 3,
+    parts: [{ choose: 4, points: 100, chapters: [{ chapter: 'א', questions: 5 }] }],
+  },
+};
+
+export const EXAM_FORMATS: ExamFormat[] = [GUREVICH_WINTER, GUREVICH_SPRING, AVRA];
+
+// The format when the latest exam's lecturer has none of their own.
+export const EXAM_FORMAT: ExamFormat = GUREVICH_WINTER;

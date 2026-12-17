@@ -430,13 +430,96 @@
   font-weight: 800;
   text-align: center;
 }
-.format-own-share {
+.format-step input {
+  inline-size: 3.6em;
+  padding: 4px 2px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--dark);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+}
+/* A part of the student's exam: its size and points, then what it asks, folded. */
+.format-part {
+  margin-block-start: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+.format-part > header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-block-start: 8px;
+  justify-content: space-between;
+  font-size: 15px;
+  color: var(--dark);
+}
+.format-part > header small {
+  font-weight: 600;
+  color: var(--muted);
+}
+.format-part .format-step:last-of-type {
+  border-block-end: 0;
+}
+.format-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.format-what {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  inline-size: 100%;
+  margin-block-start: 6px;
+  padding: 9px 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--dark);
+  font: inherit;
   font-size: 14px;
-  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+}
+.format-what small {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.format-asks {
+  display: grid;
+  gap: 4px;
+  margin-block-start: 6px;
+}
+.format-asks > small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.format-ask {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.format-ask legend {
+  margin-block: 8px 6px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.format-total {
+  margin: 10px 0 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--muted);
 }
 .format-own-save {
   justify-content: center;
@@ -464,4 +547,9 @@
   .format-points {
     font-size: 22px;
   }
+}
+/* The student's exam can be longer than a phone's screen: it scrolls inside the dialog. */
+.dialog.format-picker {
+  max-block-size: calc(100dvh - 40px);
+  overflow-y: auto;
 }

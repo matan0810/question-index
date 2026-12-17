@@ -10,7 +10,7 @@ describe('isKnownQuestion', () => {
     expect(isKnownQuestion('algebra2', '2024_א_I__Q1')).toBe(true);
   });
 
-  it('knows a course by an empty question, as a report of its exam format names it', () => {
+  it('knows a course by an empty question, as a message about it names it', () => {
     expect(isKnownQuestion('infi2', '')).toBe(true);
     expect(isKnownQuestion('nope', '')).toBe(false);
   });

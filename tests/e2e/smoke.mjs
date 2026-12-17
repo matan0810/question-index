@@ -469,10 +469,26 @@ async function main() {
   await formatPill.click();
   await page.locator('.format-add').click();
   await page.locator('.format-own-name').fill('ד"ר בדיקה');
+  // A second part, worth 2 points more than the 100 left, asking for one chapter only.
+  await page.locator('.format-add').click();
+  const second = page.locator('.format-part').nth(1);
+  await second.locator('.format-step input').fill('2');
+  await second.locator('.format-step input').blur();
+  await second.locator('.format-what').click();
+  await second.locator('.format-ask').first().locator('.plan-chip').nth(1).click();
+  await page.locator('.format-total').getByText(/102/).waitFor();
   await page.locator('.format-own-save').click();
   await page.locator('.format-picker').waitFor({ state: 'detached' });
   assert.equal((await formatPill.innerText()).trim(), 'ד"ר בדיקה', 'the own exam on the card');
-  assert.equal(await page.locator('.format-card .format-row').count(), 1, 'one row: the exam');
+  assert.equal(await page.locator('.format-card .format-row').count(), 2, 'a row for each part');
+  await page.locator('.format-card').getByText(/102/).first().waitFor();
+  const savedFormat = await page.evaluate(() => {
+    const key = Object.keys(localStorage).find((k) => k.startsWith('pastpaper:format_'));
+    return key ? JSON.parse(localStorage.getItem(key) ?? 'null') : null;
+  });
+  assert.equal(savedFormat?.own?.parts?.length, 2, 'two parts saved');
+  assert.equal(savedFormat.own.parts[1].points, 2);
+  assert.equal(savedFormat.own.parts[1].chapters.length, 1, 'the second part asks for one chapter');
   // A choice made before a newer exam reached the site is forgotten.
   await page.evaluate(() => {
     const key = Object.keys(localStorage).find((k) => k.startsWith('pastpaper:format_'));
@@ -480,12 +496,12 @@ async function main() {
   });
   await page.reload();
   assert.equal((await formatPill.innerText()).trim(), latestName.trim(), 'back to the latest');
-  step('exam format: the lecturer chosen, or an own exam, and forgotten on a newer exam');
+  step('exam format: the lecturer chosen, or an own exam of parts, and forgotten on a newer exam');
 
   // The year range: "from" and "until" menus open from the chip; Escape closes the innermost.
   await page.goto(`${url}#/course/discrete`);
   await page.locator('.format-card .format-row').first().waitFor();
-  assert.equal(await page.locator('.format-lecturer').count(), 0, 'one format: no lecturers');
+  assert.equal(await page.locator('.format-lecturer').count(), 1, 'every course offers the choice');
   const yearButton = page.locator('.year-filter-button');
   await yearButton.click();
   const fromMenu = page.getByRole('button', { name: /^משנת/ });
@@ -1933,8 +1949,10 @@ async function main() {
     };
     if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
     sent.push(JSON.parse(request.postData() ?? 'null'));
-    // The first report is taken; the second meets the hourly limit.
-    return route.fulfill({ status: sent.length === 1 ? 201 : 429, headers, body: '{}' });
+    // The first report is taken; the second meets the hourly limit. A message is taken.
+    const reports = sent.filter((r) => r?.kind !== 'message').length;
+    const taken = sent.at(-1)?.kind === 'message' || reports === 1;
+    return route.fulfill({ status: taken ? 201 : 429, headers, body: '{}' });
   });
   assert.match(
     await rp
@@ -1988,6 +2006,22 @@ async function main() {
   step(
     'reports: only with a server; an answer, words for "other", sent and closed, and the hourly limit',
   );
+  // "Write to us" in the settings, at its own address, sends a message about the course.
+  await rp.goto(`${served}#/course/discrete?settings=1&write=1`);
+  const write = rp.getByRole('dialog', { name: 'כתבו לנו' });
+  await write.waitFor();
+  const writeSend = write.getByRole('button', { name: 'שליחה' });
+  assert.ok(await writeSend.isDisabled(), 'nothing to send before words');
+  await write.getByRole('textbox').fill('המרצה השנה הוא אחר');
+  await writeSend.click();
+  await write.waitFor({ state: 'detached', timeout: 3000 });
+  const message = sent.at(-1);
+  assert.equal(message.kind, 'message');
+  assert.equal(message.course, 'discrete');
+  assert.equal(message.question, '');
+  assert.equal(message.text, 'המרצה השנה הוא אחר');
+  assert.doesNotMatch(rp.url(), /write=1/, 'and the dialog closed');
+  step('write to us: from the settings, at its own address, a message about the course');
   await rep.close();
   await new Promise((resolve) => withServer.httpServer.close(resolve));
 

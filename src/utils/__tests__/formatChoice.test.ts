@@ -1,21 +1,26 @@
 import { describe, expect, it } from 'vitest';
-import type { Exam, ExamFormat } from '../../courses/types';
 import { COURSE_REGISTRY } from '../../courses';
+import type { Exam, ExamFormat } from '../../courses/types';
 import {
+  COURSE_FORMAT,
+  type CourseVocab,
   type OwnFormat,
+  type OwnText,
   cleanName,
+  formatKey,
+  latestKey,
   lecturerOptions,
   liveChoice,
+  newPart,
   ownExamFormat,
   parseFormatChoice,
   parseOwnFormat,
+  partFilter,
   resolveFormat,
   spread,
-  unknownLecturer,
 } from '../formatChoice';
 import { chapterSupply } from '../simulation';
 
-const infi2 = COURSE_REGISTRY.infi2;
 const exam = (code: string, extra: Partial<Exam>): Exam => ({
   code,
   year: 2025,
@@ -46,75 +51,119 @@ const exams = [
   exam('old', { year: 2024, lecturers: ['ד"ר איב גודין'] }),
   exam('new', { year: 2025, lecturers: ["פרופ' י. לסט"] }),
 ];
-const own: OwnFormat = { name: 'ד"ר כהן', questions: 6, answer: 5, hours: 3 };
-const text = { row: 'row', rowLabel: 'המבחן', perQuestion: '20' };
-const ownFormat = (o: OwnFormat) => ownExamFormat(o, new Map([['א', 1]]), text);
+const vocab: CourseVocab = {
+  chapters: ['א', 'ב', 'ג'],
+  types: ['proof', 'calc'],
+  topics: ['t1', 't2'],
+};
+const own: OwnFormat = { name: 'ד"ר כהן', hours: 3, parts: [newPart(100, 6)] };
+const text: OwnText = {
+  row: (_, i, only) => ({ label: only ? 'המבחן' : `חלק ${i + 1}`, description: 'd' }),
+  badges: () => [],
+};
+const even = () => new Map([['א', 1]]);
+const ownFormat = (o: OwnFormat) => ownExamFormat(o, ['א'], even, text);
 
 describe('parseOwnFormat', () => {
-  it('keeps an exam within the limits', () => {
-    expect(parseOwnFormat(own)).toEqual(own);
-    expect(parseOwnFormat({ ...own, hours: 2.5 })).toEqual({ ...own, hours: 2.5 });
+  it('keeps an exam within the limits, with what each part asks', () => {
+    expect(parseOwnFormat(own, vocab)).toEqual(own);
+    const exact: OwnFormat = {
+      name: '',
+      hours: 2.5,
+      parts: [
+        { ...newPart(26, 2), answer: 1, chapters: ['ג'], types: ['proof'], topics: ['t1'] },
+        { ...newPart(50, 10), form: 'choice' },
+      ],
+    };
+    expect(parseOwnFormat(exact, vocab)).toEqual(exact);
   });
 
-  it('refuses a number out of bounds, a fraction or a wrong type', () => {
+  it('refuses a number out of bounds, a name not of the course, or too many questions', () => {
+    const part = newPart(100, 5);
     for (const bad of [
-      { ...own, questions: 0 },
-      { ...own, questions: 21 },
-      { ...own, questions: 5.5 },
-      { ...own, answer: 7 },
-      { ...own, answer: 0 },
       { ...own, hours: 0.5 },
-      { ...own, hours: 6.5 },
       { ...own, hours: 2.25 },
+      { ...own, parts: [] },
+      { ...own, parts: Array.from({ length: 6 }, () => part) },
+      { ...own, parts: [{ ...part, questions: 0 }] },
+      { ...own, parts: [{ ...part, questions: 21 }] },
+      { ...own, parts: [{ ...part, answer: 6 }] },
+      { ...own, parts: [{ ...part, points: 0 }] },
+      { ...own, parts: [{ ...part, points: 201 }] },
+      { ...own, parts: [{ ...part, chapters: ['ד'] }] },
+      { ...own, parts: [{ ...part, types: ['x'] }] },
+      { ...own, parts: [{ ...part, topics: [3] }] },
+      { ...own, parts: [{ ...part, form: 'both' }] },
+      { ...own, parts: [newPart(50, 20), newPart(50, 20), newPart(1, 1)] },
       { ...own, name: 3 },
-      { ...own, questions: '6' },
       null,
-      [],
       'x',
     ]) {
-      expect(parseOwnFormat(bad)).toBeUndefined();
+      expect(parseOwnFormat(bad, vocab)).toBeUndefined();
     }
   });
 
-  it('cleans and caps the name', () => {
-    expect(parseOwnFormat({ ...own, name: ' a\u202e\n b ' })?.name).toBe('a b');
+  it('cleans and caps the name, and keeps each chosen name once', () => {
+    expect(parseOwnFormat({ ...own, name: ' a\u202e\n b ' }, vocab)?.name).toBe('a b');
     expect(cleanName('א'.repeat(60))).toHaveLength(40);
+    const twice = { ...own, parts: [{ ...newPart(100, 5), chapters: ['א', 'א'] }] };
+    expect(parseOwnFormat(twice, vocab)?.parts[0]?.chapters).toEqual(['א']);
   });
 });
 
 describe('parseFormatChoice', () => {
-  it('keeps a lecturer the course knows, or an own exam', () => {
-    expect(parseFormatChoice({ asOf: 'new', lecturer: 'לסט' }, ['לסט'])).toEqual({
+  it('keeps a format the course knows, or an own exam', () => {
+    expect(parseFormatChoice({ asOf: 'new', lecturer: 'לסט@2022' }, ['לסט@2022'], vocab)).toEqual({
       asOf: 'new',
-      lecturer: 'לסט',
+      lecturer: 'לסט@2022',
     });
-    expect(parseFormatChoice({ asOf: 'new', own }, ['לסט'])).toEqual({ asOf: 'new', own });
+    expect(parseFormatChoice({ asOf: 'new', own }, [], vocab)).toEqual({ asOf: 'new', own });
   });
 
-  it('drops an unknown lecturer, a missing date of the choice or a bad own exam', () => {
-    expect(parseFormatChoice({ asOf: 'new', lecturer: 'מישהו' }, ['לסט'])).toBeUndefined();
-    expect(parseFormatChoice({ lecturer: 'לסט' }, ['לסט'])).toBeUndefined();
-    expect(parseFormatChoice({ asOf: 'x'.repeat(41), lecturer: 'לסט' }, ['לסט'])).toBeUndefined();
-    expect(parseFormatChoice({ asOf: 'new', own: { ...own, answer: 9 } }, [])).toBeUndefined();
-    expect(parseFormatChoice('לסט', ['לסט'])).toBeUndefined();
+  it('drops an unknown format, a missing date of the choice or a bad own exam', () => {
+    expect(parseFormatChoice({ asOf: 'new', lecturer: 'x' }, ['לסט@2022'], vocab)).toBeUndefined();
+    expect(parseFormatChoice({ lecturer: 'לסט@2022' }, ['לסט@2022'], vocab)).toBeUndefined();
+    const long = { asOf: 'x'.repeat(41), lecturer: 'לסט@2022' };
+    expect(parseFormatChoice(long, ['לסט@2022'], vocab)).toBeUndefined();
+    expect(
+      parseFormatChoice({ asOf: 'new', own: { ...own, hours: 9 } }, [], vocab),
+    ).toBeUndefined();
   });
 });
 
 describe('lecturerOptions', () => {
-  it('lists each lecturer once, by their newest format, the newest first', () => {
-    expect(lecturerOptions(formats).map((o) => [o.key, o.name, o.summary])).toEqual([
-      ['גודין', 'ד"ר גודין', '5 open'],
-      ['לסט', 'פרופ׳ לסט', 'L22'],
+  it('lists every format, the newest first, one lecturer twice when they have two', () => {
+    expect(lecturerOptions(formats, fallback).map((o) => [o.key, o.name, o.summary])).toEqual([
+      ['גודין@2023', 'ד"ר גודין', '5 open'],
+      ['לסט@2022', 'פרופ׳ לסט', 'L22'],
+      ['לסט@2018', '', 'L18'],
     ]);
-    expect(lecturerOptions(undefined)).toEqual([]);
   });
 
-  it('names every lecturer of Calculus 2, with their exam in a line', () => {
-    const options = lecturerOptions(infi2?.EXAM_FORMATS);
-    expect(options.length).toBeGreaterThan(1);
-    for (const o of options) {
-      expect(o.name).not.toBe(o.key);
-      expect(o.summary).not.toBe('');
+  it("offers the course's one format when it has no others", () => {
+    expect(lecturerOptions(undefined, fallback).map((o) => o.key)).toEqual([COURSE_FORMAT]);
+    expect(formatKey(fallback)).toBe(COURSE_FORMAT);
+  });
+
+  it('names every format of every course, with its exam in a line, under its own key', () => {
+    for (const course of Object.values(COURSE_REGISTRY)) {
+      if (!course.EXAM_FORMATS) continue;
+      const options = lecturerOptions(course.EXAM_FORMATS, course.EXAM_FORMAT);
+      expect(new Set(options.map((o) => o.key)).size).toBe(options.length);
+      for (const o of options) {
+        expect(o.name, course.id).not.toBe('');
+        expect(o.summary, `${course.id} ${o.name}`).not.toBe('');
+      }
+    }
+  });
+
+  it('finds the lecturer of the latest exam in every course with formats', () => {
+    for (const course of Object.values(COURSE_REGISTRY)) {
+      if (!course.EXAM_FORMATS) continue;
+      expect(
+        latestKey(course.EXAM_FORMAT, course.EXAM_FORMATS, course.EXAMS),
+        course.id,
+      ).toBeTruthy();
     }
   });
 });
@@ -129,38 +178,68 @@ describe('spread', () => {
 });
 
 describe('ownExamFormat', () => {
-  it('asks as many questions as the student said, over the chapters the exams ask', () => {
-    const format = ownExamFormat(
-      own,
+  it('spreads one part over the chapters as the exams ask them', () => {
+    const supply = () =>
       new Map([
         ['א', 3],
         ['ב', 0],
         ['ג', 2],
-      ]),
+      ]);
+    const format = ownExamFormat(
+      { ...own, parts: [{ ...newPart(100, 6), answer: 5 }] },
+      ['א', 'ב', 'ג'],
+      supply,
       text,
     );
-    const [part] = format.shape.parts;
-    expect(format.shape.hours).toBe(3);
-    expect(part?.choose).toBe(5);
-    expect(part?.points).toBe(100);
-    expect(part?.chapters).toEqual([
-      { chapter: 'א', questions: 4 },
-      { chapter: 'ג', questions: 2 },
+    expect(format.shape.parts).toEqual([
+      {
+        choose: 5,
+        points: 100,
+        chapters: [
+          { chapter: 'א', questions: 4 },
+          { chapter: 'ג', questions: 2 },
+        ],
+      },
     ]);
     expect(format.chapters).toEqual([
-      { key: 'own', label: 'המבחן', points: 100, description: 'row' },
+      { key: 'own-0', points: 100, label: 'המבחן', description: 'd' },
     ]);
   });
 
-  it('answers every question when the student answers all of them', () => {
-    const format = ownExamFormat({ ...own, answer: 6 }, new Map([['א', 1]]), text);
-    expect(format.shape.parts[0]?.choose).toBeUndefined();
+  it('builds a paper of parts, each asking its own chapters, types, form and topics', () => {
+    const proofs = { ...newPart(26, 2), answer: 1, chapters: ['ג'], types: ['proof'] };
+    const choice = { ...newPart(50, 10), form: 'choice' as const, topics: ['t2'] };
+    const format = ownExamFormat({ ...own, parts: [proofs, choice] }, ['א', 'ב', 'ג'], even, text);
+    const [first, second] = format.shape.parts;
+    expect(first).toEqual({
+      choose: 1,
+      points: 26,
+      types: ['proof'],
+      chapters: [{ chapter: 'ג', questions: 2 }],
+    });
+    // Where no past question fits, the part keeps its size, spread evenly.
+    expect(second?.chapters.reduce((n, c) => n + c.questions, 0)).toBe(10);
+    expect(second).toMatchObject({ points: 50, multipleChoice: true, topics: ['t2'] });
+    expect(format.chapters.map((c) => c.label)).toEqual(['חלק 1', 'חלק 2']);
   });
 
-  it('fits the real chapters of Calculus 2', () => {
-    const format = ownExamFormat(own, chapterSupply(infi2?.EXAMS ?? [], new Set()), text);
-    const asked = format.shape.parts[0]?.chapters.reduce((n, c) => n + c.questions, 0);
-    expect(asked).toBe(6);
+  it('asks nothing of a part that names nothing', () => {
+    expect(partFilter(newPart(10))).toEqual({});
+    expect(partFilter({ ...newPart(10), form: 'open' })).toEqual({ multipleChoice: false });
+  });
+
+  it('fits the real chapters and questions of Calculus 2', () => {
+    const infi2 = COURSE_REGISTRY.infi2;
+    if (!infi2) throw new Error('no Calculus 2');
+    const keys = infi2.CHAPTERS.map((c) => c.key);
+    const supply = (filter: Parameters<typeof chapterSupply>[2]) =>
+      chapterSupply(infi2.EXAMS, new Set(), filter);
+    const proofs = { ...newPart(26, 2), answer: 1, types: ['proof_theorem'], chapters: ['ג', 'ד'] };
+    const format = ownExamFormat({ ...own, parts: [proofs] }, keys, supply, text);
+    const chapters = format.shape.parts[0]?.chapters ?? [];
+    expect(chapters.map((c) => c.chapter).every((k) => ['ג', 'ד'].includes(k))).toBe(true);
+    expect(chapters.reduce((n, c) => n + c.questions, 0)).toBe(2);
+    expect(supply({ types: ['proof_theorem'] }).get('ג')).toBeGreaterThan(0);
   });
 });
 
@@ -170,33 +249,25 @@ describe('resolveFormat', () => {
       format: last2022,
       source: 'latest',
     });
+    expect(latestKey(fallback, formats, exams)).toBe('לסט@2022');
+    expect(latestKey(fallback, formats, [exam('x', { lecturers: ['ד"ר כהן'] })])).toBeUndefined();
+    expect(latestKey(fallback, undefined, exams)).toBe(COURSE_FORMAT);
   });
 
-  it('takes the lecturer the student chose, or their own exam', () => {
-    const chose = resolveFormat(
-      fallback,
-      formats,
-      exams,
-      { asOf: 'new', lecturer: 'גודין' },
-      ownFormat,
-    );
-    expect(chose).toEqual({ format: godin, source: 'lecturer' });
+  it('takes the format the student chose, or their own exam', () => {
+    const chose = { asOf: 'new', lecturer: 'גודין@2023' };
+    expect(resolveFormat(fallback, formats, exams, chose, ownFormat)).toEqual({
+      format: godin,
+      source: 'lecturer',
+    });
     const mine = resolveFormat(fallback, formats, exams, { asOf: 'new', own }, ownFormat);
     expect(mine.source).toBe('own');
-    expect(mine.format.shape.parts[0]?.choose).toBe(5);
+    expect(mine.format.shape.parts[0]?.chapters).toEqual([{ chapter: 'א', questions: 6 }]);
   });
 
   it('forgets a choice made before the latest exam was added', () => {
-    const before = { asOf: 'old', lecturer: 'גודין' };
+    const before = { asOf: 'old', lecturer: 'גודין@2023' };
     expect(liveChoice(before, exams)).toBeUndefined();
     expect(resolveFormat(fallback, formats, exams, before, ownFormat).source).toBe('latest');
-  });
-});
-
-describe('unknownLecturer', () => {
-  it("names the latest exam's lecturer when the course has no format of theirs", () => {
-    expect(unknownLecturer(formats, exams)).toBe('');
-    expect(unknownLecturer(formats, [exam('x', { lecturers: ['ד"ר כהן'] })])).toBe('ד"ר כהן');
-    expect(unknownLecturer(undefined, [exam('x', { lecturers: ['ד"ר כהן'] })])).toBe('');
   });
 });
