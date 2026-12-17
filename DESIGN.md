@@ -273,9 +273,11 @@ its own, an exam opens over it, and the back button returns to the list.
   questions of that topic or type), its family of recurring questions, its text and its
   subparts. Most questions with parts are about more than one topic (136 of Linear Algebra
   2's 147), so the head names every topic the parts name, the question's own first, and when
-  the parts differ each part names its own, the first one too; when they agree none does. The
-  head names every type its parts ask, too. A
-  subpart names its topic when it differs from its part's (`questionTopics`). Topics the
+  the parts differ each topic names its parts beside it in a small chip ("א, ב"; a subpart
+  about another topic than its part's as "א.i"), so nothing comes between the parts (the
+  owner, 2026-12-17). The head names every type its parts ask, too, without parts. When the
+  list is filtered by topic or type and only some parts are of it, the others are dimmed
+  (`focusedParts`); when all or none are, nothing is (`questionTopics`). Topics the
   question touches besides (its `topics`) come last, quieter: grey, not in the chapter's
   colour. The head so names every topic the question is counted under. A topic that left the syllabus is
   dimmed and marked.

@@ -44,6 +44,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   two questions joined a near one: "אי-שוויון המשולש" is part of "נורמה, פיתגורס ואי-שוויון
   המשולש" (Linear Algebra 2), "פונקציות הפיכות" of "חח"ע, על והפיכות" (Discrete
   Mathematics); saved addresses and progress follow.
+- A question whose parts are about different topics names each topic's parts beside it in
+  its head ("א, ב"), instead of a line between its parts. Filtered by a topic or a type, the
+  parts that are not of it step back, so the part the filter found stands out.
 - Closed questions are of two kinds: "אמריקאית", one right answer of a few, and "רב-ברירה",
   judge every statement, any number true. Each carries its own tag and is its own choice under
   "צורת שאלה", which has a small ⓘ that tells them apart. Calculus 2 has 32 American questions

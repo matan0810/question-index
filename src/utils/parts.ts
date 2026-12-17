@@ -191,8 +191,10 @@ export function questionLayout(summary: string, subparts: readonly LaySource[]):
 export interface QuestionTopics {
   /** Every topic the question touches: its own first, then its parts', in their order. */
   topics: string[];
-  /** Its parts are about different topics, so each part names its own. */
+  /** Its parts are about different topics, so each topic names its parts. */
   perPart: boolean;
+  /** Each topic's parts, by their labels ("א", "ב.ii"), when the parts differ in topic. */
+  parts: ReadonlyMap<string, readonly string[]>;
   /** Topics it touches besides (the question's `topics`), none of the above. */
   secondary: string[];
 }
@@ -211,9 +213,51 @@ export function questionTopics(
     return [own, ...p.subs.map((s) => s.topic ?? own)];
   });
   const topics = [...new Set([topic, ...all])];
+  const perPart = all.some((t) => t !== topic);
   return {
     topics,
-    perPart: all.some((t) => t !== topic),
+    perPart,
+    parts: perPart ? partsByTopic(layout, topic) : new Map(),
     secondary: [...new Set(besides)].filter((t) => !topics.includes(t)),
   };
+}
+
+// A part goes under its topic; a part with no topic of its own whose subparts share one,
+// under theirs; a subpart about another topic than its part's, under its own.
+function partsByTopic(layout: QuestionLayout, topic: string): Map<string, string[]> {
+  const by = new Map<string, string[]>();
+  const add = (t: string, label: string) => by.set(t, [...(by.get(t) ?? []), label]);
+  for (const p of layout.parts) {
+    const shared = [...new Set(p.subs.map((s) => s.topic ?? topic))];
+    const own = p.topic ?? (p.subs.length ? (shared.length === 1 ? shared[0] : undefined) : topic);
+    if (own) add(own, p.label);
+    for (const s of p.subs) {
+      const t = s.topic ?? own ?? topic;
+      if (t !== own) add(t, `${p.label}.${s.label}`);
+    }
+  }
+  return by;
+}
+
+/** What a filter asks of a question's parts: its topics and its types (none: anything). */
+export interface PartFocus {
+  topics: readonly string[];
+  types: readonly string[];
+}
+
+/**
+ * The ids of the subparts a filter singles out: those of a chosen topic and type. Null when it
+ * singles out none of them, or all, so that nothing is dimmed.
+ */
+export function focusedParts(
+  subparts: readonly Pick<Subpart, 'id' | 'type' | 'topic'>[],
+  focus: PartFocus,
+): ReadonlySet<string> | null {
+  const { topics, types } = focus;
+  if (!topics.length && !types.length) return null;
+  const hit = subparts.filter(
+    (s) =>
+      (!topics.length || topics.includes(s.topic)) && (!types.length || types.includes(s.type)),
+  );
+  return hit.length && hit.length < subparts.length ? new Set(hit.map((s) => s.id)) : null;
 }

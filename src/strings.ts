@@ -593,6 +593,9 @@ export const reservedLine = (n: number) =>
 export const showQuestions = (n: number) => `הצגת ${questionCount(n)}`;
 export const showMore = (n: number) => `הצגת עוד ${n}`;
 export const questionNumber = (n: number | string) => `שאלה ${n}`;
+/** A topic's parts, read aloud: "סעיפים א, ב". */
+export const partsLabel = (labels: readonly string[]) =>
+  `${labels.length === 1 ? 'סעיף' : 'סעיפים'} ${labels.join(', ')}`;
 export const askSub = (label: string, recent: number, earlier: number) =>
   `${label}: ${recent}% מהשאלות לאחרונה, ${earlier}% קודם`;
 export const examsInView = (exams: number) => `${exams} מבחנים`;

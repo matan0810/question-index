@@ -1,6 +1,12 @@
 import { COURSE_REGISTRY } from '../../courses';
 import { describe, it, expect } from 'vitest';
-import { questionExamPartName, questionLayout, questionTopics, splitSummaryParts } from '../parts';
+import {
+  focusedParts,
+  questionExamPartName,
+  questionLayout,
+  questionTopics,
+  splitSummaryParts,
+} from '../parts';
 import { exam } from '../../test/fixtures';
 import type { SummaryParts } from '../parts';
 
@@ -245,7 +251,12 @@ describe('questionTopics', () => {
 
   it('names one topic when every part is about it', () => {
     const layout = questionLayout('א) x; ב) y', [sub('ב', 'm')]);
-    expect(questionTopics(layout, 'm')).toEqual({ topics: ['m'], perPart: false, secondary: [] });
+    expect(questionTopics(layout, 'm')).toEqual({
+      topics: ['m'],
+      perPart: false,
+      parts: new Map(),
+      secondary: [],
+    });
   });
 
   it('lists the question’s topic first, then each part’s, once', () => {
@@ -253,13 +264,32 @@ describe('questionTopics', () => {
     expect(questionTopics(layout, 'm')).toEqual({
       topics: ['m', 'b'],
       perPart: true,
+      parts: new Map([
+        ['m', ['א']],
+        ['b', ['ב', 'ג']],
+      ]),
       secondary: [],
     });
   });
 
   it('lets a subpart without a topic take its part’s', () => {
     const layout = questionLayout('א) x', [sub('א', 'a'), sub('א.1')]);
-    expect(questionTopics(layout, 'a')).toEqual({ topics: ['a'], perPart: false, secondary: [] });
+    expect(questionTopics(layout, 'a')).toEqual({
+      topics: ['a'],
+      perPart: false,
+      parts: new Map(),
+      secondary: [],
+    });
+  });
+
+  it('names a subpart beside its own topic when it differs from its part’s', () => {
+    const layout = questionLayout('א) x; ב) y', [sub('א', 'a'), sub('א.i', 'c'), sub('ב', 'a')]);
+    expect(questionTopics(layout, 'a').parts).toEqual(
+      new Map([
+        ['a', ['א', 'ב']],
+        ['c', ['א.i']],
+      ]),
+    );
   });
 
   it('adds the topics it touches besides, once and after the others', () => {
@@ -281,5 +311,24 @@ describe('questionTopics', () => {
           if (t.perPart) mixed++;
         }
     expect(mixed).toBeGreaterThan(100);
+  });
+});
+
+describe('focusedParts', () => {
+  const parts = [
+    { id: 'א', type: 'proof_theorem', topic: 'u' },
+    { id: 'ב', type: 'counterexample', topic: 'u' },
+    { id: 'ג', type: 'proof_short', topic: 'i' },
+  ];
+
+  it('singles out the parts of a chosen type, of a chosen topic, or of both', () => {
+    expect(focusedParts(parts, { topics: [], types: ['counterexample'] })).toEqual(new Set(['ב']));
+    expect(focusedParts(parts, { topics: ['u'], types: [] })).toEqual(new Set(['א', 'ב']));
+    expect(focusedParts(parts, { topics: ['u'], types: ['proof_short'] })).toBeNull();
+  });
+
+  it('dims nothing without a filter, or when every part is chosen', () => {
+    expect(focusedParts(parts, { topics: [], types: [] })).toBeNull();
+    expect(focusedParts(parts, { topics: ['u', 'i'], types: [] })).toBeNull();
   });
 });

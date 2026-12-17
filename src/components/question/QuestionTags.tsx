@@ -1,6 +1,6 @@
 import FamilyLink from './FamilyLink';
 import type { StudyMarks } from './StudyMenu';
-import { FORMAT_NAME, STRINGS } from '../../strings';
+import { FORMAT_NAME, STRINGS, partsLabel } from '../../strings';
 import type { ClosedForm } from '../../courses/types';
 
 export interface QuestionLinks {
@@ -15,6 +15,8 @@ interface Props extends QuestionLinks {
   questionKey: string;
   /** Every topic of the question, its own first (questionTopics). */
   topics: readonly string[];
+  /** Each topic's parts, when its parts differ in topic: named beside the topic. */
+  parts: ReadonlyMap<string, readonly string[]>;
   /** Topics it touches besides, named after the others and quieter. */
   secondary: readonly string[];
   /** Every type it asks, its first part's first (questionTypes). */
@@ -30,6 +32,7 @@ interface Props extends QuestionLinks {
 export default function QuestionTags({
   questionKey,
   topics,
+  parts,
   secondary,
   types,
   closed,
@@ -51,6 +54,14 @@ export default function QuestionTags({
             >
               {links.topicName(topic)}
             </button>
+            {parts.get(topic) && (
+              <small
+                className="question-topic-parts"
+                aria-label={partsLabel(parts.get(topic) ?? [])}
+              >
+                {(parts.get(topic) ?? []).join(', ')}
+              </small>
+            )}
             {links.isExcluded(topic) && (
               <small className="question-excluded">{STRINGS.examsExcluded}</small>
             )}

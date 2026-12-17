@@ -454,6 +454,19 @@ async function main() {
   );
   step('questions: filtered by answer form, explained, tagged; old format links follow');
 
+  // A question whose parts differ in topic names each topic's parts beside it, with nothing
+  // between its parts; filtered by a type, the parts of other types step back.
+  await page.goto(`${url}#/course/infi2?tab=search&type=counterexample`);
+  await page.locator('.question-row').first().waitFor();
+  assert.ok(await page.locator('.question-topic-parts').count(), 'a topic names its parts');
+  const mixed = page.locator('.question-row', { has: page.locator('.question-part.is-dimmed') });
+  await mixed.first().waitFor({ timeout: 3000 });
+  assert.ok(
+    await mixed.first().locator('.question-part:not(.is-dimmed)').count(),
+    'the part of the chosen type stands out',
+  );
+  step('questions: each topic names its parts; a filter dims the parts it does not choose');
+
   // Who sets the exam: the lecturer's name on the card opens the choice, at its own address;
   // a lecturer chosen changes the card, and so does an exam the student describes.
   await page.goto(`${url}#/course/infi2`);
@@ -1183,7 +1196,7 @@ async function main() {
   assert.match(page.url(), /sim=1/, 'the simulation has its own address');
   assert.equal(await page.locator('.sim-run .paper-question').count(), 8, 'the shape as changed');
   assert.equal(
-    await page.locator('.sim-run :is(.question-tags, .question-part-topic, .study-menu)').count(),
+    await page.locator('.sim-run :is(.question-tags, .question-topic-parts, .study-menu)').count(),
     0,
     'no topic, type or mark during the exam',
   );

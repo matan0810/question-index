@@ -11,8 +11,7 @@
   margin: 2px 0 6px;
 }
 .question-topic,
-.question-type,
-.question-part-topic button {
+.question-type {
   padding: 0;
   border: 0;
   background: none;
@@ -49,16 +48,14 @@
   color: var(--muted);
 }
 .question-topic,
-.question-type,
-.question-part-topic button {
+.question-type {
   margin-inline: -6px;
   padding: 1px 6px;
   border-radius: 7px;
   transition: background-color 0.15s;
 }
 .question-topic:hover,
-.question-type:hover,
-.question-part-topic button:hover {
+.question-type:hover {
   background: color-mix(in oklab, var(--c, var(--course)) 12%, transparent);
 }
 .question-excluded,
@@ -171,15 +168,18 @@
 .question-part-text {
   flex: 1 1 60%;
 }
-.question-part-topic {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  font-size: 12px;
+/* A topic's parts, beside it in the head, when the parts differ in topic. */
+.question-topic-parts {
+  padding: 0 6px;
+  border-radius: 99px;
+  font-size: 11.5px;
   font-weight: 700;
+  color: var(--muted);
+  background: var(--well);
 }
-.question-part-topic button {
-  color: var(--subdued);
+/* A part the list's filter does not single out steps back; the parts it does stand out. */
+.question-part.is-dimmed {
+  opacity: 0.45;
 }
 /* ---------- Study marks: one small button, and a menu of the three marks ---------- */
 .study-menu {

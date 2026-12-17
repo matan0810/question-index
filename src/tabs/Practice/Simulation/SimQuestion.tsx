@@ -12,8 +12,6 @@ interface Props {
   children?: ReactNode;
 }
 
-const noLinks = { topicName: () => '', isExcluded: () => false, goToTopic: () => undefined };
-
 // A question as the exam sets it: its number, its text and its points, and nothing that hints
 // at how to solve it.
 export default function SimQuestion({ number, question, points, children }: Props) {
@@ -25,7 +23,7 @@ export default function SimQuestion({ number, question, points, children }: Prop
     <li className="paper-question sim-question">
       <span className="paper-number">{number}</span>
       <div className="paper-body">
-        <QuestionBody layout={layout} topic={question.topic} perPart={false} bare {...noLinks} />
+        <QuestionBody layout={layout} />
         {children}
       </div>
       <div className="paper-side">

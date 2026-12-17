@@ -25,6 +25,7 @@ export default function QuestionResults(props: Props) {
   const { results } = search;
   const page = usePagination(results.length, { pageSize: PAGE, resetKey });
   const covering = useContext(CoveringContext);
+  const focus = { topics: search.chosen.topic, types: search.chosen.type };
   return (
     <>
       <h2 className="questions-count" aria-live="polite">
@@ -45,6 +46,7 @@ export default function QuestionResults(props: Props) {
               study={study}
               reserved={reserved.has(found.exam.code)}
               covering={covering}
+              focus={focus}
               {...links}
             />
           ))}

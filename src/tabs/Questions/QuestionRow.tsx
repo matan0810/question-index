@@ -5,6 +5,7 @@ import CoverToggle from '../../components/question/CoverToggle';
 import StudyMenu, { type StudyMarks } from '../../components/question/StudyMenu';
 import Icon from '../../components/ui/Icon';
 import ReservedTag from '../../components/ui/ReservedTag';
+import type { PartFocus } from '../../utils/parts';
 import type { Found } from '../../utils/questionSearch';
 import { STRINGS, pointsText, questionNumber } from '../../strings';
 import { questionDisplayNumber } from '../../utils/questions';
@@ -19,11 +20,13 @@ interface Props extends QuestionLinks {
   reserved: boolean;
   /** Whether a reserved question starts covered. */
   covering: boolean;
+  /** What the list is filtered by, so the parts it singles out stand out. */
+  focus?: PartFocus | null;
 }
 
 // A question found: where it comes from (which opens its exam), its tags, text and subparts.
 export default function QuestionRow(props: Props) {
-  const { found, color, goToExam, study, reserved, covering, ...links } = props;
+  const { found, color, goToExam, study, reserved, covering, focus = null, ...links } = props;
   const { exam, question: q, key } = found;
   const done = study?.isDone(key) ?? false;
   // Shown until the list is left: a reserved question is covered again the next time.
@@ -61,6 +64,7 @@ export default function QuestionRow(props: Props) {
           question={q}
           study={study}
           cover={covered ? { onShow: () => setShown(true) } : null}
+          focus={focus}
           {...links}
         />
       </div>
