@@ -47,6 +47,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - An implication arrow (⟹) between Hebrew words and a formula pointed backwards, from the
   conclusion to the premise, in Calculus 2 and Linear Algebra 2 (about 350 places); it now
   points the way the line reads.
+- Calculus 2 (80132): every exam read again against its paper. One formula was wrong (31.01.19,
+  question 3: $n^{1/5}$, not $n^{1/2}$), and one condition (02.07.15: $[a,b)$, not $(a,b)$). The
+  type of 13 questions and the topic of 6 were corrected by the rules in DESIGN.md: a question
+  whose parts are unrelated follows its part א, a radius is "חישוב", and $\sum a_nb_n$ taken
+  term by term is basic series. Two 2017 questions with no paper to check are marked so; the
+  2013 exams no longer show a duration their papers do not give.
 
 ## [1.13.0] - 2026-12-17
 

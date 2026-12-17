@@ -870,6 +870,10 @@ checks it): Discrete Mathematics' old type "recurrence" is not renamed, being st
 - **Type.** As in Discrete Mathematics: "הוכחה מהקורס" a theorem from the course,
   "הוכחה" a proof of a stated fact, "הוכח או הפרך" a claim to prove or refute (a whole question
   that asks "האם ... ? הוכיחו" included), "חישוב" a value, a limit, a radius or an integral.
+  A question whose parts are unrelated (some papers say so outright) takes the type and main
+  topic of its part א; parts that build on one another take those of the part the others lead
+  to. Proving a reduction formula that is given is "הוכחה";
+  finding one is "חישוב".
 - **Multiple choice** ("רב-ברירה") marks a question answered by choosing, without a
   justification: Prof. Last's part ג (mark every true statement), the four options of 2006–2012
   and the yes-or-no part of 2013. A true-or-false part that asks for a proof (2014–2016, 2020) is
@@ -877,8 +881,10 @@ checks it): Discrete Mathematics' old type "recurrence" is not renamed, being st
   to choose is "חישוב", a statement to judge "הוכח או הפרך".
 - **Main topic** is what the grader checks; **secondary topics** are the tools the solution
   needs. A limit of an integral with variable bounds is the fundamental theorem (L'Hôpital
-  secondary); the value of a definite integral is techniques of integration; a limit of sums
-  read as a Riemann sum is Riemann sums.
+  secondary when the limit is a 0/0 quotient); $\sum a_nb_n$ taken term by term (Dirichlet,
+  Abel) is basic series, and the product of series is only the Cauchy product and Mertens; the
+  value of a definite integral is techniques of integration; a limit of sums read as a Riemann
+  sum is Riemann sums.
 - **Not in the library.** 2017 and 02.02.26 have no library file yet: their questions come from
   earlier releases and are not marked checked. The scan of 10.08.21 lacks its last page
   (questions 11–13, kept as missing) and that of 27.01.22 its last page (questions 13 and 14

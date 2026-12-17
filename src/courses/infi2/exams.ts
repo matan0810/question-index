@@ -59,7 +59,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'compute',
+        type: 'proof_short',
         topic: 'integration_techniques',
         points: 20,
         summary:
@@ -683,7 +683,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג7',
         number: 7,
-        type: 'counterexample',
+        type: 'compute',
         multipleChoice: true,
         topic: 'power_series',
         points: 5,
@@ -1210,7 +1210,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
+        type: 'proof_short',
         topic: 'integration_techniques',
         topics: ['improper_int'],
         points: 25,
@@ -1238,7 +1238,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'compute',
+        type: 'counterexample',
         topic: 'series_pos',
         topics: ['series_alt', 'improper_int'],
         points: 25,
@@ -1401,7 +1401,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
+        type: 'proof_short',
         topic: 'func_series',
         points: 25,
         summary:
@@ -1594,7 +1594,7 @@ export const EXAMS: ExamEntry[] = [
         type: 'counterexample',
         multipleChoice: true,
         topic: 'series_rearr',
-        topics: ['series_product'],
+        topics: ['series_basic'],
         points: 6,
         summary:
           '$\\sum a_n$ מתכנס בהחלט ו-$\\sum b_n$ בתנאי: מה אינו נכון בהכרח (סידור מחדש וסוגריים של $\\sum(a_n+b_n)$ ו-$\\sum a_nb_n$)',
@@ -1637,7 +1637,6 @@ export const EXAMS: ExamEntry[] = [
     moed: 'א',
     semester: 'spring',
     date: '28.06.13',
-    duration_hours: 3,
     total_points: 104,
     verified: true,
     parts: [
@@ -1682,7 +1681,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב3',
         number: 3,
-        type: 'compute',
+        type: 'counterexample',
         topic: 'derivatives',
         topics: ['improper_int'],
         points: 26,
@@ -1834,7 +1833,6 @@ export const EXAMS: ExamEntry[] = [
     moed: 'ב',
     semester: 'spring',
     date: '06.08.13',
-    duration_hours: 3,
     total_points: 104,
     verified: true,
     parts: [
@@ -1944,7 +1942,6 @@ export const EXAMS: ExamEntry[] = [
         topic: 'lhopital',
         points: 3,
         summary: '$\\lim_{x\\to0}\\frac{\\ln\\cos3x}{\\ln\\cos5x}=\\frac35$ ?',
-        check: 'true value is 9/25, so the claim is false',
       },
       {
         id: 'ג7',
@@ -2127,7 +2124,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב4',
         number: 4,
-        type: 'compute',
+        type: 'proof_short',
         topic: 'integration_techniques',
         topics: ['riemann_int'],
         points: 25,
@@ -2552,7 +2549,7 @@ export const EXAMS: ExamEntry[] = [
         type: 'counterexample',
         topic: 'improper_int',
         points: 5,
-        summary: '$f\\ge0$ עולה ורציפה ב-$(a,b)$ ו-$\\int_a^be^{f}$ מתכנס ⟹ $\\int_a^bf^7$ מתכנס',
+        summary: '$f\\ge0$ עולה ורציפה ב-$[a,b)$ ו-$\\int_a^be^{f}$ מתכנס ⟹ $\\int_a^bf^7$ מתכנס',
       },
       {
         id: 'ג9',
@@ -3201,7 +3198,9 @@ export const EXAMS: ExamEntry[] = [
         multipleChoice: true,
         topic: 'integration_techniques',
         points: 7,
-        summary: '$\\int_0^1 \\ln(1+x^2)\\,dx = \\ln 2 + \\pi/4 - 2$',
+        summary: 'בחרו את ערכו של $\\int_0^1 \\ln(1+x^2)\\,dx$',
+        check:
+          'no library scan; the earlier summary gave ln 2 + π/4 − 2, but the value is ln 2 + π/2 − 2',
       },
       {
         id: 'ג9',
@@ -3286,6 +3285,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_sequences',
         points: 7,
         summary: '$f>m>0$ במ"ש ⟹ $1/f$ במ"ש',
+        check: 'no library scan; unclear whether the claim is about f or about a sequence f_n',
       },
       {
         id: 'ג6',
@@ -3764,7 +3764,7 @@ export const EXAMS: ExamEntry[] = [
         number: 13,
         type: 'counterexample',
         multipleChoice: true,
-        topic: 'series_product',
+        topic: 'series_basic',
         points: 4,
         summary:
           'אילו תנאים מבטיחים התכנסות $\\sum a_nb_n$ ($b_n=(-1)^n$, $b_n\\to0$, התכנסות בהחלט)',
@@ -3840,7 +3840,7 @@ export const EXAMS: ExamEntry[] = [
         topics: ['uniform_continuity', 'series_alt'],
         points: 25,
         summary:
-          'א. $f_n$ רציפות במ"ש ב-$I$, $f_n\\to f$ במ"ש ⟹ $f$ רציפה במ"ש · ב. האם $\\sum\\sin\\frac{(-1)^n}{n^{1/2}}$ מתכנס',
+          'א. $f_n$ רציפות במ"ש ב-$I$, $f_n\\to f$ במ"ש ⟹ $f$ רציפה במ"ש · ב. האם $\\sum\\sin\\frac{(-1)^n}{n^{1/5}}$ מתכנס',
         subparts: [
           {
             id: 'א',
@@ -3848,14 +3848,14 @@ export const EXAMS: ExamEntry[] = [
           },
           {
             id: 'ב',
-            summary: 'האם $\\sum\\sin\\frac{(-1)^n}{n^{1/2}}$ מתכנס',
+            summary: 'האם $\\sum\\sin\\frac{(-1)^n}{n^{1/5}}$ מתכנס',
           },
         ],
       },
       {
         id: '4',
         number: 4,
-        type: 'compute',
+        type: 'proof_theorem',
         topic: 'taylor',
         topics: ['power_series'],
         points: 25,
@@ -4356,7 +4356,7 @@ export const EXAMS: ExamEntry[] = [
         number: 8,
         type: 'counterexample',
         multipleChoice: true,
-        topic: 'series_product',
+        topic: 'series_basic',
         points: 4,
         summary: 'אילו תנאים מבטיחים התכנסות $\\sum a_nb_n$',
       },
@@ -4753,7 +4753,7 @@ export const EXAMS: ExamEntry[] = [
         type: 'counterexample',
         multipleChoice: true,
         topic: 'series_alt',
-        topics: ['series_product'],
+        topics: ['series_basic'],
         points: 4,
         summary:
           '$\\sum a_n$, $\\sum b_n$ מתכנסים: התכנסות בהחלט/בתנאי של $\\sum a_nb_n$ ו-$\\sum(a_n\\pm b_n)$',
@@ -5158,7 +5158,7 @@ export const EXAMS: ExamEntry[] = [
         type: 'counterexample',
         multipleChoice: true,
         topic: 'series_alt',
-        topics: ['series_product'],
+        topics: ['series_basic'],
         points: 5,
         summary:
           '$\\sum a_n$, $\\sum b_n$ מתכנסים — $\\sum a_n b_n$, $\\sum(a_n\\pm b_n)$ בהחלט/בתנאי',
@@ -5710,7 +5710,7 @@ export const EXAMS: ExamEntry[] = [
         type: 'counterexample',
         multipleChoice: true,
         topic: 'series_alt',
-        topics: ['series_product'],
+        topics: ['series_basic'],
         points: 5,
         summary:
           '$\\sum a_n$, $\\sum b_n$ מתכנסים: $\\sum a_nb_n$, $\\sum(a_n\\pm b_n)$ בהחלט/בתנאי',
@@ -5937,7 +5937,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '1',
         number: 1,
-        type: 'proof_short',
+        type: 'proof_theorem',
         topic: 'power_series',
         topics: ['limsup'],
         points: 20,
@@ -6066,7 +6066,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '4',
         number: 4,
-        type: 'proof_short',
+        type: 'compute',
         topic: 'power_series',
         points: 20,
         summary:
@@ -6236,7 +6236,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'compute',
+        type: 'proof_short',
         topic: 'integration_techniques',
         points: 20,
         summary:
@@ -6415,7 +6415,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ב5',
         number: 5,
-        type: 'compute',
+        type: 'proof_short',
         topic: 'integration_techniques',
         points: 20,
         summary:
@@ -6635,7 +6635,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '4',
         number: 4,
-        type: 'proof_short',
+        type: 'compute',
         topic: 'riemann_sums',
         topics: ['power_series'],
         points: 25,
