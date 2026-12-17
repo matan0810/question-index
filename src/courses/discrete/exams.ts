@@ -1305,6 +1305,7 @@ export const EXAMS: ExamEntry[] = [
         points: 23,
         summary:
           'נסחו והוכיחו את משפט Mantel (מספר הצלעות המקסימלי בגרף נטול משולשים, עבור $n$ זוגי)',
+        wording: { text: 'נסחו והוכיחו את משפט Mantel (עבור $n$ זוגי).' },
       },
       {
         id: '2',
@@ -1313,6 +1314,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'planar_graph',
         points: 23,
         summary: 'הוכיחו ש-$K_{3,3}$ אינו מישורי',
+        wording: { text: 'הוכיחו כי $K_{3,3}$ אינו מישורי.' },
       },
 
       {
@@ -1322,6 +1324,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'permutations_combinations',
         points: 7,
         summary: 'מספר הדרכים לחלק את $\\{1,\\ldots,2n\\}$ ל-$n$ זוגות',
+        wording: { text: 'מהו מספר הדרכים לחלק את הקבוצה $\\{1,...,2n\\}$ ל- $n$ זוגות?' },
       },
       {
         id: '4',
@@ -1330,6 +1333,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'relations',
         points: 7,
         summary: 'קבוצה סופית $S$, $|S|=n$ — כמה יחסים על $S$ הם גם רפלקסיביים וגם סימטריים',
+        wording: {
+          text: 'תהי $S$ קבוצה סופית, $|S|=n$. כמה יחסים שהם גם רפלקסיביים וגם סימטריים ניתן להגדיר על $S$?',
+        },
       },
       {
         id: '5',
@@ -1339,6 +1345,9 @@ export const EXAMS: ExamEntry[] = [
         points: 7,
         summary:
           'סדרו את המספרים $\\{1,\\ldots,n^2\\}$ כך שלסדרה המתקבלת אין תת-סדרה מונוטונית באורך $n+1$',
+        wording: {
+          text: 'סדרו את המספרים $\\{1,...,n^2\\}$ כך שלסדרה המתקבלת אין תת-סדרה מונוטונית באורך $n+1$.',
+        },
       },
       {
         id: '6',
@@ -1348,6 +1357,7 @@ export const EXAMS: ExamEntry[] = [
         topics: ['degree_sequence'],
         points: 7,
         summary: 'מבין כל העצים על $\\{1,\\ldots,20\\}$ — לכמה מהם קוטר 18',
+        wording: { text: 'מבין כל העצים על הקודקודים $\\{1,...,20\\}$ לכמה יש קוטר 18?' },
       },
       {
         id: '7',
@@ -1356,6 +1366,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'binomial',
         points: 7,
         summary: 'חשבו $\\sum_{k=0}^{10}\\left(\\tfrac{1}{2}\\right)^k(-1)^k\\binom{10}{k}$',
+        wording: { text: '$\\sum_{k=0}^{10}\\left(\\frac{1}{2}\\right)^k(-1)^k\\binom{10}{k}=$' },
       },
       {
         id: '8',
@@ -1365,6 +1376,9 @@ export const EXAMS: ExamEntry[] = [
         points: 7,
         summary:
           'בכמה דרכים לסדר על ספסל 10 גברים, 10 נשים וילד אחד כך שאין גבר ליד גבר ואין אישה ליד אישה',
+        wording: {
+          text: 'בכמה דרכים ניתן לסדר על ספסל 10 גברים, 10 נשים וילד אחד, אם אסור להושיב גבר ליד גבר ואשה לידה אשה?',
+        },
       },
 
       {
@@ -1375,6 +1389,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'planar_graph',
         points: 6,
         summary: 'אמת/שקר: גרף בעל 5 קדקודים ו-9 צלעות הוא מישורי',
+        wording: { text: 'נכון / לא נכון: גרף בעל 5 קודקודים ו- 9 צלעות הוא מישורי.' },
       },
       {
         id: '10',
@@ -1385,6 +1400,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           'אמת/שקר: בכל סידור של $\\{1,\\ldots,16\\}$ על מעגל קיימים שלושה מספרים רצופים שסכומם 26',
+        wording: {
+          text: 'נכון / לא נכון: נסדר את המספרים $\\{1,...,16\\}$ על מעגל בסדר כלשהוא. אזי קיימים שלושה מספרים רצופים שסכומם 26.',
+        },
       },
       {
         id: '11',
@@ -1394,6 +1412,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'ramsey',
         points: 6,
         summary: 'אמת/שקר: $5<R(3,3)$',
+        wording: { text: 'נכון / לא נכון: $5<R(3,3)$' },
       },
       {
         id: '12',
@@ -1403,6 +1422,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'pigeonhole',
         points: 6,
         summary: 'אמת/שקר: בכל קבוצה של 20 מספרים טבעיים יש שניים שסכומם מתחלק ב-5',
+        wording: {
+          text: 'נכון / לא נכון: בכל קבוצה של 20 מספרים טבעיים, ישנם שני מספרים שסכומם מתחלק ב- 5.',
+        },
       },
       {
         id: '13',
@@ -1413,6 +1435,7 @@ export const EXAMS: ExamEntry[] = [
         topics: ['binomial'],
         points: 6,
         summary: 'אמת/שקר: לכל ראשוני $p>4$ מתקיים $p^2\\mid\\binom{p}{4}$',
+        wording: { text: 'נכון / לא נכון: לכל $4<p$, $p$ ראשוני, $p^2\\mid\\binom{p}{4}$' },
       },
       {
         id: '14',
@@ -1424,6 +1447,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           'אמת/שקר: הגרף המתקבל מ-$K_{25}$ על-ידי הסרת 4 מעגלי המילטון זרים בצלעות מכיל מעגל אוילר',
+        wording: {
+          text: 'נכון / לא נכון: יהי $G$ הגרף המתקבל מ- $K_{25}$ ע"י הסרת 4 מעגלי המילטון זרים בצלעות. אזי יש ב- $G$ מעגל אוילר.',
+        },
       },
     ],
   },
@@ -1474,6 +1500,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'planar_graph',
         points: 23,
         summary: 'נסחו והוכיחו את נוסחת אוילר לגרפים מישוריים',
+        wording: { text: 'נסחו והוכיחו את נוסחת אוילר לגרפים מישוריים.' },
       },
       {
         id: '2',
@@ -1482,6 +1509,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'erdos_szekeres',
         points: 23,
         summary: 'נסחו והוכיחו את משפט ארדש-סקרש על קיום תת-סדרות מונוטוניות',
+        wording: { text: 'נסחו והוכיחו את משפט ארדש-סקרש על קיום תת-סדרות מונוטוניות.' },
       },
 
       {
@@ -1492,6 +1520,7 @@ export const EXAMS: ExamEntry[] = [
         topics: ['binomial'],
         points: 7,
         summary: 'מהו המקדם של $x^5y^3$ בפיתוח $(2+x+y)^{10}$',
+        wording: { text: 'מהו המקדם של $x^5y^3$ בפיתוח של $(2+x+y)^{10}$?' },
       },
       {
         id: '4',
@@ -1501,6 +1530,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['fourth_problem'],
         points: 7,
         summary: 'מספר הפתרונות השלמים של $\\sum_{i=1}^{5}x_i=15$ עם $1\\le x_i\\le 4$',
+        wording: {
+          text: 'מהו מספר הפתרונות השלמים של: $\\sum_{i=1}^{5}x_i=15$ אם $1\\le x_i\\le4$?',
+        },
       },
       {
         id: '5',
@@ -1510,6 +1542,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['trees', 'degree_sequence'],
         points: 7,
         summary: 'כמה עצים יש על $\\{1,\\ldots,10\\}$ עם $d(4)=d(5)=d(6)=3$ ו-$d(1)=d(2)=d(3)=2$',
+        wording: {
+          text: 'כמה עצים על הקודקודים $\\{1,...,10\\}$ ישנם אם:\n$d(1)=d(2)=d(3)=2$, $d(4)=d(5)=d(6)=3$?',
+        },
       },
       {
         id: '6',
@@ -1519,6 +1554,9 @@ export const EXAMS: ExamEntry[] = [
         points: 7,
         summary:
           'קוף עולה סולם בן $n$ שלבים, בכל צעד עולה שלב אחד או שניים — בכמה דרכים יגיע לשלב ה-$n$',
+        wording: {
+          text: 'קוף עולה על סולם בעל $n$ שלבים. בכל שלב הוא עולה צעד אחד או שני צעדים. בכמה דרכים יוכל הקוף להגיע לשלב ה- $n$ בסולם?',
+        },
       },
       {
         id: '7',
@@ -1528,6 +1566,9 @@ export const EXAMS: ExamEntry[] = [
         points: 7,
         summary:
           'בבחירות מועמד אחד זוכה ב-$a$ קולות ומועמד שני ב-$b$ קולות, $b<a$ — בכמה אופנים למנות את הקולות כך שהראשון מוביל לכל אורך המנייה',
+        wording: {
+          text: 'במערכת בחירות זכה מועמד אחד ב- $a$ קולות ומועמד שני ב- $b$ קולות, כך ש: $b<a$. בכמה אופנים ניתן למנות את הקולות כשהמועמד הראשון יוביל לכל אורך המנייה?',
+        },
       },
       {
         id: '8',
@@ -1536,6 +1577,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'permutations_with_repetition',
         points: 7,
         summary: 'בכמה דרכים לסדר בשורה 3 פילים, 2 זברות וחמישה קרנפים',
+        wording: { text: 'בכמה דרכים ניתן לסדר 3 פילים, 2 זברות וחמישה קרנפים בשורה?' },
       },
 
       {
@@ -1547,6 +1589,7 @@ export const EXAMS: ExamEntry[] = [
         topics: ['sets'],
         points: 6,
         summary: 'אמת/שקר: אם $A,B$ קבוצות זרות אזי $|A\\cup B|<|A|+|B|$',
+        wording: { text: 'נכון / לא נכון: תהיינה $A,B$ קבוצות זרות אזי $|A\\cup B|<|A|+|B|$.' },
       },
       {
         id: '10',
@@ -1556,6 +1599,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'divisibility',
         points: 6,
         summary: 'אמת/שקר: לכל $n$ מתקיים $2^n\\mid\\dfrac{(2n)!}{n!}$',
+        wording: { text: 'נכון / לא נכון: לכל $n$: $2^n\\mid\\frac{(2n)!}{n!}$.' },
       },
       {
         id: '11',
@@ -1565,6 +1609,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'ramsey',
         points: 6,
         summary: 'אמת/שקר: עבור $1<m,n$ מתקיים $R(m,n)<R(2,m,n)$',
+        wording: { text: 'נכון / לא נכון: יהיו $1<m,n$ אזי $R(m,n)<R(2,m,n)$' },
       },
       {
         id: '12',
@@ -1575,6 +1620,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           'אמת/שקר: בכל סדרה $a_1,\\ldots,a_{101}$ של מספרים ממשיים שונים קיימת תת-סדרה מונוטונית באורך 11',
+        wording: {
+          text: 'נכון / לא נכון: בסדרה $a_1,...,a_{101}$ של מספרים ממשיים שונים קיימת תת-סדרה מונוטונית באורך 11.',
+        },
       },
       {
         id: '13',
@@ -1586,6 +1634,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           'אמת/שקר: בגרף המתקבל מ-$K_{30}$ בהסרת 2 מעגלי המילטון זרים בצלעות ניתן לכסות את הצלעות ב-15 מסילות זרות בצלעות',
+        wording: {
+          text: 'נכון / לא נכון: יהי $G$ הגרף המתקבל מ- $K_{30}$ ע"י הסרת 2 מעגלי המילטון זרים בצלעות. אזי ניתן לכסות את צלעות $G$ ע"י 15 מסילות זרות בצלעות.',
+        },
       },
       {
         id: '14',
@@ -1596,6 +1647,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           'אמת/שקר: בגרף דו-צדדי $K$-רגולרי ($3<K$, $|V_1|=|V_2|$) קיימים שני זיווגים מושלמים זרים בקשתות',
+        wording: {
+          text: 'נכון / לא נכון: בגרף דו-צדדי $K$ רגולרי, $3<K$, $G(V_1,V_2,E)$, בו $|V_1|=|V_2|$, קיימים שני זיווגים מושלמים זרים בקשתות.',
+        },
       },
     ],
   },
@@ -1646,6 +1700,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'planar_graph',
         points: 23,
         summary: 'הוכיחו ש-$K_5$ אינו מישורי',
+        wording: { text: 'הוכיחו כי $K_5$ איננו מישורי.' },
       },
       {
         id: '2',
@@ -1654,6 +1709,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'euler_path',
         points: 23,
         summary: 'נסחו והוכיחו את משפט אוילר על קיום מעגלים ומסילות אוילר בגרפים',
+        wording: { text: 'נסחו והוכיחו את משפט אוילר הדן בקיום מעגלים ומסילות בגרפים.' },
       },
 
       {
@@ -1664,6 +1720,7 @@ export const EXAMS: ExamEntry[] = [
         topics: ['degree_sequence'],
         points: 7,
         summary: 'מבין כל העצים על $\\{1,\\ldots,15\\}$ — לכמה מהם קוטר 13',
+        wording: { text: 'מבין כל העצים על הקודקודים $\\{1,...,15\\}$ לכמה יש קוטר 13?' },
       },
       {
         id: '4',
@@ -1672,6 +1729,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'permutations_combinations',
         points: 7,
         summary: 'מספר הדרכים לחלק את $\\{1,\\ldots,15\\}$ לחמש שלשות',
+        wording: { text: 'מהו מספר הדרכים לחלק את הקבוצה: $\\{1,...,15\\}$ לשלשות?' },
       },
       {
         id: '5',
@@ -1680,6 +1738,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'graph_basic',
         points: 7,
         summary: 'כמה מעגלים פשוטים ייתכנו לכל היותר בגרף קשיר בעל $n$ קדקודים',
+        wording: { text: 'כמה מעגלים פשוטים ייתכנו לכל היותר בגרף קשיר בעל $n$ קודקודים?' },
       },
       {
         id: '6',
@@ -1688,6 +1747,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'graph_basic',
         points: 7,
         summary: 'כמה גרפים לא-מכוונים שקדקודיהם $\\{1,\\ldots,n\\}$ ישנם',
+        wording: { text: 'כמה גרפים לא מכוונים שקודקודיהם $\\{1,...,n\\}$ ישנם?' },
       },
       {
         id: '7',
@@ -1696,6 +1756,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'trees',
         points: 7,
         summary: 'כמה עצים לא-מתויגים (עד כדי איזומורפיזם) בעלי 5 קדקודים ישנם',
+        wording: { text: 'כמה עצים לא מתוייגים בעלי 5 קודקודים ישנם?' },
       },
       {
         id: '8',
@@ -1705,6 +1766,7 @@ export const EXAMS: ExamEntry[] = [
         topics: ['graph_basic'],
         points: 7,
         summary: 'המספר המזערי של צלעות בגרף קשיר בעל $n$ קדקודים שקוטרו 2',
+        wording: { text: 'מהו המספר המזערי של צלעות בגרף קשיר עם $n$ קודקודים מקוטר 2?' },
       },
 
       {
@@ -1716,6 +1778,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           'אמת/שקר: בגרף קשיר לא-מכוון שבו כל קדקוד בדרגה זוגית ניתן לכוון את הצלעות כך שדרגת היציאה של כל קדקוד שווה לדרגת הכניסה',
+        wording: {
+          text: 'נכון / לא נכון: יהי $G$ גרף קשיר לא מכוון שבו לכל קודקוד דרגה זוגית, אזי ניתן לכוון את צלעות $G$ כך שדרגת היציאה של כל קודקוד תהיה שווה לדרגת הכניסה שלו.',
+        },
       },
       {
         id: '10',
@@ -1725,6 +1790,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'divisibility',
         points: 6,
         summary: 'אמת/שקר: $6^n\\mid\\dfrac{(3n)!}{n!}$',
+        wording: { text: 'נכון / לא נכון: $6^n\\mid\\frac{(3n)!}{n!}$' },
       },
       {
         id: '11',
@@ -1735,6 +1801,7 @@ export const EXAMS: ExamEntry[] = [
         topics: ['sets'],
         points: 6,
         summary: 'אמת/שקר: לכל קבוצות $A,B$ מתקיים $|A\\cup B|=|A|+|B|$',
+        wording: { text: 'נכון / לא נכון: תהיינה $A,B$ קבוצות. אזי: $|A\\cup B|=|A|+|B|$' },
       },
       {
         id: '12',
@@ -1744,6 +1811,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'graph_basic',
         points: 6,
         summary: 'אמת/שקר: גרף בעל $n$ קדקודים ו-$n$ צלעות מכיל מעגל',
+        wording: {
+          text: 'נכון / לא נכון: יהי $G$ גרף בעל $n$ קודקודים ו- $n$ צלעות. אזי $G$ מכיל מעגל.',
+        },
       },
       {
         id: '13',
@@ -1753,6 +1823,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'ramsey',
         points: 6,
         summary: 'אמת/שקר: בכל קבוצה של 7 אנשים יש 3 המכירים זה את זה או 3 שאינם מכירים זה את זה',
+        wording: {
+          text: 'נכון / לא נכון: בכל קבוצה של 7 אנשים יש 3 אנשים שמכירים זה את זה או 3 אנשים שאינם מכירים זה את זה.',
+        },
       },
       {
         id: '14',
@@ -1763,6 +1836,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           'אמת/שקר: ניתן לצבוע את קדקודי מעגל $C$ בעל $n$ קדקודים בשני צבעים כך ששכנים מקבלים צבעים שונים',
+        wording: {
+          text: 'נכון / לא נכון: יהי $C$ גרף מעגלי בעל $n$ קודקודים. אזי ניתן לצבוע את קודקודי $C$ בשני צבעים, כך שלכל שני קודקודים שכנים צבעים שונים.',
+        },
       },
     ],
   },
