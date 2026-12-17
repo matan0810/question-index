@@ -3028,6 +3028,20 @@ export const EXAMS: ExamEntry[] = [
             summary: '(אם $\\mathbb{F}=\\mathbb{C}$) ע"ע ממשיים',
           },
         ],
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{F}=\\mathbb{R}$ או $\\mathbb{F}=\\mathbb{C}$ לבחירתכם. יהי $T:V\\to V$ אופרטור צמוד לעצמו. בשני המקרים ניתן להניח שהפולינום האופייני של האופרטור $T$ מתפרק לגורמים לינאריים.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו כי אם $U\\subseteq V$ תת מרחב $T$-אינווריאנטי, קרי $T(U)\\subseteq U$, אז $U^{\\perp}$ גם הוא $T$-אינווריאנטי.',
+            },
+            { id: 'ב', text: 'הוכיחו כי קיים ל-$V$ בסיס אורתונורמלי של וקטורים עצמיים של $T$.' },
+            {
+              id: 'ג',
+              text: 'בהנחה ש-$\\mathbb{F}=\\mathbb{C}$ הראו כי כל הערכים העצמיים של $T$ הם ממשיים.',
+            },
+          ],
+        },
       },
       {
         id: 'א1',
@@ -3050,6 +3064,19 @@ export const EXAMS: ExamEntry[] = [
             summary: 'ריבוי אלגברי $\\geq$ גאומטרי',
           },
         ],
+        wording: {
+          text: 'יהא $V$ מרחב וקטורי ממימד סופי מעל השדה $\\mathbb{F}$. יהיו $T:V\\to V$ אופרטור ו-$U\\subseteq V$ תת מרחב $T$-אינווריאנטי, קרי $T(U)\\subseteq U$. נסמן ב-$S=T|_U$ את הצמצום של $T$ ל-$U$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו כי הפולינום האופייני $\\chi_S(t)$ של $S$ מחלק את הפולינום האופייני $\\chi_T(t)$ של $T$. כלומר, הראו כי $\\chi_S(t)\\mid\\chi_T(t)$.',
+            },
+            {
+              id: 'ב',
+              text: 'הסיקו: אם $\\lambda$ ערך עצמי של $T$ ו-$V_\\lambda$ המרחב העצמי המתאים, אזי המימד של $V_\\lambda$ אינו עולה על הריבוי האלגברי של $\\lambda$. הערות: א. $V_\\lambda:=\\{v\\in V:\\ Tv=\\lambda v\\}$. ב. הריבוי האלגברי של הערך העצמי $\\lambda$ הוא הריבוי של $\\lambda$ כשורש של הפולינום האופייני $\\chi_T(t)$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב1',
@@ -3059,6 +3086,9 @@ export const EXAMS: ExamEntry[] = [
         points: 21,
         summary:
           "$V=\\mathbb{R}_{\\leq1}[t]$, $\\varphi^1,\\varphi^2\\in V^\\vee$: $\\varphi^1(p)=\\int_{-1}^1 p(t)dt$, $\\varphi^2(p)=\\int_0^1 p(t)dt$. א) $\\mathcal{C}=(\\varphi^1,\\varphi^2)$ בסיס $V^\\vee$; ב) $B$ בסיס $V$: $B^\\vee=\\mathcal{C}$; ג) $\\phi(p)=p(0)+p'(0)$, $[\\phi]_\\mathcal{C}$; ד) $D:V\\to V$ גזירה, $[D^\\vee]_\\mathcal{C}$",
+        wording: {
+          text: "יהי $V=\\mathbb{R}_{\\le1}[t]$ מרחב הפולינומים הממשיים ממעלה קטנה או שווה ל-1. נגדיר שני פונקציונלים לינאריים $\\varphi^1,\\varphi^2\\in V^\\vee$ על $V$ על ידי: $\\varphi^1(p):=\\int_{-1}^1p(t)\\,dt$, $\\varphi^2(p):=\\int_0^1p(t)\\,dt$\nא. הראו כי $\\mathcal{C}=(\\varphi^1,\\varphi^2)$ בסיס של $V^\\vee$.\nב. מצאו בסיס סדור $\\mathcal{B}$ של $V$ כך ש-$\\mathcal{B}^\\vee=\\mathcal{C}$. כלומר, מצאו ל-$V$ בסיס סדור $\\mathcal{B}$ כך ש-$\\mathcal{C}$ הוא הבסיס הדואלי ל-$\\mathcal{B}$.\nג. נגדיר $\\phi\\in V^\\vee$ על ידי: $\\phi(p):=p(0)+p'(0)$, כאשר $p'$ היא הנגזרת של $p$. מצאו את וקטור הקואורדינטות $[\\phi]_{\\mathcal{C}}$ של $\\phi$ ביחס לבסיס הסדור $\\mathcal{C}$.\nד. יהי $D:V\\to V$ אופרטור הגזירה על $V$, כלומר $D(p):=p'$. מצאו את המטריצה $[D^\\vee]_{\\mathcal{C}}$ המייצגת את $D^\\vee$ ביחס לבסיס הסדור $\\mathcal{C}$.",
+        },
       },
       {
         id: 'ג2',
@@ -3092,6 +3122,21 @@ export const EXAMS: ExamEntry[] = [
             summary: 'חשבו $A^{100}$',
           },
         ],
+        wording: {
+          text: 'תהי $A=\\begin{bmatrix}1&0\\\\1+i&i\\end{bmatrix}\\in M_2(\\mathbb{C})$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'מצאו את הפולינום האופייני $\\chi_A(t)$ של $A$ והסיקו כי $A$ ניתנת לליכסון.',
+            },
+            {
+              id: 'ב',
+              text: 'מצאו $D,P\\in M_2(\\mathbb{C})$ כאשר $P$ הפיכה ו-$D$ אלכסונית כך ש-$D=P^{-1}AP$.',
+            },
+            { id: 'ג', text: 'מצאו בסיס של $\\mathbb{C}^2$ המורכב מוקטורים עצמיים של $A$.' },
+            { id: 'ד', text: 'חשבו את $A^{100}$.' },
+          ],
+        },
       },
       {
         id: 'ג3',
@@ -3126,6 +3171,25 @@ export const EXAMS: ExamEntry[] = [
             summary: 'ע"ע ומ"ע של $p_U$, האם לכסין?',
           },
         ],
+        wording: {
+          text: 'יהי $V=\\mathbb{R}^3_{\\mathrm{col}}$ עם המכפלה הפנימית הסטנדרטית. נביט בתת-מרחב $U\\subseteq V$ המוגדר על ידי $U:=\\left\\{\\begin{bmatrix}x\\\\y\\\\z\\end{bmatrix}\\in\\mathbb{R}^3_{\\mathrm{col}}:\\ x+y+z=0\\right\\}$',
+          parts: [
+            { id: 'א', text: 'מצאו בסיס אורתוגונלי ל-$U$.' },
+            { id: 'ב', text: 'מצאו בסיס ל-$U^{\\perp}$ (המשלים הניצב של $U$).' },
+            {
+              id: 'ג',
+              text: 'מצאו את ההטלה האורתוגונלית של $\\begin{bmatrix}2\\\\1\\\\3\\end{bmatrix}$ על $U$.',
+            },
+            {
+              id: 'ד',
+              text: 'חשבו את המרחק של הוקטור $\\begin{bmatrix}2\\\\1\\\\3\\end{bmatrix}$ מ-$U$.',
+            },
+            {
+              id: 'ה',
+              text: 'תהי $p_U:V\\to V$ ההטלה האורתוגונלית על $U$. מצאו את הערכים העצמיים של האופרטור $p_U$ ואת המרחבים העצמיים המתאימים. האם האופרטור $p_U$ לכסין?',
+            },
+          ],
+        },
       },
       {
         id: 'ג4',
@@ -3136,6 +3200,9 @@ export const EXAMS: ExamEntry[] = [
         points: 21,
         summary:
           '$g_A:\\mathbb{R}^3_{col}\\times\\mathbb{R}^3_{col}\\to\\mathbb{R}$, $A=\\begin{pmatrix}1&0&2\\\\0&-1&0\\\\2&0&a\\end{pmatrix}$. א) $D,P\\in M_3(\\mathbb{R})$, $P$ הפיכה, $D$ אלכסונית: $D=P^tAP$; ב) ערך $a$: $g_A$ מנוונת; ג) $\\ker g_A=\\{v: g_A(v,w)=0\\,\\forall w\\}$ — ת"מ של $\\mathbb{R}^3_{col}$; ד) $a$ עם סיגנטורה $(2,1)$, מספר $+$, מספר $-$, מימד הגרעין; ה) $U$ במימד מקסימלי: $g_A$ חיובית בהחלט על $U$',
+        wording: {
+          text: "תהי $A=\\begin{bmatrix}1&0&2\\\\0&-1&0\\\\2&0&a\\end{bmatrix}\\in M_3(\\mathbb{R})$, כאשר $a\\in\\mathbb{R}$, ותהא $g_A:\\mathbb{R}^3_{\\mathrm{col}}\\times\\mathbb{R}^3_{\\mathrm{col}}\\to\\mathbb{R}$ התבנית הבילינארית המוגדרת באמצעות $A$, קרי $g_A(v,w)=v^tAw$ לכל $v,w\\in\\mathbb{R}^3_{\\mathrm{col}}$.\nא. מצאו $D,P\\in M_3(\\mathbb{R})$ כאשר $P$ הפיכה ו-$D$ אלכסונית כך ש-$D=P^tAP$.\nב. מצאו ערך $a\\in\\mathbb{R}$ עבורו התבנית $g_A$ מנוונת.\nג. הגרעין של התבנית הבילינארית $g_A$ מוגדר להיות $\\ker g_A:=\\left\\{v\\in\\mathbb{R}^3_{\\mathrm{col}}:\\ g_A(v,w)=0,\\ \\forall w\\in\\mathbb{R}^3_{\\mathrm{col}}\\right\\}$. זהו תת-מרחב וקטורי של $\\mathbb{R}^3_{\\mathrm{col}}$ (אין צורך להוכיח זאת). עבור הערך של $a$ שמצאתם בסעיף ב', הציגו בסיס ל-$\\ker g_A$.\nד. תנו דוגמה של ערך $a\\in\\mathbb{R}$ עבורו התבנית $g_A$ בעלת סיגנטורה $(2,1)$. כלומר, מצאו $a\\in\\mathbb{R}$ כך שאם מציגים את $g_A$ בבסיס אשר ביחס אליו המטריצה המתקבלת היא אלכסונית, מספר סימני הפלוס במטריצה הוא 2 ומספר סימני המינוס הוא אחד.\nה. עבור הערך שמצאתם בסעיף ד', הציגו בסיס לתת מרחב $U\\subseteq\\mathbb{R}^3_{\\mathrm{col}}$ בעל מימד מקסימלי כך שהתבנית על $U$ חיובית בהחלט, כלומר $0<g_A(u,u)$ לכל $0\\ne u\\in U$. נמקו מדוע המימד של $U$ אכן מקסימלי.",
+        },
       },
       {
         id: 'ג5',
@@ -3146,6 +3213,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           '$g$ ביליניארית סימטרית לא מנוונת על $V$, $T:V\\to V^\\vee$, $(T(w))(v)=g(v,w)$. א) $T$ איזומורפיזם; ב) $T(U^\\perp)=U^0$ לכל ת"מ $U$, כאשר $U^\\perp=\\{v: g(u,v)=0\\ \\forall u\\in U\\}$; ג) $\\mathcal{B}$ אורתונורמלי ביחס ל-$g$ ⟺ $T(\\mathcal{B})$ הבסיס הדואלי ל-$\\mathcal{B}$',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$. תהי $g:V\\times V\\to\\mathbb{F}$ תבנית בילינארית סימטרית לא מנוונת. כמו כן, תהי $T:V\\to V^\\vee$ העתקה המוגדרת על ידי $w\\mapsto g(\\cdot,w)$, קרי $(T(w))(v)=g(v,w)$.\nא. הוכיחו כי $T$ איזומורפיזם.\nב. הוכיחו כי לכל תת מרחב $U\\subseteq V$ מתקיים $T(U^{\\perp})=U^0$, כאשר $U^0$ הינו המאפס של $U$ ב-$V^\\vee$ ו-$U^{\\perp}$ מוגדר על-ידי $U^{\\perp}:=\\{v\\in V:g(u,v)=0\\ \\forall u\\in U\\}$.\nג. בסיס $\\mathcal{B}=(v_1,\\dots,v_n)$ יקרא בסיס אורתונורמלי ביחס ל-$g$ אם $g(v_i,v_j)=\\delta_{ij}$ לכל $1\\le i,j\\le n$. הוכיחו כי בסיס $\\mathcal{B}=(v_1,\\dots,v_n)$ אורתונורמלי ביחס ל-$g$ אם ורק אם $T(\\mathcal{B}):=(Tv_1,\\dots,Tv_n)$ הוא הבסיס הדואלי ל-$\\mathcal{B}$.',
+        },
       },
       {
         id: 'ג6',
@@ -3169,6 +3239,24 @@ export const EXAMS: ExamEntry[] = [
             summary: '$TS=ST$ ⟺ בסיס של ו"ע משותפים',
           },
         ],
+        wording: {
+          text: 'יהא $V$ מרחב מכפלה פנימית ממימד סופי מעל השדה $\\mathbb{C}$. יהיו $T,S:V\\to V$ אופרטורים צמודים לעצמם.',
+          parts: [
+            { id: 'א', text: 'נניח כי $TS=ST$.' },
+            {
+              id: 'א.1',
+              text: 'הראו כי לכל $\\lambda$ ערך עצמי של $T$, המרחב העצמי $V_\\lambda:=\\{v\\in V:\\ Tv=\\lambda v\\}$ הוא $S$-אינווריאנטי (כלומר, $S(V_\\lambda)\\subseteq V_\\lambda$).',
+            },
+            {
+              id: 'א.2',
+              text: 'הראו כי $(V_\\lambda)^{\\perp}$ הוא $T$-אינווריאנטי וגם $S$-אינווריאנטי.',
+            },
+            {
+              id: 'ב',
+              text: 'הוכיחו כי $TS=ST$ אם ורק אם ל-$V$ יש בסיס $\\mathcal{B}=(v_1,\\dots,v_n)$ המורכב מוקטורים עצמיים של $S$ ו-$T$ בו-זמנית (כלומר, קיימים $\\lambda_1,\\dots,\\lambda_n,\\mu_1,\\dots,\\mu_n\\in\\mathbb{C}$ כך שמתקיים $Tv_i=\\lambda_iv_i$ וכן $Sv_i=\\mu_iv_i$ לכל $1\\le i\\le n$).',
+            },
+          ],
+        },
       },
     ],
   },
@@ -3197,6 +3285,9 @@ export const EXAMS: ExamEntry[] = [
         points: 23,
         summary:
           '$(V,\\langle,\\rangle)$ ממ"ס מעל $\\mathbb{R}$, $(v_1,\\ldots,v_n)$ בסיס סדור ל-$V$. הוכיחו: קיים בסיס אורתונורמלי סדור $(u_1,\\ldots,u_n)$ ל-$V$ כך שלכל $1\\leq k\\leq n$: $\\mathrm{span}\\{u_1,\\ldots,u_k\\}=\\mathrm{span}\\{v_1,\\ldots,v_k\\}$',
+        wording: {
+          text: 'יהי $(V,\\langle\\cdot,\\cdot\\rangle)$ מרחב מכפלה פנימית ממימד $n$ מעל $\\mathbb{R}$ ויהי $(v_1,\\dots,v_n)$ בסיס סדור ל-$V$. הוכיחו כי קיים בסיס אורתונורמלי סדור $(u_1,\\dots,u_n)$ ל-$V$ כך שלכל $1\\le k\\le n$ מתקיים $\\mathrm{span}\\{u_1,\\dots,u_k\\}=\\mathrm{span}\\{v_1,\\dots,v_k\\}$.',
+        },
       },
       {
         id: 'א1',
@@ -3206,6 +3297,9 @@ export const EXAMS: ExamEntry[] = [
         points: 23,
         summary:
           '$\\mathbb{F}$ שדה, $V$ ממ"ס, $T:V\\to V$ ל"ל, $k\\in\\mathbb{N}$, $\\lambda_1,\\ldots,\\lambda_k$ ע"ע שונים זה מזה של $T$ עם ו"ע $v_1,\\ldots,v_k$ (כלומר $Tv_i=\\lambda_iv_i$ בהתאמה). הוכיחו $(v_1,\\ldots,v_k)$ בת"ל',
+        wording: {
+          text: 'יהי $\\mathbb{F}$ שדה, $V$ מרחב וקטורי מעל $\\mathbb{F}$ ו-$T:V\\to V$ אופרטור לינארי. יהי $k\\in\\mathbb{N}$ ויהיו $\\lambda_1,\\dots,\\lambda_k\\in\\mathbb{F}$ ערכים עצמיים שונים זה מזה של $T$ עם וקטורים עצמיים $v_1,\\dots,v_k$ בהתאמה (כלומר, $Tv_i=\\lambda_iv_i$). הוכיחו כי $v_1,\\dots,v_k$ בלתי-תלויים לינארית.',
+        },
       },
       {
         id: 'ג2',
@@ -3215,6 +3309,9 @@ export const EXAMS: ExamEntry[] = [
         points: 21,
         summary:
           "$V=\\mathbb{R}_{\\leq2}[x]$, $\\varphi_0,\\varphi_1,\\varphi_2\\in V^\\vee$: $\\varphi_i(p)=p^{(i)}(0)$. א) $\\mathcal{C}=(\\varphi^0,\\varphi^1,\\varphi^2)$ בסיס $V^\\vee$; ב) $B=(p_0,p_1,p_2)$ בסיס $V$: $B^\\vee=\\mathcal{C}$; ג) $\\phi(p)=\\int_0^1 p(t)dt$, $[\\phi]_\\mathcal{C}$; ד) $D:V\\to V$, $D(p)=p'$, $[D^\\vee]_\\mathcal{C}$",
+        wording: {
+          text: "יהי $V=\\mathbb{R}_{\\le2}[x]$ מרחב הפולינומים הממשיים ממעלה קטנה או שווה ל-2. יהיו $\\varphi_0,\\varphi_1,\\varphi_2\\in V^\\vee$ פונקציונלים לינאריים המוגדרים על-ידי $\\varphi_i(p)=p^{(i)}(0)$ כאשר אנחנו מסמנים ב-$p^{(i)}$ את הנגזרת ה-$i$-ית של הפולינום $p$.\nא. הראו כי $\\mathcal{C}=(\\varphi^0,\\varphi^1,\\varphi^2)$ בסיס ל-$V^\\vee$.\nב. מצאו בסיס סדור $\\mathcal{B}=(p_0,p_1,p_2)$ ל-$V$ כך ש-$\\mathcal{B}^\\vee=\\mathcal{C}$. כלומר, מצאו ל-$V$ בסיס סדור $\\mathcal{B}$ כך ש-$\\mathcal{C}$ הוא הבסיס הדואלי ל-$\\mathcal{B}$.\nג. נגדיר $\\phi\\in V^\\vee$ על-ידי $\\phi(p)=\\int_0^1p(t)\\,dt$. מצאו את וקטור הקואורדינטות $[\\phi]_{\\mathcal{C}}$ של $\\phi$ ביחס לבסיס הסדור $\\mathcal{C}$.\nד. יהי $D:V\\to V$ אופרטור הגזירה על $V$, כלומר $D(p):=p'$. מצאו את המטריצה $[D^\\vee]_{\\mathcal{C}}$ המייצגת את $D^\\vee$ ביחס לבסיס הסדור $\\mathcal{C}$.",
+        },
       },
       {
         id: 'ג3',
@@ -3248,6 +3345,21 @@ export const EXAMS: ExamEntry[] = [
             summary: 'חשבו $\\mathrm{tr}(A^{10})$',
           },
         ],
+        wording: {
+          text: 'תהי המטריצה $A\\in M_3(\\mathbb{R})$: $A=\\begin{bmatrix}2&-1&-1\\\\-1&2&-1\\\\-1&-1&2\\end{bmatrix}$.',
+          parts: [
+            { id: 'א', text: 'מצאו את הערכים העצמיים ואת הפולינום האופייני $\\chi_A(t)$ של $A$.' },
+            {
+              id: 'ב',
+              text: 'עבור כל אחד מהערכים העצמיים של $A$, מצאו בסיס אורתונורמלי (ביחס למכפלה הפנימית הסטנדרטית) למרחב העצמי המתאים.',
+            },
+            {
+              id: 'ג',
+              text: 'מצאו $O,D\\in M_3(\\mathbb{R})$ כאשר $O$ אורתוגונלית ו-$D$ אלכסונית כך ש-$D=O^{-1}AO$.',
+            },
+            { id: 'ד', text: 'חשבו את $\\mathrm{tr}(A^{10})$.' },
+          ],
+        },
       },
       {
         id: 'ג4',
@@ -3281,6 +3393,21 @@ export const EXAMS: ExamEntry[] = [
             summary: 'מרחק 1 מ-$W$',
           },
         ],
+        wording: {
+          text: 'יהי $V=\\mathbb{R}_{\\le2}[x]$ מרחב הפולינומים הממשיים ממעלה קטנה או שווה ל-2 עם המכפלה הפנימית המוגדרת על-ידי $\\langle p,q\\rangle=\\int_{-1}^1p(x)q(x)\\,dx$. יהיו $p_1(x)=1,\\ p_2(x)=\\alpha+x,\\ p_3(x)=\\beta+\\gamma x+x^2$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'מצאו את ערכי $\\alpha,\\beta,\\gamma\\in\\mathbb{R}$ עבורם הפולינומים $(p_1,p_2,p_3)$ מהווים בסיס אורתוגונלי ל-$V$.',
+            },
+            {
+              id: 'ב',
+              text: 'יהי $W=\\mathrm{span}\\{x,x^2\\}$. תהי $P_W:V\\to V$ ההטלה האורתוגונלית על תת-המרחב $W$. חשבו את $P_W(1)$ (ההטלה האורתוגונלית של הפולינום הקבוע 1 על התת-מרחב $W$).',
+            },
+            { id: 'ג', text: 'מצאו בסיס ל-$W^{\\perp}$ (המשלים הניצב ל-$W$).' },
+            { id: 'ד', text: 'חשבו את המרחק של הפולינום הקבוע 1 מהתת-מרחב $W$.' },
+          ],
+        },
       },
       {
         id: 'ג5',
@@ -3290,6 +3417,9 @@ export const EXAMS: ExamEntry[] = [
         points: 21,
         summary:
           '$V=M_2(\\mathbb{R})$, $g(A,B)=\\mathrm{tr}(AB)$. א) מטריצה $C$ המייצגת את $g$ ב-$B=(e_{11},e_{12},e_{21},e_{22})$; ב) $P,D\\in M_4(\\mathbb{R})$, $P$ הפיכה, $D$ אלכסונית: $D=P^tCP$; ג) הסיגנטורה של $g$; ד) הסיגנטורה של $g$ לתת-מרחב המטריצות בעלות עקבה 0',
+        wording: {
+          text: 'יהי $V=M_2(\\mathbb{R})$ מרחב המטריצות הממשיות $2\\times2$ ותהי $g:V\\times V\\to\\mathbb{R}$ מוגדרת על-ידי $g(A,B)=\\mathrm{tr}(AB)$ (כאשר $\\mathrm{tr}(C)$ היא העקבה של המטריצה $C$). הפונקציה $g$ הינה תבנית בילינארית סימטרית על $V$ (אין צורך להוכיח זאת).\nא. מצאו את המטריצה $C$ אשר מייצגת את התבנית $g$ ביחס לבסיס הסדור $\\mathcal{B}=(e_{11},e_{12},e_{21},e_{22})$ של $V$ כאשר $e_{ij}\\in M_2(\\mathbb{R})$ הינה המטריצה $2\\times2$ עם 1 בשורה ה-$i$-ית והעמודה ה-$j$-ית ו-0 בשאר המקומות.\nב. מצאו מטריצות $P,D\\in M_4(\\mathbb{R})$ כאשר $P$ הפיכה ו-$D$ אלכסונית כך ש-$P^tCP=D$.\nג. מצאו את הסיגנטורה של התבנית $g$.\nד. מצאו את הסיגנטורה של צמצומה של התבנית $g$ לתת-מרחב המטריצות בעלות עקבה 0.',
+        },
       },
       {
         id: 'ב1',
@@ -3299,6 +3429,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           '$V$ ממ"ס, $W\\subseteq V$ ת"מ, $\\varphi^1,\\ldots,\\varphi^m:V\\to\\mathbb{F}$, $\\psi^i:=\\varphi^i|_W:W\\to\\mathbb{F}$. א) $\\psi^1,\\ldots,\\psi^m$ בת"ל ב-$W^\\vee$ ⟺ $\\varphi^i$ בת"ל; $\\{\\psi^i\\}$ פורשת ⟺ $\\{\\varphi^i\\}$ פורשת; ב) $(\\psi^1,\\ldots,\\psi^k)$ בסיס $W^\\vee$ ⟹ קיים בסיס $(\\varphi^1,\\ldots,\\varphi^n)$ של $V^\\vee$ עם $\\varphi^i|_W=\\psi^i$',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי ממימד סופי מעל שדה $\\mathbb{F}$ ויהי $W\\subseteq V$ תת-מרחב.\nא. יהיו $\\varphi^1,\\dots,\\varphi^m:V\\to\\mathbb{F}$ פונקציונלים לינאריים על $V$. נגדיר פונקציונלים $\\psi^i\\in W^\\vee$ על-ידי $\\psi^i:=\\varphi^i|_W:W\\to\\mathbb{F}$, כלומר, $\\psi^i$ הוא הצמצום של הפונקציונל $\\varphi^i$ לתת-מרחב $W$.\n(א) הוכיחו כי אם $\\psi^1,\\dots,\\psi^m$ הם בלתי-תלויים לינארית (כאיברים ב-$W^\\vee$) אז $\\varphi^1,\\dots,\\varphi^m$ בלתי-תלויים לינארית (כאיברים ב-$V^\\vee$).\n(ב) הוכיחו כי אם $\\{\\varphi^1,\\dots,\\varphi^m\\}$ קבוצה פורשת של $V^\\vee$ אז $\\{\\psi^1,\\dots,\\psi^m\\}$ קבוצה פורשת של $W^\\vee$.\nב. יהי $(\\psi^1,\\dots,\\psi^k)$ בסיס של $W^\\vee$. הוכיחו כי קיים בסיס $(\\varphi^1,\\dots,\\varphi^n)$ ל-$V^\\vee$ כך ש-$\\varphi^i|_W=\\psi^i$ לכל $1\\le i\\le k$.',
+        },
       },
       {
         id: 'ג6',
@@ -3327,6 +3460,20 @@ export const EXAMS: ExamEntry[] = [
             summary: '$B=(I-A)(I+A)^{-1}$ אורתוגונלית, $\\det B=1$',
           },
         ],
+        wording: {
+          text: 'תהי $A\\in M_n(\\mathbb{R})$ מטריצה אנטי-סימטרית, כלומר $A^t=-A$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו כי אם $\\lambda\\in\\mathbb{R}$ ערך עצמי של $A$ אז $\\lambda=0$.',
+            },
+            { id: 'ב', text: 'יהי $c\\in\\mathbb{R}$. הוכיחו כי המטריצה $I+cA$ הפיכה.' },
+            {
+              id: 'ג',
+              text: 'הוכיחו כי $B:=(I-A)(I+A)^{-1}$ היא מטריצה אורתוגונלית ו-$\\det(B)=1$. רמז: לסעיף זה, הוכיחו תחילה את הטענה הבאה אשר עשויה להועיל: תהיינה $C,D\\in M_n(\\mathbb{R})$ כך ש-$D$ הפיכה ומתקיים $CD=DC$. אז גם $CD^{-1}=D^{-1}C$.',
+            },
+          ],
+        },
       },
     ],
   },
