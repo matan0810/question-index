@@ -143,8 +143,8 @@ to answer and the points, with the hours and an optional name; what material is 
 one row folded under the hours (not said, allowed, none), shown on the card once said. "+ הוספת חלק" adds parts (up to
 5, 40 questions in all), each with its own numbers; the points are typed (1–200 a
 part) and need not add up to 100 (Last's paper is 102). Each part reads "שאלות מכל החומר"
-until "שינוי" opens what it asks: chapters, question types, open or multiple choice (where the
-course has both) and, behind one more tap, topics of the chosen chapters. The card shows a row
+until "שינוי" opens what it asks: chapters, question types, the answer format (where the
+course has more than one) and, behind one more tap, topics of the chosen chapters. The card shows a row
 per part with what it asks, and the total when it is not 100; the simulation spreads each
 part's questions over its chapters by how many questions fit, evenly when none do. Nothing is
 sent: a student studying is not asked to write to us (the settings have "כתבו לנו"). The choice
@@ -306,12 +306,15 @@ unknown values are ignored.
   look inside it ("only 2023", "only this lecturer"), held in the address and gone when cleared.
 - Questions whose every topic left the syllabus are hidden unless asked for. A question from a
   reserved exam carries the tag by its source, its text covered (see Reserved exams).
-- The answer format is a fact about the paper, apart from the type: "רב-ברירה" when the
-  student picks the answer from a list without a justification (multiple choice, or true or
-  false to circle), "פתוחה" otherwise (`multipleChoice` on the question). The type still says
-  what is asked, so a multiple-choice count is a "חישוב". A multiple-choice question carries a
-  "רב-ברירה" tag. An address of an old release that filtered by the type "multiple_choice"
-  opens filtered by the format (`typeFormats` in `RENAMED`).
+- The answer format is a fact about the paper, apart from the type (`closed` on the question,
+  the owner, 2026-12-17): "אמריקאית" when the student picks the one right answer of a few,
+  "רב-ברירה" when the student judges each statement of a list, any number of them true (true
+  or false to circle, always/never/sometimes), both without a justification; "פתוחה"
+  otherwise. The type still says what is asked, so a closed count is a "חישוב". A closed
+  question carries its format's tag, and the facet "צורת שאלה" has a small ⓘ that tells the
+  two apart. An address of an old release that filtered by the type "multiple_choice", or by
+  the one closed format "choice" of 1.13, opens filtered by both closed formats
+  (`typeFormats` in `RENAMED`, `OLD_CLOSED_FORMAT`).
 - A question is a card of its own, its chapter's colour along its start edge, so questions
   read apart. A card: where it comes from (year, session, semester, question number, which opens the exam's
   paper), its tags, its text, its points, and the ⋯ menu of marks. The text lists each part
@@ -663,8 +666,8 @@ and shows one of three screens by what is saved.
   form and topics):
   its length in hours and its parts, each with its questions by chapter, how many are answered
   (`choose`) and what the part is worth. A part may keep to some types (`types`) and to
-  multiple-choice or open questions (`multipleChoice`), as a paper whose last part is multiple
-  choice does, and to some topics (`topics`, only from an exam the student described). When the format changes, only it changes; the
+  one answer format (`form`: open, American or multiple choice), as a paper whose last part
+  is closed does, and to some topics (`topics`, only from an exam the student described). When the format changes, only it changes; the
   Overview's exam card takes its length from it. `courseData.test.ts` checks every chapter is
   the course's, every count is above 0, `choose` is no more than the part's questions and the
   parts are worth 100 or more. The shapes now follow each course's newest exam.
@@ -847,7 +850,9 @@ checks it): Discrete Mathematics' old type "recurrence" is not renamed, being st
   a proof or a counterexample, about a family of objects or a given one ("האם $G$ מישורי?
   הוכיחו"). "חישוב": the answer is a number, a formula, a list, a drawing, or a yes or no read
   off a given object by computing (degrees, a finite check), even when the question asks
-  "האם" or "הוכיחו". A multiple-choice question takes the type of what it asks.
+  "האם" or "הוכיחו". A closed question takes the type of what it asks. "אמריקאית": circle
+  the one right answer (2018–2020, 2022–2024 and most of 2006); "רב-ברירה": judge every item
+  (2007, 2009, 2012, 2021 and a few questions of 2006).
 - **Main topic** is what the grader checks; **secondary topics** are the tools the solution
   needs. "הבעיה הרביעית" is identical objects into distinct cells: nonnegative integer
   solutions, multisets, and balls in a row counted by their gaps; with bounds on the cells it
@@ -870,15 +875,14 @@ checks it): Discrete Mathematics' old type "recurrence" is not renamed, being st
 - **Type.** As in Discrete Mathematics: "הוכחה מהקורס" a theorem from the course,
   "הוכחה" a proof of a stated fact, "הוכח או הפרך" a claim to prove or refute (a whole question
   that asks "האם ... ? הוכיחו" included), "חישוב" a value, a limit, a radius or an integral.
-  A question whose parts are unrelated (some papers say so outright) takes the type and main
-  topic of its part א; parts that build on one another take those of the part the others lead
-  to. Proving a reduction formula that is given is "הוכחה";
-  finding one is "חישוב".
-- **Multiple choice** ("רב-ברירה") marks a question answered by choosing, without a
-  justification: Prof. Last's part ג (mark every true statement), the four options of 2006–2012
-  and the yes-or-no part of 2013. A true-or-false part that asks for a proof (2014–2016, 2020) is
-  "הוכח או הפרך" and open. A multiple-choice question takes the type of what it asks: a value
-  to choose is "חישוב", a statement to judge "הוכח או הפרך".
+  Every subpart carries its own type and main topic (the owner, 2026-12-17), so a question
+  whose parts ask different things counts under each; the question's own type and topic are
+  those it had before.
+- **Closed questions.** "אמריקאית": one right answer of four, 2006–2012. "רב-ברירה": the
+  yes-or-no part of 2013 and Prof. Last's part ג from 2017 (mark every true statement; 2017
+  has no library file and is taken to be like the rest). A true-or-false part that asks for a
+  proof (2014–2016, 2020) is "הוכח או הפרך" and open. A closed question takes the type of
+  what it asks: a value to choose is "חישוב", a statement to judge "הוכח או הפרך".
 - **Main topic** is what the grader checks; **secondary topics** are the tools the solution
   needs. A limit of an integral with variable bounds is the fundamental theorem (L'Hôpital
   secondary when the limit is a 0/0 quotient); $\sum a_nb_n$ taken term by term (Dirichlet,

@@ -20,15 +20,23 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - A lecturer who is not listed: "המרצה שלי לא ברשימה" builds your exam. Simply, one part of
   questions, how many to answer and the points; or exactly, in parts, each with its own
   points (they may add up to more than 100), and, if you open it, its chapters, question types,
-  open or multiple choice, and topics. Whether material is allowed is one more row, folded
+  answer format, and topics. Whether material is allowed is one more row, folded
   until opened. The card and the simulation follow it.
 - "כתבו לנו" in the settings: a few words to us about the course, a lecturer missing or a
   format that changed.
+- Calculus 2 (80132): every part of a question (351 parts) has its own type and topic, as in
+  the other courses, so a question whose parts ask different things is found and counted under
+  each.
 
 ### Changed
 
 - The list of the other lecturers' formats under the Calculus 2 exam card is gone: the choice
   of lecturer replaces it. The simulation's line now says "במבנה של המבחן", without "האחרון".
+- Closed questions are of two kinds: "אמריקאית", one right answer of a few, and "רב-ברירה",
+  judge every statement, any number true. Each carries its own tag and is its own choice under
+  "צורת שאלה", which has a small ⓘ that tells them apart. Calculus 2 has 32 American questions
+  (2006–2012) and 125 multiple choice; Discrete Mathematics 88 and 33. A saved address that
+  filtered the closed questions shows both.
 
 - Calculus 2 (80132): the recurring questions checked again against all 43 exams. The 14 families
   gained the questions found in the newly added exams, and 22 new families were added (Leibniz's
@@ -49,10 +57,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   points the way the line reads.
 - Calculus 2 (80132): every exam read again against its paper. One formula was wrong (31.01.19,
   question 3: $n^{1/5}$, not $n^{1/2}$), and one condition (02.07.15: $[a,b)$, not $(a,b)$). The
-  type of 13 questions and the topic of 6 were corrected by the rules in DESIGN.md: a question
-  whose parts are unrelated follows its part א, a radius is "חישוב", and $\sum a_nb_n$ taken
-  term by term is basic series. Two 2017 questions with no paper to check are marked so; the
-  2013 exams no longer show a duration their papers do not give.
+  type of 5 questions was corrected by the types' meaning in DESIGN.md, and 6 questions about
+  $\sum a_nb_n$ taken term by term (Dirichlet, Abel) moved from the product of series to basic
+  series. Two 2017 questions with no paper to check are marked so; the 2013 exams no longer
+  show a duration their papers do not give.
 
 ## [1.13.0] - 2026-12-17
 
