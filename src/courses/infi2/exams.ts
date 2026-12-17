@@ -3601,6 +3601,9 @@ export const EXAMS: ExamEntry[] = [
         points: 30,
         summary:
           'משפט מרטנס: $\\sum a_n\\to A$ בהחלט, $\\sum b_n\\to B$ ⟹ מכפלת קושי $\\sum d_n$ מתכנסת ל-$AB$',
+        wording: {
+          text: 'יהיו $\\sum_{n=0}^{\\infty}a_n$ ו-$\\sum_{n=0}^{\\infty}b_n$ שני טורים המתכנסים ל-$A$ ו-$B$ בהתאמה ונניח גם ש-$\\sum_{n=0}^{\\infty}a_n$ מתכנס בהחלט. לכל $n\\in\\mathbb{N}\\cup\\{0\\}$ נסמן $d_n=\\sum_{i=0}^{n}a_ib_{n-i}$ (באופן שקול: $d_n=\\sum_{i+j=n}a_ib_j$). הוכיחו שהטור $\\sum_{n=0}^{\\infty}d_n$ מתכנס וסכומו שווה למכפלה $A\\cdot B$.',
+        },
       },
       {
         id: 'א2',
@@ -3631,6 +3634,20 @@ export const EXAMS: ExamEntry[] = [
             summary: 'רציפה ⟹ אינטגרבילית',
           },
         ],
+        wording: {
+          text: 'יהיו $a,b\\in\\mathbb{R}$ כך ש-$a<b$ ותהי $f:[a,b]\\to\\mathbb{R}$ פונקציה חסומה על $[a,b]$. לכל חלוקה $P=\\{x_0,x_1,\\ldots,x_n\\}$ של $[a,b]$ יהי $\\lambda(P)$ פרמטר החלוקה ונסמן לכל $1\\leqslant i\\leqslant n$: $W_i=\\sup_{x_{i-1}\\leqslant x\\leqslant x_i}f(x)-\\inf_{x_{i-1}\\leqslant x\\leqslant x_i}f(x)$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו ש-$f$ אינטגרבילית על $[a,b]$ אם ורק אם $\\lim_{\\lambda(P)\\to0}\\sum_{i=1}^{n}W_i(x_i-x_{i-1})=0$.',
+            },
+            {
+              id: 'ב',
+              text: 'הוכיחו שאם $f$ מונוטונית על $[a,b]$ אזי $f$ אינטגרבילית על $[a,b]$.',
+            },
+            { id: 'ג', text: 'הוכיחו שאם $f$ רציפה על $[a,b]$ אזי $f$ אינטגרבילית על $[a,b]$.' },
+          ],
+        },
       },
       {
         id: 'ב3',
@@ -3654,6 +3671,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$a_p=\\sum_{n\\ge2}\\frac1{n^p}$: $\\sum_pa_p$ מתכנס',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $2\\leqslant p\\in\\mathbb{N}$. הוכיחו כי $\\sum_{n=2}^{\\infty}\\frac{1}{n^p}$ מתכנס.',
+            },
+            {
+              id: 'ב',
+              text: 'לכל $2\\leqslant p\\in\\mathbb{N}$ נסמן $a_p=\\sum_{n=2}^{\\infty}\\frac{1}{n^p}$. הוכיחו שהטור $\\sum_{p=2}^{\\infty}a_p$ מתכנס.',
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -3678,6 +3707,15 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\lim\\sum_{k=1}^n\\frac1{\\sqrt{3n^2+2kn-k^2}}$',
           },
         ],
+        wording: {
+          parts: [
+            { id: 'א', text: 'חשבו: $\\int\\frac{1}{\\sqrt{3+2x-x^2}}\\,dx$.' },
+            {
+              id: 'ב',
+              text: "יהי $n\\in\\mathbb{N}$. היעזרו בסעיף א' כדי לחשב את הגבול: $\\lim_{n\\to\\infty}\\sum_{k=1}^{n}\\frac{1}{\\sqrt{3n^2+2kn-k^2}}$.",
+            },
+          ],
+        },
       },
       {
         id: 'ב5',
@@ -3709,6 +3747,20 @@ export const EXAMS: ExamEntry[] = [
             summary: 'דוגמה: $f$ רציפה ו-$g_n$ לא במ"ש',
           },
         ],
+        wording: {
+          text: 'נתונה פונקציה רציפה $f:\\mathbb{R}\\to\\mathbb{R}$. נגדיר סדרת פונקציות $g_n:\\mathbb{R}\\to\\mathbb{R}$ ע"י $g_n(x)=f\\left(x+\\frac{1}{n}\\right)$.',
+          parts: [
+            { id: 'א', text: 'הוכיחו ש-$(g_n)_{n=1}^{\\infty}$ מתכנסת נקודתית ב-$\\mathbb{R}$.' },
+            {
+              id: 'ב',
+              text: 'הוכיחו שאם $f$ רציפה במידה שווה ב-$\\mathbb{R}$ אזי $(g_n)_{n=1}^{\\infty}$ מתכנסת במידה שווה ב-$\\mathbb{R}$.',
+            },
+            {
+              id: 'ג',
+              text: 'תנו דוגמא לפונקציה רציפה $f:\\mathbb{R}\\to\\mathbb{R}$ כך שהסדרה $(g_n)_{n=1}^{\\infty}$ איננה מתכנסת במידה שווה ב-$\\mathbb{R}$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -3718,6 +3770,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'improper_int',
         points: 4,
         summary: '$f=(x^3+\\frac1{\\sqrt x})e^{-x}$: התכנסות $\\int_1^\\infty f$ ו-$\\int_0^1f$',
+        wording: {
+          text: 'תהי $f:(0,\\infty)\\to\\mathbb{R}$ המוגדרת על ידי $f(x)=\\left(x^3+\\frac{1}{\\sqrt{x}}\\right)e^{-x}$. אזי מתקיים:',
+          parts: [
+            { id: 'א', text: '$\\int_1^{\\infty}f(x)\\,dx$ מתבדר.' },
+            { id: 'ב', text: '$\\int_1^{\\infty}f(x)\\,dx$ מתכנס.' },
+            { id: 'ג', text: '$\\int_0^1f(x)\\,dx$ מתבדר.' },
+            { id: 'ד', text: '$\\int_0^1f(x)\\,dx$ מתכנס.' },
+          ],
+        },
       },
       {
         id: 'ג7',
@@ -3727,6 +3788,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'series_alt',
         points: 4,
         summary: 'הספרה העשרונית הראשונה של $\\sum\\frac{(-1)^{n-1}}{n^7}$',
+        wording: {
+          text: 'הסיפרה העשרונית הראשונה אחרי הנקודה של $\\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}}{n^7}$ היא:',
+          parts: [
+            { id: 'א', text: '$0$' },
+            { id: 'ב', text: '$1$' },
+            { id: 'ג', text: '$4$' },
+            { id: 'ד', text: '$9$' },
+          ],
+        },
       },
       {
         id: 'ג8',
@@ -3736,6 +3806,27 @@ export const EXAMS: ExamEntry[] = [
         topic: 'limsup',
         points: 4,
         summary: '$a_n$ חסומה: אילו גרירות בין כמתים ו-$\\limsup a_n$ לעומת $M$ נכונות',
+        wording: {
+          text: 'תהי $(a_n)_{n=1}^{\\infty}$ סדרה חסומה ויהי $M\\in\\mathbb{R}$. אזי מתקיים:',
+          parts: [
+            {
+              id: 'א',
+              text: '$(\\forall N\\in\\mathbb{N}\\ \\ \\exists n>N\\ \\ a_n>M)\\Rightarrow\\limsup_{n\\to\\infty}a_n\\geqslant M$.',
+            },
+            {
+              id: 'ב',
+              text: '$(\\exists N\\in\\mathbb{N}\\ \\ \\forall n>N\\ \\ a_n<M)\\Rightarrow\\limsup_{n\\to\\infty}a_n<M$.',
+            },
+            {
+              id: 'ג',
+              text: '$\\limsup_{n\\to\\infty}a_n<M\\Rightarrow(\\exists N\\in\\mathbb{N}\\ \\ \\forall n>N\\ \\ a_n<M)$.',
+            },
+            {
+              id: 'ד',
+              text: '$\\limsup_{n\\to\\infty}a_n>M\\Rightarrow(\\forall N\\in\\mathbb{N}\\ \\ \\exists n>N\\ \\ a_n>M)$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג9',
@@ -3746,6 +3837,15 @@ export const EXAMS: ExamEntry[] = [
         points: 4,
         summary:
           'פונקציית רימן $f$ ודיריכלה $D$: אילו מ-$D$, $f$, $Df$, $\\sqrt f$ אינטגרביליות ב-$[0,1]$',
+        wording: {
+          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ פונקצית רימן: $f(x)=\\frac{1}{q}$ אם $x=\\frac{p}{q}\\in\\mathbb{Q}$, כאשר $\\frac{p}{q}$ שבר מצומצם (reduced), ו-$f(x)=0$ אם $x\\notin\\mathbb{Q}$.\nותהי $D:\\mathbb{R}\\to\\mathbb{R}$ פונקצית דיריכלה: $D(x)=1$ אם $x\\in\\mathbb{Q}$, ו-$D(x)=0$ אם $x\\notin\\mathbb{Q}$.\nאלו מבין הפונקציות הבאות הן אינטגרביליות על $[0,1]$?',
+          parts: [
+            { id: 'א', text: '$D(x)$' },
+            { id: 'ב', text: '$f(x)$' },
+            { id: 'ג', text: '$D(x)f(x)$' },
+            { id: 'ד', text: '$\\sqrt{f(x)}$' },
+          ],
+        },
       },
       {
         id: 'ג10',
@@ -3755,6 +3855,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'taylor',
         points: 4,
         summary: '$P$ פולינום טיילור מסדר 2 של $e^x$ סביב 1: $P(0)$',
+        wording: {
+          text: 'יהי $P(x)=P_{2,e^x,1}(x)$ פולינום טיילור מסדר $2$ סביב $1$ של הפונקציה $f(x)=e^x$. ערכו של $P(0)$ הוא:',
+          parts: [
+            { id: 'א', text: '$1$' },
+            { id: 'ב', text: '$\\frac{e}{2}$' },
+            { id: 'ג', text: '$\\frac{3e}{2}$' },
+            { id: 'ד', text: '$\\frac{5e}{2}$' },
+          ],
+        },
       },
       {
         id: 'ג11',
@@ -3764,6 +3873,18 @@ export const EXAMS: ExamEntry[] = [
         topic: 'improper_int',
         points: 4,
         summary: '$f$ רציפה ב-$[1,\\infty)$: אילו תנאים מבטיחים התכנסות $\\int_1^\\infty f(x^2)dx$',
+        wording: {
+          text: 'תהי $f:[1,\\infty)\\to\\mathbb{R}$ רציפה. אלו מהתנאים הבאים מבטיחים את התכנסותו של $\\int_1^{\\infty}f(x^2)\\,dx$?',
+          parts: [
+            { id: 'א', text: '$\\lim_{x\\to\\infty}(x\\,f(x))=1$.' },
+            { id: 'ב', text: '$f$ מונוטונית ו-$\\int_1^{\\infty}f(x)\\,dx$ מתכנס.' },
+            { id: 'ג', text: '$f$ מונוטונית ו-$\\int_1^{\\infty}(f(x))^3\\,dx$ מתכנס.' },
+            {
+              id: 'ד',
+              text: 'קיים $0<T\\in\\mathbb{R}$ כך ש-$f(x+T)=f(x)$ עבור כל $1\\leqslant x$ ו-$\\int_1^{1+T}f(x)\\,dx=0$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג12',
@@ -3775,6 +3896,15 @@ export const EXAMS: ExamEntry[] = [
         points: 4,
         summary:
           '$\\sum\\frac{a_n}n$ מתכנס: מה נכון בהכרח (תת-סדרה חסומה, $\\sum a_n/n^2$, $\\liminf a_n\\le0$, $\\limsup<\\infty$)',
+        wording: {
+          text: 'נתונה סדרה $(a_n)_{n=1}^{\\infty}$ כך שהטור $\\sum_{n=1}^{\\infty}\\frac{a_n}{n}$ מתכנס. אזי בהכרח:',
+          parts: [
+            { id: 'א', text: 'לסדרה $(a_n)_{n=1}^{\\infty}$ יש תת-סדרה חסומה.' },
+            { id: 'ב', text: '$\\sum_{n=1}^{\\infty}\\frac{a_n}{n^2}$ מתכנס.' },
+            { id: 'ג', text: '$\\liminf_{n\\to\\infty}a_n\\leqslant0$.' },
+            { id: 'ד', text: '$\\limsup_{n\\to\\infty}a_n<\\infty$.' },
+          ],
+        },
       },
       {
         id: 'ג13',
@@ -3784,6 +3914,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'power_series',
         points: 4,
         summary: '$\\sum a_nx^n$ עם רדיוס $R\\in\\mathbb R$: גרירות בין $\\lim a_n$ ל-$R$',
+        wording: {
+          text: 'תהי $(a_n)_{n=0}^{\\infty}$ סדרה ויהי $R\\in\\mathbb{R}$ רדיוס ההתכנסות של הטור $\\sum_{n=0}^{\\infty}a_nx^n$. אזי:',
+          parts: [
+            { id: 'א', text: '$\\lim_{n\\to\\infty}a_n=\\infty$ גורר $R=0$.' },
+            { id: 'ב', text: '$R<1$ גורר $\\lim_{n\\to\\infty}|a_n|=\\infty$.' },
+            { id: 'ג', text: '$\\lim_{n\\to\\infty}a_n=2$ גורר $R=1$.' },
+            { id: 'ד', text: '$1<R$ גורר $\\lim_{n\\to\\infty}a_n=0$.' },
+          ],
+        },
       },
     ],
   },
@@ -3843,6 +3982,19 @@ export const EXAMS: ExamEntry[] = [
             summary: 'הזנב $r_m$: $0\\le(-1)^mr_m$ ו-$|r_m|\\le a_{m+1}$',
           },
         ],
+        wording: {
+          text: 'תהי $(a_n)_{n=1}^{\\infty}$ סדרה של מספרים ממשיים חיוביים השואפת מונוטונית לאפס.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו שהטור $\\sum_{n=1}^{\\infty}(-1)^{n+1}a_n$ מתכנס ושמתקיים $0\\leqslant\\sum_{n=1}^{\\infty}(-1)^{n+1}a_n\\leqslant a_1$.',
+            },
+            {
+              id: 'ב',
+              text: 'לכל $m\\in\\mathbb{N}\\cup\\{0\\}$ נסמן $r_m=\\sum_{n=m+1}^{\\infty}(-1)^{n+1}a_n$. הוכיחו ש-$|r_m|\\leqslant a_{m+1}$ וכן ש-$0\\leqslant(-1)^mr_m$.',
+            },
+          ],
+        },
       },
       {
         id: 'א2',
@@ -3866,6 +4018,16 @@ export const EXAMS: ExamEntry[] = [
             summary: '$f$ אינטגרבילית ו-$\\int f_n\\to\\int f$',
           },
         ],
+        wording: {
+          text: 'יהיו $a,b\\in\\mathbb{R}$ ($a<b$) ותהי $(f_n)_{n=1}^{\\infty}$ סדרה של פונקציות אינטגרביליות על $[a,b]$ המתכנסת במידה שווה על $[a,b]$ לפונקציה $f$.',
+          parts: [
+            { id: 'א', text: 'הוכיחו ש-$f$ חסומה על $[a,b]$.' },
+            {
+              id: 'ב',
+              text: 'הוכיחו ש-$f$ אינטגרבילית על $[a,b]$ ומתקיים $\\lim_{n\\to\\infty}\\int_a^bf_n(x)\\,dx=\\int_a^bf(x)\\,dx$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב3',
@@ -3890,6 +4052,19 @@ export const EXAMS: ExamEntry[] = [
             summary: 'הוכיחו או הפריכו: $\\sum a_n$ מתכנס ⟺ $\\sum k^2a_{k^2}$ מתכנס',
           },
         ],
+        wording: {
+          text: 'תהי $(a_n)_{n=1}^{\\infty}$ סדרה מונוטונית יורדת של ממשיים חיוביים.',
+          parts: [
+            {
+              id: 'א',
+              text: 'תהי $(n_k)_{k=1}^{\\infty}$ סדרה עולה ממש של מספרים טבעיים שעבורה קיים $M\\in\\mathbb{R}$ כך ש-$n_{k+1}-n_k\\leqslant M(n_k-n_{k-1})$ עבור כל $k$ טבעי. הוכיחו כי הטור $\\sum_{n=1}^{\\infty}a_n$ מתכנס אם ורק אם הטור $\\sum_{k=1}^{\\infty}(n_{k+1}-n_k)a_{n_k}$ מתכנס.',
+            },
+            {
+              id: 'ב',
+              text: 'הוכיחו או הפריכו: הטור $\\sum_{n=1}^{\\infty}a_n$ מתכנס אם ורק אם הטור $\\sum_{k=1}^{\\infty}k^2a_{k^2}$ מתכנס.',
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -3913,6 +4088,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\int_a^b(t-a)^n(t-b)^ndt$ בהצבה ליניארית',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'לכל $n\\in\\mathbb{N}\\cup\\{0\\}$ נסמן: $I_n=\\int_{-1}^1(1-x^2)^n\\,dx$. היעזרו באינטגרציה בחלקים כדי למצוא כלל נסיגה בין $I_{n+1}$ ל-$I_n$. קבלו ביטוי מפורש של $I_n$ (בלי סימן האינטגרל).',
+            },
+            {
+              id: 'ב',
+              text: "יהיו $a,b\\in\\mathbb{R}$ כך ש-$a<b$ ויהי $n\\in\\mathbb{N}\\cup\\{0\\}$. היעזרו בסעיף א' ובהצבה לינארית כדי לחשב ביטוי מפורש ל-$\\int_a^b(t-a)^n(t-b)^n\\,dx$.",
+            },
+          ],
+        },
       },
       {
         id: 'ב5',
@@ -3937,6 +4124,16 @@ export const EXAMS: ExamEntry[] = [
             summary: 'מתכנסת במ"ש ב-$[a,b]$',
           },
         ],
+        wording: {
+          text: 'נתונה פונקציה רציפה $f:\\mathbb{R}\\to\\mathbb{R}$. נגדיר סדרת פונקציות $g_n:\\mathbb{R}\\to\\mathbb{R}$ על ידי $\\forall x\\in\\mathbb{R}\\quad g_n(x)=\\sum_{i=0}^{n-1}\\frac{1}{n}f\\left(x+\\frac{i}{n}\\right)$.',
+          parts: [
+            { id: 'א', text: 'הוכיחו ש-$(g_n)_{n=1}^{\\infty}$ מתכנסת נקודתית ב-$\\mathbb{R}$.' },
+            {
+              id: 'ב',
+              text: 'יהיו $a,b\\in\\mathbb{R}$ כך ש-$a<b$. הוכיחו ש-$(g_n)_{n=1}^{\\infty}$ מתכנסת במידה שווה ב-$[a,b]$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -3947,6 +4144,24 @@ export const EXAMS: ExamEntry[] = [
         points: 4,
         summary:
           '$a_n>0$, $b_n=\\int_0^{1+a_n}x^{n-1}dx$: גרירות בין $\\liminf/\\limsup$ של $na_n$, $nb_n$, $a_n$ והתכנסות $b_n$',
+        wording: {
+          text: 'תהי $(a_n)_{n=1}^{\\infty}$ סדרה של ממשיים חיוביים. הסדרה $(b_n)_{n=1}^{\\infty}$ מוגדרת על ידי $b_n=\\int_0^{1+a_n}x^{n-1}\\,dx$. אזי:',
+          parts: [
+            { id: 'א', text: '$1\\leqslant\\liminf_{n\\to\\infty}(nb_n)$.' },
+            {
+              id: 'ב',
+              text: '$0<\\liminf_{n\\to\\infty}(a_n)$ גורר $\\lim_{n\\to\\infty}b_n=\\infty$.',
+            },
+            {
+              id: 'ג',
+              text: '$(b_n)_{n=1}^{\\infty}$ מתכנסת גורר $\\limsup_{n\\to\\infty}(na_n)\\leqslant1$.',
+            },
+            {
+              id: 'ד',
+              text: '$\\limsup_{n\\to\\infty}(nb_n)<\\infty$ גורר $\\lim_{n\\to\\infty}a_n=0$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג7',
@@ -3957,6 +4172,24 @@ export const EXAMS: ExamEntry[] = [
         points: 4,
         summary:
           '$f$ רציפה ב-$[1,\\infty)$: $\\int f(e^t)e^tdt$, $\\int fe^{-x}$ ל-$f$ חסומה, $\\int f\\sin x$, ו-$\\lim f=L$ ⟹ $L=0$',
+        wording: {
+          text: 'תהי $f:[1,\\infty)\\to\\mathbb{R}$ רציפה.',
+          parts: [
+            {
+              id: 'א',
+              text: '$\\int_1^{\\infty}f(x)\\,dx$ מתכנס אם ורק אם $\\int_0^{\\infty}f(e^t)e^t\\,dt$ מתכנס.',
+            },
+            { id: 'ב', text: 'אם $f$ חסומה, אזי $\\int_1^{\\infty}f(x)e^{-x}\\,dx$ מתכנס.' },
+            {
+              id: 'ג',
+              text: 'אם $\\int_1^{\\infty}f(x)\\,dx$ מתכנס, אזי $\\int_1^{\\infty}f(x)\\sin(x)\\,dx$ מתכנס.',
+            },
+            {
+              id: 'ד',
+              text: 'אם $\\int_1^{\\infty}f(x)\\,dx$ מתכנס ו-$\\lim_{x\\to\\infty}f(x)=L\\in\\mathbb{R}$, אזי $L=0$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג8',
@@ -3966,6 +4199,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'lhopital',
         points: 4,
         summary: '$\\lim_{x\\to0}\\frac1x\\ln\\frac{e^x-1}x$',
+        wording: {
+          text: 'ערכו של הגבול $\\lim_{x\\to0}\\left(\\frac{1}{x}\\ln\\left(\\frac{e^x-1}{x}\\right)\\right)$ הוא:',
+          parts: [
+            { id: 'א', text: '$\\frac{1}{2}$' },
+            { id: 'ב', text: '$\\frac{e}{2}$' },
+            { id: 'ג', text: '$2$' },
+            { id: 'ד', text: '$\\frac{2}{e}$' },
+          ],
+        },
       },
       {
         id: 'ג9',
@@ -3975,6 +4217,27 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_sequences',
         points: 4,
         summary: 'אילו ניסוחים שקולים לכך ש-$f_n$ אינה מתכנסת במ"ש ל-$f$ (כמתים)',
+        wording: {
+          text: 'תהי $(f_n)_{n=1}^{\\infty}$ סדרה של פונקציות המוגדרות על $[0,1]$. אלו מהפסוקים הבאים שקולים לכך ש-$(f_n)_{n=1}^{\\infty}$ איננה מתכנסת במידה שווה ל-$f:[0,1]\\to\\mathbb{R}$ על $[0,1]$?',
+          parts: [
+            {
+              id: 'א',
+              text: '$\\exists\\varepsilon>0\\quad\\forall n\\in\\mathbb{N}\\quad\\sup_{x\\in[0,1]}|f_n(x)-f(x)|\\geqslant\\varepsilon$.',
+            },
+            {
+              id: 'ב',
+              text: '$\\forall\\varepsilon>0\\quad\\exists n\\in\\mathbb{N}\\quad\\sup_{x\\in[0,1]}|f_n(x)-f(x)|\\geqslant\\varepsilon$.',
+            },
+            {
+              id: 'ג',
+              text: '$\\forall\\varepsilon>0\\quad\\exists N\\in\\mathbb{N}\\quad\\forall n>N\\quad\\exists x\\in[0,1]\\quad|f_n(x)-f(x)|\\geqslant\\varepsilon$.',
+            },
+            {
+              id: 'ד',
+              text: '$\\exists\\varepsilon>0\\quad\\forall N\\in\\mathbb{N}\\quad\\exists n>N\\quad\\exists x\\in[0,1]\\quad|f_n(x)-f(x)|\\geqslant\\varepsilon$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג10',
@@ -3984,6 +4247,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'integration_techniques',
         points: 4,
         summary: '$\\int_{2\\pi t}^{2\\pi(t+1)}\\cos^3x\\,dx$',
+        wording: {
+          text: 'יהי $t\\in\\mathbb{R}$. ערכו של האינטגרל $\\int_{2\\pi t}^{2\\pi(t+1)}\\cos^3(x)\\,dx$ הוא:',
+          parts: [
+            { id: 'א', text: '$2\\pi+t$' },
+            { id: 'ב', text: '$2\\pi t$' },
+            { id: 'ג', text: '$0$' },
+            { id: 'ד', text: '$1$' },
+          ],
+        },
       },
       {
         id: 'ג11',
@@ -3994,6 +4266,15 @@ export const EXAMS: ExamEntry[] = [
         topics: ['riemann_int'],
         points: 4,
         summary: '$h(x)=\\int_a^{f(x)}g$: רציפות, גזירות ואינטגרביליות של $h$, $f$, $g$',
+        wording: {
+          text: 'תהי $f:[0,1]\\to\\mathbb{R}$ פונקציה אינטגרבילית ויהיו $a,b\\in\\mathbb{R}$ כך ש-$a\\leqslant f(x)\\leqslant b$ עבור כל $x$ ב-$[0,1]$. תהי $g:[a,b]\\to\\mathbb{R}$ פונקציה אינטגרבילית ותהי $h:[0,1]\\to\\mathbb{R}$ המוגדרת על ידי $h(x)=\\int_a^{f(x)}g(t)\\,dt$.',
+          parts: [
+            { id: 'א', text: 'אם $f$ רציפה על $[0,1]$ אזי $h$ בהכרח רציפה על $[0,1]$.' },
+            { id: 'ב', text: 'אם $h$ גזירה על $[0,1]$ אז $g$ בהכרח רציפה על $[a,b]$.' },
+            { id: 'ג', text: 'אם $h$ רציפה על $[0,1]$ אז $f$ בהכרח רציפה על $[0,1]$.' },
+            { id: 'ד', text: '$h$ בהכרח אינטגרבילית על $[0,1]$.' },
+          ],
+        },
       },
       {
         id: 'ג12',
@@ -4004,6 +4285,27 @@ export const EXAMS: ExamEntry[] = [
         points: 4,
         summary:
           'רדיוס $R$: משפט אבל ($R=1$, $\\lim_{x\\uparrow1}$), מקדמים מחזוריים, $a_n=a^{\\sqrt n}$',
+        wording: {
+          text: 'תהי $(a_n)_{n=0}^{\\infty}$ סדרה של ממשיים שאיננה זהותית אפס ויהי $R\\in\\mathbb{R}$ רדיוס ההתכנסות של הטור $\\sum_{n=0}^{\\infty}a_nx^n$. אזי:',
+          parts: [
+            {
+              id: 'א',
+              text: 'אם $R=1$ והגבול $\\lim_{x\\uparrow1}\\left(\\sum_{n=0}^{\\infty}a_nx^n\\right)$ קיים ב-$\\mathbb{R}$, אזי $\\sum_{n=0}^{\\infty}a_n$ מתכנס.',
+            },
+            {
+              id: 'ב',
+              text: 'אם $R=1$ ו-$\\sum_{n=0}^{\\infty}a_n$ מתכנס, אזי הגבול $\\lim_{x\\uparrow1}\\left(\\sum_{n=0}^{\\infty}a_nx^n\\right)$ קיים ב-$\\mathbb{R}$.',
+            },
+            {
+              id: 'ג',
+              text: 'אם קיים $k\\in\\mathbb{N}$ כך ש-$a_{n+k}=a_n$ עבור כל $n\\in\\mathbb{N}\\cup\\{0\\}$ אזי $R=1$.',
+            },
+            {
+              id: 'ד',
+              text: 'אם קיים $0<a\\in\\mathbb{R}$ כך ש-$a_n=a^{\\sqrt{n}}$ עבור כל $n\\in\\mathbb{N}\\cup\\{0\\}$ אזי $R=1$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג13',
@@ -4014,6 +4316,18 @@ export const EXAMS: ExamEntry[] = [
         points: 4,
         summary:
           'אילו תנאים מבטיחים התכנסות $\\sum a_nb_n$ ($b_n=(-1)^n$, $b_n\\to0$, התכנסות בהחלט)',
+        wording: {
+          text: 'יהיו $(a_n)_{n=1}^{\\infty}$ ו-$(b_n)_{n=1}^{\\infty}$ סדרות נתונות. אלו מהתנאים הבאים מבטיחים את התכנסותו של הטור $\\sum_{n=1}^{\\infty}a_nb_n$?',
+          parts: [
+            { id: 'א', text: '$\\sum_{n=0}^{\\infty}a_n$ טור חסום וגם $b_n=(-1)^n$.' },
+            { id: 'ב', text: '$\\sum_{n=0}^{\\infty}a_n$ טור חיובי מתכנס וגם $b_n=(-1)^n$.' },
+            { id: 'ג', text: '$\\sum_{n=0}^{\\infty}a_n$ מתכנס וגם $\\lim_{n\\to\\infty}b_n=0$.' },
+            {
+              id: 'ד',
+              text: '$\\sum_{n=0}^{\\infty}a_n$ מתכנס בהחלט וגם $\\lim_{n\\to\\infty}b_n=0$.',
+            },
+          ],
+        },
       },
     ],
   },
