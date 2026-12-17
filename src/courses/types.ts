@@ -166,6 +166,8 @@ export interface ShapePart {
   types?: string[];
   /** Only multiple-choice questions (true) or only open ones (false); either when unset. */
   multipleChoice?: boolean;
+  /** Only questions on one of these topics (`TOPIC_HE` keys); any topic when unset. */
+  topics?: string[];
 }
 
 /**

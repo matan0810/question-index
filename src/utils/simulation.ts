@@ -1,7 +1,7 @@
 // A practice exam in real time: composed from past exams to the course's shape, or one kept
 // clean for it. Pure, so the screens only display. Rules: DESIGN.md, "Simulation".
 import { bump } from './aggregate';
-import type { Exam, ExamShape, FullQuestion } from '../courses/types';
+import type { Exam, ExamShape, FullQuestion, ShapePart } from '../courses/types';
 import { paperSections } from './examPaper';
 import { examsNewestFirst } from './examTime';
 import { questionKey } from './keys';
@@ -48,8 +48,17 @@ export function withCounts(shape: ExamShape, counts: readonly (readonly number[]
     const total = chapters.reduce((n, c) => n + c.questions, 0);
     if (!total) return [];
     const choose = part.choose === undefined ? undefined : Math.min(part.choose, total);
+    // What the part asks of its questions stays: changing a count changes only the count.
+    const { types, multipleChoice, topics } = part;
     return [
-      { ...(choose === undefined ? {} : { choose }), points: each * (choose ?? total), chapters },
+      {
+        ...(choose === undefined ? {} : { choose }),
+        points: each * (choose ?? total),
+        chapters,
+        ...(types ? { types } : {}),
+        ...(multipleChoice === undefined ? {} : { multipleChoice }),
+        ...(topics ? { topics } : {}),
+      },
     ];
   });
   return { hours: shape.hours, parts };
@@ -61,13 +70,24 @@ function drawable(exams: readonly Exam[], reserved: ReadonlySet<string>) {
   return presentQuestions(open).filter((f) => !f.question.chapters);
 }
 
-/** How many questions each chapter can give a simulation. */
+/** What a part asks of its questions besides their chapter: their types, form and topics. */
+export type PartFilter = Pick<ShapePart, 'types' | 'multipleChoice' | 'topics'>;
+
+/** Whether a question may stand in a part. */
+export const fitsPart = (part: PartFilter, q: FullQuestion): boolean =>
+  (!part.types || part.types.includes(q.type)) &&
+  (part.multipleChoice === undefined || part.multipleChoice === (q.multipleChoice === true)) &&
+  (!part.topics || questionTopics(q).some((t) => part.topics?.includes(t)));
+
+/** How many questions each chapter can give a simulation, of those a part may ask. */
 export function chapterSupply(
   exams: readonly Exam[],
   reserved: ReadonlySet<string>,
+  filter: PartFilter = {},
 ): Map<string, number> {
   const supply = new Map<string, number>();
-  for (const f of drawable(exams, reserved)) bump(supply, f.question.chapter);
+  for (const f of drawable(exams, reserved))
+    if (fitsPart(filter, f.question)) bump(supply, f.question.chapter);
   return supply;
 }
 
@@ -108,9 +128,7 @@ export function composeExam(
   return shape.parts.map((part) => {
     const points = pointsEach(part);
     const questions: SimQuestion[] = [];
-    const fits = (q: FullQuestion) =>
-      (!part.types || part.types.includes(q.type)) &&
-      (part.multipleChoice === undefined || part.multipleChoice === (q.multipleChoice === true));
+    const fits = (q: FullQuestion) => fitsPart(part, q);
     for (const { chapter, questions: count } of part.chapters)
       for (let i = 0; i < count; i++) {
         const found = pick(chapter, fits);

@@ -33,6 +33,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Fixed
 
+- In a simulation, changing how many questions a chapter gives dropped what the part asks of
+  them: Calculus 2's proof part could be given any question, and its multiple-choice part an
+  open one.
 - An implication arrow (⟹) between Hebrew words and a formula pointed backwards, from the
   conclusion to the premise, in Calculus 2 and Linear Algebra 2 (about 350 places); it now
   points the way the line reads.

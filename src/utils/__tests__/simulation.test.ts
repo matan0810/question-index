@@ -213,6 +213,13 @@ describe('the student’s own shape', () => {
     expect(withCounts(shape, [[0, 0, 0]]).parts).toEqual([]);
     expect(withCounts(shape, [[3, 6, 1]]).parts[0]?.choose).toBe(8);
   });
+
+  it('keeps what a part asks of its questions: their types, form and topics', () => {
+    const asked = { types: ['proof_theorem'], multipleChoice: false, topics: ['limsup'] };
+    const first = shape.parts[0] ?? { points: 0, chapters: [] };
+    const fewer = withCounts({ hours: 3, parts: [{ ...first, ...asked }] }, [[1, 1, 1]]);
+    expect(fewer.parts[0]).toMatchObject(asked);
+  });
 });
 
 describe('a reserved exam as it was set', () => {
