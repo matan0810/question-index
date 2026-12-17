@@ -1320,6 +1320,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'cayley_hamilton',
         points: 20,
         summary: 'הוכיחו את משפט קיילי-המילטון: $f_T(T)=0$',
+        wording: {
+          text: 'הוכיחו את משפט קיילי המילטון: נניח ש-$V$ הוא מרחב וקטורי ממימד סופי מעל $\\mathbb{C}$ ו-$T:V\\to V$ העתקה לינארית. נסמן ב-$f_T$ את הפולינום האופייני של $T$. אזי $f_T(T)=0$.',
+        },
       },
       {
         id: 'ג1',
@@ -1342,6 +1345,15 @@ export const EXAMS: ExamEntry[] = [
             summary: 'כל מ"מ פנימית ממ"ס יש לה בסיס אורתונורמלי',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו את משפט גרם-שמידט: יהי $V$ מרחב מכפלה פנימית. תהי $(v_1,\\dots,v_m)$ קבוצה בלתי תלויה לינארית של וקטורים ב-$V$. אזי קיימת קבוצה אורתונורמלית $(e_1,\\dots,e_m)$ של וקטורים ב-$V$ כך ש-$\\mathrm{span}(v_1,\\dots,v_j)=\\mathrm{span}(e_1,\\dots,e_j)$ עבור $j=1,\\dots,m$.',
+            },
+            { id: 'ב', text: 'הוכיחו שלכל מרחב מכפלה פנימית סוף מימדי יש בסיס אורתונורמלי.' },
+          ],
+        },
       },
       {
         id: 'ג2',
@@ -1350,6 +1362,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'spectral_theorem_complex',
         points: 20,
         summary: '$V$ מ"פ מרוכב ממ"ס: $T$ נורמלית ⟺ $T$ לכסינה בבסיס אורתונורמלי',
+        wording: {
+          text: 'נניח ש-$V$ הוא מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{C}$ ו-$T:V\\to V$ העתקה לינארית. הוכיחו כי $T$ העתקה נורמלית אם ורק אם $T$ לכסינה בבסיס אורתונורמלי.',
+        },
       },
       {
         id: 'ג3',
@@ -1373,6 +1388,16 @@ export const EXAMS: ExamEntry[] = [
             summary: 'חשבו $\\mathrm{tr}(A^{2011})$',
           },
         ],
+        wording: {
+          text: 'תהי $A\\in M_4(\\mathbb{R})$ נתונה על-ידי: $A=\\begin{pmatrix}2&0&0&1\\\\0&1&0&0\\\\0&0&1&0\\\\1&0&0&2\\end{pmatrix}$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'לכסנו אורתוגונלית את $A$. כלומר, מצאו מטריצה אורתוגונלית $O\\in M_4(\\mathbb{R})$ ומטריצה אלכסונית $D\\in M_4(\\mathbb{R})$ כך ש-$O^{-1}\\cdot A\\cdot O=D$.',
+            },
+            { id: 'ב', text: 'חשבו את $\\mathrm{trace}(A^{2011})$.' },
+          ],
+        },
       },
       {
         id: 'ב1',
@@ -1402,6 +1427,20 @@ export const EXAMS: ExamEntry[] = [
             summary: "מצאו את צורת ז'ורדן של $T$ (ללא בסיס מז'רדן)",
           },
         ],
+        wording: {
+          text: "נגדיר העתקה $T:\\mathbb{C}_2[x]\\to\\mathbb{C}_2[x]$ על-ידי: $T(p(x))=p'(x)+p(x+1)$ (אם $p(x)=a_2x^2+a_1x+a_0$ אז $p'(x)=2a_2x+a_1$).",
+          parts: [
+            { id: 'א', text: 'מצאו את הפולינום האופייני $f_T(x)$ של $T$.' },
+            {
+              id: 'ב',
+              text: 'מצאו את הערכים העצמיים של $T$. עבור כל אחד מהערכים העצמיים מצאו בסיס למרחב הנפרש על ידי הוקטורים העצמיים של $T$. האם $T$ לכסינה?',
+            },
+            {
+              id: 'ג',
+              text: "מצאו את צורת ג'ורדן של $T$. נמקו. (אין צורך למצוא בסיס בו $T$ מיוצגת על-ידי מטריצת ג'ורדן אלא רק את הצורה עצמה.)",
+            },
+          ],
+        },
       },
       {
         id: 'ג4',
@@ -1432,6 +1471,20 @@ export const EXAMS: ExamEntry[] = [
             summary: 'נקודה ב-$U$ הקרובה ל-$(1,2,3)$ ומרחק',
           },
         ],
+        wording: {
+          text: 'יהי $V=\\mathbb{R}^3$ עם המכפלה הפנימית הסטנדרטית. נגדיר מישור ב-$V$ על-ידי $U=\\left\\{\\begin{pmatrix}x\\\\y\\\\z\\end{pmatrix}\\in\\mathbb{R}^3\\mid x-2z=0\\right\\}$. $U$ תת-מרחב של $V$. תהי $P_U:V\\to V$ ההטלה האורתוגונלית על $U$.',
+          parts: [
+            { id: 'א', text: 'מצאו את המטריצה שמייצגת את $P_U$ לפי הבסיס הסטנדרטי של $V$.' },
+            {
+              id: 'ב',
+              text: 'מצאו את הערכים העצמיים של $P_U$. עבור כל אחד מהערכים העצמיים מצאו בסיס למרחב הנפרש על ידי הוקטורים העצמיים של $P_U$. האם $P_U$ לכסינה?',
+            },
+            {
+              id: 'ג',
+              text: 'מה היא הנקודה הקרובה ביותר לנקודה $p=\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}$ שנמצאת על המישור $U$? מה המרחק בין $p$ ל-$U$?',
+            },
+          ],
+        },
       },
       {
         id: 'ג5',
@@ -1440,6 +1493,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'spectral_theorem_real',
         points: 6,
         summary: '$A\\in M_n(\\mathbb{R})$ סימטרית, $A^{10}=I$ ⟹ $A^2=I$',
+        wording: {
+          text: 'תהי $A\\in M_n(\\mathbb{R})$ מטריצה סימטרית. נניח כי $A^{10}=I$. הוכיחו כי $A^2=I$.',
+        },
       },
       {
         id: 'ב2',
@@ -1448,6 +1504,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'projection_reflection',
         points: 6,
         summary: '$P:V\\to V$ עם $P^2=P$ ⟹ $V=\\ker P\\oplus\\mathrm{Im}\\,P$',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי ממימד סופי. תהי $P:V\\to V$ העתקה לינארית המקיימת $P^2=P$. הוכיחו: $V=\\ker P\\oplus\\mathrm{Im}P$.',
+        },
       },
       {
         id: 'ב3',
@@ -1457,6 +1516,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           'מספר מקסימלי של מטריצות נילפוטנטיות $3\\times3$ מעל $\\mathbb{C}$ שאף שתיים לא דומות',
+        wording: {
+          text: 'מהו המספר המקסימלי של מטריצות נילפוטנטיות $3\\times3$ מעל $\\mathbb{C}$ שאף שתיים מהן אינן דומות? נמקו.',
+        },
       },
       {
         id: 'ג6',
@@ -1466,6 +1528,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['cauchy_schwarz'],
         points: 6,
         summary: '$T:V\\to V$ אוניטרי ⟹ $|\\langle Tv,v\\rangle|\\leq\\|v\\|^2$',
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{C}$. תהי $T:V\\to V$ העתקה לינארית אוניטרית. הוכיחו ש-$|\\langle Tv,v\\rangle|\\le\\|v\\|^2$ לכל $v\\in V$.',
+        },
       },
       {
         id: 'א2',
@@ -1474,6 +1539,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'invariant_subspace',
         points: 6,
         summary: '$W$ $T$-אינווריאנטי ⟹ קיים $U$ $T$-אינווריאנטי עם $V=W\\oplus U$?',
+        wording: {
+          text: 'הוכיחו או תנו דוגמא נגדית: יהי $V$ מרחב וקטורי ממימד סופי מעל השדה $\\mathbb{F}$. תהי $T:V\\to V$ העתקה לינארית ויהי $W\\subseteq V$ תת-מרחב $T$-אינווריאנטי. אזי קיים תת-מרחב $U\\subseteq V$ גם כן $T$-אינווריאנטי כך ש-$V=W\\oplus U$.',
+        },
       },
       {
         id: 'א3',
@@ -1482,6 +1550,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'self_adjoint',
         points: 6,
         summary: 'כל ע"ע של $T:V\\to V$ ממשיים (מעל $\\mathbb{C}$) ⟹ $T=T^*$?',
+        wording: {
+          text: 'הוכיחו או תנו דוגמא נגדית: יהי $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{C}$. תהי $T:V\\to V$ העתקה לינארית. אם כל הערכים העצמיים של $T$ הם ממשיים, אז $T=T^*$.',
+        },
       },
     ],
   },
@@ -1529,6 +1600,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\dim V$ ע"ע שונים ⟹ $T$ לכסין',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תהי $T:V\\to V$ העתקה לינארית, $v_1,\\dots,v_n$ וקטורים עצמיים של $T$ השייכים לערכים עצמיים שונים $\\lambda_1,\\dots,\\lambda_n$. הוכיחו ש-$(v_1,\\dots,v_n)$ בלתי תלויים לינארית.',
+            },
+            {
+              id: 'ב',
+              text: 'יהי $V$ מרחב וקטורי ממימד סופי. הוכיחו שאם להעתקה לינארית $T:V\\to V$ יש $\\dim V$ ערכים עצמיים שונים אזי $T$ לכסינה.',
+            },
+          ],
+        },
       },
       {
         id: 'ג1',
@@ -1553,6 +1636,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'הוכיחו $(T^*)^*=T$ ו-$(TS)^*=S^*T^*$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'יהי $\\varphi$ פונקציונל לינארי על מרחב מכפלה פנימית ממימד סופי $V$. הוכיחו כי קיים $v\\in V$ יחיד כך ש-$\\varphi(u)=\\langle u,v\\rangle$ לכל $u\\in V$. שימו לב: יש להוכיח קיום ויחידות.',
+            },
+            {
+              id: 'ב',
+              text: 'יהיו $V,U,W$ מרחבי מכפלה פנימית ממימד סופי. יהיו $T:V\\to W$ ו-$S:U\\to V$ העתקות לינארית. הוכיחו ש-$(T^*)^*=T$ וכן ש-$(TS)^*=S^*T^*$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב1',
@@ -1576,6 +1671,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$T$ הפיכה מעל $\\mathbb{C}$ ⟹ ל-$T$ יש שורש ריבועי',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תהי $N:V\\to V$ העתקה לינארית נילפוטנטית. הוכיחו של-$I+N$ יש שורש ריבועי.',
+            },
+            {
+              id: 'ב',
+              text: 'יהי $V$ מרחב וקטורי ממימד סופי מעל $\\mathbb{C}$. תהי $T:V\\to V$ העתקה לינארית הפיכה. הוכיחו של-$T$ יש שורש ריבועי.',
+            },
+          ],
+        },
       },
       {
         id: 'ג2',
@@ -1599,6 +1706,16 @@ export const EXAMS: ExamEntry[] = [
             summary: 'חשבו את הפולינום האופייני של $A^{23}$',
           },
         ],
+        wording: {
+          text: 'תהי $A\\in M_3(\\mathbb{R})$ נתונה על-ידי $\\begin{pmatrix}2&-1&-1\\\\-1&2&-1\\\\-1&-1&2\\end{pmatrix}$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'לכסנו אורתוגונלית את $A$. כלומר, מצאו מטריצה אורתוגונלית $O\\in M_3(\\mathbb{R})$ ומטריצה אלכסונית $D\\in M_3(\\mathbb{R})$ כך ש-$O^{-1}\\cdot A\\cdot O=D$.',
+            },
+            { id: 'ב', text: 'חשבו את הפולינום האופייני של $A^{23}$.' },
+          ],
+        },
       },
       {
         id: 'ב2',
@@ -1622,6 +1739,16 @@ export const EXAMS: ExamEntry[] = [
             summary: 'ע"ע, בסיסים למ"ע, האם $T$ לכסינה?',
           },
         ],
+        wording: {
+          text: 'יהי $V=M_2(\\mathbb{R})$ מרחב וקטורי מעל $\\mathbb{R}$. תהי $T:V\\to V$ העתקה לינארית המוגדרת על-ידי $T(A)=A^t$.',
+          parts: [
+            { id: 'א', text: 'מצאו את הפולינום האופייני של $T$.' },
+            {
+              id: 'ב',
+              text: 'מצאו את הערכים העצמיים של $T$. עבור כל אחד מהערכים העצמיים מצאו בסיס למרחב הנפרש על ידי הוקטורים העצמיים של $T$. האם $T$ לכסינה?',
+            },
+          ],
+        },
       },
       {
         id: 'ב3',
@@ -1631,6 +1758,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           "$A=\\begin{pmatrix}0&1&1&1&0\\\\0&0&1&1&1\\\\0&0&0&0&0\\\\0&0&0&0&0\\\\0&0&0&0&0\\end{pmatrix}$: מצאו $J$ בצורת ז'ורדן ו-$P$ הפיכה כך ש-$P^{-1}AP=J$",
+        wording: {
+          text: "נתונה המטריצה\n$A=\\begin{pmatrix}0&1&1&1&0\\\\0&0&1&1&1\\\\0&0&0&0&0\\\\0&0&0&0&0\\\\0&0&0&0&0\\end{pmatrix}.$\nמצאו מטריצה $J$ בצורת ז'ורדן ומטריצה הפיכה $P$ כך ש-$P^{-1}AP=J$.\n(מציאת צורת ז'ורדן $J$ ללא המטריצה המז'רדנת $P$ תזכה ב-5 נקודות).",
+        },
       },
       {
         id: 'ג3',
@@ -1639,6 +1769,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'normal_operator',
         points: 6,
         summary: '$T:V\\to V$ נורמלי, $T^{2011}=0$ ⟹ $T=0$',
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{C}$ ותהי $T:V\\to V$ העתקה לינארית נורמלית. נניח ש-$T^{2011}=0$. הוכיחו כי $T=0$.',
+        },
       },
       {
         id: 'ג4',
@@ -1647,6 +1780,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'adjoint_operator',
         points: 6,
         summary: 'הוכיחו $(\\mathrm{Im}\\,T)^\\perp=\\ker(T^*)$',
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית סוף מימדי. תהי $T:V\\to V$ העתקה לינארית. הוכיחו ש-$(\\mathrm{Im}T)^\\perp=\\ker(T^*)$.',
+        },
       },
       {
         id: 'ב4',
@@ -1657,6 +1793,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$A=\\begin{pmatrix}2&3&\\sqrt{2}i&\\sqrt{2}i\\\\4&5&\\sqrt{2}i&\\sqrt{2}i\\\\0&0&1&1\\\\0&0&4&1\\end{pmatrix}$: ע"ע $\\lambda_1,\\ldots,\\lambda_4$. חשבו $\\sum\\lambda_i$ ו-$\\prod\\lambda_i$',
+        wording: {
+          text: 'תהי $A\\in M_4(\\mathbb{C})$ המטריצה הבאה:\n$A=\\begin{pmatrix}2&3&\\sqrt2i&\\sqrt2i\\\\4&5&\\sqrt2i&\\sqrt2i\\\\0&0&1&1\\\\0&0&4&1\\end{pmatrix}.$\nיהיו $\\lambda_1,\\lambda_2,\\lambda_3,\\lambda_4$ הערכים העצמיים של $A$ כולל ריבוי. חשבו את $\\lambda_1+\\lambda_2+\\lambda_3+\\lambda_4$ ואת $\\lambda_1\\lambda_2\\lambda_3\\lambda_4$.\n(רמז: ניתן לפתור כמעט בלי חישובים.)',
+        },
       },
       {
         id: 'ג5',
@@ -1666,6 +1805,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$T$ צמוד לעצמו: א) $T-\\lambda I$ אינה הפיכה לאיזה $\\lambda$? ב) $T-\\lambda I$ הפיכה לכל $|\\lambda|\\neq1$? ג) $T-\\lambda I$ הפיכה לכל $\\lambda\\notin\\mathbb{R}$?',
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{C}$. תהי $T:V\\to V$ העתקה לינארית צמודה לעצמה. עבור כל אחת מהטענות רישמו אם היא נכונה או לא נכונה. נמקו בקצרה.\nא. קיים $\\lambda\\in\\mathbb{C}$ כך ש-$T-\\lambda I$ אינה הפיכה.\nב. $T-\\lambda I$ הפיכה לכל $\\lambda\\in\\mathbb{C}$ המקיים $|\\lambda|\\ne1$.\nג. $T-\\lambda I$ הפיכה לכל $\\lambda\\in\\mathbb{C}$ המקיים $\\lambda\\notin\\mathbb{R}$.',
+        },
       },
       {
         id: 'ג6',
@@ -1675,6 +1817,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['invariant_subspace'],
         points: 6,
         summary: '$S,T$ מתחלפות ⟹ $\\ker S$ הוא $T$-אינווריאנטי',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי ממימד סופי. תהיינה $S,T:V\\to V$ העתקות מתחלפות. הוכיחו ש-$\\ker(S)$ הוא תת-מרחב $T$-אינווריאנטי.',
+        },
       },
       {
         id: 'ב5',
@@ -1685,6 +1830,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           'האם $A=\\begin{pmatrix}0&1&0&0\\\\0&0&0&0\\\\0&0&0&1\\\\0&0&0&0\\end{pmatrix}$ ו-$B=\\begin{pmatrix}0&1&0&0\\\\0&0&1&0\\\\0&0&0&0\\\\0&0&0&0\\end{pmatrix}$ דומות?',
+        wording: {
+          text: 'תהיינה $A=\\begin{pmatrix}0&1&0&0\\\\0&0&0&0\\\\0&0&0&1\\\\0&0&0&0\\end{pmatrix}$ ו-$B=\\begin{pmatrix}0&1&0&0\\\\0&0&1&0\\\\0&0&0&0\\\\0&0&0&0\\end{pmatrix}$. האם $A$ ו-$B$ דומות? נמקו.',
+        },
       },
     ],
   },
@@ -1732,6 +1880,16 @@ export const EXAMS: ExamEntry[] = [
             summary: 'אי-שוויון המשולש',
           },
         ],
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית ממימד סופי.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו ש-$\\|\\langle u,v\\rangle\\|\\le\\|u\\|\\|v\\|$ לכל $u,v\\in V$.',
+            },
+            { id: 'ב', text: 'הוכיחו ש-$\\|u+v\\|\\le\\|u\\|+\\|v\\|$ לכל $u,v\\in V$.' },
+          ],
+        },
       },
       {
         id: 'ג2',
@@ -1762,6 +1920,23 @@ export const EXAMS: ExamEntry[] = [
             summary: '$T$ נורמלי ⟹ ו"ע לע"ע שונים אורתוגונליים',
           },
         ],
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית ממימד סופי.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו שאם $T:V\\to V$ העתקה לינארית צמודה לעצמה אזי כל הערכים העצמיים של $T$ הם ממשיים.',
+            },
+            {
+              id: 'ב',
+              text: 'נניח ש-$T:V\\to V$ העתקה לינארית נורמלית. הוכיחו שאם $v\\in V$ הוא וקטור עצמי של הערך העצמי $\\lambda$, אזי $v$ הוא גם וקטור עצמי של $T^*$ עם הערך העצמי $\\bar\\lambda$.',
+            },
+            {
+              id: 'ג',
+              text: 'הוכיחו שאם $T:V\\to V$ העתקה לינארית נורמלית, אז וקטורים עצמיים של $T$ ששייכים לערכים עצמיים שונים הם אורתוגונלים.',
+            },
+          ],
+        },
       },
       {
         id: 'א1',
@@ -1771,6 +1946,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           '$V$ ממ"ס מעל $\\mathbb{C}$, $T:V\\to V$ ⟹ קיים בסיס שביחס אליו $T$ מטריצה משולשת עליונה',
+        wording: {
+          text: 'הוכיחו: יהי $V$ מרחב וקטורי ממימד סופי מעל $\\mathbb{C}$. תהי $T:V\\to V$ העתקה לינארית. אזי קיים בסיס ל-$V$ שביחס אליו $T$ מיוצגת על ידי מטריצה משולשית עליונה.',
+        },
       },
       {
         id: 'ג3',
@@ -1794,6 +1972,16 @@ export const EXAMS: ExamEntry[] = [
             summary: 'חשבו $\\mathrm{tr}(A^{32})$',
           },
         ],
+        wording: {
+          text: 'תהי $A\\in M_5(\\mathbb{C})$ נתונה על-ידי $A=\\begin{pmatrix}-1&2&0&0&0\\\\2&2&0&0&0\\\\0&0&0&0&0\\\\0&0&0&3&-i\\\\0&0&0&i&3\\end{pmatrix}$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'לכסנו אוניטרית את $A$. כלומר, מצאו מטריצה אוניטרית $U\\in M_5(\\mathbb{C})$ ומטריצה אלכסונית $D\\in M_5(\\mathbb{C})$ כך ש-$U^{-1}\\cdot A\\cdot U=D$.',
+            },
+            { id: 'ב', text: 'חשבו את $tr(A^{32})$.' },
+          ],
+        },
       },
       {
         id: 'ב1',
@@ -1804,6 +1992,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           "הוכיחו שאף אחת מהמטריצות $\\begin{pmatrix}1&0&1\\\\0&1&0\\\\0&0&1\\end{pmatrix}$, $\\begin{pmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{pmatrix}$, $\\begin{pmatrix}1&0&1\\\\1&1&0\\\\0&1&1\\end{pmatrix}$, $\\begin{pmatrix}-1&0&1\\\\1&-1&0\\\\0&1&1\\end{pmatrix}$ אינה דומה לאחרת (רמז: צורת ז'ורדן)",
+        wording: {
+          text: "הוכיחו שאף אחת מהמטריצות הבאות איננה דומה לאחרות:\n$\\begin{pmatrix}1&0&1\\\\0&1&0\\\\0&0&1\\end{pmatrix};\\quad\\begin{pmatrix}1&1&0\\\\0&1&1\\\\0&0&1\\end{pmatrix};\\quad\\begin{pmatrix}1&0&1\\\\1&1&0\\\\0&1&1\\end{pmatrix};\\quad\\begin{pmatrix}-1&0&1\\\\1&-1&0\\\\0&1&1\\end{pmatrix};$\nרמז: במידת הצורך השתמשו בצורת ז'ורדן.",
+        },
       },
       {
         id: 'ג4',
@@ -1813,6 +2004,9 @@ export const EXAMS: ExamEntry[] = [
         points: 15,
         summary:
           '$V=M_2(\\mathbb{R})$ עם $\\langle A,B\\rangle=\\mathrm{tr}(B^TA)$: גרם-שמידט על $v_1=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}, v_2=\\begin{pmatrix}1&1\\\\1&0\\end{pmatrix}, v_3=\\begin{pmatrix}1&1\\\\0&0\\end{pmatrix}, v_4=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$',
+        wording: {
+          text: 'יהי $V=M_2(\\mathbb{R})$ מרחב וקטורי. נגדיר עליו את המכפלה הפנימית הבאה: $\\langle A,B\\rangle=tr(B^T\\cdot A)$.\nבצעו תהליך גרם-שמידט לבסיס הבא וקבלו בסיס אורתונורמלי ל-$V$.\n$v_1=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix};\\quad v_2=\\begin{pmatrix}1&1\\\\1&0\\end{pmatrix};\\quad v_3=\\begin{pmatrix}1&1\\\\0&0\\end{pmatrix};\\quad v_4=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix};$',
+        },
       },
       {
         id: 'ג5',
@@ -1836,6 +2030,19 @@ export const EXAMS: ExamEntry[] = [
             summary: '$T$ חיובי ⟹ $T^k$ חיובי',
           },
         ],
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית ממימד סופי. הוכיחו את הטענות הבאות:',
+          parts: [
+            {
+              id: 'א',
+              text: 'סכום כל שני אופרטורים לינאריים חיוביים על $V$ הוא אופרטור לינארי חיובי.',
+            },
+            {
+              id: 'ב',
+              text: 'אם $T:V\\to V$ הוא אופרטור לינארי חיובי, אז גם $T^k$ הוא אופרטור לינארי חיובי לכל מספר שלם חיובי $k$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -1844,6 +2051,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'orthogonal_operator',
         points: 6,
         summary: '$S:\\mathbb{R}^3\\to\\mathbb{R}^3$ אורתוגונלי ⟹ קיים $v\\neq0$: $S^2v=v$',
+        wording: {
+          text: 'הוכיחו שאם $S:\\mathbb{R}^3\\to\\mathbb{R}^3$ היא העתקה לינארית אורתוגונלית, אז קיים וקטור שונה מאפס $v\\in\\mathbb{R}^3$ כך ש-$S^2v=v$.',
+        },
       },
       {
         id: 'ב2',
@@ -1852,6 +2062,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'diagonalization',
         points: 6,
         summary: 'א) $T$ לכסין ⟹ $T^2$ לכסין? ב) $T^2$ לכסין ⟹ $T$ לכסין?',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי ממימד סופי. תהי $T:V\\to V$ העתקה לינארית. עבור על אחת מהטענות הבאות הוכיחו או תנו דוגמא נגדית:\nא. אם $T$ ניתנת לליכסון אז גם $T^2$ ניתנת לליכסון.\nב. אם $T^2$ ניתנת לליכסון אז גם $T$ ניתנת לליכסון.',
+        },
       },
       {
         id: 'ב3',
@@ -1875,6 +2088,13 @@ export const EXAMS: ExamEntry[] = [
             summary: 'מהו הפולינום האופייני של $B^{100}$?',
           },
         ],
+        wording: {
+          text: 'נתונה מטריצה $B=\\begin{pmatrix}1&5&7\\\\0&2&6\\\\0&0&3\\end{pmatrix}\\in M_3(\\mathbb{R})$.',
+          parts: [
+            { id: 'א', text: 'האם $B$ לכסינה? נמקו בקצרה.' },
+            { id: 'ב', text: 'מהו הפולינום האופייני של $B^{100}$? נמקו בקצרה.' },
+          ],
+        },
       },
       {
         id: 'ג7',
@@ -1884,6 +2104,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$T:V\\to V$ לינארית, $W\\subseteq V$ תת-מרחב $T$-אינווריאנטי ⟹ $T^{-1}(W)$ (התמונה ההפוכה) $T$-אינווריאנטי',
+        wording: {
+          text: 'הוכיחו: יהי $V$ מרחב וקטורי ממימד סופי. תהי $T:V\\to V$ העתקה לינארית. אם $W\\subseteq V$ הוא תת-מרחב $T$-אינווריאנטי, אז $T^{-1}(W)$ הוא תת-מרחב $T$-אינווריאנטי.',
+        },
       },
       {
         id: 'ג8',
@@ -1893,6 +2116,9 @@ export const EXAMS: ExamEntry[] = [
         points: 6,
         summary:
           '$T$ אוניטרי על $V$ ממ"ס מעל $\\mathbb{C}$, $S=T^2+T+I$. א) $S$ לכסינה? ב) $|\\lambda|\\leq3$ עבור ע"ע של $S$? ג) $S,T$ מתחלפות?',
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית ממימד סופי מעל $\\mathbb{C}$. תהי $T:V\\to V$ העתקה לינארית אוניטרית. תהי $S=T^2+T+I$. עבור כל אחת מהטענות הבאות רישמו אם היא נכונה או לא נכונה. נמקו בקצרה.\nא. $S$ ניתנת לליכסון.\nב. אם $\\lambda$ ערך עצמי של $S$, אזי $|\\lambda|\\le3$.\nג. $S$ מתחלפת עם $T$.',
+        },
       },
     ],
   },
