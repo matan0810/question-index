@@ -111,12 +111,24 @@ describe('renameAddress', () => {
       return out === null ? null : decodeURIComponent(out);
     };
     expect(read('#/course/discrete?tab=search&type=multiple_choice')).toBe(
-      '#/course/discrete?tab=search&format=choice',
+      '#/course/discrete?tab=search&format=american,multi',
     );
     expect(read('#/course/discrete?type=compute,multiple_choice,true_false')).toBe(
-      '#/course/discrete?type=compute,counterexample&format=choice',
+      '#/course/discrete?type=compute,counterexample&format=american,multi',
     );
     expect(read('#/course/discrete?type=compute')).toBeNull();
+  });
+
+  it('reads the old filter by every closed question as both closed forms', () => {
+    const read = (hash: string) => {
+      const out = renameAddress(hash, () => renamed);
+      return out === null ? null : decodeURIComponent(out);
+    };
+    expect(read('#/course/infi2?format=choice')).toBe('#/course/infi2?format=american,multi');
+    expect(read('#/course/infi2?format=open,choice')).toBe(
+      '#/course/infi2?format=open,american,multi',
+    );
+    expect(read('#/course/infi2?format=open')).toBeNull();
   });
 
   it('leaves alone an address with nothing renamed, another course, or no query', () => {

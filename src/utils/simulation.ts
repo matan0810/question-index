@@ -7,7 +7,7 @@ import { examsNewestFirst } from './examTime';
 import { questionKey } from './keys';
 import { topicPriority } from './priority';
 import { questionTopics } from './questions';
-import { presentQuestions } from './questionSearch';
+import { presentQuestions, questionFormat } from './questionSearch';
 
 export interface SimQuestion {
   key: string;
@@ -49,14 +49,14 @@ export function withCounts(shape: ExamShape, counts: readonly (readonly number[]
     if (!total) return [];
     const choose = part.choose === undefined ? undefined : Math.min(part.choose, total);
     // What the part asks of its questions stays: changing a count changes only the count.
-    const { types, multipleChoice, topics } = part;
+    const { types, form, topics } = part;
     return [
       {
         ...(choose === undefined ? {} : { choose }),
         points: each * (choose ?? total),
         chapters,
         ...(types ? { types } : {}),
-        ...(multipleChoice === undefined ? {} : { multipleChoice }),
+        ...(form ? { form } : {}),
         ...(topics ? { topics } : {}),
       },
     ];
@@ -71,12 +71,12 @@ function drawable(exams: readonly Exam[], reserved: ReadonlySet<string>) {
 }
 
 /** What a part asks of its questions besides their chapter: their types, form and topics. */
-export type PartFilter = Pick<ShapePart, 'types' | 'multipleChoice' | 'topics'>;
+export type PartFilter = Pick<ShapePart, 'types' | 'form' | 'topics'>;
 
 /** Whether a question may stand in a part. */
 export const fitsPart = (part: PartFilter, q: FullQuestion): boolean =>
   (!part.types || part.types.includes(q.type)) &&
-  (part.multipleChoice === undefined || part.multipleChoice === (q.multipleChoice === true)) &&
+  (!part.form || part.form === questionFormat(q)) &&
   (!part.topics || questionTopics(q).some((t) => part.topics?.includes(t)));
 
 /** How many questions each chapter can give a simulation, of those a part may ask. */

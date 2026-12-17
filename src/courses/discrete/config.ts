@@ -663,7 +663,7 @@ const WINTER_2024: ExamFormat = {
   lecturer: 'צוות חורף 2024 (גורביץ׳, ניצן, רז)',
   lecturerMatch: 'אורית רז',
   fromYear: 2024,
-  summary: '5 שאלות פתוחות ו-5 רב-ברירה, שעתיים',
+  summary: '5 שאלות פתוחות ו-5 אמריקאיות, שעתיים',
   chapters: [
     {
       key: 'open',
@@ -673,7 +673,7 @@ const WINTER_2024: ExamFormat = {
     },
     {
       key: 'choice',
-      label: 'רב-ברירה',
+      label: 'אמריקאיות',
       points: 30,
       description: '5 שאלות × 6 נק׳: מנייה, תמורות, הבעיה הרביעית',
     },
@@ -687,7 +687,7 @@ const WINTER_2024: ExamFormat = {
     parts: [
       {
         points: 75,
-        multipleChoice: false,
+        form: 'open',
         chapters: [
           { chapter: 'א', questions: 1 },
           { chapter: 'ג', questions: 1 },
@@ -696,7 +696,7 @@ const WINTER_2024: ExamFormat = {
       },
       {
         points: 30,
-        multipleChoice: true,
+        form: 'american',
         chapters: [
           { chapter: 'א', questions: 1 },
           { chapter: 'ב', questions: 4 },

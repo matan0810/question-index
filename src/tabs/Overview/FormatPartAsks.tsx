@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ExamFormatChoice } from '../../hooks/useExamFormat';
-import { STRINGS, formatTopicsText } from '../../strings';
+import { FORM_NAME, STRINGS, formatTopicsText } from '../../strings';
 import type { OwnPart, PartForm } from '../../utils/formatChoice';
 import FormatChips from './FormatChips';
 
@@ -10,16 +10,15 @@ interface Props {
   change: (part: OwnPart) => void;
 }
 
-const FORMS: readonly [PartForm, string][] = [
-  ['any', STRINGS.formatAskAll],
-  ['open', STRINGS.formatFormOpen],
-  ['choice', STRINGS.formatFormChoice],
-];
-
-// What a part asks, for a student who wants it exact: its chapters, its types, open or multiple
-// choice where the course has both, and its topics, behind one more tap since they are many.
+// What a part asks, for a student who wants it exact: its chapters, its types, the form of its
+// questions where the course has more than one, and its topics, behind one more tap since they
+// are many.
 export default function FormatPartAsks({ part, choice, change }: Props) {
-  const { vocab, names, hasChoice, topicChapter } = choice;
+  const { vocab, names, forms, topicChapter } = choice;
+  const formOptions: [PartForm, string][] = [
+    ['any', STRINGS.formatAskAll],
+    ...forms.map((f): [PartForm, string] => [f, FORM_NAME[f]]),
+  ];
   const [topicsOpen, setTopicsOpen] = useState(part.topics.length > 0);
   // Topics of the chapters chosen, where the course knows each topic's chapter.
   const topics = vocab.topics.filter(
@@ -45,11 +44,11 @@ export default function FormatPartAsks({ part, choice, change }: Props) {
         chosen={part.types}
         change={(types) => change({ ...part, types })}
       />
-      {hasChoice && (
+      {forms.length > 1 && (
         <fieldset className="format-ask">
           <legend>{STRINGS.formatAskForm}</legend>
           <div className="plan-chips">
-            {FORMS.map(([form, label]) => (
+            {formOptions.map(([form, label]) => (
               <button
                 key={form}
                 type="button"

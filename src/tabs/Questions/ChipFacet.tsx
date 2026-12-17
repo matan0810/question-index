@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
+import Icon from '../../components/ui/Icon';
 import { STRINGS, moreValues } from '../../strings';
 import { shownValues } from '../../utils/facetList';
 
@@ -14,6 +15,8 @@ interface Props {
   limit?: number;
   /** The value that holds when nothing is chosen here, marked with a dot. */
   standard?: string;
+  /** What the values mean, behind a small "i" beside the title. */
+  info?: string;
 }
 
 // A facet of a few values, each a chip that is on or off. Every value stays in its place; one
@@ -22,12 +25,34 @@ interface Props {
 export default function ChipFacet(props: Props) {
   const { title, values, chosen, label, counts, toggle } = props;
   const [open, setOpen] = useState(false);
+  const [explained, setExplained] = useState(false);
+  const infoId = useId();
   if (!values.length) return null;
   const shown = shownValues(values, chosen, props.limit ?? values.length, open);
   const folds = shown.length < values.length || open;
   return (
     <fieldset className="facet">
-      <legend>{title}</legend>
+      <legend>
+        {title}
+        {props.info && (
+          <button
+            type="button"
+            className="facet-info-button"
+            aria-label={STRINGS.infoLabel}
+            title={STRINGS.infoLabel}
+            aria-expanded={explained}
+            aria-controls={infoId}
+            onClick={() => setExplained((e) => !e)}
+          >
+            <Icon name="info" size={14} />
+          </button>
+        )}
+      </legend>
+      {props.info && explained && (
+        <p className="facet-info" id={infoId}>
+          {props.info}
+        </p>
+      )}
       <div className="facet-chips">
         {shown.map((v) => (
           <button

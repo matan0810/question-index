@@ -423,28 +423,36 @@ async function main() {
   await page.waitForFunction(() => /[?&]chapter=/.test(location.hash));
   step('filters: a choice keeps every value in place; a chapter is picked from its first box');
 
-  // The answer format is a facet of its own; a multiple-choice question says so on its card.
+  // The answer format is a facet of its own, explained behind an "i"; a closed question says
+  // which form it is on its card.
   await page.goto(`${url}#/course/discrete?tab=search`);
   await page.locator('.question-row').first().waitFor();
-  await page.locator('.facet-chip', { hasText: 'רב-ברירה' }).click();
-  await page.waitForFunction(() => /[?&]format=choice/.test(location.hash));
+  const formatFacet = page.locator('.facet', { hasText: 'צורת שאלה' });
+  await formatFacet.locator('.facet-info-button').click();
+  await formatFacet.locator('.facet-info', { hasText: 'אמריקאית' }).waitFor();
+  await formatFacet.locator('.facet-chip', { hasText: 'אמריקאית' }).click();
+  await page.waitForFunction(() => /[?&]format=american/.test(location.hash));
   // The list redraws after the choice: wait until every row shown carries the tag.
   await page.waitForFunction(
     () => {
       const rows = document.querySelectorAll('.question-row');
       return (
-        rows.length > 0 && [...rows].every((row) => row.querySelector('.question-format') !== null)
+        rows.length > 0 &&
+        [...rows].every((row) => row.querySelector('.question-format')?.textContent === 'אמריקאית')
       );
     },
     null,
     { timeout: 3000 },
   );
-  // An address of an old release that filtered by the type opens filtered by the format.
+  // An address of an old release that filtered by the type, or by the one closed format it
+  // had, opens filtered by both closed forms.
   await page.goto(`${url}#/course/discrete?tab=search&type=multiple_choice`);
   await page.waitForFunction(
-    () => /[?&]format=choice/.test(location.hash) && !/type=/.test(location.hash),
+    () => /[?&]format=american(,|%2C)multi/.test(location.hash) && !/type=/.test(location.hash),
+    null,
+    { timeout: 3000 },
   );
-  step('questions: filtered by answer format, tagged multiple choice; old type links follow');
+  step('questions: filtered by answer form, explained, tagged; old format links follow');
 
   // Who sets the exam: the lecturer's name on the card opens the choice, at its own address;
   // a lecturer chosen changes the card, and so does an exam the student describes.

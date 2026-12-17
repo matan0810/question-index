@@ -1,5 +1,6 @@
 import { daysBetween, weekday } from './utils/days.ts';
 import type { QuestionReportKind } from '../shared/report';
+import type { AnswerForm } from './courses/types';
 
 /**
  * Every text the interface shows, in one place.
@@ -86,7 +87,8 @@ export const STRINGS = {
   formatAskTopic: 'נושא',
   formatAskAll: 'הכל',
   formatFormOpen: 'פתוחות',
-  formatFormChoice: 'רב-ברירה',
+  formatFormAmerican: 'אמריקאיות',
+  formatFormMulti: 'רב-ברירה',
   formatTopicsAll: 'כל הנושאים',
   formatTopicsChoose: 'בחירה',
   formatChange: 'החלפת מרצה',
@@ -416,7 +418,10 @@ export const STRINGS = {
   questionsType: 'סוג שאלה',
   questionsFormat: 'צורת שאלה',
   formatOpen: 'פתוחה',
-  formatChoice: 'רב-ברירה',
+  formatAmerican: 'אמריקאית',
+  formatMulti: 'רב-ברירה',
+  questionsFormatInfo:
+    'אמריקאית: בוחרים תשובה אחת מכמה. רב-ברירה: מכריעים על כל טענה אם היא נכונה, וכמה יכולות להיות נכונות. בשתיהן בלי נימוק.',
   questionsYear: 'שנה',
   questionsSession: 'מועד',
   questionsLecturer: 'מרצה',
@@ -441,6 +446,20 @@ export const STRINGS = {
   familyBannerClear: 'הסר',
   familyBannerClearTitle: 'הסר את סינון השאלה החוזרת',
 } as const;
+
+/** How a question is answered, as a chip and a tag name it. */
+export const FORMAT_NAME: Readonly<Record<AnswerForm, string>> = {
+  open: STRINGS.formatOpen,
+  american: STRINGS.formatAmerican,
+  multi: STRINGS.formatMulti,
+};
+
+/** The questions a part of an exam asks, by their form. */
+export const FORM_NAME: Readonly<Record<AnswerForm, string>> = {
+  open: STRINGS.formatFormOpen,
+  american: STRINGS.formatFormAmerican,
+  multi: STRINGS.formatFormMulti,
+};
 
 /** "5 מתוך 8" */
 export const ofText = (part: number, whole: number) => `${part} מתוך ${whole}`;

@@ -1,6 +1,6 @@
 import { isJson } from '../../shared/json';
 import { cleanReportText } from '../../shared/report';
-import type { Exam, ExamFormat, FormatBadge, ShapePart } from '../courses/types';
+import type { AnswerForm, Exam, ExamFormat, FormatBadge, ShapePart } from '../courses/types';
 import { latestExam, pickExamFormat } from './examFormat';
 import type { PartFilter } from './simulation';
 
@@ -13,9 +13,9 @@ import type { PartFilter } from './simulation';
 // as many parts as the paper has, each with its points and, when the student opens it, the
 // chapters, types, form and topics it asks (empty means any).
 
-/** Which questions a part asks: any, only open ones, or only multiple choice. */
-export type PartForm = 'any' | 'open' | 'choice';
-const FORMS: readonly PartForm[] = ['any', 'open', 'choice'];
+/** Which questions a part asks: any, or only those answered in one form. */
+export type PartForm = 'any' | AnswerForm;
+const FORMS: readonly PartForm[] = ['any', 'open', 'american', 'multi'];
 
 export interface OwnPart {
   questions: number;
@@ -209,7 +209,7 @@ export function spread(total: number, weights: readonly number[]): number[] {
 export function partFilter(part: OwnPart): PartFilter {
   return {
     ...(part.types.length ? { types: part.types } : {}),
-    ...(part.form === 'any' ? {} : { multipleChoice: part.form === 'choice' }),
+    ...(part.form === 'any' ? {} : { form: part.form }),
     ...(part.topics.length ? { topics: part.topics } : {}),
   };
 }

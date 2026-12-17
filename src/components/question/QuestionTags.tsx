@@ -1,6 +1,7 @@
 import FamilyLink from './FamilyLink';
 import type { StudyMarks } from './StudyMenu';
-import { STRINGS } from '../../strings';
+import { FORMAT_NAME, STRINGS } from '../../strings';
+import type { ClosedForm } from '../../courses/types';
 
 export interface QuestionLinks {
   topicName: (topic: string) => string;
@@ -17,20 +18,20 @@ interface Props extends QuestionLinks {
   /** Topics it touches besides, named after the others and quieter. */
   secondary: readonly string[];
   type: string;
-  /** Answered by choosing from a list, without a justification. */
-  multipleChoice: boolean;
+  /** Answered by choosing, without a justification: how; null when open. */
+  closed: ClosedForm | null;
   study: Pick<StudyMarks, 'hasLabel'> | null;
 }
 
 // The line above a question's text: its topics (in its chapter's colour, set by the row) and
-// type, each opening its questions; "multiple choice" when it was one; its family of
+// type, each opening its questions; "אמריקאית" or "רב-ברירה" when it was one; its family of
 // recurring questions; the student's labels.
 export default function QuestionTags({
   questionKey,
   topics,
   secondary,
   type,
-  multipleChoice,
+  closed,
   study,
   ...links
 }: Props) {
@@ -60,7 +61,7 @@ export default function QuestionTags({
           {links.typeName(type)}
         </button>
       )}
-      {multipleChoice && <small className="question-format">{STRINGS.formatChoice}</small>}
+      {closed && <small className="question-format">{FORMAT_NAME[closed]}</small>}
       <FamilyLink questionKey={questionKey} />
       {labels.map((label) => (
         <small key={label} className={`question-label is-${label}`}>

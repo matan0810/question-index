@@ -1,5 +1,5 @@
 import { bump } from './aggregate';
-import type { Exam, FullQuestion } from '../courses/types';
+import type { AnswerForm, Exam, FullQuestion } from '../courses/types';
 import type { LabelKey } from '../hooks/useLabels';
 import { questionKey } from './keys';
 import { UNKNOWN_LECTURER } from './lecturers';
@@ -31,10 +31,13 @@ export const FACETS = [
 ] as const;
 export type Facet = (typeof FACETS)[number];
 
-/** How a question is answered: chosen from a list (`choice`) or written out (`open`). */
-export type Format = 'open' | 'choice';
-export const questionFormat = (q: Pick<FullQuestion, 'multipleChoice'>): Format =>
-  q.multipleChoice ? 'choice' : 'open';
+/** How a question is answered: written out, one answer of a few, or a verdict on each. */
+export type Format = AnswerForm;
+export const FORMATS: readonly Format[] = ['open', 'american', 'multi'];
+export const isFormat = (v: string): v is Format => (FORMATS as readonly string[]).includes(v);
+export const questionFormat = (q: Pick<FullQuestion, 'closed'>): Format => q.closed ?? 'open';
+/** The format filter of releases before the closed forms were told apart: every closed one. */
+export const OLD_CLOSED_FORMAT = 'choice';
 
 /** A record with one entry per facet; the one place that lists them by name. */
 export function byFacet<T>(make: (facet: Facet) => T): Record<Facet, T> {

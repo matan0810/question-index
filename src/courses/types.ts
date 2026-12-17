@@ -1,5 +1,10 @@
 export type Moed = 'א' | 'ב' | 'ג' | 'מיוחד';
 export type Semester = 'winter' | 'spring' | 'summer' | 'annual';
+/** How a closed question is answered: one answer of a few, or a verdict on each statement. */
+export type ClosedForm = 'american' | 'multi';
+/** How a question is answered: written out, or one of the closed forms. */
+export type AnswerForm = 'open' | ClosedForm;
+
 export type QuestionKind = 'proof' | 'theorem' | 'ts' | 'calc' | 'mixed';
 
 export interface Subpart {
@@ -18,10 +23,11 @@ export interface FullQuestion {
   chapters?: string[];
   type: string;
   /**
-   * The paper asks to choose the answer from a list, without a justification: multiple choice,
-   * or true or false to circle. Its type still says what the question asks.
+   * The paper asks to choose, without a justification (open when unset): one answer of a few
+   * (`american`), or a verdict on each statement (`multi`: mark every true one, true or false,
+   * yes or no). Its type still says what the question asks.
    */
-  multipleChoice?: true;
+  closed?: ClosedForm;
   /** The primary topic: a key of the course's TOPIC_HE. */
   topic: string;
   topics?: string[];
@@ -44,7 +50,7 @@ export interface MissingQuestion {
   chapter?: string;
   chapters?: undefined;
   type?: string;
-  multipleChoice?: undefined;
+  closed?: undefined;
   topic?: string;
   topics?: undefined;
   summary?: undefined;
@@ -164,8 +170,8 @@ export interface ShapePart {
   chapters: { chapter: string; questions: number }[];
   /** Only questions of these types (`QUESTION_TYPES` keys); any type when unset. */
   types?: string[];
-  /** Only multiple-choice questions (true) or only open ones (false); either when unset. */
-  multipleChoice?: boolean;
+  /** Only questions answered in this form; any form when unset. */
+  form?: AnswerForm;
   /** Only questions on one of these topics (`TOPIC_HE` keys); any topic when unset. */
   topics?: string[];
 }
@@ -216,8 +222,9 @@ export interface Renamed {
   topics?: Record<string, string>;
   types?: Record<string, string>;
   /**
-   * Old question types that became an answer format (`multipleChoice`): an address that filters
-   * by such a type filters by the format instead (`type=multiple_choice` → `format=choice`).
+   * Old question types that became an answer format (`closed`): an address that filters by
+   * such a type filters by the format instead (`type=multiple_choice` → `format=choice`, which
+   * stands for every closed form).
    */
   typeFormats?: Record<string, string>;
 }

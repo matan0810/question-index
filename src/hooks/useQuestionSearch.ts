@@ -4,7 +4,7 @@ import type { Chapter, Exam, QuestionType } from '../courses/types';
 import type { StudyMarks } from '../components/question/StudyMenu';
 import type { FamilySummary } from '../utils/families';
 import { topicChapters } from '../utils/insights';
-import { STRINGS, sessionName } from '../strings';
+import { FORMAT_NAME, sessionName } from '../strings';
 import { SEMESTER_HE } from '../utils/sessions';
 import {
   FACETS,
@@ -12,6 +12,7 @@ import {
   byFacet,
   facetCounts,
   facetValues,
+  isFormat,
   isProgress,
   matches,
   parseList,
@@ -93,7 +94,7 @@ export function useQuestionSearch(
     if (facet === 'topic') return topicHe[v] ?? v;
     if (facet === 'chapter') return chapters.find((c) => c.key === v)?.label ?? v;
     if (facet === 'type') return questionTypes[v]?.label ?? v;
-    if (facet === 'format') return v === 'choice' ? STRINGS.formatChoice : STRINGS.formatOpen;
+    if (facet === 'format') return isFormat(v) ? FORMAT_NAME[v] : v;
     if (facet === 'moed') return sessionName(v);
     if (facet === 'semester') return SEMESTER_HE[v] ?? v;
     return v;

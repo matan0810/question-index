@@ -1,4 +1,5 @@
 import {
+  FORM_NAME,
   STRINGS,
   formatAnswerText,
   formatChaptersText,
@@ -19,11 +20,7 @@ export interface CourseNames {
 export function partAsks(part: OwnPart, names: CourseNames): string[] {
   return [
     part.types.map(names.type).join(' או '),
-    part.form === 'open'
-      ? STRINGS.formatFormOpen
-      : part.form === 'choice'
-        ? STRINGS.formatFormChoice
-        : '',
+    part.form === 'any' ? '' : FORM_NAME[part.form],
     part.chapters.length ? formatChaptersText(part.chapters) : '',
     formatTopicsText(part.topics.map(names.topic)),
   ].filter(Boolean);

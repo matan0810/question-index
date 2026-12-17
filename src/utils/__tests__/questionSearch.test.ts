@@ -26,7 +26,7 @@ const exams = [
         number: 2,
         topic: 'sets',
         type: 'calc',
-        multipleChoice: true,
+        closed: 'american',
         chapter: 'א',
         summary: 'קבוצה',
       }),
@@ -179,15 +179,16 @@ describe('presentQuestions', () => {
 });
 
 describe('the answer format', () => {
-  it('tells a multiple-choice question from an open one', () => {
+  it('tells an American question from an open one', () => {
     const all = presentQuestions(exams);
     const choice = (q: QuestionQuery) => all.filter((f) => matches(f, q, ctx)).map((f) => f.key);
-    expect(choice(query({ facets: { ...none, format: ['choice'] } }))).toEqual(['e1__2']);
+    expect(choice(query({ facets: { ...none, format: ['american'] } }))).toEqual(['e1__2']);
+    expect(choice(query({ facets: { ...none, format: ['multi'] } }))).toEqual([]);
     expect(choice(query({ facets: { ...none, format: ['open'] } }))).toEqual(['e1__1', 'e2__1']);
     expect(facetCounts(all, query(), ctx, 'format')).toEqual(
       new Map([
         ['open', 2],
-        ['choice', 1],
+        ['american', 1],
       ]),
     );
   });

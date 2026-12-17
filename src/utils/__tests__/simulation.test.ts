@@ -97,14 +97,15 @@ describe('composing an exam', () => {
         year: 2024,
         questions: [
           question({ id: '1', topic: 'a', type: 'proof_theorem' }),
-          question({ id: '2', topic: 'b', type: 'compute', multipleChoice: true }),
+          question({ id: '2', topic: 'b', type: 'compute', closed: 'american' }),
           question({ id: '3', topic: 'c', type: 'compute' }),
+          question({ id: '4', topic: 'c', type: 'compute', closed: 'multi' }),
         ],
       }),
     ];
     const part = (extra: Partial<ExamShape['parts'][number]>): ExamShape => ({
       hours: 3,
-      parts: [{ points: 100, chapters: [{ chapter: 'א', questions: 3 }], ...extra }],
+      parts: [{ points: 100, chapters: [{ chapter: 'א', questions: 4 }], ...extra }],
     });
     const keys = (shape: ExamShape) =>
       composeExam(
@@ -115,10 +116,11 @@ describe('composing an exam', () => {
         () => false,
         none,
       ).flatMap((p) => p.questions.map((q) => q.key));
-    expect(keys(part({ multipleChoice: true }))).toEqual(['mix__2']);
-    expect(keys(part({ multipleChoice: false })).sort()).toEqual(['mix__1', 'mix__3']);
+    expect(keys(part({ form: 'american' }))).toEqual(['mix__2']);
+    expect(keys(part({ form: 'multi' }))).toEqual(['mix__4']);
+    expect(keys(part({ form: 'open' })).sort()).toEqual(['mix__1', 'mix__3']);
     expect(keys(part({ types: ['proof_theorem'] }))).toEqual(['mix__1']);
-    expect(keys(part({})).sort()).toEqual(['mix__1', 'mix__2', 'mix__3']);
+    expect(keys(part({})).sort()).toEqual(['mix__1', 'mix__2', 'mix__3', 'mix__4']);
   });
 
   it('leaves out the reserved exams', () => {
@@ -215,7 +217,7 @@ describe('the student’s own shape', () => {
   });
 
   it('keeps what a part asks of its questions: their types, form and topics', () => {
-    const asked = { types: ['proof_theorem'], multipleChoice: false, topics: ['limsup'] };
+    const asked = { types: ['proof_theorem'], form: 'open' as const, topics: ['limsup'] };
     const first = shape.parts[0] ?? { points: 0, chapters: [] };
     const fewer = withCounts({ hours: 3, parts: [{ ...first, ...asked }] }, [[1, 1, 1]]);
     expect(fewer.parts[0]).toMatchObject(asked);

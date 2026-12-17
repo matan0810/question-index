@@ -14,6 +14,7 @@ import {
   resolveFormat,
 } from '../utils/formatChoice';
 import { type CourseNames, ownText } from '../utils/ownFormatText';
+import { FORMATS, questionFormat } from '../utils/questionSearch';
 import { SAVED } from '../utils/savedKeys';
 import { type PartFilter, chapterSupply } from '../utils/simulation';
 import { useStored } from './storage';
@@ -53,11 +54,13 @@ export function useExamFormat(course: CourseData) {
     }),
     [QUESTION_TYPES, TOPIC_HE],
   );
-  // The form asks open or multiple choice only of a course that has both.
-  const hasChoice = useMemo(
-    () => EXAMS.some((e) => e.questions.some((q) => !q.missing && q.multipleChoice)),
-    [EXAMS],
-  );
+  // The forms the course's questions come in: a part asks for one only where there are two.
+  const forms = useMemo(() => {
+    const found = new Set(
+      EXAMS.flatMap((e) => e.questions.flatMap((q) => (q.missing ? [] : [questionFormat(q)]))),
+    );
+    return FORMATS.filter((f) => found.has(f));
+  }, [EXAMS]);
   const keys = useMemo(() => options.map((o) => o.key), [options]);
   const parse = useCallback(
     (value: unknown) => parseFormatChoice(value, keys, vocab),
@@ -121,7 +124,7 @@ export function useExamFormat(course: CourseData) {
       name,
       vocab,
       names,
-      hasChoice,
+      forms,
       topicChapter: course.TOPIC_CHAPTER,
       chooseLecturer,
       chooseOwn,

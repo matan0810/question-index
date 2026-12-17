@@ -572,7 +572,7 @@ const LAST: ExamFormat = {
       {
         choose: 1,
         points: 26,
-        multipleChoice: false,
+        form: 'open',
         chapters: [
           { chapter: 'ב', questions: 1 },
           { chapter: 'ג', questions: 1 },
@@ -580,7 +580,7 @@ const LAST: ExamFormat = {
       },
       {
         points: 50,
-        multipleChoice: true,
+        form: 'multi',
         chapters: [
           { chapter: 'א', questions: 1 },
           { chapter: 'ב', questions: 1 },
@@ -614,7 +614,7 @@ const SPRING: ExamFormat = {
     parts: [
       {
         points: 100,
-        multipleChoice: false,
+        form: 'open',
         chapters: [
           { chapter: 'א', questions: 1 },
           { chapter: 'ב', questions: 1 },
@@ -646,7 +646,7 @@ const MANGOUBI: ExamFormat = {
     parts: [
       {
         points: 80,
-        multipleChoice: false,
+        form: 'open',
         chapters: [
           { chapter: 'א', questions: 1 },
           { chapter: 'ב', questions: 2 },
@@ -656,7 +656,7 @@ const MANGOUBI: ExamFormat = {
       {
         choose: 1,
         points: 20,
-        multipleChoice: false,
+        form: 'open',
         chapters: [
           { chapter: 'א', questions: 1 },
           { chapter: 'ג', questions: 1 },
@@ -688,7 +688,7 @@ const BREUER: ExamFormat = {
       {
         choose: 4,
         points: 100,
-        multipleChoice: false,
+        form: 'open',
         chapters: [
           { chapter: 'א', questions: 2 },
           { chapter: 'ב', questions: 1 },

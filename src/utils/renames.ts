@@ -1,4 +1,5 @@
 import type { Renamed } from '../courses/types';
+import { FORMATS, OLD_CLOSED_FORMAT } from './questionSearch';
 
 // When a course's exam codes, topics or question types are renamed, what a student saved and
 // the addresses they shared still name the old ones. These turn every old name into its new
@@ -111,6 +112,14 @@ export function renameAddress(
     else params.delete('type');
     const had = (params.get('format') ?? '').split(',').filter(Boolean);
     params.set('format', [...new Set([...had, ...moved])].join(','));
+    changed = true;
+  }
+  // The format filter of old releases had one closed form; it stands for every closed one now.
+  const asked = (params.get('format') ?? '').split(',').filter(Boolean);
+  if (asked.includes(OLD_CLOSED_FORMAT)) {
+    const closed = FORMATS.filter((f) => f !== 'open');
+    const next = asked.flatMap((f) => (f === OLD_CLOSED_FORMAT ? closed : [f]));
+    params.set('format', [...new Set(next)].join(','));
     changed = true;
   }
   return changed ? `#/course/${courseId}?${params.toString()}` : null;

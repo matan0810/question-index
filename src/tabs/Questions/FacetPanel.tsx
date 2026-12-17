@@ -55,6 +55,7 @@ export default function FacetPanel({ search, filters, showMarks }: Props) {
       {values.format.length > 1 && (
         <ChipFacet
           title={STRINGS.questionsFormat}
+          info={STRINGS.questionsFormatInfo}
           values={values.format}
           chosen={chosen.format}
           label={(v) => label('format', v)}

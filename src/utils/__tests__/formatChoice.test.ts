@@ -79,7 +79,7 @@ describe('parseOwnFormat', () => {
       material: 'none',
       parts: [
         { ...newPart(26, 2), answer: 1, chapters: ['ג'], types: ['proof'], topics: ['t1'] },
-        { ...newPart(50, 10), form: 'choice' },
+        { ...newPart(50, 10), form: 'multi' },
       ],
     };
     expect(parseOwnFormat(exact, vocab)).toEqual(exact);
@@ -249,7 +249,7 @@ describe('ownExamFormat', () => {
 
   it('builds a paper of parts, each asking its own chapters, types, form and topics', () => {
     const proofs = { ...newPart(26, 2), answer: 1, chapters: ['ג'], types: ['proof'] };
-    const choice = { ...newPart(50, 10), form: 'choice' as const, topics: ['t2'] };
+    const choice = { ...newPart(50, 10), form: 'multi' as const, topics: ['t2'] };
     const format = ownExamFormat({ ...own, parts: [proofs, choice] }, ['א', 'ב', 'ג'], even, text);
     const [first, second] = format.shape.parts;
     expect(first).toEqual({
@@ -260,13 +260,13 @@ describe('ownExamFormat', () => {
     });
     // Where no past question fits, the part keeps its size, spread evenly.
     expect(second?.chapters.reduce((n, c) => n + c.questions, 0)).toBe(10);
-    expect(second).toMatchObject({ points: 50, multipleChoice: true, topics: ['t2'] });
+    expect(second).toMatchObject({ points: 50, form: 'multi', topics: ['t2'] });
     expect(format.chapters.map((c) => c.label)).toEqual(['חלק 1', 'חלק 2']);
   });
 
   it('asks nothing of a part that names nothing', () => {
     expect(partFilter(newPart(10))).toEqual({});
-    expect(partFilter({ ...newPart(10), form: 'open' })).toEqual({ multipleChoice: false });
+    expect(partFilter({ ...newPart(10), form: 'open' })).toEqual({ form: 'open' });
   });
 
   it('fits the real chapters and questions of Calculus 2', () => {
