@@ -14,7 +14,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - In every course, the lecturer's name on "איך נראה המבחן" opens "מי מלמד אתכם?". Choose your
   lecturer and the card and the simulation follow their exam; until you choose, it is the
   latest exam's lecturer's, as before. Linear Algebra 2 and Discrete Mathematics now list
-  their lecturers' formats since 2024, as Calculus 2 does. The choice is forgotten when a newer
+  their lecturers' formats since 2024, as Calculus 2 does, where at least two exams keep the
+  format; otherwise the course's usual format, "המבנה הרגיל", is the default. The choice is forgotten when a newer
   exam reaches the site.
 - A lecturer who is not listed: "המרצה שלי לא ברשימה" builds your exam. Simply, one part of
   questions, how many to answer and the points; or exactly, in parts, each with its own
@@ -40,8 +41,6 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Fixed
 
-- Linear Algebra 2: the simulation of Prof. Gurevich's winter exam now asks one question of
-  chapter ב (Jordan form), as the exam card gives it 15 points.
 - In a simulation, changing how many questions a chapter gives dropped what the part asks of
   them: Calculus 2's proof part could be given any question, and its multiple-choice part an
   open one.

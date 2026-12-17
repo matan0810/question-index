@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import Dialog from '../../components/ui/Dialog';
 import type { ExamFormatChoice } from '../../hooks/useExamFormat';
 import { STRINGS, formatOwnSummary } from '../../strings';
+import { COURSE_FORMAT } from '../../utils/formatChoice';
 import FormatOwnForm from './FormatOwnForm';
 
 interface Props {
@@ -57,7 +58,13 @@ export default function FormatPicker({ choice, onClose }: Props) {
                 >
                   <b>
                     {o.name}
-                    {o.key === latestKey && <span>{STRINGS.formatLatestTag}</span>}
+                    {o.key === latestKey && (
+                      <span>
+                        {o.key === COURSE_FORMAT && options.length > 1
+                          ? STRINGS.formatDefaultTag
+                          : STRINGS.formatLatestTag}
+                      </span>
+                    )}
                   </b>
                   <small>{o.summary}</small>
                 </button>

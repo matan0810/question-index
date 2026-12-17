@@ -584,9 +584,9 @@ export const RENAMED: Renamed = {
 // The exam's format depends on who sets it: each spring's lecturer, and the winter's team.
 // Each format is written once, from the first year it was set (`fromYear`), its shape the
 // latest exam in it; the card and the simulation take the format of the latest exam's
-// lecturer until the student chooses theirs (`src/utils/formatChoice.ts`). A winter team is
-// known by a member it alone has: Prof. Raz in 2024, Dr. Nitzan from 2025 (Prof. Nevo, also
-// in it, set the spring of 2024). A row's points are its share of the paper's questions.
+// lecturer until the student chooses theirs (`src/utils/formatChoice.ts`). A lecturer is
+// listed only where at least two papers keep the format: the winter of 2025 left one, and is
+// not. The winter team of 2024 is known by a member it alone has, Prof. Raz. A row's points are its share of the paper's questions.
 
 // Dr. Peled, spring 2025: nine questions of 13 points, eight answered, at most 100. The shape
 // is the exam of 20.08.25.
@@ -617,39 +617,6 @@ const PELED: ExamFormat = {
           { chapter: 'ב', questions: 4 },
           { chapter: 'ג', questions: 1 },
           { chapter: 'ד', questions: 1 },
-        ],
-      },
-    ],
-  },
-};
-
-// The winter team of 2025 (Dr. Nitzan, Prof. Nevo, Prof. Gurevich): ten questions of 10
-// points, all answered, each a short answer with its reason. The shape is the exam of 13.03.25.
-const WINTER_2025: ExamFormat = {
-  lecturer: 'צוות חורף 2025 (ניצן, נבו, גורביץ׳)',
-  lecturerMatch: 'נעה ניצן',
-  fromYear: 2025,
-  summary: '10 שאלות, עונים על כולן, 10 נק׳ לשאלה',
-  chapters: [
-    { key: 'א', points: 20, description: 'פונקציות' },
-    { key: 'ב', points: 20, description: 'מנייה, מסלולים בסריג' },
-    { key: 'ג', points: 30, description: 'נוסחאות נסיגה, שובך היונים' },
-    { key: 'ד', points: 30, description: 'גרף מישורי, מסלול אוילר, זיווגים' },
-  ],
-  badges: [
-    { label: '10 שאלות, עונים על כולן', variant: 'accent' },
-    { label: '10 נק׳ לשאלה: תשובה קצרה והסבר', variant: 'accent' },
-  ],
-  shape: {
-    hours: 3,
-    parts: [
-      {
-        points: 100,
-        chapters: [
-          { chapter: 'א', questions: 2 },
-          { chapter: 'ב', questions: 2 },
-          { chapter: 'ג', questions: 3 },
-          { chapter: 'ד', questions: 3 },
         ],
       },
     ],
@@ -739,7 +706,7 @@ const WINTER_2024: ExamFormat = {
   },
 };
 
-export const EXAM_FORMATS: ExamFormat[] = [PELED, WINTER_2025, NEVO, WINTER_2024];
+export const EXAM_FORMATS: ExamFormat[] = [PELED, NEVO, WINTER_2024];
 
 // The format when the latest exam's lecturer has none of their own.
 export const EXAM_FORMAT: ExamFormat = PELED;

@@ -191,6 +191,8 @@ export interface ExamFormat {
   lecturerMatch?: string;
   /** The year of the first exam in this format (`Exam.year`); the latest that fits is chosen. */
   fromYear?: number;
+  /** Only the lecturer's exams of this semester, for one who sets another exam in another. */
+  semester?: Semester;
   /** This format in one line, shown where the student chooses their lecturer. */
   summary?: string;
   chapters: FormatChapter[];

@@ -19,6 +19,7 @@ import {
   resolveFormat,
   spread,
 } from '../formatChoice';
+import { examsOf } from '../examFormat';
 import { chapterSupply } from '../simulation';
 
 const exam = (code: string, extra: Partial<Exam>): Exam => ({
@@ -146,8 +147,9 @@ describe('parseFormatChoice', () => {
 });
 
 describe('lecturerOptions', () => {
-  it('lists every format, the newest first, one lecturer twice when they have two', () => {
+  it("lists the course's default, then every format, the newest first, one lecturer twice", () => {
     expect(lecturerOptions(formats, fallback).map((o) => [o.key, o.name, o.summary])).toEqual([
+      [COURSE_FORMAT, '', fallback.summary ?? ''],
       ['גודין@2023', 'ד"ר גודין', '5 open'],
       ['לסט@2022', 'פרופ׳ לסט', 'L22'],
       ['לסט@2018', '', 'L18'],
@@ -165,10 +167,35 @@ describe('lecturerOptions', () => {
       const options = lecturerOptions(course.EXAM_FORMATS, course.EXAM_FORMAT);
       expect(new Set(options.map((o) => o.key)).size).toBe(options.length);
       for (const o of options) {
-        expect(o.name, course.id).not.toBe('');
+        // The course's own default is named by the hook ("המבנה הרגיל").
+        if (o.key !== COURSE_FORMAT) expect(o.name, course.id).not.toBe('');
         expect(o.summary, `${course.id} ${o.name}`).not.toBe('');
       }
     }
+  });
+
+  it('lists a lecturer only where at least two of their papers keep the format', () => {
+    for (const [id, course] of Object.entries(COURSE_REGISTRY)) {
+      for (const f of course.EXAM_FORMATS ?? []) {
+        expect(
+          examsOf(f, course.EXAM_FORMATS ?? [], course.EXAMS).length,
+          `${id} ${f.lecturer}`,
+        ).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
+
+  it("gives Gurevich's 2026 winter exams the course's default, his spring ones his", () => {
+    const a2 = COURSE_REGISTRY.algebra2;
+    expect(a2).toBeDefined();
+    if (!a2) return;
+    expect(latestKey(a2.EXAM_FORMAT, a2.EXAM_FORMATS, a2.EXAMS)).toBe(COURSE_FORMAT);
+    const spring = a2.EXAM_FORMATS?.find((f) => f.semester === 'spring');
+    expect(spring && examsOf(spring, a2.EXAM_FORMATS ?? [], a2.EXAMS).map((e) => e.code)).toEqual([
+      '2024s_ב_I',
+      '2025s_א_I',
+      '2025s_ב_I',
+    ]);
   });
 
   it('finds the lecturer of the latest exam in every course with formats', () => {
@@ -264,7 +291,10 @@ describe('resolveFormat', () => {
       source: 'latest',
     });
     expect(latestKey(fallback, formats, exams)).toBe('לסט@2022');
-    expect(latestKey(fallback, formats, [exam('x', { lecturers: ['ד"ר כהן'] })])).toBeUndefined();
+    // A lecturer with no format: the course's default, offered first.
+    expect(latestKey(fallback, formats, [exam('x', { lecturers: ['ד"ר כהן'] })])).toBe(
+      COURSE_FORMAT,
+    );
     expect(latestKey(fallback, undefined, exams)).toBe(COURSE_FORMAT);
   });
 

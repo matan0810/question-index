@@ -126,8 +126,12 @@ It is read once before studying, so it sits here rather than on every tab. Where
 depends on who sets the exam (`EXAM_FORMATS`: Calculus 2, Linear Algebra 2 and Discrete
 Mathematics), the card shows the format of the latest exam's lecturer, from the latest year it
 fits (`fromYear`), its rows the parts of that lecturer's paper when the paper has parts
-(`src/utils/examFormat.ts`). One lecturer may have two formats (Gurevich's winter and spring
-papers): an option is a lecturer from a year (`lecturerMatch@fromYear`). The next exam may be
+(`src/utils/examFormat.ts`). A lecturer's format is listed only where at least two of their
+papers keep it (the owner, 2026-12-17; `formatChoice.test.ts` checks every course): a one-off
+paper, or a lecturer whose papers differ (Gurevich's winters of 2026), gets the course's own
+default (`EXAM_FORMAT`), "המבנה הרגיל", which then heads the list tagged "ברירת מחדל". A format
+may keep to one semester (`semester`: Gurevich's spring papers); an option is a lecturer from a
+year (`lecturerMatch@fromYear`). The next exam may be
 set by another, so the lecturer's name sits at the end of the card's head, in every course, and
 opens "מי מלמד אתכם?" (`?format=1`): each format with its exam in one line (`summary`), the
 latest exam's first, tagged and marked, a tap chooses. A course with one format lists it alone,

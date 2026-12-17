@@ -166,21 +166,24 @@ export const formatKey = (format: ExamFormat): string =>
     ? COURSE_FORMAT
     : `${format.lecturerMatch}@${format.fromYear ?? 0}`;
 
-/** Every format the course knows, the newest first; the course's own when it has one. */
+/**
+ * Every format the course offers: its own default first, unless it is a lecturer's, then each
+ * lecturer's, the newest first; the course's own alone when it lists none.
+ */
 export function lecturerOptions(
   formats: readonly ExamFormat[] | undefined,
   fallback: ExamFormat,
 ): LecturerOption[] {
-  const listed = (formats ?? []).filter((f) => f.lecturerMatch !== undefined);
-  const all = listed.length ? listed : [fallback];
-  return [...all]
-    .sort((a, b) => (b.fromYear ?? 0) - (a.fromYear ?? 0))
-    .map((format) => ({
-      key: formatKey(format),
-      name: format.lecturer ?? '',
-      summary: format.summary ?? '',
-      format,
-    }));
+  const listed = [...(formats ?? [])]
+    .filter((f) => f.lecturerMatch !== undefined)
+    .sort((a, b) => (b.fromYear ?? 0) - (a.fromYear ?? 0));
+  const all = listed.includes(fallback) ? listed : [fallback, ...listed];
+  return all.map((format) => ({
+    key: formatKey(format),
+    name: format.lecturer ?? '',
+    summary: format.summary ?? '',
+    format,
+  }));
 }
 
 /**
@@ -298,8 +301,9 @@ export function latestKey(
   if (!formats?.length) return COURSE_FORMAT;
   const latest = latestExam(exams);
   const picked = pickExamFormat(fallback, formats, latest);
+  // The course's own default, when the latest exam's lecturer has no format of theirs.
+  if (picked.lecturerMatch === undefined) return COURSE_FORMAT;
   const names = latest?.lecturers ?? [];
   const match = picked.lecturerMatch;
-  const setByThem = match !== undefined && names.some((n) => n.includes(match));
-  return setByThem ? formatKey(picked) : undefined;
+  return names.some((n) => n.includes(match)) ? formatKey(picked) : undefined;
 }

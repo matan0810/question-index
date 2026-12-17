@@ -55,6 +55,8 @@ export const STRINGS = {
   formatChapter: 'פרק',
   formatPickTitle: 'מי מלמד אתכם?',
   formatLatestTag: 'המבחן האחרון',
+  formatCourseDefault: 'המבנה הרגיל',
+  formatDefaultTag: 'ברירת מחדל',
   formatOwnAdd: '+ המרצה שלי לא ברשימה',
   formatOwnTitle: 'המבחן שלכם',
   formatOwnName: 'שם המרצה (לא חובה)',

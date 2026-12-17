@@ -31,8 +31,11 @@ export function useExamFormat(course: CourseData) {
   const latest = useMemo(() => latestExam(EXAMS), [EXAMS]);
   const options = useMemo(() => {
     const listed = lecturerOptions(EXAM_FORMATS, EXAM_FORMAT);
-    // A course with one format names it by the latest exam's lecturers.
-    const who = latest?.lecturers?.join(' · ') || STRINGS.formatLatestTag;
+    // A course with one format names it by the latest exam's lecturers; a course's default
+    // beside its lecturers' is the course's.
+    const who = EXAM_FORMATS?.length
+      ? STRINGS.formatCourseDefault
+      : latest?.lecturers?.join(' · ') || STRINGS.formatLatestTag;
     return listed.map((o) => (o.name ? o : { ...o, name: who }));
   }, [EXAM_FORMATS, EXAM_FORMAT, latest]);
   const vocab: CourseVocab = useMemo(
@@ -71,7 +74,10 @@ export function useExamFormat(course: CourseData) {
     const own = (o: OwnFormat): ExamFormat =>
       ownExamFormat(o, vocab.chapters, supply, ownText(names));
     const resolved = resolveFormat(EXAM_FORMAT, EXAM_FORMATS, EXAMS, saved, own);
-    if (resolved.source !== 'latest' || !latest) return resolved.format;
+    // Only a format the latest exam set says it follows that exam: not a course's default
+    // standing in for a lecturer it lists no format of.
+    const fromLatest = !EXAM_FORMATS?.length || resolved.format.lecturerMatch !== undefined;
+    if (resolved.source !== 'latest' || !latest || !fromLatest) return resolved.format;
     return {
       ...resolved.format,
       latestSession: `${latest.year} ${sessionName(latest.moed)}`,

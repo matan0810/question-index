@@ -30,6 +30,7 @@ export function latestExam(exams: readonly Exam[]): Exam | null {
 
 const setBy = (format: ExamFormat, exam: Exam): boolean => {
   const match = format.lecturerMatch;
+  if (format.semester !== undefined && exam.semester !== format.semester) return false;
   return match !== undefined && (exam.lecturers ?? []).some((name) => name.includes(match));
 };
 
@@ -44,4 +45,18 @@ export function pickExamFormat(
   if (!exam || !formats?.length) return fallback;
   const fits = formats.filter((f) => setBy(f, exam) && (f.fromYear ?? 0) <= exam.year);
   return [...fits].sort(newestFirst)[0] ?? fallback;
+}
+
+/** The exams a lecturer's format describes: theirs, of which it is the format. */
+export function examsOf(
+  format: ExamFormat,
+  formats: readonly ExamFormat[],
+  exams: readonly Exam[],
+): Exam[] {
+  return exams.filter(
+    (e) =>
+      setBy(format, e) &&
+      e.year >= (format.fromYear ?? 0) &&
+      pickExamFormat(format, formats, e) === format,
+  );
 }

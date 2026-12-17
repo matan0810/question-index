@@ -397,51 +397,9 @@ export const QUESTION_TYPES: Record<string, QuestionType> = {
 // its lecturer set it (`fromYear`), its shape the lecturer's latest exam; the card and the
 // simulation take the format of the latest exam's lecturer until the student chooses theirs
 // (`src/utils/formatChoice.ts`). A row's points are its share of the paper's questions.
-// Prof. Gurevich sets a different exam in the spring and, since
-// 2026, in the winter: two formats under one name, the newer from 2026.
-
-// Prof. Gurevich, winter 2026: ten questions, seven answered. The rows are the course's
-// chapters by their weight in his papers, for the next exam: chapter ב (Jordan form) had two
-// questions in the moed א of 13.02.26 and none in the moed ב of 19.03.26, so it keeps its
-// place, and the simulation asks one of it (the owner, 2026-12-17).
-const GUREVICH_WINTER: ExamFormat = {
-  lecturer: 'פרופ׳ אלכס גורביץ׳ (חורף)',
-  lecturerMatch: 'גורביץ',
-  fromYear: 2026,
-  summary: '10 שאלות, עונים על 7 (במועד א׳: 1 מ-2 ו-6 מ-7)',
-  chapters: [
-    {
-      key: 'א',
-      points: 40,
-      description: 'פולינום אופייני, קיילי-המילטון, לכסינות, ע"ע ומ"ע',
-    },
-    { key: 'ב', points: 15, description: "צורת ז'ורדן, אופרטורים נילפוטנטיים" },
-    {
-      key: 'ג',
-      points: 45,
-      description: 'מכפלה פנימית, אורתוגונליות, קושי-שוורץ, היטל, צמוד לעצמו, אורתוגונלי',
-    },
-  ],
-  badges: [
-    { label: '10 שאלות, ענו על 7', variant: 'accent' },
-    { label: 'מקסימום 100 נקודות', variant: 'accent' },
-    { label: 'ללא חומר עזר', variant: 'neutral' },
-  ],
-  shape: {
-    hours: 3,
-    parts: [
-      {
-        choose: 7,
-        points: 100,
-        chapters: [
-          { chapter: 'א', questions: 4 },
-          { chapter: 'ב', questions: 1 },
-          { chapter: 'ג', questions: 5 },
-        ],
-      },
-    ],
-  },
-};
+// A lecturer is listed only where their exams keep one format (at least two papers alike):
+// Prof. Gurevich's spring papers do, his two winter papers of 2026 do not, so his winter
+// exam and any lecturer not listed get the course's own default (the owner, 2026-12-17).
 
 // Prof. Gurevich, spring 2024–2025: nine questions of 13 points, eight answered, at most 100.
 // The shape is the exam of 10.08.25.
@@ -449,6 +407,7 @@ const GUREVICH_SPRING: ExamFormat = {
   lecturer: 'פרופ׳ אלכס גורביץ׳ (אביב)',
   lecturerMatch: 'גורביץ',
   fromYear: 2024,
+  semester: 'spring',
   summary: '9 שאלות, עונים על 8, 13 נק׳ לשאלה',
   chapters: [
     { key: 'א', points: 22, description: '2 שאלות: לכסינות, פולינום מינימלי' },
@@ -503,7 +462,41 @@ const AVRA: ExamFormat = {
   },
 };
 
-export const EXAM_FORMATS: ExamFormat[] = [GUREVICH_WINTER, GUREVICH_SPRING, AVRA];
+export const EXAM_FORMATS: ExamFormat[] = [GUREVICH_SPRING, AVRA];
 
-// The format when the latest exam's lecturer has none of their own.
-export const EXAM_FORMAT: ExamFormat = GUREVICH_WINTER;
+// The course's own default: shown when the latest exam's lecturer has no format listed.
+export const EXAM_FORMAT: ExamFormat = {
+  summary: '10 שאלות, עונים על 7, 3 פרקים',
+  chapters: [
+    {
+      key: 'א',
+      points: 40,
+      description: 'פולינום אופייני, קיילי-המילטון, לכסינות, ע"ע ומ"ע',
+    },
+    { key: 'ב', points: 15, description: "צורת ז'ורדן, אופרטורים נילפוטנטיים" },
+    {
+      key: 'ג',
+      points: 45,
+      description: 'מכפלה פנימית, אורתוגונליות, קושי-שוורץ, היטל, צמוד לעצמו, אורתוגונלי',
+    },
+  ],
+  badges: [
+    { label: '10 שאלות, ענו על 7', variant: 'accent' },
+    { label: 'מקסימום 100 נקודות', variant: 'accent' },
+    { label: 'ללא חומר עזר', variant: 'neutral' },
+  ],
+  // The exam of 19.03.26: 10 questions, 7 answered, 100 points.
+  shape: {
+    hours: 3,
+    parts: [
+      {
+        choose: 7,
+        points: 100,
+        chapters: [
+          { chapter: 'א', questions: 4 },
+          { chapter: 'ג', questions: 6 },
+        ],
+      },
+    ],
+  },
+};
