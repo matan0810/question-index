@@ -7075,6 +7075,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'eigenvalue_definition',
         summary:
           '$T:\\mathbb{R}^n\\to\\mathbb{R}^n$ אופ\' לינארי, $w_1,\\ldots,w_k\\in\\mathbb{R}^n$ ו"ע של $T$ כך ש-$w_1,\\ldots,w_k\\notin\\ker(T)$. הוכיחו: אם $\\dim\\ker(T)>n-k$ אז $(w_1,\\ldots,w_k)$ תלויה לינארית',
+        wording: {
+          text: 'יהי $T:\\mathbb{R}^n\\to\\mathbb{R}^n$ אופרטור לינארי ויהיו $w_1,\\dots,w_k\\in\\mathbb{R}^n$ וקטורים עצמיים של $T$ כך ש-$w_1,\\dots,w_k\\notin\\ker(T)$.\nהוכיחו כי אם $\\dim\\ker(T)>n-k$, אז $(w_1,\\dots,w_k)$ תלויה לינארית.',
+        },
       },
       {
         id: 'Q2',
@@ -7083,6 +7086,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'diagonalization',
         summary:
           '$A=\\begin{pmatrix}1&1&1\\\\0&a&0\\\\0&0&b\\end{pmatrix}\\in M_3(\\mathbb{C})$. עבור אילו ערכים של $a$ ו-$b$ המטריצה $A$ לכסינה?',
+        wording: {
+          text: 'תהי מטריצה $A=\\begin{pmatrix}1&1&1\\\\0&a&0\\\\0&0&b\\end{pmatrix}\\in M_3(\\mathbb{C})$. עבור אילו ערכים של $a$ ו-$b$ המטריצה $A$ לכסינה?',
+        },
       },
       {
         id: 'Q3',
@@ -7104,6 +7110,16 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\dim V_1\\geq\\frac{n}{2}$',
           },
         ],
+        wording: {
+          text: 'תהי $\\sigma:\\{1,\\dots,n\\}\\to\\{1,\\dots,n\\}$ תמורה המקיימת $\\sigma^2=Id$. נסמן ב-$P_\\sigma=(p_{ij})\\in M_n(\\mathbb{R})$ את מטריצת התמורה של $\\sigma$, כלומר $p_{ij}=\\begin{cases}1 & i=\\sigma(j)\\\\0 & \\text{else}\\end{cases}$.',
+          parts: [
+            { id: 'א', text: 'הוכיחו כי $P_\\sigma$ לכסינה וכי $1$ הוא ערך עצמי של $P_\\sigma$.' },
+            {
+              id: 'ב',
+              text: 'הוכיחו כי $\\dim(V_1)\\ge\\frac{n}{2}$, כאשר $V_1$ מסמן את המרחב העצמי של $P_\\sigma$ המתאים לערך העצמי $1$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q4',
@@ -7112,6 +7128,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'jordan_form',
         summary:
           "מצאו מטריצה בצורת ז'ורדן הדומה ל-$A=\\begin{pmatrix}2&2&3\\\\1&3&3\\\\-1&-2&-2\\end{pmatrix}\\in M_3(\\mathbb{C})$",
+        wording: {
+          text: "מצאו מטריצה בצורת ז'ורדן אשר דומה למטריצה $A=\\begin{pmatrix}2&2&3\\\\1&3&3\\\\-1&-2&-2\\end{pmatrix}\\in M_3(\\mathbb{C})$.",
+        },
       },
       {
         id: 'Q5',
@@ -7134,6 +7153,19 @@ export const EXAMS: ExamEntry[] = [
               '$K$ אנטי-סימטרית הקרובה ביותר ל-$\\begin{pmatrix}1&2&3\\\\4&5&6\\\\7&8&9\\end{pmatrix}$',
           },
         ],
+        wording: {
+          text: 'נתבונן במרחב $M_n(\\mathbb{R})$ עם המכפלה הפנימית $\\langle A,B\\rangle=\\mathrm{tr}(A^TB)$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'תהיינה מטריצות $A,B\\in M_n(\\mathbb{R})$ כך שהמטריצה $A$ סימטרית (כלומר $A=A^T$) והמטריצה $B$ אנטי-סימטרית (כלומר $B=-B^T$). הוכיחו כי $A\\perp B$.',
+            },
+            {
+              id: 'ב',
+              text: 'יהי $U=\\{B\\in M_3(\\mathbb{R})\\mid B=-B^T\\}\\subseteq M_3(\\mathbb{R})$ תת המרחב של המטריצות האנטי-סימטריות. מצאו מטריצה $K\\in U$ כך שהמרחק $d\\left(K,\\begin{pmatrix}1&2&3\\\\4&5&6\\\\7&8&9\\end{pmatrix}\\right)$ יהיה מינימלי.',
+            },
+          ],
+        },
       },
       {
         id: 'Q6',
@@ -7142,6 +7174,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'cauchy_schwarz',
         summary:
           '$x_1,\\ldots,x_n\\in\\mathbb{R}$ אי-שליליים. הוכיחו: $\\sqrt{x_1+x_2}+\\ldots+\\sqrt{x_{n-1}+x_n}+\\sqrt{x_n+x_1}\\leq\\sqrt{2n(x_1+\\ldots+x_n)}$',
+        wording: {
+          text: 'יהיו $x_1,\\dots,x_n\\in\\mathbb{R}$ אי-שליליים. הוכיחו כי $\\sqrt{x_1+x_2}+\\dots\\sqrt{x_{n-1}+x_n}+\\sqrt{x_n+x_1}\\le\\sqrt{2n(x_1+\\dots+x_n)}$.',
+        },
       },
       {
         id: 'Q7',
@@ -7150,6 +7185,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'orthogonal_complement',
         summary:
           '$V$ ממ"פ, $(v_1,\\ldots,v_n)$ סדרה בת"ל ב-$V$, ו-$0_V\\neq v\\in V$ כך ש-$v\\perp v_i$ לכל $1\\leq i\\leq n$. הוכיחו: $(v_1,\\ldots,v_n,v)$ בת"ל',
+        wording: {
+          text: 'יהיו $V$ מרחב מכפלה פנימית, $(v_1,\\dots,v_n)$ סדרה בלתי תלויה לינארית של וקטורים מ-$V$, ווקטור $0_V\\ne v\\in V$ כך ש-$v_i\\perp v$ לכל $1\\le i\\le n$. הוכיחו כי הסדרה $(v_1,\\dots,v_n,v)$ היא בלתי תלויה לינארית.',
+        },
       },
       {
         id: 'Q8',
@@ -7158,6 +7196,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'gram_schmidt',
         summary:
           '$\\mathbb{R}^4$ עם המ"פ $\\langle x,y\\rangle=2x_1y_1+x_1y_2+x_2y_1+x_2y_2+x_3y_3+x_3y_4+x_4y_3+2x_4y_4$ (אין צורך להוכיח שזו מ"פ). מצאו בסיס אורתונורמלי ל-$\\mathbb{R}^4$ ביחס למ"פ זו',
+        wording: {
+          text: 'נתבונן במרחב $\\mathbb{R}^4$ עם המכפלה הפנימית המוגדרת על ידי (אין צורך להוכיח שזו מכפלה פנימית)\n$\\langle x,y\\rangle=2x_1y_1+x_1y_2+x_2y_1+x_2y_2+x_3y_3+x_3y_4+x_4y_3+2x_4y_4$\nמצאו בסיס אורתונורמלי עבור $\\mathbb{R}^4$ ביחס למכפלה פנימית זו.',
+        },
       },
       {
         id: 'Q9',
@@ -7167,6 +7208,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['orthogonal_operator', 'projection_reflection'],
         summary:
           '$V$ ממ"פ נוצר סופית, $T:V\\to V$ אופ\' אורתוגונלי עם $T^2=Id$. הוכיחו: $T$ לכסין אורתוגונלית',
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית נוצר סופית ויהי $T:V\\to V$ אופרטור אורתוגונלי לכסין. הוכיחו כי $T^2=Id$.',
+        },
       },
     ],
   },
@@ -7203,6 +7247,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'diagonalization',
         summary:
           '$V$ מ"מ נוצר סופית מעל $\\mathbb{C}$, $T:V\\to V$ אופ\' לינארי כך שלכל $\\lambda\\in\\mathbb{C}$ מתקיים $\\ker(T-\\lambda Id)\\cap\\mathrm{Im}(T-\\lambda Id)=\\{0\\}$. הוכיחו: $T$ לכסין',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי נוצר סופית מעל $\\mathbb{C}$, ויהי $T:V\\to V$ אופרטור לינארי כך שלכל $\\lambda\\in\\mathbb{C}$ מתקיים $\\mathrm{Ker}(T-\\lambda\\mathrm{Id})\\cap\\mathrm{Im}(T-\\lambda\\mathrm{Id})=\\{0\\}$.\nהוכיחו כי $T$ לכסין.',
+        },
       },
       {
         id: 'Q2',
@@ -7211,6 +7258,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'nilpotent_basic',
         summary:
           '$A=\\begin{pmatrix}1&1&3\\\\a&2&b\\\\-2&-1&-3\\end{pmatrix}$. מצאו את כל ערכי $a,b\\in\\mathbb{R}$ שעבורם $A$ נילפוטנטית; הוכיחו את תשובתכם',
+        wording: {
+          text: 'נתונה המטריצה $A=\\begin{pmatrix}1&1&3\\\\a&2&b\\\\-2&-1&-3\\end{pmatrix}$. מצאו את כל ערכי $a,b\\in\\mathbb{R}$ עבורם המטריצה $A$ נילפוטנטית. הוכיחו את תשובתכם.',
+        },
       },
       {
         id: 'Q3',
@@ -7220,6 +7270,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['char_polynomial'],
         summary:
           '$V$ מ"מ נוצר סופית מעל $\\mathbb{C}$, $T:V\\to V$ אופ\' לינארי עם פ"מ $m_T$ ופ"א $p_T$. הוכיחו: קיים $k\\in\\mathbb{N}$ כך ש-$p_T\\mid(m_T)^k$',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי נוצר סופית מעל $\\mathbb{C}$, ויהי $T:V\\to V$ אופרטור לינארי עם פולינום מינימלי $m_T$ ופולינום אופייני $p_T$.\nהוכיחו כי קיים $k\\in\\mathbb{N}$ כך שמתקיים $p_T\\mid(m_T)^k$.',
+        },
       },
       {
         id: 'Q4',
@@ -7228,6 +7281,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'jordan_form',
         summary:
           "מצאו מטריצה בצורת ז'ורדן הדומה ל-$A=\\begin{pmatrix}1&0&0\\\\5&6&2\\\\-14&-15&-5\\end{pmatrix}\\in M_3(\\mathbb{C})$",
+        wording: {
+          text: "מצאו מטריצה בצורת ז'ורדן אשר דומה למטריצה $A=\\begin{pmatrix}1&0&0\\\\5&6&2\\\\-14&-15&-5\\end{pmatrix}\\in M_3(\\mathbb{C})$.",
+        },
       },
       {
         id: 'Q5',
@@ -7249,6 +7305,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$x^TAy$ אינה מ"פ לאף $a$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תהי $A\\in M_n(\\mathbb{R})$ כך שהנוסחא $\\langle x,y\\rangle=x^TAy$ מגדירה מכפלה פנימית על $\\mathbb{R}^n$. הוכיחו כי $A$ סימטרית וכל ערך עצמי שלה הוא חיובי.',
+            },
+            {
+              id: 'ב',
+              text: 'תהי $A=\\begin{pmatrix}-2&a&1\\\\a&2&0\\\\1&0&2\\end{pmatrix}$. הוכיחו כי לכל $a\\in\\mathbb{R}$ מתקיים כי $\\langle x,y\\rangle=x^TAy$ איננה מכפלה פנימית על $\\mathbb{R}^3$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q6',
@@ -7257,6 +7325,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'cauchy_schwarz',
         summary:
           '$a_1,\\ldots,a_n\\in\\mathbb{R}$ חיוביים עם $\\sum_{i=1}^n a_i=1$. הוכיחו: לכל $x_1,\\ldots,x_n\\in\\mathbb{R}$ מתקיים $\\sum_{i=1}^n x_i^2a_i\\geq\\left(\\sum_{i=1}^n x_ia_i\\right)^2$, ושוויון מתקיים אם ורק אם $x_1=\\ldots=x_n$',
+        wording: {
+          text: 'יהיו $a_1,\\dots,a_n\\in\\mathbb{R}$ חיוביים המקיימים $\\sum_{i=1}^n a_i=1$.\nהוכיחו כי לכל $x_1,\\dots,x_n\\in\\mathbb{R}$ מתקיים $\\sum_{i=1}^n x_i^2a_i\\ge\\left(\\sum_{i=1}^n x_ia_i\\right)^2$, וכי שוויון מתקיים אם ורק אם $x_1=x_2=\\dots=x_n$.',
+        },
       },
       {
         id: 'Q7',
@@ -7265,6 +7336,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'orthogonal_operator',
         summary:
           '$A\\in M_n(\\mathbb{R})$. הוכיחו: עמודות $A$ בסיס אורתונורמלי ל-$\\mathbb{R}^n$ (מ"פ סקלרית) אם ורק אם שורות $A$ בסיס אורתונורמלי ל-$\\mathbb{R}^n$',
+        wording: {
+          text: 'תהי $A\\in M_n(\\mathbb{R})$. הוכיחו כי סדרת העמודות של $A$ מהווה בסיס אורתונורמלי עבור $\\mathbb{R}^n$ עם המכפלה הסקלרית אם ורק אם סדרת השורות של $A$ מהווה בסיס אורתונורמלי עבור $\\mathbb{R}^n$ עם המכפלה הסקלרית.',
+        },
       },
       {
         id: 'Q8',
@@ -7274,6 +7348,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['orthogonal_complement'],
         summary:
           '$\\mathbb{R}^3$ עם המ"פ $\\langle x,y\\rangle=5x_1y_1+3x_2y_2-2x_2y_3-2x_3y_2+2x_3y_3$. מצאו בסיס אורתונורמלי ל-$\\left\\{\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}\\right\\}^\\perp$',
+        wording: {
+          text: 'תהי $\\langle\\cdot,\\cdot\\rangle$ מכפלה פנימית על המרחב $\\mathbb{R}^3$ המוגדרת על ידי $\\left\\langle\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix},\\begin{pmatrix}y_1\\\\y_2\\\\y_3\\end{pmatrix}\\right\\rangle=5x_1y_1+3x_2y_2-2x_2y_3-2x_3y_2+2x_3y_3$.\nמצאו בסיס אורתונורמלי עבור תת המרחב $\\left\\{\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}\\right\\}^{\\perp}$.',
+        },
       },
       {
         id: 'Q9',
@@ -7283,6 +7360,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['orthogonal_complement'],
         summary:
           '$V$ ממ"פ נוצר סופית, $T:V\\to V$ אופ\' לינארי. הוכיחו: לכל ת"מ $U\\subseteq V$ מתקיים $T(U^\\perp)=T(U)^\\perp$ אם ורק אם קיימים $0\\neq\\lambda\\in\\mathbb{R}$ ואופ\' אורתוגונלי $S:V\\to V$ כך ש-$T=\\lambda S$',
+        wording: {
+          text: 'יהיו $V$ מרחב מכפלה פנימית נוצר סופית, ויהי $T:V\\to V$ אופרטור לינארי.\nהוכיחו: לכל תת מרחב $U\\subseteq V$ מתקיים $T(U^{\\perp})=T(U)^{\\perp}$ אם ורק אם קיימים $0\\ne\\lambda\\in\\mathbb{R}$ ואופרטור אורתוגונלי $S:V\\to V$ כך ש-$T=\\lambda S$.',
+        },
       },
     ],
   },
