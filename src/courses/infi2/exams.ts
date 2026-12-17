@@ -2227,6 +2227,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'רציפה ⟹ אינטגרבילית',
           },
         ],
+        wording: {
+          text: 'יהיו $a,b\\in\\mathbb{R}$ כך ש-$a<b$ ותהי $f:[a,b]\\to\\mathbb{R}$ פונקציה חסומה ב-$[a,b]$.',
+          parts: [
+            { id: 'א.i', text: 'הגדירו: $U(f,P)$ הוא סכום דרבו עליון של $f$ ביחס לחלוקה $P$.' },
+            {
+              id: 'א.ii',
+              text: 'הגדירו: $\\overline{\\int_a^b}f(x)\\,dx$ הוא האיטגרל העליון של $f$ בקטע $[a,b]$.',
+            },
+            { id: 'ב', text: 'הוכיחו שאם $f$ מונוטונית ב-$[a,b]$ אזי $f$ אינטגרבילית ב-$[a,b]$.' },
+            { id: 'ג', text: 'הוכיחו שאם $f$ רציפה ב-$[a,b]$ אזי $f$ אינטגרבילית ב-$[a,b]$.' },
+          ],
+        },
       },
       {
         id: 'א2',
@@ -2250,6 +2262,19 @@ export const EXAMS: ExamEntry[] = [
             summary: '$f_n$ אינטגרביליות ⟹ $f$ אינטגרבילית ו-$\\int f_n\\to\\int f$',
           },
         ],
+        wording: {
+          text: 'יהיו $a,b\\in\\mathbb{R}$ ($a<b$) ותהי $(f_n)_{n=1}^{\\infty}$ סדרה של פונקציות המתכנסת במידה שווה לפונקציה $f$ ב-$[a,b]$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו שאם לכל $n$ טבעי $f_n$ חסומה ב-$[a,b]$ אזי $f$ חסומה ב-$[a,b]$.',
+            },
+            {
+              id: 'ב',
+              text: 'הוכיחו שאם בנוסף כל פונקציה $f_n$ אינטגרבילית ב-$[a,b]$ אזי $f$ אינטגרבילית ב-$[a,b]$ ומתקיים $\\lim_{n\\to\\infty}\\int_a^bf_n(x)\\,dx=\\int_a^bf(x)\\,dx$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב3',
@@ -2274,6 +2299,19 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\sum b_n$ מתכנס בהחלט ⟹ $\\sum(e^{b_n}-1)$ מתכנס בהחלט',
           },
         ],
+        wording: {
+          text: 'אין קשר לוגי בין הסעיפים.',
+          parts: [
+            {
+              id: 'א',
+              text: 'מצאו ל-$f(x)=\\frac{6}{x^2-5x+4}$ פונקציה קדומה $F$ ב-$(4,\\infty)$ המקיימת $\\lim_{x\\to\\infty}F(x)=-3$.',
+            },
+            {
+              id: 'ב',
+              text: 'תהי $(b_n)_{n=1}^{\\infty}$ סדרה של מספרים ממשיים כך ש-$\\sum_{n=1}^{\\infty}b_n$ מתכנס בהחלט. הוכיחו שהטור $\\sum_{n=1}^{\\infty}(e^{b_n}-1)$ מתכנס אף הוא בהחלט. (פתרון מלא עם ההנחה הנוספת $0\\le b_n$ יזכה במחצית הנקודות.)',
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -2305,6 +2343,20 @@ export const EXAMS: ExamEntry[] = [
             summary: "הסיקו $\\int_0^bf=b\\frac{f(b)+f(0)}2-\\frac{f''(c)}{12}b^3$",
           },
         ],
+        wording: {
+          text: 'יהי $0<b\\in\\mathbb{R}$ ותהי $f:[0,b]\\to\\mathbb{R}$ פונקציה בעלת נגזרת שנייה רציפה ב-$[0,b]$.',
+          parts: [
+            {
+              id: 'א',
+              text: "היעזרו באינטגרציה בחלקים כדי להוכיח ש-: $\\int_0^bf''(x)(bx-x^2)\\,dx=b(f(b)+f(0))-2\\int_0^bf(x)\\,dx$",
+            },
+            { id: 'ב', text: 'חשבו את: $\\int_0^b(bx-x^2)\\,dx$.' },
+            {
+              id: 'ג',
+              text: "הסיקו מהסעיפים הקודמים שקיימת $c\\in[0,b]$ כך ש-: $\\int_0^bf(x)\\,dx=b\\left(\\frac{f(b)+f(0)}{2}\\right)-\\frac{f''(c)}{12}b^3$.",
+            },
+          ],
+        },
       },
       {
         id: 'ב5',
@@ -2336,6 +2388,20 @@ export const EXAMS: ExamEntry[] = [
             summary: 'דוגמה שבה $g_n$ אינה מתכנסת במ"ש',
           },
         ],
+        wording: {
+          text: 'נתונה פונקציה רציפה $f:\\mathbb{R}\\to\\mathbb{R}$. נגדיר סדרת פונקציות $g_n:\\mathbb{R}\\to\\mathbb{R}$ ע"י $g_n(x)=f\\left(x+\\frac{1}{n}\\right)$.',
+          parts: [
+            { id: 'א', text: 'הוכיחו ש-$(g_n)_{n=1}^{\\infty}$ מתכנסת נקודתית ב-$\\mathbb{R}$.' },
+            {
+              id: 'ב',
+              text: 'הוכיחו שאם $f$ רציפה במידה שווה ב-$\\mathbb{R}$ אזי $(g_n)_{n=1}^{\\infty}$ מתכנסת במידה שווה ב-$\\mathbb{R}$.',
+            },
+            {
+              id: 'ג',
+              text: 'תנו דוגמא לפונקציה רציפה $f:\\mathbb{R}\\to\\mathbb{R}$ כך שהסדרה $(g_n)_{n=1}^{\\infty}$ איננה מתכנסת במידה שווה ב-$\\mathbb{R}$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -2344,6 +2410,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'uniform_continuity',
         points: 5,
         summary: '$f,g$ רציפות במ"ש ב-$(0,1)$ ⟹ $fg$ רציפה במ"ש ב-$(0,1)$',
+        wording: {
+          text: 'אם הפונקציות $f$ ו-$g$ רציפות במידה שווה ב-$(0,1)$, אזי גם מכפלתן $fg$ רציפה במידה שווה ב-$(0,1)$.',
+        },
       },
       {
         id: 'ג7',
@@ -2352,6 +2421,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'series_pos',
         points: 5,
         summary: '$a_n>0$ ו-$\\sum a_n$ מתכנס ⟹ $\\sum\\max(a_n,a_{n+1})$ מתכנס',
+        wording: {
+          text: 'אם $(a_n)_{n=1}^{\\infty}$ סדרה של מספרים ממשיים חיוביים כך ש-$\\sum_{n=1}^{\\infty}a_n$ מתכנס, אזי הטור $\\sum_{n=1}^{\\infty}\\max(a_n,a_{n+1})$ מתכנס אף הוא.',
+        },
       },
       {
         id: 'ג8',
@@ -2360,6 +2432,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'int_series_link',
         points: 5,
         summary: '$f\\ge0$ רציפה ו-$\\int_1^\\infty f$ מתכנס ⟹ $\\sum f(n)$ מתכנס',
+        wording: {
+          text: 'תהי $f:[1,\\infty)\\to\\mathbb{R}$ פונקציה רציפה ואי-שלילית כך ש-$\\int_1^{\\infty}f(x)\\,dx$ מתכנס. אזי הטור $\\sum_{n=1}^{\\infty}f(n)$ מתכנס אף הוא.',
+        },
       },
       {
         id: 'ג9',
@@ -2369,6 +2444,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$\\sum a_nx^n$ ברדיוס $R>0$, $a_n\\ne0$ ⟹ ל-$\\sum\\frac1{a_n}x^n$ רדיוס $\\frac1R$',
+        wording: {
+          text: 'יהי $\\sum_{n=0}^{\\infty}a_nx^n$ טור חזקות בעל רדיוס התכנסות $0<R\\in\\mathbb{R}$. נניח בנוסף כי $a_n\\neq0$ לכל $n$ טבעי. אזי לטור החזקות $\\sum_{n=0}^{\\infty}\\frac{1}{a_n}x^n$ יש רדיוס התכנסות $\\frac{1}{R}$.',
+        },
       },
     ],
   },
@@ -2435,6 +2513,20 @@ export const EXAMS: ExamEntry[] = [
             summary: '$|S-S_n|\\le a_{n+1}$',
           },
         ],
+        wording: {
+          text: 'תהי $(a_k)_{k=1}^{\\infty}$ סדרה מונוטונית יורדת של מספרים ממשיים חיוביים כך ש-$\\lim_{k\\to\\infty}a_k=0$.',
+          parts: [
+            { id: 'א', text: 'הוכיחו כי הטור $\\sum_{k=1}^{\\infty}(-1)^{k-1}a_k$ מתכנס.' },
+            {
+              id: 'ב',
+              text: 'נסמן: $S=\\sum_{k=1}^{\\infty}(-1)^{k-1}a_k$. הוכיחו: $a_1-a_2\\le S\\le a_1$.',
+            },
+            {
+              id: 'ג',
+              text: 'לכל $n\\in\\mathbb{N}$ נסמן: $S_n=\\sum_{k=1}^{n}(-1)^{k-1}a_k$. הוכיחו ש-$|S-S_n|\\le a_{n+1}$.',
+            },
+          ],
+        },
       },
       {
         id: 'א2',
@@ -2465,6 +2557,20 @@ export const EXAMS: ExamEntry[] = [
             summary: "$G'$ רציפה ⟹ $\\int_a^bG'=G(b)-G(a)$",
           },
         ],
+        wording: {
+          text: 'תהי $f$ פונקציה אינטגרבילית בקטע $[a,b]$. נגדיר $F:[a,b]\\to\\mathbb{R}$ על ידי $F(t)=\\int_a^tf(t)\\,dt$.',
+          parts: [
+            { id: 'א', text: 'הוכיחו ש-$F$ רציפה בקטע $[a,b]$.' },
+            {
+              id: 'ב',
+              text: 'הוכיחו שאם $f$ רציפה מימין בנקודה $x_0\\in(a,b)$ אז $F$ גזירה מימין ב-$x_0$.',
+            },
+            {
+              id: 'ג',
+              text: "תהי $G:[a,b]\\to\\mathbb{R}$ פונקציה גזירה כך ש-$G'$ רציפה בקטע $[a,b]$. הוכיחו שמתקיים: $\\int_a^bG'(x)\\,dt=G(b)-G(a)$.",
+            },
+          ],
+        },
       },
       {
         id: 'ב3',
@@ -2489,6 +2595,16 @@ export const EXAMS: ExamEntry[] = [
             summary: '$a_n\\le b_n\\le c_n$ ו-$\\sum a_n$, $\\sum c_n$ מתכנסים ⟹ $\\sum b_n$ מתכנס',
           },
         ],
+        wording: {
+          text: 'אין קשר לוגי בין הסעיפים.',
+          parts: [
+            { id: 'א', text: 'חשבו: $\\int_{-1}^1\\sqrt{1-x^2}\\,dx$.' },
+            {
+              id: 'ב',
+              text: 'יהיו $(a_n)_{n=1}^{\\infty}$, $(b_n)_{n=1}^{\\infty}$ ו-$(c_n)_{n=1}^{\\infty}$ שלוש סדרות של מספרים ממשיים כך ש-$a_n\\le b_n\\le c_n$ עבור כל $n$ טבעי. הוכיחו שאם $\\sum_{n=1}^{\\infty}a_n$ ו-$\\sum_{n=1}^{\\infty}c_n$ מתכנסים אזי גם $\\sum_{n=1}^{\\infty}b_n$ מתכנס.',
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -2519,6 +2635,23 @@ export const EXAMS: ExamEntry[] = [
             summary: 'דוגמה: החסם ב-0 בלבד והטור אינו מתכנס ל-$f$',
           },
         ],
+        wording: {
+          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ פונקציה גזירה אינסוף פעמים ב-$\\mathbb{R}$ ויהיו נתונים.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו: אם קיימים שני מספרים ממשיים חיוביים $M$ ו-$\\rho$ כך ש-$|f^{(k)}(0)|\\le\\frac{M\\,k!}{\\rho^k}$ עבור כל $k\\in\\mathbb{N}\\cup\\{0\\}$ אזי טור טיילור של $f$ סביב $0$ מתכנס בקטע $(-\\rho,\\rho)$.',
+            },
+            {
+              id: 'ב',
+              text: 'הוכיחו: אם קיימים שני מספרים ממשיים חיוביים $M$ ו-$\\rho$ כך ש-$|f^{(k)}(x)|\\le\\frac{M\\,k!}{\\rho^k}$ עבור כל $x\\in(-\\rho,\\rho)$ וכל $k\\in\\mathbb{N}\\cup\\{0\\}$ אזי טור טיילור של $f$ סביב $0$ מתכנס ל-$f$ בקטע $(-\\rho,\\rho)$.',
+            },
+            {
+              id: 'ג',
+              text: 'תנו דוגמא לפונקציה $f$ שעבורה קיימים שני מספרים ממשיים חיוביים $M$ ו-$\\rho$ כך ש-$|f^{(k)}(0)|\\le\\frac{M\\,k!}{\\rho^k}$ עבור כל $k\\in\\mathbb{N}\\cup\\{0\\}$ אך טור טיילור של $f$ סביב $0$ איננו מתכנס ל-$f$ בקטע $(-\\rho,\\rho)$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב5',
@@ -2549,6 +2682,23 @@ export const EXAMS: ExamEntry[] = [
             summary: 'דוגמה: $f$ לא רציפה ב-0 ו-$g_n$ מתכנסת במ"ש ב-$\\mathbb R$',
           },
         ],
+        wording: {
+          text: 'נתונה פונקציה $f:\\mathbb{R}\\to\\mathbb{R}$. נגדיר סדרת פונקציות $g_n:\\mathbb{R}\\to\\mathbb{R}$ ע"י $g_n(x)=f\\left(\\frac{x}{n}\\right)$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'יהיו $a,b\\in\\mathbb{R}$ כך ש-$a<b$. הוכיחו שאם $f$ רציפה ב-$0$ אזי $(g_n)_{n=1}^{\\infty}$ מתכנסת במידה שווה ב-$[a,b]$ לפונקציה הקבועה $f(0)$.',
+            },
+            {
+              id: 'ב',
+              text: 'תנו דוגמא לפונקציה $f:\\mathbb{R}\\to\\mathbb{R}$ שאיננה רציפה ב-$0$ כך שהסדרה $(g_n)_{n=1}^{\\infty}$ איננה מתכנסת נקודתית ב-$[-1,1]$.',
+            },
+            {
+              id: 'ג',
+              text: 'תנו דוגמא לפונקציה $f:\\mathbb{R}\\to\\mathbb{R}$ שאיננה רציפה ב-$0$ כך שהסדרה $(g_n)_{n=1}^{\\infty}$ מתכנסת במידה שווה ב-$\\mathbb{R}$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -2557,6 +2707,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'uniform_continuity',
         points: 5,
         summary: '$f$ רציפה ב-$[0,\\infty)$ ו-$\\lim(f(x)-x)=0$ ⟹ $f$ רציפה במ"ש',
+        wording: {
+          text: 'אם $f:[0,\\infty)\\to\\mathbb{R}$ פונקציה רציפה המקיימת $\\lim_{x\\to\\infty}(f(x)-x)=0$, אזי $f$ רציפה במידה שווה ב-$[0,\\infty)$.',
+        },
       },
       {
         id: 'ג7',
@@ -2566,6 +2719,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['series_pos'],
         points: 5,
         summary: '$a_n>0$ ו-$\\limsup na_n=1$ ⟹ $\\sum a_n$ מתבדר',
+        wording: {
+          text: 'אם $(a_n)_{n=1}^{\\infty}$ סדרה של מספרים ממשיים חיוביים כך ש-$\\limsup_{n\\to\\infty}(n\\,a_n)=1$, אזי $\\sum_{n=1}^{\\infty}a_n$ מתבדר.',
+        },
       },
       {
         id: 'ג8',
@@ -2574,6 +2730,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'riemann_int',
         points: 5,
         summary: '$f$ אינטגרבילית ב-$[0,1]$ ⟹ $\\lim_{h\\to0^+}\\int_0^c(f(x+h)-f(x))dx=0$',
+        wording: {
+          text: 'תהי $f:[0,1]\\to\\mathbb{R}$ פונקציה אינטגרבילית ב-$[0,1]$. אזי לכל $0\\le c<1$ מתקיים: $\\lim_{h\\to0^+}\\int_0^c(f(x+h)-f(x))\\,dx=0$.',
+        },
       },
       {
         id: 'ג9',
@@ -2583,6 +2742,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$f$ רציפה, $g$ רציפה וחסומה ו-$\\int_0^\\infty f$ מתכנס ⟹ $\\int_0^\\infty fg$ מתכנס',
+        wording: {
+          text: 'תהי $g:\\mathbb{R}\\to\\mathbb{R}$ רציפה וחסומה ותהי $f:\\mathbb{R}\\to\\mathbb{R}$ פונקציה רציפה כך ש-$\\int_0^{\\infty}f(x)\\,dx$ מתכנס. אז $\\int_0^{\\infty}f(x)g(x)\\,dx$ מתכנס.',
+        },
       },
     ],
   },
