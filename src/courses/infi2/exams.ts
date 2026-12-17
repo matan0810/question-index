@@ -2641,6 +2641,18 @@ export const EXAMS: ExamEntry[] = [
               '$m\\le f\\le M$, פרמטר $<\\delta$: $U(f,P\\cup\\{t_0\\})\\le U(f,P)\\le U(f,P\\cup\\{t_0\\})+(M-m)\\delta$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תהא $g:[a,b]\\to\\mathbb{R}$ פונקצייה חסומה. הגדירו את המושג: הפונקצייה $g$ אינטגרבילית בקטע $[a,b]$.',
+            },
+            {
+              id: 'ב',
+              text: 'יהיו $m,M\\in\\mathbb{R}$ ותהא $f:[a,b]\\to\\mathbb{R}$ פונקצייה כך ש-$m\\le f(x)\\le M$ עבור כל $x\\in[a,b]$. תהא $P$ חלוקה של הקטע $[a,b]$ עם פרמטר חלוקה קטן מ-$\\delta$ (כלומר, אורך כל קטע חלוקה קטן מ-$\\delta$). יהא $t_0\\in[a,b]$. הוכיחו: $U(f,P\\cup\\{t_0\\})\\le U(f,P)\\le U(f,P\\cup\\{t_0\\})+(M-m)\\delta$. עליכם להוכיח את שני אי-השיוויונים ישירות מההגדרות.',
+            },
+          ],
+        },
       },
       {
         id: 'א2',
@@ -2649,6 +2661,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'power_series',
         points: 30,
         summary: 'קיים $0\\le R\\le\\infty$: הטור מתכנס בהחלט ל-$|x_0|<R$ ומתבדר ל-$|x_0|>R$',
+        wording: {
+          text: 'תהי $(a_k)_{k=0}^{\\infty}$ סדרה של מספרים ממשיים ויהא $\\sum_{k=0}^{\\infty}a_kx^k$ טור חזקות.\nהוכיחו שקיים $0\\le R\\le\\infty$ כך שאם $|x_0|<R$ אז הטור מתכנס בהחלט בנקודה $x=x_0$ ואם $|x_0|>R$ אז הטור מתבדר בנקודה $x=x_0$.',
+        },
       },
       {
         id: 'ב3',
@@ -2670,6 +2685,19 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\sum a_k=\\infty$ ⟹ $\\sum\\frac{a_k}{S_k}$ מתבדר',
           },
         ],
+        wording: {
+          text: 'תהא $(a_n)_{n=1}^{\\infty}$ סדרת מספרים חיוביים ממש. נגדיר $S_n:=\\sum_{k=1}^{n}a_k$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו שלכל $q,p$ טבעיים כך ש-$q>p$ מתקיים $\\frac{a_{p+1}}{S_{p+1}}+\\frac{a_{p+2}}{S_{p+2}}+\\ldots+\\frac{a_q}{S_q}\\ge1-\\frac{S_p}{S_q}$.',
+            },
+            {
+              id: 'ב',
+              text: "נניח ש-$\\sum_{k=1}^{\\infty}a_k=\\infty$ (כלומר הטור מתבדר לאינסוף). הסיקו מסעיף א' שהטור $\\sum_{k=1}^{\\infty}\\frac{a_k}{S_k}$ מתבדר.",
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -2691,6 +2719,19 @@ export const EXAMS: ExamEntry[] = [
             summary: '$g_n\\to g$ במ"ש ב-$[0,1]$ ו-$g$ רציפה ב-0 ⟹ $g_n(1/n)\\to g(0)$',
           },
         ],
+        wording: {
+          text: "בשאלה זו אין קשר לוגי בין סעיף א' לסעיף ב'.",
+          parts: [
+            {
+              id: 'א',
+              text: 'נגדיר $f_n(x)=x^n-x^{n+1}$ לכל $x\\in(0,1)$ ולכל $n\\in\\mathbb{N}$. הוכיחו שסדרת הפונקציות $(f_n)_{n=1}^{\\infty}$ מתכנסת במידה שווה בקטע $(0,1)$.',
+            },
+            {
+              id: 'ב',
+              text: 'נתון שסדרת הפונקציות $(g_n)_{n=1}^{\\infty}$ מתכנסת במידה שווה לפונקצייה $g$ בקטע $[0,1]$. בנוסף נתון ש-$g$ רציפה באפס. הוכיחו ש-$\\lim_{n\\to\\infty}g_n(\\frac{1}{n})=g(0)$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב5',
@@ -2714,6 +2755,20 @@ export const EXAMS: ExamEntry[] = [
               '(i) $\\int_a^{a+T}\\frac{|\\sin x|}{x^2}\\le\\frac1a$; (ii) $|\\int_a^{a+T}\\frac{\\sin x}{x^2}|\\le\\frac3{a^2}$ (בחלקים)',
           },
         ],
+        wording: {
+          text: "בשאלה זו אין קשר לוגי בין סעיף א' לסעיף ב'.",
+          parts: [
+            { id: 'א', text: 'חשבו $\\lim_{x\\to0^+}\\frac{\\sqrt{1-\\cos x}}{x}$' },
+            {
+              id: 'ב.i',
+              text: 'הוכיחו שלכל $a,T>0$ מתקיים: $\\int_a^{a+T}\\frac{|\\sin x|}{x^2}\\,dx\\le\\frac{1}{a}$',
+            },
+            {
+              id: 'ב.ii',
+              text: 'הוכיחו שלכל $a,T>0$ מתקיים: $\\left|\\int_a^{a+T}\\frac{\\sin x}{x^2}\\,dx\\right|\\le\\frac{3}{a^2}$ (תוכלו להיעזר באינטגרצייה בחלקים).',
+            },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -2722,6 +2777,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_sequences',
         points: 5,
         summary: '$f_n\\to f$, $g_n\\to g$ במ"ש ב-$(0,1)$ ⟹ $f_ng_n$ מתכנסת במ"ש',
+        wording: {
+          text: 'תהיינה $(f_n)_{n=1}^{\\infty}$ ו-$(g_n)_{n=1}^{\\infty}$ סדרות פונקציות המתכנסות במידה שווה בקטע $(0,1)$. אזי גם סדרת המכפלה $(f_n\\cdot g_n)_{n=1}^{\\infty}$ מתכנסת במידה שווה בקטע $(0,1)$.',
+        },
       },
       {
         id: 'ג7',
@@ -2730,6 +2788,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'riemann_int',
         points: 5,
         summary: '$f^3$ אינטגרבילית ⟹ $f$ אינטגרבילית',
+        wording: {
+          text: 'תהא $f:[a,b]\\to\\mathbb{R}$. אם $f^3$ אינטגרבילית בקטע $[a,b]$, אזי גם $f$ אינטגרבילית ב-$[a,b]$.',
+        },
       },
       {
         id: 'ג8',
@@ -2738,6 +2799,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'improper_int',
         points: 5,
         summary: '$f\\ge0$ עולה ורציפה ב-$[a,b)$ ו-$\\int_a^be^{f}$ מתכנס ⟹ $\\int_a^bf^7$ מתכנס',
+        wording: {
+          text: 'תהא $f:[a,b]\\to\\mathbb{R}$ פונקצייה מונוטונית עולה, אי-שלילית ורציפה בקטע $(a,b]$. נניח ש-$\\int_a^be^{f(x)}\\,dx$ מתכנס. אז גם $\\int_a^b(f(x))^7\\,dx$ מתכנס.',
+        },
       },
       {
         id: 'ג9',
@@ -2747,6 +2811,9 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           "$f\\in C^3$, $f(0)=f'(0)=0$, $f''(0)=2$ ⟹ קיים $c\\in(0,1)$ עם $\\frac{f'''(c)}{3!}=f(1)-1$",
+        wording: {
+          text: "תהא $f:(-2,2)\\to\\mathbb{R}$ גזירה שלוש פעמים וכל נגזרותיה רציפות. נניח $f(0)=0$, $f'(0)=0$ ו-$f''(0)=2$. אזי קיימת נקודה $0<c<1$ כך ש-$\\frac{f'''(c)}{3!}=f(1)-1$.",
+        },
       },
     ],
   },
@@ -2804,6 +2871,19 @@ export const EXAMS: ExamEntry[] = [
             summary: "שארית לגראנז': $R_n(x_1)=\\frac{f^{(n+1)}(c)}{(n+1)!}x_1^{n+1}$",
           },
         ],
+        wording: {
+          text: 'תהא $f:(-1,1)\\to\\mathbb{R}$ פונקצייה גזירה $n$ פעמים בקטע $(-1,1)$ וכל נגזרותיה רציפות בקטע $(-1,1)$.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הגדירו את פולינום טיילור $P_n$ מדרגה $n$ של $f$ סביב אפס. מהי נוסחתו?',
+            },
+            {
+              id: 'ב',
+              text: 'נגדיר $R_n:=f-P_n$, ותהא $x_1\\in(0,1)$. הוכיחו שאם $f$ גזירה $n+1$ פעמים ב-$(-1,1)$, אזי קיימת $0<c<x_1$ כך ש-$R_n(x_1)=\\frac{f^{(n+1)}(c)}{(n+1)!}x_1^{n+1}$',
+            },
+          ],
+        },
       },
       {
         id: 'א2',
@@ -2825,6 +2905,18 @@ export const EXAMS: ExamEntry[] = [
             summary: 'טור חזקות ברדיוס $R$ מתכנס במ"ש ב-$[-r,r]$ ל-$r<R$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תהא $(f_k)_{k=1}^{\\infty}$ סדרת פונקציות בתחום $I$ ותהא $(M_k)_{k=1}^{\\infty}$ סדרה של מספרים. נתון שהטור $\\sum_{k=1}^{\\infty}M_k$ מתכנס ושלכל $x\\in I$ מתקיים $|f_k(x)|\\le M_k$. הוכיחו שהטור $\\sum_{k=1}^{\\infty}f_k(x)$ מתכנס במידה שווה ב-$I$.',
+            },
+            {
+              id: 'ב',
+              text: 'תהי $(a_k)_{k=0}^{\\infty}$ סדרה של מספרים ממשיים. נתון שטור החזקות $\\sum_{k=0}^{\\infty}a_kx^k$ בעל רדיוס התכנסות $0<R$. יהא $0<r<R$. הוכיחו שהטור $\\sum_{k=0}^{\\infty}a_kx^k$ מתכנס במידה שווה בקטע $[-r,r]$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב3',
@@ -2847,6 +2939,19 @@ export const EXAMS: ExamEntry[] = [
             summary: '$f$ ליפשיץ: $|\\int_0^1f-\\frac1n\\sum f(k/n)|\\le\\frac Ln$',
           },
         ],
+        wording: {
+          text: "בשאלה זו אין קשר לוגי בין סעיף א' לסעיף ב'.",
+          parts: [
+            {
+              id: 'א',
+              text: 'העריכו את $\\arctan(0.1)$ בדיוק של $10^{-5}$. כלומר, מצאו $k$ טבעי כך ש-$\\frac{k}{10^5}\\le\\arctan(0.1)<\\frac{k+1}{10^5}$',
+            },
+            {
+              id: 'ב',
+              text: 'תהא $f:[0,1]\\to\\mathbb{R}$ פונקציה המקיימת $|f(x)-f(y)|\\le L|x-y|$ לכל $x,y\\in[0,1]$. הוכיחו ש-$\\left|\\int_0^1f(t)\\,dt-\\frac{1}{n}\\sum_{k=1}^{n}f\\left(\\frac{k}{n}\\right)\\right|\\le\\frac{L}{n}$',
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -2869,6 +2974,16 @@ export const EXAMS: ExamEntry[] = [
             summary: '$f_n=\\frac{x^2}{x^2+(nx-1)^2}$ מתכנסת במ"ש ב-$(\\delta,1)$',
           },
         ],
+        wording: {
+          text: "בשאלה זו אין קשר לוגי בין סעיף א' לסעיף ב'.",
+          parts: [
+            { id: 'א', text: 'חשבו: $\\int_0^{\\pi/2}\\frac{1}{1+\\sin\\theta}\\,d\\theta$' },
+            {
+              id: 'ב',
+              text: 'בקטע $(0,1)$ נגדיר את סדרת הפונקציות $(f_n)_{n=1}^{\\infty}$ ע"י $f_n(x)=\\frac{x^2}{x^2+(nx-1)^2}$. יהא $0<\\delta<1$. הוכיחו שהסדרה $(f_n)_{n=1}^{\\infty}$ מתכנסת במידה שווה בקטע $(\\delta,1)$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב5',
@@ -2890,6 +3005,19 @@ export const EXAMS: ExamEntry[] = [
             summary: 'דוגמה שבה $\\sum\\frac{a_k}{1+ka_k}$ מתכנס',
           },
         ],
+        wording: {
+          text: 'תהי $(a_k)_{k=1}^{\\infty}$ סדרה של מספרים ממשיים אי-שליליים כך שהטור $\\sum_{k=1}^{\\infty}a_k$ מתבדר.',
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו שאם $\\lim_{k\\to\\infty}ka_k$ קיים במובן הרחב, אזי הטור $\\sum_{k=1}^{\\infty}\\frac{a_k}{1+ka_k}$ מתבדר.',
+            },
+            {
+              id: 'ב',
+              text: 'מצאו דוגמא לסדרה של ממשיים אי-שליליים $(a_k)_{k=1}^{\\infty}$ כך ש-$\\sum_{k=1}^{\\infty}a_k$ מתבדר ואילו $\\sum_{k=1}^{\\infty}\\frac{a_k}{1+ka_k}$ מתכנס.',
+            },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -2899,6 +3027,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['uniform_continuity'],
         points: 5,
         summary: '$f_n$ במ"ש ב-$[1,\\infty)$ ו-$g$ רציפה ⟹ $g\\circ f_n$ במ"ש',
+        wording: {
+          text: 'תהא $(f_n)_{n=1}^{\\infty}$ סדרת פונקציות שמתכנסת במידה שווה בקרן $[1,\\infty)$, ותהא $g:\\mathbb{R}\\to\\mathbb{R}$ פונקצית רציפה. אזי סדרת ההרכבות $(g\\circ f_n)_{n=1}^{\\infty}$ מתכנסת במידה שווה בקרן $[1,\\infty)$.',
+        },
       },
       {
         id: 'ג7',
@@ -2907,6 +3038,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'series_alt',
         points: 5,
         summary: '$\\sum_{k\\ge2}\\frac{(-1)^k}{k+(-1)^k}$ מתכנס',
+        wording: { text: 'הטור $\\sum_{k=2}^{\\infty}\\frac{(-1)^k}{k+(-1)^k}$ מתכנס.' },
       },
       {
         id: 'ג8',
@@ -2915,6 +3047,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'improper_int',
         points: 5,
         summary: '$\\int_1^\\infty x^2\\sin(x^4)dx$ מתכנס',
+        wording: { text: 'האינטגרל $\\int_1^{\\infty}x^2\\sin(x^4)\\,dx$ מתכנס.' },
       },
       {
         id: 'ג9',
@@ -2923,6 +3056,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'ftoc',
         points: 5,
         summary: "$F(x)=\\int_0^{x^2}\\sqrt{1+t^3}dt$ ⟹ $32<F'(2)<36$",
+        wording: {
+          text: 'תהא $F:\\mathbb{R}\\to\\mathbb{R}$ המוגדרת ע"י $F(x)=\\int_0^{x^2}\\sqrt{1+t^3}\\,dt$. אזי $32<F\'(2)<36$.',
+        },
       },
     ],
   },
