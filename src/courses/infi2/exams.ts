@@ -4747,6 +4747,15 @@ export const EXAMS: ExamEntry[] = [
             summary: 'האם נכון ב-$[0,\\infty)$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תהא $(f_n)_{n=0}^{\\infty}$ סדרת פונקציות על הקטע $[a,b]$ המתכנסת במידה שווה בקטע זה לפונקציה $f$. נניח ש-$f_n$ היא אינטגרבילית לכל $n$. הוכיחו ש-$f$ אינטגרבילית וש-$\\int_a^xf_n(t)\\,dt\\to\\int_a^xf(t)\\,dt$ במידה שווה בקטע $[a,b]$.',
+            },
+            { id: 'ב', text: 'האם סעיף (א) נכון אם נחליף את הקטע $[a,b]$ ב-$[0,\\infty)$? נמקו.' },
+          ],
+        },
       },
       {
         id: 'א2',
@@ -4755,6 +4764,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'power_series',
         points: 25,
         summary: 'משפט אבל: $\\sum a_n$ מתכנס ⟹ $\\sum a_nx^n$ מתכנס ב-$[-1,1]$ לפונקציה רציפה',
+        wording: {
+          text: 'נניח שהטור $\\sum_{n=0}^{\\infty}a_n$ מתכנס. הוכיחו שהטור $\\sum_{n=0}^{\\infty}a_nx^n$ מתכנס ב-$(-1,1]$ לפונקציה רציפה.',
+        },
       },
       {
         id: 'ב3',
@@ -4765,6 +4777,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           '$f$ רציפה, 0 מחוץ ל-$[-1,1]$; $g_n$ משולש בגובה $n$ ורוחב $2/n$; $h_n=\\int_{-1}^1f(t+x)g_n(t)dt\\to f$ במ"ש',
+        wording: {
+          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ רציפה ו-$f(x)=0$ אם $|x|>1$. נגדיר את הפונקציות $g_n(x)$ באופן הבא (לנוחיותכם, מצורף גם גרף הפונקציה): $g_n(x)=\\begin{cases}n+n^2\\cdot x & -\\frac{1}{n}\\le x<0\\\\ n-n^2\\cdot x & 0\\le x\\le\\frac{1}{n}\\\\ 0 & |x|>\\frac{1}{n}\\end{cases}$.\nנסמן $h_n(x)=\\int_{-1}^{1}f(t+x)\\cdot g_n(t)\\,dt$. הוכיחו ש-$h_n\\to f$ במידה שווה ב-$\\mathbb{R}$.',
+        },
       },
       {
         id: 'ב4',
@@ -4787,6 +4802,15 @@ export const EXAMS: ExamEntry[] = [
             summary: '$a$ רציונלי עם $|\\ln2-a|<\\frac1{100}$',
           },
         ],
+        wording: {
+          parts: [
+            { id: 'א', text: 'חשבו את טור טיילור של $\\ln(x)$ סביב הנקודה $x=1$.' },
+            {
+              id: 'ב',
+              text: 'מצאו מספר רציונלי $a$ כך ש-$|\\ln(2)-a|<\\frac{1}{100}$. (הערה: $\\ln(2)=-\\ln(\\frac{1}{2})$).',
+            },
+          ],
+        },
       },
       {
         id: 'ב5',
@@ -4795,6 +4819,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'riemann_int',
         points: 20,
         summary: '$f$ רציפה ו-$\\int_a^bf^2=0$ ⟹ $f\\equiv0$',
+        wording: {
+          text: 'תהי $f:[a,b]\\to\\mathbb{R}$ רציפה וכך ש-$\\int_a^bf(x)^2\\,dx=0$. הוכיחו ש-$f\\equiv0$ היא פונקציית האפס.',
+        },
       },
       {
         id: 'ג6',
@@ -4803,6 +4830,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_series',
         points: 6,
         summary: '$\\sum_{n\\ge2}\\frac1{n^2+\\cos(nx)}$ מתכנס במ"ש לפונקציה רציפה',
+        wording: {
+          text: 'הטור $\\sum_{n=2}^{\\infty}\\frac{1}{n^2+\\cos(nx)}$ מתכנס במידה שווה לפונקציה רציפה על $\\mathbb{R}$.',
+        },
       },
       {
         id: 'ג7',
@@ -4811,6 +4841,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'power_series',
         points: 6,
         summary: '$f=\\sum\\frac{x^n}{2^n\\ln n}$ רציפה מימין ב-$x=-2$',
+        wording: {
+          text: 'נגדיר $f(x)=\\sum_{n=2}^{\\infty}\\frac{x^n}{2^n\\ln(n)}$ בכל נקודה $x$ שבה הטור מתכנס. אזי $f(x)$ רציפה מימין ב-$x=-2$.',
+        },
       },
       {
         id: 'ג8',
@@ -4819,6 +4852,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_sequences',
         points: 6,
         summary: '$f_n\\to0$ נקודתית ב-$[a,b]$ ⟹ $\\int_a^bf_n\\to0$',
+        wording: {
+          text: 'אם סדרת הפונקציות $(f_n)_{n=1}^{\\infty}$ המוגדרות על $[a,b]$ מתכנסת נקודתית לפונקציית האפס, אז $\\lim_{n\\to\\infty}\\int_a^bf_n(x)\\,dx=0$.',
+        },
       },
       {
         id: 'ג9',
@@ -4827,6 +4863,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'improper_int',
         points: 6,
         summary: '$\\int_0^\\infty\\sin\\frac{\\cos x}{e^x}dx$ מתבדר',
+        wording: {
+          text: 'האינטגרל $\\int_0^{\\infty}\\sin\\left(\\frac{\\cos(x)}{e^x}\\right)dx$ מתבדר.',
+        },
       },
       {
         id: 'ג10',
@@ -4835,6 +4874,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'applications',
         points: 6,
         summary: '$f,g$ רציפות ב-$[-\\pi,\\pi]$ עם טורי פורייה שווים ⟹ $f=g$',
+        wording: {
+          text: 'תהיינה $f,g:[-\\pi,\\pi]\\to\\mathbb{R}$ פונקציות רציפות. נניח שטור פורייה של $f$ וטור פורייה של $g$ שווים. אזי $f=g$.',
+        },
       },
       {
         id: 'ג11',
@@ -4843,6 +4885,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'riemann_int',
         points: 6,
         summary: '$f$ אינטגרבילית ו-$f=g$ מחוץ לקבוצה ממידה אפס ⟹ $g$ אינטגרבילית',
+        wording: {
+          text: 'תהיינה $f,g:[a,b]\\to\\mathbb{R}$. נתון ש-$f$ אינטגרבילית רימן ושקיימת קבוצה ממידה אפס $E\\subset[a,b]$ כך שאם $x\\notin E$ אזי $f(x)=g(x)$. אז $g$ אינטגרבילית רימן.',
+        },
       },
     ],
   },
@@ -4887,6 +4932,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_sequences',
         points: 30,
         summary: '$f_n\\to f$ במ"ש ב-$[a,b]$ וכל $f_n$ רציפה ב-$x_0$ ⟹ $f$ רציפה ב-$x_0$',
+        wording: {
+          text: 'יהיו $a,b\\in\\mathbb{R}$ כך ש-$a<b$ ותהי $(f_n)_{n=1}^{\\infty}$ סדרת פונקציות על $[a,b]$ המתכנסת במידה שווה על $[a,b]$ לפונקציה גבולית $f$. נניח שעבור נקודה כלשהי $x_0\\in[a,b]$ מתקיים שלכל $n$ טבעי, $f_n$ רציפה ב-$x_0$. הוכיחו שגם $f$ רציפה ב-$x_0$.',
+        },
       },
       {
         id: 'א2',
@@ -4895,6 +4943,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'derivatives',
         points: 30,
         summary: "משפט הערך הממוצע של קושי: $\\frac{f(b)-f(a)}{g(b)-g(a)}=\\frac{f'(c)}{g'(c)}$",
+        wording: {
+          text: "יהיו $a,b\\in\\mathbb{R}$ כך ש-$a<b$ ותהיינה $f$ ו-$g$ פונקציות רציפות על $[a,b]$ וגזירות על $(a,b)$. נניח גם שמתקיים $g'(x)\\neq0$ לכל $x\\in(a,b)$. הוכיחו שמתקיים $g(a)\\neq g(b)$ וכן שקיימת נקודה $c\\in(a,b)$ שבה מתקיים $\\frac{f(b)-f(a)}{g(b)-g(a)}=\\frac{f'(c)}{g'(c)}$.",
+        },
       },
       {
         id: 'ב3',
@@ -4919,6 +4970,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\lim\\frac1n\\sum_{k=1}^n\\frac{n^2}{n^2+k^2}$',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'חשבו את הגבול $\\lim_{x\\to1}\\frac{\\int_0^{(\\ln(x))^2}e^{t^2}\\,dt}{\\sin^2(x-1)}$.',
+            },
+            {
+              id: 'ב',
+              text: 'חשבו את הגבול $\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{k=1}^{n}\\frac{n^2}{n^2+k^2}$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -4943,6 +5006,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$f=1$ ב-$x=1/n$ ו-$x^2$ אחרת: אינטגרבילית; חשבו',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תהי $f:[0,1]\\to[0,1]$ פונקציה בעלת התכונה שלכל $\\varepsilon>0$ הקבוצה $\\{x:f(x)>\\varepsilon\\}$ סופית. הוכיחו ש-$f$ אינטגרבילית רימן על $[0,1]$ וחשבו את $\\int_0^1f\\,dx$.',
+            },
+            {
+              id: 'ב',
+              text: 'תהי $f:[0,1]\\to[0,1]$ מוגדרת ע"י $f(x)=1$ אם $x=\\frac{1}{n}$, $n\\in\\mathbb{N}$, ו-$f(x)=x^2$ אחרת. הוכיחו ש-$f$ אינטגרבילית רימן על $[0,1]$ וחשבו את $\\int_0^1f\\,dx$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב5',
@@ -4967,6 +5042,16 @@ export const EXAMS: ExamEntry[] = [
             summary: '$\\sum f(1/n)$ מתכנס בהחלט',
           },
         ],
+        wording: {
+          text: "תהי $f:[-1,1]\\to\\mathbb{R}$ פונקציה גזירה פעמיים ב-$0$ המקיימת $f(0)=f'(0)=0$.",
+          parts: [
+            {
+              id: 'א',
+              text: "הראו כי קיים $N$ טבעי כך שלכל $n>N$ מתקיים $\\left|f(\\frac{1}{n})-\\frac{f''(0)}{2}\\frac{1}{n^2}\\right|<\\frac{1}{n^2}$.",
+            },
+            { id: 'ב', text: 'הסיקו כי $\\sum_{n=1}^{\\infty}f(\\frac{1}{n})$ מתכנס בהחלט.' },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -4977,6 +5062,15 @@ export const EXAMS: ExamEntry[] = [
         points: 4,
         summary:
           '$\\int_1^\\infty x^\\alpha\\sin(x^\\beta)dx$: עבור אילו $\\alpha,\\beta$ מתכנס/מתבדר',
+        wording: {
+          text: 'האינטגרל $\\int_1^{\\infty}x^{\\alpha}\\sin(x^{\\beta})\\,dx$',
+          parts: [
+            { id: 'א', text: 'מתכנס אם $\\alpha<0$ ו-$\\beta\\ge1$.' },
+            { id: 'ב', text: 'מתכנס אם $\\alpha<3$ ו-$\\beta>3$.' },
+            { id: 'ג', text: 'מתבדר אם $\\alpha>3$ ו-$\\beta>1$.' },
+            { id: 'ד', text: 'מתבדר אם $\\alpha>0$ ו-$0<\\beta\\le1$.' },
+          ],
+        },
       },
       {
         id: 'ג7',
@@ -4987,6 +5081,15 @@ export const EXAMS: ExamEntry[] = [
         points: 4,
         summary:
           '$f\\ge0$ רציפה ו-$\\int_1^\\infty f$ מתכנס: מה נכון בהכרח ($\\lim f=0$, חסומה, $\\int f(x^{-2})$, $\\int f^2$)',
+        wording: {
+          text: 'תהי $f:[0,\\infty)\\to[0,\\infty)$ פונקציה רציפה על $[0,\\infty)$ כך שהאינטגרל $\\int_1^{\\infty}f(x)\\,dx$ מתכנס. אז בהכרח:',
+          parts: [
+            { id: 'א', text: '$\\lim_{x\\to\\infty}f(x)=0$.' },
+            { id: 'ב', text: '$f$ חסומה.' },
+            { id: 'ג', text: '$\\int_1^{\\infty}f(x^{-2})\\,dx$ מתכנס.' },
+            { id: 'ד', text: '$\\int_1^{\\infty}f^2(x)\\,dx$ מתכנס.' },
+          ],
+        },
       },
       {
         id: 'ג8',
@@ -4996,6 +5099,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'integration_techniques',
         points: 4,
         summary: '$\\int_{\\pi/6}^{\\pi/4}\\frac{\\cos^3t}{\\sin^5t}dt$',
+        wording: {
+          text: 'ערכו של האינטגרל $\\int_{\\pi/6}^{\\pi/4}\\frac{(\\cos(t))^3}{(\\sin(t))^5}\\,dt$ הוא',
+          parts: [
+            { id: 'א', text: '$\\frac{1}{2}$' },
+            { id: 'ב', text: '$2^{-1/2}$' },
+            { id: 'ג', text: '$\\sqrt{2}$' },
+            { id: 'ד', text: '$2$' },
+          ],
+        },
       },
       {
         id: 'ג9',
@@ -5006,6 +5118,15 @@ export const EXAMS: ExamEntry[] = [
         points: 4,
         summary:
           'טור טיילור של $f$ סביב 0 מתכנס אליה במ"ש על $\\mathbb R$: $f$ קבועה? אנליטית? פולינום?',
+        wording: {
+          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ פונקציה גזירה אינסוף פעמים ב-$0$ ונניח שטור טיילור של $f$ סביב $0$ מתכנס אליה במידה שווה על $(-\\infty,\\infty)$. אז בהכרח:',
+          parts: [
+            { id: 'א', text: '$f$ קבועה.' },
+            { id: 'ב', text: '$f$ אנליטית על $(-\\infty,\\infty)$.' },
+            { id: 'ג', text: '$f$ היא פולינום.' },
+            { id: 'ד', text: '$f$ גזירה אינסוף פעמים ב-$1$.' },
+          ],
+        },
       },
       {
         id: 'ג10',
@@ -5016,6 +5137,15 @@ export const EXAMS: ExamEntry[] = [
         points: 4,
         summary:
           '$f$ בעלת השתנות חסומה ב-$[0,1]$: חסומה? רציפה? הפרש מונוטוניות? אם גזירה — נגזרת חסומה?',
+        wording: {
+          text: 'תהי $f:[0,1]\\to\\mathbb{R}$ פונקציה בעלת השתנות חסומה על $[0,1]$. אז בהכרח:',
+          parts: [
+            { id: 'א', text: '$f$ חסומה על $[0,1]$.' },
+            { id: 'ב', text: '$f$ רציפה על $[0,1]$.' },
+            { id: 'ג', text: '$f$ ניתנת להצגה כהפרש של שתי פונקציות מונוטוניות עולות על $[0,1]$.' },
+            { id: 'ד', text: 'אם $f$ גזירה על $[0,1]$, אז הנגזרת שלה חסומה על $[0,1]$.' },
+          ],
+        },
       },
       {
         id: 'ג11',
@@ -5026,6 +5156,18 @@ export const EXAMS: ExamEntry[] = [
         points: 4,
         summary:
           'רדיוס $R$, $a_n\\ne0$: $\\sum a_nR^n$, $\\sum a_n/R^n$, רדיוס $\\sum x^n/a_n$ ו-$\\sum n^2a_nx^n$',
+        wording: {
+          text: 'יהי $\\sum_{n=0}^{\\infty}a_nx^n$ טור חזקות בעל רדיוס התכנסות $0<R<\\infty$ ונניח בנוסף כי $a_n\\neq0$ לכל $n$ טבעי. אז בהכרח:',
+          parts: [
+            { id: 'א', text: '$\\sum_{n=0}^{\\infty}a_nR^n$ מתכנס.' },
+            { id: 'ב', text: '$\\sum_{n=0}^{\\infty}\\frac{a_n}{R^n}$ מתבדר.' },
+            {
+              id: 'ג',
+              text: 'רדיוס ההתכנסות של הטור $\\sum_{n=0}^{\\infty}\\frac{x^n}{a_n}$ הוא $\\frac{1}{R}$.',
+            },
+            { id: 'ד', text: 'רדיוס ההתכנסות של הטור $\\sum_{n=0}^{\\infty}n^2a_nx^n$ הוא $R$.' },
+          ],
+        },
       },
       {
         id: 'ג12',
@@ -5036,6 +5178,15 @@ export const EXAMS: ExamEntry[] = [
         topics: ['countable_sums'],
         points: 4,
         summary: 'פונקציית רימן: $\\int_0^1f=0$? $\\sum_{x\\in[0,1]}f(x)$ ו-$\\sum f^3$ סופיים?',
+        wording: {
+          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ פונקציית רימן: $f(x)=\\frac{1}{q}$ עבור $x=\\frac{p}{q}\\in\\mathbb{Q}$, כאשר $\\frac{p}{q}$ שבר מצומצם, ו-$f(x)=0$ עבור $x\\notin\\mathbb{Q}$. אזי:',
+          parts: [
+            { id: 'א', text: '$f$ אינטגרבילית רימן על $[0,1]$ ומתקיים $\\int_0^1f\\,dx=0$.' },
+            { id: 'ב', text: '$0<\\sum_{x\\in[0,1]}f(x)<\\infty$.' },
+            { id: 'ג', text: '$\\sum_{x\\in[0,1]}f(x)=\\infty$.' },
+            { id: 'ד', text: '$0<\\sum_{x\\in[0,1]}(f(x))^3<\\infty$.' },
+          ],
+        },
       },
       {
         id: 'ג13',
@@ -5047,6 +5198,27 @@ export const EXAMS: ExamEntry[] = [
         points: 4,
         summary:
           '$\\sum a_n$, $\\sum b_n$ מתכנסים: התכנסות בהחלט/בתנאי של $\\sum a_nb_n$ ו-$\\sum(a_n\\pm b_n)$',
+        wording: {
+          text: 'יהיו $\\sum_{n=1}^{\\infty}a_n$ ו-$\\sum_{n=1}^{\\infty}b_n$ שני טורים מתכנסים. אז בהכרח:',
+          parts: [
+            {
+              id: 'א',
+              text: 'אם $\\sum_{n=1}^{\\infty}a_n$ ו-$\\sum_{n=1}^{\\infty}b_n$ מתכנסים בהחלט אז $\\sum_{n=1}^{\\infty}a_nb_n$ מתכנס בהחלט.',
+            },
+            {
+              id: 'ב',
+              text: 'אם לפחות אחד מהטורים $\\sum_{n=1}^{\\infty}a_n$ ו-$\\sum_{n=1}^{\\infty}b_n$ מתכנס בתנאי אז $\\sum_{n=1}^{\\infty}(a_n+b_n)$ איננו מתכנס בהחלט.',
+            },
+            {
+              id: 'ג',
+              text: 'אם $\\sum_{n=1}^{\\infty}a_n$ מתכנס בהחלט ו-$\\sum_{n=1}^{\\infty}b_n$ מתכנס בתנאי אז $\\sum_{n=1}^{\\infty}(a_n-b_n)$ איננו מתכנס בהחלט.',
+            },
+            {
+              id: 'ד',
+              text: 'אם $\\sum_{n=1}^{\\infty}a_n$ ו-$\\sum_{n=1}^{\\infty}b_n$ מתכנסים בתנאי אז $\\sum_{n=1}^{\\infty}a_nb_n$ מתכנס בתנאי.',
+            },
+          ],
+        },
       },
     ],
   },
@@ -5092,6 +5264,9 @@ export const EXAMS: ExamEntry[] = [
         points: 30,
         summary:
           '$\\sum a_n=A$, $\\sum b_n=B$ מתכנסים בהחלט ⟹ כל טור של המכפלות $a_jb_k$ בכל סדר מתכנס בהחלט ל-$A\\cdot B$',
+        wording: {
+          text: 'יהיו $\\sum_{n=1}^{\\infty}a_n$ ו-$\\sum_{n=1}^{\\infty}b_n$ שני טורים המתכנסים בהחלט ל-$A$ ו-$B$ בהתאמה. הוכיחו שכל טור המורכב מכל המכפלות $a_jb_k$ מסודרות בסדר כלשהו הוא טור מתכנס בהחלט שסכומו שווה למכפלה $A\\cdot B$.',
+        },
       },
       {
         id: 'א2',
@@ -5100,6 +5275,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'uniform_continuity',
         points: 30,
         summary: 'לכל כיסוי פתוח של $[a,b]$ יש תת-כיסוי סופי (היינה-בורל)',
+        wording: {
+          text: 'יהיו $a,b\\in\\mathbb{R}$ כך ש-$a<b$. הוכיחו שלכל כיסוי פתוח של הקטע הסגור $[a,b]$ קיים תת-כיסוי סופי שאף הוא מכסה את הקטע $[a,b]$.',
+        },
       },
       {
         id: 'ב3',
@@ -5124,6 +5302,16 @@ export const EXAMS: ExamEntry[] = [
             summary: '$g_n(f_n(x))\\to g(f(x))$ במ"ש על $[a,b]$',
           },
         ],
+        wording: {
+          text: 'יהיו $a,b,c,d\\in\\mathbb{R}$ כך ש-$a<b$ ו-$c<d$. תהי $(f_n)_{n=1}^{\\infty}$ סדרת פונקציות על $[a,b]$, המקבלות ערכים בקטע $[c,d]$, המתכנסת במידה שווה על $[a,b]$ לפונקציה גבולית $f$. תהי $(g_n)_{n=1}^{\\infty}$ סדרת פונקציות רציפות על $[c,d]$ המתכנסת במידה שווה על $[c,d]$ לפונקציה גבולית $g$.',
+          parts: [
+            { id: 'א', text: 'הוכיחו שהפונקציה $g$ רציפה במידה שווה על $[c,d]$.' },
+            {
+              id: 'ב',
+              text: 'הוכיחו כי $g_n(f_n(x))\\xrightarrow[n\\to\\infty]{}g(f(x))$ במידה שווה על $[a,b]$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -5148,6 +5336,18 @@ export const EXAMS: ExamEntry[] = [
             summary: '$f=1$ ב-$x=1/n$ ו-$x^3$ אחרת: אינטגרבילית; חשבו',
           },
         ],
+        wording: {
+          parts: [
+            {
+              id: 'א',
+              text: 'תהי $f:[0,1]\\to[0,1]$ פונקציה בעלת התכונה שלכל $\\varepsilon>0$ הקבוצה $\\{x:f(x)>\\varepsilon\\}$ סופית. הוכיחו ש-$f$ אינטגרבילית רימן על $[0,1]$ וחשבו את $\\int_0^1f\\,dx$.',
+            },
+            {
+              id: 'ב',
+              text: 'תהי $f:[0,1]\\to[0,1]$ מוגדרת ע"י $f(x)=1$ אם $x=\\frac{1}{n}$, $n\\in\\mathbb{N}$, ו-$f(x)=x^3$ אחרת. הוכיחו ש-$f$ אינטגרבילית רימן על $[0,1]$ וחשבו את $\\int_0^1f\\,dx$.',
+            },
+          ],
+        },
       },
       {
         id: 'ב5',
@@ -5172,6 +5372,19 @@ export const EXAMS: ExamEntry[] = [
             summary: '$f(x)-1\\le\\int_x^{x+1}f\\le f(x)+1$',
           },
         ],
+        wording: {
+          text: "תהי $f:\\mathbb{R}\\to\\mathbb{R}$ פונקציה גזירה המקיימת $|f'(x)|\\le1$ לכל $x\\in\\mathbb{R}$.",
+          parts: [
+            {
+              id: 'א',
+              text: 'הוכיחו כי לכל $x\\in\\mathbb{R}$ קיים $y\\in\\mathbb{R}$ שעבורו מתקיים $x<y<x+1$ וגם $f(y)=\\int_x^{x+1}f(t)\\,dt$.',
+            },
+            {
+              id: 'ב',
+              text: 'הוכיחו כי לכל $x\\in\\mathbb{R}$: $-1+f(x)\\le\\int_x^{x+1}f(t)\\,dt\\le f(x)+1$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -5181,6 +5394,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'taylor',
         points: 4,
         summary: '$\\lim_{x\\to0}\\frac{\\ln(1+x^2)-(a+bx+cx^2)}{x^2}=0$ ⟹ ערכי $a,b,c$',
+        wording: {
+          text: 'אם מתקיים $\\lim_{x\\to0}\\frac{\\ln(1+x^2)-(a+bx+cx^2)}{x^2}=0$ אז בהכרח:',
+          parts: [
+            { id: 'א', text: '$a=0$.' },
+            { id: 'ב', text: '$b=1$.' },
+            { id: 'ג', text: '$c=1$.' },
+            { id: 'ד', text: '$a=b=c=0$.' },
+          ],
+        },
       },
       {
         id: 'ג7',
@@ -5190,6 +5412,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'ftoc',
         points: 4,
         summary: '$\\lim_{x\\to\\infty}\\int_x^{2x}\\frac1t\\cos\\frac1t\\,dt$',
+        wording: {
+          text: 'ערכו של הגבול $\\lim_{x\\to\\infty}\\int_x^{2x}\\frac{1}{t}\\cos\\left(\\frac{1}{t}\\right)dt$ הוא',
+          parts: [
+            { id: 'א', text: '$0$' },
+            { id: 'ב', text: '$1$' },
+            { id: 'ג', text: '$\\ln2$' },
+            { id: 'ד', text: '$\\infty$' },
+          ],
+        },
       },
       {
         id: 'ג8',
@@ -5199,6 +5430,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'integration_techniques',
         points: 4,
         summary: '$\\int_0^{\\pi/4}\\frac{\\sin^3t}{\\cos^5t}dt$',
+        wording: {
+          text: 'ערכו של האינטגרל $\\int_0^{\\pi/4}\\frac{(\\sin(t))^3}{(\\cos(t))^5}\\,dt$ הוא',
+          parts: [
+            { id: 'א', text: '$\\frac{1}{2}$' },
+            { id: 'ב', text: '$4$' },
+            { id: 'ג', text: '$\\frac{1}{4}$' },
+            { id: 'ד', text: '$2$' },
+          ],
+        },
       },
       {
         id: 'ג9',
@@ -5210,6 +5450,15 @@ export const EXAMS: ExamEntry[] = [
         points: 4,
         summary:
           '$a_n\\ge0$, $\\limsup na_n=2021$: $\\sum a_n$ מתבדר? $\\liminf na_n=0$? $a_n\\to0$? $\\sum a_n^2$ מתכנס?',
+        wording: {
+          text: 'תהי $(a_n)_{n=1}^{\\infty}$ סדרת ממשיים אי-שליליים כך ש-$\\limsup_{n\\to\\infty}(a_nn)=2021$. אז בהכרח:',
+          parts: [
+            { id: 'א', text: 'הטור $\\sum_{n=1}^{\\infty}a_n$ מתבדר.' },
+            { id: 'ב', text: 'מתקיים ש-$\\liminf_{n\\to\\infty}(a_nn)=0$.' },
+            { id: 'ג', text: 'הסדרה $(a_n)_{n=1}^{\\infty}$ שואפת לאפס.' },
+            { id: 'ד', text: 'הטור $\\sum_{n=1}^{\\infty}(a_n)^2$ מתכנס.' },
+          ],
+        },
       },
       {
         id: 'ג10',
@@ -5220,6 +5469,15 @@ export const EXAMS: ExamEntry[] = [
         points: 4,
         summary:
           '$f$ בעלת השתנות חסומה ב-$[0,1]$: חסומה? רציפה? הפרש מונוטוניות? אם גזירה — נגזרת חסומה?',
+        wording: {
+          text: 'תהי $f:[0,1]\\to\\mathbb{R}$ פונקציה בעלת השתנות חסומה על $[0,1]$. אז בהכרח:',
+          parts: [
+            { id: 'א', text: '$f$ חסומה על $[0,1]$.' },
+            { id: 'ב', text: '$f$ רציפה על $[0,1]$.' },
+            { id: 'ג', text: '$f$ ניתנת להצגה כהפרש של שתי פונקציות מונוטוניות עולות על $[0,1]$.' },
+            { id: 'ד', text: 'אם $f$ גזירה על $[0,1]$, אז הנגזרת שלה חסומה על $[0,1]$.' },
+          ],
+        },
       },
       {
         id: 'ג11',

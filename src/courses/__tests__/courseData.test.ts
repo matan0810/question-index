@@ -128,6 +128,11 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
       for (const text of wordingTexts(q))
         for (const p of splitMath(text).filter((p) => p.math))
           expect(renderLatex(p.text), `${where}: ${p.text}`).not.toBeNull();
+    // KaTeX has no Hebrew letters: words stay outside the formula.
+    for (const [where, q] of allQuestions)
+      for (const text of wordingTexts(q))
+        for (const p of splitMath(text).filter((p) => p.math))
+          expect(p.text, where).not.toMatch(/[\u0590-\u05FF]/);
   });
 
   // The wording's parts are the paper's; a tagged part is named the same, or its items are
