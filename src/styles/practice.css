@@ -1214,3 +1214,6 @@ button.plan-cal-day {
   opacity: 0.4;
   cursor: not-allowed;
 }
+.mix-more {
+  justify-self: start;
+}

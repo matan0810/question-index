@@ -15,7 +15,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   counts, "בחירת הכול" / "ניקוי") and which of their questions by the student's own marks (לא
   נפתרו, נפתרו, קשות, להמשך, several at once, each with its count). The button says how many
   questions that makes ("לתרגל · 28 שאלות") and opens them as one session; the choice is in the
-  address, so Back and a reload keep it. It replaces the single-topic picker.
+  address, so Back and a reload keep it. Long topic lists fold to the first ten ("עוד N נושאים"). It replaces the single-topic picker.
 
 ### Changed
 

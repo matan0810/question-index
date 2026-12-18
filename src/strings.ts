@@ -128,6 +128,7 @@ export const STRINGS = {
   mixHard: 'קשות',
   mixLater: 'להמשך',
   mixGoNone: 'בחרו נושא',
+  mixLess: 'פחות נושאים',
   mixEmpty: 'אין שאלות בבחירה הזאת.',
   practiceTopic: 'נושא לבחירה',
   practiceTopicHint: 'כמה שאלות מנושא אחד, מהקלה לקשה.',
@@ -632,6 +633,7 @@ export const askSub = (label: string, recent: number, earlier: number) =>
 export const examsInView = (exams: number) => `${exams} מבחנים`;
 
 /** "ב-7 מבחנים" */
+export const mixMore = (n: number) => `עוד ${n} נושאים`;
 export const mixGo = (n: number) => `לתרגל · ${n === 1 ? 'שאלה אחת' : `${n} שאלות`}`;
 export const examCountText = (count: number) => (count === 1 ? 'במבחן אחד' : `ב-${count} מבחנים`);
 

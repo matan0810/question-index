@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from 'react';
-import { STRINGS, mixGo } from '../../strings';
+import { STRINGS, mixGo, mixMore } from '../../strings';
 import { MIX_MARKS, markCounts, mixQuestions, type MixMark, type MixMarks } from '../../utils/mix';
 import type { StudyPlanState } from '../../hooks/studyPlanState';
 
@@ -11,6 +11,8 @@ interface Props {
   /** Opens the session on these topics and marks. */
   open: (topics: readonly string[], marks: readonly MixMark[]) => void;
 }
+
+const FOLDED = 10;
 
 const MARK_LABEL: Record<MixMark, string> = {
   undone: STRINGS.mixUndone,
@@ -24,6 +26,7 @@ const MARK_LABEL: Record<MixMark, string> = {
 export default function PracticeMix({ topics, plan, marks, open }: Props) {
   const id = useId();
   const [chosen, setChosen] = useState<readonly string[]>([]);
+  const [more, setMore] = useState(false);
   const [taken, setTaken] = useState<readonly MixMark[]>(['undone']);
   const inOrder = useMemo(() => topics.filter((t) => chosen.includes(t)), [topics, chosen]);
   const questions = mixQuestions(inOrder, plan.pool, taken, marks);
@@ -32,6 +35,8 @@ export default function PracticeMix({ topics, plan, marks, open }: Props) {
     mixQuestions(inOrder.length ? inOrder : topics, plan.pool, [], marks),
     marks,
   );
+  // Long syllabi fold to the first topics; a chosen topic stays in view.
+  const shown = more ? topics : topics.filter((t, i) => i < FOLDED || chosen.includes(t));
   const toggle = <T,>(list: readonly T[], v: T) =>
     list.includes(v) ? list.filter((x) => x !== v) : [...list, v];
   return (
@@ -47,7 +52,7 @@ export default function PracticeMix({ topics, plan, marks, open }: Props) {
         </button>
       </div>
       <div className="mix-chips" role="group" aria-labelledby={`${id}-t`}>
-        {topics.map((t) => (
+        {shown.map((t) => (
           <button
             key={t}
             type="button"
@@ -60,6 +65,11 @@ export default function PracticeMix({ topics, plan, marks, open }: Props) {
           </button>
         ))}
       </div>
+      {topics.length > FOLDED && (
+        <button type="button" className="text-button mix-more" onClick={() => setMore(!more)}>
+          {more ? STRINGS.mixLess : mixMore(topics.length - FOLDED)}
+        </button>
+      )}
       <div className="mix-head">
         <span id={`${id}-m`}>{STRINGS.mixInclude}</span>
         <small>{STRINGS.mixSeveral}</small>

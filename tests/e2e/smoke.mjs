@@ -1472,6 +1472,8 @@ async function main() {
     true,
     'no topic chosen, nothing to start',
   );
+  await mix.getByRole('button', { name: /^עוד \d+ נושאים$/ }).click();
+  await mix.getByRole('button', { name: 'פחות נושאים' }).waitFor();
   await mix.locator('.mix-chip').nth(1).click();
   await mix.getByRole('button', { name: /^לתרגל · / }).waitFor();
   assert.equal(await mix.locator('.mix-go').isDisabled(), false, 'a topic chosen starts');
