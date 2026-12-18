@@ -3,17 +3,12 @@ import Icon from '../../../components/ui/Icon';
 import type { StudyPlanState } from '../../../hooks/useStudyPlan';
 import { STRINGS, planWhen } from '../../../strings';
 import { useSettingsAddress } from '../../../hooks/useSettingsAddress';
-import PlanDays from './PlanDays';
 import PlanManage from './PlanManage';
-import PlanMore from './PlanMore';
 import PlanReserved from './PlanReserved';
 import PlanReview from './PlanReview';
-import PlanStart from './PlanStart';
 import PlanUndo from './PlanUndo';
-import { walkResume } from '../../../utils/planWalk';
-import PlanTopics from './PlanTopics';
-import TopicMenu from './TopicMenu';
 import PlanSetup from './PlanSetup';
+import PlanStudy from './PlanStudy';
 
 export interface PlanCardProps {
   state: StudyPlanState;
@@ -46,7 +41,7 @@ export default function PlanCard(props: PlanCardProps) {
   const [undo, setUndo] = useState<(() => void) | null>(null);
   const forgetUndo = useCallback(() => setUndo(null), []);
   const settings = useSettingsAddress();
-  const { plan, exam, today } = state;
+  const { plan, exam } = state;
   const running = !!plan && !!exam && plan.kind !== 'over';
   const card = (title: string, aside: ReactNode, body: ReactNode) => (
     <section className="plan" aria-label={title}>
@@ -110,59 +105,9 @@ export default function PlanCard(props: PlanCardProps) {
       />,
     );
 
-  const actions = (topic: string, on: string) => (
-    <TopicMenu
-      name={state.topic(topic).name}
-      on={on}
-      today={today}
-      days={state.studyDays}
-      move={(day) => state.moveTopic(topic, day)}
-      drop={() => state.dropTopic(topic)}
-      spread={{
-        days: state.topic(topic).days,
-        change: (by) => state.spreadTopic(topic, by),
-      }}
-    />
-  );
-  const from = walkResume(state.walk, state.walkAt);
-  const resume = from === null ? undefined : state.walk[from];
   return card(
     STRINGS.planTitle,
     when,
-    <>
-      <h3 className="plan-sub">{STRINGS.planToday}</h3>
-      {from !== null && resume && (
-        <PlanStart total={state.walk.length} from={from} open={() => openWalk(resume.found.key)} />
-      )}
-      {!plan.today.length && (
-        <p className="plan-text">{plan.off ? STRINGS.planTodayOff : STRINGS.planTodayEmpty}</p>
-      )}
-      <PlanTopics
-        topics={plan.today.map(state.topic)}
-        parts={plan.todayParts}
-        open={openTopic}
-        actions={(t) => actions(t.key, today)}
-        extras={[
-          ...(state.review ? [{ ...state.review, tag: 'review' as const }] : []),
-          ...state.hardToday.map((h) => ({ ...h, tag: 'hard' as const })),
-        ].map((x) => ({
-          ...x,
-          topic: state.topic(x.topic),
-          open: () => openReview(x.topic, x.key),
-        }))}
-      />
-      <PlanMore upcoming={state.upcoming.map(state.topic)} add={state.addTopic} />
-      <PlanDays
-        days={plan.next}
-        reviewFrom={plan.reviewFrom}
-        daysLeft={plan.daysLeft}
-        today={today}
-        name={(t) => state.topic(t).name}
-        daysOf={(t) => state.topic(t).days}
-        actions={actions}
-        dropped={state.dropped}
-        restore={state.restoreTopic}
-      />
-    </>,
+    <PlanStudy state={state} openTopic={openTopic} openReview={openReview} openWalk={openWalk} />,
   );
 }
