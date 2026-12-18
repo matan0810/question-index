@@ -14,8 +14,8 @@ import { SHORT_DEFAULT, type QuizFocus } from '../../utils/shortExam';
 import type { Found } from '../../utils/questionSearch';
 import { nextTopic } from '../../utils/session';
 import type { PlanCardProps } from './Plan';
-import HardSession from './HardSession';
-import MixSession from './MixSession';
+import { STRINGS } from '../../strings';
+import ChosenSession from './ChosenSession';
 import { isMixMark, mixQuestions } from '../../utils/mix';
 import LadderSession from './LadderSession';
 import PracticeHome from './PracticeHome';
@@ -82,8 +82,10 @@ export default function Practice(props: Props) {
     const marks = address.mixOn.split(',').filter(isMixMark);
     return (
       <div className="practice">
-        <MixSession
+        <ChosenSession
           key={address.mix + address.mixOn}
+          kicker={STRINGS.practiceMix}
+          empty={STRINGS.mixEmpty}
           questions={mixQuestions(chosen, state.pool, marks, study)}
           at={address.at || address.lastAt(MIX)}
           go={address.setAt}
@@ -97,7 +99,9 @@ export default function Practice(props: Props) {
   if (address.hard)
     return (
       <div className="practice">
-        <HardSession
+        <ChosenSession
+          kicker={STRINGS.practiceHard}
+          empty={STRINGS.practiceHardNone}
           questions={hard}
           at={address.at || address.lastAt(HARD)}
           go={address.setAt}

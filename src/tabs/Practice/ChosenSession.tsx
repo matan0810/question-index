@@ -9,11 +9,15 @@ type Shared = Omit<SessionProps, 'kicker' | 'title' | 'steps' | 'end'>;
 
 interface Props extends Shared {
   questions: readonly Found[];
+  kicker: string;
+  /** Shown instead of the session when there is no question. */
+  empty: string;
 }
 
-// The questions the student chose, as a session. Taken as it opens, so a mark made on the way
-// does not move the student to other questions.
-export default function MixSession({ questions, ...session }: Props) {
+// A set of questions picked in advance (the ones marked hard, or the student's own mix), as a
+// session. They are taken as the session opens, so a mark made on the way does not move the
+// student to other questions.
+export default function ChosenSession({ questions, kicker, empty, ...session }: Props) {
   const [taken] = useState(questions);
   if (!taken.length)
     return (
@@ -22,13 +26,13 @@ export default function MixSession({ questions, ...session }: Props) {
           <Icon name="chevronStart" size={15} />
           {STRINGS.practiceBack}
         </button>
-        <p className="plan-text">{STRINGS.mixEmpty}</p>
+        <p className="plan-text">{empty}</p>
       </section>
     );
   return (
     <Session
       {...session}
-      kicker={STRINGS.practiceMix}
+      kicker={kicker}
       title={null}
       steps={sessionSteps(taken, (f) => f.question.topic)}
     />
