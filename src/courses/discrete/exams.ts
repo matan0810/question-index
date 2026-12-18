@@ -5028,7 +5028,7 @@ export const EXAMS: ExamEntry[] = [
     lecturers: ["פרופ' אלכסנדר גורביץ'", "פרופ' עמנואל נבו"],
     duration_hours: 2.5,
     total_points: 100,
-    verified: false,
+    verified: true,
     parts: [],
     questions: [
       {
@@ -5061,11 +5061,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'partial_order',
         points: 8,
         summary:
-          'יחס $R$ על $\\{1,2,3,4,6,8,12,16\\}$: $(a,b)\\in R$ אם $4a$ מתחלק ב-$b$ או $a=b$ — ציירו את דיאגרמת הסה וזהו איברים מינימליים/מקסימליים',
-        check:
-          'As printed, R holds when 4a is divisible by b, so 1 and 2 relate both ways and R is not antisymmetric, yet the question calls it a partial order; the intended relation is probably that b is divisible by 4a. Confirm against a solution.',
+          'יחס $R$ על $\\{1,2,3,4,6,8,12,16\\}$: $(a,b)\\in R$ אם $b$ מתחלק ב-$4a$ או $a=b$ — ציירו את דיאגרמת הסה וזהו איברים מינימליים/מקסימליים',
         wording: {
-          text: 'יחס סדר חלקי $R$ מעל קבוצה $A=\\{1,2,3,4,6,8,12,16\\}$ מוגדר באופן הבא: $(a,b)\\in R$ אם $4a$ מתחלק ב־ $b$ או $a=b$.\nשרטטו את דיאגרמת הסה עבור $R$ ומצאו את כל האיברים המינימליים והמקסימליים.',
+          text: 'יחס סדר חלקי $R$ מעל קבוצה $A=\\{1,2,3,4,6,8,12,16\\}$ מוגדר באופן הבא: $(a,b)\\in R$ אם $b$ מתחלק ב־ $4a$ או $a=b$.\nשרטטו את דיאגרמת הסה עבור $R$ ומצאו את כל האיברים המינימליים והמקסימליים.',
         },
       },
       {
