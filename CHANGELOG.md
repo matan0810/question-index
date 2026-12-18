@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.14.5] - 2026-12-18
+
 ### Removed
 
 - The exam page's "כל המבחן בנוסח מלא" / "כל המבחן בתקציר" button (added in 1.14.1): each question
