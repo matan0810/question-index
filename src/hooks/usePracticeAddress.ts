@@ -14,11 +14,14 @@ export const SIM = 'sim';
 export const SIM_ON = 'simOn';
 /** The questions the student marked hard, to practise again. */
 export const HARD = 'hard';
+/** Practice by choice: the topics chosen (comma-separated keys) and the marks to take. */
+export const MIX = 'mix';
+export const MIX_ON = 'mixOn';
 /** In a ladder or the hard questions: the key of the question shown, or `end`. */
 const AT = 'at';
 
 /** The Practice tab's own address keys: what is open in it. With none, its home. */
-export const PRACTICE_KEYS = [LADDER, REVIEW, WALK, SIM, SIM_ON, HARD, AT];
+export const PRACTICE_KEYS = [LADDER, REVIEW, WALK, SIM, SIM_ON, HARD, MIX, MIX_ON, AT];
 
 /** Whether an address opens something of Practice: also how old addresses on other tabs read. */
 export const opensPractice = (params: Params): boolean => PRACTICE_KEYS.some((k) => params.has(k));
@@ -44,6 +47,8 @@ export function usePracticeAddress(params: Params, setParams: SetParams) {
     sim: params.get(SIM) === '1',
     simOn: params.get(SIM_ON) ?? '',
     hard: params.get(HARD) === '1',
+    mix: params.get(MIX) ?? '',
+    mixOn: params.get(MIX_ON) ?? '',
     at,
     setAt,
     /** Where a session by this source stopped, or nothing. */

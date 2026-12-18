@@ -9,6 +9,14 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- Practice by choice: in Practice's "עוד דרכים לתרגל", any topics (chips with their question
+  counts, "בחירת הכול" / "ניקוי") and which of their questions by the student's own marks (לא
+  נפתרו, נפתרו, קשות, להמשך, several at once, each with its count). The button says how many
+  questions that makes ("לתרגל · 28 שאלות") and opens them as one session; the choice is in the
+  address, so Back and a reload keep it. It replaces the single-topic picker.
+
 ### Changed
 
 - A question's head is lighter: a question that recurs shows only its mark and the number of

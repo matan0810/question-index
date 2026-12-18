@@ -1465,13 +1465,18 @@ async function main() {
   );
   // Practice's home: any topic of the student's choice opens its ladder, and back.
   await page.goto(`${url}#/course/discrete?tab=practice`);
-  await page.getByRole('combobox', { name: 'נושא לבחירה' }).selectOption({ index: 2 });
-  const picked = await page
-    .getByRole('region', { name: 'נושא לבחירה' })
-    .locator('option:checked')
-    .innerText();
-  await page.locator('.practice-pick').getByRole('button', { name: 'לתרגל' }).click();
-  await page.locator('.session-head h2').getByText(picked, { exact: true }).waitFor();
+  const mix = page.locator('.practice-mix');
+  await mix.waitFor();
+  assert.equal(
+    await mix.locator('.mix-go').isDisabled(),
+    true,
+    'no topic chosen, nothing to start',
+  );
+  await mix.locator('.mix-chip').nth(1).click();
+  await mix.getByRole('button', { name: /^לתרגל · / }).waitFor();
+  assert.equal(await mix.locator('.mix-go').isDisabled(), false, 'a topic chosen starts');
+  await mix.locator('.mix-go').click();
+  await page.locator('.session-head').waitFor();
   assert.equal(
     await page.locator('.year-filter, .lecturer-filter').count(),
     0,
@@ -1482,11 +1487,11 @@ async function main() {
   await page.locator('.walk-count').getByText('שאלה 2 מתוך').waitFor();
   await page.goBack();
   await page.locator('.practice-home').waitFor();
-  await page.getByRole('combobox', { name: 'נושא לבחירה' }).selectOption({ label: picked });
-  await page.locator('.practice-pick').getByRole('button', { name: 'לתרגל' }).click();
+  await page.locator('.practice-mix').waitFor();
+  await page.goForward();
   await page.locator('.walk-count').getByText('שאלה 2 מתוך').waitFor();
   // A topic's end starts a quiz on it at once.
-  const ladderKey = new URLSearchParams(page.url().split('?')[1]).get('ladder');
+  const ladderKey = new URLSearchParams(page.url().split('?')[1]).get('mix')?.split(',')[0];
   await page.goto(`${url}#/course/discrete?tab=practice&ladder=${ladderKey}&at=end`);
   await page.getByRole('button', { name: 'בוחן על הנושא' }).click();
   await page.locator('.sim-clock').waitFor();

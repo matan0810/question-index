@@ -22,6 +22,8 @@ export interface StudyPlanState {
   exam: Day | null;
   today: Day;
   topic: (key: string) => PlanTopic;
+  /** Every question of a topic the plan may give, in ladder order (practice by choice). */
+  pool: (key: string) => readonly Found[];
   /** The questions a topic gives, in order, with those the student added; none outside the plan. */
   ladder: (key: string) => readonly Rung[];
   /**

@@ -158,6 +158,7 @@ export function useStudyPlan(
     today,
     topic,
     ladder,
+    pool: (key: string) => data.questions.get(key) ?? [],
     ladderStart,
     moreQuestion,
     upcoming,

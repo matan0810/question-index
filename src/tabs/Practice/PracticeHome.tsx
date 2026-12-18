@@ -4,7 +4,8 @@ import PlanCard, { type PlanCardProps } from './Plan';
 import GoButton from './GoButton';
 import PracticeRow from './PracticeRow';
 import QuizCard from './QuizCard';
-import TopicPick from './TopicPick';
+import PracticeMix from './PracticeMix';
+import type { MixMark, MixMarks } from '../../utils/mix';
 
 interface Props {
   plan: PlanCardProps;
@@ -14,7 +15,8 @@ interface Props {
   topics: readonly string[];
   hard: number;
   simRunning: boolean;
-  openTopic: (topic: string) => void;
+  marks: MixMarks;
+  openMix: (topics: readonly string[], marks: readonly MixMark[]) => void;
   openHard: () => void;
   /** A quiz of the hard ones, in real time; null when none can be given now. */
   shortHard: (() => void) | null;
@@ -26,8 +28,19 @@ interface Props {
 // Practice with nothing open: the study plan on top (set up, or today's practice), then one
 // list of the other ways in: any topic, a quiz, the questions marked hard, a simulation.
 export default function PracticeHome(props: Props) {
-  const { plan, start, topics, hard, simRunning, openTopic, openHard, shortHard, openSim, quiz } =
-    props;
+  const {
+    plan,
+    start,
+    topics,
+    hard,
+    simRunning,
+    marks,
+    openMix,
+    openHard,
+    shortHard,
+    openSim,
+    quiz,
+  } = props;
   const { state } = plan;
   return (
     <div className="practice practice-home">
@@ -39,9 +52,13 @@ export default function PracticeHome(props: Props) {
       <PlanCard {...plan} />
       <section className="practice-card practice-more" aria-labelledby="practice-more">
         <h2 id="practice-more">{STRINGS.practiceMore}</h2>
-        <PracticeRow icon="target" title={STRINGS.practiceTopic} hint={STRINGS.practiceTopicHint}>
-          <TopicPick topics={topics} name={(t) => state.topic(t).name} open={openTopic} />
-        </PracticeRow>
+        <section className="practice-row is-mix" aria-label={STRINGS.practiceMix}>
+          <div className="practice-row-text">
+            <h3>{STRINGS.practiceMix}</h3>
+            <p>{STRINGS.practiceMixHint}</p>
+          </div>
+          <PracticeMix topics={topics} plan={state} marks={marks} open={openMix} />
+        </section>
         {quiz && <QuizCard {...quiz} />}
         {hard > 0 && (
           <PracticeRow icon="hard" title={STRINGS.practiceHard} hint={planHard(hard)}>

@@ -1147,3 +1147,70 @@ button.plan-cal-day {
   justify-self: start;
   margin-block-start: 12px;
 }
+
+/* ---------- Practice by choice: topics and marks as chips, the count on the button ---------- */
+.practice-row.is-mix {
+  display: grid;
+  gap: 12px;
+}
+.practice-mix {
+  display: grid;
+  gap: 8px;
+}
+.mix-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-block-start: 6px;
+  font-weight: 700;
+  color: var(--dark);
+  font-size: 14px;
+}
+.mix-head small {
+  font-weight: 400;
+  color: var(--muted);
+}
+.mix-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.mix-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--card-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.mix-chip small {
+  font-size: 12px;
+  opacity: 0.65;
+}
+.mix-chip[aria-pressed='true'] {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: var(--card-bg);
+  font-weight: 700;
+}
+.mix-go {
+  margin-block-start: 8px;
+  padding: 12px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--course, var(--dark));
+  color: var(--action-text, #fff);
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+.mix-go:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

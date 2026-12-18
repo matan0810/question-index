@@ -116,6 +116,19 @@ export const STRINGS = {
   practiceBack: 'לתרגול',
   practiceHard: 'שאלות קשות',
   practiceHardNone: 'אין עכשיו שאלות שסימנתם קשות.',
+  practiceMix: 'תרגול לפי בחירה',
+  practiceMixHint: 'כמה נושאים, וממה שסימנתם.',
+  mixTopics: 'נושאים',
+  mixAll: 'בחירת הכול',
+  mixClear: 'ניקוי',
+  mixInclude: 'מה לכלול',
+  mixSeveral: 'אפשר כמה',
+  mixUndone: 'לא נפתרו',
+  mixDone: 'נפתרו',
+  mixHard: 'קשות',
+  mixLater: 'להמשך',
+  mixGoNone: 'בחרו נושא',
+  mixEmpty: 'אין שאלות בבחירה הזאת.',
   practiceTopic: 'נושא לבחירה',
   practiceTopicHint: 'כמה שאלות מנושא אחד, מהקלה לקשה.',
   sessionTopic: 'נושא',
@@ -619,6 +632,7 @@ export const askSub = (label: string, recent: number, earlier: number) =>
 export const examsInView = (exams: number) => `${exams} מבחנים`;
 
 /** "ב-7 מבחנים" */
+export const mixGo = (n: number) => `לתרגל · ${n === 1 ? 'שאלה אחת' : `${n} שאלות`}`;
 export const examCountText = (count: number) => (count === 1 ? 'במבחן אחד' : `ב-${count} מבחנים`);
 
 /**
