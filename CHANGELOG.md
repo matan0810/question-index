@@ -26,7 +26,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   format that changed.
 - The full wording of the paper: a question copied from its exam shows "לנוסח המלא" under
   its summary, and the simulation sets it as the paper did. Every course has it: 1,402 of the
-  1,462 questions; the rest wait for a paper the library lacks or a missing page (issue #21).
+  1,462 questions; the rest wait for a paper the library lacks or a missing page (issue #15).
 - Calculus 2 (80132): every part of a question (351 parts) has its own type and topic, as in
   the other courses, so a question whose parts ask different things is found and counted under
   each.
