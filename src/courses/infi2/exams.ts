@@ -4991,8 +4991,6 @@ export const EXAMS: ExamEntry[] = [
         topic: 'integration_techniques',
         points: 7,
         summary: 'הטענה $\\int_0^1 \\ln(1+x^2)\\,dx=\\ln 2+\\frac{\\pi}{4}-2$ — אמת או שקר',
-        check:
-          'no library scan; the earlier summary gave ln 2 + π/4 − 2, but the value is ln 2 + π/2 − 2',
         answer: 'שקר: הערך הוא $\\ln 2+\\frac{\\pi}{2}-2$',
         wording: {
           text: '$\\int_0^1\\ln\\left(1+x^2\\right)dx=\\ln(2)+\\frac{\\pi}{4}-2$.',
