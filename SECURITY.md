@@ -32,6 +32,9 @@ still read these values: nothing secret is stored here.
 The service worker also keeps a copy of the site's own files in the browser's cache storage
 (`question-index-v1`) for offline use; nothing personal is in it.
 
+"מחיקת כל הנתונים" in the settings removes every name under `pastpaper:` (`eraseAllSaved`, tested), after
+the visitor types a word, and never another project's names on the shared origin.
+
 Every value read back is parsed and checked (`src/hooks/storage.ts`, `useProgress`,
 `useLabels`, `useStudyPlan`: a day that exists, up to 300 entries in each list, each up to 100 characters, added questions counted 1 to 100, hard questions followed with a real day and 0 to 4 returns, topics moved only to a real day, days off as weekdays 0 to 6 and real days, the goal only `full` or `pass`,
 `useSimulation`: up to 60 questions of up to 100 characters each worth 0 to 100 points, 0 (untimed) to 600 minutes, times that are numbers, results from a closed list, up to 300 questions used, `useReserved`: a count of 0 to 3 or up to 50 exam codes of the

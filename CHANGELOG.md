@@ -13,6 +13,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Added
 
+- "הנתונים שלי" in the settings: "מחיקת כל הנתונים" erases everything the site saved on
+  this device (progress, marks, plans, simulations, settings, in every course). It says what
+  goes, Cancel is the default, and the red button works only after typing "מחיקה".
 - A choice in the settings, "שאלות": every question opens in its full wording (the default) or as
   its summary. A card, or a whole exam, can still be turned by hand.
 - The settings' theme choice has a third option, "לפי המכשיר", the default: it follows the

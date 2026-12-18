@@ -68,3 +68,23 @@ export function moveLegacyKeys(store: KeyStore, courses: readonly string[]): voi
     store.removeItem(old);
   }
 }
+
+/** A store that can be walked: what `localStorage` offers, and a test double can too. */
+export interface WalkableStore extends KeyStore {
+  readonly length: number;
+  key(index: number): string | null;
+}
+
+/**
+ * Removes everything this site saved: every name under its prefix, and nothing else, since
+ * the owner's other projects share the origin and its storage. Returns how many were removed.
+ */
+export function eraseAllSaved(store: WalkableStore): number {
+  const names: string[] = [];
+  for (let i = 0; i < store.length; i++) {
+    const name = store.key(i);
+    if (name?.startsWith(SAVED_PREFIX)) names.push(name);
+  }
+  for (const name of names) store.removeItem(name);
+  return names.length;
+}

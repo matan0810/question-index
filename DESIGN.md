@@ -955,3 +955,13 @@ checks it): Discrete Mathematics' old type "recurrence" is not renamed, being st
   minimal-polynomial test; "לכסון: חישוב P, D" is finding the matrices.
 - **Projection and reflection** ($f^2=f$, $f^2=I$, without an inner product) belong to chapter
   א; the orthogonal projection to chapter ג.
+
+### Erasing everything
+
+"הנתונים שלי" in the settings has "מחיקת כל הנתונים" (the owner, 2026-12-18). The standard for
+what cannot be undone: the dialog says what goes (progress, marks, plans, simulations and
+settings, in every course) and that there is no copy, Cancel has the focus, and the red
+button stays off until the word "מחיקה" is typed. Only names under `pastpaper:` are removed
+(the origin is shared with the owner's other sites); the page then restarts at the home
+address. Once there are accounts (issue #9) this belongs with the account, where it also
+deletes what the server holds.

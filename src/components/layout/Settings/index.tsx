@@ -5,6 +5,7 @@ import Icon from '../../ui/Icon';
 import About from './About';
 import ProgressSettings, { type SettingsProgress } from './ProgressSettings';
 import ReservedSettings, { type SettingsReserved } from './ReservedSettings';
+import EraseAll from './EraseAll';
 import ThemeChoice from './ThemeChoice';
 import WordingChoice from './WordingChoice';
 
@@ -76,6 +77,11 @@ export default function Settings({ progress, showGuide, reserved, courseId }: Pr
             </section>
             {reserved && <ReservedSettings reserved={reserved} />}
             {progress && <ProgressSettings progress={progress} />}
+            <section className="settings-section">
+              <h3>{STRINGS.settingsData}</h3>
+              <p className="settings-note">{STRINGS.settingsDataNote}</p>
+              <EraseAll />
+            </section>
             <About
               {...(showGuide ? { showGuide } : {})}
               {...(courseId ? { course: courseId } : {})}

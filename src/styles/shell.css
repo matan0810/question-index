@@ -1377,3 +1377,27 @@ button.filter-chip[aria-expanded='true'] {
   white-space: nowrap;
   vertical-align: middle;
 }
+
+/* ---------- Erase everything: asked twice, the second time by typing ---------- */
+.settings-erase.is-danger {
+  color: var(--danger);
+  border-color: color-mix(in oklab, var(--danger) 45%, var(--border));
+}
+.erase-confirm {
+  display: grid;
+  gap: 6px;
+  margin-block-start: 12px;
+}
+.erase-confirm input {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.dialog-confirm:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

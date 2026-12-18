@@ -1787,6 +1787,49 @@ async function main() {
   await wc.close();
   step('wording: full by default, the summary chosen in the settings is remembered');
 
+  // ---------- Erase everything: asked twice, the second time by typing ----------
+  const { context: ec, page: ep } = await open(
+    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    'erase all',
+  );
+  await ep.addInitScript(() => {
+    if (sessionStorage.getItem('erased')) return;
+    localStorage.setItem('pastpaper:guideSeen', '1');
+    localStorage.setItem('other-project:keep', 'yes');
+  });
+  await ep.goto(`${url}#/course/infi2`);
+  await ep.getByRole('heading', { level: 1 }).waitFor();
+  await ep.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  await ep.getByRole('dialog').getByRole('button', { name: 'מחיקת כל הנתונים' }).click();
+  const sure = ep.getByRole('alertdialog').getByRole('button', { name: 'מחיקת הכול' });
+  assert.ok(await sure.isDisabled(), 'the red button waits for the word');
+  await ep.getByRole('alertdialog').getByRole('textbox').fill('מחיקה');
+  assert.ok(await sure.isEnabled(), 'the word unlocks it');
+  await ep.getByRole('alertdialog').getByRole('button', { name: 'ביטול' }).click();
+  assert.equal(
+    await ep.evaluate(() => localStorage.getItem('pastpaper:guideSeen')),
+    '1',
+    'cancel keeps everything',
+  );
+  await ep.evaluate(() => sessionStorage.setItem('erased', '1'));
+  await ep.getByRole('dialog').getByRole('button', { name: 'מחיקת כל הנתונים' }).click();
+  await ep.getByRole('alertdialog').getByRole('textbox').fill('מחיקה');
+  await sure.click();
+  await ep.waitForFunction(() => !location.hash);
+  await ep.getByRole('heading', { level: 1 }).waitFor();
+  assert.deepEqual(
+    await ep.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('pastpaper:'))),
+    [],
+    'everything of the site is gone',
+  );
+  assert.equal(
+    await ep.evaluate(() => localStorage.getItem('other-project:keep')),
+    'yes',
+    "another project's storage is left alone",
+  );
+  await ec.close();
+  step('erase all: asked by typing, cancel keeps, confirm clears the site and only the site');
+
   // ---------- Two tabs ----------
   // What one tab saves reaches the other, so a mark made in either never erases the other's.
   const { context: twoTabs, page: tabA } = await open(
