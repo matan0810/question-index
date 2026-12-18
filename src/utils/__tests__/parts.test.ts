@@ -332,3 +332,15 @@ describe('focusedParts', () => {
     expect(focusedParts(parts, { topics: ['u', 'i'], types: [] })).toBeNull();
   });
 });
+
+describe('the topics of a question with a cancelled part', () => {
+  it('leave the cancelled part out of the head', () => {
+    const layout = questionLayout('נתון. א) a ב) b', [
+      { id: 'א', topic: 't', summary: '' },
+      { id: 'ב', topic: 'u', summary: '', cancelled: true },
+    ]);
+    const tags = questionTopics(layout, 't');
+    expect(tags.topics).toEqual(['t']);
+    expect(tags.perPart).toBe(false);
+  });
+});

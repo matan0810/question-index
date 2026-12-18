@@ -1,4 +1,5 @@
 import type { Exam, ExamEntry, Question, QuestionEntry } from '../courses/types';
+import { liveSubparts } from './questions';
 
 // A course whose chapters are parts of the syllabus names each topic's chapter once
 // (`TOPIC_CHAPTER`), and its questions' chapters follow from their topics, so the two can
@@ -12,11 +13,11 @@ const distinct = (values: readonly string[]): string[] => [...new Set(values.fil
  * its parts' topics. Its secondary topics are tools it uses, not chapters it belongs to.
  */
 export function chaptersOfTopics(
-  question: { topic?: string; subparts?: readonly { topic: string }[] },
+  question: { topic?: string; subparts?: readonly { topic: string; cancelled?: true }[] },
   topicChapter: Readonly<Record<string, string>>,
 ): string[] {
   const of = (topic: string | undefined) => (topic ? (topicChapter[topic] ?? '') : '');
-  return distinct([of(question.topic), ...(question.subparts ?? []).map((s) => of(s.topic))]);
+  return distinct([of(question.topic), ...liveSubparts(question).map((s) => of(s.topic))]);
 }
 
 function withChapter(q: QuestionEntry, topicChapter?: Readonly<Record<string, string>>): Question {

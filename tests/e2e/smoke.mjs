@@ -527,6 +527,15 @@ async function main() {
     'printing always carries the paper wording',
   );
   step('exams: print always full, no whole-exam wording button');
+
+  // A part cancelled on the exam day stays, struck, with a quiet note behind an info button.
+  await page.goto(`${url}#/course/infi2?tab=exams&exam=${encodeURIComponent('2016s_א_I')}`);
+  const cancelledPart = page.locator('.question-part.is-cancelled').first();
+  await cancelledPart.waitFor({ timeout: 3000 });
+  for (let i = 0; i < 6 && (await coveredOver.count()); i++) await coveredOver.first().click();
+  await cancelledPart.locator('.part-cancelled-button').click({ timeout: 3000 });
+  await cancelledPart.locator('.part-cancelled-note').waitFor({ timeout: 3000 });
+  step('questions: a part cancelled on the exam day');
   // A stem or part scrolls sideways when it must, never up and down.
   assert.equal(
     await page.evaluate(

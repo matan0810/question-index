@@ -74,3 +74,22 @@ describe('the figure of a wording', () => {
     expect(splitAtFigure('no figure')).toEqual({ before: 'no figure', after: '' });
   });
 });
+
+describe('a part cancelled on the exam day', () => {
+  it('is laid out, marked cancelled', () => {
+    const layout = wordingLayout(
+      {
+        text: '',
+        parts: [
+          { id: 'א', text: 'a' },
+          { id: 'ב', text: 'b' },
+        ],
+      },
+      [
+        { id: 'א', topic: 't' },
+        { id: 'ב', topic: 'u', cancelled: true },
+      ],
+    );
+    expect(layout.parts.map((p) => p.cancelled ?? false)).toEqual([false, true]);
+  });
+});

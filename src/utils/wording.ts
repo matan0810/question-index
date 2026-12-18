@@ -3,7 +3,7 @@
 import type { Subpart, Wording } from '../courses/types';
 import type { LaidPart, QuestionLayout } from './parts';
 
-type TopicSource = Pick<Subpart, 'id'> & { topic?: string };
+type TopicSource = Pick<Subpart, 'id' | 'cancelled'> & { topic?: string };
 
 /** The line of a wording's opening where its figure stands. */
 export const FIGURE_LINE = '@figure';
@@ -18,13 +18,15 @@ export function splitAtFigure(stem: string): { before: string; after: string } {
 
 export function wordingLayout(wording: Wording, subparts: readonly TopicSource[]): QuestionLayout {
   const topicOf = (id: string) => subparts.find((sp) => sp.id === id)?.topic;
+  const cancelled = (id: string) =>
+    subparts.some((sp) => sp.id === id && sp.cancelled) ? { cancelled: true as const } : {};
   const parts: LaidPart[] = [];
   for (const { id, text } of wording.parts ?? []) {
     const [label = id, item] = id.split('.');
     let part = parts.find((p) => p.label === label);
     if (!part) {
       const topic = topicOf(label);
-      part = { label, text: '', subs: [], ...(topic ? { topic } : {}) };
+      part = { label, text: '', subs: [], ...(topic ? { topic } : {}), ...cancelled(label) };
       parts.push(part);
     }
     if (item === undefined) {
@@ -32,7 +34,7 @@ export function wordingLayout(wording: Wording, subparts: readonly TopicSource[]
       continue;
     }
     const topic = topicOf(id);
-    part.subs.push({ label: item, text, ...(topic ? { topic } : {}) });
+    part.subs.push({ label: item, text, ...(topic ? { topic } : {}), ...cancelled(id) });
   }
   const layout: QuestionLayout = { stem: wording.text ?? '', parts };
   return wording.figure ? { ...layout, figure: wording.figure } : layout;

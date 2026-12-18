@@ -105,3 +105,18 @@ describe('makeTopicOrder', () => {
     expect(['mystery', 'second'].sort(cmp)).toEqual(['second', 'mystery']);
   });
 });
+
+describe('cancelled parts', () => {
+  it('leave their topic and type out of the question', () => {
+    const q = question({
+      type: 'a',
+      topic: 't',
+      subparts: [
+        { id: 'א', type: 'a', topic: 't' },
+        { id: 'ב', type: 'b', topic: 'u', cancelled: true },
+      ],
+    });
+    expect(questionTopics(q)).toEqual(['t']);
+    expect(questionTypes(q)).toEqual(['a']);
+  });
+});

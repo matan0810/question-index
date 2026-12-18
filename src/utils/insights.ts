@@ -73,7 +73,8 @@ export function pointsByTopic(exams: readonly Exam[], isExcluded: IsExcluded): M
     for (const q of exam.questions) {
       let rest = q.points ?? 0;
       for (const sp of q.subparts ?? [])
-        if (sp.topic && sp.topic !== q.topic && sp.points) {
+        if (sp.cancelled) rest -= sp.points ?? 0;
+        else if (sp.topic && sp.topic !== q.topic && sp.points) {
           add(sp.topic, sp.points);
           rest -= sp.points;
         }

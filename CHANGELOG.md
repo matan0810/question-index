@@ -26,9 +26,16 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   lowercase c) and question 13 ("המספר הקטן"); checked on the printed paper.
 - Calculus 2, 2016 (A), question ג7: both sums run to $\infty$, as corrected on the exam day
   (the library scan still prints n).
+- Calculus 2, 2026 (winter, A): question ב3 is about $\sum a_n^p$ (it read $a_n/n^p$) and ג5
+  part ב about $\alpha\le-1$; the exam now has its full wording and is marked verified.
+- Calculus 2, 2022 (winter, A): questions ג12 to ג14 as the paper has them (ג12 has four parts;
+  ג13 is about Riemann's function, not radii of convergence); the exam is marked verified.
 
 ### Added
 
+- A part cancelled on the exam day is shown struck through, as on the paper, with a small ⓘ that
+  says so; it no longer counts in the topics, types or points. The first is Calculus 2, 2016 (A),
+  question 5, part ג.
 - Calculus 2, 2021 (B): questions ג11–ג13, which the library scan lacks, from a printed copy of the paper.
 - Discrete 2021 (B): question 13 (remainders mod 7, two parts), from a printed copy of the paper's missing page.
 - Linear Algebra 2, 2026 (winter, A): the full wording of all nine questions, from the printed

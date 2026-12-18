@@ -15,6 +15,11 @@ export interface Subpart {
   /** The topic the part is graded on: a key of the course's TOPIC_HE. */
   topic: string;
   summary?: string;
+  /**
+   * Struck out on the exam day: shown struck through, and left out of the question's topics,
+   * types and points (DESIGN.md, "A cancelled part").
+   */
+  cancelled?: true;
 }
 
 /** One part of a question as the paper words it: "א", or "א.i" for an item under a part. */

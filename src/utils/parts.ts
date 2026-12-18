@@ -122,6 +122,8 @@ export interface LaidSubpart {
   label: string;
   text: string;
   topic?: string;
+  /** Cancelled on the exam day (`Subpart.cancelled`). */
+  cancelled?: true;
 }
 
 /** One lettered part of a question, with the subparts that belong to it. */
@@ -137,12 +139,13 @@ export interface QuestionLayout {
 }
 
 /** What laying out needs of a subpart: its text and topic. */
-type LaySource = Pick<Subpart, 'id' | 'summary'> & { topic?: string };
+type LaySource = Pick<Subpart, 'id' | 'summary' | 'cancelled'> & { topic?: string };
 
 const laid = (label: string, sp: LaySource): LaidSubpart => ({
   label,
   text: sp.summary ?? '',
   ...(sp.topic ? { topic: sp.topic } : {}),
+  ...(sp.cancelled ? { cancelled: sp.cancelled } : {}),
 });
 
 // A part whose text spells its items ("נתון $A$. (i) … (ii) …") above the same items listed as
@@ -180,6 +183,7 @@ export function questionLayout(summary: string, subparts: readonly LaySource[]):
     return {
       label,
       ...(own?.topic ? { topic: own.topic } : {}),
+      ...(own?.cancelled ? { cancelled: own.cancelled } : {}),
       ...spelledItems(text || (own?.summary ?? ''), subs),
     };
   });
@@ -210,7 +214,11 @@ export function questionTopics(
   topic: string,
   besides: readonly string[] = [],
 ): QuestionTopics {
-  const all = layout.parts.flatMap((p) => {
+  // A part cancelled on the exam day is about no topic the question is counted under.
+  const parts = layout.parts
+    .filter((p) => !p.cancelled)
+    .map((p) => ({ ...p, subs: p.subs.filter((sub) => !sub.cancelled) }));
+  const all = parts.flatMap((p) => {
     const own = p.topic ?? topic;
     return [own, ...p.subs.map((s) => s.topic ?? own)];
   });
@@ -219,7 +227,7 @@ export function questionTopics(
   return {
     topics,
     perPart,
-    parts: perPart ? partsByTopic(layout, topic) : new Map(),
+    parts: perPart ? partsByTopic({ ...layout, parts }, topic) : new Map(),
     secondary: [...new Set(besides)].filter((t) => !topics.includes(t)),
   };
 }

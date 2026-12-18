@@ -195,6 +195,39 @@
   color: var(--muted);
   background: var(--well);
 }
+/* A part cancelled on the exam day: struck as on the paper, with a quiet info mark beside it. */
+.question-part.is-cancelled .question-part-text {
+  flex: 0 1 auto;
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent);
+}
+.part-cancelled-button {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 22px;
+  block-size: 22px;
+  align-self: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.part-cancelled-button:hover,
+.part-cancelled-button[aria-expanded='true'] {
+  background: var(--well);
+  color: var(--dark);
+}
+.part-cancelled-note {
+  flex-basis: 100%;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--well);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
 /* A part the list's filter does not single out steps back; the parts it does stand out. */
 .question-part.is-dimmed {
   opacity: 0.45;

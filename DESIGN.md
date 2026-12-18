@@ -906,6 +906,14 @@ before, was renamed. Discrete Mathematics' "מועד קיץ" papers are the spri
 Topics and types share one map of old names, so an old type is never a current topic (a test
 checks it): Discrete Mathematics' old type "recurrence" is not renamed, being still a topic.
 
+### A cancelled part
+
+A part struck out on the exam day (`cancelled: true` on its subpart) stays in the question as
+the paper printed it, struck through and muted, with a small info button beside it that opens
+one line saying it was cancelled. No tag: the owner wanted it quiet (2026-12-18). It counts
+nowhere: its topic and type leave the question's tags and head, and its points leave the
+points per topic.
+
 ### Discrete Mathematics: what a question's tags mean
 
 - **Chapters** follow the syllabus of 2025/26 (course 80181), in four: א foundations (logic,

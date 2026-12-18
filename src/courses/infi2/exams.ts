@@ -4532,6 +4532,7 @@ export const EXAMS: ExamEntry[] = [
           },
           {
             id: 'ג',
+            cancelled: true,
             type: 'proof_short',
             topic: 'power_series',
             points: 5,
@@ -7889,7 +7890,7 @@ export const EXAMS: ExamEntry[] = [
     lecturers: ["פרופ' י. לסט"],
     duration_hours: 3,
     total_points: 102,
-    verified: false,
+    verified: true,
     parts: [
       {
         name: 'פרק א',
@@ -8217,12 +8218,17 @@ export const EXAMS: ExamEntry[] = [
         topic: 'power_series',
         points: 5,
         summary:
-          'רדיוס $R\\in(0,\\infty)$, $a_n\\ne0$: $\\sum a_n2^{-\\sqrt n}R^n$ מתכנס? $\\sum a_nn!R^n$ מתבדר? (סעיפים ג-ד חסרים בסריקה)',
+          'רדיוס $R\\in(0,\\infty)$, $a_n\\ne0$: $\\sum a_n2^{-\\sqrt n}R^n$ מתכנס? $\\sum a_nn!R^n$ מתבדר? רדיוס $\\sum x^n/a_n$ הוא $1/R$? רדיוס $\\sum n^4a_nx^n$ הוא $R$?',
         wording: {
           text: 'יהי $\\sum_{n=0}^{\\infty}a_nx^n$ טור חזקות בעל רדיוס התכנסות $0<R<\\infty$ ונניח בנוסף כי $a_n\\neq0$ לכל $n$ טבעי. אז בהכרח:',
           parts: [
             { id: 'א', text: '$\\sum_{n=0}^{\\infty}a_n2^{-\\sqrt{n}}R^n$ מתכנס.' },
             { id: 'ב', text: '$\\sum_{n=0}^{\\infty}a_n\\,n!\\,R^n$ מתבדר.' },
+            {
+              id: 'ג',
+              text: 'רדיוס ההתכנסות של הטור $\\sum_{n=0}^{\\infty}\\frac{x^n}{a_n}$ הוא $\\frac{1}{R}$.',
+            },
+            { id: 'ד', text: 'רדיוס ההתכנסות של הטור $\\sum_{n=0}^{\\infty}n^4a_nx^n$ הוא $R$.' },
           ],
         },
       },
@@ -8231,22 +8237,55 @@ export const EXAMS: ExamEntry[] = [
         number: 13,
         type: 'counterexample',
         closed: 'multi',
-        topic: 'power_series',
+        topic: 'riemann_int',
+        topics: ['countable_sums', 'func_sequences'],
         points: 5,
-        summary: '$\\sum a_n x^n$ — רדיוסים של טורים נלווים',
-        check: 'not in the library scan (its last page is missing); kept from an earlier entry',
+        summary:
+          'פונקציית רימן $f(p/q)=1/q$: אינטגרבילית? $\\sum f$ סופי? גבול במ"ש של רציפות? $\\sum f^3$ סופי?',
+        wording: {
+          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ פונקציית רימן: $f(x)=\\frac{1}{q}$ אם $x=\\frac{p}{q}\\in\\mathbb{Q}$ שבר מצומצם, ו-$f(x)=0$ אם $x\\notin\\mathbb{Q}$. אזי:',
+          parts: [
+            { id: 'א', text: '$f$ אינטגרבילית רימן על $[0,1]$.' },
+            { id: 'ב', text: '$0<\\sum_{x\\in[0,1]}f(x)<\\infty$.' },
+            {
+              id: 'ג',
+              text: 'קיימת סדרת פונקציות רציפות על $[0,1]$ המתכנסת ל-$f$ במידה שווה על $[0,1]$.',
+            },
+            { id: 'ד', text: '$0<\\sum_{x\\in[0,1]}(f(x))^3<\\infty$.' },
+          ],
+        },
       },
       {
         id: 'ג14',
         number: 14,
         type: 'counterexample',
         closed: 'multi',
-        topic: 'series_alt',
-        topics: ['series_basic'],
+        topic: 'series_product',
+        topics: ['series_alt'],
         points: 5,
         summary:
-          '$\\sum a_n$, $\\sum b_n$ מתכנסים — $\\sum a_n b_n$, $\\sum(a_n\\pm b_n)$ בהחלט/בתנאי',
-        check: 'not in the library scan (its last page is missing); kept from an earlier entry',
+          '$\\sum a_n\\to A$, $\\sum b_n\\to B$: $\\sum|a_n|=|A|$? מכפלת קושי $=AB$ (בהחלט)? $\\sum_n\\sum_k a_kb_n=AB$ (בתנאי)? $\\sum a_nb_n$ בתנאי?',
+        wording: {
+          text: 'יהיו $\\sum_{n=0}^{\\infty}a_n$ ו-$\\sum_{n=0}^{\\infty}b_n$ שני טורים המתכנסים ל-$A$ ו-$B$ בהתאמה. אז בהכרח:',
+          parts: [
+            {
+              id: 'א',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_n$ מתכנס בהחלט אז $\\sum_{n=0}^{\\infty}|a_n|=|A|$.',
+            },
+            {
+              id: 'ב',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_n$ מתכנס בהחלט אז $\\sum_{n=0}^{\\infty}\\left(\\sum_{k=0}^{n}a_kb_{n-k}\\right)=AB$.',
+            },
+            {
+              id: 'ג',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_n$ מתכנס בתנאי אז $\\sum_{n=0}^{\\infty}\\left(\\sum_{k=0}^{\\infty}a_kb_n\\right)=AB$.',
+            },
+            {
+              id: 'ד',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_n$ ו-$\\sum_{n=0}^{\\infty}b_n$ מתכנסים בתנאי אז $\\sum_{n=0}^{\\infty}a_nb_n$ מתכנס בתנאי.',
+            },
+          ],
+        },
       },
     ],
   },
@@ -11083,7 +11122,7 @@ export const EXAMS: ExamEntry[] = [
     date: '02.02.26',
     duration_hours: 3,
     total_points: 102,
-    verified: false,
+    verified: true,
     parts: [
       {
         name: 'פרק א',
@@ -11116,6 +11155,9 @@ export const EXAMS: ExamEntry[] = [
         points: 26,
         summary:
           '$f$ אינטגרבילית רימן $\\Leftrightarrow$ לכל $\\varepsilon>0$ קיים $\\delta>0$ כך ששני סכומי רימן עם חלוקות $<\\delta$ מקיימים $|S_1-S_2|<\\varepsilon$',
+        wording: {
+          text: 'תהי $f:[a,b]\\to\\mathbb{R}$. הוכיחו שהפונקציה $f$ היא אינטגרבילית רימן על $[a,b]$ אם ורק אם לכל $\\varepsilon>0$ קיים $\\delta>0$ כך שלכל $S_1,S_2$ שני סכומי רימן של $f$ עבור חלוקות של הקטע $[a,b]$ בעלות פרמטר קטן מ-$\\delta$ מתקיים ש-$|S_1-S_2|<\\varepsilon$.',
+        },
       },
       {
         id: 'א2',
@@ -11124,6 +11166,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_sequences',
         points: 26,
         summary: '$f_n\\to f$ במ"ש, כל $f_n$ רציפה ב-$x_0$ ⟹ $f$ רציפה ב-$x_0$',
+        wording: {
+          text: 'יהיו $a,b\\in\\mathbb{R}$ כך ש-$a<b$ ותהי $(f_n)_{n=1}^{\\infty}$ סדרת פונקציות על $[a,b]$ המתכנסת במידה שווה על $[a,b]$ לפונקציה גבולית $f$. נניח שעבור נקודה כלשהי $x_0\\in[a,b]$ מתקיים שלכל $n$ טבעי, $f_n$ רציפה ב-$x_0$. הוכיחו שגם $f$ רציפה ב-$x_0$.',
+        },
       },
       {
         id: 'ב3',
@@ -11132,7 +11177,20 @@ export const EXAMS: ExamEntry[] = [
         topic: 'series_pos',
         points: 26,
         summary:
-          'א. $a_n\\searrow 0$, $\\sum a_n$ מתכנס ⟹ $\\sum a_n/n^p$ מתכנס לכל $p\\in\\mathbb{N}$ · ב. $\\sum\\sqrt[3]{a_n a_{n+1} a_{n+2}}$ מתכנס',
+          'א. $a_n\\searrow 0$, $\\sum a_n$ מתכנס ⟹ $\\sum a_n^p$ מתכנס לכל $p\\in\\mathbb{N}$ · ב. $\\sum\\sqrt[3]{a_n a_{n+1} a_{n+2}}$ מתכנס',
+        wording: {
+          text: 'תהי $(a_n)_{n=1}^{\\infty}$ סדרה מונוטונית יורדת של מספרים אי-שליליים.',
+          parts: [
+            {
+              id: 'א',
+              text: '(13 נקודות) הוכיחו שאם הטור $\\sum_{n=1}^{\\infty}a_n$ מתכנס, אז לכל $p\\in\\mathbb{N}$ גם הטור $\\sum_{n=1}^{\\infty}a_n^p$ מתכנס.',
+            },
+            {
+              id: 'ב',
+              text: '(13 נקודות) הוכיחו שאם הטור $\\sum_{n=1}^{\\infty}\\sqrt[3]{a_na_{n+1}a_{n+2}}$ מתכנס, אז גם הטור $\\sum_{n=1}^{\\infty}a_n$ מתכנס.',
+            },
+          ],
+        },
       },
       {
         id: 'ב4',
@@ -11143,6 +11201,19 @@ export const EXAMS: ExamEntry[] = [
         points: 26,
         summary:
           'א. $f(x)=1/x-1/\\sin(x)$ אינטגרבילית רימן ב-$[0,1]$ · ב. $\\int_1^\\infty(1/x-\\sin(1/x))dx$ מתכנס',
+        wording: {
+          text: '',
+          parts: [
+            {
+              id: 'א',
+              text: '(13 נקודות) הוכיחו שהפונקציה $f:[0,1]\\to\\mathbb{R}$ המוגדרת על ידי $f(x)=\\frac{1}{x}-\\frac{1}{\\sin(x)}$ עבור $0<x\\le1$ ו-$f(0)=0$ היא אינטגרבילית רימן בקטע $[0,1]$.',
+            },
+            {
+              id: 'ב',
+              text: '(13 נקודות) הוכיחו שהאינטגרל $\\int_1^{\\infty}\\left(\\frac{1}{x}-\\sin\\left(\\frac{1}{x}\\right)\\right)dx$ מתכנס.',
+            },
+          ],
+        },
       },
       {
         id: 'ג5',
@@ -11152,7 +11223,16 @@ export const EXAMS: ExamEntry[] = [
         topic: 'improper_int',
         points: 5,
         summary:
-          '$\\int_0^\\infty x^\\alpha\\cos(x^\\beta)dx$ — מתכנס $\\alpha>-1$? מתבדר $\\alpha\\geq -1$? מתכנס $\\alpha>-|\\beta|-1$? מתבדר $\\alpha\\leq -|\\beta|-1$?',
+          '$\\int_0^\\infty x^\\alpha\\cos(x^\\beta)dx$ — מתכנס $\\alpha>-1$? מתבדר $\\alpha\\leq -1$? מתכנס $\\alpha>-|\\beta|-1$? מתבדר $\\alpha\\leq -|\\beta|-1$?',
+        wording: {
+          text: 'יהיו $\\alpha,\\beta\\in\\mathbb{R}$, אזי האינטגרל $\\int_0^{\\infty}x^{\\alpha}\\cos\\left(x^{\\beta}\\right)dx$',
+          parts: [
+            { id: 'א', text: 'מתכנס אם $\\alpha>-1$.' },
+            { id: 'ב', text: 'מתבדר אם $\\alpha\\le-1$.' },
+            { id: 'ג', text: 'מתכנס אם $\\alpha>-|\\beta|-1$.' },
+            { id: 'ד', text: 'מתבדר אם $\\alpha\\le-|\\beta|-1$.' },
+          ],
+        },
       },
       {
         id: 'ג6',
@@ -11163,6 +11243,21 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$f\\in R[a,b]$ לכל $[a,b]$, $\\int_1^\\infty f$ מתכנס — $\\int f\\cdot\\sin$? $\\sum f(n^p)$? $\\int f^p$? $\\int f(x^2)$?',
+        wording: {
+          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ פונקציה המקיימת $f\\in R[a,b]$ לכל $[a,b]\\subset\\mathbb{R}$ וכן שהאינטגרל $\\int_1^{\\infty}f(x)\\,dx$ מתכנס. אז בהכרח:',
+          parts: [
+            { id: 'א', text: 'האינטגרל $\\int_1^{\\infty}f(x)\\sin(x)\\,dx$ מתכנס.' },
+            {
+              id: 'ב',
+              text: 'קיים $p\\in\\mathbb{N}$ כך שהטור $\\sum_{n=1}^{\\infty}f(n^p)$ מתכנס.',
+            },
+            {
+              id: 'ג',
+              text: 'אם $f$ חיובית וחסומה אז לכל $p>1$ האינטגרל $\\int_1^{\\infty}(f(x))^p\\,dx$ מתכנס.',
+            },
+            { id: 'ד', text: 'אם $f$ רציפה אז האינטגרל $\\int_1^{\\infty}f(x^2)\\,dx$ מתכנס.' },
+          ],
+        },
       },
       {
         id: 'ג7',
@@ -11172,6 +11267,15 @@ export const EXAMS: ExamEntry[] = [
         topic: 'integration_techniques',
         points: 5,
         summary: 'ערכו של $\\int_0^\\pi\\sin^5(t)\\,dt$',
+        wording: {
+          text: 'ערכו של האינטגרל $\\int_0^{\\pi}(\\sin(t))^5\\,dt$ הוא',
+          parts: [
+            { id: 'א', text: '$\\frac{10}{9}$' },
+            { id: 'ב', text: '$\\frac{8}{9}$' },
+            { id: 'ג', text: '$\\frac{16}{15}$' },
+            { id: 'ד', text: '$\\frac{14}{18}$' },
+          ],
+        },
       },
       {
         id: 'ג8',
@@ -11182,6 +11286,15 @@ export const EXAMS: ExamEntry[] = [
         topics: ['lhopital'],
         points: 5,
         summary: '$\\lim_{x\\downarrow 0} x^{-3/2}\\int_0^{\\sqrt{x}}\\sin(t)\\cos(t^2)\\,dt$',
+        wording: {
+          text: 'ערכו של הגבול $\\lim_{x\\downarrow0}x^{-3/2}\\int_0^{\\sqrt{x}}\\sin(t)\\cos(t^2)\\,dt$ הוא',
+          parts: [
+            { id: 'א', text: '$\\frac{1}{3}$' },
+            { id: 'ב', text: '$\\frac{1}{2}$' },
+            { id: 'ג', text: '$1$' },
+            { id: 'ד', text: '$\\infty$' },
+          ],
+        },
       },
       {
         id: 'ג9',
@@ -11193,6 +11306,15 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           'פונקציית רימן $f(p/q)=1/q$: אינטגרבילית $\\int=0$? $\\sum f$ סופי? אינסופי? $\\sum f^3$ סופי?',
+        wording: {
+          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ פונקציית רימן: $f(x)=\\frac{1}{q}$ אם $x=\\frac{p}{q}\\in\\mathbb{Q}$ שבר מצומצם, ו-$f(x)=0$ אם $x\\notin\\mathbb{Q}$. אזי:',
+          parts: [
+            { id: 'א', text: '$f$ אינטגרבילית רימן על $[0,1]$ ומתקיים $\\int_0^1f\\,dx=0$.' },
+            { id: 'ב', text: '$0<\\sum_{x\\in[0,1]}f(x)<\\infty$.' },
+            { id: 'ג', text: '$\\sum_{x\\in[0,1]}f(x)=\\infty$.' },
+            { id: 'ד', text: '$0<\\sum_{x\\in[0,1]}(f(x))^3<\\infty$.' },
+          ],
+        },
       },
       {
         id: 'ג10',
@@ -11203,6 +11325,27 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$\\sum a_n$ — בהחלט/בתנאי ⟹ $\\sum a_n/n$ מתכנס? $\\liminf\\geq 0$? $\\limsup<\\infty$?',
+        wording: {
+          text: 'יהי $\\sum_{n=1}^{\\infty}a_n$ טור מספרים. אז בהכרח:',
+          parts: [
+            {
+              id: 'א',
+              text: 'אם $\\sum_{n=1}^{\\infty}a_n$ מתכנס בהחלט אז $\\sum_{n=1}^{\\infty}\\frac{a_n}{n}$ מתכנס.',
+            },
+            {
+              id: 'ב',
+              text: 'אם $\\sum_{n=1}^{\\infty}a_n$ מתכנס אז $\\sum_{n=1}^{\\infty}\\frac{a_n}{n}$ מתכנס.',
+            },
+            {
+              id: 'ג',
+              text: 'אם $\\sum_{n=1}^{\\infty}\\frac{a_n}{n}$ מתכנס אז $\\liminf_{n\\to\\infty}a_n\\le0$.',
+            },
+            {
+              id: 'ד',
+              text: 'אם $\\sum_{n=1}^{\\infty}\\frac{a_n}{n}$ מתכנס אז $\\limsup_{n\\to\\infty}a_n<\\infty$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג11',
@@ -11213,6 +11356,27 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$\\limsup\\leq M \\Rightarrow \\exists N\\forall n>N\\; a_n\\leq M$? $\\exists N\\forall n>N\\; a_n<M \\Rightarrow \\limsup<M$? $\\limsup>M \\Rightarrow \\forall N\\exists n>N\\; a_n>M$?',
+        wording: {
+          text: 'תהי $(a_n)_{n=1}^{\\infty}$ סדרה חסומה ויהי $M\\in\\mathbb{R}$, אזי מתקיים:',
+          parts: [
+            {
+              id: 'א',
+              text: '$\\limsup_{n\\to\\infty}a_n\\le M\\Rightarrow(\\exists N\\in\\mathbb{N}\\ \\forall n>N\\ \\ a_n\\le M)$',
+            },
+            {
+              id: 'ב',
+              text: '$(\\exists N\\in\\mathbb{N}\\ \\forall n>N\\ \\ a_n<M)\\Rightarrow\\limsup_{n\\to\\infty}a_n<M$',
+            },
+            {
+              id: 'ג',
+              text: '$\\limsup_{n\\to\\infty}a_n>M\\Rightarrow(\\forall N\\in\\mathbb{N}\\ \\exists n>N\\ \\ a_n>M)$',
+            },
+            {
+              id: 'ד',
+              text: '$(\\forall N\\in\\mathbb{N}\\ \\exists n>N\\ \\ a_n>M)\\Rightarrow\\limsup_{n\\to\\infty}a_n\\ge M$',
+            },
+          ],
+        },
       },
       {
         id: 'ג12',
@@ -11223,6 +11387,27 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$\\sum a_n x^n$, $R>0$ — ב-$[-R,R]$ ⟹ $\\sum(n+1)a_{n+1}x^n$? ⟹ $\\sum|a_n|R^n$? ⟹ $\\sum a_n x^{n+1}/(n+1)$? $\\sum a_n R^n$ ⟹ בהחלט ב-$(-R,R)$?',
+        wording: {
+          text: 'יהי $\\sum_{n=0}^{\\infty}a_nx^n$ טור חזקות ויהי $R>0$. אז בהכרח:',
+          parts: [
+            {
+              id: 'א',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_nx^n$ מתכנס ב-$[-R,R]$ אז טור החזקות $\\sum_{n=0}^{\\infty}(n+1)a_{n+1}x^n$ מתכנס ב-$[-R,R]$.',
+            },
+            {
+              id: 'ב',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_nx^n$ מתכנס ב-$[-R,R]$ אז הטור $\\sum_{n=0}^{\\infty}a_nR^n$ מתכנס בהחלט.',
+            },
+            {
+              id: 'ג',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_nx^n$ מתכנס ב-$[-R,R]$ אז טור החזקות $\\sum_{n=0}^{\\infty}a_n\\frac{x^{n+1}}{n+1}$ מתכנס ב-$[-R,R]$.',
+            },
+            {
+              id: 'ד',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_nR^n$ מתכנס אז טור החזקות $\\sum_{n=0}^{\\infty}a_nx^n$ מתכנס בהחלט ב-$(-R,R)$.',
+            },
+          ],
+        },
       },
       {
         id: 'ג13',
@@ -11233,6 +11418,27 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$\\sum u_n(x)$ נגזרות רציפות על $[a,b]$: $\\sum u_n(a)$ מתכנס $+\\sum u\'_n$ מ"ש ⟹ $\\sum u_n$ מ"ש?',
+        wording: {
+          text: 'יהי $\\sum_{n=1}^{\\infty}u_n(x)$ טור פונקציות בעלות נגזרות רציפות על קטע סגור $[a,b]$. אז בהכרח:',
+          parts: [
+            {
+              id: 'א',
+              text: "אם טור המספרים $\\sum_{n=1}^{\\infty}u_n(a)$ מתכנס וטור הנגזרות $\\sum_{n=1}^{\\infty}u_n'(x)$ מתכנס במידה שווה על $[a,b]$, אז $\\sum_{n=1}^{\\infty}u_n(x)$ מתכנס במידה שווה על $[a,b]$.",
+            },
+            {
+              id: 'ב',
+              text: "אם טור המספרים $\\sum_{n=1}^{\\infty}u_n(a)$ מתבדר, אז $\\sum_{n=1}^{\\infty}u_n'(x)$ לא מתכנס במידה שווה על $[a,b]$.",
+            },
+            {
+              id: 'ג',
+              text: "אם הטור $\\sum_{n=1}^{\\infty}u_n(x)$ מתכנס במידה שווה על $[a,b]$, אז $\\sum_{n=1}^{\\infty}u_n'(x)$ מתכנס נקודתית על $[a,b]$.",
+            },
+            {
+              id: 'ד',
+              text: "אם הטור $\\sum_{n=1}^{\\infty}u_n'(x)$ מתכנס במידה שווה על $[a,b]$, אז $\\sum_{n=1}^{\\infty}u_n(x)$ מתכנס נקודתית על $[a,b]$.",
+            },
+          ],
+        },
       },
       {
         id: 'ג14',
@@ -11243,6 +11449,15 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary:
           '$f(x)=\\sqrt{1/x}\\cdot\\sin(x+1/x)$: $\\int_1^\\infty$ מתכנס? $\\int_0^1$ מתכנס? מתבדרים?',
+        wording: {
+          text: 'תהי $f:(0,\\infty)\\to\\mathbb{R}$ המוגדרת על ידי $f(x)=\\frac{1}{\\sqrt{x}}\\sin\\left(x+\\frac{1}{x}\\right)$. אזי מתקיים:',
+          parts: [
+            { id: 'א', text: '$\\int_1^{\\infty}f(x)\\,dx$ מתכנס.' },
+            { id: 'ב', text: '$\\int_1^{\\infty}f(x)\\,dx$ מתבדר.' },
+            { id: 'ג', text: '$\\int_0^{1}f(x)\\,dx$ מתכנס.' },
+            { id: 'ד', text: '$\\int_0^{1}f(x)\\,dx$ מתבדר.' },
+          ],
+        },
       },
     ],
     lecturers: ["פרופ' י. לסט"],

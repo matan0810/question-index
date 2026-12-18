@@ -14,6 +14,7 @@ import {
 } from '../insights';
 import { exam, question } from '../../test/fixtures';
 import { questionKey } from '../keys';
+import type { Question } from '../../courses/types';
 import { COURSE_REGISTRY } from '../../courses';
 
 const none = () => false;
@@ -248,10 +249,12 @@ describe('on the real data', () => {
         }
       });
 
-      it('has points that add up to the exams’ points', () => {
+      it('has points that add up to the exams’ points, less those of cancelled parts', () => {
         const total = [...pointsByTopic(EXAMS, () => false).values()].reduce((s, v) => s + v, 0);
+        const cancelled = (q: Question) =>
+          (q.subparts ?? []).reduce((s, sp) => s + (sp.cancelled ? (sp.points ?? 0) : 0), 0);
         const expected = EXAMS.flatMap((e) => e.questions).reduce(
-          (s, q) => s + (q.missing || !q.topic ? 0 : (q.points ?? 0)),
+          (s, q) => s + (q.missing || !q.topic ? 0 : (q.points ?? 0) - cancelled(q)),
           0,
         );
         expect(total).toBeCloseTo(expected);

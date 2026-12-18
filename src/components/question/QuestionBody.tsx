@@ -1,5 +1,6 @@
 import MathText from './MathText';
 import QuestionFigure from './QuestionFigure';
+import CancelledNote from './CancelledNote';
 import type { LaidSubpart, QuestionLayout } from '../../utils/parts';
 import { splitAtFigure } from '../../utils/wording';
 
@@ -29,6 +30,7 @@ export default function QuestionBody({ layout, focused = null }: Props) {
       <span className="question-part-text">
         <MathText>{p.text}</MathText>
       </span>
+      {p.cancelled && <CancelledNote />}
     </>
   );
   const dim = (on: boolean) => (focused && on ? ' is-dimmed' : '');
@@ -45,13 +47,17 @@ export default function QuestionBody({ layout, focused = null }: Props) {
             const anySub = p.subs.some((s) => focused?.has(id(s)));
             return (
               <li key={p.label}>
-                <div className={`question-part${dim(!own && !anySub)}`}>{line(p)}</div>
+                <div
+                  className={`question-part${dim(!own && !anySub)}${p.cancelled ? ' is-cancelled' : ''}`}
+                >
+                  {line(p)}
+                </div>
                 {p.subs.length > 0 && (
                   <ol className="question-subs">
                     {p.subs.map((s) => (
                       <li
                         key={s.label}
-                        className={`question-part${dim(!own && !focused?.has(id(s)))}`}
+                        className={`question-part${dim(!own && !focused?.has(id(s)))}${s.cancelled ? ' is-cancelled' : ''}`}
                       >
                         {line(s)}
                       </li>
