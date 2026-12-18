@@ -1,5 +1,5 @@
-import type { CSSProperties } from 'react';
 import type { TopicLink } from '../../../hooks/useStudyGuide';
+import TopicButton from '../../ui/TopicButton';
 import { STRINGS } from '../../../strings';
 
 export interface StartHereProps {
@@ -15,16 +15,7 @@ export default function StartHere({ topics, open }: StartHereProps) {
     <div className="start-here">
       <span className="start-here-label">{STRINGS.startHere}</span>
       {topics.map((t) => (
-        <button
-          key={t.key}
-          type="button"
-          className="topic-link"
-          style={{ '--c': t.color } as CSSProperties}
-          onClick={() => open(t.key)}
-        >
-          <i aria-hidden="true" />
-          {t.name}
-        </button>
+        <TopicButton key={t.key} name={t.name} color={t.color} onClick={() => open(t.key)} />
       ))}
     </div>
   );

@@ -1,6 +1,7 @@
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import Icon from '../../../components/ui/Icon';
 import type { PlanTopic } from '../../../hooks/useStudyPlan';
+import TopicButton from '../../../components/ui/TopicButton';
 import { STRINGS } from '../../../strings';
 
 interface Props {
@@ -34,18 +35,14 @@ export default function PlanMore({ upcoming, add }: Props) {
         <ul className="plan-more-list">
           {upcoming.map((t) => (
             <li key={t.key}>
-              <button
-                type="button"
-                className="topic-link"
-                style={{ '--c': t.color } as CSSProperties}
+              <TopicButton
+                name={t.name}
+                color={t.color}
                 onClick={() => {
                   add(t.key);
                   setPicking(false);
                 }}
-              >
-                <i aria-hidden="true" />
-                {t.name}
-              </button>
+              />
             </li>
           ))}
         </ul>

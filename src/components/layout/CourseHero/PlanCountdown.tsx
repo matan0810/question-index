@@ -1,5 +1,5 @@
-import type { CSSProperties } from 'react';
 import type { TopicLink } from '../../../hooks/useStudyGuide';
+import TopicButton from '../../ui/TopicButton';
 import { STRINGS, planDaysLeft } from '../../../strings';
 import Icon from '../../ui/Icon';
 
@@ -23,16 +23,7 @@ export default function PlanCountdown({ daysLeft, today, open }: PlanCountdownPr
       </span>
       {today.length > 0 && <span className="start-here-label">{STRINGS.planToday}:</span>}
       {today.slice(0, SHOWN).map((t) => (
-        <button
-          key={t.key}
-          type="button"
-          className="topic-link"
-          style={{ '--c': t.color } as CSSProperties}
-          onClick={() => open(t.key)}
-        >
-          <i aria-hidden="true" />
-          {t.name}
-        </button>
+        <TopicButton key={t.key} name={t.name} color={t.color} onClick={() => open(t.key)} />
       ))}
     </div>
   );
