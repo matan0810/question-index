@@ -31,6 +31,9 @@ and the wells, in both themes (WCAG AA for small text; the owner, 2026-12-12, op
 Left fainter on purpose: topics out of the syllabus, and numbers inside the chart colours.
 Text in the course's colour (links, small actions) uses `--course-ink`: the colour itself, and
 on the dark theme the colour mixed 55% with white, so even a navy course reads on a dark card.
+The theme follows the device's own light or dark setting until the visitor chooses one in the
+settings; the choice is kept and then wins, and a device that changes its setting is followed
+only while there is no choice.
 Switching between light and dark cross-fades the whole page in about a quarter of a second
 (a view transition), and every colour changes in the same frame, so no control lags behind;
 with reduced motion, or in a browser without view transitions, it changes at once.
@@ -835,7 +838,9 @@ part ("א", or "א.i" for an item under a part), so a filter singles out the sam
 either form. Wording keeps the paper's words, formulas and order, with the point headings and
 the exam's instructions left out. A card with a wording offers "לנוסח המלא" under its text and
 "לתקציר" back, per card, starting from the summary; a covered question offers neither until
-shown. A simulation shows the wording where there is one, as the paper did. The course-data
+shown. An exam's page also offers "כל המבחן בנוסח מלא" (and "כל המבחן בתקציר" back), which sets
+every card at once; a card can still be turned by hand. Printing is always the paper's wording
+(the owner, 2026-12-18). A simulation shows the wording where there is one, as the paper did. The course-data
 test checks that every tagged part is worded once and that every formula renders.
 
 ### Figures

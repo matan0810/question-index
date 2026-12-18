@@ -378,6 +378,8 @@ export const STRINGS = {
   examsMissing: 'תוכן השאלה אבד ואינו זמין במקורות',
   wordingFull: 'לנוסח המלא',
   wordingShort: 'לתקציר',
+  examWordingAll: 'כל המבחן בנוסח מלא',
+  examWordingShortAll: 'כל המבחן בתקציר',
   examsExcluded: 'לא בחומר',
   studyDone: 'פתרתי',
   studyHard: 'קשה',

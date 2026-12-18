@@ -20,12 +20,14 @@ interface Props extends PaperContext {
   question: Question;
   /** Kept for a practice exam and not shown yet: the paper's one way to show them all. */
   cover: Cover | null;
+  /** The whole exam is shown in the paper's full wording. */
+  fullAll: boolean;
 }
 
 // One question as it stood on the paper: its topic and type, its text and subparts, and in
 // study mode the student's marks.
 export default function PaperQuestion(props: Props) {
-  const { exam, question: q, chapterColor, study, cover, ...links } = props;
+  const { exam, question: q, chapterColor, study, cover, fullAll, ...links } = props;
   if (q.missing)
     return (
       <li className="paper-question is-missing">
@@ -55,7 +57,14 @@ export default function PaperQuestion(props: Props) {
         )}
       </span>
       <div className="paper-body">
-        <QuestionContent questionKey={key} question={q} study={study} cover={cover} {...links} />
+        <QuestionContent
+          questionKey={key}
+          question={q}
+          study={study}
+          cover={cover}
+          fullAll={fullAll}
+          {...links}
+        />
       </div>
       <div className="paper-side">
         {q.points !== undefined && <span className="paper-points">{pointsText(q.points)}</span>}

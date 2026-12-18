@@ -1,9 +1,12 @@
-// Applies the saved dark theme before the first paint, so a dark page never flashes white.
+// Applies the dark theme before the first paint: the saved choice, or else the device's own, so a dark page never flashes white.
 // A file of its own, not an inline script: the Content Security Policy allows no inline code.
 try {
   // `theme` is the name up to release 1.9; the app moves it to the new name once it starts.
   const saved = localStorage.getItem('pastpaper:theme') ?? localStorage.getItem('theme');
-  if (saved === 'dark') document.documentElement.setAttribute('data-dark', '');
+  const dark =
+    saved === 'dark' ||
+    (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (dark) document.documentElement.setAttribute('data-dark', '');
 } catch {
-  // Storage blocked: the light theme it is.
+  // Storage blocked: the light theme it is, or the device's.
 }

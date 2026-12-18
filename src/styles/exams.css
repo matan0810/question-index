@@ -326,6 +326,21 @@
   align-items: center;
   gap: 10px;
 }
+.paper-wording {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--course-ink);
+}
+.paper-wording.is-held {
+  visibility: hidden;
+}
+.paper-wording[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--course) 45%, var(--border));
+  background: color-mix(in oklab, var(--course) 8%, transparent);
+}
 .paper-chapters {
   display: flex;
   flex-wrap: wrap;

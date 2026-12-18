@@ -4,9 +4,17 @@ import { ThemeContext } from './theme';
 import { SAVED } from '../utils/savedKeys';
 import { readSaved, useOtherTabs, writeSaved } from '../hooks/storage';
 
-/** Saved on the device under `theme`: exactly 'dark', anything else is the light theme. */
+/**
+ * Saved on the device under `theme` once the visitor chooses: 'dark' or 'light'. Until then
+ * there is no choice, and the device's own setting decides.
+ */
 const STORAGE_KEY = SAVED.theme;
-const readIsDark = () => readSaved(STORAGE_KEY) === 'dark';
+type Choice = 'dark' | 'light' | null;
+const readChoice = (): Choice => {
+  const saved = readSaved(STORAGE_KEY);
+  return saved === 'dark' || saved === 'light' ? saved : null;
+};
+const DEVICE_DARK = '(prefers-color-scheme: dark)';
 
 /**
  * Turns the theme over in one step: a short cross-fade of the whole page where the browser
@@ -27,17 +35,25 @@ function switchTheme(apply: () => void) {
   else document.startViewTransition(run);
 }
 
-// The theme is a manual toggle (`data-dark` on <html>), never the system setting alone.
+// The theme follows the device until the visitor chooses, and the choice then stays
+// (`data-dark` on <html>; `theme-init.js` sets it before the first paint).
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [isDark, setIsDark] = useState(readIsDark);
+  const [choice, setChoice] = useState<Choice>(readChoice);
+  const [device, setDevice] = useState(() => window.matchMedia(DEVICE_DARK).matches);
+  const isDark = choice ? choice === 'dark' : device;
   useOtherTabs(
     [STORAGE_KEY],
-    useCallback(() => setIsDark(readIsDark()), []),
+    useCallback(() => setChoice(readChoice()), []),
   );
+  useEffect(() => {
+    const query = window.matchMedia(DEVICE_DARK);
+    const follow = () => setDevice(query.matches);
+    query.addEventListener('change', follow);
+    return () => query.removeEventListener('change', follow);
+  }, []);
 
   useEffect(() => {
     document.documentElement.toggleAttribute('data-dark', isDark);
-    writeSaved(STORAGE_KEY, isDark ? 'dark' : 'light');
   }, [isDark]);
 
   // A page is printed in the light theme, whatever is shown, and returns to it after.
@@ -56,7 +72,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const toggle = () =>
     switchTheme(() => {
       document.documentElement.toggleAttribute('data-dark', !isDark);
-      flushSync(() => setIsDark(!isDark));
+      writeSaved(STORAGE_KEY, isDark ? 'light' : 'dark');
+      flushSync(() => setChoice(isDark ? 'light' : 'dark'));
     });
 
   return <ThemeContext.Provider value={{ isDark, toggle }}>{children}</ThemeContext.Provider>;

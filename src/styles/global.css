@@ -214,12 +214,6 @@ textarea {
 .math-formula {
   display: inline-block;
   vertical-align: middle;
-  max-inline-size: 100%;
-}
-/* KaTeX never breaks a line; letting it break after commas, relations and operators keeps a
-   long formula (a set of sixteen strings) inside the card. */
-.math-formula .katex {
-  white-space: normal;
 }
 
 /* Turning the theme over: one short cross-fade of the page, and no element's own colour

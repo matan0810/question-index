@@ -424,28 +424,31 @@
   align-items: center;
   gap: 8px;
 }
-.format-step output {
-  min-inline-size: 2.2em;
+.format-step output,
+.format-step input {
+  inline-size: 3.2em;
+  box-sizing: border-box;
   font-size: 16px;
   font-weight: 800;
   text-align: center;
 }
+.format-step output {
+  min-inline-size: 0;
+}
+/* A number that can also be typed: the same width as the others, so the buttons line up, and
+   a soft ground that says it can be touched. */
 .format-step input {
-  inline-size: 2.6em;
-  padding: 2px 0;
-  border: 0;
-  border-block-end: 1px solid var(--border);
-  border-radius: 0;
-  background: none;
+  padding: 4px 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--course, var(--muted)) 9%, var(--card-bg));
   color: var(--dark);
-  font: inherit;
-  font-size: 16px;
-  font-weight: 800;
-  text-align: center;
+  font-family: inherit;
 }
 .format-step input:focus {
   outline: none;
-  border-block-end-color: var(--course);
+  border-color: var(--course, var(--border));
+  background: var(--card-bg);
 }
 /* A part of the student's exam: its size and points, then what it asks, folded. */
 .format-part {

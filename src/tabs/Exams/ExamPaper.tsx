@@ -40,6 +40,9 @@ export default function ExamPaper(props: Props) {
   const [shown, setShown] = useState<string | null>(null);
   const coverable = useContext(CoveringContext) && reserved;
   const covered = coverable && shown !== exam.code;
+  // Every question in the paper's own wording, for the whole exam at once.
+  const [fullAll, setFullAll] = useState(false);
+  const worded = exam.questions.some((q) => !q.missing && q.wording);
   // A newly opened exam starts at its top, when the page had been scrolled past it.
   useEffect(() => {
     const top = ref.current?.getBoundingClientRect().top ?? 0;
@@ -93,6 +96,19 @@ export default function ExamPaper(props: Props) {
             />
           )}
           <PrintButton held={covered} />
+          {worded && (
+            // Covered, it keeps its place unseen, so nothing beside it moves when shown.
+            <button
+              type="button"
+              className={`text-button paper-wording${covered ? ' is-held' : ''}`}
+              disabled={covered}
+              tabIndex={covered ? -1 : undefined}
+              aria-pressed={fullAll}
+              onClick={() => setFullAll(!fullAll)}
+            >
+              {fullAll ? STRINGS.examWordingShortAll : STRINGS.examWordingAll}
+            </button>
+          )}
         </div>
       </header>
       {weights.length > 1 && (
@@ -122,6 +138,7 @@ export default function ExamPaper(props: Props) {
                 exam={exam}
                 question={q}
                 cover={covered ? { onShow: () => setShown(exam.code) } : null}
+                fullAll={fullAll}
                 {...ctx}
               />
             ))}

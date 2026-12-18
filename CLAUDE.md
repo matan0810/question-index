@@ -99,6 +99,10 @@ Postponed work and ideas are GitHub issues, not TODO comments or lists in docs: 
 per topic, with what was found and the options. Close it when the work ships, with the
 version.
 
+**Before opening an issue, read the open ones.** A topic that touches an existing issue goes
+there, as a section or a comment, never as a new one (the owner, 2026-12-18); a new issue is
+only for a topic no open issue covers.
+
 ### Definition of done
 
 Checks green, browser checked when the UI changed, CHANGELOG updated, pushed to `dev`, CI on
@@ -289,7 +293,9 @@ told. Tools pinned to the cloud sessions' versions (Playwright) are never upgrad
     names of releases up to 1.9).
   - The interface is Hebrew only and right to left. Formulas are LTR islands inside it
     (`MathText`).
-  - Dark mode is a manual toggle (`data-dark` on `<html>`), never `prefers-color-scheme`
-    alone.
+  - Dark mode follows the device (`prefers-color-scheme`) until the visitor chooses light or
+    dark in the settings; the choice is saved and then wins (`data-dark` on `<html>`, set
+    before the first paint by `public/theme-init.js`). The owner's rule, 2026-12-18: as on
+    every site.
   - Colours come from the tokens in `src/styles/global.css`; a course's own colour comes from
     its first chapter (`courseColor`), as `--course`; a chapter's as `--c`.

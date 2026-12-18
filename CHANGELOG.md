@@ -9,13 +9,24 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- On an exam's page, "כל המבחן בנוסח מלא" shows every question in the paper's own wording at
+  once, and "כל המבחן בתקציר" turns it back. Printing is always in full wording, whatever is
+  on the screen.
+
+### Changed
+
+- The theme follows the device, as on every site: a dark device gets the dark look until you
+  choose light or dark in the settings; your choice is saved and then wins.
+
 ### Fixed
 
-- A long formula of a paper's wording (a set of sixteen strings) ran past the card on a phone
-  and was cut off; it now breaks into lines after its commas, and one that cannot break
-  scrolls inside its line.
+- A long formula of a paper's wording (a set of sixteen strings) was cut off on a phone; it
+  now scrolls sideways inside its own line.
 - The points of a part of your own exam could not be erased to type a new number; they can,
-  and have a minus and a plus beside them like the other numbers.
+  with a minus and a plus like the other numbers, and the field is lined up with them and
+  softly tinted to show it can be typed in.
 
 ## [1.14.0] - 2026-12-18
 

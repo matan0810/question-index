@@ -475,7 +475,7 @@ async function main() {
   const wordingToggle = page.locator('.question-wording-toggle').first();
   await wordingToggle.waitFor();
   const paperQuestion = page.locator('.paper-question', { has: wordingToggle }).first();
-  const short = await paperQuestion.locator('.question-text').innerText();
+  const short = await paperQuestion.locator('.question-text').first().innerText();
   await wordingToggle.click();
   await page.waitForFunction(
     (before) =>
@@ -485,7 +485,11 @@ async function main() {
   );
   assert.equal(await wordingToggle.getAttribute('aria-pressed'), 'true');
   await wordingToggle.click();
-  assert.equal(await paperQuestion.locator('.question-text').innerText(), short, 'back to it');
+  assert.equal(
+    await paperQuestion.locator('.question-text').first().innerText(),
+    short,
+    'back to it',
+  );
   step('questions: the full wording of the paper, and back to the summary');
 
   // A drawing of the paper is redrawn in the wording, as a picture with a description.
@@ -498,6 +502,35 @@ async function main() {
   assert.ok((await figure.getAttribute('aria-label'))?.trim(), 'the figure is described');
   assert.ok(await figure.locator('circle').count(), 'the figure is drawn');
   step('questions: a figure of the paper, redrawn');
+
+  // The whole exam at once: one button on the paper turns every card to its full wording.
+  const wholeExam = page.locator('.paper-wording');
+  await wholeExam.waitFor({ timeout: 3000 });
+  const toggles = page.locator('.paper-question .question-wording-toggle');
+  await wholeExam.click();
+  await page.waitForFunction(
+    () =>
+      [...document.querySelectorAll('.paper-question .question-wording-toggle')].every(
+        (b) => b.getAttribute('aria-pressed') === 'true',
+      ),
+    null,
+    { timeout: 3000 },
+  );
+  await wholeExam.click();
+  await page.waitForFunction(
+    () =>
+      [...document.querySelectorAll('.paper-question .question-wording-toggle')].every(
+        (b) => b.getAttribute('aria-pressed') === 'false',
+      ),
+    null,
+    { timeout: 3000 },
+  );
+  assert.ok(await toggles.count(), 'the cards have their own toggles');
+  assert.ok(
+    await page.locator('.paper-question .print-only .question-figure svg').count(),
+    'printing always carries the paper wording',
+  );
+  step('exams: the whole exam in full wording, and print always full');
 
   // Who sets the exam: the lecturer's name on the card opens the choice, at its own address;
   // a lecturer chosen changes the card, and so does an exam the student describes.
@@ -1476,7 +1509,7 @@ async function main() {
   await kept.getByRole('button', { name: 'הצגת השאלה' }).click();
   // The eye beside it now covers it again, in the same place.
   await kept.locator('.covered').waitFor({ state: 'detached' });
-  await kept.locator('.question-text').waitFor();
+  await kept.locator('.question-text').first().waitFor();
   assert.equal(
     await page.locator('.question-row .covered').count(),
     covered - 1,
@@ -1641,6 +1674,35 @@ async function main() {
     'dark theme is remembered after a reload',
   );
   step('dark theme: applied before the first paint and remembered');
+
+  // Until the visitor chooses, the device decides; a choice then wins over the device.
+  const { context: night, page: nightPage } = await open(
+    { viewport: { width: 390, height: 800 }, locale: 'he-IL', colorScheme: 'dark' },
+    'dark device',
+  );
+  await nightPage.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  await nightPage.goto(url);
+  await nightPage.getByRole('heading', { level: 1 }).waitFor();
+  assert.ok(
+    await nightPage.evaluate(() => document.documentElement.hasAttribute('data-dark')),
+    'a dark device gets the dark theme',
+  );
+  assert.equal(
+    await nightPage.evaluate(() => localStorage.getItem('pastpaper:theme')),
+    null,
+    'nothing is saved until the visitor chooses',
+  );
+  await nightPage.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  await nightPage.getByRole('dialog').getByRole('button', { name: 'בהיר' }).click();
+  await nightPage.waitForFunction(() => !document.documentElement.hasAttribute('data-dark'));
+  await nightPage.reload();
+  await nightPage.getByRole('heading', { level: 1 }).waitFor();
+  assert.ok(
+    !(await nightPage.evaluate(() => document.documentElement.hasAttribute('data-dark'))),
+    "the visitor's light choice wins over a dark device",
+  );
+  await night.close();
+  step('dark theme: a dark device gets it until the visitor chooses');
   await desk.close();
 
   // ---------- Two tabs ----------
