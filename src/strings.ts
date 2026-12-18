@@ -22,6 +22,7 @@ export const STRINGS = {
   settingsClose: 'סגירת ההגדרות',
   settingsLook: 'מראה',
   settingsTheme: 'ערכת צבעים',
+  themeDevice: 'לפי המכשיר',
   themeLight: 'בהיר',
   themeDark: 'כהה',
   settingsProgressNote: 'נשמרת רק בדפדפן הזה. איפוס לא נוגע בשאלות עצמן, ואי אפשר לבטל אותו.',

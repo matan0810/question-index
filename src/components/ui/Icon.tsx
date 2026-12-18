@@ -66,6 +66,7 @@ const ICONS = {
   ],
   // Points toward the end of the line, as forward reads right to left.
   play: [{ path: 'M16 5.5v13L6.5 12z', soft: true }],
+  device: [{ rect: [3, 4, 18, 12, 2] }, { path: 'M8 20h8M12 16v4' }],
   moon: [{ path: 'M20 14a8 8 0 1 1-10-10 7 7 0 0 0 10 10z' }],
   sun: [
     { circle: [12, 12, 4] },

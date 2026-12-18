@@ -2,12 +2,13 @@ import { useTheme } from '../../../context/theme';
 import { STRINGS } from '../../../strings';
 import Icon from '../../ui/Icon';
 
-// Light or dark, both in sight: which one is on is plain, unlike a button that names the other.
+// Following the device, light or dark, all in sight: which one is on is plain.
 export default function ThemeChoice() {
-  const { isDark, toggle } = useTheme();
+  const { choice, choose } = useTheme();
   const options = [
-    { dark: false, icon: 'sun', label: STRINGS.themeLight },
-    { dark: true, icon: 'moon', label: STRINGS.themeDark },
+    { value: null, icon: 'device', label: STRINGS.themeDevice },
+    { value: 'light', icon: 'sun', label: STRINGS.themeLight },
+    { value: 'dark', icon: 'moon', label: STRINGS.themeDark },
   ] as const;
   return (
     <div className="settings-row">
@@ -17,8 +18,8 @@ export default function ThemeChoice() {
           <button
             key={o.label}
             type="button"
-            aria-pressed={isDark === o.dark}
-            onClick={() => isDark !== o.dark && toggle()}
+            aria-pressed={choice === o.value}
+            onClick={() => choice !== o.value && choose(o.value)}
           >
             <Icon name={o.icon} size={15} />
             {o.label}

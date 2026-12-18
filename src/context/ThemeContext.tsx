@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { ThemeContext } from './theme';
+import { ThemeContext, type ThemeChoice as Choice } from './theme';
 import { SAVED } from '../utils/savedKeys';
 import { readSaved, useOtherTabs, writeSaved } from '../hooks/storage';
 
@@ -9,7 +9,6 @@ import { readSaved, useOtherTabs, writeSaved } from '../hooks/storage';
  * there is no choice, and the device's own setting decides.
  */
 const STORAGE_KEY = SAVED.theme;
-type Choice = 'dark' | 'light' | null;
 const readChoice = (): Choice => {
   const saved = readSaved(STORAGE_KEY);
   return saved === 'dark' || saved === 'light' ? saved : null;
@@ -69,12 +68,15 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     };
   }, [isDark]);
 
-  const toggle = () =>
+  const choose = (next: Choice) =>
     switchTheme(() => {
-      document.documentElement.toggleAttribute('data-dark', !isDark);
-      writeSaved(STORAGE_KEY, isDark ? 'light' : 'dark');
-      flushSync(() => setChoice(isDark ? 'light' : 'dark'));
+      const dark = next ? next === 'dark' : device;
+      document.documentElement.toggleAttribute('data-dark', dark);
+      writeSaved(STORAGE_KEY, next);
+      flushSync(() => setChoice(next));
     });
 
-  return <ThemeContext.Provider value={{ isDark, toggle }}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={{ isDark, choice, choose }}>{children}</ThemeContext.Provider>
+  );
 }

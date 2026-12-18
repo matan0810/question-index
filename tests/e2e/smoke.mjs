@@ -1715,6 +1715,13 @@ async function main() {
     !(await nightPage.evaluate(() => document.documentElement.hasAttribute('data-dark'))),
     "the visitor's light choice wins over a dark device",
   );
+  await nightPage.getByRole('dialog').getByRole('button', { name: 'לפי המכשיר' }).click();
+  await nightPage.waitForFunction(() => document.documentElement.hasAttribute('data-dark'));
+  assert.equal(
+    await nightPage.evaluate(() => localStorage.getItem('pastpaper:theme')),
+    null,
+    '"by the device" forgets the choice',
+  );
   await night.close();
   step('dark theme: a dark device gets it until the visitor chooses');
   await desk.close();
