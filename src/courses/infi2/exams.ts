@@ -4749,9 +4749,7 @@ export const EXAMS: ExamEntry[] = [
         topics: ['series_pos'],
         points: 25,
         summary:
-          'א. חשבו $\\int_3^5t^3\\sqrt{t^2-9}dt$ · ב. $a_k>0$, $a_ka_{k+2}<a_{k+1}^2$, $a_1<a_2$: הוכיחו ש-$\\sum a_k$ מתכנס',
-        check:
-          'as printed the claim is false ($a_k=k$ meets both conditions and diverges); likely a misprint',
+          'א. חשבו $\\int_3^5t^3\\sqrt{t^2-9}dt$ · ב. $a_k>0$, $a_ka_{k+2}<a_{k+1}^2$, $a_1>a_2$: הוכיחו ש-$\\sum a_k$ מתכנס',
         subparts: [
           {
             id: 'א',
@@ -4765,7 +4763,7 @@ export const EXAMS: ExamEntry[] = [
             type: 'proof_short',
             topic: 'series_pos',
             points: 12,
-            summary: '$a_k>0$, $a_ka_{k+2}<a_{k+1}^2$, $a_1<a_2$: הוכיחו ש-$\\sum a_k$ מתכנס',
+            summary: '$a_k>0$, $a_ka_{k+2}<a_{k+1}^2$, $a_1>a_2$: הוכיחו ש-$\\sum a_k$ מתכנס',
           },
         ],
         wording: {
@@ -4773,7 +4771,7 @@ export const EXAMS: ExamEntry[] = [
             { id: 'א', text: 'חשבו את $\\int_3^5t^3\\sqrt{t^2-9}\\,dt$.' },
             {
               id: 'ב',
-              text: 'תהא $(a_k)_{k=1}^{\\infty}$ סדרת מספרים חיוביים ממש. נניח שלכל $k$ מתקיים $a_k\\cdot a_{k+2}<a_{k+1}^2$ ובנוסף $a_1<a_2$. הוכיחו שהטור $\\sum_{k=1}^{\\infty}a_k$ מתכנס.',
+              text: 'תהא $(a_k)_{k=1}^{\\infty}$ סדרת מספרים חיוביים ממש. נניח שלכל $k$ מתקיים $a_k\\cdot a_{k+2}<a_{k+1}^2$ ובנוסף $a_1>a_2$. הוכיחו שהטור $\\sum_{k=1}^{\\infty}a_k$ מתכנס.',
             },
           ],
         },
