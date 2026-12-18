@@ -11,12 +11,11 @@ import ExamsTab from '../tabs/Exams';
 import Insights from '../tabs/Insights';
 import Overview from '../tabs/Overview';
 import type { PlanCardProps } from '../tabs/Practice/Plan';
-import QuestionsTab from '../tabs/Questions';
+import QuestionsView from './QuestionsView';
 import Practice from '../tabs/Practice';
 import type { SimulationProps } from '../tabs/Practice/Simulation';
 import type { PracticeAddress } from '../hooks/usePracticeAddress';
 import { RESERVED } from '../hooks/useSearchFilters';
-import { CoveringContext, ReservedViewContext } from '../context/covering';
 import type { ReservedView } from '../utils/reserved';
 
 interface Props {
@@ -112,29 +111,20 @@ export default function CourseTabs(props: Props) {
           goToType={goToType}
         />
       );
-    case 'search': {
-      // The settings' view, unless this view chose its own for the moment.
-      const { reservedView, setReservedView } = state.searchFilters;
-      const view = reservedView || state.reservedView;
-      const control = { view, setting: state.reservedView, setView: setReservedView };
+    case 'search':
       return (
-        <ReservedViewContext.Provider value={state.reserved.size ? control : null}>
-          <CoveringContext.Provider value={view !== 'open'}>
-            <QuestionsTab
-              {...data}
-              filters={state.searchFilters}
-              reserved={state.reserved}
-              hidden={view === 'hidden' && state.reserved.size ? state.reserved : null}
-              goToTopic={goToTopic}
-              goToType={goToType}
-              goToExam={navigation.goToExam}
-              study={study}
-              marked={marked}
-            />
-          </CoveringContext.Provider>
-        </ReservedViewContext.Provider>
+        <QuestionsView
+          {...data}
+          filters={state.searchFilters}
+          reserved={state.reserved}
+          setting={state.reservedView}
+          goToTopic={goToTopic}
+          goToType={goToType}
+          goToExam={navigation.goToExam}
+          study={study}
+          marked={marked}
+        />
       );
-    }
     case 'insights':
       return (
         <Insights
