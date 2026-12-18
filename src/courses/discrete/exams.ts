@@ -7995,7 +7995,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: '13',
         number: 13,
-        topics: ['pigeonhole'],
+        topics: ['pigeonhole', 'divisibility'],
         points: 8,
         summary: 'שארית בחלוקה ב-7.',
         subparts: [
@@ -8009,7 +8009,6 @@ export const EXAMS: ExamEntry[] = [
             id: 'ב',
             type: 'proof_short',
             topic: 'pigeonhole',
-            topics: ['divisibility'],
             summary: 'קיים טבעי שבכתיב עשרוני רק הספרות 0 ו-3, המתחלק ב-7',
           },
         ],
