@@ -1,4 +1,5 @@
-import type { Chapter, Course, ExamFormat, QuestionType, Renamed, Trap } from '../types';
+import type { Chapter, Course, ExamFormat, Renamed, Trap } from '../types';
+import { STANDARD_QUESTION_TYPES } from '../shared';
 
 // ─────────────────────────────────────────────────────────────────────
 //  src/courses/discrete/config.ts
@@ -501,12 +502,7 @@ export const TRAPS: Trap[] = [
   },
 ];
 
-export const QUESTION_TYPES: Record<string, QuestionType> = {
-  proof_theorem: { label: 'הוכחה מהקורס', kind: 'theorem' },
-  proof_short: { label: 'הוכחה', kind: 'proof' },
-  compute: { label: 'חישוב', kind: 'calc' },
-  counterexample: { label: 'הוכח או הפרך', kind: 'ts' },
-};
+export const QUESTION_TYPES = STANDARD_QUESTION_TYPES;
 
 // RENAMED — the exam codes, topics and types of releases before the exam-code scheme, the
 // derived chapters and the four question types; saved progress and old addresses follow it.

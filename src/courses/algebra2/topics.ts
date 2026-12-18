@@ -1,3 +1,4 @@
+import { syllabusMaps, type Syllabus } from '../shared';
 import { EXCLUDED_TOPICS } from './config';
 export { EXCLUDED_TOPICS };
 export const isExcluded = (topic: string): boolean => EXCLUDED_TOPICS.has(topic);
@@ -5,7 +6,7 @@ export const isExcluded = (topic: string): boolean => EXCLUDED_TOPICS.has(topic)
 // The syllabus, chapter by chapter, in the order it is taught. Each topic belongs to one
 // chapter, and a question's chapters follow from its topics (`src/utils/examChapters.ts`).
 // The rules for giving a question its topics are in DESIGN.md (Algebra 2: topics and types).
-const SYLLABUS: [chapter: string, topics: Record<string, string>][] = [
+const SYLLABUS: Syllabus = [
   [
     'א',
     {
@@ -73,10 +74,4 @@ const SYLLABUS: [chapter: string, topics: Record<string, string>][] = [
   ],
 ];
 
-export const TOPIC_HE: Record<string, string> = Object.fromEntries(
-  SYLLABUS.flatMap(([, topics]) => Object.entries(topics)),
-);
-
-export const TOPIC_CHAPTER: Record<string, string> = Object.fromEntries(
-  SYLLABUS.flatMap(([chapter, topics]) => Object.keys(topics).map((topic) => [topic, chapter])),
-);
+export const { TOPIC_HE, TOPIC_CHAPTER } = syllabusMaps(SYLLABUS);

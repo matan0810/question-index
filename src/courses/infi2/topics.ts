@@ -1,3 +1,4 @@
+import { syllabusMaps, type Syllabus } from '../shared';
 import { EXCLUDED_TOPICS } from './config';
 export { EXCLUDED_TOPICS };
 export const isExcluded = (topic: string): boolean => EXCLUDED_TOPICS.has(topic);
@@ -8,7 +9,7 @@ export const isExcluded = (topic: string): boolean => EXCLUDED_TOPICS.has(topic)
 // order the units differently (derivatives, integral, series) and drop sequences of functions
 // in 2024; the chapters follow 2022 and 2026. The rules for giving a question its topics and
 // type are in DESIGN.md (Calculus 2: what a question's tags mean).
-const SYLLABUS: [chapter: string, topics: Record<string, string>][] = [
+const SYLLABUS: Syllabus = [
   [
     'א',
     {
@@ -59,10 +60,4 @@ const SYLLABUS: [chapter: string, topics: Record<string, string>][] = [
   ['ג', { applications: 'יישומים: עקומות, שטחים, פורייה' }],
 ];
 
-export const TOPIC_HE: Record<string, string> = Object.fromEntries(
-  SYLLABUS.flatMap(([, topics]) => Object.entries(topics)),
-);
-
-export const TOPIC_CHAPTER: Record<string, string> = Object.fromEntries(
-  SYLLABUS.flatMap(([chapter, topics]) => Object.keys(topics).map((topic) => [topic, chapter])),
-);
+export const { TOPIC_HE, TOPIC_CHAPTER } = syllabusMaps(SYLLABUS);

@@ -1,4 +1,5 @@
-import type { Chapter, Course, ExamFormat, QuestionType, Renamed, Trap } from '../types';
+import type { Chapter, Course, ExamFormat, Renamed, Trap } from '../types';
+import { STANDARD_QUESTION_TYPES } from '../shared';
 
 // ─────────────────────────────────────────────────────────────────────
 //  src/courses/algebra2/config.ts
@@ -387,12 +388,7 @@ export const RENAMED: Renamed = {
   },
 };
 
-export const QUESTION_TYPES: Record<string, QuestionType> = {
-  proof_theorem: { label: 'הוכחה מהקורס', kind: 'theorem' },
-  proof_short: { label: 'הוכחה', kind: 'proof' },
-  compute: { label: 'חישוב', kind: 'calc' },
-  counterexample: { label: 'הוכח או הפרך', kind: 'ts' },
-};
+export const QUESTION_TYPES = STANDARD_QUESTION_TYPES;
 
 // The exam's format depends on who sets it. Each format is written once, from the first year
 // its lecturer set it (`fromYear`), its shape the lecturer's latest exam; the card and the

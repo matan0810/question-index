@@ -1,3 +1,4 @@
+import { syllabusMaps, type Syllabus } from '../shared';
 import { EXCLUDED_TOPICS } from './config';
 export { EXCLUDED_TOPICS };
 export const isExcluded = (topic: string): boolean => EXCLUDED_TOPICS.has(topic);
@@ -7,7 +8,7 @@ export const isExcluded = (topic: string): boolean => EXCLUDED_TOPICS.has(topic)
 // chapters follow from its topics (`src/utils/examChapters.ts`). Every section falls whole in
 // one chapter: א sections 1–3 and 10, ב 4–7, ג 8–9, ד 11. The rules for giving a question its
 // topics and type are in DESIGN.md (Discrete Mathematics: what a question's tags mean).
-const SYLLABUS: [chapter: string, topics: Record<string, string>][] = [
+const SYLLABUS: Syllabus = [
   [
     'א',
     {
@@ -92,10 +93,4 @@ const SYLLABUS: [chapter: string, topics: Record<string, string>][] = [
   ['ד', { stable_matching: 'שידוכים יציבים' }],
 ];
 
-export const TOPIC_HE: Record<string, string> = Object.fromEntries(
-  SYLLABUS.flatMap(([, topics]) => Object.entries(topics)),
-);
-
-export const TOPIC_CHAPTER: Record<string, string> = Object.fromEntries(
-  SYLLABUS.flatMap(([chapter, topics]) => Object.keys(topics).map((topic) => [topic, chapter])),
-);
+export const { TOPIC_HE, TOPIC_CHAPTER } = syllabusMaps(SYLLABUS);

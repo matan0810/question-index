@@ -1,4 +1,5 @@
-import type { Chapter, Course, ExamFormat, QuestionType, Renamed, Trap } from '../types';
+import type { Chapter, Course, ExamFormat, Renamed, Trap } from '../types';
+import { STANDARD_QUESTION_TYPES } from '../shared';
 
 export const COURSE: Course = {
   teacher: 'פרופ׳ יורם לסט',
@@ -522,12 +523,7 @@ export const TRAPS: Trap[] = [
   },
 ];
 
-export const QUESTION_TYPES: Record<string, QuestionType> = {
-  proof_theorem: { label: 'הוכחה מהקורס', kind: 'theorem' },
-  proof_short: { label: 'הוכחה', kind: 'proof' },
-  compute: { label: 'חישוב', kind: 'calc' },
-  counterexample: { label: 'הוכח או הפרך', kind: 'ts' },
-};
+export const QUESTION_TYPES = STANDARD_QUESTION_TYPES;
 
 // The exam's format depends on who sets it. Each lecturer's format is written once, from the
 // first year they set it (`fromYear`); the card and the simulation take the format of the
