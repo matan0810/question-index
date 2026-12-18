@@ -39,7 +39,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 ### Fixed
 
 - A long formula of a paper's wording (a set of sixteen strings) was cut off on a phone; it
-  now scrolls sideways inside its own line.
+  now scrolls sideways inside its own line, with no bar until it is hovered and no up-and-down
+  scrolling inside a question.
 - The points of a part of your own exam could not be erased to type a new number; they can,
   with a minus and a plus like the other numbers, and the field is lined up with them and
   softly tinted to show it can be typed in.

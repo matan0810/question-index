@@ -359,8 +359,20 @@
 }
 
 /* A long formula (a set of sixteen strings, a matrix set) is not cut into lines: it scrolls
-   inside its own line instead of pushing the card wider than the screen. */
+   inside its own line instead of pushing the card wider than the screen. Sideways only:
+   `auto` alone would make the vertical axis scroll too, for a stray pixel of a tall formula,
+   so that axis is clipped, with room left above and below for fractions and sums. */
 .question-stem,
 .question-part {
   overflow-x: auto;
+  overflow-y: clip;
+  padding-block: 0.35em;
+  margin-block: -0.35em;
+  /* No bars on every line: a thin one shows only while the line is hovered or touched. */
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.question-stem:hover,
+.question-part:hover {
+  scrollbar-color: var(--border) transparent;
 }

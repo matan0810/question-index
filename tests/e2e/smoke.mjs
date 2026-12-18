@@ -538,6 +538,19 @@ async function main() {
     'printing always carries the paper wording',
   );
   step('exams: the whole exam in full wording, and print always full');
+  // A stem or part scrolls sideways when it must, never up and down.
+  assert.equal(
+    await page.evaluate(
+      () =>
+        [...document.querySelectorAll('.question-stem, .question-part')].filter(
+          (el) =>
+            getComputedStyle(el).overflowY === 'auto' ||
+            getComputedStyle(el).overflowY === 'scroll',
+        ).length,
+    ),
+    0,
+    'no vertical scrollbars inside a question',
+  );
 
   // A filter that drops the open exam from the list swaps the paper for one that is listed.
   const openedCode = new URL(page.url()).hash.match(/exam=([^&]+)/)?.[1];
