@@ -6,6 +6,7 @@ import About from './About';
 import ProgressSettings, { type SettingsProgress } from './ProgressSettings';
 import ReservedSettings, { type SettingsReserved } from './ReservedSettings';
 import ThemeChoice from './ThemeChoice';
+import WordingChoice from './WordingChoice';
 
 export type { SettingsProgress, SettingsReserved };
 
@@ -71,6 +72,7 @@ export default function Settings({ progress, showGuide, reserved, courseId }: Pr
             <section className="settings-section">
               <h3>{STRINGS.settingsLook}</h3>
               <ThemeChoice />
+              <WordingChoice />
             </section>
             {reserved && <ReservedSettings reserved={reserved} />}
             {progress && <ProgressSettings progress={progress} />}

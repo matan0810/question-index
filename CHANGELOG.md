@@ -11,6 +11,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Added
 
+- A choice in the settings, "שאלות": every question opens in its full wording (the default) or as
+  its summary. A card, or a whole exam, can still be turned by hand.
 - The settings' theme choice has a third option, "לפי המכשיר", the default: it follows the
   device, and returns to it after choosing light or dark.
 

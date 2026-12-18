@@ -1,3 +1,4 @@
+import { useWording } from '../../context/wording';
 import { useContext, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import CoverToggle from '../../components/question/CoverToggle';
 import Icon from '../../components/ui/Icon';
@@ -41,7 +42,9 @@ export default function ExamPaper(props: Props) {
   const coverable = useContext(CoveringContext) && reserved;
   const covered = coverable && shown !== exam.code;
   // Every question in the paper's own wording, for the whole exam at once.
-  const [fullAll, setFullAll] = useState(false);
+  const { mode } = useWording();
+  const [turned, setTurned] = useState<boolean | null>(null);
+  const fullAll = turned ?? mode === 'full';
   const worded = exam.questions.some((q) => !q.missing && q.wording);
   // A newly opened exam starts at its top, when the page had been scrolled past it.
   useEffect(() => {
@@ -104,7 +107,7 @@ export default function ExamPaper(props: Props) {
               disabled={covered}
               tabIndex={covered ? -1 : undefined}
               aria-pressed={fullAll}
-              onClick={() => setFullAll(!fullAll)}
+              onClick={() => setTurned(!fullAll)}
             >
               {fullAll ? STRINGS.examWordingShortAll : STRINGS.examWordingAll}
             </button>

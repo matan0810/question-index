@@ -70,6 +70,13 @@ async function main() {
         window.__cspViolation(`${e.violatedDirective} ${e.blockedURI}`),
       ),
     );
+    // The steps below start from the summary; the default (full) has its own step.
+    if (tag !== 'wording default')
+      await context.addInitScript(() => {
+        if (sessionStorage.getItem('wordingSeeded')) return;
+        sessionStorage.setItem('wordingSeeded', '1');
+        localStorage.setItem('pastpaper:wording', 'short');
+      });
     const page = await context.newPage();
     page.on('pageerror', (error) => problems.push(`${tag}: ${error.message}`));
     // The reports step meets the hourly limit on purpose; the browser logs that 429 itself.
@@ -1725,6 +1732,47 @@ async function main() {
   await night.close();
   step('dark theme: a dark device gets it until the visitor chooses');
   await desk.close();
+
+  // ---------- Wording: full by default, a choice in the settings ----------
+  const { context: wc, page: wp } = await open(
+    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    'wording default',
+  );
+  await wp.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  await wp.goto(`${url}#/course/infi2?tab=exams&exam=${encodeURIComponent('2025s_ב_I')}`);
+  await wp.locator('.paper-question').first().waitFor();
+  for (let i = 0; i < 6 && (await wp.locator('.covered-over').count()); i++)
+    await wp.locator('.covered-over').first().click();
+  const wToggle = wp.locator('.paper-question .question-wording-toggle').first();
+  await wToggle.waitFor();
+  assert.equal(await wToggle.getAttribute('aria-pressed'), 'true', 'full wording by default');
+  await wp.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  await wp.getByRole('dialog').getByRole('button', { name: 'תקציר', exact: true }).click();
+  await wp.keyboard.press('Escape');
+  await wp.waitForFunction(() => !/[?&]settings=/.test(location.hash));
+  await wp.waitForFunction(
+    () =>
+      document
+        .querySelector('.paper-question .question-wording-toggle')
+        ?.getAttribute('aria-pressed') === 'false',
+    null,
+    { timeout: 3000 },
+  );
+  await wp.reload();
+  await wp.locator('.paper-question').first().waitFor();
+  for (let i = 0; i < 6 && (await wp.locator('.covered-over').count()); i++)
+    await wp.locator('.covered-over').first().click();
+  await wp.locator('.paper-question .question-wording-toggle').first().waitFor();
+  assert.equal(
+    await wp
+      .locator('.paper-question .question-wording-toggle')
+      .first()
+      .getAttribute('aria-pressed'),
+    'false',
+    'the summary choice is remembered',
+  );
+  await wc.close();
+  step('wording: full by default, the summary chosen in the settings is remembered');
 
   // ---------- Two tabs ----------
   // What one tab saves reaches the other, so a mark made in either never erases the other's.

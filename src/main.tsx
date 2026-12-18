@@ -1,3 +1,4 @@
+import { WordingProvider } from './context/WordingProvider';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 // Hebrew and Latin only: the interface is Hebrew, and the other subsets were never used.
@@ -68,7 +69,9 @@ if (!root) throw new Error('index.html has no #root');
 createRoot(root).render(
   <StrictMode>
     <ThemeProvider>
-      <App />
+      <WordingProvider>
+        <App />
+      </WordingProvider>
     </ThemeProvider>
   </StrictMode>,
 );

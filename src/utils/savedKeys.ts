@@ -9,6 +9,7 @@ const saved = (name: string) => `${SAVED_PREFIX}${name}`;
 
 export const SAVED = {
   theme: saved('theme'),
+  wording: saved('wording'),
   lastCourse: saved('lastCourse'),
   guideSeen: saved('guideSeen'),
   progress: (course: string) => saved(`progress_${course}`),

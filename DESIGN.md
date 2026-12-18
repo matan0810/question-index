@@ -837,7 +837,8 @@ opening (`text`, one line per line of the paper) and each part by the same id as
 part ("א", or "א.i" for an item under a part), so a filter singles out the same parts in
 either form. Wording keeps the paper's words, formulas and order, with the point headings and
 the exam's instructions left out. A card with a wording offers "לנוסח המלא" under its text and
-"לתקציר" back, per card, starting from the summary; a covered question offers neither until
+"לתקציר" back, per card, starting from the full wording or the summary as the settings' "שאלות"
+say (the full wording by default; the owner, 2026-12-18); a covered question offers neither until
 shown. An exam's page also offers "כל המבחן בנוסח מלא" (and "כל המבחן בתקציר" back), which sets
 every card at once; a card can still be turned by hand. Printing is always the paper's wording
 (the owner, 2026-12-18). A simulation shows the wording where there is one, as the paper did. The course-data
