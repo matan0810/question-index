@@ -914,6 +914,26 @@ one line saying it was cancelled. No tag: the owner wanted it quiet (2026-12-18)
 nowhere: its topic and type leave the question's tags and head, and its points leave the
 points per topic.
 
+### Gaps in the sources
+
+Some data cannot be completed from the papers at hand (the owner, 2026-12-18). The site
+already shows each gap: a missing question shows a note, an exam not checked against its paper
+has no "checked" mark, and an exam without a date sorts last in its year. What is missing, and
+what would close it:
+
+| Course               | Exam             | Missing                                         | Closes it                   |
+| -------------------- | ---------------- | ----------------------------------------------- | --------------------------- |
+| Calculus 2           | 2017 spring B    | questions א1, א2, ב3, ב4; the date; not checked | the paper                   |
+| Calculus 2           | 2006 spring A, B | the date                                        | a paper with a date printed |
+| Linear Algebra 2     | 2018 spring B    | question 5 (the library scan skips it)          | another copy of the paper   |
+| Linear Algebra 2     | 2026 winter B    | points per question; not checked                | the paper                   |
+| Linear Algebra 2     | 2006 B           | the date (none printed on the paper)            | nothing                     |
+| Discrete Mathematics | 2006 winter A    | the date                                        | a paper with a date printed |
+
+`npm run data:report` counts the same gaps. Not every exam is divided into parts ("answer N of
+M"); the paper still shows, and that is accepted. Each course's topics against its current
+syllabus is issue #24.
+
 ### Discrete Mathematics: what a question's tags mean
 
 - **Chapters** follow the syllabus of 2025/26 (course 80181), in four: א foundations (logic,
