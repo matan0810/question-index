@@ -29,6 +29,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Added
 
+- Calculus 2, 2021 (B): questions ג11–ג13, which the library scan lacks, from a printed copy of the paper.
+- Discrete 2021 (B): question 13 (remainders mod 7, two parts), from a printed copy of the paper's missing page.
 - Linear Algebra 2, 2026 (winter, A): the full wording of all nine questions, from the printed
   paper.
 

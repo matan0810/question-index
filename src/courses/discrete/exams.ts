@@ -7993,11 +7993,39 @@ export const EXAMS: ExamEntry[] = [
         },
       },
       {
-        // עמוד 11 של השאלון חסר בסריקה — נוסח השאלה אינו זמין.
         id: '13',
         number: 13,
+        topics: ['pigeonhole'],
         points: 8,
-        missing: true,
+        summary: 'שארית בחלוקה ב-7.',
+        subparts: [
+          {
+            id: 'א',
+            type: 'proof_short',
+            topic: 'pigeonhole',
+            summary: 'בין כל 8 טבעיים יש שניים שהפרשם מתחלק ב-7',
+          },
+          {
+            id: 'ב',
+            type: 'proof_short',
+            topic: 'pigeonhole',
+            topics: ['divisibility'],
+            summary: 'קיים טבעי שבכתיב עשרוני רק הספרות 0 ו-3, המתחלק ב-7',
+          },
+        ],
+        wording: {
+          text: '',
+          parts: [
+            {
+              id: 'א',
+              text: 'הראו שבין כל 8 מספרים טבעיים נוכל למצוא שניים שהפרשם מתחלק ב-7.',
+            },
+            {
+              id: 'ב',
+              text: 'הוכיחו שקיים מספר טבעי שניתן לכתוב בכתיב עשרוני רק על ידי הספרות $0,3$, שמתחלק ב-7 ללא שארית. (רמז: אפשר להשתמש בסעיף הקודם).',
+            },
+          ],
+        },
       },
     ],
   },

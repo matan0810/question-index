@@ -7812,20 +7812,70 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'ג11',
         number: 11,
+        type: 'counterexample',
+        closed: 'multi',
+        topic: 'power_series',
         points: 4,
-        missing: true,
+        summary:
+          '$\\sin x=\\sum a_nx^n$ על $(-\\frac12,\\frac12)$: $a_{1021}$ נקבע? $\\sum a_n$ מתכנס בהחלט? $a_{2022}=0$? $a_3=-1/6$?',
+        wording: {
+          text: 'נתון כי לכל $x\\in(-1/2,1/2)$ מתקיים $\\sin(x)=\\sum_{n=0}^{\\infty}a_nx^n$. אזי:',
+          parts: [
+            { id: 'א', text: 'לא ניתן לקבוע את הערך של $a_{1021}$.' },
+            { id: 'ב', text: 'הטור $\\sum_{n=0}^{\\infty}a_n$ מתכנס בהחלט.' },
+            { id: 'ג', text: '$a_{2022}=0$.' },
+            { id: 'ד', text: '$a_3=-1/6$.' },
+          ],
+        },
       },
       {
         id: 'ג12',
         number: 12,
+        type: 'counterexample',
+        closed: 'multi',
+        topic: 'improper_int',
         points: 4,
-        missing: true,
+        summary:
+          '$f(x)=\\frac{1}{\\sqrt x}\\sin(x+\\frac1x)$: $\\int_1^\\infty f$ ו-$\\int_0^1 f$ מתכנסים או מתבדרים?',
+        wording: {
+          text: 'תהי $f:(0,\\infty)\\to\\mathbb{R}$ המוגדרת על ידי $f(x)=\\frac{1}{\\sqrt{x}}\\sin\\left(x+\\frac{1}{x}\\right)$. אזי מתקיים:',
+          parts: [
+            { id: 'א', text: '$\\int_1^{\\infty}f(x)\\,dx$ מתכנס.' },
+            { id: 'ב', text: '$\\int_1^{\\infty}f(x)\\,dx$ מתבדר.' },
+            { id: 'ג', text: '$\\int_0^{1}f(x)\\,dx$ מתכנס.' },
+            { id: 'ד', text: '$\\int_0^{1}f(x)\\,dx$ מתבדר.' },
+          ],
+        },
       },
       {
         id: 'ג13',
         number: 13,
+        type: 'counterexample',
+        closed: 'multi',
+        topic: 'limsup',
         points: 4,
-        missing: true,
+        summary: '$(a_n)$ חסומה, $M\\in\\mathbb{R}$: אילו גרירות בין $\\limsup a_n$ ל-$M$ נכונות?',
+        wording: {
+          text: 'תהי $(a_n)_{n=1}^{\\infty}$ סדרה חסומה ויהי $M\\in\\mathbb{R}$, אזי מתקיים:',
+          parts: [
+            {
+              id: 'א',
+              text: '$\\limsup_{n\\to\\infty}a_n\\le M\\Rightarrow(\\exists N\\in\\mathbb{N}\\ \\forall n>N\\ \\ a_n<M)$',
+            },
+            {
+              id: 'ב',
+              text: '$(\\exists N\\in\\mathbb{N}\\ \\forall n>N\\ \\ a_n\\le M)\\Rightarrow\\limsup_{n\\to\\infty}a_n\\le M$',
+            },
+            {
+              id: 'ג',
+              text: '$\\limsup_{n\\to\\infty}a_n>M\\Rightarrow(\\forall N\\in\\mathbb{N}\\ \\exists n>N\\ \\ a_n\\ge M)$',
+            },
+            {
+              id: 'ד',
+              text: '$(\\forall N\\in\\mathbb{N}\\ \\exists n>N\\ \\ a_n>M)\\Rightarrow\\limsup_{n\\to\\infty}a_n>M$',
+            },
+          ],
+        },
       },
     ],
   },
