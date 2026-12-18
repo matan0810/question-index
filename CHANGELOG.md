@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-18
+
 ### Added
 
 - In every course, the lecturer's name on "איך נראה המבחן" opens "מי מלמד אתכם?". Choose your
