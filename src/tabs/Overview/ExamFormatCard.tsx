@@ -8,7 +8,7 @@ import { chapterShortName } from '../../utils/chapters';
 import FormatPicker from './FormatPicker';
 
 /** The address of "who teaches you?" (`?format=1`): Back closes it. */
-export const FORMAT_PARAM = 'format';
+const FORMAT_PARAM = 'format';
 
 interface Props {
   chapters: readonly Chapter[];

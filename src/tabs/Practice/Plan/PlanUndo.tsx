@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { STRINGS } from '../../../strings';
 
 /** How long the way back stays on the card after the plan is deleted. */
-export const UNDO_MS = 10_000;
+const UNDO_MS = 10_000;
 
 interface Props {
   message: string;

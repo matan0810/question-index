@@ -12,7 +12,7 @@ import type { Found } from './questionSearch';
 /** How many questions a topic's ladder holds, when it has that many to give. */
 export const LADDER_SIZE = 3;
 /** About how many questions a day of study holds, from which a topic's share is set. */
-export const DAY_QUESTIONS = 8;
+const DAY_QUESTIONS = 8;
 /** However full or empty the days, a topic gives at least this many questions, at most the other. */
 export const LADDER_MIN = 2;
 export const LADDER_MAX = 6;
