@@ -25,8 +25,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - "כתבו לנו" in the settings: a few words to us about the course, a lecturer missing or a
   format that changed.
 - The full wording of the paper: a question copied from its exam shows "לנוסח המלא" under
-  its summary, and the simulation sets it as the paper did. Calculus 2 starts, newest exams
-  first; the other courses follow.
+  its summary, and the simulation sets it as the paper did. Every course has it: 1,402 of the
+  1,462 questions; the rest wait for a paper the library lacks or a missing page (issue #21).
 - Calculus 2 (80132): every part of a question (351 parts) has its own type and topic, as in
   the other courses, so a question whose parts ask different things is found and counted under
   each.
@@ -67,6 +67,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Fixed
 
+- Discrete Mathematics (80181): copying the papers found three summaries that said otherwise:
+  two set inclusions were the wrong way round (2018 winter ב question 8, 2015 winter ב
+  question 2), and 2008 winter ג question 4 counts strings with an odd sum, not an even one.
 - In a simulation, changing how many questions a chapter gives dropped what the part asks of
   them: Calculus 2's proof part could be given any question, and its multiple-choice part an
   open one.
