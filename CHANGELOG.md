@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.14.4] - 2026-12-18
+
 ### Added
 
 - Practice by choice: in Practice's "עוד דרכים לתרגל", any topics (chips with their question
