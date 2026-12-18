@@ -239,15 +239,15 @@ export const EXAMS: ExamEntry[] = [
           parts: [
             {
               id: 'א',
-              text: "אם $f_n\\xrightarrow[n\\to\\infty]{}f$ במ\"ש ב-$[a,b]$ אזי $f_n'\\xrightarrow[n\\to\\infty]{}f'$ נקודתית.",
+              text: "אם $f_n\\xrightarrow[n\\to\\infty]{}f$ במידה שווה ב-$[a,b]$ אזי $f_n'\\xrightarrow[n\\to\\infty]{}f'$ נקודתית.",
             },
             {
               id: 'ב',
-              text: "אם לכל $x\\in[a,b]$ $|f_{n+1}'(x)-f_n'(x)|\\le\\frac{1}{n^2}$ אזי $f_n\\xrightarrow[n\\to\\infty]{}f$ במ\"ש ב-$[a,b]$.",
+              text: "אם לכל $x\\in[a,b]$ $|f_{n+1}'(x)-f_n'(x)|\\le\\frac{1}{n^2}$ אזי $f_n\\xrightarrow[n\\to\\infty]{}f$ במידה שווה ב-$[a,b]$.",
             },
             {
               id: 'ג',
-              text: "אם $f_n'\\xrightarrow[n\\to\\infty]{}f'$ נקודתית אזי $f_n\\xrightarrow[n\\to\\infty]{}f$ במ\"ש ב-$[a,b]$.",
+              text: "אם $f_n'\\xrightarrow[n\\to\\infty]{}f'$ נקודתית אזי $f_n\\xrightarrow[n\\to\\infty]{}f$ במידה שווה ב-$[a,b]$.",
             },
             {
               id: 'ד',
@@ -1656,7 +1656,7 @@ export const EXAMS: ExamEntry[] = [
           parts: [
             {
               id: 'א',
-              text: "תהי $f\\in C^2(I)$ פונקציה גזירה פעמיים ברציפות בקטע פתוח $I$. תהי $r\\in I$ כך שמתקיים בה: $f(r)=0$, $f'(r)>0$, $f''(r)>0$. לוקחים נקודה $r<x_0\\in I$ ומגדירים באופן רקורסיבי את הסדרה $(x_n)_{n=0}^{\\infty}$ ע\"י: $x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}$, $n=0,1,2,\\ldots$. הוכיחו כי קיים $\\delta>0$ כך שאם $r<x_0<r+\\delta$ אזי: (i) כל איברי הסדרה $(x_n)_{n=0}^{\\infty}$ שייכים ל-$[x_0,x_0+\\delta)$ והסדרה $(x_n)_{n=0}^{\\infty}$ היא מונוטונית יורדת. (ii) $\\lim_{n\\to\\infty}x_n=r$.",
+              text: "תהי $f\\in C^2(I)$ פונקציה גזירה פעמיים ברציפות בקטע פתוח $I$. תהי $r\\in I$ כך שמתקיים בה: $f(r)=0$, $f'(r)>0$, $f''(r)>0$. לוקחים נקודה $r<x_0\\in I$ ומגדירים באופן רקורסיבי את הסדרה $(x_n)_{n=0}^{\\infty}$ על ידי: $x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}$, $n=0,1,2,\\ldots$. הוכיחו כי קיים $\\delta>0$ כך שאם $r<x_0<r+\\delta$ אזי: (i) כל איברי הסדרה $(x_n)_{n=0}^{\\infty}$ שייכים ל-$[x_0,x_0+\\delta)$ והסדרה $(x_n)_{n=0}^{\\infty}$ היא מונוטונית יורדת. (ii) $\\lim_{n\\to\\infty}x_n=r$.",
             },
             {
               id: 'ב',
@@ -4851,7 +4851,7 @@ export const EXAMS: ExamEntry[] = [
         type: 'counterexample',
         topic: 'func_sequences',
         points: 5,
-        summary: "$f_n$ גזירות, $f_n\\to f$ במ\"ש ו-$f$ גזירה ⟹ $f_n'\\to f'$ נקודתית",
+        summary: "$f_n$ גזירות, $f_n\\to f$ במידה שווה ו-$f$ גזירה ⟹ $f_n'\\to f'$ נקודתית",
         wording: {
           text: "תהא $(f_n:[0,1]\\to\\mathbb{R})_{n=1}^{\\infty}$ סדרת פונקציות גזירות המתכנסת במידה שווה ב-$[0,1]$ לפונקצייה גזירה $f:[0,1]\\to\\mathbb{R}$. אזי הסדרה $(f_n')_{n=1}^{\\infty}$ מתכנסת נקודתית ל-$f'$ ב-$[0,1]$.",
         },
@@ -6339,7 +6339,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_series',
         points: 30,
         summary:
-          "$u_n$ גזירות ברציפות, $\\sum u_n$ מתכנס נקודתית ו-$\\sum u_n'$ במ\"ש ⟹ $(\\sum u_n)'=\\sum u_n'$",
+          "$u_n$ גזירות ברציפות, $\\sum u_n$ מתכנס נקודתית ו-$\\sum u_n'$ במידה שווה ⟹ $(\\sum u_n)'=\\sum u_n'$",
         wording: {
           text: "יהי $\\sum_{n=1}^{\\infty}u_n(x)$ טור פונקציות בעלות נגזרות רציפות על קטע $[a,b]$. נניח שהטור $\\sum_{n=1}^{\\infty}u_n(x)$ מתכנס נקודתית על $[a,b]$ ושטור הנגזרות $\\sum_{n=1}^{\\infty}u_n'(x)$ מתכנס במידה שווה על $[a,b]$. הוכיחו ש-$\\sum_{n=1}^{\\infty}u_n(x)$ היא פונקציה גזירה על $[a,b]$ ושמתקיים $\\left(\\sum_{n=1}^{\\infty}u_n(x)\\right)'=\\sum_{n=1}^{\\infty}u_n'(x)$ לכל $x\\in[a,b]$.",
         },
@@ -6711,7 +6711,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_series',
         points: 30,
         summary:
-          "$u_n$ גזירות ברציפות, $\\sum u_n$ נקודתית ו-$\\sum u_n'$ במ\"ש ⟹ $(\\sum u_n)'=\\sum u_n'$",
+          "$u_n$ גזירות ברציפות, $\\sum u_n$ נקודתית ו-$\\sum u_n'$ במידה שווה ⟹ $(\\sum u_n)'=\\sum u_n'$",
         wording: {
           text: "יהי $\\sum_{n=1}^{\\infty}u_n(x)$ טור פונקציות בעלות נגזרות רציפות על קטע $[a,b]$. נניח שהטור $\\sum_{n=1}^{\\infty}u_n(x)$ מתכנס נקודתית על $[a,b]$ ושטור הנגזרות $\\sum_{n=1}^{\\infty}u_n'(x)$ מתכנס במידה שווה על $[a,b]$. הוכיחו ש-$\\sum_{n=1}^{\\infty}u_n(x)$ היא פונקציה גזירה על $[a,b]$ ושמתקיים $\\left(\\sum_{n=1}^{\\infty}u_n(x)\\right)'=\\sum_{n=1}^{\\infty}u_n'(x)$ לכל $x\\in[a,b]$.",
         },
@@ -9126,7 +9126,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_sequences',
         points: 5,
         summary:
-          "$f_n$ גזירות פעמיים ברציפות, $f_n\\to f$ במ\"ש על $[0,1]$: $f$ אינטגרבילית? $\\int f_n\\to\\int f$? $f$ גזירה? $f_n'\\to f'$?",
+          "$f_n$ גזירות פעמיים ברציפות, $f_n\\to f$ במידה שווה על $[0,1]$: $f$ אינטגרבילית? $\\int f_n\\to\\int f$? $f$ גזירה? $f_n'\\to f'$?",
         wording: {
           text: 'תהי $(f_n)_{n=1}^{\\infty}$ סדרת פונקציות גזירות פעמיים ברציפות, $f_n:[0,1]\\to\\mathbb{R}$, המתכנסת במידה שווה על $[0,1]$ לפונקציה $f:[0,1]\\to\\mathbb{R}$. אז בהכרח:',
           parts: [
@@ -9473,7 +9473,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_sequences',
         points: 5,
         summary:
-          "$f_n$ גזירות פעמיים ברציפות, $f_n\\to f$ במ\"ש: $f$ אינטגרבילית? $\\int f_n\\to\\int f$? $f$ גזירה? $f_n'\\to f'$?",
+          "$f_n$ גזירות פעמיים ברציפות, $f_n\\to f$ במידה שווה: $f$ אינטגרבילית? $\\int f_n\\to\\int f$? $f$ גזירה? $f_n'\\to f'$?",
         wording: {
           text: 'תהי $(f_n)_{n=1}^{\\infty}$ סדרת פונקציות גזירות פעמיים ברציפות, $f_n:[0,1]\\to\\mathbb{R}$, המתכנסת במידה שווה על $[0,1]$ לפונקציה $f:[0,1]\\to\\mathbb{R}$. אז בהכרח:',
           parts: [
@@ -10754,7 +10754,7 @@ export const EXAMS: ExamEntry[] = [
         topics: ['func_sequences'],
         points: 25,
         summary:
-          "א. $f'$ מונוטונית ⟹ $f'$ רציפה · ב. $f_n=n+x$ על $(0,1/n]$, 0 אחרת: גבול נקודתי? במ\"ש? $\\lim\\int_0^1f_n$",
+          "א. $f'$ מונוטונית ⟹ $f'$ רציפה · ב. $f_n=n+x$ על $(0,1/n]$, 0 אחרת: גבול נקודתי? במידה שווה? $\\lim\\int_0^1f_n$",
         subparts: [
           {
             id: 'א',
@@ -11456,6 +11456,380 @@ export const EXAMS: ExamEntry[] = [
             { id: 'ב', text: '$\\int_1^{\\infty}f(x)\\,dx$ מתבדר.' },
             { id: 'ג', text: '$\\int_0^{1}f(x)\\,dx$ מתכנס.' },
             { id: 'ד', text: '$\\int_0^{1}f(x)\\,dx$ מתבדר.' },
+          ],
+        },
+      },
+    ],
+    lecturers: ["פרופ' י. לסט"],
+  },
+  {
+    code: '2026w_ב_I',
+    year: 2026,
+    moed: 'ב',
+    semester: 'winter',
+    date: '01.03.26',
+    duration_hours: 3,
+    total_points: 102,
+    verified: true,
+    parts: [
+      { name: 'פרק א', points: 26, choose: 1, from: ['א1', 'א2'], note: 'ענו על שאלה אחת מתוך 2' },
+      { name: 'פרק ב', points: 26, choose: 1, from: ['ב3', 'ב4'], note: 'ענו על שאלה אחת מתוך 2' },
+      {
+        name: 'פרק ג',
+        points: 50,
+        from: ['ג5', 'ג6', 'ג7', 'ג8', 'ג9', 'ג10', 'ג11', 'ג12', 'ג13', 'ג14'],
+        note: 'סמנו את כל הפסוקים האמיתיים; פסוק שקרי מסומן = 0 על השאלה',
+      },
+    ],
+    questions: [
+      {
+        id: 'א1',
+        number: 1,
+        type: 'proof_theorem',
+        topic: 'series_product',
+        points: 26,
+        summary:
+          '$\\sum a_n\\to A$, $\\sum b_n\\to B$ בהחלט ⟹ כל סידור של $a_jb_k$ מתכנס בהחלט ל-$A\\cdot B$',
+        wording: {
+          text: 'יהיו $\\sum_{n=1}^{\\infty}a_n$ ו-$\\sum_{n=1}^{\\infty}b_n$ שני טורים המתכנסים בהחלט ל-$A$ ו-$B$ בהתאמה. הוכיחו שכל טור המורכב מכל המכפלות $a_jb_k$ מסודרות בסדר כלשהו הוא טור מתכנס בהחלט שסכומו שווה למכפלה $A\\cdot B$.',
+        },
+      },
+      {
+        id: 'א2',
+        number: 2,
+        points: 26,
+        summary:
+          'א. מונוטונית על $[a,b]$ ⟹ אינטגרבילית רימן · ב. רציפה על $[a,b]$ ⟹ אינטגרבילית רימן',
+        subparts: [
+          {
+            id: 'א',
+            type: 'proof_theorem',
+            topic: 'riemann_int',
+            points: 13,
+            summary: 'מונוטונית על $[a,b]$ ⟹ אינטגרבילית רימן',
+          },
+          {
+            id: 'ב',
+            type: 'proof_theorem',
+            topic: 'riemann_int',
+            points: 13,
+            summary: 'רציפה על $[a,b]$ ⟹ אינטגרבילית רימן',
+          },
+        ],
+        wording: {
+          text: '',
+          parts: [
+            {
+              id: 'א',
+              text: '(13 נקודות) הוכיחו שפונקציה מונוטונית על קטע סגור $[a,b]$ היא אינטגרבילית רימן על $[a,b]$.',
+            },
+            {
+              id: 'ב',
+              text: '(13 נקודות) הוכיחו שפונקציה רציפה על קטע סגור $[a,b]$ היא אינטגרבילית רימן על $[a,b]$.',
+            },
+          ],
+        },
+      },
+      {
+        id: 'ב3',
+        number: 3,
+        points: 26,
+        summary:
+          '$a_n>0$. א. $\\sum a_n$ מתכנס ⟹ $\\sum\\cos(a_n)$ מתבדר · ב. $a_2\\le a_1$, $a_na_{n+2}<a_{n+1}^2$ ⟹ $\\sum a_n$ מתכנס',
+        subparts: [
+          {
+            id: 'א',
+            type: 'proof_short',
+            topic: 'series_basic',
+            points: 13,
+            summary: '$\\sum a_n$ מתכנס ⟹ $\\sum\\cos(a_n)$ מתבדר',
+          },
+          {
+            id: 'ב',
+            type: 'proof_short',
+            topic: 'series_pos',
+            points: 13,
+            summary: '$a_2\\le a_1$, $a_na_{n+2}<a_{n+1}^2$ ⟹ $\\sum a_n$ מתכנס',
+          },
+        ],
+        wording: {
+          text: 'תהי $(a_n)_{n=1}^{\\infty}$ סדרת מספרים חיוביים.',
+          parts: [
+            {
+              id: 'א',
+              text: '(13 נקודות) הוכיחו שאם הטור $\\sum_{n=1}^{\\infty}a_n$ מתכנס, אז הטור $\\sum_{n=1}^{\\infty}\\cos(a_n)$ מתבדר.',
+            },
+            {
+              id: 'ב',
+              text: '(13 נקודות) הוכיחו שאם $a_2\\le a_1$ וגם לכל $n\\in\\mathbb{N}$ מתקיים $a_na_{n+2}<a_{n+1}^2$, אז הטור $\\sum_{n=1}^{\\infty}a_n$ מתכנס.',
+            },
+          ],
+        },
+      },
+      {
+        id: 'ב4',
+        number: 4,
+        points: 26,
+        summary:
+          'א. $\\sum u_n$ מתכנס במידה שווה על $\\mathbb{R}$ ⟹ $\\sup|u_n-u_{n+1}|\\to0$ · ב. טור חזקות המתכנס במידה שווה על $\\mathbb{R}$ הוא פולינום',
+        subparts: [
+          {
+            id: 'א',
+            type: 'proof_short',
+            topic: 'func_series',
+            points: 13,
+            summary: '$\\sum u_n$ מתכנס במידה שווה על $\\mathbb{R}$ ⟹ $\\sup|u_n-u_{n+1}|\\to0$',
+          },
+          {
+            id: 'ב',
+            type: 'proof_short',
+            topic: 'power_series',
+            points: 13,
+            summary: 'טור חזקות המתכנס במידה שווה על $\\mathbb{R}$ הוא פולינום',
+          },
+        ],
+        wording: {
+          text: '',
+          parts: [
+            {
+              id: 'א',
+              text: '(13 נקודות) תהי $(u_n)_{n=1}^{\\infty}$ סדרת פונקציות ממשיות, $u_n:\\mathbb{R}\\to\\mathbb{R}$ לכל $n\\in\\mathbb{N}$, ונניח שהטור $\\sum_{n=1}^{\\infty}u_n(x)$ מתכנס במידה שווה על כל $\\mathbb{R}$. הוכיחו שמתקיים $\\lim_{n\\to\\infty}\\sup_{x\\in\\mathbb{R}}|u_n(x)-u_{n+1}(x)|=0$.',
+            },
+            {
+              id: 'ב',
+              text: '(13 נקודות) הוכיחו שאם טור החזקות $\\sum_{n=0}^{\\infty}a_nx^n$ מתכנס במידה שווה על כל $\\mathbb{R}$ אז הוא פולינום.',
+            },
+          ],
+        },
+      },
+      {
+        id: 'ג5',
+        number: 5,
+        type: 'counterexample',
+        closed: 'multi',
+        topic: 'improper_int',
+        points: 5,
+        summary:
+          '$\\int_0^\\infty x^\\alpha\\sin(x^\\beta)dx$: מתבדר אם $\\beta=0$? אם $\\alpha\\ge|\\beta|-1$? מתכנס אם $\\alpha<-|\\beta|+1$? אם $-|\\beta|-1<\\alpha<|\\beta|-1$?',
+        wording: {
+          text: 'יהיו $\\alpha,\\beta\\in\\mathbb{R}$, אזי האינטגרל $\\int_0^{\\infty}x^{\\alpha}\\sin\\left(x^{\\beta}\\right)dx$',
+          parts: [
+            { id: 'א', text: 'מתבדר אם $\\beta=0$.' },
+            { id: 'ב', text: 'מתבדר אם $\\alpha\\ge|\\beta|-1$.' },
+            { id: 'ג', text: 'מתכנס אם $\\alpha<-|\\beta|+1$.' },
+            { id: 'ד', text: 'מתכנס אם $-|\\beta|-1<\\alpha<|\\beta|-1$.' },
+          ],
+        },
+      },
+      {
+        id: 'ג6',
+        number: 6,
+        type: 'counterexample',
+        closed: 'multi',
+        topic: 'improper_int',
+        topics: ['series_pos'],
+        points: 5,
+        summary:
+          '$\\int_1^\\infty f$ מתכנס: $\\sum f(n)^3$? $\\sum f(n^3)$? ($f$ רציפה) $\\int f^3$? $\\int f(x^3)$?',
+        wording: {
+          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ פונקציה המקיימת $f\\in R[a,b]$ לכל $[a,b]\\subset\\mathbb{R}$ וכן שהאינטגרל $\\int_1^{\\infty}f(x)\\,dx$ מתכנס. אז בהכרח:',
+          parts: [
+            { id: 'א', text: 'הטור $\\sum_{n=1}^{\\infty}(f(n))^3$ מתכנס.' },
+            { id: 'ב', text: 'הטור $\\sum_{n=1}^{\\infty}f(n^3)$ מתכנס.' },
+            { id: 'ג', text: 'אם $f$ רציפה אז האינטגרל $\\int_1^{\\infty}(f(x))^3\\,dx$ מתכנס.' },
+            { id: 'ד', text: 'אם $f$ רציפה אז האינטגרל $\\int_1^{\\infty}f(x^3)\\,dx$ מתכנס.' },
+          ],
+        },
+      },
+      {
+        id: 'ג7',
+        number: 7,
+        type: 'compute',
+        closed: 'multi',
+        topic: 'integration_techniques',
+        points: 5,
+        summary: 'ערכו של $\\int_0^1\\frac{2t^2+3t^4}{1+t^2}dt$',
+        wording: {
+          text: 'ערכו של האינטגרל $\\int_0^1\\frac{2t^2+3t^4}{1+t^2}\\,dt$ הוא',
+          parts: [
+            { id: 'א', text: '$\\frac{\\pi}{4}$' },
+            { id: 'ב', text: '$1$' },
+            { id: 'ג', text: '$\\frac{\\pi}{2}$' },
+            { id: 'ד', text: '$\\frac{3}{2}$' },
+          ],
+        },
+      },
+      {
+        id: 'ג8',
+        number: 8,
+        type: 'compute',
+        closed: 'multi',
+        topic: 'ftoc',
+        points: 5,
+        summary: '$\\lim_{x\\downarrow0}\\int_x^{\\sqrt x}\\cot(t)\\,dt$',
+        wording: {
+          text: 'ערכו של הגבול $\\lim_{x\\downarrow0}\\int_x^{\\sqrt{x}}\\cot(t)\\,dt$ הוא',
+          parts: [
+            { id: 'א', text: '$\\ln2$' },
+            { id: 'ב', text: '$\\ln(1/2)$' },
+            { id: 'ג', text: '$0$' },
+            { id: 'ד', text: '$\\infty$' },
+          ],
+        },
+      },
+      {
+        id: 'ג9',
+        number: 9,
+        type: 'counterexample',
+        closed: 'multi',
+        topic: 'series_alt',
+        points: 5,
+        summary:
+          '$\\sum\\cos(\\frac{\\pi n}{4})n^{-1/4}$: מתבדר? בתנאי? בהחלט? סכומים חלקיים חיוביים?',
+        wording: {
+          text: 'הטור $\\sum_{n=1}^{\\infty}\\cos\\left(\\frac{\\pi n}{4}\\right)n^{-1/4}$ הוא:',
+          parts: [
+            { id: 'א', text: 'מתבדר.' },
+            { id: 'ב', text: 'מתכנס בתנאי.' },
+            { id: 'ג', text: 'מתכנס בהחלט.' },
+            { id: 'ד', text: 'בעל סדרת סכומים חלקיים שכל איבריה חיוביים.' },
+          ],
+        },
+      },
+      {
+        id: 'ג10',
+        number: 10,
+        type: 'counterexample',
+        closed: 'multi',
+        topic: 'series_rearr',
+        points: 5,
+        summary:
+          'סידור מחדש של טור מתכנס בתנאי לגבול חיובי: $S_n$ מונוטונית ל-$\\infty$? שלילית ל-0? גבולות חלקיים $\\{-1,1\\}$? $[-1,1]$?',
+        wording: {
+          text: 'יהי $\\sum_{n=1}^{\\infty}a_n$ טור מספרים ממשיים המתכנס בתנאי לגבול חיובי ותהי $(S_n)_{n=1}^{\\infty}$ סדרת הסכומים החלקיים של טור שהתקבל מסידור מחדש של אברי הטור $\\sum_{n=1}^{\\infty}a_n$. אזי:',
+          parts: [
+            { id: 'א', text: 'ייתכן ש-$(S_n)_{n=1}^{\\infty}$ היא סדרה מונוטונית השואפת לאינסוף.' },
+            {
+              id: 'ב',
+              text: 'ייתכן ש-$(S_n)_{n=1}^{\\infty}$ היא סדרת מספרים שליליים השואפת לאפס.',
+            },
+            {
+              id: 'ג',
+              text: 'ייתכן שקבוצת הגבולות החלקיים של הסדרה $(S_n)_{n=1}^{\\infty}$ היא בדיוק הזוג $\\{-1,1\\}$.',
+            },
+            {
+              id: 'ד',
+              text: 'ייתכן שקבוצת הגבולות החלקיים של הסדרה $(S_n)_{n=1}^{\\infty}$ היא בדיוק הקטע $[-1,1]$.',
+            },
+          ],
+        },
+      },
+      {
+        id: 'ג11',
+        number: 11,
+        type: 'counterexample',
+        closed: 'multi',
+        topic: 'taylor',
+        points: 5,
+        summary: '$f=e^{-x^{-2}}$ ל-$x>0$, $0$ אחרת: טור טיילור סביב 0 מוגדר? מתכנס ל-$f$?',
+        wording: {
+          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ הפונקציה המוגדרת על ידי $f(x)=e^{-x^{-2}}$ עבור $x>0$ ו-$f(x)=0$ עבור $x\\le0$. אזי מתקיים:',
+          parts: [
+            {
+              id: 'א',
+              text: 'טור טיילור של $f$ סביב $0$ איננו מוגדר כי $f$ איננה גזירה בנקודה $0$.',
+            },
+            {
+              id: 'ב',
+              text: 'טור טיילור של $f$ סביב $0$ איננו מוגדר כי $f$ גזירה בנקודה $0$ רק מספר סופי של פעמים.',
+            },
+            { id: 'ג', text: 'טור טיילור של $f$ סביב $0$ מוגדר ומתכנס ל-$f$ בסביבת הנקודה $0$.' },
+            {
+              id: 'ד',
+              text: 'טור טיילור של $f$ סביב $0$ מוגדר אך לא קיימת סביבה של $0$ בה הוא מתכנס ל-$f$.',
+            },
+          ],
+        },
+      },
+      {
+        id: 'ג12',
+        number: 12,
+        type: 'counterexample',
+        closed: 'multi',
+        topic: 'power_series',
+        points: 5,
+        summary:
+          '$\\sum a_nx^n$, $R>0$: $\\sum a_nR^n$ ⟹ $\\sum(n+1)a_{n+1}x^n$ בהחלט ב-$(-R,R)$? מתכנס ב-$[-R,R]$ ⟹ $\\sum a_nR^n$ בהחלט? ⟹ $\\sum a_nx^{n+1}/(n+1)$? $\\sum a_nR^n$ בהחלט ⟹ בהחלט ב-$[-R,R]$?',
+        wording: {
+          text: 'יהי $\\sum_{n=0}^{\\infty}a_nx^n$ טור חזקות ויהי $R>0$. אז בהכרח:',
+          parts: [
+            {
+              id: 'א',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_nR^n$ מתכנס אז טור החזקות $\\sum_{n=0}^{\\infty}(n+1)a_{n+1}x^n$ מתכנס בהחלט ב-$(-R,R)$.',
+            },
+            {
+              id: 'ב',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_nx^n$ מתכנס ב-$[-R,R]$ אז הטור $\\sum_{n=0}^{\\infty}a_nR^n$ מתכנס בהחלט.',
+            },
+            {
+              id: 'ג',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_nx^n$ מתכנס ב-$[-R,R]$ אז טור החזקות $\\sum_{n=0}^{\\infty}a_n\\frac{x^{n+1}}{n+1}$ מתכנס ב-$[-R,R]$.',
+            },
+            {
+              id: 'ד',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_nR^n$ מתכנס בהחלט אז טור החזקות $\\sum_{n=0}^{\\infty}a_nx^n$ מתכנס בהחלט ב-$[-R,R]$.',
+            },
+          ],
+        },
+      },
+      {
+        id: 'ג13',
+        number: 13,
+        type: 'counterexample',
+        closed: 'multi',
+        topic: 'series_product',
+        points: 5,
+        summary:
+          '$\\sum a_n\\to A$, $\\sum b_n\\to B$: $\\sum|a_n|=|A|$? מכפלת קושי $=AB$ (בהחלט)? $\\sum_n\\sum_k a_kb_n=AB$ (בתנאי)? $\\sum a_nb_n$ בהחלט?',
+        wording: {
+          text: 'יהיו $\\sum_{n=0}^{\\infty}a_n$ ו-$\\sum_{n=0}^{\\infty}b_n$ שני טורים המתכנסים ל-$A$ ו-$B$ בהתאמה. אז בהכרח:',
+          parts: [
+            {
+              id: 'א',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_n$ מתכנס בהחלט אז $\\sum_{n=0}^{\\infty}|a_n|=|A|$.',
+            },
+            {
+              id: 'ב',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_n$ מתכנס בהחלט אז $\\sum_{n=0}^{\\infty}\\left(\\sum_{k=0}^{n}a_kb_{n-k}\\right)=AB$.',
+            },
+            {
+              id: 'ג',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_n$ מתכנס בתנאי אז $\\sum_{n=0}^{\\infty}\\left(\\sum_{k=0}^{\\infty}a_kb_n\\right)=AB$.',
+            },
+            {
+              id: 'ד',
+              text: 'אם $\\sum_{n=0}^{\\infty}a_n$ ו-$\\sum_{n=0}^{\\infty}b_n$ מתכנסים בהחלט אז $\\sum_{n=0}^{\\infty}a_nb_n$ מתכנס בהחלט.',
+            },
+          ],
+        },
+      },
+      {
+        id: 'ג14',
+        number: 14,
+        type: 'counterexample',
+        closed: 'multi',
+        topic: 'series_pos',
+        topics: ['taylor'],
+        points: 5,
+        summary:
+          "$f$ גזירה פעמיים ב-0, $f(0)=f'(0)=0$: $\\sum f(1/n)$ בתנאי? בהחלט? $\\sum f'(1/n)$ בהחלט? בתנאי?",
+        wording: {
+          text: "תהי $f$ פונקציה גזירה פעמיים בנקודה $x=0$ המקיימת $f(0)=f'(0)=0$. אזי:",
+          parts: [
+            { id: 'א', text: 'ייתכן כי $\\sum_{n=1}^{\\infty}f(1/n)$ מתכנס בתנאי.' },
+            { id: 'ב', text: '$\\sum_{n=1}^{\\infty}f(1/n)$ מתכנס בהחלט.' },
+            { id: 'ג', text: "$\\sum_{n=1}^{\\infty}f'(1/n)$ מתכנס בהחלט." },
+            { id: 'ד', text: "ייתכן כי $\\sum_{n=1}^{\\infty}f'(1/n)$ מתכנס בתנאי." },
           ],
         },
       },

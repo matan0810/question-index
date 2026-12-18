@@ -18,7 +18,7 @@ describe('reservedCodes, on the real courses', () => {
   const expected: Record<string, string[]> = {
     discrete: ['2025s_ב_I', '2025s_א_I'],
     algebra2: ['2026w_ב_I', '2026w_א_I'],
-    infi2: ['2026w_א_I', '2025s_ב_I'],
+    infi2: ['2026w_ב_I', '2026w_א_I'],
   };
   for (const [id, codes] of Object.entries(expected)) {
     it(`${id}: the newest ${RESERVED_DEFAULT} by default`, () => {

@@ -32,6 +32,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   ג13 is about Riemann's function, not radii of convergence); the exam is marked verified.
 
 ### Added
+- Calculus 2: the winter 2026 second-sitting exam (01.03.26), from the original paper.
 
 - A part cancelled on the exam day is shown struck through, as on the paper, with a small ⓘ that
   says so; it no longer counts in the topics, types or points. The first is Calculus 2, 2016 (A),
