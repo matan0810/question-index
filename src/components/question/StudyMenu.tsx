@@ -4,6 +4,7 @@ import type { LabelKey } from '../../hooks/useLabels';
 import { STRINGS } from '../../strings';
 import type { QuestionWording } from '../../hooks/useQuestionWording';
 import Icon, { type IconName } from '../ui/Icon';
+import StudyMenuItem from './StudyMenuItem';
 
 export interface StudyMarks {
   isDone: (key: string) => boolean;
@@ -66,6 +67,14 @@ export default function StudyMenu({
       },
     ];
 
+  // The menu closes and the focus goes back to its button (where a dialog opened from here
+  // returns it too), then the choice is made.
+  const pick = (choice: () => void) => {
+    setOpen(false);
+    button.current?.focus();
+    choice();
+  };
+
   return (
     <span className="study-menu" ref={root}>
       <button
@@ -93,63 +102,35 @@ export default function StudyMenu({
           aria-label={STRINGS.studyMarks}
         >
           {items.map((item) => (
-            <button
+            <StudyMenuItem
               key={item.kind}
-              type="button"
-              role="menuitemcheckbox"
-              aria-checked={item.on}
-              className={`study-menu-item is-${item.kind}`}
-              onClick={() => {
-                item.toggle();
-                setOpen(false);
-                button.current?.focus();
-              }}
-            >
-              <span className="study-menu-mark" aria-hidden="true">
-                <Icon name={item.icon} size={15} />
-              </span>
-              {item.label}
-            </button>
+              kind={item.kind}
+              icon={item.icon}
+              label={item.label}
+              checked={item.on}
+              onClick={() => pick(item.toggle)}
+            />
           ))}
           {wording && (
             <>
               <span className="study-menu-separator" role="separator" />
-              <button
-                type="button"
-                role="menuitem"
-                className="study-menu-item is-wording"
-                onClick={() => {
-                  setOpen(false);
-                  button.current?.focus();
-                  wording.toggle();
-                }}
-              >
-                <span className="study-menu-mark" aria-hidden="true">
-                  <Icon name="document" size={15} />
-                </span>
-                {wording.full ? STRINGS.wordingShort : STRINGS.wordingFull}
-              </button>
+              <StudyMenuItem
+                kind="wording"
+                icon="document"
+                label={wording.full ? STRINGS.wordingShort : STRINGS.wordingFull}
+                onClick={() => pick(wording.toggle)}
+              />
             </>
           )}
           {report && (
             <>
               <span className="study-menu-separator" role="separator" />
-              <button
-                type="button"
-                role="menuitem"
-                className="study-menu-item is-report"
-                onClick={() => {
-                  setOpen(false);
-                  // The dialog gives the focus back here when it closes.
-                  button.current?.focus();
-                  report(questionKey);
-                }}
-              >
-                <span className="study-menu-mark" aria-hidden="true">
-                  <Icon name="flag" size={15} />
-                </span>
-                {STRINGS.report}
-              </button>
+              <StudyMenuItem
+                kind="report"
+                icon="flag"
+                label={STRINGS.report}
+                onClick={() => pick(() => report(questionKey))}
+              />
             </>
           )}
         </span>
