@@ -847,8 +847,8 @@ either form. Wording keeps the paper's words, formulas and order, with the point
 the exam's instructions left out. A card with a wording offers "לנוסח המלא" and "לתקציר" back in its ⋯ menu, per card (the
 owner, 2026-12-18: nothing under the text), starting from the full wording or the summary as the settings' "שאלות"
 say (the full wording by default; the owner, 2026-12-18); a covered question offers neither until
-shown. An exam's page also offers "כל המבחן בנוסח מלא" (and "כל המבחן בתקציר" back), which sets
-every card at once; a card can still be turned by hand. Printing is always the paper's wording
+shown. There is no whole-exam switch (the owner removed it, 2026-12-18): each card turns by
+itself. Printing is always the paper's wording
 (the owner, 2026-12-18). A simulation shows the wording where there is one, as the paper did. The course-data
 test checks that every tagged part is worded once and that every formula renders.
 

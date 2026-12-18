@@ -9,6 +9,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Removed
+
+- The exam page's "כל המבחן בנוסח מלא" / "כל המבחן בתקציר" button (added in 1.14.1): each question
+  still turns between the full wording and the summary from its own ⋯ menu, and the wording
+  setting decides where it starts.
+
 ## [1.14.4] - 2026-12-18
 
 ### Added

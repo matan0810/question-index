@@ -520,27 +520,13 @@ async function main() {
   assert.ok(await figure.locator('circle').count(), 'the figure is drawn');
   step('questions: a figure of the paper, redrawn');
 
-  // The whole exam at once: one button on the paper turns every card to its full wording.
-  const wholeExam = page.locator('.paper-wording');
-  await wholeExam.waitFor({ timeout: 3000 });
-  const allWording = (state) =>
-    page.waitForFunction(
-      (want) =>
-        [...document.querySelectorAll('.paper-question [data-wording]')].every(
-          (el) => el.getAttribute('data-wording') === want,
-        ),
-      state,
-      { timeout: 3000 },
-    );
-  await wholeExam.click();
-  await allWording('full');
-  await wholeExam.click();
-  await allWording('short');
+  // The paper has no whole-exam wording button (the owner, 2026-12-18): a card turns by itself.
+  assert.equal(await page.locator('.paper-wording').count(), 0, 'no whole-exam wording button');
   assert.ok(
     await page.locator('.paper-question .print-only .question-figure svg').count(),
     'printing always carries the paper wording',
   );
-  step('exams: the whole exam in full wording, and print always full');
+  step('exams: print always full, no whole-exam wording button');
   // A stem or part scrolls sideways when it must, never up and down.
   assert.equal(
     await page.evaluate(
