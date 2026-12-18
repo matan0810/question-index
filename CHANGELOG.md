@@ -15,6 +15,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   still turns between the full wording and the summary from its own ⋯ menu, and the wording
   setting decides where it starts.
 
+### Fixed
+
+- Discrete 2016 (winter, B), question 3: the relation is "b is divisible by 4a" (it read the
+  other way round), which makes it a partial order as the question says; the exam is now marked
+  verified.
+
 ## [1.14.4] - 2026-12-18
 
 ### Added
