@@ -90,7 +90,7 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
   });
 
   // `source` ties an exam to its file in the HUJI exam library, for the exam loader
-  // (matan0810/huji_tests_loader): `<course>_<year>_<semester>_<session>_<form>`, of this course.
+  // (matan0810/paperfetch): `<course>_<year>_<semester>_<session>_<form>`, of this course.
   it('names a library file of this course as an exam source, once', () => {
     const sources = EXAMS.flatMap((e) => (e.source === undefined ? [] : [e.source]));
     expect(new Set(sources).size).toBe(sources.length);

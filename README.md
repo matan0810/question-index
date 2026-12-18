@@ -46,7 +46,7 @@ Live at https://matan0810.github.io/question-index/
    course to `src/courses/index.ts`. With `"hidden": true` in the spec's `course`, the course
    stays off the home page (its address still opens it) until it is removed from `config.ts`.
 2. Fill `exams.ts` from the source PDFs. Exams from the HUJI exam library are fetched and
-   drafted by `matan0810/huji_tests_loader` (its CLAUDE.md has the steps); each keeps its
+   drafted by `matan0810/paperfetch` (its CLAUDE.md has the steps); each keeps its
    library file name as `source`. The shape of an exam, a question and a part is
    `Exam` in `src/courses/types.ts`.
 3. Set the exam's shape for a simulation in `EXAM_FORMAT.shape` of `config.ts` (the spec's
