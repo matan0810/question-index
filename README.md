@@ -66,22 +66,22 @@ Live at https://matan0810.github.io/question-index/
 
 ## Layout
 
-| Path                    | What                                                                                 |
-| ----------------------- | ------------------------------------------------------------------------------------ |
-| `src/courses/`          | One folder per course, the registry and the data's types                             |
-| `src/utils/`            | Pure logic over exams and questions, with unit tests                                 |
-| `src/hooks/`            | State: the address, saved progress and labels, filters, statistics                   |
-| `src/math/`             | Rendering formulas with KaTeX                                                        |
-| `src/pages/`            | The course picker and the course page                                                |
-| `src/tabs/`             | One folder per tab                                                                   |
-| `src/components/`       | Shared pieces: header, cards, chips, controls                                        |
-| `src/styles/`           | Design tokens (`global.css`, light and dark) and shared styles                       |
-| `brand.json`, `public/` | The name and tagline; the mark, icons, manifest and link card                        |
-| `scripts/`              | Version bump, CHANGELOG helpers, release plan, brand files, scaffold                 |
-| `shared/`               | What the site and the Worker both check: reports and their digest                    |
-| `worker/`               | The Cloudflare Worker and its database (`SERVER.md`)                                 |
-| `tests/e2e/smoke.mjs`   | Browser test: desktop and phone, every course and tab, CSP                           |
-| `.github/`              | `checks.yml`, `ci.yml`, `deploy.yml`, `deploy-worker.yml`, `reports.yml`, Dependabot |
+| Path                    | What                                                                                                              |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `src/courses/`          | One folder per course, the registry and the data's types                                                          |
+| `src/utils/`            | Pure logic over exams and questions, with unit tests                                                              |
+| `src/hooks/`            | State: the address, saved progress and labels, filters, statistics                                                |
+| `src/math/`             | Rendering formulas with KaTeX                                                                                     |
+| `src/pages/`            | The course picker and the course page                                                                             |
+| `src/tabs/`             | One folder per tab                                                                                                |
+| `src/components/`       | Shared pieces: header, cards, chips, controls                                                                     |
+| `src/styles/`           | Design tokens (`global.css`, light and dark), then one sheet per screen or part                                   |
+| `brand.json`, `public/` | The name and tagline; the mark, icons, manifest and link card                                                     |
+| `scripts/`              | Version bump, CHANGELOG helpers, release plan, brand files, scaffold                                              |
+| `shared/`               | What the site and the Worker both check: reports and their digest                                                 |
+| `worker/`               | The Cloudflare Worker and its database (`SERVER.md`)                                                              |
+| `tests/e2e/`            | Browser test: `smoke.mjs` runs `steps/` in order (desktop, other contexts, phone, reports); `lib.mjs` the harness |
+| `.github/`              | `checks.yml`, `ci.yml`, `deploy.yml`, `deploy-worker.yml`, `reports.yml`, Dependabot                              |
 
 How work is done is in `CLAUDE.md`; what the product does and why in `DESIGN.md`; what it
 stores and how it is protected in `SECURITY.md`; every change in `CHANGELOG.md`. Planned work
