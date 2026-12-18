@@ -614,7 +614,63 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary: 'גרף הקובייה התלת-ממדית — מספר מעגלי המילטון בו',
         wording: {
-          text: 'עיין בגרף של הקוביה התלת-ממדית (ראה ציור).\n[ציור: ריבוע חיצוני וריבוע פנימי, וכל קדקוד של הריבוע החיצוני מחובר בצלע לקדקוד הסמוך לו בריבוע הפנימי.]\nמהו מספר מעגלי HAMILTON בגרף הזה?\n(שים לב: מעגל נשאר אותו מעגל אם מתחילים לצייר אותו מקדקוד אחר, או שהולכים לאורכו אחורנית).\nא. 0  ב. 3  ג. 6  ד. 12',
+          text: 'עיין בגרף של הקוביה התלת-ממדית (ראה ציור).\n@figure\nמהו מספר מעגלי HAMILTON בגרף הזה?\n(שים לב: מעגל נשאר אותו מעגל אם מתחילים לצייר אותו מקדקוד אחר, או שהולכים לאורכו אחורנית).\nא. 0  ב. 3  ג. 6  ד. 12',
+          figure: {
+            width: 220,
+            height: 220,
+            label:
+              'גרף הקובייה: ריבוע חיצוני וריבוע פנימי, וכל קדקוד של הריבוע החיצוני מחובר בצלע לקדקוד הסמוך לו בריבוע הפנימי.',
+            marks: [
+              {
+                kind: 'line',
+                points: [
+                  [20, 20],
+                  [200, 20],
+                  [200, 200],
+                  [20, 200],
+                  [20, 20],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [75, 75],
+                  [145, 75],
+                  [145, 145],
+                  [75, 145],
+                  [75, 75],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [20, 20],
+                  [75, 75],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [200, 20],
+                  [145, 75],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [200, 200],
+                  [145, 145],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [20, 200],
+                  [75, 145],
+                ],
+              },
+            ],
+          },
         },
       },
     ],
@@ -681,7 +737,118 @@ export const EXAMS: ExamEntry[] = [
         summary:
           'הכלב פלוטו נע בסריג צעד ימינה או למעלה (רב-ברירה, 4 נק׳ לסעיף): (א) מספר המסלולים אל העצם; (ב) מספר המסלולים מבלי להיתקל בחתולים',
         wording: {
-          text: "הקיפו בסעיפים א' ו ב' הבאים את התשובה הנכונה. הכלב פלוטו המתואר בציור הבא הולך בכל צעד משבצת אחת מטה או שמאלה.\n[ציור: לוח של 6×6 משבצות. פלוטו במשבצת הימנית העליונה והעצם במשבצת השמאלית התחתונה. חתולים בשלוש משבצות: בשורה השנייה מלמעלה, בעמודה השנייה משמאל; בשורה השלישית, בעמודה הימנית; בשורה הרביעית, בעמודה השנייה משמאל.]",
+          text: "הקיפו בסעיפים א' ו ב' הבאים את התשובה הנכונה. הכלב פלוטו המתואר בציור הבא הולך בכל צעד משבצת אחת מטה או שמאלה.\n@figure",
+          figure: {
+            width: 300,
+            height: 300,
+            label:
+              'לוח של 6×6 משבצות. פלוטו במשבצת הימנית העליונה והעצם במשבצת השמאלית התחתונה. חתולים בשלוש משבצות: בשורה השנייה מלמעלה, בעמודה השנייה משמאל; בשורה השלישית, בעמודה הימנית; בשורה הרביעית, בעמודה השנייה משמאל.',
+            marks: [
+              {
+                kind: 'line',
+                points: [
+                  [6, 6],
+                  [6, 294],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [6, 6],
+                  [294, 6],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [54, 6],
+                  [54, 294],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [6, 54],
+                  [294, 54],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [102, 6],
+                  [102, 294],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [6, 102],
+                  [294, 102],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [150, 6],
+                  [150, 294],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [6, 150],
+                  [294, 150],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [198, 6],
+                  [198, 294],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [6, 198],
+                  [294, 198],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [246, 6],
+                  [246, 294],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [6, 246],
+                  [294, 246],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [294, 6],
+                  [294, 294],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [6, 294],
+                  [294, 294],
+                ],
+              },
+              { kind: 'text', at: [270, 30], text: 'פלוטו' },
+              { kind: 'text', at: [30, 270], text: 'עצם' },
+              { kind: 'text', at: [78, 78], text: 'חתול' },
+              { kind: 'text', at: [270, 126], text: 'חתול' },
+              { kind: 'text', at: [78, 174], text: 'חתול' },
+            ],
+          },
           parts: [
             {
               id: 'א',
@@ -5051,7 +5218,39 @@ export const EXAMS: ExamEntry[] = [
         summary:
           'נתונות BDD עבור $f(P,Q,R)$ ו-$g(P,Q)$; בנו BDD עבור: א) $k(P,Q,R,S)=g(f(P,Q,R),S)$; ב) $l(P,Q,R,S)=f(P,Q,g(R,S))$',
         wording: {
-          text: 'נתונות דיאגרמות החלטה בינאריות עבור הפונקציות $f(P,Q,R)$ ו־ $g(P,Q)$.\n(בציור, $g(P,Q)$: מ־$P$ חץ רציף ל־$Q$ וחץ מקווקו ל־1; מ־$Q$ חץ רציף ל־0 וחץ מקווקו ל־1. $f(P,Q,R)$: מ־$P$ חץ מקווקו ל־$Q$ וחץ רציף ל־$R$ התחתון; מ־$Q$ חץ רציף ל־$R$ העליון וחץ מקווקו ל־1; מ־$R$ העליון חץ מקווקו ל־0 וחץ רציף ל־1; מ־$R$ התחתון חץ רציף ל־0 וחץ מקווקו ל־1.)\nחץ רציף פירושו 1, חץ מקווקו פירושו 0.\nבנו דיאגרמת החלטה בינארית עבור הפונקציות הבאות\nא) $k(P,Q,R,S)=g(f(P,Q,R),S)$\nב) $l(P,Q,R,S)=f(P,Q,g(R,S))$',
+          text: 'נתונות דיאגרמות החלטה בינאריות עבור הפונקציות $f(P,Q,R)$ ו־ $g(P,Q)$.\n@figure\nחץ רציף פירושו 1, חץ מקווקו פירושו 0.\nבנו דיאגרמת החלטה בינארית עבור הפונקציות הבאות\nא) $k(P,Q,R,S)=g(f(P,Q,R),S)$\nב) $l(P,Q,R,S)=f(P,Q,g(R,S))$',
+          figure: {
+            width: 545,
+            height: 190,
+            label:
+              'שתי דיאגרמות. f(P,Q,R): מ-P חץ מקווקו ל-Q וחץ רציף ל-R התחתון; מ-Q חץ רציף ל-R העליון וחץ מקווקו ל-1; מ-R העליון חץ מקווקו ל-0 וחץ רציף ל-1; מ-R התחתון חץ רציף ל-0 וחץ מקווקו ל-1. g(P,Q): מ-P חץ רציף ל-Q וחץ מקווקו ל-1; מ-Q חץ רציף ל-0 וחץ מקווקו ל-1.',
+            marks: [
+              { kind: 'node', id: 'fP', at: [25, 30], label: '$P$' },
+              { kind: 'node', id: 'fQ', at: [105, 30], label: '$Q$' },
+              { kind: 'node', id: 'fR1', at: [185, 30], label: '$R$' },
+              { kind: 'node', id: 'f0', at: [265, 30], label: '0' },
+              { kind: 'node', id: 'fR2', at: [185, 125], label: '$R$' },
+              { kind: 'node', id: 'f1', at: [265, 125], label: '1' },
+              { kind: 'edge', from: 'fP', to: 'fQ', dashed: true, arrow: true },
+              { kind: 'edge', from: 'fQ', to: 'fR1', arrow: true },
+              { kind: 'edge', from: 'fR1', to: 'f0', dashed: true, arrow: true },
+              { kind: 'edge', from: 'fQ', to: 'f1', dashed: true, arrow: true },
+              { kind: 'edge', from: 'fR1', to: 'f1', arrow: true },
+              { kind: 'edge', from: 'fP', to: 'fR2', arrow: true, bend: -28 },
+              { kind: 'edge', from: 'fR2', to: 'f0', arrow: true },
+              { kind: 'edge', from: 'fR2', to: 'f1', dashed: true, arrow: true },
+              { kind: 'text', at: [145, 170], text: '$f(P,Q,R)$' },
+              { kind: 'node', id: 'gP', at: [355, 30], label: '$P$' },
+              { kind: 'node', id: 'gQ', at: [435, 30], label: '$Q$' },
+              { kind: 'node', id: 'g0', at: [515, 30], label: '0' },
+              { kind: 'node', id: 'g1', at: [515, 125], label: '1' },
+              { kind: 'edge', from: 'gP', to: 'gQ', arrow: true },
+              { kind: 'edge', from: 'gQ', to: 'g0', arrow: true },
+              { kind: 'edge', from: 'gQ', to: 'g1', dashed: true, arrow: true },
+              { kind: 'edge', from: 'gP', to: 'g1', dashed: true, arrow: true, bend: -22 },
+              { kind: 'text', at: [435, 170], text: '$g(P,Q)$' },
+            ],
+          },
         },
       },
       {
@@ -7393,7 +7592,35 @@ export const EXAMS: ExamEntry[] = [
           },
         ],
         wording: {
-          text: 'נתון שריג בגודל $7\\times3$ מהצורה\n(בציור: 3 שורות של 7 נקודות)\nצובעים את כל הנקודות באדום ובכחול (כל נקודה צבועה באחד הצבעים).',
+          text: 'נתון שריג בגודל $7\\times3$ מהצורה\n@figure\nצובעים את כל הנקודות באדום ובכחול (כל נקודה צבועה באחד הצבעים).',
+          figure: {
+            width: 210,
+            height: 90,
+            label: 'שלוש שורות של שבע נקודות.',
+            marks: [
+              { kind: 'node', id: 'p00', at: [15, 15], dot: true },
+              { kind: 'node', id: 'p01', at: [45, 15], dot: true },
+              { kind: 'node', id: 'p02', at: [75, 15], dot: true },
+              { kind: 'node', id: 'p03', at: [105, 15], dot: true },
+              { kind: 'node', id: 'p04', at: [135, 15], dot: true },
+              { kind: 'node', id: 'p05', at: [165, 15], dot: true },
+              { kind: 'node', id: 'p06', at: [195, 15], dot: true },
+              { kind: 'node', id: 'p10', at: [15, 45], dot: true },
+              { kind: 'node', id: 'p11', at: [45, 45], dot: true },
+              { kind: 'node', id: 'p12', at: [75, 45], dot: true },
+              { kind: 'node', id: 'p13', at: [105, 45], dot: true },
+              { kind: 'node', id: 'p14', at: [135, 45], dot: true },
+              { kind: 'node', id: 'p15', at: [165, 45], dot: true },
+              { kind: 'node', id: 'p16', at: [195, 45], dot: true },
+              { kind: 'node', id: 'p20', at: [15, 75], dot: true },
+              { kind: 'node', id: 'p21', at: [45, 75], dot: true },
+              { kind: 'node', id: 'p22', at: [75, 75], dot: true },
+              { kind: 'node', id: 'p23', at: [105, 75], dot: true },
+              { kind: 'node', id: 'p24', at: [135, 75], dot: true },
+              { kind: 'node', id: 'p25', at: [165, 75], dot: true },
+              { kind: 'node', id: 'p26', at: [195, 75], dot: true },
+            ],
+          },
           parts: [
             { id: 'א', text: 'הוכיחו שבשורה העליונה יש לפחות 4 נקודות שצבועות באותו הצבע.' },
             {
@@ -8896,7 +9123,32 @@ export const EXAMS: ExamEntry[] = [
           },
         ],
         wording: {
-          text: 'נתון הגרף $G=([5],E)$ הבא שבו יש 5 קודקודים ו-8 צלעות:\n(בציור, צלעות הגרף: $\\{1,2\\},\\{1,3\\},\\{1,4\\},\\{2,3\\},\\{2,4\\},\\{3,4\\},\\{3,5\\},\\{4,5\\}$)',
+          text: 'נתון הגרף $G=([5],E)$ הבא שבו יש 5 קודקודים ו-8 צלעות:\n@figure',
+          figure: {
+            width: 225,
+            height: 140,
+            label: 'גרף על הקודקודים 1 עד 5 עם הצלעות 12, 13, 14, 23, 24, 34, 35, 45.',
+            marks: [
+              { kind: 'node', id: '1', at: [40, 30], dot: true },
+              { kind: 'node', id: '3', at: [120, 30], dot: true },
+              { kind: 'node', id: '2', at: [40, 110], dot: true },
+              { kind: 'node', id: '4', at: [120, 110], dot: true },
+              { kind: 'node', id: '5', at: [195, 70], dot: true },
+              { kind: 'edge', from: '1', to: '2' },
+              { kind: 'edge', from: '1', to: '3' },
+              { kind: 'edge', from: '1', to: '4' },
+              { kind: 'edge', from: '2', to: '3' },
+              { kind: 'edge', from: '2', to: '4' },
+              { kind: 'edge', from: '3', to: '4' },
+              { kind: 'edge', from: '3', to: '5' },
+              { kind: 'edge', from: '4', to: '5' },
+              { kind: 'text', at: [28, 14], text: '1' },
+              { kind: 'text', at: [132, 14], text: '3' },
+              { kind: 'text', at: [28, 126], text: '2' },
+              { kind: 'text', at: [132, 126], text: '4' },
+              { kind: 'text', at: [212, 70], text: '5' },
+            ],
+          },
           parts: [
             { id: 'א', text: 'האם קיימת בגרף מסילת אוילר? הוכיחו את תשובתכם.' },
             {

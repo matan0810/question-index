@@ -7,7 +7,7 @@
 // "חלק <X>" (no apostrophes/brackets, and "פרק" mapped to "חלק" so it never
 // collides with the topic chip, which uses "פרק"). Non-part labels such as
 // "חובה" are kept as-is.
-import type { Exam, Subpart } from '../courses/types';
+import type { Exam, Figure, Subpart } from '../courses/types';
 
 export const normalizeExamPart = (raw: string): string => {
   const name = raw.trim();
@@ -132,6 +132,8 @@ export interface LaidPart extends LaidSubpart {
 export interface QuestionLayout {
   stem: string;
   parts: LaidPart[];
+  /** The paper's drawing, shown where the stem has `FIGURE_LINE` (`wording.ts`). */
+  figure?: Figure;
 }
 
 /** What laying out needs of a subpart: its text and topic. */

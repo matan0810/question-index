@@ -488,6 +488,17 @@ async function main() {
   assert.equal(await paperQuestion.locator('.question-text').innerText(), short, 'back to it');
   step('questions: the full wording of the paper, and back to the summary');
 
+  // A drawing of the paper is redrawn in the wording, as a picture with a description.
+  await page.goto(`${url}#/course/discrete?tab=exams&exam=${encodeURIComponent('2017w_א_I')}`);
+  await page.locator('.paper-question').first().waitFor();
+  for (let i = 0; i < 6 && (await coveredOver.count()); i++) await coveredOver.first().click();
+  await page.locator('.paper-question .question-wording-toggle').first().click();
+  const figure = page.locator('.paper-question .question-figure svg[role="img"]').first();
+  await figure.waitFor({ timeout: 3000 });
+  assert.ok((await figure.getAttribute('aria-label'))?.trim(), 'the figure is described');
+  assert.ok(await figure.locator('circle').count(), 'the figure is drawn');
+  step('questions: a figure of the paper, redrawn');
+
   // Who sets the exam: the lecturer's name on the card opens the choice, at its own address;
   // a lecturer chosen changes the card, and so does an exam the student describes.
   await page.goto(`${url}#/course/infi2`);

@@ -7046,7 +7046,41 @@ export const EXAMS: ExamEntry[] = [
         summary:
           '$f$ רציפה, 0 מחוץ ל-$[-1,1]$; $g_n$ משולש בגובה $n$ ורוחב $2/n$; $h_n=\\int_{-1}^1f(t+x)g_n(t)dt\\to f$ במ"ש',
         wording: {
-          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ רציפה ו-$f(x)=0$ אם $|x|>1$. נגדיר את הפונקציות $g_n(x)$ באופן הבא (לנוחיותכם, מצורף גם גרף הפונקציה): $g_n(x)=\\begin{cases}n+n^2\\cdot x & -\\frac{1}{n}\\le x<0\\\\ n-n^2\\cdot x & 0\\le x\\le\\frac{1}{n}\\\\ 0 & |x|>\\frac{1}{n}\\end{cases}$.\nנסמן $h_n(x)=\\int_{-1}^{1}f(t+x)\\cdot g_n(t)\\,dt$. הוכיחו ש-$h_n\\to f$ במידה שווה ב-$\\mathbb{R}$.',
+          text: 'תהי $f:\\mathbb{R}\\to\\mathbb{R}$ רציפה ו-$f(x)=0$ אם $|x|>1$. נגדיר את הפונקציות $g_n(x)$ באופן הבא (לנוחיותכם, מצורף גם גרף הפונקציה): $g_n(x)=\\begin{cases}n+n^2\\cdot x & -\\frac{1}{n}\\le x<0\\\\ n-n^2\\cdot x & 0\\le x\\le\\frac{1}{n}\\\\ 0 & |x|>\\frac{1}{n}\\end{cases}$.\n@figure\nנסמן $h_n(x)=\\int_{-1}^{1}f(t+x)\\cdot g_n(t)\\,dt$. הוכיחו ש-$h_n\\to f$ במידה שווה ב-$\\mathbb{R}$.',
+          figure: {
+            width: 260,
+            height: 150,
+            label:
+              'גרף הפונקציה g_n: משולש שבסיסו על ציר x בין מינוס 1 חלקי n ל-1 חלקי n, ושיאו בגובה n מעל 0.',
+            marks: [
+              {
+                kind: 'line',
+                points: [
+                  [10, 110],
+                  [250, 110],
+                ],
+              },
+              {
+                kind: 'line',
+                points: [
+                  [130, 10],
+                  [130, 135],
+                ],
+                dashed: true,
+              },
+              {
+                kind: 'line',
+                points: [
+                  [90, 110],
+                  [130, 22],
+                  [170, 110],
+                ],
+              },
+              { kind: 'text', at: [145, 16], text: '$n$' },
+              { kind: 'text', at: [90, 134], text: '$-\\frac{1}{n}$' },
+              { kind: 'text', at: [170, 134], text: '$\\frac{1}{n}$' },
+            ],
+          },
         },
       },
       {

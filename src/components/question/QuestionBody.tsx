@@ -1,5 +1,7 @@
 import MathText from './MathText';
+import QuestionFigure from './QuestionFigure';
 import type { LaidSubpart, QuestionLayout } from '../../utils/parts';
+import { splitAtFigure } from '../../utils/wording';
 
 interface Props {
   layout: QuestionLayout;
@@ -13,7 +15,14 @@ interface Props {
 // A question's text: its opening, then each part once, with its own subparts under it. The
 // parts' topics are named in the question's head, so nothing comes between its parts.
 export default function QuestionBody({ layout, focused = null }: Props) {
-  const { stem, parts } = layout;
+  const { stem, parts, figure } = layout;
+  const { before, after } = figure ? splitAtFigure(stem) : { before: stem, after: '' };
+  const stemText = (text: string) =>
+    text && (
+      <p className="question-stem">
+        <MathText>{text}</MathText>
+      </p>
+    );
   const line = (p: LaidSubpart) => (
     <>
       <b>{p.label}.</b>
@@ -25,11 +34,9 @@ export default function QuestionBody({ layout, focused = null }: Props) {
   const dim = (on: boolean) => (focused && on ? ' is-dimmed' : '');
   return (
     <div className="question-text">
-      {stem && (
-        <p className="question-stem">
-          <MathText>{stem}</MathText>
-        </p>
-      )}
+      {stemText(before)}
+      {figure && <QuestionFigure figure={figure} />}
+      {stemText(after)}
       {parts.length > 0 && (
         <ol className="question-parts">
           {parts.map((p) => {

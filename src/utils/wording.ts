@@ -5,6 +5,17 @@ import type { LaidPart, QuestionLayout } from './parts';
 
 type TopicSource = Pick<Subpart, 'id'> & { topic?: string };
 
+/** The line of a wording's opening where its figure stands. */
+export const FIGURE_LINE = '@figure';
+
+/** An opening around its figure's line: the text before it and after it. */
+export function splitAtFigure(stem: string): { before: string; after: string } {
+  const lines = stem.split('\n');
+  const at = lines.indexOf(FIGURE_LINE);
+  if (at < 0) return { before: stem, after: '' };
+  return { before: lines.slice(0, at).join('\n'), after: lines.slice(at + 1).join('\n') };
+}
+
 export function wordingLayout(wording: Wording, subparts: readonly TopicSource[]): QuestionLayout {
   const topicOf = (id: string) => subparts.find((sp) => sp.id === id)?.topic;
   const parts: LaidPart[] = [];
@@ -23,5 +34,6 @@ export function wordingLayout(wording: Wording, subparts: readonly TopicSource[]
     const topic = topicOf(id);
     part.subs.push({ label: item, text, ...(topic ? { topic } : {}) });
   }
-  return { stem: wording.text ?? '', parts };
+  const layout: QuestionLayout = { stem: wording.text ?? '', parts };
+  return wording.figure ? { ...layout, figure: wording.figure } : layout;
 }

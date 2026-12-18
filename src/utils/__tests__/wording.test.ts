@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { wordingLayout } from '../wording';
+import { splitAtFigure, wordingLayout } from '../wording';
 
 describe('wordingLayout', () => {
   it('lays out the opening and each part with its topic', () => {
@@ -55,5 +55,22 @@ describe('wordingLayout', () => {
       stem: 'חשבו את הגבול.',
       parts: [],
     });
+  });
+});
+
+describe('the figure of a wording', () => {
+  const figure = { width: 10, height: 10, label: 'ציור', marks: [] };
+
+  it('goes with the layout', () => {
+    expect(wordingLayout({ text: 'א\n@figure\nב', figure }, []).figure).toBe(figure);
+    expect(wordingLayout({ text: 'א' }, [])).not.toHaveProperty('figure');
+  });
+
+  it('splits the opening at its line', () => {
+    expect(splitAtFigure('one\ntwo\n@figure\nthree')).toEqual({
+      before: 'one\ntwo',
+      after: 'three',
+    });
+    expect(splitAtFigure('no figure')).toEqual({ before: 'no figure', after: '' });
   });
 });

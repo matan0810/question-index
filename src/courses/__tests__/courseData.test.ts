@@ -6,6 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { COURSE_LIST } from '../index';
 import { FAMILY_ID, familyMembers, questionKey } from '../../utils/families';
 import { renderLatex, splitMath } from '../../math/latex';
+import { FIGURE_LINE } from '../../utils/wording';
 import type { FullQuestion } from '../types';
 import { questionKeysByTopic } from '../../utils/insights';
 import { courseLadders } from '../../utils/ladder';
@@ -17,6 +18,9 @@ import { practiceTopics } from '../../utils/studyPlan';
 const wordingTexts = (q: FullQuestion): string[] => [
   q.wording?.text ?? '',
   ...(q.wording?.parts ?? []).map((p) => p.text),
+  ...(q.wording?.figure?.marks ?? []).flatMap((m) =>
+    m.kind === 'text' ? [m.text] : m.kind === 'node' && m.label ? [m.label] : [],
+  ),
 ];
 
 /** Every text of a question a student reads: its summary, its parts' and its full wording. */
@@ -146,6 +150,33 @@ describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
       for (const sp of q.subparts ?? []) expect([...worded, ...items], sp.id).toContain(sp.id);
     },
   );
+
+  // A figure stands on its own line of the opening, and every mark is drawn: its edges join
+  // nodes it has, and everything lies inside it.
+  it('places and draws every figure of its wording', () => {
+    for (const [where, q] of allQuestions) {
+      const lines = (q.wording?.text ?? '').split('\n').filter((l) => l === FIGURE_LINE);
+      const parts = (q.wording?.parts ?? []).filter((p) => p.text.includes(FIGURE_LINE));
+      expect(parts, `${where}: a figure in a part`).toEqual([]);
+      const figure = q.wording?.figure;
+      expect(lines.length, `${where}: its figure's line`).toBe(figure ? 1 : 0);
+      if (!figure) continue;
+      expect(figure.label.trim(), where).not.toBe('');
+      const ids = figure.marks.flatMap((m) => (m.kind === 'node' ? [m.id] : []));
+      expect(new Set(ids).size, `${where}: unique node ids`).toBe(ids.length);
+      const points = figure.marks.flatMap((m) =>
+        m.kind === 'line' ? m.points : m.kind === 'edge' ? [] : [m.at],
+      );
+      for (const [x, y] of points) {
+        expect(x, where).toBeGreaterThanOrEqual(0);
+        expect(x, where).toBeLessThanOrEqual(figure.width);
+        expect(y, where).toBeGreaterThanOrEqual(0);
+        expect(y, where).toBeLessThanOrEqual(figure.height);
+      }
+      for (const m of figure.marks)
+        if (m.kind === 'edge') expect(ids, where).toEqual(expect.arrayContaining([m.from, m.to]));
+    }
+  });
 
   it.each(allQuestions)('%s has its text', (_key, q) => {
     expect(q.summary.trim()).not.toBe('');

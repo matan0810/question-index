@@ -30,6 +30,32 @@ export interface WordedPart {
 export interface Wording {
   text?: string;
   parts?: WordedPart[];
+  /** The paper's drawing, redrawn; it stands where `text` has the line `@figure`. */
+  figure?: Figure;
+}
+
+/** A point of a figure in its own units: x to the right, y down. */
+export type FigurePoint = readonly [number, number];
+
+/** One mark of a figure (DESIGN.md, "Figures"). */
+export type FigureMark =
+  /** A vertex: a ring, with a label inside, or a filled dot. */
+  | { kind: 'node'; id: string; at: FigurePoint; label?: string; dot?: boolean }
+  /** A line between two nodes, cut at their rims, bent by `bend` units to its left. */
+  | { kind: 'edge'; from: string; to: string; dashed?: boolean; arrow?: boolean; bend?: number }
+  /** A free line through points: an axis, a graph, the lines of a board. */
+  | { kind: 'line'; points: FigurePoint[]; dashed?: boolean }
+  /** A label centred on its point, Hebrew and formulas as in the text (`$…$`). */
+  | { kind: 'text'; at: FigurePoint; text: string };
+
+/** A drawing of the paper, redrawn as marks so it is sharp and follows the theme. */
+export interface Figure {
+  /** Its size in its own units; it is drawn as wide as the text allows, up to this. */
+  width: number;
+  height: number;
+  /** What it shows, in words: read aloud in place of the drawing. */
+  label: string;
+  marks: FigureMark[];
 }
 
 export interface FullQuestion {

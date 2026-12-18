@@ -838,6 +838,18 @@ the exam's instructions left out. A card with a wording offers "לנוסח המ�
 shown. A simulation shows the wording where there is one, as the paper did. The course-data
 test checks that every tagged part is worded once and that every formula renders.
 
+### Figures
+
+A drawing of the paper (a graph, a board, a diagram) is redrawn, not cut from the scan (the
+owner, 2026-12-18): a wording's `figure` is a list of marks, nodes, edges between them, free
+lines and labels, in the figure's own units (`Figure` in `src/courses/types.ts`), drawn by
+`QuestionFigure` in the text's colour, so it is sharp at any size and follows the theme. It
+stands where the opening has the line `@figure`, and its `label` describes it in words for a
+screen reader. Labels are set like the text: Hebrew, or a formula between `$`. The course-data
+test checks that a figure has its line, a description, edges between nodes it has, and every
+mark inside it. Six questions have one (Discrete Mathematics 2006, 2007, 2017, 2021 and 2023;
+Calculus 2 2020).
+
 ### Question types, the same in every course
 
 One definition for every course (the owner, 2026-12-17), taken from Discrete Mathematics:
