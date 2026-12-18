@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.14.2] - 2026-12-18
+
 ### Added
 
 - A choice in the settings, "שאלות": every question opens in its full wording (the default) or as
