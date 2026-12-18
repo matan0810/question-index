@@ -3,7 +3,6 @@ import type { QuestionLinks } from '../../components/question/QuestionTags';
 import type { StudyMarks } from '../../components/question/StudyMenu';
 import {
   HARD,
-  LADDER,
   MIX,
   MIX_ON,
   SIM,
@@ -12,15 +11,14 @@ import {
 } from '../../hooks/usePracticeAddress';
 import { SHORT_DEFAULT, type QuizFocus } from '../../utils/shortExam';
 import type { Found } from '../../utils/questionSearch';
-import { nextTopic } from '../../utils/session';
 import type { PlanCardProps } from './Plan';
 import { STRINGS } from '../../strings';
 import ChosenSession from './ChosenSession';
 import { isMixMark, mixQuestions } from '../../utils/mix';
-import LadderSession from './LadderSession';
 import PracticeHome from './PracticeHome';
 import Simulation, { type SimulationProps } from './Simulation';
 import TodayWalk from './TodayWalk';
+import TopicLadder from './TopicLadder';
 
 interface Props extends QuestionLinks {
   address: PracticeAddress;
@@ -76,36 +74,33 @@ export default function Practice(props: Props) {
       </div>
     );
 
-  if (address.mix) {
-    const known = new Set(topics);
-    const chosen = topics.filter((t) => address.mix.split(',').includes(t) && known.has(t));
-    const marks = address.mixOn.split(',').filter(isMixMark);
+  // The student's mix, or the questions marked hard.
+  const chosen = address.mix
+    ? {
+        id: MIX,
+        kicker: STRINGS.practiceMix,
+        empty: STRINGS.mixEmpty,
+        questions: mixQuestions(
+          topics.filter((t) => address.mix.split(',').includes(t)),
+          state.pool,
+          address.mixOn.split(',').filter(isMixMark),
+          study,
+        ),
+      }
+    : address.hard
+      ? { id: HARD, kicker: STRINGS.practiceHard, empty: STRINGS.practiceHardNone, questions: hard }
+      : null;
+  if (chosen)
     return (
       <div className="practice">
         <ChosenSession
           key={address.mix + address.mixOn}
-          kicker={STRINGS.practiceMix}
-          empty={STRINGS.mixEmpty}
-          questions={mixQuestions(chosen, state.pool, marks, study)}
-          at={address.at || address.lastAt(MIX)}
+          kicker={chosen.kicker}
+          empty={chosen.empty}
+          questions={chosen.questions}
+          at={address.at || address.lastAt(chosen.id)}
           go={address.setAt}
-          shown={(key) => address.remember(MIX, key)}
-          {...shared}
-        />
-      </div>
-    );
-  }
-
-  if (address.hard)
-    return (
-      <div className="practice">
-        <ChosenSession
-          kicker={STRINGS.practiceHard}
-          empty={STRINGS.practiceHardNone}
-          questions={hard}
-          at={address.at || address.lastAt(HARD)}
-          go={address.setAt}
-          shown={(key) => address.remember(HARD, key)}
+          shown={(key) => address.remember(chosen.id, key)}
           {...shared}
         />
       </div>
@@ -115,35 +110,23 @@ export default function Practice(props: Props) {
   // ignored, and the home shows.
   const topic = address.ladder;
   const review = topic && address.review ? state.reviewQuestion(topic, address.review) : null;
-  const questions = review ? [review] : topic ? state.ladder(topic) : [];
-  if (questions.length) {
-    const next = nextTopic(topics, topic);
-    const source = review ? '' : `${LADDER}:${topic}`;
+  if (review || (topic && state.ladder(topic).length))
     return (
       <div className="practice">
-        <LadderSession
+        <TopicLadder
           key={topic}
           topic={topic}
-          questions={questions}
-          review={review !== null}
-          more={state.moreQuestion(topic)}
-          finished={
-            state.canFinish
-              ? { on: state.topic(topic).finished, toggle: () => state.toggleFinished(topic) }
-              : null
-          }
-          next={next === null ? null : { key: next, name: state.topic(next).name }}
+          review={review}
+          plan={state}
+          address={address}
+          topics={topics}
           openTopic={openTopic}
           showAll={() => showTopic(topic)}
           shortExam={quizOn(topic)}
-          at={address.at || (source && (address.lastAt(source) || state.ladderStart(topic)))}
-          go={address.setAt}
-          shown={(key) => source && address.remember(source, key)}
           {...shared}
         />
       </div>
     );
-  }
 
   return (
     <PracticeHome
