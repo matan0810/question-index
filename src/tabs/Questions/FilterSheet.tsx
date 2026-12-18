@@ -1,4 +1,5 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { useModal } from '../../hooks/useModal';
 import { STRINGS } from '../../strings';
 
 interface Props {
@@ -12,13 +13,7 @@ interface Props {
 // A sheet that rises from the bottom of a phone. A native modal dialog, so the focus stays
 // inside it, Escape closes it and the page behind is inert.
 export default function FilterSheet({ open, onClose, action, children }: Props) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
+  const ref = useModal(open);
 
   return (
     <dialog

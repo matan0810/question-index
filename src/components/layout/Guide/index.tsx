@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { guideStep, STRINGS } from '../../../strings';
+import { useModal } from '../../../hooks/useModal';
 import Icon, { type IconName } from '../../ui/Icon';
 import { FILTERS_ID, PRACTICE_TAB_ID, TABS_ID } from '../ids';
 import GuideMarks from './GuideMarks';
@@ -37,17 +38,13 @@ interface Props {
 // Four short steps, each lighting up what it speaks of. A native modal dialog: the focus
 // stays inside and Escape skips. Closing it any way remembers it (useGuide).
 export default function Guide({ onClose }: Props) {
-  const ref = useRef<HTMLDialogElement>(null);
+  const ref = useModal(true);
   const next = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const [index, setIndex] = useState(0);
   const step = STEPS[index] ?? STEPS[0];
   const last = index === STEPS.length - 1;
 
-  useEffect(() => {
-    const dialog = ref.current;
-    if (dialog && !dialog.open) dialog.showModal();
-  }, []);
   useEffect(() => next.current?.focus(), [index]);
 
   if (!step) return null;

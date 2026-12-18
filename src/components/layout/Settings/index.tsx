@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useModal } from '../../../hooks/useModal';
 import { useSettingsAddress } from '../../../hooks/useSettingsAddress';
 import { STRINGS } from '../../../strings';
 import Icon from '../../ui/Icon';
@@ -27,15 +27,7 @@ interface Props {
 // stands at the side of a wider screen.
 export default function Settings({ progress, showGuide, reserved, courseId }: Props) {
   const { open, show, close } = useSettingsAddress();
-  const ref = useRef<HTMLDialogElement>(null);
-  // Before any effect of the dialogs inside it: an address that opens one of them as well
-  // (`?settings=1&write=1`) must put the sheet in the top layer first, or it covers them.
-  useLayoutEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
+  const ref = useModal(open);
 
   return (
     <>
