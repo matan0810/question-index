@@ -9,13 +9,21 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
-## [1.14.2] - 2026-12-18
-
 ### Added
 
 - "הנתונים שלי" in the settings: "מחיקת כל הנתונים" erases everything the site saved on
   this device (progress, marks, plans, simulations, settings, in every course). It says what
   goes, Cancel is the default, and the red button works only after typing "מחיקה".
+
+### Fixed
+
+- A line of a paper's wording with a long formula showed a scroll bar of its own, up and down,
+  on every such line; it now scrolls sideways only, and its bar shows only on hover.
+
+## [1.14.2] - 2026-12-18
+
+### Added
+
 - A choice in the settings, "שאלות": every question opens in its full wording (the default) or as
   its summary. A card, or a whole exam, can still be turned by hand.
 - The settings' theme choice has a third option, "לפי המכשיר", the default: it follows the
@@ -42,8 +50,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 ### Fixed
 
 - A long formula of a paper's wording (a set of sixteen strings) was cut off on a phone; it
-  now scrolls sideways inside its own line, with no bar until it is hovered and no up-and-down
-  scrolling inside a question.
+  now scrolls sideways inside its own line.
 - The points of a part of your own exam could not be erased to type a new number; they can,
   with a minus and a plus like the other numbers, and the field is lined up with them and
   softly tinted to show it can be typed in.
