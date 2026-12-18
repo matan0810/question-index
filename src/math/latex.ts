@@ -20,12 +20,44 @@ const cache = new Map<string, MathHtml | null>();
 const HEBREW = /[\u0590-\u05FF]/;
 const strict = (_code: string, message: string) => (HEBREW.test(message) ? 'ignore' : 'warn');
 
+/**
+ * The formula with a place to break a line after each comma that stands in the open (not in a
+ * group, a matrix or a \left…\right pair): KaTeX breaks only where it is told to, and a set
+ * of sixteen strings would otherwise run past the card.
+ */
+export function allowBreaks(latex: string): string {
+  let depth = 0;
+  let out = '';
+  for (let i = 0; i < latex.length; i++) {
+    const ch = latex[i] ?? '';
+    if (ch === '\\') {
+      const word = /^\\(begin|left)\b/.test(latex.slice(i))
+        ? 1
+        : /^\\(end|right)\b/.test(latex.slice(i))
+          ? -1
+          : 0;
+      const next = latex[i + 1] ?? '';
+      // `\{` and `\,` are one symbol: copy both characters, so neither counts as a brace.
+      if (!word && !/[a-zA-Z]/.test(next)) {
+        out += ch + next;
+        i++;
+        continue;
+      }
+      depth += word;
+    } else if (ch === '{') depth++;
+    else if (ch === '}') depth--;
+    out += ch;
+    if (ch === ',' && depth === 0) out += '\\allowbreak ';
+  }
+  return out;
+}
+
 export function renderLatex(latex: string): MathHtml | null {
   const cached = cache.get(latex);
   if (cached !== undefined) return cached;
   let result: MathHtml | null;
   try {
-    const html = katex.renderToString(latex, {
+    const html = katex.renderToString(allowBreaks(latex), {
       throwOnError: false,
       strict,
       displayMode: false,

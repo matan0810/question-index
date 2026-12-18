@@ -431,16 +431,21 @@
   text-align: center;
 }
 .format-step input {
-  inline-size: 3.6em;
-  padding: 4px 2px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--card-bg);
+  inline-size: 2.6em;
+  padding: 2px 0;
+  border: 0;
+  border-block-end: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
   color: var(--dark);
   font: inherit;
   font-size: 16px;
   font-weight: 800;
   text-align: center;
+}
+.format-step input:focus {
+  outline: none;
+  border-block-end-color: var(--course);
 }
 /* A part of the student's exam: its size and points, then what it asks, folded. */
 .format-part {

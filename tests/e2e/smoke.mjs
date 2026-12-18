@@ -528,8 +528,17 @@ async function main() {
   // A second part, worth 2 points more than the 100 left, asking for one chapter only.
   await page.locator('.format-add').click();
   const second = page.locator('.format-part').nth(1);
-  await second.locator('.format-step input').fill('2');
-  await second.locator('.format-step input').blur();
+  // The points can be cleared to type a new number, and stepped by the buttons beside them.
+  const pointsField = second.locator('.format-step input');
+  await pointsField.fill('');
+  assert.equal(await pointsField.inputValue(), '', 'the field can be emptied while typing');
+  await pointsField.fill('2');
+  await pointsField.blur();
+  const pointsStep = second.locator('.format-step:has(input)');
+  await pointsStep.getByRole('button', { name: /פחות/ }).click();
+  assert.equal(await pointsField.inputValue(), '1', 'a step less');
+  await pointsStep.getByRole('button', { name: /יותר/ }).click();
+  assert.equal(await pointsField.inputValue(), '2', 'a step more');
   await second.locator('.format-what').click();
   await second.locator('.format-ask').first().locator('.plan-chip').nth(1).click();
   await page.locator('.format-total').getByText(/102/).waitFor();
@@ -1756,6 +1765,24 @@ async function main() {
     'exam pager at 320',
   );
   await noOverflow(sp, 'infi2 exam at 320');
+  // A long formula of the paper's wording (a set of sixteen strings, a matrix set) breaks into
+  // lines or scrolls inside its line; it never pushes a card past the screen.
+  for (const [id, code] of [
+    ['discrete', '2018w_א_I'],
+    ['algebra2', '2017s_א_I'],
+  ]) {
+    await sp.addInitScript(
+      (course) => localStorage.setItem(`pastpaper:yearFrom:${course}`, '0'),
+      id === 'discrete' ? '80181' : '80135',
+    );
+    await sp.goto(`${url}#/course/${id}?tab=exams&exam=${encodeURIComponent(code)}`);
+    await sp.reload();
+    await sp.locator('.paper-question').first().waitFor();
+    const toggles = sp.locator('.question-wording-toggle[aria-pressed="false"]');
+    for (let i = 0; i < 40 && (await toggles.count()); i++) await toggles.first().click();
+    await noOverflow(sp, `${id} ${code} full wording at 320`);
+  }
+  step('small phone: long formulas of the full wording stay inside the card');
   await small.close();
   step('small phone: the mix bar shows each number whole or not at all, nothing wider than 320');
 

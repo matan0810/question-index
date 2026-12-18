@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { renderLatex, splitMath } from './latex';
+import { allowBreaks, renderLatex, splitMath } from './latex';
 
 describe('splitMath', () => {
   it('keeps prose and math islands in order', () => {
@@ -35,5 +35,24 @@ describe('renderLatex', () => {
     expect(renderLatex('a<b\\ \\text{או}\\ a=b')?.__html).toContain('או');
     expect(warn).not.toHaveBeenCalled();
     warn.mockRestore();
+  });
+});
+
+describe('allowBreaks', () => {
+  it('lets a line break after a comma in the open', () => {
+    expect(allowBreaks('\\{1,2\\}')).toBe('\\{1,\\allowbreak 2\\}');
+  });
+
+  it('leaves commas inside groups, subscripts, matrices and sized delimiters alone', () => {
+    for (const latex of ['a_{i,j}', '\\begin{pmatrix}1,2\\end{pmatrix}', '\\left(1,2\\right)'])
+      expect(allowBreaks(latex), latex).toBe(latex);
+  });
+
+  it('does not take an escaped brace for a group', () => {
+    expect(allowBreaks('\\{a\\},b')).toBe('\\{a\\},\\allowbreak b');
+  });
+
+  it('keeps every formula it changes renderable', () => {
+    expect(renderLatex('V=\\{0000,0001,0010\\}')).not.toBeNull();
   });
 });

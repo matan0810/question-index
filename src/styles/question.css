@@ -357,3 +357,10 @@
   line-height: 1;
   color: var(--text);
 }
+
+/* A formula that cannot break (a matrix set, a wide table) scrolls inside its own line
+   instead of pushing the card wider than the screen. */
+.question-stem,
+.question-part {
+  overflow-x: auto;
+}

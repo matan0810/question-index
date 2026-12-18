@@ -9,6 +9,14 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Fixed
+
+- A long formula of a paper's wording (a set of sixteen strings) ran past the card on a phone
+  and was cut off; it now breaks into lines after its commas, and one that cannot break
+  scrolls inside its line.
+- The points of a part of your own exam could not be erased to type a new number; they can,
+  and have a minus and a plus beside them like the other numbers.
+
 ## [1.14.0] - 2026-12-18
 
 ### Added
