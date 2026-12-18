@@ -1,5 +1,5 @@
 import { chapterColorOf } from '../../utils/chapters';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import type { StudyMarks } from '../../components/question/StudyMenu';
 import type { Chapter, Exam, QuestionType } from '../../courses/types';
 import { PHONE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
@@ -78,6 +78,23 @@ export default function ExamsTab(props: ExamsProps) {
   const asked = exams.find((e) => e.code === examCode) ?? null;
   const open = asked ?? (phone ? null : (listed[0] ?? null));
   const chapterColor = chapterColorOf(props.chapters);
+
+  // A filter that drops the open exam from the list moves a wide screen to the first one left;
+  // an exam opened by its address stays, whatever the filters, until a filter changes.
+  const filterKey = [
+    props.yearFilter,
+    props.moedFilter,
+    props.semesterFilter,
+    props.lecturerFilter,
+    query,
+  ].join('|');
+  const seenFilter = useRef(filterKey);
+  useEffect(() => {
+    if (seenFilter.current === filterKey) return;
+    seenFilter.current = filterKey;
+    if (phone || !asked || listed.some((e) => e.code === asked.code)) return;
+    openExam(listed[0]?.code ?? '', false);
+  }, [filterKey, phone, asked, listed, openExam]);
 
   return (
     <div className="exams">

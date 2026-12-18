@@ -9,6 +9,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Fixed
+
+- On a wide screen, a filter in the exams list that dropped the open exam left it on the paper;
+  the paper now moves to the first exam still listed.
+
 ## [1.14.1] - 2026-12-18
 
 ### Added

@@ -532,6 +532,20 @@ async function main() {
   );
   step('exams: the whole exam in full wording, and print always full');
 
+  // A filter that drops the open exam from the list swaps the paper for one that is listed.
+  const openedCode = new URL(page.url()).hash.match(/exam=([^&]+)/)?.[1];
+  const keepYear = decodeURIComponent(openedCode ?? '').slice(0, 4);
+  await page.evaluate((year) => {
+    const [path, query = ''] = location.hash.split('?');
+    const q = new URLSearchParams(query);
+    q.set('examYear', String(Number(year) - 1));
+    location.hash = `${path}?${q}`;
+  }, keepYear);
+  await page.waitForFunction((before) => !location.hash.includes(`exam=${before}`), openedCode, {
+    timeout: 3000,
+  });
+  step('exams: a filter that drops the open exam opens the first one listed');
+
   // Who sets the exam: the lecturer's name on the card opens the choice, at its own address;
   // a lecturer chosen changes the card, and so does an exam the student describes.
   await page.goto(`${url}#/course/infi2`);
