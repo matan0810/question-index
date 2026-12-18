@@ -4569,7 +4569,7 @@ export const EXAMS: ExamEntry[] = [
         points: 5,
         summary: '$\\sum a_k$ מתכנס ⟹ $\\sum2^{-k}a_k$ מתכנס',
         wording: {
-          text: 'אם הטור $\\sum_{k=1}^{n}a_k$ מתכנס, אז הטור $\\sum_{k=1}^{n}2^{-k}a_k$ מתכנס.',
+          text: 'אם הטור $\\sum_{k=1}^{\\infty}a_k$ מתכנס, אז הטור $\\sum_{k=1}^{\\infty}2^{-k}a_k$ מתכנס.',
         },
       },
       {

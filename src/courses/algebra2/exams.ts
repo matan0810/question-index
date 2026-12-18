@@ -10317,6 +10317,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           '$T:V\\to V$ על מ"ו נוצר סופית, $P\\in\\mathbb{F}[x]$ עם $P(T)=0$; הוכיחו כי $m_T\\mid P$',
+        wording: {
+          text: 'יהיו $V$ מרחב וקטורי נוצר סופית מעל שדה $\\mathbb{F}$, $T:V\\to V$ אופרטור לינארי, $P\\in\\mathbb{F}[x]$ כך ש-$P(T)=0$.\nהוכיחו כי $m_T\\mid P$.\nתזכורת: $m_T$ מסמן את הפולינום המינימלי של האופרטור $T$.',
+        },
       },
       {
         id: 'Q2',
@@ -10326,6 +10329,9 @@ export const EXAMS: ExamEntry[] = [
         points: 20,
         summary:
           '$T:V\\to V$ נילפוטנטי, $v$ וקטור מגובה $h$; הוכיחו ש-$(v,T(v),\\ldots,T^{h-1}(v))$ בת"ל',
+        wording: {
+          text: 'יהיו $V$ מרחב וקטורי נוצר סופית מעל שדה $\\mathbb{F}$, $T:V\\to V$ אופרטור נילפוטנטי, $v\\in V$ וקטור מגובה $h$.\nהוכיחו כי הסדרה $B=(v,T(v),\\ldots,T^{h-1}(v))$ היא בלתי תלויה לינארית.',
+        },
       },
       {
         id: 'Q3',
@@ -10336,6 +10342,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           '$T\\circ T\\circ T=T$; (א) הוכיחו $T$ לכסין; (ב) קיימים $T_1$ אידמפוטנטי ו-$T_2$ אינוולוציה מתחלפים עם $T=T_1\\circ T_2$',
+        wording: {
+          text: 'יהי $V$ מרחב וקטורי נוצר סופית, ויהי $T:V\\to V$ אופרטור לינארי כך ש-$T\\circ T\\circ T=T$. הוכיחו כי\nא. $T$ לכסין.\nב. קיימים אופרטורים לינאריים $T_1:V\\to V$ ו-$T_2:V\\to V$ כך שמתקיים $T_1\\circ T_1=T_1$, $T_2\\circ T_2=Id_V$ וגם $T=T_1\\circ T_2=T_2\\circ T_1$.',
+        },
       },
       {
         id: 'Q4',
@@ -10345,6 +10354,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           "$T:\\mathbb{R}[x]_{\\leq2}\\to\\mathbb{R}[x]_{\\leq2}$, $T(p)=2p-p'$; מצאו מטריצת ז'ורדן של $T$ ובסיס $B$ שבו $[T]_B$ ז'ורדנית",
+        wording: {
+          text: "אופרטור לינארי $T:\\mathbb{R}[x]_{\\leq2}\\to\\mathbb{R}[x]_{\\leq2}$ מוגדר על ידי $T(p(x))=2p(x)-p'(x)$.\nא. הראו כי קיימת מטריצת ז'ורדן המייצגת את $T$ ומצאו אותה.\nב. מצאו בסיס $B$ של $\\mathbb{R}[x]_{\\leq2}$ כך ש-$[T]_B$ היא מטריצת ז'ורדן.",
+        },
       },
       {
         id: 'Q5',
@@ -10354,6 +10366,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           '$u,v,w$ עם $u\\perp v$, $w\\perp v$; הוכיחו או הפריכו: (א) $\\|u\\|^2+\\|w\\|^2=\\|v\\|^2\\Rightarrow w\\perp u$; (ב) $\\|u\\|^2+\\|v\\|^2+\\|w\\|^2=\\|u+v+w\\|^2\\Rightarrow w\\perp u$',
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית מעל $\\mathbb{R}$, ויהיו $u,v,w\\in V$ כך ש-$v\\perp w$ וגם $u\\perp v$.\nאילו מהטענות הבאות נכונות? אם הטענה נכונה, הוכיחו אותה. אם לא הביאו דוגמא נגדית.\nא. אם $\\|u\\|^2+\\|w\\|^2=\\|v\\|^2$, אז $u\\perp w$.\nב. אם $\\|u\\|^2+\\|v\\|^2+\\|w\\|^2=\\|u+v+w\\|^2$, אז $u\\perp w$.',
+        },
       },
       {
         id: 'Q6',
@@ -10363,6 +10378,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           '$a,b,c>0$, $a+b+c=1$; מצאו את הערך המקסימלי של $\\sqrt{2a+1}+\\sqrt{2b+1}+\\sqrt{2c+1}$ והוכיחו שהוא מקסימלי (קושי-שוורץ)',
+        wording: {
+          text: 'מצאו $a,b,c\\in\\mathbb{R}$ חיוביים המקיימים $a+b+c=1$ כך שהביטוי $\\sqrt{2a+1}+\\sqrt{2b+1}+\\sqrt{2c+1}$ מקבל את הערך המקסימלי האפשרי, והוכיחו שהוא אכן מקסימלי.',
+        },
       },
       {
         id: 'Q7',
@@ -10386,6 +10404,19 @@ export const EXAMS: ExamEntry[] = [
             summary: 'חשבו את ההיטל האורתוגונלי של $(1,0,0)$ על $W$',
           },
         ],
+        wording: {
+          text: 'נתבונן ב-$\\mathbb{R}^3$ עם המכפלה הפנימית המוגדרת ע"י $\\left\\langle\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix},\\begin{pmatrix}y_1\\\\y_2\\\\y_3\\end{pmatrix}\\right\\rangle:=2x_1y_1+x_2y_1+x_1y_2+2x_2y_2+3x_3y_3$\n(אין צורך להוכיח כי זאת אכן מכפלה פנימית).',
+          parts: [
+            {
+              id: 'א',
+              text: 'מצאו בסיס אורתונורמלי של $W=\\left\\{\\begin{pmatrix}x_1\\\\x_2\\\\x_3\\end{pmatrix}\\in\\mathbb{R}^3\\mid x_1+x_2+x_3=0\\right\\}$.',
+            },
+            {
+              id: 'ב',
+              text: 'חשבו את ההיטל האורתוגונלי של $\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$ על $W$.',
+            },
+          ],
+        },
       },
       {
         id: 'Q8',
@@ -10395,6 +10426,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           '$T$ אורתוגונלי, $1$ ו-$(-1)$ ע"ע, $\\dim V_1+\\dim V_{-1}>n-2$; הוכיחו $V=V_1\\oplus V_{-1}$',
+        wording: {
+          text: 'יהי $V$ מרחב מכפלה פנימית נוצר סופית מעל $\\mathbb{R}$, ויהי $T:V\\to V$ אופרטור אורתוגונלי כך ש-$1$ ו-$-1$ הם ערכים עצמיים של $T$ וגם מתקיים $\\dim V_1+\\dim V_{-1}>n-2$.\nהוכיחו כי $V=V_1\\oplus V_{-1}$.\nתזכורת: $V_\\lambda$ מסמן את המרחב העצמי של ערך עצמי $\\lambda$.',
+        },
       },
       {
         id: 'Q9',
@@ -10404,6 +10438,9 @@ export const EXAMS: ExamEntry[] = [
         points: 14,
         summary:
           '$A=\\begin{pmatrix}2&i\\\\z&2\\end{pmatrix}\\in M_2(\\mathbb{C})$; (א) עבור אילו $z$ היא לכסינה אוניטרית; (ב) עבור $z=i$ מצאו $U$ אוניטרית עם $U^{-1}AU$ אלכסונית',
+        wording: {
+          text: 'נתונה $A=\\begin{pmatrix}2&i\\\\z&2\\end{pmatrix}\\in M_2(\\mathbb{C})$ כאשר $z\\in\\mathbb{C}$ מספר כלשהו.\nא. קבעו עבור אילו ערכים של $z$ המטריצה $A$ לכסינה אוניטרית.\nב. עבור $z=i$ ודאו כי $A$ לכסינה אוניטרית ומצאו מטריצה אוניטרית $U\\in M_2(\\mathbb{C})$ כך ש-$U^{-1}AU$ אלכסונית.',
+        },
       },
     ],
   },

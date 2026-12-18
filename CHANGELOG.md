@@ -22,6 +22,15 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - Discrete 2016 (winter, B), question 3: the relation is "b is divisible by 4a" (it read the
   other way round), which makes it a partial order as the question says; the exam is now marked
   verified.
+- Discrete 2012 (winter, B): two typos in the wording, question 6 ("$g:B\to C$", it read a
+  lowercase c) and question 13 ("המספר הקטן"); checked on the printed paper.
+- Calculus 2, 2016 (A), question ג7: both sums run to $\infty$, as corrected on the exam day
+  (the library scan still prints n).
+
+### Added
+
+- Linear Algebra 2, 2026 (winter, A): the full wording of all nine questions, from the printed
+  paper.
 
 ## [1.14.4] - 2026-12-18
 
