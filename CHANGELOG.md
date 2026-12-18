@@ -16,6 +16,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   setting decides where it starts.
 
 ### Fixed
+- Linear Algebra 2, spring 2024 B and spring 2025 A and B: each question now carries its 13 points, as the papers state, so they count in the points per topic.
 - Discrete Mathematics, summer 2021 sitting B: checked page by page against the paper and marked verified; question 2's summary now names $[0,1)$, as the paper does.
 
 - Calculus 2, 2016 (B), question 4b: the condition is $a_1>a_2$ (it read $a_1<a_2$, which made the claim false); checked on a scan of the paper, where the sign is crossed by a pen stroke and a_1>a_2 is the one that makes the claim true.
@@ -33,7 +34,6 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   ג13 is about Riemann's function, not radii of convergence); the exam is marked verified.
 
 ### Added
-- Calculus 2: the second 2013 sitting-A paper (25.06.13), a separate exam from the one of 28.06.13.
 - Calculus 2: the winter 2026 second-sitting exam (01.03.26), from the original paper.
 
 - A part cancelled on the exam day is shown struck through, as on the paper, with a small ⓘ that

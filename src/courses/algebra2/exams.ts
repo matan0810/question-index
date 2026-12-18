@@ -9351,13 +9351,14 @@ export const EXAMS: ExamEntry[] = [
         points: 100,
         choose: 8,
         from: ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9'],
-        note: 'ענו על 8 מתוך 9 שאלות',
+        note: "ענו על 8 מתוך 9 שאלות; כל שאלה 13 נק', הציון המרבי 100",
       },
     ],
     questions: [
       {
         id: 'Q1',
         number: 1,
+        points: 13,
         type: 'compute',
         topic: 'determinant_basics',
         summary:
@@ -9369,6 +9370,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
+        points: 13,
         type: 'counterexample',
         topic: 'commuting_operators',
         topics: ['invariant_subspace'],
@@ -9381,6 +9383,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
+        points: 13,
         type: 'compute',
         topic: 'diagonalization',
         topics: ['char_polynomial', 'matrix_similarity'],
@@ -9393,6 +9396,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
+        points: 13,
         type: 'proof_short',
         topic: 'orthogonal_operator',
         summary:
@@ -9404,6 +9408,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
+        points: 13,
         type: 'proof_short',
         topic: 'cauchy_schwarz',
         summary:
@@ -9415,6 +9420,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q6',
         number: 6,
+        points: 13,
         type: 'proof_short',
         topic: 'nilpotent_classify',
         summary:
@@ -9426,6 +9432,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q7',
         number: 7,
+        points: 13,
         type: 'compute',
         topic: 'gram_schmidt',
         summary:
@@ -9437,6 +9444,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q8',
         number: 8,
+        points: 13,
         type: 'proof_short',
         topic: 'orthogonal_projection',
         summary:
@@ -9448,6 +9456,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q9',
         number: 9,
+        points: 13,
         type: 'compute',
         topic: 'spectral_theorem_real',
         summary:
@@ -9879,6 +9888,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
+        points: 13,
         type: 'proof_short',
         topic: 'eigenvalue_definition',
         summary:
@@ -9890,6 +9900,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
+        points: 13,
         type: 'compute',
         topic: 'diagonalization',
         summary:
@@ -9901,6 +9912,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
+        points: 13,
         topics: ['projection_reflection'],
         summary:
           '$\\sigma:\\{1,\\ldots,n\\}\\to\\{1,\\ldots,n\\}$ תמורה עם $\\sigma^2=Id$, ו-$P_\\sigma=(p_{ij})\\in M_n(\\mathbb{R})$ מטריצת התמורה ($p_{ij}=1$ אם $i=\\sigma(j)$, אחרת $0$). א) הוכיחו: $P_\\sigma$ לכסינה ו-$1$ ע"ע של $P_\\sigma$; ב) הוכיחו: $\\dim(V_1)\\geq\\frac{n}{2}$, כאשר $V_1$ המרחב העצמי של $P_\\sigma$ לע"ע $1$',
@@ -9932,6 +9944,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
+        points: 13,
         type: 'compute',
         topic: 'jordan_form',
         summary:
@@ -9943,6 +9956,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
+        points: 13,
         topics: ['orthogonal_complement'],
         summary:
           '$M_n(\\mathbb{R})$ עם המ"פ $\\langle A,B\\rangle=\\mathrm{tr}(A^TB)$. א) $A,B\\in M_n(\\mathbb{R})$, $A$ סימטרית ($A=A^T$) ו-$B$ אנטי-סימטרית ($B=-B^T$). הוכיחו $A\\perp B$; ב) $U=\\{B\\in M_3(\\mathbb{R})\\mid B=-B^T\\}$. מצאו $K\\in U$ כך ש-$d\\left(K,\\begin{pmatrix}1&2&3\\\\4&5&6\\\\7&8&9\\end{pmatrix}\\right)$ מינימלי',
@@ -9978,6 +9992,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q6',
         number: 6,
+        points: 13,
         type: 'proof_short',
         topic: 'cauchy_schwarz',
         summary:
@@ -9989,6 +10004,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q7',
         number: 7,
+        points: 13,
         type: 'proof_short',
         topic: 'orthogonal_complement',
         summary:
@@ -10000,6 +10016,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q8',
         number: 8,
+        points: 13,
         type: 'compute',
         topic: 'gram_schmidt',
         summary:
@@ -10011,6 +10028,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q9',
         number: 9,
+        points: 13,
         type: 'proof_short',
         topic: 'spectral_theorem_real',
         topics: ['orthogonal_operator', 'projection_reflection'],
@@ -10051,6 +10069,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q1',
         number: 1,
+        points: 13,
         type: 'proof_short',
         topic: 'diagonalization',
         summary:
@@ -10062,6 +10081,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q2',
         number: 2,
+        points: 13,
         type: 'compute',
         topic: 'nilpotent_basic',
         summary:
@@ -10073,6 +10093,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q3',
         number: 3,
+        points: 13,
         type: 'proof_short',
         topic: 'minimal_polynomial',
         topics: ['char_polynomial'],
@@ -10085,6 +10106,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q4',
         number: 4,
+        points: 13,
         type: 'compute',
         topic: 'jordan_form',
         summary:
@@ -10096,6 +10118,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q5',
         number: 5,
+        points: 13,
         topics: ['spectral_theorem_real'],
         summary:
           'א) $A\\in M_n(\\mathbb{R})$ כך ש-$\\langle x,y\\rangle=x^TAy$ מגדירה מ"פ על $\\mathbb{R}^n$. הוכיחו: $A$ סימטרית וכל ע"ע שלה חיובי; ב) $A=\\begin{pmatrix}-2&a&1\\\\a&2&0\\\\1&0&2\\end{pmatrix}$. הוכיחו: לכל $a\\in\\mathbb{R}$, $\\langle x,y\\rangle=x^TAy$ אינה מ"פ על $\\mathbb{R}^3$',
@@ -10129,6 +10152,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q6',
         number: 6,
+        points: 13,
         type: 'proof_short',
         topic: 'cauchy_schwarz',
         summary:
@@ -10140,6 +10164,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q7',
         number: 7,
+        points: 13,
         type: 'proof_short',
         topic: 'orthogonal_operator',
         summary:
@@ -10151,6 +10176,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q8',
         number: 8,
+        points: 13,
         type: 'compute',
         topic: 'gram_schmidt',
         topics: ['orthogonal_complement'],
@@ -10163,6 +10189,7 @@ export const EXAMS: ExamEntry[] = [
       {
         id: 'Q9',
         number: 9,
+        points: 13,
         type: 'proof_short',
         topic: 'orthogonal_operator',
         topics: ['orthogonal_complement'],
