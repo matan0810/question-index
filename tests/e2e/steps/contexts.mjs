@@ -1,0 +1,282 @@
+import assert from 'node:assert/strict';
+import { pickDay } from '../lib.mjs';
+
+export async function run(ctx) {
+  const { browser, url, problems, open, noOverflow, step } = ctx;
+  // ---------- Wording: full by default, a choice in the settings ----------
+  const { context: wc, page: wp } = await open(
+    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    'wording default',
+  );
+  await wp.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  await wp.goto(`${url}#/course/infi2?tab=exams&exam=${encodeURIComponent('2025s_ב_I')}`);
+  await wp.locator('.paper-question').first().waitFor();
+  for (let i = 0; i < 6 && (await wp.locator('.covered-over').count()); i++)
+    await wp.locator('.covered-over').first().click();
+  const wState = () =>
+    wp.locator('.paper-question [data-wording]').first().getAttribute('data-wording');
+  await wp.locator('.paper-question [data-wording]').first().waitFor();
+  assert.equal(await wState(), 'full', 'full wording by default');
+  await wp.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  await wp.getByRole('dialog').getByRole('button', { name: 'תקציר', exact: true }).click();
+  await wp.keyboard.press('Escape');
+  await wp.waitForFunction(() => !/[?&]settings=/.test(location.hash));
+  await wp.waitForFunction(
+    () =>
+      document.querySelector('.paper-question [data-wording]')?.getAttribute('data-wording') ===
+      'short',
+    null,
+    { timeout: 3000 },
+  );
+  await wp.reload();
+  await wp.locator('.paper-question').first().waitFor();
+  for (let i = 0; i < 6 && (await wp.locator('.covered-over').count()); i++)
+    await wp.locator('.covered-over').first().click();
+  await wp.locator('.paper-question [data-wording]').first().waitFor();
+  assert.equal(await wState(), 'short', 'the summary choice is remembered');
+  await wc.close();
+  step('wording: full by default, the summary chosen in the settings is remembered');
+
+  // ---------- Erase everything: asked twice, the second time by typing ----------
+  const { context: ec, page: ep } = await open(
+    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    'erase all',
+  );
+  await ep.addInitScript(() => {
+    if (sessionStorage.getItem('erased')) return;
+    localStorage.setItem('pastpaper:guideSeen', '1');
+    localStorage.setItem('other-project:keep', 'yes');
+  });
+  await ep.goto(`${url}#/course/infi2`);
+  await ep.getByRole('heading', { level: 1 }).waitFor();
+  await ep.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  await ep.getByRole('dialog').getByRole('button', { name: 'מחיקת כל הנתונים' }).click();
+  const sure = ep.getByRole('alertdialog').getByRole('button', { name: 'מחיקת הכול' });
+  assert.ok(await sure.isDisabled(), 'the red button waits for the word');
+  await ep.getByRole('alertdialog').getByRole('textbox').fill('מחיקה');
+  assert.ok(await sure.isEnabled(), 'the word unlocks it');
+  await ep.getByRole('alertdialog').getByRole('button', { name: 'ביטול' }).click();
+  assert.equal(
+    await ep.evaluate(() => localStorage.getItem('pastpaper:guideSeen')),
+    '1',
+    'cancel keeps everything',
+  );
+  await ep.evaluate(() => sessionStorage.setItem('erased', '1'));
+  await ep.getByRole('dialog').getByRole('button', { name: 'מחיקת כל הנתונים' }).click();
+  await ep.getByRole('alertdialog').getByRole('textbox').fill('מחיקה');
+  await sure.click();
+  await ep.waitForFunction(() => !location.hash);
+  await ep.getByRole('heading', { level: 1 }).waitFor();
+  assert.deepEqual(
+    await ep.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('pastpaper:'))),
+    [],
+    'everything of the site is gone',
+  );
+  assert.equal(
+    await ep.evaluate(() => localStorage.getItem('other-project:keep')),
+    'yes',
+    "another project's storage is left alone",
+  );
+  await ec.close();
+  step('erase all: asked by typing, cancel keeps, confirm clears the site and only the site');
+
+  // ---------- Two tabs ----------
+  // What one tab saves reaches the other, so a mark made in either never erases the other's.
+  const { context: twoTabs, page: tabA } = await open(
+    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    'two tabs',
+  );
+  await tabA.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  const exams = `${url}#/course/discrete?tab=exams`;
+  await tabA.goto(exams);
+  const tabB = await twoTabs.newPage();
+  await tabB.goto(exams);
+  const markDone = async (page, n) => {
+    await page.locator('.study-menu-button:visible').nth(n).click();
+    await page.getByRole('menuitemcheckbox').first().click();
+  };
+  await markDone(tabB, 0);
+  await markDone(tabA, 1);
+  const saved = await tabA.evaluate(() => localStorage.getItem('pastpaper:progress_80181'));
+  assert.equal(JSON.parse(saved ?? '[]').length, 2, `both tabs' marks are kept: ${saved}`);
+  await tabA.getByRole('button', { name: 'הסרת סינון השנים' }).click();
+  await tabB.getByRole('button', { name: 'הסרת סינון השנים' }).waitFor({ state: 'detached' });
+  await tabA.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  await tabA.getByRole('dialog').getByRole('button', { name: 'כהה' }).click();
+  await tabB.waitForFunction(() => document.documentElement.hasAttribute('data-dark'));
+  await twoTabs.close();
+  step('two tabs: a mark made in one is kept when the other marks; the years and theme follow');
+
+  // ---------- Storage refused ----------
+  // Some browsers refuse storage outright (cookies blocked) or refuse to save (a full quota):
+  // the site still works for the visit, it only forgets.
+  for (const [name, refuse] of [
+    [
+      'blocked',
+      () =>
+        Object.defineProperty(window, 'localStorage', {
+          get: () => {
+            throw new DOMException('denied', 'SecurityError');
+          },
+        }),
+    ],
+    [
+      'full',
+      () => {
+        Storage.prototype.setItem = () => {
+          throw new DOMException('full', 'QuotaExceededError');
+        };
+      },
+    ],
+  ]) {
+    const { context: refused, page: rp } = await open(
+      { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+      `storage ${name}`,
+    );
+    await rp.addInitScript(refuse);
+    await rp.goto(url);
+    await rp.locator('.course-card').first().waitFor();
+    await rp.goto(`${url}#/course/discrete?tab=exams`);
+    const skip = rp.getByRole('button', { name: 'דלגו' });
+    if (await skip.isVisible()) await skip.click();
+    await rp.locator('.study-menu-button:visible').first().click();
+    await rp.getByRole('menuitemcheckbox').first().click();
+    await rp.getByRole('button', { name: 'הסרת סינון השנים' }).click();
+    await rp.getByRole('button', { name: 'הגדרות', exact: true }).click();
+    await rp.getByRole('dialog').getByRole('button', { name: 'כהה' }).click();
+    await rp.waitForFunction(() => document.documentElement.hasAttribute('data-dark'));
+    await refused.close();
+  }
+  step('storage refused: blocked or full, the site opens and every choice works for the visit');
+
+  // ---------- A small phone ----------
+  // On 320 pixels a number in the mix bar shows whole or not at all: a cut "11%" reads "1%".
+  const { context: small, page: sp } = await open(
+    { viewport: { width: 320, height: 640 }, locale: 'he-IL' },
+    'small phone',
+  );
+  await sp.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  for (const id of ['discrete', 'algebra2', 'infi2']) {
+    await sp.goto(`${url}#/course/${id}?tab=insights`);
+    await sp.locator('.ask-bar').first().waitFor();
+    const cut = await sp.$$eval('.ask-bar .ask-part', (parts) =>
+      parts
+        .filter((p) => p.textContent && p.scrollWidth > p.clientWidth)
+        .filter((p) => [...p.children].every((c) => getComputedStyle(c).display !== 'none'))
+        .map((p) => p.textContent),
+    );
+    assert.deepEqual(cut, [], `${id}: numbers cut in the mix bar`);
+    assert.equal(await sp.getByRole('main').count(), 1, `${id}: one main landmark`);
+    await noOverflow(sp, `${id} insights at 320`);
+  }
+  // The Exams list and an open exam: a control clipped by its row, or a short label broken
+  // onto two lines, does not widen the page, so noOverflow alone misses it.
+  const cramped = (selector) =>
+    sp.$$eval(selector, (els) =>
+      els
+        .filter((el) => el.getBoundingClientRect().width > 0)
+        .filter((el) => {
+          const box = el.getBoundingClientRect();
+          // The label's text lines, by where each run of text starts: a minimum height or an
+          // icon makes a button tall without breaking its label.
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          const tops = [];
+          for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            for (const rect of range.getClientRects()) if (rect.width) tops.push(rect.top);
+          }
+          const lines = tops.length ? Math.max(...tops) - Math.min(...tops) : 0;
+          return box.left < 0 || box.right > innerWidth || lines > 4;
+        })
+        .map((el) => el.textContent.trim()),
+    );
+  await sp.goto(`${url}#/course/infi2?tab=exams`);
+  await sp.locator('.exams-order .sort-button').waitFor();
+  assert.deepEqual(await cramped('.exams-order button'), [], 'exams list toolbar at 320');
+  await sp.locator('.exam-item').first().click();
+  await sp.locator('.paper-nav').waitFor();
+  assert.deepEqual(
+    await cramped('.paper-back, .paper-pager.is-compact button'),
+    [],
+    'exam pager at 320',
+  );
+  await noOverflow(sp, 'infi2 exam at 320');
+  // A long formula of the paper's wording (a set of sixteen strings, a matrix set) breaks into
+  // lines or scrolls inside its line; it never pushes a card past the screen.
+  for (const [id, code] of [
+    ['discrete', '2018w_א_I'],
+    ['algebra2', '2017s_א_I'],
+  ]) {
+    await sp.addInitScript(
+      (course) => localStorage.setItem(`pastpaper:yearFrom:${course}`, '0'),
+      id === 'discrete' ? '80181' : '80135',
+    );
+    await sp.goto(`${url}#/course/${id}?tab=exams&exam=${encodeURIComponent(code)}`);
+    await sp.reload();
+    await sp.locator('.paper-question').first().waitFor();
+    // The setting that opens every question in full, for the small phone to check.
+    await sp.evaluate(() => localStorage.removeItem('pastpaper:wording'));
+    await sp.reload();
+    await sp.locator('.paper-question').first().waitFor();
+    await noOverflow(sp, `${id} ${code} full wording at 320`);
+  }
+  step('small phone: long formulas of the full wording stay inside the card');
+  await small.close();
+  step('small phone: the mix bar shows each number whole or not at all, nothing wider than 320');
+
+  // ---------- Offline ----------
+  // A context of its own: request interception would bypass the service worker.
+  const offline = await browser.newContext({ locale: 'he-IL' });
+  const off = await offline.newPage();
+  off.on('pageerror', (error) => problems.push(`offline: ${error.message}`));
+  await off.goto(url);
+  await off.evaluate(() => navigator.serviceWorker.ready);
+  await off.reload();
+  await off.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await offline.setOffline(true);
+  await off.goto(`${url}#/course/algebra2?tab=search`);
+  await off.reload();
+  await off.getByRole('heading', { level: 1 }).waitFor();
+  await off.locator('.katex').first().waitFor();
+  const fonts = await off.evaluate(async () => {
+    const faces = await document.fonts.load('700 16px Heebo', 'אבג');
+    const saved = await (await caches.open('question-index-v1')).keys();
+    return { loaded: faces.length, saved: saved.filter((r) => r.url.endsWith('.woff2')).length };
+  });
+  assert.ok(fonts.loaded > 0 && fonts.saved > 0, `fonts work offline: ${JSON.stringify(fonts)}`);
+  await offline.close();
+  step('offline: a course opens from the saved copy, formulas and fonts included');
+
+  // ---------- Evening ----------
+  // Built late in the day, a new plan starts tomorrow unless the student says today.
+  const { context: evening, page: ev } = await open(
+    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    'evening',
+    20,
+  );
+  await ev.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  await ev.goto(`${url}#/course/discrete?tab=practice`);
+  const evPlan = ev.locator('.plan');
+  const starts = evPlan.getByRole('group', { name: 'מתי מתחילים?' });
+  const evDay = await ev.evaluate(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 12);
+    const pad = (v) => String(v).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  });
+  await pickDay(evPlan, 'תאריך המבחן', evDay);
+  const tomorrowChip = starts.getByRole('button', { name: 'מחר' });
+  assert.equal(await tomorrowChip.getAttribute('aria-pressed'), 'true', 'tomorrow by default');
+  await evPlan.getByRole('button', { name: 'בניית התוכנית' }).click();
+  await evPlan.getByText('היום יום חופש', { exact: false }).waitFor();
+  // Said today, it starts today.
+  await evPlan.getByRole('button', { name: 'ניהול התוכנית' }).click();
+  await evPlan.getByRole('menuitem', { name: 'מחיקת התוכנית' }).click();
+  await pickDay(evPlan, 'תאריך המבחן', evDay);
+  await starts.getByRole('button', { name: 'היום' }).click();
+  await evPlan.getByRole('button', { name: 'בניית התוכנית' }).click();
+  await evPlan.getByRole('button', { name: 'להתחיל את היום' }).waitFor();
+  await evening.close();
+  step('evening: a new plan starts tomorrow unless the student says today');
+}
