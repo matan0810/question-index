@@ -4876,9 +4876,10 @@ export const EXAMS: ExamEntry[] = [
     moed: 'א',
     semester: 'spring',
     date: '04.07.17',
+    lecturers: ["פרופ' יורם לסט"],
     duration_hours: 3,
     total_points: 102,
-    verified: false,
+    verified: true,
     parts: [
       {
         name: 'פרק א',
@@ -4910,6 +4911,9 @@ export const EXAMS: ExamEntry[] = [
         points: 30,
         summary:
           '$\\sum a_n\\to A$, $\\sum b_n\\to B$ בהחלט — מכפלות $a_j b_k$ מסודרות מתכנסות ל-$AB$',
+        wording: {
+          text: 'יהיו $\\sum_{n=1}^{\\infty}a_n$ ו-$\\sum_{n=1}^{\\infty}b_n$ שני טורים המתכנסים בהחלט ל-$A$ ו-$B$ בהתאמה.\nהוכיחו שכל טור המורכב מכל המכפלות $a_j b_k$ מסודרות בסדר כלשהו הוא טור מתכנס בהחלט שסכומו שווה למכפלה $A\\cdot B$.',
+        },
       },
       {
         id: 'א2',
@@ -4918,6 +4922,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'func_sequences',
         points: 30,
         summary: '$f_n\\to f$ במ"ש, כל $f_n$ רציפה ב-$x_0$ ⟹ $f$ רציפה ב-$x_0$',
+        wording: {
+          text: 'יהיו $a,b\\in\\mathbb{R}$ כך ש-$a<b$, ותהי $(f_n)_{n=1}^{\\infty}$ סדרה של פונקציות על $[a,b]$ המתכנסת במידה שווה על $[a,b]$ לפונקציה גבולית $f$. נניח שעבור נקודה כלשהי $x_0\\in[a,b]$ מתקיים שלכל $n$ טבעי $f_n$ רציפה ב-$x_0$.\nהוכיחו שגם $f$ רציפה ב-$x_0$.',
+        },
       },
       {
         id: 'ב3',
@@ -4926,6 +4933,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'series_basic',
         points: 30,
         summary: '$x_{n+1}=x_n+f(x_n)/n$ — מונוטוניות, $x_n=\\sum f(x_k)/k$, $\\lim=\\infty$',
+        wording: {
+          text: 'נתונה פונקציה רציפה $f:[0,\\infty)\\to(0,\\infty)$ (כלומר $f(x)>0$ עבור כל $x\\ge0$).\nנגדיר סדרה ע"י $x_1=0$ ו-$x_{n+1}=x_n+\\frac{1}{n}f(x_n)$.\nא. (8 נקודות) הוכיחו ש-$(x_n)_{n=1}^{\\infty}$ מונוטונית עולה ממש.\nב. (8 נקודות) הוכיחו שלכל $2\\le n\\in\\mathbb{N}$ מתקיים: $x_n=\\sum_{k=1}^{n-1}\\frac{1}{k}f(x_k)$.\nג. (10 נקודות) הניחו בשלילה ש-$(x_n)_{n=1}^{\\infty}$ חסומה והראו שהנחה זו וסעיף ב\' מובילים לסתירה.\nד. (4 נקודות) הוכיחו ש-$\\lim_{n\\to\\infty}x_n=\\infty$.',
+        },
       },
       {
         id: 'ב4',
@@ -4935,6 +4945,9 @@ export const EXAMS: ExamEntry[] = [
         topics: ['int_series_link'],
         points: 30,
         summary: '$f$ מונוטונית — $\\frac{1}{n}\\sum f(k/n) \\leq \\int f$, $\\lim=\\int f$',
+        wording: {
+          text: 'נתונה $f:[0,1)\\to\\mathbb{R}$ פונקציה מונוטונית עולה ואי-שלילית כך ש-$\\int_0^1 f(x)\\,dx$ מתכנס.\nא. (12 נקודות) הוכיחו שלכל $2\\le n\\in\\mathbb{N}$ מתקיים: $\\frac{1}{n}\\sum_{k=0}^{n-2}f\\left(\\frac{k}{n}\\right)\\le\\int_0^1 f(x)\\,dx$.\nב. (12 נקודות) יהי $0<\\delta<1$. הוכיחו ש-$\\liminf_{n\\to\\infty}\\left(\\frac{1}{n}\\sum_{k=0}^{n-2}f\\left(\\frac{k}{n}\\right)\\right)\\ge\\int_0^{1-\\delta}f(x)\\,dx$.\nג. (6 נקודות) הסיקו ש-$\\lim_{n\\to\\infty}\\left(\\frac{1}{n}\\sum_{k=0}^{n-2}f\\left(\\frac{k}{n}\\right)\\right)=\\int_0^1 f(x)\\,dx$.',
+        },
       },
       {
         id: 'ג5',
@@ -4944,6 +4957,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'uniform_continuity',
         points: 7,
         summary: 'פונקציה שאינה רציפה במ"ש בקטע פתוח',
+        wording: {
+          text: 'תהי $f:(a,b)\\to\\mathbb{R}$ פונקציה המקיימת: $\\forall K\\in\\mathbb{R}\\ \\exists x_1,x_2\\in(a,b)\\ \\ |f(x_1)-f(x_2)|>K|x_1-x_2|$.\nאזי $f$ איננה רציפה במידה שווה ב-$(a,b)$.',
+        },
       },
       {
         id: 'ג6',
@@ -4953,6 +4969,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'derivatives',
         points: 7,
         summary: "$f$ גזירה ברציפות, $\\lim x\\cdot f'(x)=1 \\Rightarrow \\lim f(x)=\\infty$",
+        wording: {
+          text: "תהי $f:(0,\\infty)\\to\\mathbb{R}$ פונקציה גזירה ברציפות המקיימת: $\\lim_{x\\to\\infty}\\left(x f'(x)\\right)=1$. אזי $\\lim_{x\\to\\infty}f(x)=\\infty$.",
+        },
       },
       {
         id: 'ג7',
@@ -4962,6 +4981,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'series_pos',
         points: 7,
         summary: '$p_n$ עולה חיובי — $\\sum 1/p_n^n$ מתכנס $\\Leftrightarrow$ קיים $k$: $p_k>1$',
+        wording: {
+          text: 'תהי $(p_n)_{n=1}^{\\infty}$ סדרה מונוטונית עולה ממש של מספרים ממשיים חיוביים.\nאזי הטור $\\sum_{n=1}^{\\infty}\\frac{1}{p_n^n}$ מתכנס אם ורק אם קיים $k\\in\\mathbb{N}$ כך ש-$1<p_k$.',
+        },
       },
       {
         id: 'ג8',
@@ -4970,9 +4992,13 @@ export const EXAMS: ExamEntry[] = [
         closed: 'multi',
         topic: 'integration_techniques',
         points: 7,
-        summary: 'בחרו את ערכו של $\\int_0^1 \\ln(1+x^2)\\,dx$',
+        summary: 'הטענה $\\int_0^1 \\ln(1+x^2)\\,dx=\\ln 2+\\frac{\\pi}{4}-2$ — אמת או שקר',
         check:
           'no library scan; the earlier summary gave ln 2 + π/4 − 2, but the value is ln 2 + π/2 − 2',
+        answer: 'שקר: הערך הוא $\\ln 2+\\frac{\\pi}{2}-2$',
+        wording: {
+          text: '$\\int_0^1\\ln\\left(1+x^2\\right)dx=\\ln(2)+\\frac{\\pi}{4}-2$.',
+        },
       },
       {
         id: 'ג9',
@@ -4982,6 +5008,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'improper_int',
         points: 7,
         summary: '$\\lim f=L\\in\\mathbb{R}$, $\\int_1^\\infty f$ מתכנס ⟹ $L=0$',
+        wording: {
+          text: 'תהי $f:[1,\\infty)\\to\\mathbb{R}$ פונקציה רציפה כך ש-$\\lim_{x\\to\\infty}f(x)=L\\in\\mathbb{R}$. אם $\\int_1^\\infty f(x)\\,dx$ מתכנס, אזי $L=0$.',
+        },
       },
       {
         id: 'ג10',
@@ -4991,6 +5020,9 @@ export const EXAMS: ExamEntry[] = [
         topic: 'power_series',
         points: 7,
         summary: '$\\sum a_n x^n$ עם $R>0$, $a_n\\neq 0$ ⟹ ל-$\\sum x^n/a_n$ יש רדיוס $1/R$',
+        wording: {
+          text: 'יהי $\\sum_{n=0}^{\\infty}a_n x^n$ טור חזקות בעל רדיוס התכנסות $0<R\\in\\mathbb{R}$. נניח בנוסף כי $a_n\\neq0$ לכל $n$ טבעי.\nאזי לטור החזקות $\\sum_{n=0}^{\\infty}\\frac{1}{a_n}x^n$ יש רדיוס התכנסות $\\frac{1}{R}$.',
+        },
       },
     ],
   },

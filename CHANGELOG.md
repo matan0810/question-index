@@ -17,6 +17,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Fixed
 
+- Calculus 2, 2017 (A): the paper itself came to hand, so the exam now has its full wording, its lecturer, and is marked verified. Question 8 is the statement "∫₀¹ ln(1+x²)dx = ln 2 + π/4 − 2" (true or false; it is false, the value has π/2).
 - Discrete 2016 (winter, B), question 3: the relation is "b is divisible by 4a" (it read the
   other way round), which makes it a partial order as the question says; the exam is now marked
   verified.
