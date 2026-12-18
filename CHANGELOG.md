@@ -9,6 +9,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Fixed
+
+- In the settings, the theme and wording choices are one line each, with the choices below the
+  name, instead of crowding two lines on a phone.
+
 ## [1.14.3] - 2026-12-18
 
 ### Added

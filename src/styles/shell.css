@@ -1401,3 +1401,20 @@ button.filter-chip[aria-expanded='true'] {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+/* A choice among two or three: its name on one line, the choices below it, side by side
+   and never wrapped, so the row is never two crowded lines. */
+.settings-row.is-stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.settings-row.is-stacked .theme-choice {
+  display: flex;
+}
+.settings-row.is-stacked .theme-choice button {
+  flex: 1;
+  justify-content: center;
+  white-space: nowrap;
+  padding-inline: 8px;
+}
