@@ -11,11 +11,12 @@ export default function FamilyLink({ questionKey }: { questionKey: string }) {
     <button
       type="button"
       className="reset-button family-link"
-      title={STRINGS.familyLinkTitle}
+      title={`${STRINGS.familyLinkLabel} ${examCountText(family.examCount)}. ${STRINGS.familyLinkTitle}`}
+      aria-label={`${STRINGS.familyLinkLabel} ${examCountText(family.examCount)}`}
       onClick={() => goToFamily(family.trap.id)}
     >
       <Icon name="repeat" size={13} />
-      {STRINGS.familyLinkLabel} {examCountText(family.examCount)}
+      {family.examCount}
     </button>
   );
 }

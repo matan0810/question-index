@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import { usePopover } from '../../hooks/usePopover';
 import type { LabelKey } from '../../hooks/useLabels';
 import { STRINGS } from '../../strings';
+import type { QuestionWording } from '../../hooks/useQuestionWording';
 import Icon, { type IconName } from '../ui/Icon';
 
 export interface StudyMarks {
@@ -15,6 +16,8 @@ export interface StudyMarks {
 
 interface Props extends StudyMarks {
   questionKey: string;
+  /** The question's wording, when it has one: turned from here, away from the text. */
+  wording?: QuestionWording | null;
 }
 
 // The three marks a student puts on a question (done, hard, for later), behind one small
@@ -26,6 +29,7 @@ export default function StudyMenu({
   hasLabel,
   toggleLabel,
   report,
+  wording,
 }: Props) {
   const { open, setOpen, root, button } = usePopover<HTMLSpanElement>();
   // The menu opens toward the middle of the screen, wherever the row puts its button.
@@ -107,6 +111,26 @@ export default function StudyMenu({
               {item.label}
             </button>
           ))}
+          {wording && (
+            <>
+              <span className="study-menu-separator" role="separator" />
+              <button
+                type="button"
+                role="menuitem"
+                className="study-menu-item is-wording"
+                onClick={() => {
+                  setOpen(false);
+                  button.current?.focus();
+                  wording.toggle();
+                }}
+              >
+                <span className="study-menu-mark" aria-hidden="true">
+                  <Icon name="document" size={15} />
+                </span>
+                {wording.full ? STRINGS.wordingShort : STRINGS.wordingFull}
+              </button>
+            </>
+          )}
           {report && (
             <>
               <span className="study-menu-separator" role="separator" />

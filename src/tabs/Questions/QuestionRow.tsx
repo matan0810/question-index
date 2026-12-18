@@ -1,3 +1,4 @@
+import { useQuestionWording } from '../../hooks/useQuestionWording';
 import { useState, type CSSProperties } from 'react';
 import QuestionContent from '../../components/question/QuestionContent';
 import type { QuestionLinks } from '../../components/question/QuestionTags';
@@ -28,6 +29,7 @@ interface Props extends QuestionLinks {
 export default function QuestionRow(props: Props) {
   const { found, color, goToExam, study, reserved, covering, focus = null, ...links } = props;
   const { exam, question: q, key } = found;
+  const wording = useQuestionWording(Boolean(q.wording));
   const done = study?.isDone(key) ?? false;
   // Shown until the list is left: a reserved question is covered again the next time.
   const [shown, setShown] = useState(false);
@@ -65,13 +67,14 @@ export default function QuestionRow(props: Props) {
           study={study}
           cover={covered ? { onShow: () => setShown(true) } : null}
           focus={focus}
+          wording={wording}
           {...links}
         />
       </div>
       <div className="question-row-side">
         {q.points !== undefined && <span className="paper-points">{pointsText(q.points)}</span>}
         {reserved && covering && <CoverToggle covered={!shown} toggle={() => setShown(!shown)} />}
-        {study && <StudyMenu questionKey={key} {...study} />}
+        {study && <StudyMenu questionKey={key} {...study} wording={wording} />}
       </div>
     </li>
   );

@@ -1,3 +1,4 @@
+import { useQuestionWording } from '../../hooks/useQuestionWording';
 import type { Cover } from '../../components/question/CoveredText';
 import type { CSSProperties } from 'react';
 import QuestionContent from '../../components/question/QuestionContent';
@@ -28,6 +29,7 @@ interface Props extends PaperContext {
 // study mode the student's marks.
 export default function PaperQuestion(props: Props) {
   const { exam, question: q, chapterColor, study, cover, fullAll, ...links } = props;
+  const wording = useQuestionWording(!q.missing && Boolean(q.wording), fullAll);
   if (q.missing)
     return (
       <li className="paper-question is-missing">
@@ -62,13 +64,13 @@ export default function PaperQuestion(props: Props) {
           question={q}
           study={study}
           cover={cover}
-          fullAll={fullAll}
+          wording={wording}
           {...links}
         />
       </div>
       <div className="paper-side">
         {q.points !== undefined && <span className="paper-points">{pointsText(q.points)}</span>}
-        {study && <StudyMenu questionKey={key} {...study} />}
+        {study && <StudyMenu questionKey={key} {...study} wording={wording} />}
       </div>
     </li>
   );

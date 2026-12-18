@@ -9,6 +9,12 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- A question's head is lighter: a question that recurs shows only its mark and the number of
+  exams (the words appear on hover), so topics, type and recurrence fit one line; and
+  "לנוסח המלא" / "לתקציר" moved from under the text into the question's ⋯ menu.
+
 ### Fixed
 
 - In the settings, the theme and wording choices are one line each, with the choices below the

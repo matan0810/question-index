@@ -479,19 +479,28 @@ async function main() {
   await page.locator('.paper-question').first().waitFor();
   const coveredOver = page.locator('.covered-over');
   for (let i = 0; i < 6 && (await coveredOver.count()); i++) await coveredOver.first().click();
-  const wordingToggle = page.locator('.question-wording-toggle').first();
-  await wordingToggle.waitFor();
-  const paperQuestion = page.locator('.paper-question', { has: wordingToggle }).first();
+  // Turned from the card's own menu; the card starts as the seeded setting says (the summary).
+  const paperQuestion = page
+    .locator('.paper-question', { has: page.locator('[data-wording]') })
+    .first();
+  await paperQuestion.locator('[data-wording]').waitFor();
+  const wordingOf = () =>
+    paperQuestion.locator('[data-wording]').first().getAttribute('data-wording');
+  const turnWording = async (to) => {
+    await paperQuestion.locator('.study-menu-button').click();
+    await page.getByRole('menuitem', { name: to === 'full' ? 'לנוסח המלא' : 'לתקציר' }).click();
+  };
+  assert.equal(await wordingOf(), 'short', 'the seeded setting is the summary');
   const short = await paperQuestion.locator('.question-text').first().innerText();
-  await wordingToggle.click();
+  await turnWording('full');
   await page.waitForFunction(
     (before) =>
       document.querySelector('.paper-question .question-text')?.textContent.length > before.length,
     short,
     { timeout: 3000 },
   );
-  assert.equal(await wordingToggle.getAttribute('aria-pressed'), 'true');
-  await wordingToggle.click();
+  assert.equal(await wordingOf(), 'full');
+  await turnWording('short');
   assert.equal(
     await paperQuestion.locator('.question-text').first().innerText(),
     short,
@@ -503,7 +512,8 @@ async function main() {
   await page.goto(`${url}#/course/discrete?tab=exams&exam=${encodeURIComponent('2017w_א_I')}`);
   await page.locator('.paper-question').first().waitFor();
   for (let i = 0; i < 6 && (await coveredOver.count()); i++) await coveredOver.first().click();
-  await page.locator('.paper-question .question-wording-toggle').first().click();
+  await page.locator('.paper-question .study-menu-button').first().click();
+  await page.getByRole('menuitem', { name: 'לנוסח המלא' }).click();
   const figure = page.locator('.paper-question .question-figure svg[role="img"]').first();
   await figure.waitFor({ timeout: 3000 });
   assert.ok((await figure.getAttribute('aria-label'))?.trim(), 'the figure is described');
@@ -513,26 +523,19 @@ async function main() {
   // The whole exam at once: one button on the paper turns every card to its full wording.
   const wholeExam = page.locator('.paper-wording');
   await wholeExam.waitFor({ timeout: 3000 });
-  const toggles = page.locator('.paper-question .question-wording-toggle');
+  const allWording = (state) =>
+    page.waitForFunction(
+      (want) =>
+        [...document.querySelectorAll('.paper-question [data-wording]')].every(
+          (el) => el.getAttribute('data-wording') === want,
+        ),
+      state,
+      { timeout: 3000 },
+    );
   await wholeExam.click();
-  await page.waitForFunction(
-    () =>
-      [...document.querySelectorAll('.paper-question .question-wording-toggle')].every(
-        (b) => b.getAttribute('aria-pressed') === 'true',
-      ),
-    null,
-    { timeout: 3000 },
-  );
+  await allWording('full');
   await wholeExam.click();
-  await page.waitForFunction(
-    () =>
-      [...document.querySelectorAll('.paper-question .question-wording-toggle')].every(
-        (b) => b.getAttribute('aria-pressed') === 'false',
-      ),
-    null,
-    { timeout: 3000 },
-  );
-  assert.ok(await toggles.count(), 'the cards have their own toggles');
+  await allWording('short');
   assert.ok(
     await page.locator('.paper-question .print-only .question-figure svg').count(),
     'printing always carries the paper wording',
@@ -1756,18 +1759,18 @@ async function main() {
   await wp.locator('.paper-question').first().waitFor();
   for (let i = 0; i < 6 && (await wp.locator('.covered-over').count()); i++)
     await wp.locator('.covered-over').first().click();
-  const wToggle = wp.locator('.paper-question .question-wording-toggle').first();
-  await wToggle.waitFor();
-  assert.equal(await wToggle.getAttribute('aria-pressed'), 'true', 'full wording by default');
+  const wState = () =>
+    wp.locator('.paper-question [data-wording]').first().getAttribute('data-wording');
+  await wp.locator('.paper-question [data-wording]').first().waitFor();
+  assert.equal(await wState(), 'full', 'full wording by default');
   await wp.getByRole('button', { name: 'הגדרות', exact: true }).click();
   await wp.getByRole('dialog').getByRole('button', { name: 'תקציר', exact: true }).click();
   await wp.keyboard.press('Escape');
   await wp.waitForFunction(() => !/[?&]settings=/.test(location.hash));
   await wp.waitForFunction(
     () =>
-      document
-        .querySelector('.paper-question .question-wording-toggle')
-        ?.getAttribute('aria-pressed') === 'false',
+      document.querySelector('.paper-question [data-wording]')?.getAttribute('data-wording') ===
+      'short',
     null,
     { timeout: 3000 },
   );
@@ -1775,15 +1778,8 @@ async function main() {
   await wp.locator('.paper-question').first().waitFor();
   for (let i = 0; i < 6 && (await wp.locator('.covered-over').count()); i++)
     await wp.locator('.covered-over').first().click();
-  await wp.locator('.paper-question .question-wording-toggle').first().waitFor();
-  assert.equal(
-    await wp
-      .locator('.paper-question .question-wording-toggle')
-      .first()
-      .getAttribute('aria-pressed'),
-    'false',
-    'the summary choice is remembered',
-  );
+  await wp.locator('.paper-question [data-wording]').first().waitFor();
+  assert.equal(await wState(), 'short', 'the summary choice is remembered');
   await wc.close();
   step('wording: full by default, the summary chosen in the settings is remembered');
 
@@ -1965,8 +1961,10 @@ async function main() {
     await sp.goto(`${url}#/course/${id}?tab=exams&exam=${encodeURIComponent(code)}`);
     await sp.reload();
     await sp.locator('.paper-question').first().waitFor();
-    const toggles = sp.locator('.question-wording-toggle[aria-pressed="false"]');
-    for (let i = 0; i < 40 && (await toggles.count()); i++) await toggles.first().click();
+    // The setting that opens every question in full, for the small phone to check.
+    await sp.evaluate(() => localStorage.removeItem('pastpaper:wording'));
+    await sp.reload();
+    await sp.locator('.paper-question').first().waitFor();
     await noOverflow(sp, `${id} ${code} full wording at 320`);
   }
   step('small phone: long formulas of the full wording stay inside the card');
