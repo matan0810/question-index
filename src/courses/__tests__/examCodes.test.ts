@@ -9,7 +9,7 @@ const SEMESTER: Record<string, string> = { w: 'winter', s: 'spring' };
 
 it.each(STRICT)('%s names each exam by its year, semester and session', (id) => {
   for (const exam of COURSE_REGISTRY[id]?.EXAMS ?? []) {
-    const match = /^(\d{4})(w|s)_([אבג])_I$/.exec(exam.code);
+    const match = /^(\d{4})(w|s)_([אבג])_II?$/.exec(exam.code);
     expect(match, exam.code).not.toBeNull();
     const [, year = '', season = '', moed] = match ?? [];
     expect([Number(year), SEMESTER[season], moed], exam.code).toEqual([

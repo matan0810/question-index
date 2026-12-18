@@ -7710,7 +7710,7 @@ export const EXAMS: ExamEntry[] = [
     lecturers: ['ד"ר מוריה סיגרון'],
     duration_hours: 3,
     total_points: 100,
-    verified: false,
+    verified: true,
     parts: [
       {
         name: 'כל השאלות',
@@ -7742,7 +7742,7 @@ export const EXAMS: ExamEntry[] = [
         topic: 'cardinality',
         points: 8,
         summary:
-          'השלימו $<$, $>$ או $=$ בין העוצמות (ללא נימוק): $|\\mathbb{N}|$ מול $|\\mathbb{Q}|$; $|\\mathbb{R}\\setminus\\mathbb{Q}|$ מול $|(0,1)|$; $|\\{a+b\\sqrt{2}: a,b\\in\\mathbb{Q}\\}|$ מול $|\\{x+\\pi: x\\in\\mathbb{R}\\}|$; $|(\\mathbb{Q}\\cap(0,1))\\times\\mathbb{Q}|$ מול $|((0,1)\\times\\mathbb{Q})\\cap\\mathbb{Q}|$.',
+          'השלימו $<$, $>$ או $=$ בין העוצמות (ללא נימוק): $|\\mathbb{N}|$ מול $|\\mathbb{Q}|$; $|\\mathbb{R}\\setminus\\mathbb{Q}|$ מול $|[0,1)|$; $|\\{a+b\\sqrt{2}: a,b\\in\\mathbb{Q}\\}|$ מול $|\\{x+\\pi: x\\in\\mathbb{R}\\}|$; $|(\\mathbb{Q}\\cap(0,1))\\times\\mathbb{Q}|$ מול $|((0,1)\\times\\mathbb{Q})\\cap\\mathbb{Q}|$.',
         wording: {
           text: 'השלימו את הרווחים הבאים באמצעות הסימנים $<$, $>$ או $=$ בהתאם לתשובה הנכונה. אין צורך לנמק.\nא) $|\\mathbb{N}|\\ \\_\\_\\_\\ |\\mathbb{Q}|$\nב) $|\\mathbb{R}\\setminus\\mathbb{Q}|\\ \\_\\_\\_\\ |[0,1)|$\nג) $|\\{a+b\\sqrt2:a,b\\in\\mathbb{Q}\\}|\\ \\_\\_\\_\\ |\\{x+\\pi:x\\in\\mathbb{R}\\}|$\nד) $|(\\mathbb{Q}\\cap(0,1))\\times\\mathbb{Q}|\\ \\_\\_\\_\\ |((0,1)\\times\\mathbb{Q})\\cap\\mathbb{Q}|$',
         },
