@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-19
+
 ### Added
 
 - Signing in with Google, optional: "התחברות" beside the settings. Signed in, the progress,
@@ -21,7 +23,6 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 - "מחיקת כל הנתונים" in the settings is now "מחיקת ההתקדמות שלי": it erases the progress only,
   never the settings, and when signed in it erases it from the account, on every device.
-
 - The courses now come from the server, where new exams and corrections are published without
   a new version of the site. While a course loads the page says "טוען…"; when the server cannot be reached, it says so and offers
   "לנסות שוב". Every course still opens offline, from the copy the device keeps.
