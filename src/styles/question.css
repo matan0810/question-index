@@ -346,8 +346,12 @@
   font: inherit;
   resize: vertical;
 }
+.send-actions {
+  justify-content: space-between;
+  align-items: center;
+}
 .report-private {
-  margin-block: 6px 0;
+  margin: 0;
   color: var(--subdued);
   font-size: 0.78em;
 }

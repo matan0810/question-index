@@ -416,8 +416,8 @@ owner, 2026-12-12). A second tap on an answer lets go of it. One button, "שלי
 answer or words, turns to "נשלח ✓" and the dialog closes by
 itself; at the hourly limit or with no connection, a line says so and the form stays for another
 try. Escape and a tap outside close it. A report is anonymous, signed in or not: it carries no
-account, name or address, and one quiet line under the words says so and asks for nothing
-personal ("נשלח ללא פרטים מזהים — נא לא להזין מידע אישי"). The rules both ends check are in
+account, name or address, and a quiet note beside the send button says so and asks for nothing
+personal ("אנונימי · בלי פרטים אישיים", the owner's option D, 2026-12-19: it adds no height). The rules both ends check are in
 `shared/report.ts`; once a day the new reports become a private issue (SERVER.md, "Reports").
 
 ### Study plan

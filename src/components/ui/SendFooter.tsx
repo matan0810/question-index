@@ -9,19 +9,20 @@ interface Props {
   onClose: () => void;
 }
 
-// The foot of a send dialog: a quiet line that what is sent names nobody, a line that says
-// what happened, and the one button, which sends, shows it is sending, and once sent closes.
+// The foot of a send dialog: a line that says what happened, then one row with a quiet note
+// that what is sent names nobody, beside the one button, which sends, shows it is sending, and
+// once sent closes (the owner's option D, 2026-12-19: the note adds no height).
 export default function SendFooter({ stage, ready, send, onClose }: Props) {
   const problem =
     stage === 'limited' ? STRINGS.reportLimited : stage === 'failed' ? STRINGS.reportFailed : '';
   const sent = stage === 'sent';
   return (
     <>
-      <p className="report-private">{STRINGS.reportPrivate}</p>
       <p className={problem ? 'report-note' : 'visually-hidden'} role="status">
         {problem || (sent ? STRINGS.reportThanks : '')}
       </p>
-      <div className="dialog-actions">
+      <div className="dialog-actions send-actions">
+        <p className="report-private">{STRINGS.reportPrivate}</p>
         <button
           type="button"
           className="pill-button"
