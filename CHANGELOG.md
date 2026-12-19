@@ -21,7 +21,6 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 ### Fixed
 
 - On a phone, the guest's top bar no longer rides over the course switcher.
-
 - A new screen (the privacy page, a course, the admin screen) opens at its top, not where
   the last one was scrolled to.
 

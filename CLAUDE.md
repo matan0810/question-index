@@ -260,7 +260,8 @@ told. Tools pinned to the cloud sessions' versions (Playwright) are never upgrad
   `api` in `package.json`.
 - **Commands:** `npm run dev` (local site), `npm run check` (types, lint, format, unit tests),
   `npm run build && npm run e2e` (browser test), `npm run bump -- patch|minor|major`
-  (release), `npm run data:pull` (the courses as the server serves them, for the tests).
+  (release), `npm run data:pull` (the dummy courses of `tests/fixtures/` for the tests, or
+  real ones with `COURSES_FILE`).
 - **Layout:** `src/courses/` a course as the site uses it and the data's checks; `src/api/`
   the server's calls; `src/utils/` pure logic over exams and questions;
   `src/hooks/` state (address, saved progress, filters); `src/math/` KaTeX; `src/pages/` the
@@ -277,9 +278,10 @@ told. Tools pinned to the cloud sessions' versions (Playwright) are never upgrad
   database; the site loads it from there, so data needs no release of the site. Exams are
   entered by reading the source PDF; an exam checked page by page against it is marked
   `verified: true`. A question is counted under every topic it touches (its `topic`, its
-  `topics` and each subpart's `topic`). The tests here run on the courses as the server serves
-  them (`npm run data:pull`). A new course needs its link card here (`node scripts/brand.ts`),
-  a `minor` release.
+  `topics` and each subpart's `topic`). The tests here and CI run on dummy courses
+  (`tests/fixtures/courses.json`: the real ones' structure, every text replaced, by
+  `scripts/make-fixture.ts`); paperfetch runs them on the real ones. A new course needs its
+  link card and a new fixture here (README, "Adding a course"), a `minor` release.
 - **Rules only this project has:**
   - All filters a user may want to share live in the address (`useUrlParam`); several params
     that change together change in one `setSearchParams` call, or the first is lost.

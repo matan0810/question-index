@@ -30,9 +30,14 @@ Live at https://matan0810.github.io/question-index/
   data). Must pass before any push.
 - `npm run build && npm run e2e`: the browser test.
 - `npm run bump -- patch|minor|major`: prepare a release (`CLAUDE.md`, section 9).
-- `npm run data:pull`: the courses as the server serves them, into `.data/` (never
-  committed), for the tests, the browser test and the brand files. `npm test` pulls them when
-  they are missing.
+- `npm run data:pull`: the courses the tests, the browser test and the brand files run on,
+  into `.data/` (never committed): the dummy courses of `tests/fixtures/courses.json`, or,
+  with `COURSES_FILE=<file>`, real ones (paperfetch's `out/courses.json`). `npm test` takes
+  them when they are missing.
+- `node scripts/make-fixture.ts <courses.json>`: the dummy courses again from real ones: their
+  ids, years, codes, tags and structure, with every text replaced by filler. No course is open
+  to a guest and CI holds no key, so CI runs on these; the real courses are checked by the same
+  tests in paperfetch before they are published.
 - `npm run data:report`: what each course's data still lacks (`DESIGN.md`, "Course data").
 - `npm run backtest`: how much of each past exam the study plan's order would have covered
   (`DESIGN.md`, "Study plan").
@@ -54,8 +59,9 @@ corrections need no release of the site.
    as kind `message` in the admin screen (`#/admin`).
 2. `npm run data:report` lists what a course's data still lacks. What is required and what is
    recommended: `DESIGN.md`, "Course data".
-3. Once a new course is published: `npm run data:pull`, then `node scripts/brand.ts` for its
-   link card, and commit the card (a `minor` release). The numbers on a card are those of the
+3. Once a new course is published: `COURSES_FILE=<paperfetch>/out/courses.json npm run
+data:pull`, `node scripts/brand.ts` for its link card and `node scripts/make-fixture.ts`
+   on the same file for the dummy courses, and commit both (a `minor` release). The numbers on a card are those of the
    day it was drawn; draw them again now and then.
 
 ## Layout
