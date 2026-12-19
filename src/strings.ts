@@ -436,7 +436,7 @@ export const STRINGS = {
   reportSending: 'שולחים…',
   reportSent: 'נשלח ✓',
   reportThanks: 'הדיווח נשלח, תודה',
-  reportPrivate: 'אנונימי · בלי פרטים אישיים',
+  reportPrivate: 'נא לא להזין פרטים אישיים',
   reportLimited: 'יותר מדי דיווחים. נסו שוב בעוד שעה.',
   reportFailed: 'לא נשלח. נסו שוב.',
   guideSkip: 'דלגו',

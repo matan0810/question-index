@@ -56,7 +56,7 @@ export async function run(ctx) {
   const dialog = rp.getByRole('dialog', { name: 'מה לא נכון?' });
   await dialog.waitFor();
   const sendButton = dialog.getByRole('button', { name: 'שליחה' });
-  await dialog.getByText('אנונימי · בלי פרטים אישיים').waitFor();
+  await dialog.getByText('נא לא להזין פרטים אישיים').waitFor();
   assert.ok(await sendButton.isDisabled(), 'nothing to send before an answer or words');
   // Words alone are enough, sent as "other"; emptied again, there is nothing to send.
   await dialog.getByRole('textbox').fill('מילים');
@@ -100,7 +100,7 @@ export async function run(ctx) {
   const write = rp.getByRole('dialog', { name: 'כתבו לנו' });
   await write.waitFor();
   const writeSend = write.getByRole('button', { name: 'שליחה' });
-  await write.getByText('אנונימי · בלי פרטים אישיים').waitFor();
+  await write.getByText('נא לא להזין פרטים אישיים').waitFor();
   assert.ok(await writeSend.isDisabled(), 'nothing to send before words');
   await write.getByRole('textbox').fill('המרצה השנה הוא אחר');
   await writeSend.click();

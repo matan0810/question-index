@@ -24,8 +24,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - Signed in, "מחיקת החשבון וההתקדמות שלי" deletes the account itself, with its progress, from
   the server and the device, and signs out every device. "מחיקת ההתקדמות שלי" stays apart: it
   erases the progress, from the account on every device when signed in, and keeps the account.
-- The report form and "כתבו לנו" say that what is sent names nobody, and ask for nothing
-  personal.
+- The report form and "כתבו לנו" ask, beside the send button, not to enter personal
+  details.
 
 ### Changed
 
