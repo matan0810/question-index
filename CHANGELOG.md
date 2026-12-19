@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-12-19
+
 ### Changed
 
 - Every course is for signed-in students: a guest sees the list, each course with its lock,
