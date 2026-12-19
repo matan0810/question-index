@@ -22,6 +22,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   "ביטול" undoes the choice.
 - The locked course's page is short: the course, "נדרשת התחברות" or "נדרשת הרשאה", and one
   action ("התחברות עם Google", or the account code with "שליחה במייל").
+- The privacy page: the profile picture's link is "not stored and not processed", and the
+  security section adds that the service is free and given as is.
 
 ### Fixed
 
