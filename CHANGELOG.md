@@ -9,6 +9,37 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- Each course can be open to everyone, to signed-in students only, to invited students only,
+  or to nobody, and show the full wording or the summaries only. A course you may not open is
+  listed with a lock ("למחוברים" or "בהרשאה"); opening it asks you to sign in, or shows your
+  account code to send for access.
+- Your account code in the settings, with a copy button: it names your account when you ask
+  for access to a course, and signs nobody in.
+- An admin screen for the site's operator: the courses' access and grants, the reports of
+  mistakes, and three counts (accounts, active accounts, reports waiting).
+
+### Changed
+
+- The footer is two short centred lines.
+- A shorter privacy page, which also mentions the course grants kept with an account.
+- Offline, only courses open to everyone are kept on the device.
+
+### Fixed
+
+- A first sign-in no longer loses what was practised as a guest in a course the account
+  already had: answered questions and marks are joined, and the account's choices kept.
+
+### Removed
+
+- The daily issue of new reports: they are read in the admin screen only.
+
+### Security
+
+- A course that is not open to everyone is never sent to whoever may not see it, never kept
+  by a shared cache or the offline copy, and its numbers are left out of the list.
+
 ## [1.15.0] - 2026-12-19
 
 ### Added

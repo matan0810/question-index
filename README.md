@@ -51,7 +51,7 @@ corrections need no release of the site.
    and the year of their first exam in it (`fromYear`), its `lecturer` (the name students
    know) and `summary` (the exam in one line), which the lecturer choice shows. A student who
    writes from "כתבו לנו" in the settings (a lecturer missing, a format that changed) arrives
-   as kind `message` in the daily reports issue, private, in `matan0810/paperfetch`.
+   as kind `message` in the admin screen (`#/admin`).
 2. `npm run data:report` lists what a course's data still lacks. What is required and what is
    recommended: `DESIGN.md`, "Course data".
 3. Once a new course is published: `npm run data:pull`, then `node scripts/brand.ts` for its

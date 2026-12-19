@@ -72,10 +72,12 @@ word so both filters share a line. "Where to start" sits on Practice's home inst
 ### Course picker
 
 The course last opened, with a button back to it (`lastCourse` on the device); on a first
-visit, the site's name and what it does. Below, every course that is not `hidden`, in registry
+visit, the site's name and what it does. Below, every course the server lists, in registry
 order and under a quiet line naming its university (the course's own header names only its
 number), as a card in its colour with its number of exams, questions and years. In the dark theme a
 tint of the colour turns muddy, so the cards stay plain, with a stripe of the colour on top.
+A course the visitor may not open yet is listed with a lock ("למחוברים" or "בהרשאה") instead of
+its numbers, which the server does not send ("Course access" below).
 
 ### Header (every tab)
 
@@ -418,7 +420,8 @@ itself; at the hourly limit or with no connection, a line says so and the form s
 try. Escape and a tap outside close it. A report is anonymous, signed in or not: it carries no
 account, name or address, and a quiet note beside the send button asks for nothing personal
 ("נא לא להזין פרטים אישיים", the owner's option D, 2026-12-19: it adds no height). The rules both ends check are in
-`shared/report.ts`; once a day the new reports become a private issue (SERVER.md, "Reports").
+`shared/report.ts`; the owner reads them in the admin screen ("Admin screen" below), and
+nowhere else (the owner, 2026-12-19).
 
 ### Study plan
 
@@ -1017,8 +1020,12 @@ gear and opens the same settings, whose top shows the name and "התנתקות".
   for the next save, the next opening or the browser coming back online, and the student is
   not told. The site reads the account when it opens and whenever it comes back to view; the
   account wins, except for what this device changed and has not sent (`src/account/merge.ts`).
-- **First sign-in on a device:** what the guest saved and the account lacks moves into it;
-  what both have is taken from the account.
+- **First sign-in on a device, merged by kind** (the owner, 2026-12-19; `combine` in
+  `src/account/merge.ts`): nothing is lost and nothing is asked. Answered questions
+  (`progress_<course>`) are the union of both; marks (`labels_<course>`) the union for each
+  question. Every other kind is a choice (the plan, the simulation, the reserved exams, the
+  format, the years): the account's wins, and the device's goes up only where the account has
+  none.
 - **Signing out** sends what waits, ends the session on the server, and removes the account's
   progress from the device; the settings stay.
 - **The name** (the first name Google gives, at most 40 characters) is kept on the device only;
@@ -1027,11 +1034,60 @@ gear and opens the same settings, whose top shows the name and "התנתקות".
 - **Idle accounts go.** Every signed-in call marks the account as used; one unused for 24 months
   is deleted with all it holds (SERVER.md, "Deletion on time").
 
+### Course access
+
+Each course has two settings on the server, which only the admin changes (issue #26; the
+rules in `shared/access.ts`, both ends check them):
+
+| `access`    | Who opens it                         | In the list                   |
+| ----------- | ------------------------------------ | ----------------------------- |
+| `public`    | everyone                             | open                          |
+| `signed-in` | any signed-in student                | locked "למחוברים" for a guest |
+| `invited`   | a student the admin granted, by code | locked "בהרשאה" for others    |
+| `closed`    | nobody but the admin                 | not listed                    |
+
+and `wording`: `full` (the papers' wording for whoever opens it), `signed-in` (the wording for
+signed-in students, the summary for guests) or `summary` (the summary only). A course the
+server has never seen before is `invited` until the admin opens it; publishing never changes
+either setting.
+
+- **A locked course** opens a page of its own at its address: for a guest, "הקורס פתוח למחוברים"
+  with a sign-in link that comes back to it; signed in without a grant, "הקורס פתוח בהרשאה"
+  with the student's account code, a copy button and a mail to the support group with the code
+  in it. No content of the course is sent.
+- **The account code** (`xxxx-xxxx-xxxx`, the first 12 hex digits of the stored account id) is
+  in the settings with a copy button, under the name. It is not a secret and signs nobody in:
+  it only names the account to the admin.
+- **Saved progress of a course that became locked stays whole** on the device and in the
+  account, and is in "הורדת הנתונים שלי"; it is shown again once the course opens.
+- **Offline,** only a public course is saved on the device (`no-store` on every other; the
+  service worker deletes a copy the server refuses or the list locks).
+
+### Admin screen
+
+`#/admin`, linked from the settings ("מסך ניהול") for the admin only: an account whose code is
+in the Worker's `ADMIN_USERS` (SERVER.md, "Admin"). Anyone else who opens the address gets "המסך הזה
+למנהל האתר בלבד." and nothing from the server. It holds:
+
+- **Counts,** from tables that already exist and nothing more (the owner, 2026-12-19): accounts,
+  accounts used in the last 30 days, reports waiting. No analytics, no tracking.
+- **Courses,** each with its `access` and `wording` menus and its grants: a code to add, and the
+  codes already granted, each with a remove button. An unknown code says "אין חשבון עם הקוד
+  הזה." Every change is saved at once.
+- **Reports,** newest first, up to 500: the course, the question (a link to it), the kind, the
+  words and the time; "טופל" marks one handled (and back), "מחיקה" deletes it. Handled ones stay
+  in the list, quieter, with a "טופל" tag.
+
+### Footer
+
+Two short lines, centred (the owner's design C, 2026-12-19): where the data comes from and what it
+is for on the first, "פרטיות" and the version in smaller type on the second, parted by `·`.
+
 ### Privacy page
 
 `#/privacy`, linked from the footer and given to Google as the app's privacy policy: the
-owner's text (2026-12-19), with a short summary, nine sections and one table of what is kept,
-why, where and for how long. The operator is named as "מפעיל האתר", never a person (the
+owner's shorter text (2026-12-19), with an opening paragraph, one table of what is kept, why,
+where and for how long, a note, and seven sections. The operator is named as "מפעיל האתר", never a person (the
 owner), with the support group's address. The texts are `PRIVACY` in `src/strings.ts`, written
 with `**bold**` and `` `code` `` runs that `src/utils/richText.ts` renders as text; a code run
 that is a mail address is a link. On a phone each table row stands as a card, every cell under

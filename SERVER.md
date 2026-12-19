@@ -10,12 +10,13 @@ server and its own sign-in; none depends on another.
 - **A Cloudflare Worker,** `pastpaper-api` (`worker/`), on the free plan, at a `workers.dev`
   address. It answers `GET /health`, `POST /reports`, `GET /courses`,
   `GET /courses/<id>`, the sign-in (`GET /auth/google`, `GET /auth/google/callback`,
-  `POST /auth/signout`), a student's progress (`GET`, `POST`, `DELETE /me/data`) and the
-  deletion of their account (`DELETE /me`), and nothing else. Every ten minutes its schedule deletes what
+  `POST /auth/signout`), the account's code (`GET /me`), a student's progress (`GET`, `POST`,
+  `DELETE /me/data`), the deletion of their account (`DELETE /me`) and the admin's routes
+  (`/admin`, below), and nothing else. Every ten minutes its schedule deletes what
   has had its time (below, "Deletion on time").
 - **A D1 database,** `pastpaper` (`worker/migrations/`, append-only): the courses, the
-  reports, the accounts, sessions and progress (`0004_accounts.sql`, `0005_cleanup.sql`) and
-  the counters behind the rate limits.
+  reports, the accounts, sessions and progress (`0004_accounts.sql`, `0005_cleanup.sql`), the
+  courses' access and grants (`0006_access.sql`) and the counters behind the rate limits.
 - **What both ends check** lives in `shared/` (`report.ts`: the kinds, the caps, the parsing),
   so the site and the Worker run the same code. The Worker knows every real question from the
   published courses (`question_keys`): a report of anything else is refused.
@@ -35,8 +36,17 @@ writes courses.
   exams, in slices of 30,000 characters (`course_pieces`): a D1 statement is at most 100 KB.
 - A publish writes a new version beside the old one and switches each course to it last, then
   removes the old version and any course it did not name. A reader never sees half of one.
-- `GET /courses` is the list for the home page (each course's `CourseSummary`), `GET
-/courses/<id>` the whole document, with its SHA-256 as an ETag: an unchanged copy costs a 304. Both may be cached for a minute.
+- Each course is also written as a copy with the summaries only (version `<version>-summary`),
+  so a caller who may not see the wording costs no work at request time (the free plan's 10 ms).
+  Until a course is published again after `0006_access.sql`, it has none, and such a caller
+  gets 503.
+- `GET /courses` is the list for the home page (each course's `CourseSummary`; a locked one as
+  its id, name, colour and lock; a closed one left out), `GET /courses/<id>` the whole document,
+  with its SHA-256 as an ETag: an unchanged copy costs a 304. A public course may be cached for
+  a minute; the list and every other course are `private, no-store`.
+- **Access** (DESIGN.md, "Course access") is checked from the session before anything else:
+  401 for a guest, 403 without a grant, 404 for a closed course. Publishing never touches
+  `access` or `wording`; a new course starts `invited`.
 
 ## Accounts
 
@@ -83,13 +93,26 @@ repository variable `API_URL` is no longer read and may be deleted.
 Rollback: the previous deployment in the Cloudflare dashboard (Workers → `pastpaper-api` →
 Deployments), from a phone.
 
+## Admin
+
+The admin is any account whose code is in the GitHub Actions variable `ADMIN_USERS`
+(Settings → Secrets and variables → Actions → Variables; codes like `0123-4567-89ab`, comma
+separated). The deploy checks its characters and passes it to the Worker as a plain variable;
+it is not a secret, since a code signs nobody in. After a change, run the Deploy Worker
+workflow. Every admin route checks the session against it first and answers 401 or 403:
+
+| Route                          | Does                                                               |
+| ------------------------------ | ------------------------------------------------------------------ |
+| `GET /admin`                   | the counts, every course with its settings and grants, the reports |
+| `POST /admin/courses/<id>`     | sets `access` and/or `wording`                                     |
+| `POST`, `DELETE /admin/grants` | grants or removes a course for an account code                     |
+| `POST /admin/reports/<id>`     | marks a report handled or not                                      |
+| `DELETE /admin/reports/<id>`   | deletes a report                                                   |
+
 ## Reports
 
-Once a day the Reports workflow of the private repository `matan0810/paperfetch` reads the
-reports not yet delivered straight from the database with its Cloudflare secrets (so the
-Worker has no admin address), turns them into one issue there with this repository's
-`scripts/reports-digest.ts` (a link to each exam), and marks them delivered. The issue is
-private, since students' words may hold more than they should.
+Reports are read in the admin screen only (DESIGN.md, "Admin screen"); `delivered_at` now
+means "handled". The daily issue in `matan0810/paperfetch` is gone.
 
 ## Deletion on time
 
@@ -103,6 +126,7 @@ nothing waits for a request or a person:
 | A session                   | when it expires, a year after sign-in       |
 | A sign-in under way         | 10 minutes after it began                   |
 | An account, with all it has | after 24 months without a signed-in call    |
+| A grant                     | with its account, or its course unpublished |
 
 ## Locally
 

@@ -51,12 +51,16 @@ never a broken page; the browser test checks both.
 
 The Worker (`SERVER.md`) keeps, in its D1 database:
 
-- **The courses:** the exams and questions the site shows, public by nature, without the
-  answers and the notes kept with the data. Written only by the exam loader's workflow.
+- **The courses:** the exams and questions the site shows, without the answers and the notes
+  kept with the data, and a copy with the summaries only (for who may not see the wording).
+  Written only by the exam loader's workflow. Each has its `access` and `wording` settings,
+  changed only by the admin (DESIGN.md, "Course access").
+- **Course grants:** which account may open which invited course, and when it was granted.
+  Deleted with the account, and with a course that is no longer published.
 - **Reports of mistakes:** the course, the question, the kind (from a closed list) and up to
   500 characters of the student's words, cleaned of control and direction marks, with the
-  time. No name, no account, no address. Deleted after 90 days by the Worker's schedule; until
-  then, a copy goes to a private issue of the courses' repository (SERVER.md, "Reports"). A message from "כתבו לנו"
+  time, and whether the owner marked it handled. No name, no account, no address. Read only in
+  the admin screen; deleted after 90 days by the Worker's schedule, or earlier by the owner. A message from "כתבו לנו"
   (kind `message`) names the course and no question, and must have words.
 - **Accounts:** for each, the HMAC-SHA256 of `google:` and the Google account id under the
   Worker's secret `ACCOUNT_PEPPER`, when it was made and when it was last used. No name,
@@ -101,14 +105,18 @@ navigates the page to the Worker, which sends it to Google's sign-in page
 | Junk or abuse through reports   | A report names a real question of a real course (a message: the course alone, with words), a kind from a closed list, at most 500 characters; unknown fields, bodies over 4 KB and anything else refused                                                                            | unit (`worker/test/reports.test.ts`)                                                           |
 | Flooding the server             | 10 reports an hour from one address, 500 a day from everyone, answered with 429 and `Retry-After`; the free plan has no bill to run up                                                                                                                                              | unit (`worker/test/reports.test.ts`)                                                           |
 | Another site calling the API    | CORS answers the site's own origin only                                                                                                                                                                                                                                             | unit (`worker/test/reports.test.ts`)                                                           |
-| A report that acts in the issue | Students' words go in code blocks whose fence no text can close: no link, mention or markdown works; ids checked as integers before use                                                                                                                                             | unit (`shared/digest.test.ts`)                                                                 |
 | Tampered or broken course data  | Written only by a workflow with the Cloudflare token, never through the Worker; every course is read by the shared strict reader (`shared/courseDoc.ts`), on publishing and again in the site before it is used: unknown fields, wrong types, bad ids and broken references refused | unit (`courseDoc.test.ts`, `worker/test/courses.test.ts`, `src/api/__tests__/courses.test.ts`) |
 | Answers leaking to students     | The published document leaves out `answer` and `check`                                                                                                                                                                                                                              | unit (`worker/test/courses.test.ts`)                                                           |
 | A stolen sign-in (CSRF, code)   | OAuth code flow with PKCE and a one-time state kept as its hash for 10 minutes; the code is exchanged by the Worker with the client secret; the ID token comes straight from Google over TLS and its issuer, audience and expiry are checked                                        | unit (`worker/test/accounts.test.ts`)                                                          |
 | Sent elsewhere after sign-in    | The page to return to is a path of the site's hash addresses only (`SIGN_IN_BACK`): no host, no `//`; the Worker redirects only to `SITE_URL`                                                                                                                                       | unit (`worker/test/accounts.test.ts`)                                                          |
 | Reading another's progress      | Every `/me` call needs a session token (Bearer, never a cookie, so no CSRF); the server keeps only its hash; the user is the session's, never a value from the client                                                                                                               | unit (`worker/test/accounts.test.ts`)                                                          |
 | Junk or floods in synced data   | Names from a closed list (`isDataName`), text only, capped per value, per account and per call; 1,000 writes an hour per account, 30 sign-ins an hour per address; read back on the device by the same checks as any saved value                                                    | unit (`worker/test/accounts.test.ts`, `src/account/__tests__/`)                                |
-| A leak from the server          | No admin address: reports are read with the deploy's Cloudflare token, in a workflow; errors name nothing; logs hold method, path and status only                                                                                                                                   | review, unit                                                                                   |
+| A leak from the server          | Errors name nothing; logs hold method, path and status only                                                                                                                                                                                                                         | review, unit                                                                                   |
+| Opening a locked course         | The server decides from the session alone (an invalid token is a guest); a guest gets 401, a student without a grant 403, a closed course 404, with no content and before any 304; the list names a locked course without its numbers and leaves a closed one out                   | unit (`worker/test/access.test.ts`), e2e                                                       |
+| Wording to who may not see it   | A separate summary-only copy is published; one that is missing answers 503, never the full wording                                                                                                                                                                                  | unit (`worker/test/access.test.ts`)                                                            |
+| A shared cache keeping a course | Every course answer and the list are `private, no-store` with `Vary: Authorization` unless the course is public; the service worker saves only public courses and deletes a copy the server refuses or the list locks                                                               | unit (`worker/test/access.test.ts`, `tests/sw.test.ts`)                                        |
+| Someone else using the admin    | Every `/admin` route checks the session against `ADMIN_USERS` first (401, 403) and does nothing else; every value is checked against a closed list and capped                                                                                                                       | unit (`worker/test/access.test.ts`)                                                            |
+| Guessing an account code        | A code only names an account to the admin; it opens nothing by itself, and a grant needs the admin's session                                                                                                                                                                        | unit (`shared/access.test.ts`, `worker/test/access.test.ts`)                                   |
 
 ## Known limits, accepted
 
@@ -120,6 +128,10 @@ navigates the page to the Worker, which sends it to Google's sign-in page
   if it leaked together with the database, the hashes would be no stronger than a bare SHA-256.
 - Reports are anonymous by design, signed in or not: someone could send many
   from many addresses. The daily cap bounds it, and each report is read by a person.
+- The service worker may show a saved public course for up to 2.5 seconds after it was made
+  private, when the server is slow; the next answer deletes the copy.
+- A student who opened a course and copied it keeps the copy: access stops what the server
+  sends next, not what a browser already has.
 - KaTeX lays formulas out with inline style attributes, so the policy allows
   `style-src-attr 'unsafe-inline'`. Style attributes cannot run code; `<style>` elements and
   inline scripts stay forbidden.
