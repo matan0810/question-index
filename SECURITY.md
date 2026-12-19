@@ -28,13 +28,16 @@ still read these values: nothing secret is stored here.
 | `wording`                              | `short`, once chosen; otherwise the default, the full wording                                                                                                                                                                                                                                                                                                                                                              |
 | `lastCourse`                           | The course last opened, for the home page                                                                                                                                                                                                                                                                                                                                                                                  |
 | `guideSeen`                            | `1` once the first-visit guide was closed                                                                                                                                                                                                                                                                                                                                                                                  |
+| `account`                              | Signed in: the session token and the first name Google gave (at most 40 characters)                                                                                                                                                                                                                                                                                                                                        |
+| `pending`                              | Signed in: the changes not yet taken by the server, under the synced names above                                                                                                                                                                                                                                                                                                                                           |
 
 The service worker also keeps a copy of the site's own files and of the courses the server
 sends in the browser's cache storage (`question-index-v1`) for offline use; nothing personal
 is in it.
 
-"מחיקת כל הנתונים" in the settings removes every name under `pastpaper:` (`eraseAllSaved`, tested), after
-the visitor types a word, and never another project's names on the shared origin.
+"מחיקת ההתקדמות שלי" in the settings removes the synced names (DESIGN.md, "Erasing my progress"),
+from the account too when signed in, after the visitor types a word; never the settings or another
+project's names on the shared origin (`src/account/__tests__/sync.test.ts`, the browser test).
 
 Every value read back is parsed and checked (`src/hooks/storage.ts`, `useProgress`,
 `useLabels`, `useStudyPlan`: a day that exists, up to 300 entries in each list, each up to 100 characters, added questions counted 1 to 100, hard questions followed with a real day and 0 to 4 returns, topics moved only to a real day, days off as weekdays 0 to 6 and real days, the goal only `full` or `pass`,
@@ -54,16 +57,29 @@ The Worker (`SERVER.md`) keeps, in its D1 database:
   500 characters of the student's words, cleaned of control and direction marks, with the
   time. No name, no account, no address. Deleted after 90 days. A message from "כתבו לנו"
   (kind `message`) names the course and no question, and must have words.
+- **Accounts:** for each, the SHA-256 of `google:` and the Google account id, and when it was
+  made. No name, address, picture or email: Google is asked for `openid profile` only, and the
+  name goes straight back to the device.
+- **Sessions:** the SHA-256 of each session token (never the token), its account and its end,
+  a year after sign-in. Signing out deletes it; expired ones are purged at the next sign-in.
+- **A signed-in student's progress:** the synced names and their saved text, at most 400 names,
+  100,000 characters each and 2,000,000 in all. "מחיקת ההתקדמות שלי" deletes them all, and
+  deleting an account's row deletes its sessions and progress with it.
+- **Sign-ins under way:** the SHA-256 of the OAuth state, the PKCE verifier and the page to
+  return to, for at most 10 minutes.
 - **Rate-limit counters:** what was counted and the SHA-256 of the internet address, never
   the address itself, until the window ends.
 
 ## Hosts
 
 The site talks to no host but its own, and the fonts are served from the site, with one
-exception: the Worker (`api` in `package.json`), which it loads the courses from and sends
-reports to, without cookies or a referrer; the Content Security Policy's `connect-src` names
+exception: the Worker (`api` in `package.json`), which it loads the courses from, sends
+reports to and syncs a signed-in student's progress with, without cookies or a referrer; the Content Security Policy's `connect-src` names
 that host and no other. The policy (`vite.config.ts`) enforces it, and the browser test,
-which answers the Worker's calls itself, fails if any request goes to another host. A new host needs a reason, a change to the policy and a line here.
+which answers the Worker's calls itself, fails if any request goes to another host. Signing in
+navigates the page to the Worker, which sends it to Google's sign-in page
+(`accounts.google.com`) and back; the Worker alone calls Google's token endpoint
+(`oauth2.googleapis.com`). A new host needs a reason, a change to the policy and a line here.
 
 ## Threats and what answers them
 
@@ -83,9 +99,19 @@ which answers the Worker's calls itself, fails if any request goes to another ho
 | A report that acts in the issue | Students' words go in code blocks whose fence no text can close: no link, mention or markdown works; ids checked as integers before use                                                                                                                                             | unit (`shared/digest.test.ts`)                                                                 |
 | Tampered or broken course data  | Written only by a workflow with the Cloudflare token, never through the Worker; every course is read by the shared strict reader (`shared/courseDoc.ts`), on publishing and again in the site before it is used: unknown fields, wrong types, bad ids and broken references refused | unit (`courseDoc.test.ts`, `worker/test/courses.test.ts`, `src/api/__tests__/courses.test.ts`) |
 | Answers leaking to students     | The published document leaves out `answer` and `check`                                                                                                                                                                                                                              | unit (`worker/test/courses.test.ts`)                                                           |
+| A stolen sign-in (CSRF, code)   | OAuth code flow with PKCE and a one-time state kept as its hash for 10 minutes; the code is exchanged by the Worker with the client secret; the ID token comes straight from Google over TLS and its issuer, audience and expiry are checked                                        | unit (`worker/test/accounts.test.ts`)                                                          |
+| Sent elsewhere after sign-in    | The page to return to is a path of the site's hash addresses only (`SIGN_IN_BACK`): no host, no `//`; the Worker redirects only to `SITE_URL`                                                                                                                                       | unit (`worker/test/accounts.test.ts`)                                                          |
+| Reading another's progress      | Every `/me` call needs a session token (Bearer, never a cookie, so no CSRF); the server keeps only its hash; the user is the session's, never a value from the client                                                                                                               | unit (`worker/test/accounts.test.ts`)                                                          |
+| Junk or floods in synced data   | Names from a closed list (`isDataName`), text only, capped per value, per account and per call; 1,000 writes an hour per account, 30 sign-ins an hour per address; read back on the device by the same checks as any saved value                                                    | unit (`worker/test/accounts.test.ts`, `src/account/__tests__/`)                                |
 | A leak from the server          | No admin address: reports are read with the deploy's Cloudflare token, in a workflow; errors name nothing; logs hold method, path and status only                                                                                                                                   | review, unit                                                                                   |
 
 ## Known limits, accepted
+
+- The session token is kept in `localStorage`, readable by a script on the shared origin
+  (`matan0810.github.io`), such as another of the owner's sites. It reaches study progress only,
+  and the CSP keeps outside scripts off this site. A custom domain would close it.
+- The account id is a hash of the Google id without a secret salt: whoever holds the database
+  and a person's Google id could tell they have an account. The database holds no names.
 
 - Reports are anonymous until sign-in exists (issue #9, stage B): someone could send many
   from many addresses. The daily cap bounds it, and each report is read by a person.

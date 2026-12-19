@@ -5,7 +5,10 @@ import Icon from '../../ui/Icon';
 import About from './About';
 import ProgressSettings, { type SettingsProgress } from './ProgressSettings';
 import ReservedSettings, { type SettingsReserved } from './ReservedSettings';
-import EraseAll from './EraseAll';
+import type { Account } from '../../../account/session';
+import { initial } from '../../../account/session';
+import AccountSection from './AccountSection';
+import EraseProgress from './EraseProgress';
 import ThemeChoice from './ThemeChoice';
 import WordingChoice from './WordingChoice';
 
@@ -20,12 +23,14 @@ interface Props {
   reserved?: SettingsReserved;
   /** In a course: its id, as in its address, to write to the site about it. */
   courseId?: string;
+  /** The signed-in account: its letter stands in for the gear, its name tops the settings. */
+  account?: Account;
 }
 
 // The gear in the top bar and what it opens: a native modal dialog, so the focus stays inside,
 // Escape closes it and the page behind is inert. It rises from the bottom of a phone and
 // stands at the side of a wider screen.
-export default function Settings({ progress, showGuide, reserved, courseId }: Props) {
+export default function Settings({ progress, showGuide, reserved, courseId, account }: Props) {
   const { open, show, close } = useSettingsAddress();
   const ref = useModal(open);
 
@@ -33,14 +38,18 @@ export default function Settings({ progress, showGuide, reserved, courseId }: Pr
     <>
       <button
         type="button"
-        className="icon-button"
+        className={account ? 'icon-button account-button' : 'icon-button'}
         onClick={show}
-        aria-label={STRINGS.settingsLabel}
-        title={STRINGS.settingsLabel}
+        aria-label={account ? STRINGS.accountLabel : STRINGS.settingsLabel}
+        title={account ? STRINGS.accountLabel : STRINGS.settingsLabel}
         aria-haspopup="dialog"
         aria-expanded={open}
       >
-        <Icon name="settings" size={19} />
+        {account ? (
+          <span aria-hidden="true">{initial(account.name)}</span>
+        ) : (
+          <Icon name="settings" size={19} />
+        )}
       </button>
       <dialog
         ref={ref}
@@ -62,6 +71,7 @@ export default function Settings({ progress, showGuide, reserved, courseId }: Pr
         </div>
         {open && (
           <>
+            {account && <AccountSection account={account} />}
             <section className="settings-section">
               <h3>{STRINGS.settingsLook}</h3>
               <ThemeChoice />
@@ -71,8 +81,10 @@ export default function Settings({ progress, showGuide, reserved, courseId }: Pr
             {progress && <ProgressSettings progress={progress} />}
             <section className="settings-section">
               <h3>{STRINGS.settingsData}</h3>
-              <p className="settings-note">{STRINGS.settingsDataNote}</p>
-              <EraseAll />
+              <p className="settings-note">
+                {account ? STRINGS.settingsDataNoteAccount : STRINGS.settingsDataNote}
+              </p>
+              <EraseProgress signedIn={!!account} />
             </section>
             <About
               {...(showGuide ? { showGuide } : {})}

@@ -18,11 +18,31 @@ export function readSaved(key: string): string | null {
  */
 export function writeSaved(key: string, text: string | null): void {
   try {
+    if (localStorage.getItem(key) === text) return;
     if (text === null) localStorage.removeItem(key);
     else localStorage.setItem(key, text);
   } catch {
     // Nothing to do: the state in memory is the truth until the page closes.
+    return;
   }
+  for (const listener of listeners) listener(key, text);
+}
+
+type SavedListener = (key: string, text: string | null) => void;
+const listeners = new Set<SavedListener>();
+
+/**
+ * Hears every save this page makes that changed what was saved: the account's sync sends
+ * them on (src/account/sync.ts). Returns the way to stop.
+ */
+export function onSaved(listener: SavedListener): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/** Tells every part of the page to read what is saved again, as another tab's save would. */
+export function rereadAll(): void {
+  window.dispatchEvent(new StorageEvent('storage', { key: null }));
 }
 
 /**

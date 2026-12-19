@@ -6,4 +6,10 @@ export interface Env {
   ALLOWED_ORIGINS: string;
   /** The D1 database (`worker/migrations/`). */
   DB: Sql;
+  /** The site's address, where a sign-in comes back to (its hash addresses follow). */
+  SITE_URL: string;
+  /** Google's OAuth client (SERVER.md, "Accounts"); sign-in is off until both are set. */
+  GOOGLE_CLIENT_ID?: string;
+  /** A secret of the Worker, never in the repository. */
+  GOOGLE_CLIENT_SECRET?: string;
 }

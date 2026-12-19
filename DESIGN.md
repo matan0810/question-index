@@ -999,12 +999,36 @@ syllabus is issue #24.
 - **Projection and reflection** ($f^2=f$, $f^2=I$, without an inner product) belong to chapter
   א; the orthogonal projection to chapter ג.
 
-### Erasing everything
+### Account
 
-"הנתונים שלי" in the settings has "מחיקת כל הנתונים" (the owner, 2026-12-18). The standard for
-what cannot be undone: the dialog says what goes (progress, marks, plans, simulations and
-settings, in every course) and that there is no copy, Cancel has the focus, and the red
-button stays off until the word "מחיקה" is typed. Only names under `pastpaper:` are removed
-(the origin is shared with the owner's other sites); the page then restarts at the home
-address. Once there are accounts (issue #9) this belongs with the account, where it also
-deletes what the server holds.
+Signing in is optional (the owner, 2026-12-18): a guest keeps everything on the device, as
+before. "התחברות" beside the settings signs in with Google, and nothing else: no other kind of
+account, no password. Signed in, a circle with the first letter of the name stands in for the
+gear and opens the same settings, whose top shows the name and "התנתקות". There is no
+"connected" or "synced" status: syncing is silent.
+
+- **One source.** A signed-in student's progress lives in the account on the server. Synced:
+  every name a course saves under (`COURSE_DATA_KINDS` in `shared/account.ts`: progress, marks,
+  the plan, the simulation, the reserved exams, the exam format, the year range). The theme,
+  the wording, the course last opened and the guide stay with the device.
+- **The device keeps a working copy,** so the site opens at once and works offline. Every save
+  is queued (`pending`) and sent 1.5 seconds later, in batches of 100; a send that fails waits
+  for the next save, the next opening or the browser coming back online, and the student is
+  not told. The site reads the account when it opens and whenever it comes back to view; the
+  account wins, except for what this device changed and has not sent (`src/account/merge.ts`).
+- **First sign-in on a device:** what the guest saved and the account lacks moves into it;
+  what both have is taken from the account.
+- **Signing out** sends what waits, ends the session on the server, and removes the account's
+  progress from the device; the settings stay.
+- **The name** (the first name Google gives, at most 40 characters) is kept on the device only;
+  the server keeps a hash of the Google id and nothing else about the person. No picture.
+
+### Erasing my progress
+
+"מחיקת ההתקדמות שלי" in the settings (the owner asked for narrow, careful wording, 2026-12-18).
+The standard for what cannot be undone: the dialog says what goes, Cancel has the focus, and
+the red button stays off until the word "מחיקה" is typed. Signed in, it erases the progress
+from the account and so from every device; if the server cannot be reached nothing is erased
+and the dialog says so. As a guest it erases this browser's. Either way it removes only the
+synced names above, never the settings or another site's names on the shared origin; the page
+then restarts at the home address.

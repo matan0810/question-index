@@ -40,6 +40,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { registerServiceWorker } from './security/scriptUrl';
 import { courseOfPagePath } from './utils/coursePage';
 import { prepareSaved } from './utils/prepareSaved';
+import { startSync } from './account/sync';
 
 // A course's shared page, answered by the service worker with the site itself: open the course.
 const shared = courseOfPagePath(location.pathname, import.meta.env.BASE_URL);
@@ -62,3 +63,4 @@ createRoot(root).render(
 );
 
 registerServiceWorker();
+startSync();

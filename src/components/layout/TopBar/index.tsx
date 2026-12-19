@@ -4,6 +4,8 @@ import { STRINGS } from '../../../strings';
 import CourseSwitcher from './CourseSwitcher';
 import ShareButton from './ShareButton';
 import Settings, { type SettingsProgress, type SettingsReserved } from '../Settings';
+import { useAccount } from '../../../hooks/useAccount';
+import SignIn from './SignIn';
 
 interface Props {
   /** Absent on the course picker: the bar then has the brand and the settings only. */
@@ -19,6 +21,7 @@ interface Props {
 const MARK = `${import.meta.env.BASE_URL}favicon.svg`;
 
 export default function TopBar({ course, courseId, progress, showGuide, reserved }: Props) {
+  const account = useAccount();
   return (
     <header className="top-bar">
       <nav className="top-bar-start" aria-label={STRINGS.brandName}>
@@ -30,7 +33,9 @@ export default function TopBar({ course, courseId, progress, showGuide, reserved
       </nav>
       <div className="top-bar-tools">
         {course && courseId && <ShareButton courseId={courseId} title={course.name} />}
+        {!account && <SignIn />}
         <Settings
+          {...(account ? { account } : {})}
           {...(progress ? { progress } : {})}
           {...(showGuide ? { showGuide } : {})}
           {...(reserved ? { reserved } : {})}

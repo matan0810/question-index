@@ -2,6 +2,8 @@ import type { Env } from './env';
 import { corsHeaders, guard, HttpError, json } from './http';
 import { getCourse, listCourses } from './courses';
 import { createReport } from './reports';
+import { finishSignIn, signOut, startSignIn } from './auth';
+import { changeData, eraseData, readData } from './data';
 
 /** The service's name, as the health address reports it. */
 const SERVICE = 'pastpaper-api';
@@ -17,6 +19,12 @@ const ROUTES: [method: string, path: string, run: Handler][] = [
   ['POST', '/reports', createReport],
   ['GET', '/courses', listCourses],
   ['GET', '/courses/:id', getCourse],
+  ['GET', '/auth/google', startSignIn],
+  ['GET', '/auth/google/callback', finishSignIn],
+  ['POST', '/auth/signout', signOut],
+  ['GET', '/me/data', readData],
+  ['POST', '/me/data', changeData],
+  ['DELETE', '/me/data', eraseData],
 ];
 
 /** The route a path is for, and its last segment when the route takes one. */

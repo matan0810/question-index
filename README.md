@@ -64,6 +64,7 @@ corrections need no release of the site.
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `src/courses/`          | A course as the site uses it, from the document the server sends; the data's checks                               |
 | `src/api/`              | The server's calls: the courses and the reports                                                                   |
+| `src/account/`          | Signing in and syncing a student's progress with the account                                                      |
 | `src/utils/`            | Pure logic over exams and questions, with unit tests                                                              |
 | `src/hooks/`            | State: the address, saved progress and labels, filters, statistics                                                |
 | `src/math/`             | Rendering formulas with KaTeX                                                                                     |

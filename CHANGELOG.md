@@ -9,7 +9,17 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- Signing in with Google, optional: "התחברות" beside the settings. Signed in, the progress,
+  marks, plans and simulations live in the account and follow the student to every device,
+  also offline; a first sign-in brings along what was saved on the device. The first letter of
+  the name stands in for the settings button, and the settings show the name and "התנתקות".
+
 ### Changed
+
+- "מחיקת כל הנתונים" in the settings is now "מחיקת ההתקדמות שלי": it erases the progress only,
+  never the settings, and when signed in it erases it from the account, on every device.
 
 - The courses now come from the server, where new exams and corrections are published without
   a new version of the site. While a course loads the page says "טוען…"; when the server cannot be reached, it says so and offers

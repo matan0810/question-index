@@ -288,8 +288,9 @@ told. Tools pinned to the cloud sessions' versions (Playwright) are never upgrad
     its number: progress (`progress_<course>`), labels (`labels_<course>`), the study plan
     (`plan_<course>`), the reserved exams (`reserved_<course>`), the simulation
     (`sim_<course>`) and the year range (`yearFrom:<course>`, `yearTo:<course>`); the theme
-    under `theme`, the course last opened under `lastCourse` and the closed first-visit guide
-    under `guideSeen`. Every value is parsed and checked when read (`SECURITY.md`). Renaming a
+    under `theme`, the course last opened under `lastCourse`, the closed first-visit guide
+    under `guideSeen`, and when signed in the session under `account` and the changes not yet
+    sent under `pending`. The per-course names are what an account syncs (`shared/account.ts`). Every value is parsed and checked when read (`SECURITY.md`). Renaming a
     key loses users' progress: never do it without a migration (`moveLegacyKeys` moved the bare
     names of releases up to 1.9).
   - The interface is Hebrew only and right to left. Formulas are LTR islands inside it

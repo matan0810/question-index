@@ -5,6 +5,11 @@
 #   CLOUDFLARE_API_TOKEN   an API token limited to this account's Workers Scripts and D1 (Edit)
 #   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account id
 # Until they are set, the deploy job is skipped and the run still passes.
+# Sign-in with Google (SERVER.md, "Accounts") needs two more, from the Google Cloud console:
+#   GOOGLE_CLIENT_ID       the OAuth client's id
+#   GOOGLE_CLIENT_SECRET   its secret
+# Each deploy hands them to the Worker as its own secrets; without them sign-in says it is
+# unavailable and the rest works.
 name: Deploy Worker
 
 on:
@@ -65,6 +70,21 @@ jobs:
       - name: Apply the database migrations
         if: steps.ready.outputs.ok == 'true'
         run: npx wrangler d1 migrations apply DB --remote --config worker/wrangler.jsonc
+
+      - name: Hand the Google sign-in secrets to the Worker
+        if: steps.ready.outputs.ok == 'true'
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+        run: |
+          if [ -z "$GOOGLE_CLIENT_ID" ] || [ -z "$GOOGLE_CLIENT_SECRET" ]; then
+            echo "::notice::Google sign-in secrets are not set; sign-in stays unavailable."
+            exit 0
+          fi
+          printf '{"GOOGLE_CLIENT_ID":"%s","GOOGLE_CLIENT_SECRET":"%s"}' \
+            "$GOOGLE_CLIENT_ID" "$GOOGLE_CLIENT_SECRET" > secrets.json
+          npx wrangler secret bulk secrets.json --config worker/wrangler.jsonc
+          rm secrets.json
 
       - name: Deploy
         if: steps.ready.outputs.ok == 'true'

@@ -37,48 +37,95 @@ export async function run(ctx) {
   await wc.close();
   step('wording: full by default, the summary chosen in the settings is remembered');
 
-  // ---------- Erase everything: asked twice, the second time by typing ----------
+  // ---------- Erase my progress, as a guest: asked by typing; the settings stay ----------
   const { context: ec, page: ep } = await open(
     { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
-    'erase all',
+    'erase progress',
   );
   await ep.addInitScript(() => {
     if (sessionStorage.getItem('erased')) return;
     localStorage.setItem('pastpaper:guideSeen', '1');
+    localStorage.setItem('pastpaper:theme', '"dark"');
+    localStorage.setItem('pastpaper:progress_80132', '["a"]');
     localStorage.setItem('other-project:keep', 'yes');
   });
   await ep.goto(`${url}#/course/infi2`);
   await ep.getByRole('heading', { level: 1 }).waitFor();
   await ep.getByRole('button', { name: 'הגדרות', exact: true }).click();
-  await ep.getByRole('dialog').getByRole('button', { name: 'מחיקת כל הנתונים' }).click();
-  const sure = ep.getByRole('alertdialog').getByRole('button', { name: 'מחיקת הכול' });
+  await ep.getByRole('dialog').getByRole('button', { name: 'מחיקת ההתקדמות שלי' }).click();
+  const sure = ep.getByRole('alertdialog').getByRole('button', { name: 'מחיקה', exact: true });
   assert.ok(await sure.isDisabled(), 'the red button waits for the word');
   await ep.getByRole('alertdialog').getByRole('textbox').fill('מחיקה');
   assert.ok(await sure.isEnabled(), 'the word unlocks it');
   await ep.getByRole('alertdialog').getByRole('button', { name: 'ביטול' }).click();
   assert.equal(
-    await ep.evaluate(() => localStorage.getItem('pastpaper:guideSeen')),
-    '1',
+    await ep.evaluate(() => localStorage.getItem('pastpaper:progress_80132')),
+    '["a"]',
     'cancel keeps everything',
   );
   await ep.evaluate(() => sessionStorage.setItem('erased', '1'));
-  await ep.getByRole('dialog').getByRole('button', { name: 'מחיקת כל הנתונים' }).click();
+  await ep.getByRole('dialog').getByRole('button', { name: 'מחיקת ההתקדמות שלי' }).click();
   await ep.getByRole('alertdialog').getByRole('textbox').fill('מחיקה');
   await sure.click();
   await ep.waitForFunction(() => !location.hash);
   await ep.getByRole('heading', { level: 1 }).waitFor();
   assert.deepEqual(
-    await ep.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('pastpaper:'))),
-    [],
-    'everything of the site is gone',
-  );
-  assert.equal(
-    await ep.evaluate(() => localStorage.getItem('other-project:keep')),
-    'yes',
-    "another project's storage is left alone",
+    await ep.evaluate(() =>
+      ['pastpaper:progress_80132', 'pastpaper:theme', 'other-project:keep'].map((k) =>
+        localStorage.getItem(k),
+      ),
+    ),
+    [null, '"dark"', 'yes'],
+    'the progress is gone; the settings and other projects stay',
   );
   await ec.close();
-  step('erase all: asked by typing, cancel keeps, confirm clears the site and only the site');
+  step('erase my progress (guest): asked by typing, cancel keeps, confirm keeps the settings');
+
+  // ---------- An account: sign in, progress moves up, comes back, erase, sign out ----------
+  const held = { site: url, data: new Map([['progress_80135', '["elsewhere"]']]) };
+  const { context: ac, page: ap } = await open(
+    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    'account',
+    10,
+    { account: held },
+  );
+  await ap.addInitScript(() => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    localStorage.setItem('pastpaper:guideSeen', '1');
+    localStorage.setItem('pastpaper:progress_80132', '["guest"]');
+  });
+  await ap.goto(`${url}#/course/infi2?tab=exams`);
+  await ap.getByRole('heading', { level: 1 }).waitFor();
+  await ap.getByRole('link', { name: 'התחברות' }).click();
+  const circle = ap.getByRole('button', { name: 'החשבון וההגדרות' });
+  await circle.waitFor();
+  assert.equal((await circle.textContent())?.trim(), 'ד', 'the first letter replaces the gear');
+  await ap.waitForFunction(() => location.hash.startsWith('#/course/infi2?tab=exams'));
+  await ap.waitForFunction(() => localStorage.getItem('pastpaper:progress_80135') !== null);
+  assert.equal(
+    await ap.evaluate(() => localStorage.getItem('pastpaper:progress_80135')),
+    held.data.get('progress_80135'),
+    'what the account holds reaches the device',
+  );
+  await ap.waitForFunction(() => localStorage.getItem('pastpaper:pending') === null);
+  assert.equal(held.data.get('progress_80132'), '["guest"]', 'the guest progress moved up');
+  assert.equal(await ap.getByRole('link', { name: 'התחברות' }).count(), 0);
+  await circle.click();
+  const sheet = ap.getByRole('dialog');
+  await sheet.getByText('דנה', { exact: true }).waitFor();
+  await sheet.getByRole('button', { name: 'מחיקת ההתקדמות שלי' }).click();
+  await ap.getByRole('alertdialog').getByRole('textbox').fill('מחיקה');
+  await ap.getByRole('alertdialog').getByRole('button', { name: 'מחיקה', exact: true }).click();
+  await ap.waitForFunction(() => !location.hash);
+  assert.equal(held.data.size, 0, 'erased from the account');
+  await circle.waitFor();
+  await circle.click();
+  await ap.getByRole('dialog').getByRole('button', { name: 'התנתקות' }).click();
+  await ap.getByRole('link', { name: 'התחברות' }).waitFor();
+  assert.equal(await ap.evaluate(() => localStorage.getItem('pastpaper:account')), null);
+  await ac.close();
+  step('account: sign in, progress moves up and comes down, erase everywhere, sign out');
 
   // ---------- Two tabs ----------
   // What one tab saves reaches the other, so a mark made in either never erases the other's.

@@ -8,6 +8,9 @@ import { testDatabase } from './sqlite';
 /** The Worker as the tests call it: a fresh database for every test, quiet logs. */
 export const env: Env & { DB: ReturnType<typeof testDatabase> } = {
   ALLOWED_ORIGINS: 'https://matan0810.github.io',
+  SITE_URL: 'https://site.test/question-index/',
+  GOOGLE_CLIENT_ID: 'client.apps.googleusercontent.com',
+  GOOGLE_CLIENT_SECRET: 'secret',
   DB: testDatabase(),
 };
 
@@ -25,9 +28,11 @@ export function call(
     from = '10.0.0.1',
     origin,
     etag,
-  }: { body?: unknown; from?: string; origin?: string; etag?: string } = {},
+    token,
+  }: { body?: unknown; from?: string; origin?: string; etag?: string; token?: string } = {},
 ) {
   const headers: Record<string, string> = { 'CF-Connecting-IP': from };
+  if (token) headers.Authorization = `Bearer ${token}`;
   if (etag) headers['If-None-Match'] = etag;
   if (origin) headers.Origin = origin;
   if (body !== undefined) headers['Content-Type'] = 'application/json';

@@ -18,14 +18,21 @@ export const COURSES = DOCS.filter((d) => !d.course.hidden).map((d) => d.id);
  * Answers the server's calls in a browser context, as the Worker would, from the pulled
  * courses (`npm run data:pull`). `report` answers a report with a status; taken by default.
  */
-export async function serveApi(context, { report = () => 201, down = () => false } = {}) {
+// `account`, when given, stands in for Google and the account: { site, data } signs in at once
+// and keeps the student's data in the Map `data`.
+export const ACCOUNT_TOKEN = 'e2e-session-token-0123456789abcdef';
+
+export async function serveApi(
+  context,
+  { report = () => 201, down = () => false, account = undefined } = {},
+) {
   const json = (body) => JSON.stringify(body);
   await context.route(`${API}/**`, (route) => {
     const request = route.request();
     const headers = {
       'Access-Control-Allow-Origin': new URL(request.headers().origin ?? API).origin,
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
       'Content-Type': 'application/json',
     };
     const { pathname } = new URL(request.url());
@@ -34,6 +41,30 @@ export async function serveApi(context, { report = () => 201, down = () => false
     if (request.method() === 'POST' && pathname === '/reports') {
       const status = report(JSON.parse(request.postData() ?? 'null'));
       return route.fulfill({ status, headers, body: '{}' });
+    }
+    if (account && pathname === '/auth/google') {
+      const back = new URL(request.url()).searchParams.get('back') ?? '/';
+      const query = new URLSearchParams({ token: ACCOUNT_TOKEN, name: 'דנה', back });
+      return route.fulfill({
+        status: 302,
+        headers: { Location: `${account.site}#/signed-in?${query}` },
+      });
+    }
+    if (account && pathname === '/auth/signout') return route.fulfill({ status: 204, headers });
+    if (account && pathname === '/me/data') {
+      if (request.headers().authorization !== `Bearer ${ACCOUNT_TOKEN}`)
+        return route.fulfill({ status: 401, headers, body: '{}' });
+      if (request.method() === 'GET')
+        return route.fulfill({ headers, body: json({ data: Object.fromEntries(account.data) }) });
+      if (request.method() === 'DELETE') {
+        account.data.clear();
+        return route.fulfill({ status: 204, headers });
+      }
+      const { changes } = JSON.parse(request.postData() ?? '{}');
+      for (const [name, value] of Object.entries(changes))
+        if (value === null) account.data.delete(name);
+        else account.data.set(name, value);
+      return route.fulfill({ status: 204, headers });
     }
     if (pathname === '/courses')
       return route.fulfill({ headers, body: json(DOCS.map(courseSummary)) });

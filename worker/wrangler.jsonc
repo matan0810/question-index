@@ -1,4 +1,4 @@
-// The Cloudflare Worker behind Pastpaper: reports of mistakes now, sign-in and sync next
+// The Cloudflare Worker behind Pastpaper: the courses, reports of mistakes, and accounts
 // (issue #9). The standard it follows is SERVER.md in project-template.
 {
   "$schema": "../node_modules/wrangler/config-schema.json",
@@ -23,5 +23,8 @@
   ],
   "vars": {
     "ALLOWED_ORIGINS": "https://matan0810.github.io,http://localhost:5173,http://localhost:4173",
+    // Sign-in with Google also needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, Worker
+    // secrets that the deploy sets from the repository's secrets (SERVER.md, "Accounts").
+    "SITE_URL": "https://matan0810.github.io/question-index/",
   },
 }

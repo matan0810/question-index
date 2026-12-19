@@ -748,3 +748,32 @@ button.filter-chip[aria-expanded='true'] {
     gap: 4px;
   }
 }
+
+/* For a guest, beside the settings: the way into an account. */
+.sign-in {
+  display: inline-flex;
+  align-items: center;
+  block-size: 38px;
+  padding-inline: 14px;
+  border-radius: 99px;
+  background: var(--well);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sign-in:hover {
+  color: var(--dark);
+}
+/* Signed in, the first letter of the name stands in for the gear. */
+.account-button {
+  background: var(--course, var(--info));
+  color: var(--action-text);
+  font-size: 16px;
+  font-weight: 800;
+}
+.account-button:hover {
+  color: var(--action-text);
+  filter: brightness(1.08);
+}

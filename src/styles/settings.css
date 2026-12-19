@@ -468,3 +468,20 @@
   white-space: nowrap;
   padding-inline: 8px;
 }
+.settings-account {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-end: 12px;
+  margin-block-end: 12px;
+  border-block-end: 1px solid var(--border);
+}
+.settings-account-name {
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.settings-account .settings-link {
+  margin: 0;
+}

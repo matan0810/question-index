@@ -1,0 +1,172 @@
+import { MAX_CHANGES, parseData, type DataChanges } from '../../shared/account';
+import { API_ORIGIN } from '../api/server';
+import { onSaved, readSaved, readStored, rereadAll, writeStored } from '../hooks/storage';
+import { accountName, SAVED, SAVED_PREFIX } from '../utils/savedKeys';
+import { afterSend, mergeWithAccount } from './merge';
+import { readAccount, saveAccount } from './session';
+
+// A signed-in student's progress lives in their account (DESIGN.md, "Account"). The device
+// keeps a working copy, so the site opens at once and works offline: every save is sent on,
+// and what the account holds is read back when the site opens and whenever it comes back to
+// the screen. A send that fails waits, saved, for the next chance; the student is never told.
+
+const ACCOUNT_EVENT = 'pastpaper-account';
+const SEND_AFTER_MS = 1500;
+
+/** Tells the page the account changed (signed in, out). */
+const announce = () => window.dispatchEvent(new Event(ACCOUNT_EVENT));
+export function onAccount(listener: () => void): () => void {
+  window.addEventListener(ACCOUNT_EVENT, listener);
+  return () => window.removeEventListener(ACCOUNT_EVENT, listener);
+}
+
+const readPending = (): DataChanges =>
+  readStored(readSaved(SAVED.pending), {}, (v) =>
+    typeof v === 'object' && v !== null && !Array.isArray(v)
+      ? Object.fromEntries(
+          Object.entries(v).filter(
+            (e): e is [string, string | null] =>
+              accountName(SAVED_PREFIX + e[0]) !== undefined &&
+              (e[1] === null || typeof e[1] === 'string'),
+          ),
+        )
+      : undefined,
+  );
+const writePending = (changes: DataChanges) =>
+  writeStored(SAVED.pending, Object.keys(changes).length ? changes : undefined);
+
+/** What this device saved under the names an account keeps. */
+function localData(): Record<string, string> {
+  const data: Record<string, string> = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i) ?? '';
+      const name = accountName(key);
+      const value = name ? localStorage.getItem(key) : null;
+      if (name && value !== null) data[name] = value;
+    }
+  } catch {
+    // Storage blocked: nothing saved here.
+  }
+  return data;
+}
+
+/** Writes the account's text on the device, without sending it back. */
+function writeLocal(changes: DataChanges): void {
+  try {
+    for (const [name, value] of Object.entries(changes))
+      if (value === null) localStorage.removeItem(SAVED_PREFIX + name);
+      else localStorage.setItem(SAVED_PREFIX + name, value);
+  } catch {
+    // Storage blocked: the page keeps what it has in memory.
+  }
+}
+
+async function call(method: string, path: string, body?: unknown): Promise<Response | undefined> {
+  const account = readAccount();
+  if (!account) return undefined;
+  const answer = await fetch(`${API_ORIGIN}${path}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${account.token}`,
+      ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+    },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+  }).catch(() => undefined);
+  // The session ended elsewhere: this device is signed out, and keeps what it has.
+  if (answer?.status === 401) {
+    saveAccount(undefined);
+    announce();
+  }
+  return answer;
+}
+
+let sending: Promise<void> | undefined;
+
+/** Sends what waits, a few names at a time. */
+export function flush(): Promise<void> {
+  sending ??= (async () => {
+    for (;;) {
+      const batch = Object.fromEntries(Object.entries(readPending()).slice(0, MAX_CHANGES));
+      if (!Object.keys(batch).length) return;
+      const answer = await call('POST', '/me/data', { changes: batch });
+      if (answer?.status !== 204) return;
+      writePending(afterSend(readPending(), batch));
+    }
+  })().finally(() => (sending = undefined));
+  return sending;
+}
+
+let timer: ReturnType<typeof setTimeout> | undefined;
+function noteSaved(key: string, text: string | null): void {
+  const name = accountName(key);
+  if (!name || !readAccount()) return;
+  writePending({ ...readPending(), [name]: text });
+  clearTimeout(timer);
+  timer = setTimeout(() => void flush(), SEND_AFTER_MS);
+}
+
+/** Reads what the account holds and makes the device match it (`mergeWithAccount`). */
+export async function pull(moving = false): Promise<void> {
+  const answer = await call('GET', '/me/data');
+  const server = answer?.ok ? parseData(await answer.json().catch(() => null)) : undefined;
+  if (!server) return;
+  const { write, send } = mergeWithAccount(localData(), server, readPending(), moving);
+  writeLocal(write);
+  writePending(send);
+  if (Object.keys(write).length) rereadAll();
+  await flush();
+}
+
+/** Back from Google: the account is this device's, and its guest progress moves into it. */
+export async function signIn(token: string, name: string): Promise<void> {
+  saveAccount({ token, name });
+  announce();
+  await pull(true);
+}
+
+/** Removes the account's progress from this device, and what waited to be sent. */
+function clearDevice(): void {
+  writeLocal(Object.fromEntries(Object.keys(localData()).map((name) => [name, null])));
+  writePending({});
+  rereadAll();
+}
+
+/** Signs out: what waits is sent first, then the device keeps nothing of the account. */
+export async function signOut(): Promise<void> {
+  await flush();
+  await call('POST', '/auth/signout');
+  saveAccount(undefined);
+  clearDevice();
+  announce();
+}
+
+/**
+ * "מחיקת ההתקדמות שלי": signed in, from the account and so every device; else from this one.
+ * False when the account could not be reached: nothing was erased.
+ */
+export async function eraseProgress(): Promise<boolean> {
+  if (readAccount()) {
+    const answer = await call('DELETE', '/me/data');
+    if (answer?.status !== 204) return false;
+  }
+  clearDevice();
+  return true;
+}
+
+/** The address that signs in with Google and comes back to `back` (a hash path). */
+export const signInUrl = (back: string): string =>
+  `${API_ORIGIN}/auth/google?back=${encodeURIComponent(back)}`;
+
+/** Starts syncing: on every save, on opening, and whenever the site comes back to view. */
+export function startSync(): void {
+  onSaved(noteSaved);
+  const refresh = () => {
+    if (readAccount() && document.visibilityState === 'visible') void pull();
+  };
+  refresh();
+  window.addEventListener('online', refresh);
+  document.addEventListener('visibilitychange', refresh);
+}
