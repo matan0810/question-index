@@ -52,6 +52,10 @@ export async function run(ctx) {
   await page.getByRole('button', { name: 'החשבון וההגדרות' }).click();
   const sheet = page.getByRole('dialog');
   assert.equal(await sheet.locator('.settings-account code').innerText(), ACCOUNT_CODE);
+  await page.evaluate(() => navigator.clipboard.writeText(''));
+  await sheet.getByRole('button', { name: 'העתקה' }).click();
+  await sheet.getByRole('button', { name: 'הועתק' }).waitFor();
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), ACCOUNT_CODE);
   await page.keyboard.press('Escape');
   await sheet.waitFor({ state: 'detached' });
   await page.locator('.top-bar').getByRole('link', { name: 'מסך ניהול' }).click();

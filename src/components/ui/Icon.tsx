@@ -79,6 +79,10 @@ const ICONS = {
   sort: [{ path: 'M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4' }],
   search: [{ circle: [11, 11, 7] }, { path: 'M20 20l-3.5-3.5' }],
   check: [{ path: 'M5 12l5 5 9-10' }],
+  copy: [
+    { rect: [8, 8, 12, 12, 2.5] },
+    { path: 'M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2' },
+  ],
   hard: [{ path: 'M12 3l9 16H3z' }, { path: 'M12 10v4M12 17h.01' }],
   later: [{ path: 'M6 3h12v18l-6-4-6 4z' }],
   eye: [{ path: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z' }, { circle: [12, 12, 3] }],

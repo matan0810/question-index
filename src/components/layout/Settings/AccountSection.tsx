@@ -3,26 +3,25 @@ import type { Account } from '../../../account/session';
 import { STRINGS } from '../../../strings';
 import CopyCode from '../../ui/CopyCode';
 
-// At the top of the settings, for a signed-in student: their first name and the way out;
-// under it the account code, which they send the operator to be let into a private course
-// (the admin's way to the admin screen is in the top bar). Signing out leaves the progress in the
+// At the top of the settings, for a signed-in student: their first name, under it a quiet
+// line with the account code (sent to the operator to be let into a course), and the way
+// out. The admin's way to the admin screen is in the top bar. Signing out leaves the progress in the
 // account and takes it off this device.
 export default function AccountSection({ account }: { account: Account }) {
   return (
     <section className="settings-account">
-      <div className="settings-account-row">
+      <div className="settings-account-who">
         <span className="settings-account-name">{account.name}</span>
-        <button type="button" className="settings-link" onClick={() => void signOut()}>
-          {STRINGS.signOut}
-        </button>
+        {account.code && (
+          <span className="settings-account-code">
+            {STRINGS.accountCodeShort}
+            <CopyCode code={account.code} label={STRINGS.accountCode} quiet />
+          </span>
+        )}
       </div>
-      {account.code && (
-        <div className="settings-account-code">
-          <span>{STRINGS.accountCode}</span>
-          <CopyCode code={account.code} label={STRINGS.accountCode} />
-          <p className="settings-note">{STRINGS.accountCodeHint}</p>
-        </div>
-      )}
+      <button type="button" className="settings-link" onClick={() => void signOut()}>
+        {STRINGS.signOut}
+      </button>
     </section>
   );
 }

@@ -481,37 +481,30 @@
   padding-inline: 8px;
 }
 .settings-account {
-  display: grid;
-  gap: 10px;
-  justify-items: start;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding-block-end: 12px;
   margin-block-end: 12px;
   border-block-end: 1px solid var(--border);
 }
-.settings-account-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  inline-size: 100%;
-}
-.settings-account-code {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 10px;
-  font-size: 14px;
-}
-.settings-account-code .settings-note {
-  flex-basis: 100%;
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--subdued);
+.settings-account-who {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
 }
 .settings-account-name {
   font-size: 16px;
   font-weight: 800;
   overflow-wrap: anywhere;
+}
+.settings-account-code {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--subdued);
 }
 .settings-account .settings-link {
   margin: 0;

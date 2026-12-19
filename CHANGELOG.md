@@ -16,6 +16,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - On a phone, "התחברות" is a round person icon, so the top bar fits beside the course
   switcher.
 - The admin screen is reached from a shield icon in the top bar, shown to the admin only.
+- In the settings, the account code is a quiet line under the name, with a copy icon.
 
 ### Fixed
 

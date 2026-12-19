@@ -71,7 +71,7 @@ export const STRINGS = {
   signIn: 'התחברות',
   signOut: 'התנתקות',
   accountCode: 'קוד החשבון',
-  accountCodeHint: 'לבקשת גישה לקורס פרטי, שלחו את הקוד למפעיל האתר.',
+  accountCodeShort: 'קוד',
   copy: 'העתקה',
   copied: 'הועתק',
   adminLink: 'מסך ניהול',

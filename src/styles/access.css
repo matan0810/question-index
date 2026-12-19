@@ -46,6 +46,28 @@
   color: var(--info);
   cursor: pointer;
 }
+/* In the settings: the code in small type and a bare copy icon beside it. */
+.copy-code.is-quiet {
+  gap: 4px;
+}
+.copy-code.is-quiet code {
+  padding: 0;
+  background: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+.copy-code.is-quiet .copy-code-button {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--subdued);
+}
+.copy-code.is-quiet .copy-code-button:hover {
+  color: var(--dark);
+}
 
 /* The screen of a course that is not open to this student. */
 .locked {
