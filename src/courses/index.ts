@@ -1,6 +1,7 @@
 // The course registry. A course is three modules in its own folder (config, topics, exams);
 // `npm run scaffold:course` writes them and adds the course here at the @scaffold markers.
 
+import type { CourseDoc } from '../../shared/courseDoc';
 import type { CourseData, ExamEntry } from './types';
 import { examsWithChapters } from '../utils/examChapters';
 
@@ -52,6 +53,39 @@ const assemble = (
   isExcluded: topics.isExcluded,
   EXAMS: examsWithChapters(exams.EXAMS, topics.TOPIC_CHAPTER),
 });
+
+/**
+ * A course as one document, the form the database keeps (`shared/courseDoc.ts`), answers and
+ * notes included: what the exam loader publishes.
+ */
+const docOf = (
+  id: string,
+  position: number,
+  config: Config,
+  topics: Pick<CourseData, 'TOPIC_HE' | 'TOPIC_CHAPTER'>,
+  exams: { EXAMS: readonly ExamEntry[] },
+): CourseDoc => ({
+  id,
+  position,
+  course: config.COURSE,
+  chapters: config.CHAPTERS,
+  topics: topics.TOPIC_HE,
+  ...(topics.TOPIC_CHAPTER ? { topicChapter: topics.TOPIC_CHAPTER } : {}),
+  excluded: [...config.EXCLUDED_TOPICS],
+  ...(config.RECENT_FROM_YEAR === undefined ? {} : { recentFromYear: config.RECENT_FROM_YEAR }),
+  traps: config.TRAPS,
+  examFormat: config.EXAM_FORMAT,
+  ...(config.EXAM_FORMATS ? { examFormats: config.EXAM_FORMATS } : {}),
+  questionTypes: config.QUESTION_TYPES,
+  ...(config.RENAMED ? { renamed: config.RENAMED } : {}),
+  exams: [...exams.EXAMS],
+});
+
+export const COURSE_DOCS: CourseDoc[] = [
+  docOf('infi2', 0, infi2Config, infi2Topics, infi2Exams),
+  docOf('algebra2', 1, algebra2Config, algebra2Topics, algebra2Exams),
+  docOf('discrete', 2, discreteConfig, discreteTopics, discreteExams),
+];
 
 // Order on the home page follows the order here.
 export const COURSE_REGISTRY: Record<string, CourseData> = {
