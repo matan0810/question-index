@@ -17,16 +17,31 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   marks, plans and simulations live in the account and follow the student to every device,
   also offline; a first sign-in brings along what was saved on the device. The first letter of
   the name stands in for the settings button, and the settings show the name and "התנתקות".
-- A privacy page ("פרטיות" in the footer): what is kept, where, and how to erase it.
+- A privacy policy ("פרטיות" in the footer): what is kept, why, where and for how long, and
+  how to see, download and delete it.
+- "הורדת הנתונים שלי" in the settings: a file of everything the site keeps of you, signed in
+  or not.
+- Signed in, "מחיקת החשבון וההתקדמות שלי" deletes the account itself, with its progress, from
+  the server and the device, and signs out every device.
+- The report form and "כתבו לנו" say that what is sent names nobody, and ask for nothing
+  personal.
 
 ### Changed
 
 - "מחיקת כל הנתונים" in the settings is now "מחיקת ההתקדמות שלי": it erases the progress only,
-  never the settings, and when signed in it erases it from the account, on every device.
+  never the settings.
+- The server deletes on its own, every ten minutes, what has had its time: reports after 90
+  days, accounts unused for 24 months, expired sessions. Anything it keeps about a person
+  (an account id, a session, an internet address in a rate limit) is hashed with a secret key.
+
 - The courses now come from the server, where new exams and corrections are published without
   a new version of the site. While a course loads the page says "טוען…"; when the server cannot be reached, it says so and offers
   "לנסות שוב". Every course still opens offline, from the copy the device keeps.
 - Reporting a mistake and "כתבו לנו" are always offered.
+
+### Security
+
+- Reports of mistakes now reach the owner as a private issue, no longer a public one.
 
 ## [1.14.5] - 2026-12-18
 

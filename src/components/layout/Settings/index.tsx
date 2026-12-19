@@ -8,6 +8,7 @@ import ReservedSettings, { type SettingsReserved } from './ReservedSettings';
 import type { Account } from '../../../account/session';
 import { initial } from '../../../account/session';
 import AccountSection from './AccountSection';
+import DownloadData from './DownloadData';
 import EraseProgress from './EraseProgress';
 import ThemeChoice from './ThemeChoice';
 import WordingChoice from './WordingChoice';
@@ -84,7 +85,10 @@ export default function Settings({ progress, showGuide, reserved, courseId, acco
               <p className="settings-note">
                 {account ? STRINGS.settingsDataNoteAccount : STRINGS.settingsDataNote}
               </p>
-              <EraseProgress signedIn={!!account} />
+              <div className="settings-data-actions">
+                <DownloadData />
+                <EraseProgress signedIn={!!account} />
+              </div>
             </section>
             <About
               {...(showGuide ? { showGuide } : {})}

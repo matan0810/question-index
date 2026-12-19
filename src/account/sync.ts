@@ -144,16 +144,41 @@ export async function signOut(): Promise<void> {
 }
 
 /**
- * "מחיקת ההתקדמות שלי": signed in, from the account and so every device; else from this one.
- * False when the account could not be reached: nothing was erased.
+ * Signed in, "מחיקת החשבון וההתקדמות שלי": the account, its progress and every session of it
+ * are deleted on the server, then this device is signed out and cleared. As a guest,
+ * "מחיקת ההתקדמות שלי": this browser's progress. False when the server could not be reached:
+ * nothing was deleted.
  */
 export async function eraseProgress(): Promise<boolean> {
   if (readAccount()) {
-    const answer = await call('DELETE', '/me/data');
+    const answer = await call('DELETE', '/me');
     if (answer?.status !== 204) return false;
+    saveAccount(undefined);
+    clearDevice();
+    announce();
+    return true;
   }
   clearDevice();
   return true;
+}
+
+/**
+ * Everything the site keeps of this student, for "הורדת הנתונים שלי": signed in, read from
+ * the account first, so the copy is the account's.
+ */
+export async function savedForExport(): Promise<Record<string, string>> {
+  if (readAccount()) await pull();
+  const saved: Record<string, string> = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i) ?? '';
+      const value = key.startsWith(SAVED_PREFIX) ? localStorage.getItem(key) : null;
+      if (value !== null) saved[key.slice(SAVED_PREFIX.length)] = value;
+    }
+  } catch {
+    // Storage blocked: nothing saved here.
+  }
+  return saved;
 }
 
 /** The address that signs in with Google and comes back to `back` (a hash path). */

@@ -201,6 +201,18 @@
 .settings-erase:hover {
   border-color: var(--danger);
 }
+/* "הורדת הנתונים שלי" beside the erase: the same pill, in the text's colour. */
+.settings-data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.settings-erase.settings-download {
+  color: var(--text);
+}
+.settings-erase.settings-download:hover {
+  border-color: var(--text);
+}
 .settings-brand {
   display: flex;
   align-items: center;

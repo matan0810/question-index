@@ -346,6 +346,11 @@
   font: inherit;
   resize: vertical;
 }
+.report-private {
+  margin-block: 6px 0;
+  color: var(--subdued);
+  font-size: 0.78em;
+}
 .report-note {
   margin-block: 8px 0;
   color: var(--subdued);

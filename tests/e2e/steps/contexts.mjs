@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { COURSES, pickDay, serveApi } from '../lib.mjs';
+import { readFileSync } from 'node:fs';
+import { ACCOUNT_TOKEN, COURSES, pickDay, serveApi } from '../lib.mjs';
 
 export async function run(ctx) {
   const { browser, url, problems, open, noOverflow, step } = ctx;
@@ -114,18 +115,46 @@ export async function run(ctx) {
   await circle.click();
   const sheet = ap.getByRole('dialog');
   await sheet.getByText('דנה', { exact: true }).waitFor();
-  await sheet.getByRole('button', { name: 'מחיקת ההתקדמות שלי' }).click();
-  await ap.getByRole('alertdialog').getByRole('textbox').fill('מחיקה');
-  await ap.getByRole('alertdialog').getByRole('button', { name: 'מחיקה', exact: true }).click();
-  await ap.waitForFunction(() => !location.hash);
-  assert.equal(held.data.size, 0, 'erased from the account');
-  await circle.waitFor();
-  await circle.click();
-  await ap.getByRole('dialog').getByRole('button', { name: 'התנתקות' }).click();
+  // My data, downloaded: the account's progress, never the session token.
+  const [download] = await Promise.all([
+    ap.waitForEvent('download'),
+    sheet.getByRole('button', { name: 'הורדת הנתונים שלי' }).click(),
+  ]);
+  assert.match(download.suggestedFilename(), /^pastpaper-data-\d{4}-\d{2}-\d{2}\.json$/);
+  const file = readFileSync(await download.path(), 'utf8');
+  assert.ok(!file.includes(ACCOUNT_TOKEN), 'the download holds no session token');
+  const exported = JSON.parse(file);
+  assert.equal(exported.signedIn, true);
+  assert.deepEqual(exported.saved.progress_80135, ['elsewhere']);
+  // Signing out keeps the account; deleting it takes it, its progress and this device's copy.
+  await sheet.getByRole('button', { name: 'התנתקות' }).click();
   await ap.getByRole('link', { name: 'התחברות' }).waitFor();
   assert.equal(await ap.evaluate(() => localStorage.getItem('pastpaper:account')), null);
+  assert.ok(held.data.size > 0, 'signing out keeps the account');
+  await ap.keyboard.press('Escape');
+  await sheet.waitFor({ state: 'hidden' });
+  await ap.getByRole('link', { name: 'התחברות' }).click();
+  await circle.waitFor();
+  await ap.waitForFunction(() => localStorage.getItem('pastpaper:progress_80135') !== null);
+  await circle.click();
+  assert.equal(await sheet.getByRole('button', { name: 'מחיקת ההתקדמות שלי' }).count(), 0);
+  await sheet.getByRole('button', { name: 'מחיקת החשבון וההתקדמות שלי' }).click();
+  await ap.getByRole('alertdialog', { name: 'למחוק את החשבון וההתקדמות?' }).waitFor();
+  await ap.getByRole('alertdialog').getByRole('textbox').fill('מחיקה');
+  await ap.getByRole('alertdialog').getByRole('button', { name: 'מחיקה', exact: true }).click();
+  await ap.getByRole('link', { name: 'התחברות' }).waitFor();
+  assert.ok(held.deleted, 'the account was deleted on the server');
+  assert.equal(held.data.size, 0);
+  assert.deepEqual(
+    await ap.evaluate(() => [
+      localStorage.getItem('pastpaper:account'),
+      localStorage.getItem('pastpaper:progress_80135'),
+    ]),
+    [null, null],
+    'signed out, and nothing of the account left on the device',
+  );
   await ac.close();
-  step('account: sign in, progress moves up and comes down, erase everywhere, sign out');
+  step('account: sign in, sync, download my data, sign out, delete the account');
 
   // ---------- Privacy: its own address, reached from the footer ----------
   const { context: pc, page: pp } = await open(
@@ -135,8 +164,24 @@ export async function run(ctx) {
   await pp.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
   await pp.goto(url);
   await pp.getByRole('link', { name: 'פרטיות', exact: true }).click();
-  await pp.getByRole('heading', { level: 1, name: 'פרטיות' }).waitFor();
+  await pp.getByRole('heading', { level: 1, name: 'מדיניות פרטיות' }).waitFor();
   assert.ok(pp.url().endsWith('#/privacy'), 'the privacy page has its own address');
+  await pp.getByRole('table').getByRole('columnheader', { name: 'תקופת שמירה' }).waitFor();
+  assert.equal(await pp.getByRole('row').count(), 6, 'the table: a heading and five rows');
+  assert.equal(
+    await pp
+      .getByRole('link', { name: 'my-apps-support@googlegroups.com' })
+      .first()
+      .getAttribute('href'),
+    'mailto:my-apps-support@googlegroups.com',
+  );
+  assert.equal(await pp.locator('main').getByText('**').count(), 0, 'no markdown marker shows');
+  // On a phone the table's rows stand as cards: nothing scrolls sideways.
+  await pp.setViewportSize({ width: 390, height: 844 });
+  assert.ok(
+    await pp.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    'no sideways scroll on a phone',
+  );
   await pc.close();
   step('privacy: a page of its own, linked from the footer');
 

@@ -3,8 +3,9 @@ import { eraseProgress } from '../../../account/sync';
 import { STRINGS } from '../../../strings';
 import Dialog from '../../ui/Dialog';
 
-// "מחיקת ההתקדמות שלי": the student's progress in every course, from the account when signed
-// in (every device), else from this browser; the settings stay. The standard for something
+// Signed in, "מחיקת החשבון וההתקדמות שלי": the account and all it holds, from the server and
+// this device, every device signed out. As a guest, "מחיקת ההתקדמות שלי": this browser's
+// progress in every course. The settings stay either way. The standard for something
 // that cannot be undone: it says what goes, and the red button stays off until the word is
 // typed. The page then restarts from the home address, so nothing in memory writes it back.
 export default function EraseProgress({ signedIn }: { signedIn: boolean }) {
@@ -30,11 +31,16 @@ export default function EraseProgress({ signedIn }: { signedIn: boolean }) {
   return (
     <>
       <button type="button" className="settings-erase is-danger" onClick={() => setAsking(true)}>
-        {STRINGS.eraseProgress}
+        {signedIn ? STRINGS.deleteAccount : STRINGS.eraseProgress}
       </button>
       {asking && (
-        <Dialog title={STRINGS.eraseProgressTitle} role="alertdialog" focus={field} onClose={close}>
-          <p>{signedIn ? STRINGS.eraseProgressBodyAccount : STRINGS.eraseProgressBody}</p>
+        <Dialog
+          title={signedIn ? STRINGS.deleteAccountTitle : STRINGS.eraseProgressTitle}
+          role="alertdialog"
+          focus={field}
+          onClose={close}
+        >
+          <p>{signedIn ? STRINGS.deleteAccountBody : STRINGS.eraseProgressBody}</p>
           <label className="erase-confirm">
             <span>{STRINGS.eraseProgressType}</span>
             <input

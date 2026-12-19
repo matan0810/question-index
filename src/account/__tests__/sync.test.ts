@@ -1,12 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { API_ORIGIN } from '../../api/server';
-import { eraseProgress, flush, pull, signIn, signOut } from '../sync';
+import { eraseProgress, flush, pull, savedForExport, signIn, signOut } from '../sync';
 
 // The device's storage and the account on the server, both in memory.
 const store = new Map<string, string>();
 let account: Record<string, string> = {};
 let calls: { method: string; path: string; body?: unknown }[] = [];
 let down = false;
+let deleted = false;
 
 const token = 't'.repeat(43);
 const signedIn = () => store.set('pastpaper:account', JSON.stringify({ token, name: 'דנה' }));
@@ -16,6 +17,7 @@ beforeEach(() => {
   account = {};
   calls = [];
   down = false;
+  deleted = false;
   vi.stubGlobal('localStorage', {
     get length() {
       return store.size;
@@ -46,8 +48,9 @@ beforeEach(() => {
         );
         return new Response(null, { status: 204 });
       }
-      if (path === '/me/data' && method === 'DELETE') {
+      if (path === '/me' && method === 'DELETE') {
         account = {};
+        deleted = true;
         return new Response(null, { status: 204 });
       }
       return new Response(null, { status: 204 });
@@ -118,16 +121,15 @@ describe('signing out', () => {
 });
 
 describe('erasing my progress', () => {
-  it('signed in: erases the account, and this device, but not the settings', async () => {
+  it('signed in: deletes the account, signs this device out and clears it, but not the settings', async () => {
     signedIn();
     account = { progress_1: 'p' };
     store.set('pastpaper:progress_1', 'p');
     store.set('pastpaper:theme', '"dark"');
+    store.set('pastpaper:pending', JSON.stringify({ progress_1: 'p' }));
     expect(await eraseProgress()).toBe(true);
-    expect(account).toEqual({});
-    expect(store.has('pastpaper:progress_1')).toBe(false);
-    expect(store.has('pastpaper:theme')).toBe(true);
-    expect(store.has('pastpaper:account')).toBe(true);
+    expect(deleted).toBe(true);
+    expect([...store.keys()]).toEqual(['pastpaper:theme']);
   });
 
   it('signed in but offline: erases nothing and says so', async () => {
@@ -136,12 +138,31 @@ describe('erasing my progress', () => {
     down = true;
     expect(await eraseProgress()).toBe(false);
     expect(store.get('pastpaper:progress_1')).toBe('p');
+    expect(store.has('pastpaper:account')).toBe(true);
   });
 
   it('as a guest: erases this device only, without a call', async () => {
     store.set('pastpaper:progress_1', 'p');
     expect(await eraseProgress()).toBe(true);
     expect(store.has('pastpaper:progress_1')).toBe(false);
+    expect(calls).toEqual([]);
+  });
+});
+
+describe('my data, for download', () => {
+  it("signed in: is the account's, read first, under the site's names only", async () => {
+    signedIn();
+    account = { progress_1: 'from the account' };
+    store.set('other-project:x', '1');
+    const saved = await savedForExport();
+    expect(saved.progress_1).toBe('from the account');
+    expect(saved).not.toHaveProperty('other-project:x');
+    expect(calls[0]).toMatchObject({ method: 'GET', path: '/me/data' });
+  });
+
+  it("as a guest: is this browser's, without a call", async () => {
+    store.set('pastpaper:progress_1', 'p');
+    expect(await savedForExport()).toEqual({ progress_1: 'p' });
     expect(calls).toEqual([]);
   });
 });

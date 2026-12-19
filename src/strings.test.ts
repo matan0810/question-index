@@ -18,12 +18,27 @@ describe('PRIVACY', () => {
   it('has a text in every part', () => {
     const texts = [
       PRIVACY.title,
-      PRIVACY.intro,
-      PRIVACY.contact,
+      PRIVACY.summaryHeading,
+      PRIVACY.summary,
       PRIVACY.updated,
-      ...PRIVACY.sections.flatMap((s) => [s.heading, s.text]),
+      ...PRIVACY.sections.flatMap((s) => [
+        s.heading,
+        ...s.blocks.flatMap((b) =>
+          b.kind === 'table'
+            ? [...b.head, ...b.rows.flat()]
+            : b.kind === 'list'
+              ? b.items.flatMap((i) => [i.text, ...(i.sub ?? [])])
+              : [b.text],
+        ),
+      ]),
     ];
     for (const text of texts) expect(text.trim()).not.toBe('');
+  });
+
+  it('gives every table row a cell under each heading', () => {
+    for (const block of PRIVACY.sections.flatMap((s) => s.blocks))
+      if (block.kind === 'table')
+        for (const row of block.rows) expect(row).toHaveLength(block.head.length);
   });
 });
 

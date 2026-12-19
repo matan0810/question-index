@@ -1022,21 +1022,36 @@ gear and opens the same settings, whose top shows the name and "התנתקות".
 - **Signing out** sends what waits, ends the session on the server, and removes the account's
   progress from the device; the settings stay.
 - **The name** (the first name Google gives, at most 40 characters) is kept on the device only;
-  the server keeps a hash of the Google id and nothing else about the person. No picture.
+  the server keeps an HMAC of the Google id (SERVER.md, "The pepper") and nothing else about
+  the person. No picture.
+- **Idle accounts go.** Every signed-in call marks the account as used; one unused for 24 months
+  is deleted with all it holds (SERVER.md, "Deletion on time").
 
 ### Privacy page
 
-`#/privacy`, linked from the footer and given to Google as the app's privacy policy: in plain
-Hebrew, what is kept on the device and on the server, who sees it and how to erase it. The
-texts are `PRIVACY` in `src/strings.ts`; the facts are `SECURITY.md`'s, and a change there that
-a student would care about changes the page too.
+`#/privacy`, linked from the footer and given to Google as the app's privacy policy: the
+owner's text (2026-12-19), with a short summary, nine sections and one table of what is kept,
+why, where and for how long. The operator is named as "מפעיל האתר", never a person (the
+owner), with the support group's address. The texts are `PRIVACY` in `src/strings.ts`, written
+with `**bold**` and `` `code` `` runs that `src/utils/richText.ts` renders as text; a code run
+that is a mail address is a link. On a phone each table row stands as a card, every cell under
+its heading. The facts are SECURITY.md's and SERVER.md's: a change there that a student would
+care about changes the page too, and its date.
 
-### Erasing my progress
+### My data
 
-"מחיקת ההתקדמות שלי" in the settings (the owner asked for narrow, careful wording, 2026-12-18).
-The standard for what cannot be undone: the dialog says what goes, Cancel has the focus, and
-the red button stays off until the word "מחיקה" is typed. Signed in, it erases the progress
-from the account and so from every device; if the server cannot be reached nothing is erased
-and the dialog says so. As a guest it erases this browser's. Either way it removes only the
-synced names above, never the settings or another site's names on the shared origin; the page
-then restarts at the home address.
+Two buttons under "הנתונים שלי" in the settings, for a guest and a signed-in student alike.
+
+- **"הורדת הנתונים שלי"** downloads `pastpaper-data-<date>.json`: everything the site saved
+  under its names, readable, with the version and the date (`src/account/exportData.ts`).
+  Signed in, the account is read first, so the file is the account's. The session token and
+  the queue of unsent changes are left out: the file may be passed on.
+- **Erasing.** As a guest, "מחיקת ההתקדמות שלי" (the owner asked for narrow, careful wording,
+  2026-12-18) erases this browser's progress. Signed in, the button reads "מחיקת החשבון
+  וההתקדמות שלי" (the owner, 2026-12-19) and deletes the account itself, its progress and every
+  session of it on the server, then signs this device out and clears it; other devices are
+  signed out at their next call. The standard for what cannot be undone: the dialog says what
+  goes, Cancel has the focus, and the red button stays off until the word "מחיקה" is typed. If
+  the server cannot be reached nothing is deleted and the dialog says so. Either way it removes
+  only the synced names above, never the settings or another site's names on the shared origin;
+  the page then restarts at the home address.
