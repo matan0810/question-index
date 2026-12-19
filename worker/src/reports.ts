@@ -7,7 +7,7 @@ import {
 } from '../../shared/report';
 import type { Env } from './env';
 import { HttpError, json, readJson } from './http';
-import { isKnownQuestion } from './questions';
+import { isKnownQuestion } from './courses';
 import { address, hit } from './rate';
 
 const DAY = 24 * 60 * 60;
@@ -21,8 +21,10 @@ export async function createReport(request: Request, env: Env): Promise<Response
   const now = Date.now();
   await hit(env.DB, 'report', address(request), REPORTS_PER_HOUR, 60 * 60, now);
   await hit(env.DB, 'reports', 'everyone', REPORTS_PER_DAY, DAY, now);
-  const report = parseReport(await readJson(request, REPORT_BODY_MAX), isKnownQuestion);
-  if (!report) throw new HttpError(400, 'Not a report');
+  // The question is checked against the published courses once the report's shape is.
+  const report = parseReport(await readJson(request, REPORT_BODY_MAX), () => true);
+  if (!report || !(await isKnownQuestion(env, report.course, report.question)))
+    throw new HttpError(400, 'Not a report');
   await env.DB.batch([
     env.DB.prepare(
       'INSERT INTO reports (course, question, kind, text, created_at) VALUES (?1, ?2, ?3, ?4, ?5)',

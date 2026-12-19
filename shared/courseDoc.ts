@@ -13,7 +13,7 @@ import {
   shape,
   str,
   type Read,
-} from './check';
+} from './check.ts';
 import type {
   Chapter,
   Course,
@@ -33,7 +33,7 @@ import type {
   Trap,
   Wording,
   WordedPart,
-} from './courseTypes';
+} from './courseTypes.ts';
 
 /** A course's address name, such as `infi2`. */
 export const COURSE_ID = /^[a-z][a-z0-9_-]{0,31}$/;
@@ -381,4 +381,43 @@ export function publicDoc(doc: CourseDoc): CourseDoc {
       }),
     })),
   };
+}
+
+/** What the home page and the course menu show of a course, without loading all of it. */
+export interface CourseSummary {
+  id: string;
+  course: Course;
+  /** Its first chapter's colour, the course's own. */
+  color: string;
+  exams: number;
+  questions: number;
+  /** Its first and last exam years; absent with no exams. */
+  years?: [number, number];
+}
+
+export function courseSummary(doc: CourseDoc): CourseSummary {
+  const years = doc.exams.map((e) => e.year);
+  return {
+    id: doc.id,
+    course: doc.course,
+    color: doc.chapters[0]?.color ?? '',
+    exams: doc.exams.length,
+    questions: doc.exams.reduce((n, e) => n + e.questions.length, 0),
+    ...(years.length ? { years: [Math.min(...years), Math.max(...years)] } : {}),
+  };
+}
+
+/**
+ * Every key a report may name in a course: each question's (`<code>__<id>`), and the old key
+ * of a question of a renamed exam, which a page opened before the rename still sends.
+ */
+export function reportableKeys(doc: CourseDoc): string[] {
+  const keys = doc.exams.flatMap((e) => e.questions.map((q) => `${e.code}__${q.id}`));
+  const was = new Map(Object.entries(doc.renamed?.exams ?? {}).map(([old, now]) => [now, old]));
+  const old = keys.flatMap((k) => {
+    const [code = '', id = ''] = k.split('__');
+    const before = was.get(code);
+    return before === undefined ? [] : [`${before}__${id}`];
+  });
+  return [...new Set([...keys, ...old])];
 }

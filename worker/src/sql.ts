@@ -11,6 +11,8 @@ export interface Statement {
   bind(...values: Value[]): Statement;
   first(): Promise<unknown>;
   run(): Promise<unknown>;
+  /** Every row: D1 hands them in `results`. */
+  all(): Promise<{ results: unknown[] }>;
 }
 
 export interface Sql {
@@ -38,3 +40,13 @@ export function int(row: Row, key: string): number {
 export async function first(statement: Statement): Promise<Row | undefined> {
   return asRow(await statement.first());
 }
+
+/** Every row of a query, each checked to be a row. */
+export async function rows(statement: Statement): Promise<Row[]> {
+  const { results } = await statement.all();
+  return results.map((value) => asRow(value) ?? fail());
+}
+
+const fail = (): never => {
+  throw new HttpError(500, 'Bad stored data');
+};

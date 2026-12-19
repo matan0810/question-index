@@ -1,8 +1,11 @@
-import { describe, expect, it } from 'vitest';
-import { COURSE_REGISTRY } from '../../src/courses';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { COURSE_DOCS, COURSE_REGISTRY } from '../../src/courses';
 import { questionKey } from '../../src/utils/keys';
 import { REPORTS_PER_HOUR, REPORT_TEXT_MAX } from '../../shared/report';
-import { call, env } from './client';
+import { call, env, publish } from './client';
+
+// Reports name questions of the published courses.
+beforeEach(() => publish(COURSE_DOCS));
 
 const course = COURSE_REGISTRY.discrete;
 const exam = course?.EXAMS[0];

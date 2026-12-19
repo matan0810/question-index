@@ -3,11 +3,10 @@
 // a key that is not expected is an error, so nothing unchecked is carried along.
 
 export class DataError extends Error {
-  constructor(
-    readonly path: string,
-    message: string,
-  ) {
+  readonly path: string;
+  constructor(path: string, message: string) {
     super(`${path || '(root)'}: ${message}`);
+    this.path = path;
   }
 }
 

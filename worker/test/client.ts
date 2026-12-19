@@ -1,4 +1,6 @@
 import { beforeEach, vi } from 'vitest';
+import type { CourseDoc } from '../../shared/courseDoc';
+import { publishStatements } from '../publish';
 import { handle } from '../src/app';
 import type { Env } from '../src/env';
 import { testDatabase } from './sqlite';
@@ -18,9 +20,15 @@ beforeEach(() => {
 export function call(
   method: string,
   path: string,
-  { body, from = '10.0.0.1', origin }: { body?: unknown; from?: string; origin?: string } = {},
+  {
+    body,
+    from = '10.0.0.1',
+    origin,
+    etag,
+  }: { body?: unknown; from?: string; origin?: string; etag?: string } = {},
 ) {
   const headers: Record<string, string> = { 'CF-Connecting-IP': from };
+  if (etag) headers['If-None-Match'] = etag;
   if (origin) headers.Origin = origin;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   return handle(
@@ -31,4 +39,12 @@ export function call(
     }),
     env,
   );
+}
+
+/** Publishes courses into the test database, as the exam loader does. */
+export async function publish(docs: readonly CourseDoc[], version = 'v1'): Promise<void> {
+  for (const { sql, values } of await publishStatements(docs, version, 1_000))
+    await env.DB.prepare(sql)
+      .bind(...values)
+      .run();
 }

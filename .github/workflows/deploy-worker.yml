@@ -10,7 +10,7 @@ name: Deploy Worker
 on:
   push:
     branches: [master]
-    paths: ['worker/**', 'shared/**', 'src/courses/**', '.github/workflows/deploy-worker.yml']
+    paths: ['worker/**', 'shared/**', '.github/workflows/deploy-worker.yml']
   workflow_dispatch:
 
 permissions:
