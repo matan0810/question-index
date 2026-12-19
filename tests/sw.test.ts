@@ -22,16 +22,20 @@ const ERROR_PAGE = '<!doctype html><html><body><h1>Site not found</h1></body></h
 
 type Handler = (event: Record<string, unknown>) => void;
 type Req = string | { url: string };
+type Answer = string | { body: string; status?: number; cacheControl?: string };
+const API = 'https://api.test';
 
 function sandbox() {
-  const routes = new Map<string, string>();
+  const routes = new Map<string, Answer>();
   const store = new Map<string, Response>();
   const handlers: Record<string, Handler> = {};
   const abs = (r: Req) => new URL(typeof r === 'string' ? r : r.url, ORIGIN).href;
   const fetch = async (r: Req) => {
-    const body = routes.get(new URL(abs(r)).pathname);
-    if (body === undefined) throw new TypeError('network down');
-    return new Response(body, { status: 200 });
+    const answer = routes.get(new URL(abs(r)).pathname);
+    if (answer === undefined) throw new TypeError('network down');
+    if (typeof answer === 'string') return new Response(answer, { status: 200 });
+    const headers = answer.cacheControl ? { 'Cache-Control': answer.cacheControl } : undefined;
+    return new Response(answer.body, { status: answer.status ?? 200, headers });
   };
   const cache = {
     put: async (r: Req, res: Response) => void store.set(abs(r), res),
@@ -44,12 +48,12 @@ function sandbox() {
   };
   const caches = {
     open: async () => cache,
-    keys: async () => ['question-index-v1'],
+    keys: async () => ['question-index-v2'],
     delete: async () => true,
     match: async (r: Req) => store.get(abs(r))?.clone(),
   };
   const self = {
-    location: new URL(ORIGIN),
+    location: new URL(`${ORIGIN}${SCOPE}sw.js?api=${encodeURIComponent(API)}`),
     registration: { scope: ORIGIN + SCOPE },
     addEventListener: (type: string, fn: Handler) => (handlers[type] = fn),
     skipWaiting: () => undefined,
@@ -60,13 +64,16 @@ function sandbox() {
 
   const respond = async (path: string, mode: string) => {
     let answer: Promise<Response> | undefined;
+    const later: Promise<unknown>[] = [];
     handlers.fetch?.({
       request: { method: 'GET', url: path.startsWith('http') ? path : ORIGIN + path, mode },
       respondWith: (p: Promise<Response>) => (answer = p),
+      waitUntil: (p: Promise<unknown>) => void later.push(p),
     });
     if (!answer) return undefined;
     const res = await answer;
     await new Promise((r) => setTimeout(r, 10)); // let background saves finish
+    await Promise.all(later);
     return res.text();
   };
 
@@ -80,6 +87,8 @@ function sandbox() {
     },
     open: (path = SCOPE) => respond(path, 'navigate'),
     get: (path: string) => respond(path, 'no-cors'),
+    api: (path: string) => respond(API + path, 'cors'),
+    saved: () => [...store.keys()].filter((u) => u.startsWith(API)).map((u) => u.slice(API.length)),
   };
 }
 
@@ -148,5 +157,60 @@ describe('service worker', () => {
   it('leaves other sites alone', async () => {
     // the worker does not answer, so the browser fetches it as usual
     expect(await sandbox().get('https://fonts.example/font.woff2')).toBeUndefined();
+  });
+
+  describe('courses (issue #26)', () => {
+    const list = (...entries: object[]) => JSON.stringify(entries);
+    const open = (id: string) => ({ id, course: id, color: '#000' });
+
+    it('the list saves every open course, and skips one the list locks', async () => {
+      const sw = sandbox();
+      sw.routes.set('/courses', list(open('alpha'), { ...open('beta'), lock: 'sign-in' }));
+      sw.routes.set('/courses/alpha', '{"a":1}');
+      sw.routes.set('/courses/beta', '{"b":1}');
+      await sw.api('/courses');
+      expect(sw.saved().sort()).toEqual(['/courses', '/courses/alpha']);
+    });
+
+    it('a course the server marks no-store is never saved', async () => {
+      const sw = sandbox();
+      sw.routes.set('/courses/alpha', { body: '{"a":1}', cacheControl: 'private, no-store' });
+      expect(await sw.api('/courses/alpha')).toBe('{"a":1}');
+      expect(sw.saved()).toEqual([]);
+    });
+
+    it('a refusal is passed on and deletes the saved copy', async () => {
+      const sw = sandbox();
+      sw.routes.set('/courses/alpha', '{"a":1}');
+      await sw.api('/courses/alpha');
+      expect(sw.saved()).toEqual(['/courses/alpha']);
+      for (const status of [401, 403, 404]) {
+        sw.routes.set('/courses/alpha', '{"a":1}');
+        await sw.api('/courses/alpha');
+        sw.routes.set('/courses/alpha', { body: '{}', status, cacheControl: 'private, no-store' });
+        expect(await sw.api('/courses/alpha')).toBe('{}');
+        expect(sw.saved()).toEqual([]);
+      }
+    });
+
+    it('a course the list later locks or leaves out is deleted', async () => {
+      const sw = sandbox();
+      sw.routes.set('/courses', list(open('alpha'), open('beta')));
+      sw.routes.set('/courses/alpha', '{"a":1}');
+      sw.routes.set('/courses/beta', '{"b":1}');
+      await sw.api('/courses');
+      expect(sw.saved().sort()).toEqual(['/courses', '/courses/alpha', '/courses/beta']);
+      sw.routes.set('/courses', list({ ...open('alpha'), lock: 'grant' }));
+      await sw.api('/courses');
+      expect(sw.saved()).toEqual(['/courses']);
+    });
+
+    it('with no network, a saved open course still opens', async () => {
+      const sw = sandbox();
+      sw.routes.set('/courses/alpha', '{"a":1}');
+      await sw.api('/courses/alpha');
+      sw.routes.clear();
+      expect(await sw.api('/courses/alpha')).toBe('{"a":1}');
+    });
   });
 });

@@ -3,7 +3,8 @@ import { corsHeaders, guard, HttpError, json } from './http';
 import { getCourse, listCourses } from './courses';
 import { createReport } from './reports';
 import { finishSignIn, signOut, startSignIn } from './auth';
-import { changeData, deleteAccount, eraseData, readData } from './data';
+import { changeData, deleteAccount, eraseData, readData, readMe } from './data';
+import { addGrant, changeCourse, deleteReport, markReport, readAdmin, removeGrant } from './admin';
 
 /** The service's name, as the health address reports it. */
 const SERVICE = 'pastpaper-api';
@@ -25,7 +26,14 @@ const ROUTES: [method: string, path: string, run: Handler][] = [
   ['GET', '/me/data', readData],
   ['POST', '/me/data', changeData],
   ['DELETE', '/me/data', eraseData],
+  ['GET', '/me', readMe],
   ['DELETE', '/me', deleteAccount],
+  ['GET', '/admin', readAdmin],
+  ['POST', '/admin/courses/:id', changeCourse],
+  ['POST', '/admin/grants', addGrant],
+  ['DELETE', '/admin/grants', removeGrant],
+  ['POST', '/admin/reports/:id', markReport],
+  ['DELETE', '/admin/reports/:id', deleteReport],
 ];
 
 /** The route a path is for, and its last segment when the route takes one. */

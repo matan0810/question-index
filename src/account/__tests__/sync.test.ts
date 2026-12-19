@@ -47,6 +47,8 @@ beforeEach(() => {
       calls.push({ method, path, body });
       if (new Headers(init.headers).get('Authorization') !== `Bearer ${token}`)
         return new Response(null, { status: 401 });
+      if (path === '/me' && method === 'GET')
+        return Response.json({ code: '0123-4567-89ab', admin: true });
       if (path === '/me/data' && method === 'GET') return Response.json({ data: account });
       if (path === '/me/data' && method === 'POST') {
         const { changes } = body as { changes: Record<string, string | null> };
@@ -72,6 +74,16 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('signing in', () => {
+  it('keeps the account code and whether it is an admin, as the server says', async () => {
+    await signIn(token, 'דנה');
+    expect(JSON.parse(store.get('pastpaper:account') ?? '')).toEqual({
+      token,
+      name: 'דנה',
+      code: '0123-4567-89ab',
+      admin: true,
+    });
+  });
+
   it('moves the guest progress into the account and takes what it holds', async () => {
     store.set('pastpaper:progress_1', 'guest');
     store.set('pastpaper:theme', '"dark"');
@@ -191,7 +203,7 @@ describe('my data, for download', () => {
     const saved = await savedForExport();
     expect(saved.progress_1).toBe('from the account');
     expect(saved).not.toHaveProperty('other-project:x');
-    expect(calls[0]).toMatchObject({ method: 'GET', path: '/me/data' });
+    expect(calls.map((c) => c.path).slice(0, 2)).toEqual(['/me', '/me/data']);
   });
 
   it("as a guest: is this browser's, without a call", async () => {

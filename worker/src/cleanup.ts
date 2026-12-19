@@ -12,7 +12,8 @@ export const IDLE_ACCOUNT_MS = 730 * DAY_MS;
  * Deletes everything whose time is up, on the Worker's schedule (`wrangler.jsonc`, every
  * ten minutes), so nothing waits on a request to go and nobody has to remember it: reports
  * after REPORT_KEEP_DAYS, rate-limit counters (the keyed hash of an address) once their
- * window ends, expired sessions, unfinished sign-ins, and idle accounts.
+ * window ends, expired sessions, unfinished sign-ins, grants to a course no longer published,
+ * and idle accounts.
  */
 export async function cleanUp(sql: Sql, now: number = Date.now()): Promise<void> {
   await sql.batch([
@@ -20,6 +21,7 @@ export async function cleanUp(sql: Sql, now: number = Date.now()): Promise<void>
     sql.prepare('DELETE FROM counters WHERE until < ?1').bind(now),
     sql.prepare('DELETE FROM sessions WHERE expires_at < ?1').bind(now),
     sql.prepare('DELETE FROM sign_ins WHERE created_at < ?1').bind(now - SIGN_IN_MS),
+    sql.prepare('DELETE FROM course_grants WHERE course NOT IN (SELECT id FROM courses)'),
     ...forgetUsers(sql, 'last_seen_at < ?1', now - IDLE_ACCOUNT_MS),
   ]);
 }

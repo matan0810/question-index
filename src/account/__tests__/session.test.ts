@@ -8,6 +8,19 @@ describe('the saved account', () => {
     expect(parseAccount({ token, name: '  דנה\u0000 ' })).toEqual({ token, name: 'דנה' });
   });
 
+  it('keeps a well-formed account code and a true admin flag, and drops anything else', () => {
+    expect(parseAccount({ token, name: 'x', code: '0123-4567-89ab', admin: true })).toEqual({
+      token,
+      name: 'x',
+      code: '0123-4567-89ab',
+      admin: true,
+    });
+    expect(parseAccount({ token, name: 'x', code: '<b>', admin: 'yes' })).toEqual({
+      token,
+      name: 'x',
+    });
+  });
+
   it('refuses a missing or malformed token', () => {
     expect(parseAccount(null)).toBeUndefined();
     expect(parseAccount({ name: 'x' })).toBeUndefined();

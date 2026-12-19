@@ -1,6 +1,6 @@
 /**
  * The courses the tests run on, in `.data/courses.json`: pulled from the server (package.json's
- * `api`), or, with COURSES_FILE, taken from a file the exam loader built (its
+ * `api`) as a guest, so the courses open to everyone, or, with COURSES_FILE, taken from a file the exam loader built (its
  * `out/courses.json`, checked before it is published). Each is read by the shared rules.
  *
  *   node scripts/pull-courses.ts               pull again
@@ -27,7 +27,8 @@ async function fromServer(): Promise<unknown[]> {
     if (!answer.ok) throw new Error(`${origin}${path}: HTTP ${answer.status}`);
     return answer.json();
   };
-  const list = parseCourseList(await get('/courses'));
+  // Asked as a guest: the courses open to everyone, and nothing of a private one.
+  const list = parseCourseList(await get('/courses')).filter((c) => !c.lock);
   if (!list.length) throw new Error(`${origin}: no courses published yet`);
   return Promise.all(list.map((c) => get(`/courses/${c.id}`)));
 }

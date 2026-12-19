@@ -18,7 +18,6 @@ describe('PRIVACY', () => {
   it('has a text in every part', () => {
     const texts = [
       PRIVACY.title,
-      PRIVACY.summaryHeading,
       PRIVACY.summary,
       PRIVACY.updated,
       ...PRIVACY.sections.flatMap((s) => [

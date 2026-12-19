@@ -1,0 +1,255 @@
+/* ==========================================================================
+   COURSE ACCESS: the lock on a course, the locked course's screen, the
+   account code and the admin screen (issue #26).
+   ========================================================================== */
+
+.course-card-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: start;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: var(--card-bg);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--subdued);
+}
+.course-switcher-lock {
+  color: var(--muted);
+}
+
+/* A code to copy: the code itself, and its button. */
+.copy-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.copy-code code {
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--well);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  user-select: all;
+}
+.copy-code-button {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--card-bg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--info);
+  cursor: pointer;
+}
+
+/* The screen of a course that is not open to this student. */
+.locked {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-inline-size: 560px;
+  margin-inline: auto;
+  padding-block: 56px 24px;
+  text-align: center;
+  line-height: 1.6;
+}
+.locked-icon {
+  color: var(--muted);
+}
+.locked-course {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--subdued);
+}
+.locked h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--dark);
+}
+.locked p {
+  margin: 0;
+}
+.locked-code {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-block-start: 8px;
+}
+.locked-action {
+  display: inline-flex;
+  align-items: center;
+  block-size: 42px;
+  padding-inline: 20px;
+  border-radius: 99px;
+  background: var(--action);
+  color: var(--action-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.locked-back {
+  margin-block-start: 12px;
+  font-size: 14px;
+  color: var(--info);
+}
+
+/* The admin screen: counts, courses, reports. Plain and dense; only the owner sees it. */
+.admin {
+  max-inline-size: 920px;
+  padding-block: 24px;
+}
+.admin h1 {
+  margin: 0 0 16px;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--dark);
+}
+.admin h2 {
+  margin: 28px 0 12px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--dark);
+}
+.admin-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+}
+.admin-counts div {
+  display: flex;
+  flex-direction: column-reverse;
+  flex: 1 1 160px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow-soft);
+}
+.admin-counts dt {
+  font-size: 13px;
+  color: var(--subdued);
+}
+.admin-counts dd {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--dark);
+}
+.admin-course,
+.admin-reports li {
+  margin-block-end: 12px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow-soft);
+}
+.admin-course h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.admin-course h4 {
+  margin: 14px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.admin-settings {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  max-inline-size: 420px;
+  font-size: 14px;
+}
+.admin-grants {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.admin-grants li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.admin-grants .settings-link {
+  margin: 0;
+}
+.admin-grant-form {
+  display: flex;
+  gap: 8px;
+}
+.admin-grant-form input {
+  inline-size: 170px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  font: inherit;
+  color: var(--text);
+}
+.admin-grant-form button {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--action);
+  font: inherit;
+  font-weight: 700;
+  color: var(--action-text);
+  cursor: pointer;
+}
+.admin-quiet {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--subdued);
+}
+.admin-error {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--danger);
+}
+.admin-reports {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.admin-reports li.is-handled {
+  opacity: 0.65;
+}
+.admin-report-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--subdued);
+}
+.admin-report-head a {
+  font-weight: 700;
+  color: var(--info);
+  unicode-bidi: isolate;
+}
+.admin-handled {
+  font-weight: 700;
+  color: var(--done-text);
+}
+.admin-report-text {
+  margin: 8px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.admin-report-actions {
+  display: flex;
+  gap: 16px;
+}
+.admin-report-actions .settings-link {
+  margin: 0;
+}

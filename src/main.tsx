@@ -34,6 +34,7 @@ import './styles/simulation.css';
 import './styles/plan.css';
 import './styles/practice-mix.css';
 import './styles/home.css';
+import './styles/access.css';
 import './styles/print.css';
 import App from './App';
 import { ThemeProvider } from './context/ThemeContext';

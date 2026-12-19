@@ -1,11 +1,18 @@
+import { ACCOUNT_CODE } from '../../shared/access';
 import { displayName } from '../../shared/account';
 import { readSaved, readStored, writeStored } from '../hooks/storage';
 import { SAVED } from '../utils/savedKeys';
 
-/** The account signed in on this device: its session token and the first name it shows. */
+/**
+ * The account signed in on this device: its session token, the first name it shows, and,
+ * once the server has said, its code (which the student sends to be let into a course) and
+ * whether it is an admin.
+ */
 export interface Account {
   token: string;
   name: string;
+  code?: string;
+  admin?: true;
 }
 
 const TOKEN = /^[\w-]{20,100}$/;
@@ -15,7 +22,14 @@ export function parseAccount(value: unknown): Account | undefined {
   const token = 'token' in value ? value.token : undefined;
   const name = 'name' in value ? value.name : undefined;
   if (typeof token !== 'string' || !TOKEN.test(token)) return undefined;
-  return { token, name: displayName(name) };
+  const code = 'code' in value ? value.code : undefined;
+  const admin = 'admin' in value && value.admin === true;
+  return {
+    token,
+    name: displayName(name),
+    ...(typeof code === 'string' && ACCOUNT_CODE.test(code) ? { code } : {}),
+    ...(admin ? { admin } : {}),
+  };
 }
 
 export const readAccount = (): Account | undefined =>

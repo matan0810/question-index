@@ -2,16 +2,19 @@ import type { CSSProperties } from 'react';
 import { Link } from 'react-router';
 import Icon from '../components/ui/Icon';
 import { courseColor } from '../courses';
-import type { CourseSummary } from '../../shared/courseDoc';
+import type { CourseListing } from '../../shared/courseDoc';
 import { STRINGS, yearSpanText } from '../strings';
 
-// A course on the home page: its number, its name in its colour, and its numbers.
-export default function CourseCard({ course }: { course: CourseSummary }) {
-  const stats = [
-    [course.exams, STRINGS.statExams],
-    [course.questions, STRINGS.statQuestions],
-    [course.years ? yearSpanText(...course.years) : '—', STRINGS.statYears],
-  ] as const;
+// A course on the home page: its number, its name in its colour, and its numbers; a locked
+// one says who it opens to instead, as the list holds nothing more of it.
+export default function CourseCard({ course }: { course: CourseListing }) {
+  const stats = course.lock
+    ? []
+    : ([
+        [course.exams, STRINGS.statExams],
+        [course.questions, STRINGS.statQuestions],
+        [course.years ? yearSpanText(...course.years) : '—', STRINGS.statYears],
+      ] as const);
   return (
     <Link
       to={`/course/${course.id}`}
@@ -29,7 +32,13 @@ export default function CourseCard({ course }: { course: CourseSummary }) {
           <Icon name="chevronEnd" size={18} />
         </span>
       </span>
-      <dl className="course-card-stats">
+      {course.lock && (
+        <span className="course-card-lock">
+          <Icon name="lock" size={15} />
+          {course.lock === 'grant' ? STRINGS.lockGrant : STRINGS.lockSignIn}
+        </span>
+      )}
+      <dl className="course-card-stats" hidden={!stats.length}>
         {stats.map(([value, label]) => (
           <div key={label}>
             <dt>{label}</dt>

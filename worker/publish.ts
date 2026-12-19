@@ -2,7 +2,14 @@
 // database (`migrations/0003_courses.sql`). The exam loader (paperfetch) runs it through
 // `scripts/publish-courses.ts`; the Worker's tests run the same statements on SQLite.
 
-import { courseSummary, publicDoc, reportableKeys, type CourseDoc } from '../shared/courseDoc.ts';
+import {
+  courseSummary,
+  hasWording,
+  publicDoc,
+  reportableKeys,
+  withoutWording,
+  type CourseDoc,
+} from '../shared/courseDoc.ts';
 import { sha256 } from '../shared/hash.ts';
 
 export type SqlValue = string | number;
@@ -13,6 +20,8 @@ export interface SqlStatement {
 
 /** A piece of a document, in characters: well under D1's 100 KB a statement, in UTF-8. */
 export const PIECE_CHARS = 30_000;
+/** The version of a course's copy without the papers' own wording (`withoutWording`). */
+export const summaryVersion = (version: string): string => `${version}-summary`;
 /** Question keys written by one statement. */
 const KEYS_PER_STATEMENT = 200;
 
@@ -38,8 +47,9 @@ const placeholders = (rows: number, columns: number): string =>
 
 /**
  * The statements that publish these courses as `version`: every piece and key of the new
- * version first, then each course switched to it, then the old versions and any course no
- * longer published removed. Run in order; until a course's switch, readers see its old one.
+ * version first (with its copy without wording, when it has any), then each course switched
+ * to it, then the old versions and any course no longer published removed. The course's
+ * access and wording settings are the admin screen's: a publish never writes them. Run in order; until a course's switch, readers see its old one.
  */
 export async function publishStatements(
   docs: readonly CourseDoc[],
@@ -48,15 +58,22 @@ export async function publishStatements(
 ): Promise<SqlStatement[]> {
   const statements: SqlStatement[] = [];
   const switches: SqlStatement[] = [];
-  for (const doc of docs) {
-    const text = JSON.stringify(publicDoc(doc));
-    const slices = pieces(text);
+  const write = (id: string, at: string, slices: string[]) =>
     slices.forEach((slice, n) =>
       statements.push({
         sql: 'INSERT INTO course_pieces (course, version, n, text) VALUES (?1, ?2, ?3, ?4)',
-        values: [doc.id, version, n, slice],
+        values: [id, at, n, slice],
       }),
     );
+  for (const doc of docs) {
+    const shown = publicDoc(doc);
+    const text = JSON.stringify(shown);
+    const slices = pieces(text);
+    write(doc.id, version, slices);
+    // A course without any wording is its own summary copy: nothing more is written.
+    const short = hasWording(shown) ? JSON.stringify(withoutWording(shown)) : text;
+    const shortSlices = short === text ? slices : pieces(short);
+    if (short !== text) write(doc.id, summaryVersion(version), shortSlices);
     const keys = reportableKeys(doc);
     for (let i = 0; i < keys.length; i += KEYS_PER_STATEMENT) {
       const some = keys.slice(i, i + KEYS_PER_STATEMENT);
@@ -67,10 +84,12 @@ export async function publishStatements(
     }
     switches.push({
       sql:
-        'INSERT INTO courses (id, position, summary, version, pieces, hash, updated_at) ' +
-        'VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) ON CONFLICT (id) DO UPDATE SET ' +
-        'position = excluded.position, summary = excluded.summary, version = excluded.version, ' +
-        'pieces = excluded.pieces, hash = excluded.hash, updated_at = excluded.updated_at',
+        'INSERT INTO courses (id, position, summary, version, pieces, hash, summary_pieces, ' +
+        'summary_hash, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9) ' +
+        'ON CONFLICT (id) DO UPDATE SET position = excluded.position, ' +
+        'summary = excluded.summary, version = excluded.version, pieces = excluded.pieces, ' +
+        'hash = excluded.hash, summary_pieces = excluded.summary_pieces, ' +
+        'summary_hash = excluded.summary_hash, updated_at = excluded.updated_at',
       values: [
         doc.id,
         doc.position,
@@ -78,6 +97,9 @@ export async function publishStatements(
         version,
         slices.length,
         await sha256(text),
+        // 0: the summary copy is the whole one (`summary_pieces` is null before any publish).
+        short === text ? 0 : shortSlices.length,
+        await sha256(short),
         now,
       ],
     });
@@ -89,7 +111,7 @@ export async function publishStatements(
     ...switches,
     { sql: `DELETE FROM courses WHERE ${keep}`, values: ids },
     {
-      sql: 'DELETE FROM course_pieces WHERE NOT EXISTS (SELECT 1 FROM courses c WHERE c.id = course AND c.version = course_pieces.version)',
+      sql: "DELETE FROM course_pieces WHERE NOT EXISTS (SELECT 1 FROM courses c WHERE c.id = course AND course_pieces.version IN (c.version, c.version || '-summary'))",
       values: [],
     },
     {

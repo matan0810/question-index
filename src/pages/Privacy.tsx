@@ -16,12 +16,9 @@ export default function Privacy() {
       <TopBar />
       <main className="privacy">
         <h1>{PRIVACY.title}</h1>
-        <section className="privacy-summary">
-          <h2>{PRIVACY.summaryHeading}</h2>
-          <p>
-            <RichText text={PRIVACY.summary} />
-          </p>
-        </section>
+        <p className="privacy-summary">
+          <RichText text={PRIVACY.summary} />
+        </p>
         {PRIVACY.sections.map((section) => (
           <section key={section.heading}>
             <h2>{section.heading}</h2>

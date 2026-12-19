@@ -1,7 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { courseSummary } from '../shared/courseDoc';
-import { listedCourses } from '../src/courses';
 import { COURSE_DOCS } from '../src/test/courses';
 import {
   CARD,
@@ -39,7 +38,9 @@ describe('the brand', () => {
 
   // The counts on a card are those of the day it was drawn: courses are published without a
   // build of the site, so only what names a course is held to the server's.
-  it('has a card for every course on the home page', () => {
+  // A course made private later keeps its card until the cards are drawn again: the admin
+  // screen changes access without a commit, so the check is that none is missing.
+  it('has a card for every course open to everyone', () => {
     const named = (cards: CourseCard[]) =>
       cards.map(({ id, name, number, university, color }) => ({
         id,
@@ -48,8 +49,10 @@ describe('the brand', () => {
         university,
         color,
       }));
-    const listed = listedCourses(COURSE_DOCS.map(courseSummary)).map(cardOfCourse);
-    expect(named(readCourseCards()), 'run node scripts/brand.ts').toEqual(named(listed));
+    const listed = COURSE_DOCS.map(courseSummary).map(cardOfCourse);
+    expect(named(readCourseCards()), 'run node scripts/brand.ts').toEqual(
+      expect.arrayContaining(named(listed)),
+    );
     for (const c of readCourseCards())
       expect(existsSync(publicFile(courseCard(c.id))), courseCard(c.id)).toBe(true);
   });

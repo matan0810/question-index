@@ -21,7 +21,7 @@ describe('the courses', () => {
   it('are listed in the home page order, as summaries', async () => {
     const answer = await call('GET', '/courses');
     expect(answer.status).toBe(200);
-    expect(answer.headers.get('Cache-Control')).toBe('public, max-age=60');
+    expect(answer.headers.get('Cache-Control')).toBe('private, no-store');
     expect(await answer.json()).toEqual(COURSE_DOCS.map(courseSummary));
   });
 
@@ -121,7 +121,7 @@ describe('the SQL file the exam loader applies', () => {
     const row = db.prepare('SELECT summary FROM courses').get();
     expect(JSON.parse(String(row?.summary)).course.name).toBe("it's ; -- ok");
     const text = db
-      .prepare('SELECT text FROM course_pieces ORDER BY n')
+      .prepare("SELECT text FROM course_pieces WHERE version = 'v1' ORDER BY n")
       .all()
       .map((r) => String(r.text))
       .join('');

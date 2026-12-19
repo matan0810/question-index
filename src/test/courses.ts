@@ -15,6 +15,4 @@ export const COURSE_REGISTRY: Record<string, CourseData> = Object.fromEntries(
 );
 
 /** The courses the home page lists. */
-export const COURSE_LIST: CourseData[] = Object.values(COURSE_REGISTRY).filter(
-  (c) => !c.COURSE.hidden,
-);
+export const COURSE_LIST: CourseData[] = Object.values(COURSE_REGISTRY);

@@ -34,6 +34,7 @@ import type {
   Wording,
   WordedPart,
 } from './courseTypes.ts';
+import type { Lock } from './access.ts';
 
 /** A course's address name, such as `infi2`. */
 export const COURSE_ID = /^[a-z][a-z0-9_-]{0,31}$/;
@@ -79,7 +80,7 @@ const yes: Read<true> = oneOf(true);
 
 const course: Read<Course> = shape<Course>(
   { name: short, shortName: short, number: str({ max: 20, pattern: /^\d+$/ }), university: short },
-  { teacher: short, hidden: yes },
+  { teacher: short },
 );
 const chapter: Read<Chapter> = shape<Chapter>(
   { key, label: short, color: str({ max: 40, pattern: /^#[0-9a-fA-F]{3,8}$/ }) },
@@ -390,6 +391,26 @@ export function publicDoc(doc: CourseDoc): CourseDoc {
   };
 }
 
+/** The course without the papers' own wording: what a caller not allowed it gets. */
+export function withoutWording(doc: CourseDoc): CourseDoc {
+  return {
+    ...doc,
+    exams: doc.exams.map((e) => ({
+      ...e,
+      questions: e.questions.map((q) => {
+        if (q.missing || q.wording === undefined) return q;
+        const shown = { ...q };
+        delete shown.wording;
+        return shown;
+      }),
+    })),
+  };
+}
+
+/** Whether any question of the course has the paper's own wording. */
+export const hasWording = (doc: CourseDoc): boolean =>
+  doc.exams.some((e) => e.questions.some((q) => !q.missing && q.wording !== undefined));
+
 /** What the home page and the course menu show of a course, without loading all of it. */
 export interface CourseSummary {
   id: string;
@@ -400,7 +421,22 @@ export interface CourseSummary {
   questions: number;
   /** Its first and last exam years; absent with no exams. */
   years?: [number, number];
+  lock?: undefined;
 }
+
+/**
+ * A course the caller may not open, as the list shows it: its name and colour, and why it is
+ * locked; nothing of its content, not even its counts (issue #26).
+ */
+export interface LockedCourse {
+  id: string;
+  course: Course;
+  color: string;
+  lock: Lock;
+}
+
+/** An entry of the course list: open, or locked. */
+export type CourseListing = CourseSummary | LockedCourse;
 
 export function courseSummary(doc: CourseDoc): CourseSummary {
   const years = doc.exams.map((e) => e.year);
@@ -440,6 +476,19 @@ const summary: Read<CourseSummary> = shape<CourseSummary>(
   { years: (v, p) => [...pair(year)(v, p)] },
 );
 
+const locked: Read<LockedCourse> = shape<LockedCourse>(
+  {
+    id: str({ max: 32, pattern: COURSE_ID }),
+    course,
+    color: str({ max: 40, pattern: /^(#[0-9a-fA-F]{3,8})?$/ }),
+    lock: oneOf('sign-in', 'grant'),
+  },
+  {},
+);
+
+const listing: Read<CourseListing> = (value, path) =>
+  isRecord(value) && 'lock' in value ? locked(value, path) : summary(value, path);
+
 /** Reads the course list the server sends (`GET /courses`). Throws a `DataError` on a fault. */
-export const parseCourseList: (value: unknown) => CourseSummary[] = (value) =>
-  list(summary, { max: 500 })(value, '');
+export const parseCourseList: (value: unknown) => CourseListing[] = (value) =>
+  list(listing, { max: 500 })(value, '');

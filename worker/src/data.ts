@@ -1,4 +1,6 @@
 import { MAX_NAMES, MAX_TOTAL_CHARS, parseChanges } from '../../shared/account';
+import { accountCode } from '../../shared/access.ts';
+import { isAdmin } from './admins';
 import { userOf } from './auth';
 import type { Env } from './env';
 import { HttpError, json, readJson } from './http';
@@ -7,6 +9,12 @@ import { rows, type Sql, type Statement, type Value } from './sql';
 
 // A signed-in student's progress (SERVER.md, "Accounts"): read whole, changed by name,
 // erased whole, or deleted with the account. Only the names of shared/account.ts, each capped, the whole capped too.
+
+/** GET /me: the account's code, which the student sends to be let into a course, and whether it is an admin. */
+export async function readMe(request: Request, env: Env): Promise<Response> {
+  const user = await userOf(request, env);
+  return json({ code: accountCode(user), admin: isAdmin(env, user) });
+}
 
 /** GET /me/data: everything the account keeps. */
 export async function readData(request: Request, env: Env): Promise<Response> {
@@ -60,7 +68,7 @@ export async function eraseData(request: Request, env: Env): Promise<Response> {
 }
 
 /**
- * DELETE /me: the account itself, its progress and every session of it, on every device, in
+ * DELETE /me: the account itself, its progress, its course grants and every session of it, on every device, in
  * one batch. Each table is named rather than left to the foreign keys' cascade.
  */
 export async function deleteAccount(request: Request, env: Env): Promise<Response> {
@@ -74,6 +82,7 @@ export function forgetUsers(sql: Sql, where: string, ...values: Value[]): Statem
   const picked = `SELECT id FROM users WHERE ${where}`;
   return [
     sql.prepare(`DELETE FROM user_data WHERE user IN (${picked})`).bind(...values),
+    sql.prepare(`DELETE FROM course_grants WHERE user IN (${picked})`).bind(...values),
     sql.prepare(`DELETE FROM sessions WHERE user IN (${picked})`).bind(...values),
     sql.prepare(`DELETE FROM users WHERE ${where}`).bind(...values),
   ];

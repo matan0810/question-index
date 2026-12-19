@@ -265,12 +265,10 @@ section + section .home-university {
   white-space: nowrap;
 }
 .privacy-summary {
-  padding: 4px 18px 10px;
+  margin-block-end: 8px;
+  padding: 12px 18px;
   border: 1px solid var(--border);
   border-radius: 14px;
-}
-.privacy-summary h2 {
-  margin-block-start: 12px;
 }
 .privacy-note {
   font-size: 14px;

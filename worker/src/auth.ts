@@ -170,6 +170,20 @@ export async function userOf(request: Request, env: Env): Promise<string> {
   return row.id;
 }
 
+/**
+ * The user of a request that may come from a guest: undefined without a session, or with one
+ * that is no longer valid (the site learns of that from its own account calls).
+ */
+export async function maybeUserOf(request: Request, env: Env): Promise<string | undefined> {
+  if (!bearer(request)) return undefined;
+  try {
+    return await userOf(request, env);
+  } catch (error) {
+    if (error instanceof HttpError && error.status === 401) return undefined;
+    throw error;
+  }
+}
+
 /** POST /auth/signout: the session ends; the account and its data stay. */
 export async function signOut(request: Request, env: Env): Promise<Response> {
   const token = bearer(request);

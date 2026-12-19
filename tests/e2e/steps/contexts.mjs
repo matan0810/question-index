@@ -177,7 +177,7 @@ export async function run(ctx) {
   await pp.getByRole('link', { name: 'פרטיות', exact: true }).click();
   await pp.getByRole('heading', { level: 1, name: 'מדיניות פרטיות' }).waitFor();
   assert.ok(pp.url().endsWith('#/privacy'), 'the privacy page has its own address');
-  await pp.getByRole('table').getByRole('columnheader', { name: 'תקופת שמירה' }).waitFor();
+  await pp.getByRole('table').getByRole('columnheader', { name: 'מיקום ותקופת שמירה' }).waitFor();
   assert.equal(await pp.getByRole('row').count(), 6, 'the table: a heading and five rows');
   assert.equal(
     await pp
@@ -355,7 +355,7 @@ export async function run(ctx) {
   // Under the service worker, the home page's list saves every course it names.
   await off.locator('.home-courses a').first().waitFor();
   await off.waitForFunction(async (n) => {
-    const keys = await (await caches.open('question-index-v1')).keys();
+    const keys = await (await caches.open('question-index-v2')).keys();
     return keys.filter((r) => /\/courses\/[a-z]/.test(r.url)).length >= n;
   }, COURSES.length);
   await offline.setOffline(true);
@@ -365,7 +365,7 @@ export async function run(ctx) {
   await off.locator('.katex').first().waitFor();
   const fonts = await off.evaluate(async () => {
     const faces = await document.fonts.load('700 16px Heebo', 'אבג');
-    const saved = await (await caches.open('question-index-v1')).keys();
+    const saved = await (await caches.open('question-index-v2')).keys();
     return { loaded: faces.length, saved: saved.filter((r) => r.url.endsWith('.woff2')).length };
   });
   assert.ok(fonts.loaded > 0 && fonts.saved > 0, `fonts work offline: ${JSON.stringify(fonts)}`);

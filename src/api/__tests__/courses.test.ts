@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { courseSummary, publicDoc } from '../../../shared/courseDoc';
 import { COURSE_DOCS } from '../../test/courses';
+import { saveAccount } from '../../account/session';
 import { forgetCourses, loadCourse, loadCourseList } from '../courses';
 
 const ORIGIN = 'https://api.test';
@@ -33,9 +34,36 @@ describe('loading the courses', () => {
 
   it('reads a course as the site uses it', async () => {
     const send = server({ [`/courses/${doc.id}`]: publicDoc(doc) });
-    const course = await loadCourse(doc.id, ORIGIN, send);
+    const loaded = await loadCourse(doc.id, ORIGIN, send);
+    const course = loaded && 'course' in loaded ? loaded.course : undefined;
     expect(course?.COURSE.number).toBe(doc.course.number);
     expect(course?.EXAMS.length).toBe(doc.exams.length);
+  });
+
+  it('sends the session when signed in, and says why a course is locked', async () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+      removeItem: (k: string) => void store.delete(k),
+    });
+    vi.stubGlobal('window', new EventTarget());
+    saveAccount({ token: 'session-token-0123456789abcdef', name: 'דנה' });
+    const send = vi.fn<typeof fetch>(
+      async (input) => new Response(null, { status: String(input).endsWith('a') ? 401 : 403 }),
+    );
+    expect(await loadCourse('a', ORIGIN, send)).toEqual({ lock: 'sign-in' });
+    expect(await loadCourse('b', ORIGIN, send)).toEqual({ lock: 'grant' });
+    expect(send.mock.calls[0]?.[1]?.headers).toEqual({
+      Authorization: 'Bearer session-token-0123456789abcdef',
+    });
+    vi.unstubAllGlobals();
+  });
+
+  it('reads a locked course in the list by its name only', async () => {
+    const locked = { id: doc.id, course: doc.course, color: '#123456', lock: 'grant' };
+    const send = server({ '/courses': [locked] });
+    expect(await loadCourseList(ORIGIN, send)).toEqual([locked]);
   });
 
   it('answers undefined for a course the server does not have', async () => {

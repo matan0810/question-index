@@ -17,4 +17,9 @@ export interface Env {
    * secret the deploy creates once and never replaces (SERVER.md, "Accounts").
    */
   ACCOUNT_PEPPER?: string;
+  /**
+   * The account codes of the admins, comma separated (`shared/access.ts`): the repository's
+   * Actions variable of that name, handed over by the deploy. No admin without it.
+   */
+  ADMIN_USERS?: string;
 }

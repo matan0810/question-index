@@ -8,12 +8,16 @@
 //   worker reads woff2, and the older formats would triple the download.
 // - The courses come from the server (`?api=` in this script's address names it): taken
 //   fresh when it answers within 2.5 seconds, else the saved copy. Each time the list comes
-//   in, every course it names is saved too, so all of them open offline; the browser asks
-//   the server again only for what changed (ETag).
+//   in, every open course it names is saved too, so all of them open offline; the browser
+//   asks the server again only for what changed (ETag).
+// - A course that is not open to everyone is never saved (issue #26): the server marks it
+//   `no-store`, and a course the server refuses (401, 403, 404) or the list locks or leaves
+//   out is deleted from the saved copy. The list holds names only, so it is always saved.
 // - A page is saved only if it really is the site (it has the app's root element and
 //   script), so an error page from the host never replaces it.
 
-const CACHE = 'question-index-v1';
+// v2: drops every course saved before some became private.
+const CACHE = 'question-index-v2';
 const SCOPE = new URL(self.registration.scope).pathname; // e.g. /fantazy-statistics/
 const PAGE = SCOPE;
 const EXTRAS = [
@@ -101,36 +105,56 @@ async function savedFirst(request, keep) {
 
 const isCourses = (url) =>
   url.origin === API && /^\/courses(\/[a-z][a-z0-9_-]{0,31})?$/.test(url.pathname);
+const isList = (url) => new URL(url).pathname === '/courses';
+const REFUSED = [401, 403, 404];
 
-// Saves every course the list names, so each opens offline.
+// What may be kept: the list, and a course the server lets any cache keep.
+const keepable = (url, response) =>
+  response.ok && (isList(url) || !/no-store/.test(response.headers.get('Cache-Control') ?? ''));
+
+// Saves every open course the list names, so each opens offline, and deletes the saved copy
+// of any course it locks or no longer names.
 async function saveCourses(list) {
-  const ids = (await list.json().catch(() => []))
-    .map((c) => c?.id)
-    .filter((id) => typeof id === 'string' && COURSE_ID.test(id));
+  const entries = await list.json().catch(() => []);
+  const open = new Set(
+    (Array.isArray(entries) ? entries : [])
+      .filter((c) => c && typeof c.id === 'string' && COURSE_ID.test(c.id) && c.lock === undefined)
+      .map((c) => c.id),
+  );
   const cache = await caches.open(CACHE);
+  for (const request of await cache.keys()) {
+    const url = new URL(request.url);
+    const id = url.pathname.split('/')[2];
+    if (url.origin === API && id && !open.has(id)) await cache.delete(request);
+  }
   await Promise.all(
-    ids.map(async (id) => {
+    [...open].map(async (id) => {
       const url = `${API}/courses/${id}`;
       const response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' });
-      if (response.ok) await cache.put(url, response);
+      if (keepable(url, response)) await cache.put(url, response);
+      else if (REFUSED.includes(response.status)) await cache.delete(url);
     }),
   );
 }
 
-// A course or the list: fresh if the server answers in time, the saved copy otherwise.
+// A course or the list: fresh if the server answers in time, the saved copy otherwise. A
+// refusal is passed on at once, and the saved copy deleted.
 async function fromServer(event) {
   const { request } = event;
   const network = fetch(request).then(async (response) => {
-    if (response.ok) {
-      await (await caches.open(CACHE)).put(request.url, response.clone());
-      if (new URL(request.url).pathname === '/courses')
+    const cache = await caches.open(CACHE);
+    if (keepable(request.url, response)) {
+      await cache.put(request.url, response.clone());
+      if (isList(request.url))
         event.waitUntil(saveCourses(response.clone()).catch(() => undefined));
-    }
+    } else if (REFUSED.includes(response.status) || response.ok) await cache.delete(request.url);
     return response;
   });
   const saved = await caches.match(request.url, MATCH);
   if (!saved) return network;
-  const answered = network.then((r) => (r.ok || r.status === 404 ? r : saved)).catch(() => saved);
+  const answered = network
+    .then((r) => (r.ok || REFUSED.includes(r.status) ? r : saved))
+    .catch(() => saved);
   const late = new Promise((resolve) => setTimeout(() => resolve(saved), PAGE_WAIT_MS));
   return Promise.race([answered, late]);
 }

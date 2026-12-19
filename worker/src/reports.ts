@@ -12,9 +12,9 @@ import { address, hit } from './rate';
 const DAY = 24 * 60 * 60;
 
 /**
- * Keeps a student's report. Anonymous for now (issue #9, stage A), so it is limited per
- * internet address and for everyone together; a daily workflow of the courses' private
- * repository turns new reports into a private issue. The schedule (cleanup.ts) deletes them.
+ * Keeps a student's report. Anonymous by design, so it is limited per internet address and
+ * for everyone together; the owner reads it in the admin screen (admin.ts), and the schedule
+ * (cleanup.ts) deletes it after 90 days.
  */
 export async function createReport(request: Request, env: Env): Promise<Response> {
   const now = Date.now();

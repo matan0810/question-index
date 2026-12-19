@@ -10,7 +10,9 @@
 #   GOOGLE_CLIENT_SECRET   its secret
 # Each deploy hands them to the Worker as its own secrets; without them sign-in says it is
 # unavailable and the rest works. A third Worker secret, ACCOUNT_PEPPER, is made by the deploy
-# itself the first time and lives only in Cloudflare.
+# itself the first time and lives only in Cloudflare. The admin screen needs one Actions
+# variable (Settings → Secrets and variables → Actions → Variables), not a secret:
+#   ADMIN_USERS            the owner's account code, from the site's settings
 name: Deploy Worker
 
 on:
@@ -108,9 +110,22 @@ jobs:
             echo "::notice::Created ACCOUNT_PEPPER."
           fi
 
+      # The admins, by account code (shared/access.ts): the repository's Actions variable
+      # ADMIN_USERS, not a secret (a code opens nothing by itself). Anything but codes and
+      # commas is refused, so no admin rather than a wrong one.
       - name: Deploy
         if: steps.ready.outputs.ok == 'true'
-        run: npx wrangler deploy --config worker/wrangler.jsonc | tee deploy.log
+        env:
+          ADMIN_USERS: ${{ vars.ADMIN_USERS }}
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$ADMIN_USERS" | grep -qE '^([0-9a-fA-F -]*)(,[0-9a-fA-F -]*)*$'; then
+            echo "::warning::ADMIN_USERS is not a list of account codes; no admin."
+            ADMIN_USERS=""
+          fi
+          admins=()
+          if [ -n "$ADMIN_USERS" ]; then admins=(--var "ADMIN_USERS:$ADMIN_USERS"); fi
+          npx wrangler deploy --config worker/wrangler.jsonc "${admins[@]}" | tee deploy.log
 
       # The Worker answers on its health address: a deploy that does not is a failed deploy.
       - name: Check the Worker answers

@@ -1,0 +1,91 @@
+import { useCallback, useEffect, useState } from 'react';
+import { changeAdmin, loadAdmin } from '../../api/admin';
+import Footer from '../../components/layout/Footer';
+import LoadState from '../../components/layout/LoadState';
+import TopBar from '../../components/layout/TopBar';
+import type { AdminOverview } from '../../../shared/admin';
+import type { Loaded } from '../../hooks/useLoaded';
+import { STRINGS } from '../../strings';
+import AdminCourse from './AdminCourse';
+import AdminReports from './AdminReports';
+
+/** A change the screen sends: its status comes back, and the screen reads everything again. */
+export type AdminChange = (
+  method: 'POST' | 'DELETE',
+  path: string,
+  body?: unknown,
+) => Promise<number>;
+
+// The admin screen (issue #26): counts, every course's access with its grants, and the
+// reports. The server checks the caller on every call; anyone else sees one line.
+export default function Admin() {
+  useEffect(() => {
+    document.title = `${STRINGS.adminTitle} · ${STRINGS.brandName}`;
+  }, []);
+  // Read again after every change, keeping what is shown until the new copy comes in.
+  const [overview, setOverview] = useState<AdminOverview | 'denied'>();
+  const [unreached, setUnreached] = useState(false);
+  const refresh = useCallback(
+    () =>
+      loadAdmin().then(
+        (got) => {
+          setOverview(got);
+          setUnreached(false);
+        },
+        () => setUnreached(true),
+      ),
+    [],
+  );
+  useEffect(() => void refresh(), [refresh]);
+  const loaded: Loaded<never> = unreached
+    ? { state: 'failed', retry: () => void refresh() }
+    : { state: 'loading' };
+  const [failed, setFailed] = useState(false);
+  const change: AdminChange = async (method, path, body) => {
+    const status = await changeAdmin(method, path, body);
+    setFailed(status === 0 || status >= 500);
+    await refresh();
+    return status;
+  };
+  return (
+    <div className="home-page">
+      <TopBar />
+      <main className="admin">
+        <h1>{STRINGS.adminTitle}</h1>
+        {!overview && <LoadState loaded={loaded} />}
+        {overview === 'denied' && <p>{STRINGS.adminDenied}</p>}
+        {failed && (
+          <p className="admin-error" role="alert">
+            {STRINGS.adminFailed}
+          </p>
+        )}
+        {overview && overview !== 'denied' && (
+          <>
+            <dl className="admin-counts">
+              {(
+                [
+                  [STRINGS.adminAccounts, overview.counts.accounts],
+                  [STRINGS.adminActive, overview.counts.active],
+                  [STRINGS.adminWaiting, overview.counts.waiting],
+                ] as const
+              ).map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <section aria-labelledby="admin-courses">
+              <h2 id="admin-courses">{STRINGS.adminCourses}</h2>
+              {overview.courses.map((course) => (
+                <AdminCourse key={course.id} course={course} change={change} />
+              ))}
+            </section>
+            <AdminReports reports={overview.reports} change={change} />
+          </>
+        )}
+      </main>
+      <Footer />
+    </div>
+  );
+}

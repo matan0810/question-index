@@ -659,13 +659,28 @@ button.filter-chip[aria-expanded='true'] {
 
 /* ---------- Footer ---------- */
 .site-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
   margin-top: 56px;
   padding-block: 20px;
   font-size: 13px;
   color: var(--muted);
+  text-align: center;
+}
+.site-footer p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+}
+.site-footer-small {
+  font-size: 12px;
+}
+.site-footer span + span::before,
+.site-footer a + span::before {
+  content: '·';
+  margin-inline: 10px;
 }
 /* ---------- Phone ---------- */
 @media (max-width: 600px) {
@@ -741,11 +756,6 @@ button.filter-chip[aria-expanded='true'] {
     gap: 4px;
     padding: 9px 2px;
     font-size: 12.5px;
-  }
-  .site-footer {
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
   }
 }
 

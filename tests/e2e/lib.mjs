@@ -12,19 +12,22 @@ export const brand = await readJson('../../brand.json');
 /** The server the build talks to; the test answers for it, so nothing leaves the machine. */
 export const API = new URL(api).origin;
 const DOCS = pulledCourses();
-export const COURSES = DOCS.filter((d) => !d.course.hidden).map((d) => d.id);
+export const COURSES = DOCS.map((d) => d.id);
 
 /**
  * Answers the server's calls in a browser context, as the Worker would, from the pulled
  * courses (`npm run data:pull`). `report` answers a report with a status; taken by default.
  */
 // `account`, when given, stands in for Google and the account: { site, data } signs in at once
-// and keeps the student's data in the Map `data`.
+// and keeps the student's data in the Map `data`; `admin: true` makes it the admin, and the
+// courses in `granted` (a Set) are open to it. `access` maps a course id to `signed-in` or
+// `invited`, as the admin screen sets it; any other course is open to everyone.
 export const ACCOUNT_TOKEN = 'e2e-session-token-0123456789abcdef';
+export const ACCOUNT_CODE = 'e2e0-0000-c0de';
 
 export async function serveApi(
   context,
-  { report = () => 201, down = () => false, account = undefined } = {},
+  { report = () => 201, down = () => false, account = undefined, access = {} } = {},
 ) {
   const json = (body) => JSON.stringify(body);
   await context.route(`${API}/**`, (route) => {
@@ -73,14 +76,77 @@ export async function serveApi(
         else account.data.set(name, value);
       return route.fulfill({ status: 204, headers });
     }
+    const signedIn =
+      account !== undefined && request.headers().authorization === `Bearer ${ACCOUNT_TOKEN}`;
+    // The Worker's rule (shared/access.ts): a guest signs in first, then asks for access.
+    const lock = (id) => {
+      const needs = access[id];
+      if (!needs || (account?.admin && signedIn)) return undefined;
+      if (!signedIn) return 'sign-in';
+      return needs === 'invited' && !account.granted?.has(id) ? 'grant' : undefined;
+    };
+    if (pathname === '/me' && request.method() === 'GET')
+      return signedIn
+        ? route.fulfill({ headers, body: json({ code: ACCOUNT_CODE, admin: !!account.admin }) })
+        : route.fulfill({ status: 401, headers, body: '{}' });
+    if (pathname.startsWith('/admin'))
+      return adminRoute(route, { headers, signedIn, account, access });
     if (pathname === '/courses')
-      return route.fulfill({ headers, body: json(DOCS.map(courseSummary)) });
+      return route.fulfill({
+        headers,
+        body: json(
+          DOCS.map((d) => {
+            const locked = lock(d.id);
+            const summary = courseSummary(d);
+            return locked
+              ? { id: d.id, course: d.course, color: summary.color, lock: locked }
+              : summary;
+          }),
+        ),
+      });
     const doc = DOCS.find((d) => pathname === `/courses/${d.id}`);
+    const locked = doc && lock(doc.id);
+    if (locked)
+      return route.fulfill({ status: locked === 'sign-in' ? 401 : 403, headers, body: '{}' });
     return doc
       ? route.fulfill({ headers, body: json(publicDoc(doc)) })
       : route.fulfill({ status: 404, headers, body: '{}' });
   });
 }
+// The admin routes, as the Worker answers them (worker/src/admin.ts), over the same state.
+function adminRoute(route, { headers, signedIn, account, access }) {
+  const request = route.request();
+  const { pathname } = new URL(request.url());
+  if (!signedIn) return route.fulfill({ status: 401, headers, body: '{}' });
+  if (!account.admin) return route.fulfill({ status: 403, headers, body: '{}' });
+  const body = JSON.parse(request.postData() ?? '{}');
+  if (pathname === '/admin' && request.method() === 'GET')
+    return route.fulfill({
+      headers,
+      body: JSON.stringify({
+        counts: { accounts: 1, active: 1, waiting: 0 },
+        courses: DOCS.map((d) => ({
+          id: d.id,
+          name: d.course.name,
+          access: access[d.id] ?? 'public',
+          wording: 'full',
+          grants: account.granted?.has(d.id) ? [ACCOUNT_CODE] : [],
+        })),
+        reports: [],
+      }),
+    });
+  if (pathname === '/admin/grants') {
+    if (body.code !== ACCOUNT_CODE) return route.fulfill({ status: 404, headers, body: '{}' });
+    account.granted ??= new Set();
+    if (request.method() === 'POST') account.granted.add(body.course);
+    else account.granted.delete(body.course);
+    return route.fulfill({ status: 204, headers });
+  }
+  const course = pathname.match(/^\/admin\/courses\/(.+)$/)?.[1];
+  if (course && body.access) access[course] = body.access === 'public' ? undefined : body.access;
+  return route.fulfill({ status: 204, headers });
+}
+
 // What every tab shows first: a card, or the note that there is nothing to show.
 export const TAB_CONTENT = '.insight-card, .exams-aside, .search-bar, .practice-card, .empty-state';
 export const TABS = [
@@ -141,10 +207,12 @@ export function harness(browser, problems) {
       });
     const page = await context.newPage();
     page.on('pageerror', (error) => problems.push(`${tag}: ${error.message}`));
-    // The reports step meets the hourly limit, and another step finds the server down, on
-    // purpose; the browser logs those answers itself.
+    // The reports step meets the hourly limit, another step finds the server down, and the
+    // access step is refused a locked course and an unknown code, on purpose; the browser
+    // logs those answers itself.
     const expected = (text) =>
       (tag === 'reports' && /status of 429/.test(text)) ||
+      (tag === 'access' && /status of 40[134]/.test(text)) ||
       (tag === 'server down' && /status of 503/.test(text));
     page.on(
       'console',

@@ -1,9 +1,8 @@
 import { useId } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import type { Course } from '../../../courses/types';
-import { loadCourseList } from '../../../api/courses';
-import { courseColor, listedCourses } from '../../../courses/index';
-import { useLoaded } from '../../../hooks/useLoaded';
+import { courseColor } from '../../../courses/index';
+import { useCourseList } from '../../../hooks/useCourseList';
 import { usePopover } from '../../../hooks/usePopover';
 import { STRINGS } from '../../../strings';
 import { courseAddress } from '../../../utils/coursePage';
@@ -16,8 +15,8 @@ export default function CourseSwitcher({ course }: { course: Course }) {
   const [params] = useSearchParams();
   const menuId = useId();
   const tab = params.get('tab');
-  const loaded = useLoaded(loadCourseList);
-  const courses = loaded.state === 'ready' ? listedCourses(loaded.value) : [];
+  const loaded = useCourseList();
+  const courses = loaded.state === 'ready' ? loaded.value : [];
   return (
     <div className="course-switcher" ref={root}>
       <button
@@ -48,6 +47,7 @@ export default function CourseSwitcher({ course }: { course: Course }) {
                     <i style={{ background: courseColor(c) }} aria-hidden="true" />
                     <span>{c.course.name}</span>
                     {current && <Icon name="check" size={15} />}
+                    {c.lock && <Icon name="lock" size={14} className="course-switcher-lock" />}
                   </Link>
                 </li>
               );

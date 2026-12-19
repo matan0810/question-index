@@ -22,7 +22,6 @@ import {
   type CourseCard,
 } from './brandFacts.ts';
 import { courseSummary } from '../shared/courseDoc.ts';
-import { listedCourses } from '../src/courses/index.ts';
 import { cardCounts, cardCourse } from '../src/strings.ts';
 import { pulledCourses } from './pulledCourses.ts';
 
@@ -78,9 +77,9 @@ const card =
     <div dir="auto" style="font-size:42px;line-height:1.3;opacity:.85">${escape(brand.tagline)}</div>
   </div></div>`);
 
-// The courses on the home page, as the server lists them (`npm run data:pull` first).
-const readCourses = (): CourseCard[] =>
-  listedCourses(pulledCourses().map(courseSummary)).map(cardOfCourse);
+// The courses open to everyone, as the server serves them to a guest (`npm run data:pull`
+// first): a private course gets no link card (issue #26).
+const readCourses = (): CourseCard[] => pulledCourses().map(courseSummary).map(cardOfCourse);
 
 const courseCardPage = (c: CourseCard) =>
   page(

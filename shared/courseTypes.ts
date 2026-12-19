@@ -174,7 +174,6 @@ export interface Course {
   number: string;
   university: string;
   teacher?: string;
-  hidden?: boolean;
 }
 
 export interface Chapter {

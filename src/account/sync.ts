@@ -1,4 +1,7 @@
 import { MAX_CHANGES, parseData, type DataChanges } from '../../shared/account';
+import { ACCOUNT_CODE } from '../../shared/access';
+import { isRecord } from '../../shared/check';
+import { forgetCourses } from '../api/courses';
 import { API_ORIGIN } from '../api/server';
 import { onSaved, readSaved, readStored, rereadAll, writeStored } from '../hooks/storage';
 import { accountName, SAVED, SAVED_PREFIX } from '../utils/savedKeys';
@@ -13,8 +16,11 @@ import { readAccount, saveAccount } from './session';
 const ACCOUNT_EVENT = 'pastpaper-account';
 const SEND_AFTER_MS = 1500;
 
-/** Tells the page the account changed (signed in, out). */
-const announce = () => window.dispatchEvent(new Event(ACCOUNT_EVENT));
+/** Tells the page the account changed (signed in, out); the courses are asked for again. */
+const announce = () => {
+  forgetCourses();
+  window.dispatchEvent(new Event(ACCOUNT_EVENT));
+};
 export function onAccount(listener: () => void): () => void {
   window.addEventListener(ACCOUNT_EVENT, listener);
   return () => window.removeEventListener(ACCOUNT_EVENT, listener);
@@ -108,8 +114,27 @@ function noteSaved(key: string, text: string | null): void {
   timer = setTimeout(() => void flush(), SEND_AFTER_MS);
 }
 
+/** The account's code and whether it is an admin, as the server says; kept with the session. */
+async function readMe(): Promise<void> {
+  const answer = await call('GET', '/me');
+  const body: unknown = answer?.ok ? await answer.json().catch(() => null) : null;
+  const account = readAccount();
+  if (!account || !isRecord(body) || typeof body.code !== 'string' || !ACCOUNT_CODE.test(body.code))
+    return;
+  const admin = body.admin === true;
+  if (account.code === body.code && Boolean(account.admin) === admin) return;
+  saveAccount({
+    token: account.token,
+    name: account.name,
+    code: body.code,
+    ...(admin ? { admin } : {}),
+  });
+  announce();
+}
+
 /** Reads what the account holds and makes the device match it (`mergeWithAccount`). */
 export async function pull(moving = false): Promise<void> {
+  await readMe();
   const answer = await call('GET', '/me/data');
   const server = answer?.ok ? parseData(await answer.json().catch(() => null)) : undefined;
   if (!server) return;
