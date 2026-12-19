@@ -62,9 +62,14 @@ export default function Admin() {
       <TopBar />
       <main className="admin">
         <div className="admin-head">
-          <button type="button" className="admin-back" onClick={back}>
-            <Icon name="chevronStart" size={16} />
-            {STRINGS.adminBack}
+          <button
+            type="button"
+            className="icon-button admin-back"
+            onClick={back}
+            aria-label={STRINGS.adminBack}
+            title={STRINGS.adminBack}
+          >
+            <Icon name="chevronStart" size={18} />
           </button>
           <h1>{STRINGS.adminTitle}</h1>
         </div>

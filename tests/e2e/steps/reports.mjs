@@ -96,7 +96,7 @@ export async function run(ctx) {
   );
   step('reports: an answer, words for "other", sent and closed, and the hourly limit');
   // "Write to us" in the settings, at its own address, sends a message about the course.
-  await rp.goto(`${url}#/course/discrete?settings=1&write=1`);
+  await rp.goto(`${url}#/course/discrete?settings=about&write=1`);
   const write = rp.getByRole('dialog', { name: 'כתבו לנו' });
   await write.waitFor();
   const writeSend = write.getByRole('button', { name: 'שליחה' });

@@ -53,26 +53,33 @@ export async function run(ctx) {
   );
   step('access: a private course is locked for a guest, then asks for the account code');
 
-  // The settings show the code, and the top bar the admin's way to the admin screen. The owner's
+  // The account menu shows the code, and for the admin the way to the admin screen. The owner's
   // account is made the admin, and the site learns it when it opens again.
   held.admin = true;
   await page.goto(url);
   await page.reload();
   await page.locator('.course-card').first().waitFor();
-  await page.getByRole('button', { name: 'החשבון וההגדרות' }).click();
-  const sheet = page.getByRole('dialog');
-  assert.equal(await sheet.locator('.settings-account code').innerText(), ACCOUNT_CODE);
+  const circle = page.getByRole('button', { name: 'החשבון וההגדרות' });
+  await circle.click();
+  const menu = page.locator('.account-menu');
+  assert.equal(await menu.locator('code').innerText(), ACCOUNT_CODE);
   await page.evaluate(() => navigator.clipboard.writeText(''));
-  await sheet.getByRole('button', { name: 'העתקה' }).click();
-  await sheet.getByRole('button', { name: 'הועתק' }).waitFor();
+  await menu.getByRole('button', { name: 'העתקה' }).click();
+  await menu.getByRole('button', { name: 'הועתק' }).waitFor();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), ACCOUNT_CODE);
-  await page.keyboard.press('Escape');
-  await sheet.waitFor({ state: 'detached' });
-  await page.locator('.top-bar').getByRole('link', { name: 'מסך ניהול' }).click();
+  // The bar itself holds only the letter: the admin screen is in its menu.
+  assert.equal(await page.locator('.top-bar > .top-bar-tools > a[href*="admin"]').count(), 0);
+  await page.mouse.click(5, 400);
+  await menu.waitFor({ state: 'detached' });
+  await circle.click();
+  await menu.getByRole('link', { name: 'מסך ניהול' }).click();
   await page.getByRole('heading', { level: 1, name: 'מסך ניהול' }).waitFor();
   assert.ok(page.url().endsWith('#/admin'), 'the admin screen has its own address');
-  // Already there: no shield in the bar, and a way back to where the admin came from.
-  assert.equal(await page.locator('.top-bar').getByRole('link', { name: 'מסך ניהול' }).count(), 0);
+  // Already there: not offered again, and a way back to where the admin came from.
+  await circle.click();
+  assert.equal(await menu.getByRole('link', { name: 'מסך ניהול' }).count(), 0);
+  await page.keyboard.press('Escape');
+  await menu.waitFor({ state: 'detached' });
   // Dense: a course is a row, not a card a screen tall.
   const rows = page.locator('.admin-course');
   for (const box of await rows.evaluateAll((all) =>

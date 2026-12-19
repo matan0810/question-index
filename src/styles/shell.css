@@ -803,3 +803,85 @@ button.filter-chip[aria-expanded='true'] {
   color: var(--action-text);
   filter: brightness(1.08);
 }
+/* The account menu: under the letter, at the page's end, like a browser's profile menu. */
+.account {
+  position: relative;
+}
+.account-menu {
+  position: absolute;
+  z-index: 30;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-end: 0;
+  inline-size: 280px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card-bg);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 16%);
+}
+.account-menu-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block-end: 4px;
+  padding: 10px 10px 12px;
+  border-block-end: 1px solid var(--row-divider);
+}
+.account-menu-who > div {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.account-menu-who b {
+  color: var(--dark);
+  overflow-wrap: anywhere;
+}
+.account-menu-letter {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+  background: var(--course, var(--info));
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--action-text);
+}
+.account-menu-code {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--subdued);
+}
+.account-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  inline-size: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.account-menu-item:hover {
+  background: var(--hover-bg);
+}
+.account-menu-item .icon {
+  color: var(--subdued);
+}
+@media (max-width: 600px) {
+  .account-menu {
+    position: fixed;
+    inset-block-start: 62px;
+    inset-inline: 12px;
+    inline-size: auto;
+  }
+}

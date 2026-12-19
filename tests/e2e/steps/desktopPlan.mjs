@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { pickDay } from '../lib.mjs';
+import { openSettings, pickDay } from '../lib.mjs';
 
 export async function run(ctx) {
   const { url, step, page } = ctx;
@@ -59,9 +59,8 @@ export async function run(ctx) {
   await page.emulateMedia({ media: 'screen' });
   // Erasing is in the settings, which have an address of their own; Escape keeps the sheet
   // open while the question is asked, then closes it.
-  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
-  await page.waitForFunction(() => /[?&]settings=1/.test(location.hash));
-  const sheet = page.getByRole('dialog', { name: 'הגדרות' });
+  const sheet = await openSettings(page, 'ההתקדמות בקורס');
+  await page.waitForFunction(() => /[?&]settings=progress/.test(location.hash));
   await sheet.getByRole('button', { name: 'איפוס ההתקדמות' }).click();
   await page.keyboard.press('Escape');
   await page.getByRole('alertdialog').waitFor({ state: 'detached' });
@@ -100,7 +99,7 @@ export async function run(ctx) {
   await page.waitForFunction(() => document.querySelectorAll('.question-row').length === 1, null, {
     timeout: 3000,
   });
-  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  await openSettings(page, 'ההתקדמות בקורס');
   await page.getByRole('dialog').getByRole('button', { name: 'ניקוי הסימונים' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'ניקוי', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
@@ -199,7 +198,7 @@ export async function run(ctx) {
     .nth(todayCount + 1)
     .waitFor();
   assert.equal(await plan.locator('.plan-more-list').count(), 0, 'the list closes once picked');
-  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  await openSettings(page, 'ההתקדמות בקורס');
   await page.getByRole('dialog').getByRole('button', { name: 'איפוס ההתקדמות' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'איפוס', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
@@ -319,7 +318,7 @@ export async function run(ctx) {
     'a topic added at the end walks on to its questions',
   );
 
-  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  await openSettings(page, 'ההתקדמות בקורס');
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   step(
@@ -361,7 +360,7 @@ export async function run(ctx) {
   await page.getByRole('button', { name: 'סימון השאלה' }).click();
   await page.getByRole('menuitemcheckbox', { name: 'קשה' }).click();
   await page.waitForFunction(() => !localStorage.getItem('pastpaper:labels_80181'));
-  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  await openSettings(page, 'ההתקדמות בקורס');
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   step('plan: a question marked hard comes back the next day, in the list and in the walk');
@@ -458,7 +457,7 @@ export async function run(ctx) {
     .getByText(new RegExp(`^שאלה ${firstDay.length + 1} מתוך`))
     .waitFor();
   await page.goto(`${url}#/course/discrete?tab=practice`);
-  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  await openSettings(page, 'ההתקדמות בקורס');
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   step(
@@ -572,7 +571,7 @@ export async function run(ctx) {
     'the simulation is on the whole course unless asked',
   );
   await page.goto(`${url}#/course/discrete?tab=practice`);
-  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  await openSettings(page, 'ההתקדמות בקורס');
   await page.getByRole('dialog').getByRole('button', { name: 'מחיקת התוכנית' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   // A plan for part of the course kept no exam aside, the student having chosen none; the

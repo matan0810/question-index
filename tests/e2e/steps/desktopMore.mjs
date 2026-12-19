@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { pickDay } from '../lib.mjs';
+import { openSettings, openSettingsPart, pickDay } from '../lib.mjs';
 
 export async function run(ctx) {
   const { url, open, step, desk, page, inDays, plan } = ctx;
@@ -309,13 +309,13 @@ export async function run(ctx) {
   await page.evaluate(() => localStorage.removeItem('pastpaper:reserved_80181'));
   await page.goto(`${url}#/course/discrete?tab=exams`);
   const settings = page.getByRole('dialog');
-  const openSettings = () => page.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  const openReserved = () => openSettings(page, 'מבחנים לסימולציה');
   const closeSettings = async () => {
     await settings.getByRole('button', { name: 'סגירת ההגדרות' }).click();
     await page.waitForFunction(() => !/[?&]settings=/.test(location.hash));
   };
   const keep = async (n) => {
-    await openSettings();
+    await openReserved();
     const count = settings.getByRole('group', { name: 'כמה מהאחרונים' });
     await count.getByRole('button', { name: n, exact: true }).click();
     await closeSettings();
@@ -326,7 +326,7 @@ export async function run(ctx) {
   await tags('.exam-item').nth(2).waitFor();
   assert.equal(await tags('.exam-item').count(), 3, 'three when asked');
   // By hand: a row per year, its sessions as chips; the newest years first, the rest asked for.
-  await openSettings();
+  await openReserved();
   await settings.getByRole('button', { name: 'בחירה', exact: true }).click();
   const pickYears = settings.locator('.reserved-year');
   assert.equal(await pickYears.count(), 4, 'the four newest years');
@@ -338,7 +338,7 @@ export async function run(ctx) {
   await chip.click();
   await closeSettings();
   await keep('2');
-  await openSettings();
+  await openReserved();
   const listing = settings.getByRole('group', { name: 'בלשוניות מבחנים ושאלות' });
   await listing.getByRole('button', { name: 'מוסתרים' }).click();
   await closeSettings();
@@ -389,20 +389,25 @@ export async function run(ctx) {
   await page.locator('.question-row').first().waitFor();
   assert.equal(await tags('.question-row').count(), 0, 'left out of the questions too');
   // Openly: tagged, never covered, and it lasts.
-  await openSettings();
+  await openReserved();
   await listing.getByRole('button', { name: 'גלויים' }).click();
   await closeSettings();
   await tags('.question-row').first().waitFor();
   await page.reload();
   await tags('.question-row').first().waitFor();
   assert.equal(await page.locator('.question-row .covered').count(), 0, 'openly, nothing covered');
-  await openSettings();
+  await openReserved();
   await listing.getByRole('button', { name: 'מכוסים' }).click();
   await closeSettings();
   await page.locator('.question-row .covered').first().waitFor();
   await page.goto(`${url}#/course/discrete?tab=practice`);
   await page.locator('.plan-reserved').getByRole('button', { name: 'שינוי' }).click();
   await settings.getByRole('group', { name: 'כמה מהאחרונים' }).waitFor();
+  assert.match(
+    page.url(),
+    /settings=reserved/,
+    'the plan opens the settings at the reserved exams',
+  );
   await closeSettings();
   step(
     'reserved: the newest exams tagged and covered until shown, how many and whether listed set in the settings alone, still opened by address',
@@ -446,8 +451,13 @@ export async function run(ctx) {
     null,
     'nothing is saved until the visitor chooses',
   );
+  // On a phone the settings open at the list of their parts.
   await nightPage.getByRole('button', { name: 'הגדרות', exact: true }).click();
-  await nightPage.getByRole('dialog').getByRole('button', { name: 'בהיר' }).click();
+  assert.equal(
+    await nightPage.getByRole('dialog').getByRole('button', { name: 'בהיר' }).count(),
+    0,
+  );
+  await (await openSettingsPart(nightPage, 'מראה')).getByRole('button', { name: 'בהיר' }).click();
   await nightPage.waitForFunction(() => !document.documentElement.hasAttribute('data-dark'));
   await nightPage.reload();
   await nightPage.getByRole('heading', { level: 1 }).waitFor();

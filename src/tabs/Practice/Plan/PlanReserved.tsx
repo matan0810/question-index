@@ -5,7 +5,7 @@ import { STRINGS, reservedLine } from '../../../strings';
 // The exams the plan leaves alone for a practice exam, and, before there is a plan (whose menu
 // has it otherwise), the way to change them.
 export default function PlanReserved({ count, change }: { count: number; change: boolean }) {
-  const { show } = useSettingsAddress();
+  const { showSection } = useSettingsAddress();
   if (!count) return null;
   return (
     <p className="plan-reserved">
@@ -15,7 +15,7 @@ export default function PlanReserved({ count, change }: { count: number; change:
         {change && ' ·'}
       </span>
       {change && (
-        <button type="button" className="plan-link" onClick={show}>
+        <button type="button" className="plan-link" onClick={() => showSection('reserved')}>
           {STRINGS.planChange}
         </button>
       )}

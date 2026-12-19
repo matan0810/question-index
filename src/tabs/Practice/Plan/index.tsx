@@ -84,7 +84,7 @@ export default function PlanCard(props: PlanCardProps) {
       <PlanManage
         changeDate={() => setEditing('date')}
         tune={() => setEditing('tune')}
-        reserved={settings.show}
+        reserved={() => settings.showSection('reserved')}
         remove={() => {
           const back = state.clearPlan();
           setUndo(() => back);

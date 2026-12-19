@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router';
+import { Link } from 'react-router';
 import type { Course } from '../../../courses/types';
 import { STRINGS } from '../../../strings';
 import CourseSwitcher from './CourseSwitcher';
@@ -6,7 +6,8 @@ import ShareButton from './ShareButton';
 import Settings, { type SettingsProgress, type SettingsReserved } from '../Settings';
 import { useAccount } from '../../../hooks/useAccount';
 import SignIn from './SignIn';
-import Icon from '../../ui/Icon';
+import AccountMenu from './AccountMenu';
+import SettingsButton from './SettingsButton';
 
 interface Props {
   /** Absent on the course picker: the bar then has the brand and the settings only. */
@@ -23,7 +24,6 @@ const MARK = `${import.meta.env.BASE_URL}favicon.svg`;
 
 export default function TopBar({ course, courseId, progress, showGuide, reserved }: Props) {
   const account = useAccount();
-  const onAdmin = useLocation().pathname === '/admin';
   return (
     <header className="top-bar">
       <nav className="top-bar-start" aria-label={STRINGS.brandName}>
@@ -35,7 +35,14 @@ export default function TopBar({ course, courseId, progress, showGuide, reserved
       </nav>
       <div className="top-bar-tools">
         {course && courseId && <ShareButton courseId={courseId} title={course.name} />}
-        {!account && <SignIn />}
+        {account ? (
+          <AccountMenu account={account} />
+        ) : (
+          <>
+            <SignIn />
+            <SettingsButton />
+          </>
+        )}
         <Settings
           {...(account ? { account } : {})}
           {...(progress ? { progress } : {})}
@@ -43,16 +50,6 @@ export default function TopBar({ course, courseId, progress, showGuide, reserved
           {...(reserved ? { reserved } : {})}
           {...(courseId ? { courseId } : {})}
         />
-        {account?.admin && !onAdmin && (
-          <Link
-            to="/admin"
-            className="icon-button"
-            aria-label={STRINGS.adminLink}
-            title={STRINGS.adminLink}
-          >
-            <Icon name="shield" size={19} />
-          </Link>
-        )}
       </div>
     </header>
   );

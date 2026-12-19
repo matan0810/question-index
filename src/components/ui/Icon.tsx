@@ -122,6 +122,7 @@ const ICONS = {
   ],
   more: [{ path: 'M5.5 12h.01M12 12h.01M18.5 12h.01' }],
   flag: [{ path: 'M5 21V4h11l-1.5 4L16 12H5' }],
+  signOut: [{ path: 'M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10' }],
   settings: [
     { circle: [12, 12, 3] },
     {

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { COURSES, TABS, TAB_CONTENT, brand, homepage, version } from '../lib.mjs';
+import { COURSES, TABS, TAB_CONTENT, brand, homepage, openSettings, version } from '../lib.mjs';
 
 export async function run(ctx) {
   const { url, open, tab, step } = ctx;
@@ -65,11 +65,13 @@ export async function run(ctx) {
   await page.reload();
   await page.getByRole('heading', { level: 1 }).waitFor();
   assert.equal(await page.locator('.guide').count(), 0, 'the guide does not come back');
-  await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  // The window opens at its first part; the guide is under "אודות".
+  await openSettings(page, 'אודות');
+  assert.match(page.url(), /settings=about/, 'the part chosen is in the address');
   await page.getByRole('button', { name: 'הצגת המדריך שוב' }).click();
   await page.getByRole('dialog', { name: 'כל שאלה מכל מבחן' }).waitFor();
   assert.match(page.url(), /guide=1/, 'the guide has an address');
-  assert.doesNotMatch(page.url(), /settings=1/, 'and the settings closed');
+  assert.doesNotMatch(page.url(), /settings=/, 'and the settings closed');
   await page.keyboard.press('Escape');
   await page.locator('.guide').waitFor({ state: 'detached' });
   assert.doesNotMatch(page.url(), /guide=1/, 'Escape closes it and its address');

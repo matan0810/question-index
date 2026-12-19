@@ -49,6 +49,9 @@ export const STRINGS = {
     'סימוני "קשה" ו"להמשך" יימחקו מכל השאלות בקורס. סימוני "פתרתי" יישארו. אי אפשר לבטל.',
   clearMarksConfirm: 'ניקוי',
   settingsAbout: 'אודות',
+  settingsProgressNav: 'ההתקדמות בקורס',
+  settingsBack: 'לכל ההגדרות',
+  settingsParts: 'חלקי ההגדרות',
   settingsData: 'הנתונים שלי',
   settingsDataNote: 'ההתקדמות, הסימונים, תוכניות הלימוד והסימולציות שלכם נשמרים בדפדפן הזה בלבד.',
   settingsDataNoteAccount:

@@ -9,7 +9,7 @@ export const ACCESS = ['public', 'signed-in', 'invited', 'closed'] as const;
 export type Access = (typeof ACCESS)[number];
 
 /** Who gets the papers' own wording; everyone else gets the summaries only. */
-export const WORDING_ACCESS = ['full', 'summary', 'signed-in'] as const;
+export const WORDING_ACCESS = ['full', 'signed-in', 'summary'] as const;
 export type WordingAccess = (typeof WORDING_ACCESS)[number];
 
 export const isAccess = (value: unknown): value is Access =>

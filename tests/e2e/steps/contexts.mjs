@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ACCOUNT_TOKEN, COURSES, pickDay, serveApi } from '../lib.mjs';
+import { ACCOUNT_TOKEN, COURSES, openSettings, pickDay, serveApi } from '../lib.mjs';
 
 export async function run(ctx) {
   const { browser, url, problems, open, noOverflow, step } = ctx;
@@ -52,8 +52,11 @@ export async function run(ctx) {
   });
   await ep.goto(`${url}#/course/infi2`);
   await ep.getByRole('heading', { level: 1 }).waitFor();
-  await ep.getByRole('button', { name: 'הגדרות', exact: true }).click();
-  await ep.getByRole('dialog').getByRole('button', { name: 'מחיקת ההתקדמות שלי' }).click();
+  await (
+    await openSettings(ep, 'הנתונים שלי')
+  )
+    .getByRole('button', { name: 'מחיקת ההתקדמות שלי' })
+    .click();
   const sure = ep.getByRole('alertdialog').getByRole('button', { name: 'מחיקה', exact: true });
   assert.ok(await sure.isDisabled(), 'the red button waits for the word');
   await ep.getByRole('alertdialog').getByRole('textbox').fill('מחיקה');
@@ -116,9 +119,14 @@ export async function run(ctx) {
   await ap.waitForFunction(() => localStorage.getItem('pastpaper:pending') === null);
   assert.equal(held.data.get('progress_80132'), '["guest"]', 'the guest progress moved up');
   assert.equal(await ap.getByRole('link', { name: 'התחברות' }).count(), 0);
+  // The letter opens the account menu: the name, the settings, the way out.
   await circle.click();
-  const sheet = ap.getByRole('dialog');
-  await sheet.getByText('דנה', { exact: true }).waitFor();
+  const menu = ap.locator('.account-menu');
+  await menu.getByText('דנה', { exact: true }).waitFor();
+  assert.equal(await menu.getByRole('link', { name: 'מסך ניהול' }).count(), 0, 'not the admin');
+  await ap.keyboard.press('Escape');
+  await menu.waitFor({ state: 'detached' });
+  const sheet = await openSettings(ap, 'הנתונים שלי');
   // My data, downloaded: the account's progress, never the session token.
   const [download] = await Promise.all([
     ap.waitForEvent('download'),
@@ -131,16 +139,17 @@ export async function run(ctx) {
   assert.equal(exported.signedIn, true);
   assert.deepEqual(exported.saved.progress_80135, ['elsewhere']);
   // Signing out keeps the account; deleting it takes it, its progress and this device's copy.
-  await sheet.getByRole('button', { name: 'התנתקות' }).click();
+  await ap.keyboard.press('Escape');
+  await sheet.waitFor({ state: 'hidden' });
+  await circle.click();
+  await menu.getByRole('button', { name: 'התנתקות' }).click();
   await ap.getByRole('link', { name: 'התחברות' }).waitFor();
   assert.equal(await ap.evaluate(() => localStorage.getItem('pastpaper:account')), null);
   assert.ok(held.data.size > 0, 'signing out keeps the account');
-  await ap.keyboard.press('Escape');
-  await sheet.waitFor({ state: 'hidden' });
   await ap.getByRole('link', { name: 'התחברות' }).click();
   await circle.waitFor();
   await ap.waitForFunction(() => localStorage.getItem('pastpaper:progress_80135') !== null);
-  await circle.click();
+  await openSettings(ap, 'הנתונים שלי');
   // Erasing the progress empties the account, and it stays: still signed in.
   await sheet.getByRole('button', { name: 'מחיקת ההתקדמות שלי' }).click();
   await ap.getByRole('alertdialog', { name: 'למחוק את ההתקדמות?' }).waitFor();
@@ -150,7 +159,7 @@ export async function run(ctx) {
   assert.equal(held.data.size, 0, 'erased from the account');
   assert.ok(!held.deleted, 'the account stays');
   await circle.waitFor();
-  await circle.click();
+  await openSettings(ap, 'הנתונים שלי');
   await sheet.getByRole('button', { name: 'מחיקת החשבון וההתקדמות שלי' }).click();
   await ap.getByRole('alertdialog', { name: 'למחוק את החשבון וההתקדמות?' }).waitFor();
   await ap.getByRole('alertdialog').getByRole('textbox').fill('מחיקה');

@@ -241,3 +241,26 @@ export function harness(browser, problems) {
 
   return { open, noOverflow, tab };
 }
+
+/**
+ * Opens the settings as a visitor would: the gear for a guest, the account menu's "הגדרות"
+ * when signed in; then, if named, one of its parts from the list beside it.
+ */
+export async function openSettings(page, part) {
+  const circle = page.getByRole('button', { name: 'החשבון וההגדרות' });
+  if (await circle.count()) {
+    await circle.click();
+    await page.locator('.account-menu').getByRole('button', { name: 'הגדרות' }).click();
+  } else await page.getByRole('button', { name: 'הגדרות', exact: true }).click();
+  return part ? openSettingsPart(page, part) : page.getByRole('dialog', { name: 'הגדרות' });
+}
+
+/** In the settings already open, one of their parts from the list. */
+export async function openSettingsPart(page, part) {
+  const sheet = page.getByRole('dialog', { name: 'הגדרות' });
+  await sheet
+    .getByRole('navigation', { name: 'חלקי ההגדרות' })
+    .getByRole('button', { name: part })
+    .click();
+  return sheet;
+}

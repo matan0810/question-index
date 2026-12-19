@@ -110,8 +110,15 @@ only when there are any), and the next topic: the first of the top 8 in that ord
 opening its ladder in Practice.
 On a phone the bar goes, so the tabs stay on the first screen.
 
-The gear in the top bar opens the settings, sliding in from the side of a wide screen and
-rising from the bottom of a phone (at once, when the device asks for less motion), with an address of its own (`?settings=1`), so Back closes them. They hold the theme
+The settings are a window of parts (the owner, 2026-12-19: option B): a list at the start,
+"מראה", "מבחנים לסימולציה" and "ההתקדמות בקורס" (in a course), "הנתונים שלי" and "אודות", and
+the part chosen beside it, the first unless one is named; the window keeps its height as the
+parts change. On a phone it rises from the bottom (at once, when the device asks for less
+motion) with the list alone, and a part takes the list's place with a way back to it. Its
+address names the part (`?settings=1` for the window, `?settings=data` for a part); moving
+between parts stays in the one history entry, so Back closes the window. The plan's "שינוי"
+opens it at the reserved exams. A guest opens it from the gear; signed in, from the account
+menu. The parts hold the theme
 (light and dark side by side, the one on plain to see), the student's progress in the course
 with two separate erases, "solved" (`איפוס ההתקדמות`) and the hard and later marks
 (`ניקוי הסימונים`), each asking first, and what the site is and its version. In a course,
@@ -1010,7 +1017,9 @@ Signing in is optional (the owner, 2026-12-18): a guest keeps everything on the 
 before. "התחברות" beside the settings (on a phone, a round person icon, so the bar fits beside
 the course switcher) signs in with Google, and nothing else: no other kind of
 account, no password. Signed in, a circle with the first letter of the name stands in for the
-gear and opens the same settings, whose top shows the name and "התנתקות". There is no
+gear and opens the account menu (the owner, 2026-12-19, like a browser's profile menu): the
+name and the account code with a copy button, "הגדרות", "מסך ניהול" for the admin (not on
+the admin screen itself), and "התנתקות". Escape, a press outside or a choice closes it. There is no
 "connected" or "synced" status: syncing is silent.
 
 - **One source.** A signed-in student's progress lives in the account on the server. Synced:
@@ -1070,9 +1079,9 @@ changes either setting.
 
 ### Admin screen
 
-`#/admin`, reached from a shield icon ("מסך ניהול") in the top bar, beside the settings, shown
-to the admin only and hidden on the admin screen itself, which has a "חזרה" button back to where
-the admin came from (the course list when opened at its address). Dense: the counts in one narrow row
+`#/admin`, reached from "מסך ניהול" in the account menu (the owner, 2026-12-19: a shield alone
+in the bar was not clear), shown to the admin only and not on the admin screen itself, which
+has a round back arrow ("חזרה") before its heading, back to where the admin came from (the course list when opened at its address). Dense: the counts in one narrow row
 of three equal columns (on a phone too), then the courses and the reports, two sections apart,
 each a heading over its own card; the reports' heading shows how many wait. Shown to an account whose code is
 in the Worker's `ADMIN_USERS` (SERVER.md, "Admin"). Anyone else who opens the address gets "המסך הזה

@@ -130,8 +130,7 @@
 .admin-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   margin-block-end: 14px;
 }
 .admin h1 {
@@ -140,23 +139,9 @@
   font-weight: 900;
   color: var(--dark);
 }
+/* Back: a round arrow before the heading, like the top bar's buttons. */
 .admin-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  order: 2;
-  padding: 6px 14px 6px 10px;
-  border: 1px solid var(--border);
-  border-radius: 99px;
-  background: var(--card-bg);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
-  cursor: pointer;
-}
-.admin-back:hover {
-  background: var(--hover-bg);
+  flex: none;
 }
 .admin h2 {
   font-size: 17px;
