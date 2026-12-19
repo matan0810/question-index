@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-19
+
 ### Changed
 
 - A locked course shows a lock beside its arrow, with no word, and its card is as short as the
