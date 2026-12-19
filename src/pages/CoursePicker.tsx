@@ -1,20 +1,32 @@
 import { useEffect } from 'react';
+import type { CourseSummary } from '../../shared/courseDoc';
 import Footer from '../components/layout/Footer';
 import TopBar from '../components/layout/TopBar';
-import { COURSE_LIST, COURSE_REGISTRY } from '../courses';
+import { loadCourseList } from '../api/courses';
+import LoadState from '../components/layout/LoadState';
+import { listedCourses } from '../courses';
+import { useLoaded } from '../hooks/useLoaded';
+import { prepareSaved } from '../utils/prepareSaved';
 import { readLastCourse } from '../hooks/useLastCourse';
 import { STRINGS } from '../strings';
 import { byUniversity } from '../utils/universities';
 import ContinueHero from './ContinueHero';
 import CourseCard from './CourseCard';
 
+const NONE: CourseSummary[] = [];
+
 // The home page: back to the course last opened, or any course.
 export default function CoursePicker() {
   useEffect(() => {
     document.title = STRINGS.brandName;
   }, []);
-  const lastId = readLastCourse(new Set(Object.keys(COURSE_REGISTRY)));
-  const last = lastId ? COURSE_REGISTRY[lastId] : undefined;
+  const loaded = useLoaded(loadCourseList);
+  const all = loaded.state === 'ready' ? loaded.value : NONE;
+  useEffect(() => {
+    if (all.length) prepareSaved(all.map((c) => c.course.number));
+  }, [all]);
+  const lastId = readLastCourse(new Set(all.map((c) => c.id)));
+  const last = all.find((c) => c.id === lastId);
   return (
     <div className="home-page">
       <TopBar />
@@ -28,7 +40,8 @@ export default function CoursePicker() {
           </section>
         )}
         <h2 className="home-choose">{STRINGS.pickerChoose}</h2>
-        {byUniversity(COURSE_LIST, (c) => c.COURSE.university).map((group) => (
+        <LoadState loaded={loaded} />
+        {byUniversity(listedCourses(all), (c) => c.course.university).map((group) => (
           <section key={group.university} aria-label={group.university}>
             <h3 className="home-university">{group.university}</h3>
             <ul className="home-courses">

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { COURSE_REGISTRY } from '../index';
+import { COURSE_REGISTRY } from '../../test/courses';
 
 // `Exam.code` names an exam's year, semester and session, so a code never has to change
 // meaning. Algebra 2 and Discrete Mathematics follow it in full; the other courses keep the codes they were entered

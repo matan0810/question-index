@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { readdirSync, readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { courseSummary, parseCourseDoc, publicDoc, type CourseDoc } from '../../shared/courseDoc';
-import { COURSE_DOCS } from '../../src/courses';
+import { COURSE_DOCS } from '../../src/test/courses';
 import { PIECE_CHARS, pieces, publishStatements, sqlFile } from '../publish';
 import { isKnownQuestion } from '../src/courses';
 import { call, env, publish } from './client';

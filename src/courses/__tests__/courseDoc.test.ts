@@ -2,22 +2,27 @@ import { describe, expect, it } from 'vitest';
 import { DataError } from '../../../shared/check';
 import { parseCourseDoc, publicDoc } from '../../../shared/courseDoc';
 import { courseFromDoc } from '../fromDoc';
-import { COURSE_DOCS, COURSE_REGISTRY } from '../index';
+import { COURSE_DOCS } from '../../test/courses';
 
 // The database keeps each course as one JSON document: every real course goes there and back
 // unchanged, and anything malformed is refused with where it went wrong.
-describe.each(COURSE_DOCS.map((d) => [d.id, d] as const))('course %s as a document', (id, doc) => {
+describe.each(COURSE_DOCS.map((d) => [d.id, d] as const))('course %s as a document', (_id, doc) => {
   const sent = JSON.parse(JSON.stringify(doc)) as unknown;
 
   it('passes the shared checks', () => {
     expect(() => parseCourseDoc(sent)).not.toThrow();
   });
 
-  it('comes back as the same course', () => {
-    const back = courseFromDoc(parseCourseDoc(sent));
-    const was = COURSE_REGISTRY[id];
-    expect({ ...back, isExcluded: null }).toEqual({ ...was, isExcluded: null });
-    expect(back.isExcluded('no_such_topic')).toBe(false);
+  it('is read back unchanged from what the server sends', () => {
+    const shown = publicDoc(doc);
+    expect(parseCourseDoc(JSON.parse(JSON.stringify(shown)))).toEqual(shown);
+    const course = courseFromDoc(shown);
+    expect(course.COURSE.number).toBe(doc.course.number);
+    expect(course.isExcluded('no_such_topic')).toBe(false);
+    for (const topic of doc.excluded) expect(course.isExcluded(topic)).toBe(true);
+    // The lecturer menu finds the course's own format in the list by identity.
+    if (doc.examFormats?.some((f) => JSON.stringify(f) === JSON.stringify(doc.examFormat)))
+      expect(course.EXAM_FORMATS).toContain(course.EXAM_FORMAT);
   });
 
   it('keeps answers and notes out of what students get', () => {

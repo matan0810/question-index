@@ -29,6 +29,8 @@ jobs:
       # exists. Report them on every run so they are seen and updated, without blocking.
       - name: Known vulnerabilities in build and test tools (report only)
         run: npm audit --audit-level=high || echo "::warning::Advisories in dev dependencies; see the log above."
+      # The courses as the server serves them: the tests run on the real data.
+      - run: npm run data:pull
       - run: npm run check
       # What each course's data still lacks; it never fails (DESIGN.md, "Course data").
       - name: Course data report
@@ -48,5 +50,7 @@ jobs:
       - run: npm ci
       - name: Install the browser
         run: npx playwright install --with-deps chromium
+      # The test answers the server's calls itself, from the courses it serves.
+      - run: npm run data:pull
       - run: npm run build
       - run: npm run e2e

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COURSE_LIST } from '../../courses';
+import { COURSE_LIST } from '../../test/courses';
 import type { Exam } from '../../courses/types';
 import { exam, question } from '../../test/fixtures';
 import { MIN_HISTORY, STUDIED, answerableShare, backtest } from '../backtest';

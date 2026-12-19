@@ -1,4 +1,4 @@
-import { COURSE_REGISTRY } from '../../courses';
+import { COURSE_REGISTRY } from '../../test/courses';
 import { describe, it, expect } from 'vitest';
 import {
   focusedParts,

@@ -5,6 +5,10 @@ import type { CourseData } from './types';
 /** A course as the site uses it, from its stored document (`shared/courseDoc.ts`). */
 export function courseFromDoc(doc: CourseDoc): CourseData {
   const excluded: ReadonlySet<string> = new Set(doc.excluded);
+  // The course's own format is one of its lecturers' formats in the source, and the site
+  // tells them apart by identity; JSON makes it a copy, so it is matched back to its entry.
+  const own = JSON.stringify(doc.examFormat);
+  const examFormat = doc.examFormats?.find((f) => JSON.stringify(f) === own) ?? doc.examFormat;
   return {
     id: doc.id,
     COURSE: doc.course,
@@ -12,7 +16,7 @@ export function courseFromDoc(doc: CourseDoc): CourseData {
     EXCLUDED_TOPICS: excluded,
     ...(doc.recentFromYear === undefined ? {} : { RECENT_FROM_YEAR: doc.recentFromYear }),
     TRAPS: doc.traps,
-    EXAM_FORMAT: doc.examFormat,
+    EXAM_FORMAT: examFormat,
     ...(doc.examFormats ? { EXAM_FORMATS: doc.examFormats } : {}),
     QUESTION_TYPES: doc.questionTypes,
     ...(doc.renamed ? { RENAMED: doc.renamed } : {}),

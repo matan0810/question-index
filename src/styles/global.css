@@ -238,3 +238,28 @@ textarea {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* ============================================================
+   WHILE A COURSE COMES FROM THE SERVER
+   ============================================================ */
+.load-state {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 64px 20px;
+  color: var(--subdued);
+  text-align: center;
+}
+.load-state p {
+  margin: 0;
+}
+.load-retry {
+  padding: 9px 20px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--dark);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

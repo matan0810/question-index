@@ -40,8 +40,9 @@ writes courses.
 `shared/`, and on demand: the checks, then the database found or created
 by name (`scripts/ensure-d1.ts`), the migrations, the deploy, and a call to `/health`. It
 skips itself until the repository has the secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts and
-D1, edit, on the owner's account) and `CLOUDFLARE_ACCOUNT_ID`. The site calls the Worker only
-when the build is given its address, the repository variable `API_URL`.
+D1, edit, on the owner's account) and `CLOUDFLARE_ACCOUNT_ID`. The site's address for the
+Worker is `api` in `package.json` (a build for a local Worker takes `API_URL` instead); the
+repository variable `API_URL` is no longer read and may be deleted.
 
 Rollback: the previous deployment in the Cloudflare dashboard (Workers → `pastpaper-api` →
 Deployments), from a phone.

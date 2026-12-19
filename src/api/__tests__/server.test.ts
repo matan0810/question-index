@@ -27,10 +27,4 @@ describe('sending a report', () => {
     });
     expect(await sendReport(report, 'https://api.test', offline)).toBe('failed');
   });
-
-  it('sends nothing without a server', async () => {
-    const send = answering(201);
-    expect(await sendReport(report, undefined, send)).toBe('failed');
-    expect(send).not.toHaveBeenCalled();
-  });
 });

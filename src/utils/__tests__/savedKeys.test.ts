@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { COURSE_REGISTRY } from '../../courses';
+import { COURSE_REGISTRY } from '../../test/courses';
 import { type KeyStore, SAVED, SAVED_PREFIX, legacyKeys, moveLegacyKeys } from '../savedKeys';
 
 const store = (entries: Record<string, string>): KeyStore & { all: Map<string, string> } => {

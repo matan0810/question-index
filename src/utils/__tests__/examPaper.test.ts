@@ -7,7 +7,7 @@ import {
   paperSections,
 } from '../examPaper';
 import { exam, question } from '../../test/fixtures';
-import { COURSE_REGISTRY } from '../../courses';
+import { COURSE_REGISTRY } from '../../test/courses';
 
 const q = (id: string, number: number, fields: Record<string, unknown> = {}) =>
   question({ id, number, ...fields });

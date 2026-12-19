@@ -11,7 +11,6 @@
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
-import { createServer } from 'vite';
 import {
   CARD,
   CARD_SIZE,
@@ -22,7 +21,10 @@ import {
   readBrand,
   type CourseCard,
 } from './brandFacts.ts';
+import { courseSummary } from '../shared/courseDoc.ts';
+import { listedCourses } from '../src/courses/index.ts';
 import { cardCounts, cardCourse } from '../src/strings.ts';
+import { pulledCourses } from './pulledCourses.ts';
 
 const root = new URL('../', import.meta.url);
 const file = (path: string) => new URL(path, root);
@@ -76,28 +78,9 @@ const card =
     <div dir="auto" style="font-size:42px;line-height:1.3;opacity:.85">${escape(brand.tagline)}</div>
   </div></div>`);
 
-// The courses on the home page, as the site counts them: the registry is loaded through Vite,
-// which reads its TypeScript the way the site does.
-async function readCourses(): Promise<CourseCard[]> {
-  const vite = await createServer({
-    root: file('.').pathname,
-    configFile: false,
-    logLevel: 'error',
-    server: { middlewareMode: true },
-    appType: 'custom',
-  });
-  try {
-    const registry: unknown = await vite.ssrLoadModule('/src/courses/index.ts');
-    const list =
-      typeof registry === 'object' && registry !== null && 'COURSE_LIST' in registry
-        ? registry.COURSE_LIST
-        : undefined;
-    if (!Array.isArray(list)) throw new Error('src/courses/index.ts: no COURSE_LIST');
-    return list.map(cardOfCourse);
-  } finally {
-    await vite.close();
-  }
-}
+// The courses on the home page, as the server lists them (`npm run data:pull` first).
+const readCourses = (): CourseCard[] =>
+  listedCourses(pulledCourses().map(courseSummary)).map(cardOfCourse);
 
 const courseCardPage = (c: CourseCard) =>
   page(
@@ -117,7 +100,7 @@ const courseCardPage = (c: CourseCard) =>
     'Heebo,sans-serif',
   );
 
-const courses = await readCourses();
+const courses = readCourses();
 await mkdir(file('public/brand'), { recursive: true });
 await writeFile(file(`public/${COURSE_CARDS}`), `${JSON.stringify(courses, null, 2)}\n`);
 const browser = await chromium.launch();

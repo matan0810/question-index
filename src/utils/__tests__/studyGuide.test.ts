@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COURSE_LIST } from '../../courses';
+import { COURSE_LIST } from '../../test/courses';
 import { DEFAULT_LOOKBACK } from '../../hooks/useGlobalFilters';
 import { questionKeysByTopic } from '../insights';
 import { topicPriority } from '../priority';

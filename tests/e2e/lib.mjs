@@ -3,11 +3,46 @@
 
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { pulledCourses } from '../../scripts/pulledCourses.ts';
+import { courseSummary, publicDoc } from '../../shared/courseDoc.ts';
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url)));
-export const { version, homepage } = await readJson('../../package.json');
+export const { version, homepage, api } = await readJson('../../package.json');
 export const brand = await readJson('../../brand.json');
 
-export const COURSES = ['infi2', 'algebra2', 'discrete'];
+/** The server the build talks to; the test answers for it, so nothing leaves the machine. */
+export const API = new URL(api).origin;
+const DOCS = pulledCourses();
+export const COURSES = DOCS.filter((d) => !d.course.hidden).map((d) => d.id);
+
+/**
+ * Answers the server's calls in a browser context, as the Worker would, from the pulled
+ * courses (`npm run data:pull`). `report` answers a report with a status; taken by default.
+ */
+export async function serveApi(context, { report = () => 201, down = () => false } = {}) {
+  const json = (body) => JSON.stringify(body);
+  await context.route(`${API}/**`, (route) => {
+    const request = route.request();
+    const headers = {
+      'Access-Control-Allow-Origin': new URL(request.headers().origin ?? API).origin,
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Content-Type': 'application/json',
+    };
+    const { pathname } = new URL(request.url());
+    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+    if (down()) return route.fulfill({ status: 503, headers });
+    if (request.method() === 'POST' && pathname === '/reports') {
+      const status = report(JSON.parse(request.postData() ?? 'null'));
+      return route.fulfill({ status, headers, body: '{}' });
+    }
+    if (pathname === '/courses')
+      return route.fulfill({ headers, body: json(DOCS.map(courseSummary)) });
+    const doc = DOCS.find((d) => pathname === `/courses/${d.id}`);
+    return doc
+      ? route.fulfill({ headers, body: json(publicDoc(doc)) })
+      : route.fulfill({ status: 404, headers, body: '{}' });
+  });
+}
 // What every tab shows first: a card, or the note that there is nothing to show.
 export const TAB_CONTENT = '.insight-card, .exams-aside, .search-bar, .practice-card, .empty-state';
 export const TABS = [
@@ -35,7 +70,7 @@ export async function pickDay(scope, label, day) {
 export function harness(browser, problems) {
   // Each context starts at an hour of today's, and time runs on from there: a plan built in
   // the evening starts tomorrow, so the test may not depend on when it runs.
-  const open = async (options, tag, hour = 10) => {
+  const open = async (options, tag, hour = 10, api = {}) => {
     const context = await browser.newContext(options);
     const start = new Date();
     start.setHours(hour, 0, 0, 0);
@@ -49,6 +84,8 @@ export function harness(browser, problems) {
         return route.abort();
       },
     );
+    // Routes added later win: the server's calls are answered, every other host refused.
+    await serveApi(context, api);
     await context.exposeFunction('__cspViolation', (what) =>
       problems.push(`${tag}: blocked by the CSP: ${what}`),
     );
@@ -66,8 +103,11 @@ export function harness(browser, problems) {
       });
     const page = await context.newPage();
     page.on('pageerror', (error) => problems.push(`${tag}: ${error.message}`));
-    // The reports step meets the hourly limit on purpose; the browser logs that 429 itself.
-    const expected = (text) => tag === 'reports' && /status of 429/.test(text);
+    // The reports step meets the hourly limit, and another step finds the server down, on
+    // purpose; the browser logs those answers itself.
+    const expected = (text) =>
+      (tag === 'reports' && /status of 429/.test(text)) ||
+      (tag === 'server down' && /status of 503/.test(text));
     page.on(
       'console',
       (m) =>

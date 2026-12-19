@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { chapterShares, topicRanking, typeRanking } from '../overview';
 import { allQuestions, byFacet, facetCounts } from '../questionSearch';
 import { exam, question } from '../../test/fixtures';
-import { COURSE_REGISTRY } from '../../courses';
+import { COURSE_REGISTRY } from '../../test/courses';
 
 const exams = [
   exam({

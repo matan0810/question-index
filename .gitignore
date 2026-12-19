@@ -1,6 +1,5 @@
 node_modules
 dist
-dist-e2e
 *.local
 *.log
 .DS_Store
@@ -10,3 +9,6 @@ dist-e2e
 
 # Claude Code: personal settings of one machine
 .claude/settings.local.json
+
+# Courses pulled from the server for the tests (npm run data:pull).
+.data/

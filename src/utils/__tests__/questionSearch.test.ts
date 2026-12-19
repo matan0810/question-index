@@ -11,7 +11,7 @@ import {
   type SearchContext,
 } from '../questionSearch';
 import { exam, question } from '../../test/fixtures';
-import { COURSE_REGISTRY } from '../../courses';
+import { COURSE_REGISTRY } from '../../test/courses';
 
 const exams = [
   exam({

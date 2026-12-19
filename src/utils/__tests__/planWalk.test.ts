@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COURSE_LIST } from '../../courses';
+import { COURSE_LIST } from '../../test/courses';
 import { walkIndex, walkResume, walkSteps } from '../planWalk';
 import { planLadders } from '../studyPlan';
 import { topTopics } from '../insights';

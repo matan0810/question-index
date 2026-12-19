@@ -3,7 +3,7 @@
 // a topic/type/chapter the course actually declares, ids must be unique inside
 // an exam, and every part must reference questions that exist.
 import { describe, it, expect } from 'vitest';
-import { COURSE_LIST } from '../index';
+import { COURSE_LIST } from '../../test/courses';
 import { FAMILY_ID, familyMembers, questionKey } from '../../utils/families';
 import { renderLatex, splitMath } from '../../math/latex';
 import { FIGURE_LINE } from '../../utils/wording';

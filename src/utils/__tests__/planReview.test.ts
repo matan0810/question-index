@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COURSE_LIST } from '../../courses';
+import { COURSE_LIST } from '../../test/courses';
 import { topTopics } from '../insights';
 import { pickReview } from '../planReview';
 import { reservedCodes } from '../reserved';

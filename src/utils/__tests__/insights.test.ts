@@ -15,7 +15,7 @@ import {
 import { exam, question } from '../../test/fixtures';
 import { questionKey } from '../keys';
 import type { Question } from '../../courses/types';
-import { COURSE_REGISTRY } from '../../courses';
+import { COURSE_REGISTRY } from '../../test/courses';
 
 const none = () => false;
 // Eight exams a year apart: topic "a" in every one, "b" only in the last three, "c" only

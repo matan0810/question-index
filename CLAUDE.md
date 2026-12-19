@@ -256,29 +256,30 @@ told. Tools pinned to the cloud sessions' versions (Playwright) are never upgrad
   `package.json` is the site's path. The old `gh-pages` branch and `npm run deploy` are gone.
 - **Server:** a Cloudflare Worker with a D1 database (`worker/`, `SERVER.md`), deployed by
   `.github/workflows/deploy-worker.yml`; what the site and the Worker both check is in
-  `shared/`. The site calls it only when built with its address (`API_URL`).
+  `shared/`. The site loads its courses from it and sends reports to it; its address is
+  `api` in `package.json`.
 - **Commands:** `npm run dev` (local site), `npm run check` (types, lint, format, unit tests),
   `npm run build && npm run e2e` (browser test), `npm run bump -- patch|minor|major`
-  (release), `npm run scaffold:course -- scripts/course-specs/<id>.json` (a new course).
-- **Layout:** `src/courses/` one folder per course (`config.ts`, `topics.ts`, `exams.ts`), the
-  registry `index.ts` and the types; `src/utils/` pure logic over exams and questions;
+  (release), `npm run data:pull` (the courses as the server serves them, for the tests).
+- **Layout:** `src/courses/` a course as the site uses it and the data's checks; `src/api/`
+  the server's calls; `src/utils/` pure logic over exams and questions;
   `src/hooks/` state (address, saved progress, filters); `src/math/` KaTeX; `src/pages/` the
   course picker and the course page; `src/tabs/` one folder per tab; `src/components/` shared
   pieces; `src/styles/` the tokens (`global.css`) and one style sheet per screen;
   `src/test/` fixtures for unit tests; `scripts/` version bump, CHANGELOG, release plan,
-  brand files and the course scaffold; `tests/e2e/` browser test; `.github/` workflows and
+  brand files, the courses pulled and published; `tests/e2e/` browser test; `.github/` workflows and
   Dependabot.
-- **Data and how to update it:** each course is three files in `src/courses/<id>/`: the
-  course, its chapters, traps and exam format (`config.ts`); the topics in syllabus order and
-  the heatmap colours (`topics.ts`); and the exams (`exams.ts`), typed by `Exam` in
-  `src/courses/types.ts`. Exams are entered by reading the source PDF; an exam checked page
-  by page against it is marked `verified: true`. A question is counted under every topic it
-  touches (its `topic`, its `topics` and each subpart's `topic`). `npm run check` validates
-  every course (`src/courses/__tests__/courseData.test.ts`): known topics, types and chapters,
-  unique ids, parts that point at real questions. A new course starts with
-  `npm run scaffold:course`. New exams or corrections are a `patch` release; a new course is
-  a `minor` one. Exams from the HUJI library are added and completed by the procedure in
-  `CLAUDE.md` of the private repository `matan0810/paperfetch`.
+- **Data and how to update it:** the courses live in the private repository
+  `matan0810/paperfetch` (`courses/<id>/`: `config.ts`, `topics.ts`, `exams.ts`), typed by
+  `shared/courseTypes.ts`, and are added and completed by the procedure in its `CLAUDE.md`.
+  A push there checks every course by this repository's rules and tests
+  (`shared/courseDoc.ts`, `src/courses/__tests__/`) and publishes it to the server's
+  database; the site loads it from there, so data needs no release of the site. Exams are
+  entered by reading the source PDF; an exam checked page by page against it is marked
+  `verified: true`. A question is counted under every topic it touches (its `topic`, its
+  `topics` and each subpart's `topic`). The tests here run on the courses as the server serves
+  them (`npm run data:pull`). A new course needs its link card here (`node scripts/brand.ts`),
+  a `minor` release.
 - **Rules only this project has:**
   - All filters a user may want to share live in the address (`useUrlParam`); several params
     that change together change in one `setSearchParams` call, or the first is lost.

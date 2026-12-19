@@ -4,6 +4,7 @@
  * Read by the build (the page's title, description and link card) and by scripts/brand.ts.
  */
 import { readFileSync } from 'node:fs';
+import type { CourseSummary } from '../shared/courseDoc.ts';
 
 export interface Brand {
   name: string;
@@ -117,21 +118,17 @@ export function readCourseCards(): CourseCard[] {
   return raw.map(parseCourseCard);
 }
 
-/** A card's facts from a course of the registry, as the home page counts them. */
-export function cardOfCourse(course: unknown, i: number): CourseCard {
-  const part = (v: unknown, key: string): unknown => (isRecord(v) ? v[key] : undefined);
-  const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
-  const info = part(course, 'COURSE');
-  const exams = list(part(course, 'EXAMS'));
+/** A card's facts from a course as the server lists it, counted as the home page counts. */
+export function cardOfCourse(course: CourseSummary, i: number): CourseCard {
   return parseCourseCard(
     {
-      id: part(course, 'id'),
-      name: part(info, 'name'),
-      number: part(info, 'number'),
-      university: part(info, 'university'),
-      color: part(list(part(course, 'CHAPTERS'))[0], 'color'),
-      exams: exams.length,
-      questions: exams.reduce((n: number, e) => n + list(part(e, 'questions')).length, 0),
+      id: course.id,
+      name: course.course.name,
+      number: course.course.number,
+      university: course.course.university,
+      color: course.color,
+      exams: course.exams,
+      questions: course.questions,
     },
     i,
   );

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LADDER_SIZE } from '../ladder';
-import { COURSE_LIST } from '../../courses';
+import { COURSE_LIST } from '../../test/courses';
 import { questionKeysByTopic, topTopics } from '../insights';
 import { reservedCodes } from '../reserved';
 import { addDays, dayOf, daysBetween, isDay, weekday } from '../days';

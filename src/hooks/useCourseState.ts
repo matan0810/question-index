@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { API_ORIGIN } from '../api/server';
 import type { CourseData } from '../courses/types';
 import { courseTitle } from '../strings';
 import { countQuestions } from '../utils/aggregate';
@@ -54,7 +53,7 @@ export function useCourseState(course: CourseData) {
 
   const { isDone, toggleDone, markDone, doneCount } = progress;
   const { hasLabel, toggleLabel, markHard, hardKeys, countOf } = labels;
-  // The question being reported, if any; reporting exists only with a server (SERVER.md).
+  // The question being reported, if any.
   const [reporting, setReporting] = useState<string | null>(null);
   const closeReport = useCallback(() => setReporting(null), []);
   const study = useMemo(
@@ -63,7 +62,7 @@ export function useCourseState(course: CourseData) {
       toggleDone,
       hasLabel,
       toggleLabel,
-      report: API_ORIGIN ? setReporting : undefined,
+      report: setReporting,
     }),
     [isDone, toggleDone, hasLabel, toggleLabel],
   );

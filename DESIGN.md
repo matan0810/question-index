@@ -112,7 +112,7 @@ rising from the bottom of a phone (at once, when the device asks for less motion
 (light and dark side by side, the one on plain to see), the student's progress in the course
 with two separate erases, "solved" (`איפוס ההתקדמות`) and the hard and later marks
 (`ניקוי הסימונים`), each asking first, and what the site is and its version. In a course,
-with a server (`API_URL`), "כתבו לנו" opens a box at its own address (`?write=1`) for words
+"כתבו לנו" opens a box at its own address (`?write=1`) for words
 about the course: a lecturer missing, a format that changed, an idea. It goes as a report of
 kind `message` with no question. It lives here, where a student looks for it, and nowhere in
 the way of studying (the owner, 2026-12-17).
@@ -377,12 +377,12 @@ line on top that says so, with "שינוי" leading to the filters. The numbers 
 ### Questions that keep coming back
 
 A family is the same question asked again in other words: the same method, other numbers.
-Families are `TRAPS` in each course's `config.ts`, one list for the families and the pitfalls:
+Families are `TRAPS` in each course's `config.ts` (paperfetch), one list for the families and the pitfalls:
 an entry with `questions` (keys `<exam code>__<question id>`) is a family, one without is a
 pitfall. A family must reach at least 3 different exams; the data test enforces it, and that
 every key is a real question, listed once.
 
-- Families are chosen by hand. `node scripts/families.ts <course> [threshold]` only suggests
+- Families are chosen by hand. paperfetch's `npm run families -- <course>` only suggests
   candidates: questions whose summaries look alike (character trigrams) within a shared topic.
 - Insights lists the families by the number of exams in view (the header's filters apply),
   then the pitfalls; 5 at first, all on request. A row shows the count of exams and a strip
@@ -405,7 +405,7 @@ switch is no longer read.
 ### Reports of mistakes
 
 The ⋯ menu ends, below a line, with "דיווח על טעות" (the owner, 2026-12-11, option א: no room
-taken on the question), only when the build has the Worker's address (`API_URL`, SERVER.md).
+taken on the question).
 It opens a dialog that asks one thing, "מה לא נכון?", under the exam and the question, answered
 in a tap: "הנושא", "הנוסח" or "משהו אחר" (the owner, 2026-12-11: short, plain, nothing to read).
 Only what a student sees can be wrong: the answers are never shown, so they are not on the list.
@@ -787,8 +787,15 @@ Hash addresses, so GitHub Pages serves every one of them.
 ## 6. Course data
 
 What a course must hold to be added, and what it should hold for the site to show everything.
-The shape is `Exam` in `src/courses/types.ts`; a new course starts with
-`npm run scaffold:course` (README, "Adding a course").
+The shape is `Exam` in `shared/courseTypes.ts`; the data lives in paperfetch, where a new course
+starts with `npm run scaffold:course` (README, "Adding a course").
+
+**Loading.** The site loads the course list and each course from the server (SERVER.md, "The
+courses") when a page needs them, once per visit. While they come it shows "טוען…" in place
+of the content; when the server cannot be reached, a line that says so and "לנסות שוב". The
+service worker keeps a copy: the list and every course it names, saved whenever the list
+comes, so all of them open offline; online, the server's answer is taken when it comes within
+2.5 seconds, the saved copy otherwise.
 
 **Required.** `npm run check` fails without them (`src/courses/__tests__/courseData.test.ts`).
 
@@ -856,7 +863,7 @@ test checks that every tagged part is worded once and that every formula renders
 
 A drawing of the paper (a graph, a board, a diagram) is redrawn, not cut from the scan (the
 owner, 2026-12-18): a wording's `figure` is a list of marks, nodes, edges between them, free
-lines and labels, in the figure's own units (`Figure` in `src/courses/types.ts`), drawn by
+lines and labels, in the figure's own units (`Figure` in `shared/courseTypes.ts`), drawn by
 `QuestionFigure` in the text's colour, so it is sharp at any size and follows the theme. It
 stands where the opening has the line `@figure`, and its `label` describes it in words for a
 screen reader. Labels are set like the text: Hebrew, or a formula between `$`. The course-data

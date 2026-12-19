@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { COURSE_DOCS, COURSE_REGISTRY } from '../../src/courses';
+import { COURSE_DOCS, COURSE_REGISTRY } from '../../src/test/courses';
 import { questionKey } from '../../src/utils/keys';
 import { REPORTS_PER_HOUR, REPORT_TEXT_MAX } from '../../shared/report';
 import { call, env, publish } from './client';

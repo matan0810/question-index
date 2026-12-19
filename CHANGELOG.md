@@ -9,6 +9,13 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- The courses now come from the server, where new exams and corrections are published without
+  a new version of the site. While a course loads the page says "טוען…"; when the server cannot be reached, it says so and offers
+  "לנסות שוב". Every course still opens offline, from the copy the device keeps.
+- Reporting a mistake and "כתבו לנו" are always offered.
+
 ## [1.14.5] - 2026-12-18
 
 ### Removed

@@ -13,9 +13,14 @@ import {
 import { serverOrigin } from './shared/origin.ts';
 import { cardCounts, courseTitle } from './src/strings.ts';
 
-const { name, version } = JSON.parse(
+const { name, version, api } = JSON.parse(
   readFileSync(new URL('./package.json', import.meta.url), 'utf8'),
 );
+
+// The server the site loads its courses from and sends reports to: package.json's `api`,
+// or API_URL for a build against another one (a local Worker).
+const API_ORIGIN = serverOrigin(process.env.API_URL ?? api);
+if (!API_ORIGIN) throw new Error('package.json: api must be an https address');
 
 /**
  * What the built page may load and run. GitHub Pages cannot send headers, so the policy is
@@ -63,7 +68,7 @@ function securityMeta(): Plugin {
         tag: 'meta',
         attrs: {
           'http-equiv': 'Content-Security-Policy',
-          content: contentSecurityPolicy(serverOrigin(process.env.VITE_API_URL)),
+          content: contentSecurityPolicy(API_ORIGIN),
         },
         injectTo: 'head-prepend',
       },
@@ -175,6 +180,7 @@ export default defineConfig({
   plugins: [react(), securityMeta(), brandMeta(), coursePages()],
   define: {
     __APP_VERSION__: JSON.stringify(version),
+    __API_ORIGIN__: JSON.stringify(API_ORIGIN),
   },
   base: BASE,
   build: {

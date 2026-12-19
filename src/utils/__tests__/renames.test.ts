@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COURSE_REGISTRY } from '../../courses';
+import { COURSE_REGISTRY } from '../../test/courses';
 import { questionTypes, questionTopics } from '../questions';
 import { renameAddress, renameSaved, renameValue, renamer } from '../renames';
 

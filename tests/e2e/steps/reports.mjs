@@ -1,69 +1,57 @@
 import assert from 'node:assert/strict';
-import { build, preview } from 'vite';
+import { API } from '../lib.mjs';
 
 export async function run(ctx) {
   const { url, open, step } = ctx;
-  // ---------- Reports of mistakes ----------
-  // The site offers them only when built with the Worker's address (SERVER.md). The build
-  // above has none: no report in the menu. A second build has one, and the test answers its
-  // calls itself, so nothing leaves the machine.
-  const { context: plain, page: noServer } = await open(
+  // ---------- The server ----------
+  // Down, the page says so and offers to try again; back up, the course opens.
+  let down = true;
+  const { context: cut, page: cp } = await open(
     { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
-    'no server',
+    'server down',
+    10,
+    { down: () => down },
   );
-  await noServer.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  await cp.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  await cp.goto(`${url}#/course/discrete`);
+  const retry = cp.getByRole('button', { name: 'לנסות שוב' });
+  await retry.waitFor();
+  assert.match(await cp.getByRole('status').innerText(), /לא הצלחנו לטעון/);
+  down = false;
+  await retry.click();
+  await cp.getByRole('heading', { level: 1 }).waitFor();
+  assert.match(
+    await cp.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'),
+    new RegExp(`connect-src 'self' ${API.replace(/[.]/g, '\\.')};`),
+    'the policy names the server and nothing else',
+  );
+  await cut.close();
+  step('server: down, the page says so and tries again; the policy names it alone');
+
+  // ---------- Reports of mistakes ----------
+  // The test answers the server: the first report is taken, the second meets the hourly
+  // limit; a message is taken.
+  const sent = [];
+  const { context: rep, page: rp } = await open(
+    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    'reports',
+    10,
+    {
+      report: (body) => {
+        sent.push(body);
+        const reports = sent.filter((r) => r?.kind !== 'message').length;
+        return body?.kind === 'message' || reports === 1 ? 201 : 429;
+      },
+    },
+  );
+  await rp.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
   const openMenu = async (page, base) => {
     await page.goto(`${base}#/course/discrete?tab=exams`);
     await page.locator('.exam-item').nth(2).click();
     await page.locator('.study-menu-button:visible').first().click();
     await page.getByRole('menu').waitFor();
   };
-  await openMenu(noServer, url);
-  assert.equal(
-    await noServer.getByRole('menuitem', { name: 'דיווח על טעות' }).count(),
-    0,
-    'no server, no report',
-  );
-  await plain.close();
-
-  const API = 'http://localhost:8787';
-  process.env.VITE_API_URL = API;
-  await build({ logLevel: 'silent', build: { outDir: 'dist-e2e', emptyOutDir: true } });
-  delete process.env.VITE_API_URL;
-  const withServer = await preview({
-    preview: { port: 0 },
-    build: { outDir: 'dist-e2e' },
-    logLevel: 'silent',
-  });
-  const served = withServer.resolvedUrls.local[0];
-  const { context: rep, page: rp } = await open(
-    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
-    'reports',
-  );
-  await rp.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
-  const sent = [];
-  await rep.route(`${API}/**`, (route) => {
-    const request = route.request();
-    const headers = {
-      'Access-Control-Allow-Origin': new URL(served).origin,
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    };
-    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
-    sent.push(JSON.parse(request.postData() ?? 'null'));
-    // The first report is taken; the second meets the hourly limit. A message is taken.
-    const reports = sent.filter((r) => r?.kind !== 'message').length;
-    const taken = sent.at(-1)?.kind === 'message' || reports === 1;
-    return route.fulfill({ status: taken ? 201 : 429, headers, body: '{}' });
-  });
-  assert.match(
-    await rp
-      .goto(served)
-      .then(() => rp.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content')),
-    /connect-src 'self' http:\/\/localhost:8787;/,
-    'the policy names the Worker and nothing else',
-  );
-  await openMenu(rp, served);
+  await openMenu(rp, url);
   await rp.getByRole('menuitem', { name: 'דיווח על טעות' }).click();
   const dialog = rp.getByRole('dialog', { name: 'מה לא נכון?' });
   await dialog.waitFor();
@@ -105,11 +93,9 @@ export async function run(ctx) {
     await rp.evaluate(() => document.activeElement?.classList.contains('study-menu-button')),
     'closing the dialog gives the focus back to the question menu',
   );
-  step(
-    'reports: only with a server; an answer, words for "other", sent and closed, and the hourly limit',
-  );
+  step('reports: an answer, words for "other", sent and closed, and the hourly limit');
   // "Write to us" in the settings, at its own address, sends a message about the course.
-  await rp.goto(`${served}#/course/discrete?settings=1&write=1`);
+  await rp.goto(`${url}#/course/discrete?settings=1&write=1`);
   const write = rp.getByRole('dialog', { name: 'כתבו לנו' });
   await write.waitFor();
   const writeSend = write.getByRole('button', { name: 'שליחה' });
@@ -125,5 +111,4 @@ export async function run(ctx) {
   assert.doesNotMatch(rp.url(), /write=1/, 'and the dialog closed');
   step('write to us: from the settings, at its own address, a message about the course');
   await rep.close();
-  await new Promise((resolve) => withServer.httpServer.close(resolve));
 }

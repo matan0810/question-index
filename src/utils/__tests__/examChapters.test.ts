@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EXAMS as ALGEBRA2 } from '../../courses/algebra2/exams';
+import { COURSE_DOCS } from '../../test/courses';
 import type { ExamEntry } from '../../courses/types';
 import { chaptersOfTopics, examsWithChapters } from '../examChapters';
 
@@ -62,14 +62,15 @@ describe('examsWithChapters', () => {
     expect(out?.questions[0]?.chapter).toBe('ב');
   });
 
-  it("leaves algebra 2's chapters to its topics", () => {
-    for (const e of ALGEBRA2)
-      for (const q of e.questions)
-        expect([e.code, q.id, q.chapter, q.missing ? undefined : q.chapters]).toEqual([
-          e.code,
-          q.id,
-          undefined,
-          undefined,
-        ]);
+  it('leaves the chapters to the topics, in a course whose topics name them', () => {
+    for (const doc of COURSE_DOCS.filter((d) => d.topicChapter))
+      for (const e of doc.exams)
+        for (const q of e.questions)
+          expect([e.code, q.id, q.chapter, q.missing ? undefined : q.chapters]).toEqual([
+            e.code,
+            q.id,
+            undefined,
+            undefined,
+          ]);
   });
 });

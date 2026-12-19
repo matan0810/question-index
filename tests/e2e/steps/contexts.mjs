@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { pickDay } from '../lib.mjs';
+import { COURSES, pickDay, serveApi } from '../lib.mjs';
 
 export async function run(ctx) {
   const { browser, url, problems, open, noOverflow, step } = ctx;
@@ -137,8 +137,8 @@ export async function run(ctx) {
     await rp.goto(url);
     await rp.locator('.course-card').first().waitFor();
     await rp.goto(`${url}#/course/discrete?tab=exams`);
-    const skip = rp.getByRole('button', { name: 'דלגו' });
-    if (await skip.isVisible()) await skip.click();
+    // With nowhere to keep that it was seen, the guide opens with the course.
+    await rp.getByRole('button', { name: 'דלגו' }).click();
     await rp.locator('.study-menu-button:visible').first().click();
     await rp.getByRole('menuitemcheckbox').first().click();
     await rp.getByRole('button', { name: 'הסרת סינון השנים' }).click();
@@ -226,14 +226,22 @@ export async function run(ctx) {
   step('small phone: the mix bar shows each number whole or not at all, nothing wider than 320');
 
   // ---------- Offline ----------
-  // A context of its own: request interception would bypass the service worker.
+  // A context of its own: intercepting the site's own requests would bypass the service
+  // worker. Only the server's are answered, the same as the Worker would.
   const offline = await browser.newContext({ locale: 'he-IL' });
+  await serveApi(offline);
   const off = await offline.newPage();
   off.on('pageerror', (error) => problems.push(`offline: ${error.message}`));
   await off.goto(url);
   await off.evaluate(() => navigator.serviceWorker.ready);
   await off.reload();
   await off.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  // Under the service worker, the home page's list saves every course it names.
+  await off.locator('.home-courses a').first().waitFor();
+  await off.waitForFunction(async (n) => {
+    const keys = await (await caches.open('question-index-v1')).keys();
+    return keys.filter((r) => /\/courses\/[a-z]/.test(r.url)).length >= n;
+  }, COURSES.length);
   await offline.setOffline(true);
   await off.goto(`${url}#/course/algebra2?tab=search`);
   await off.reload();
@@ -246,7 +254,7 @@ export async function run(ctx) {
   });
   assert.ok(fonts.loaded > 0 && fonts.saved > 0, `fonts work offline: ${JSON.stringify(fonts)}`);
   await offline.close();
-  step('offline: a course opens from the saved copy, formulas and fonts included');
+  step('offline: a course never opened online opens from the saved copy, formulas and fonts too');
 
   // ---------- Evening ----------
   // Built late in the day, a new plan starts tomorrow unless the student says today.

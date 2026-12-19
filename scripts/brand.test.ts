@@ -1,7 +1,17 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { COURSE_LIST } from '../src/courses';
-import { CARD, ICONS, cardOfCourse, courseCard, readBrand, readCourseCards } from './brandFacts';
+import { courseSummary } from '../shared/courseDoc';
+import { listedCourses } from '../src/courses';
+import { COURSE_DOCS } from '../src/test/courses';
+import {
+  CARD,
+  ICONS,
+  cardOfCourse,
+  courseCard,
+  readBrand,
+  readCourseCards,
+  type CourseCard,
+} from './brandFacts';
 
 const publicFile = (path: string) => new URL(`../public/${path}`, import.meta.url);
 
@@ -27,8 +37,19 @@ describe('the brand', () => {
     });
   });
 
-  it('has a card for every course on the home page, with its current numbers', () => {
-    expect(readCourseCards(), 'run node scripts/brand.ts').toEqual(COURSE_LIST.map(cardOfCourse));
+  // The counts on a card are those of the day it was drawn: courses are published without a
+  // build of the site, so only what names a course is held to the server's.
+  it('has a card for every course on the home page', () => {
+    const named = (cards: CourseCard[]) =>
+      cards.map(({ id, name, number, university, color }) => ({
+        id,
+        name,
+        number,
+        university,
+        color,
+      }));
+    const listed = listedCourses(COURSE_DOCS.map(courseSummary)).map(cardOfCourse);
+    expect(named(readCourseCards()), 'run node scripts/brand.ts').toEqual(named(listed));
     for (const c of readCourseCards())
       expect(existsSync(publicFile(courseCard(c.id))), courseCard(c.id)).toBe(true);
   });

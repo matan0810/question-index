@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { dataGaps, formatGap } from '../completeness';
-import { COURSE_REGISTRY } from '../index';
+import { COURSE_REGISTRY } from '../../test/courses';
 import { exam, question } from '../../test/fixtures';
 
 describe('dataGaps', () => {

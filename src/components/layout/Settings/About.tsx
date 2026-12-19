@@ -1,4 +1,3 @@
-import { API_ORIGIN } from '../../../api/server';
 import { STRINGS, versionText } from '../../../strings';
 import { APP_VERSION } from '../../../version';
 import WriteUs from './WriteUs';
@@ -29,7 +28,7 @@ export default function About({ showGuide, course }: Props) {
           {STRINGS.settingsGuide}
         </button>
       )}
-      {course && API_ORIGIN && <WriteUs course={course} />}
+      {course && <WriteUs course={course} />}
       <p className="settings-note">{versionText(APP_VERSION)}</p>
     </section>
   );

@@ -5,6 +5,7 @@
   "description": "Past exam questions of university courses, sorted by topic, year and format, to study from",
   "type": "module",
   "homepage": "https://matan0810.github.io/question-index",
+  "api": "https://pastpaper-api.mey-apps.workers.dev",
   "scripts": {
     "dev": "vite",
     "build": "npm run typecheck && vite build",
@@ -13,14 +14,14 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
+    "test": "node scripts/pull-courses.ts --if-missing && vitest run",
     "check": "npm run typecheck && npm run lint && npm run format:check && npm run test",
     "e2e": "node tests/e2e/smoke.mjs",
     "data:report": "vitest run --silent=false --reporter=dot src/courses/__tests__/completeness.test.ts",
     "backtest": "vitest run --silent=false --reporter=dot src/utils/__tests__/backtest.test.ts",
     "bump": "node scripts/bump.ts",
-    "scaffold:course": "node scripts/scaffold-course.ts",
-    "worker:dev": "wrangler dev --config worker/wrangler.jsonc"
+    "worker:dev": "wrangler dev --config worker/wrangler.jsonc",
+    "data:pull": "node scripts/pull-courses.ts"
   },
   "dependencies": {
     "@fontsource/frank-ruhl-libre": "^5.3.0",

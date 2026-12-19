@@ -2,17 +2,15 @@ import type { CSSProperties } from 'react';
 import { Link } from 'react-router';
 import Icon from '../components/ui/Icon';
 import { courseColor } from '../courses';
-import type { CourseData } from '../courses/types';
+import type { CourseSummary } from '../../shared/courseDoc';
 import { STRINGS, yearSpanText } from '../strings';
-import { countQuestions } from '../utils/aggregate';
 
 // A course on the home page: its number, its name in its colour, and its numbers.
-export default function CourseCard({ course }: { course: CourseData }) {
-  const years = course.EXAMS.map((e) => e.year);
+export default function CourseCard({ course }: { course: CourseSummary }) {
   const stats = [
-    [course.EXAMS.length, STRINGS.statExams],
-    [countQuestions(course.EXAMS), STRINGS.statQuestions],
-    [years.length ? yearSpanText(Math.min(...years), Math.max(...years)) : '—', STRINGS.statYears],
+    [course.exams, STRINGS.statExams],
+    [course.questions, STRINGS.statQuestions],
+    [course.years ? yearSpanText(...course.years) : '—', STRINGS.statYears],
   ] as const;
   return (
     <Link
@@ -23,9 +21,9 @@ export default function CourseCard({ course }: { course: CourseData }) {
       <span className="course-card-head">
         <span>
           <small>
-            {STRINGS.courseKicker} {course.COURSE.number}
+            {STRINGS.courseKicker} {course.course.number}
           </small>
-          <b>{course.COURSE.name}</b>
+          <b>{course.course.name}</b>
         </span>
         <span className="course-card-go" aria-hidden="true">
           <Icon name="chevronEnd" size={18} />
