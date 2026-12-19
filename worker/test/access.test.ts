@@ -26,12 +26,14 @@ beforeEach(async () => {
 });
 
 describe('who may open a course', () => {
-  it('gives a new course no access until the admin opens it', async () => {
+  it('opens a new course to signed-in students only', async () => {
     env.DB.raw.prepare('DELETE FROM courses').run();
     await publish(COURSE_DOCS, 'v2', { open: false });
     const list = parseCourseList(await (await call('GET', '/courses')).json());
     expect(list.every((c) => c.lock === 'sign-in')).toBe(true);
     expect((await call('GET', `/courses/${ID}`)).status).toBe(401);
+    const { token } = await account();
+    expect((await call('GET', `/courses/${ID}`, { token })).status).toBe(200);
   });
 
   it('keeps the settings when the course is published again', async () => {

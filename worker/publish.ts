@@ -84,8 +84,10 @@ export async function publishStatements(
     }
     switches.push({
       sql:
+        // A new course opens to signed-in students (the owner, 2026-12-19); the upsert below
+        // never sets `access`, so the admin's later choice stays.
         'INSERT INTO courses (id, position, summary, version, pieces, hash, summary_pieces, ' +
-        'summary_hash, updated_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9) ' +
+        "summary_hash, updated_at, access) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, 'signed-in') " +
         'ON CONFLICT (id) DO UPDATE SET position = excluded.position, ' +
         'summary = excluded.summary, version = excluded.version, pieces = excluded.pieces, ' +
         'hash = excluded.hash, summary_pieces = excluded.summary_pieces, ' +
