@@ -9,6 +9,20 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- A locked course shows a lock beside its arrow, with no word, and its card is as short as the
+  course's name.
+- The admin screen is denser: each course is one row, the counts one card. It has a "חזרה"
+  button, and the shield in the top bar is hidden while you are on it.
+- On the admin screen, who sees a course and who gets the full wording change only on "שמירה";
+  "ביטול" undoes the choice. The full wording's "לכולם" now reads "לכל מי שפותח את הקורס".
+
+### Fixed
+
+- The locked course's page no longer spreads its few lines down the whole screen.
+- In "למחוק את ההתקדמות?", the buttons no longer touch the field above them.
+
 ## [1.17.0] - 2026-12-19
 
 ### Changed

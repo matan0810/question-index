@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import type { Course } from '../../../courses/types';
 import { STRINGS } from '../../../strings';
 import CourseSwitcher from './CourseSwitcher';
@@ -23,6 +23,7 @@ const MARK = `${import.meta.env.BASE_URL}favicon.svg`;
 
 export default function TopBar({ course, courseId, progress, showGuide, reserved }: Props) {
   const account = useAccount();
+  const onAdmin = useLocation().pathname === '/admin';
   return (
     <header className="top-bar">
       <nav className="top-bar-start" aria-label={STRINGS.brandName}>
@@ -42,7 +43,7 @@ export default function TopBar({ course, courseId, progress, showGuide, reserved
           {...(reserved ? { reserved } : {})}
           {...(courseId ? { courseId } : {})}
         />
-        {account?.admin && (
+        {account?.admin && !onAdmin && (
           <Link
             to="/admin"
             className="icon-button"

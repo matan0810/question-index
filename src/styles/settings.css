@@ -448,7 +448,7 @@
 .erase-confirm {
   display: grid;
   gap: 6px;
-  margin-block-start: 12px;
+  margin-block-end: 22px;
 }
 .erase-confirm input {
   padding: 9px 12px;

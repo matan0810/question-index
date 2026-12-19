@@ -6,7 +6,7 @@ import type { CourseListing } from '../../shared/courseDoc';
 import { STRINGS, yearSpanText } from '../strings';
 
 // A course on the home page: its number, its name in its colour, and its numbers; a locked
-// one says who it opens to instead, as the list holds nothing more of it.
+// one shows a lock beside its arrow instead, as the list holds nothing more of it.
 export default function CourseCard({ course }: { course: CourseListing }) {
   const stats = course.lock
     ? []
@@ -28,16 +28,22 @@ export default function CourseCard({ course }: { course: CourseListing }) {
           </small>
           <b>{course.course.name}</b>
         </span>
-        <span className="course-card-go" aria-hidden="true">
-          <Icon name="chevronEnd" size={18} />
+        <span className="course-card-end">
+          {course.lock && (
+            <span
+              className="course-card-lock"
+              role="img"
+              aria-label={course.lock === 'grant' ? STRINGS.lockGrant : STRINGS.lockSignIn}
+              title={course.lock === 'grant' ? STRINGS.lockGrant : STRINGS.lockSignIn}
+            >
+              <Icon name="lock" size={15} />
+            </span>
+          )}
+          <span className="course-card-go" aria-hidden="true">
+            <Icon name="chevronEnd" size={18} />
+          </span>
         </span>
       </span>
-      {course.lock && (
-        <span className="course-card-lock">
-          <Icon name="lock" size={15} />
-          {course.lock === 'grant' ? STRINGS.lockGrant : STRINGS.lockSignIn}
-        </span>
-      )}
       <dl className="course-card-stats" hidden={!stats.length}>
         {stats.map(([value, label]) => (
           <div key={label}>

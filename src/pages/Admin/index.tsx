@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { changeAdmin, loadAdmin } from '../../api/admin';
 import Footer from '../../components/layout/Footer';
 import LoadState from '../../components/layout/LoadState';
 import TopBar from '../../components/layout/TopBar';
+import Icon from '../../components/ui/Icon';
 import type { AdminOverview } from '../../../shared/admin';
 import type { Loaded } from '../../hooks/useLoaded';
 import { STRINGS } from '../../strings';
@@ -19,6 +21,14 @@ export type AdminChange = (
 // The admin screen (issue #26): counts, every course's access with its grants, and the
 // reports. The server checks the caller on every call; anyone else sees one line.
 export default function Admin() {
+  const navigate = useNavigate();
+  // Back to where the admin came from; to the courses when the screen was opened at its address.
+  const back = () => {
+    const state: unknown = window.history.state;
+    const idx = typeof state === 'object' && state !== null && 'idx' in state ? state.idx : 0;
+    if (typeof idx === 'number' && idx > 0) void navigate(-1);
+    else void navigate('/');
+  };
   useEffect(() => {
     document.title = `${STRINGS.adminTitle} · ${STRINGS.brandName}`;
   }, []);
@@ -51,7 +61,13 @@ export default function Admin() {
     <div className="home-page">
       <TopBar />
       <main className="admin">
-        <h1>{STRINGS.adminTitle}</h1>
+        <div className="admin-head">
+          <button type="button" className="admin-back" onClick={back}>
+            <Icon name="chevronStart" size={16} />
+            {STRINGS.adminBack}
+          </button>
+          <h1>{STRINGS.adminTitle}</h1>
+        </div>
         {!overview && <LoadState loaded={loaded} />}
         {overview === 'denied' && <p>{STRINGS.adminDenied}</p>}
         {failed && (

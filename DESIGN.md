@@ -76,8 +76,9 @@ visit, the site's name and what it does. Below, every course the server lists, i
 order and under a quiet line naming its university (the course's own header names only its
 number), as a card in its colour with its number of exams, questions and years. In the dark theme a
 tint of the colour turns muddy, so the cards stay plain, with a stripe of the colour on top.
-A course the visitor may not open yet is listed with a lock ("למחוברים" or "בהרשאה") instead of
-its numbers, which the server does not send ("Course access" below).
+A course the visitor may not open yet is listed with a bare lock beside its arrow (no word, the
+owner 2026-12-19; read aloud and on hover as "פתוח למחוברים" or "פתוח בהרשאה") instead of its
+numbers, which the server does not send ("Course access" below).
 
 ### Header (every tab)
 
@@ -1068,7 +1069,9 @@ changes either setting.
 ### Admin screen
 
 `#/admin`, reached from a shield icon ("מסך ניהול") in the top bar, beside the settings, shown
-to the admin only: an account whose code is
+to the admin only and hidden on the admin screen itself, which has a "חזרה" button back to where
+the admin came from (the course list when opened at its address). Dense: the counts in one card,
+each course a row of one card. Shown to an account whose code is
 in the Worker's `ADMIN_USERS` (SERVER.md, "Admin"). Anyone else who opens the address gets "המסך הזה
 למנהל האתר בלבד." and nothing from the server. It holds:
 
@@ -1076,7 +1079,9 @@ in the Worker's `ADMIN_USERS` (SERVER.md, "Admin"). Anyone else who opens the ad
   accounts used in the last 30 days, reports waiting. No analytics, no tracking.
 - **Courses,** each with its `access` and `wording` menus and its grants: a code to add, and the
   codes already granted, each with a remove button. An unknown code says "אין חשבון עם הקוד
-  הזה." Every change is saved at once.
+  הזה." Who sees a course is too weighty for a slip of the finger (the owner, 2026-12-19): the two
+  menus are a draft until "שמירה", with "ביטול" beside it and "השינוי עוד לא נשמר." until then.
+  A grant is added and removed at once.
 - **Reports,** newest first, up to 500: the course, the question (a link to it), the kind, the
   words and the time; "טופל" marks one handled (and back), "מחיקה" deletes it. Handled ones stay
   in the list, quieter, with a "טופל" tag.

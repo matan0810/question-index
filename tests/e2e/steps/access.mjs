@@ -24,13 +24,21 @@ export async function run(ctx) {
   const card = page.locator('.course-card').filter({ has: page.locator('.course-card-lock') });
   await card.waitFor();
   assert.equal(await card.count(), 1, 'one course is locked');
-  assert.match(await card.innerText(), /למחוברים/);
+  // The lock alone, without a word; its name is read aloud and shown on hover.
+  const lock = card.locator('.course-card-lock');
+  assert.equal((await lock.innerText()).trim(), '', 'a bare lock');
+  assert.equal(await lock.getAttribute('aria-label'), 'פתוח למחוברים');
   assert.ok(await card.locator('.course-card-stats').isHidden(), 'no counts of a locked course');
   // The footer: two short centred lines.
   const footer = page.locator('.site-footer');
   assert.equal(await footer.locator('p').count(), 2);
   await card.click();
-  await page.getByRole('heading', { level: 1, name: 'הקורס פתוח למחוברים' }).waitFor();
+  const title = page.getByRole('heading', { level: 1, name: 'הקורס פתוח למחוברים' });
+  await title.waitFor();
+  // One compact block under the bar, not spread down the whole screen.
+  const signIn = page.locator('main').getByRole('link', { name: 'התחברות' });
+  const gap = (await signIn.boundingBox()).y - (await title.boundingBox()).y;
+  assert.ok(gap < 160, `the lock screen is spread out: ${gap}px from the title to the button`);
   await page.locator('main').getByRole('link', { name: 'התחברות' }).click();
   await page.getByRole('heading', { level: 1, name: 'הקורס פתוח בהרשאה' }).waitFor();
   assert.equal(await page.locator('.locked code').innerText(), ACCOUNT_CODE, 'the code to send');
@@ -61,6 +69,18 @@ export async function run(ctx) {
   await page.locator('.top-bar').getByRole('link', { name: 'מסך ניהול' }).click();
   await page.getByRole('heading', { level: 1, name: 'מסך ניהול' }).waitFor();
   assert.ok(page.url().endsWith('#/admin'), 'the admin screen has its own address');
+  // Already there: no shield in the bar, and a way back to where the admin came from.
+  assert.equal(await page.locator('.top-bar').getByRole('link', { name: 'מסך ניהול' }).count(), 0);
+  // Dense: a course is a row, not a card a screen tall.
+  const rows = page.locator('.admin-course');
+  for (const box of await rows.evaluateAll((all) =>
+    all.map((e) => e.getBoundingClientRect().height),
+  ))
+    assert.ok(box < 150, `a course on the admin screen is ${box}px tall`);
+  await page.getByRole('button', { name: 'חזרה' }).click();
+  await page.locator('.course-card').first().waitFor();
+  await page.goForward();
+  await page.getByRole('heading', { level: 1, name: 'מסך ניהול' }).waitFor();
   const course = page.locator('.admin-course').first();
   assert.equal(await course.getByRole('combobox', { name: 'מי רואה' }).inputValue(), 'invited');
   await course.getByRole('textbox').fill('ffff-ffff-ffff');
@@ -70,6 +90,17 @@ export async function run(ctx) {
   await course.getByRole('button', { name: 'מתן גישה' }).click();
   await course.locator('.admin-grants code').waitFor();
   assert.ok(held.granted.has(id), 'the grant reached the server');
+  // Who sees a course changes only on "שמירה": a choice alone sends nothing, and cancel undoes it.
+  const who = course.getByRole('combobox', { name: 'מי רואה' });
+  await who.selectOption('public');
+  await course.getByText('השינוי עוד לא נשמר.').waitFor();
+  assert.equal(access[id], 'invited', 'a choice alone changed the course');
+  await course.getByRole('button', { name: 'ביטול' }).click();
+  assert.equal(await who.inputValue(), 'invited');
+  await who.selectOption('signed-in');
+  await course.getByRole('button', { name: 'שמירה' }).click();
+  await course.getByText('השינוי עוד לא נשמר.').waitFor({ state: 'detached' });
+  assert.equal(access[id], 'signed-in', 'saved');
   await page.goto(`${url}#/course/${id}`);
   await page.locator('.tab-bar').waitFor();
   step('access: the code in the settings; the admin grants it, and the course opens');

@@ -57,6 +57,10 @@ export async function run(ctx) {
   const sure = ep.getByRole('alertdialog').getByRole('button', { name: 'מחיקה', exact: true });
   assert.ok(await sure.isDisabled(), 'the red button waits for the word');
   await ep.getByRole('alertdialog').getByRole('textbox').fill('מחיקה');
+  // The buttons stand clear of the field, not against it.
+  const field = await ep.getByRole('alertdialog').getByRole('textbox').boundingBox();
+  const button = await sure.boundingBox();
+  assert.ok(button.y - (field.y + field.height) >= 14, 'the buttons touch the field');
   assert.ok(await sure.isEnabled(), 'the word unlocks it');
   await ep.getByRole('alertdialog').getByRole('button', { name: 'ביטול' }).click();
   assert.equal(

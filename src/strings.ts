@@ -75,8 +75,8 @@ export const STRINGS = {
   copy: 'העתקה',
   copied: 'הועתק',
   adminLink: 'מסך ניהול',
-  lockSignIn: 'למחוברים',
-  lockGrant: 'בהרשאה',
+  lockSignIn: 'פתוח למחוברים',
+  lockGrant: 'פתוח בהרשאה',
   lockedSignInTitle: 'הקורס פתוח למחוברים',
   lockedSignInBody: 'התחברו עם Google כדי לפתוח אותו. ההתקדמות שלכם תישמר בחשבון.',
   lockedGrantTitle: 'הקורס פתוח בהרשאה',
@@ -85,6 +85,9 @@ export const STRINGS = {
   lockedMail: 'שליחת הקוד במייל',
   lockedBack: 'לכל הקורסים',
   adminTitle: 'מסך ניהול',
+  adminBack: 'חזרה',
+  adminSave: 'שמירה',
+  adminUnsaved: 'השינוי עוד לא נשמר.',
   adminDenied: 'המסך הזה למנהל האתר בלבד.',
   adminAccounts: 'חשבונות',
   adminActive: 'פעילים ב־30 הימים האחרונים',
@@ -586,7 +589,7 @@ export const ACCESS_NAMES = {
 } satisfies Record<Access, string>;
 /** Who gets the papers' own wording of a course. */
 export const WORDING_ACCESS_NAMES = {
-  full: 'לכולם',
+  full: 'לכל מי שפותח את הקורס',
   'signed-in': 'למחוברים',
   summary: 'לאף אחד (תקציר בלבד)',
 } satisfies Record<WordingAccess, string>;
