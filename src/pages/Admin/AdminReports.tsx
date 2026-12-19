@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import type { AdminReport } from '../../../shared/admin';
-import { REPORT_KIND_NAMES, STRINGS } from '../../strings';
+import { REPORT_KIND_NAMES, STRINGS, adminWaitingText } from '../../strings';
 import { reportAddress, reportTime } from '../../utils/adminView';
 import type { AdminChange } from '.';
 
@@ -8,14 +8,19 @@ import type { AdminChange } from '.';
 // question; each can be marked handled (or waiting again) and deleted.
 export default function AdminReports({
   reports,
+  waiting,
   change,
 }: {
   reports: AdminReport[];
+  waiting: number;
   change: AdminChange;
 }) {
   return (
-    <section aria-labelledby="admin-reports">
-      <h2 id="admin-reports">{STRINGS.adminReports}</h2>
+    <section className="admin-section" aria-labelledby="admin-reports">
+      <h2 id="admin-reports">
+        {STRINGS.adminReports}
+        {waiting > 0 && <span className="admin-badge">{adminWaitingText(waiting)}</span>}
+      </h2>
       {!reports.length && <p className="admin-quiet">{STRINGS.adminNoReports}</p>}
       <ul className="admin-reports">
         {reports.map((r) => (

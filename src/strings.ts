@@ -77,21 +77,18 @@ export const STRINGS = {
   adminLink: 'מסך ניהול',
   lockSignIn: 'פתוח למחוברים',
   lockGrant: 'פתוח בהרשאה',
-  lockedSignInTitle: 'הקורס פתוח למחוברים',
-  lockedSignInBody: 'התחברו עם Google כדי לפתוח אותו. ההתקדמות שלכם תישמר בחשבון.',
-  lockedGrantTitle: 'הקורס פתוח בהרשאה',
-  lockedGrantBody:
-    'כדי לקבל גישה, שלחו למפעיל האתר את קוד החשבון שלכם. הקורס ייפתח כאן מיד כשהגישה תאושר.',
-  lockedMail: 'שליחת הקוד במייל',
+  lockedSignInTitle: 'נדרשת התחברות',
+  lockedSignIn: 'התחברות עם Google',
+  lockedGrantTitle: 'נדרשת הרשאה',
+  lockedMail: 'שליחה במייל',
   lockedBack: 'לכל הקורסים',
   adminTitle: 'מסך ניהול',
   adminBack: 'חזרה',
   adminSave: 'שמירה',
-  adminUnsaved: 'השינוי עוד לא נשמר.',
   adminDenied: 'המסך הזה למנהל האתר בלבד.',
   adminAccounts: 'חשבונות',
-  adminActive: 'פעילים ב־30 הימים האחרונים',
-  adminWaiting: 'דיווחים ממתינים',
+  adminActive: 'פעילים (30 יום)',
+  adminWaiting: 'דיווחים',
   adminCourses: 'קורסים',
   adminAccess: 'מי רואה',
   adminWording: 'נוסח מלא',
@@ -556,6 +553,8 @@ export const FORM_NAME: Readonly<Record<AnswerForm, string>> = {
 
 /** "5 מתוך 8" */
 export const ofText = (part: number, whole: number) => `${part} מתוך ${whole}`;
+/** The reports waiting, beside the reports' heading on the admin screen. */
+export const adminWaitingText = (n: number) => `${n} ממתינים`;
 export const lockedMailSubject = (course: string) => `בקשת גישה לקורס ${course}`;
 export const lockedMailBody = (code: string) => `קוד החשבון שלי: ${code}`;
 /** "כ־5 נק׳" */
@@ -589,9 +588,9 @@ export const ACCESS_NAMES = {
 } satisfies Record<Access, string>;
 /** Who gets the papers' own wording of a course. */
 export const WORDING_ACCESS_NAMES = {
-  full: 'לכל מי שפותח את הקורס',
+  full: 'מלא',
   'signed-in': 'למחוברים',
-  summary: 'לאף אחד (תקציר בלבד)',
+  summary: 'תקציר בלבד',
 } satisfies Record<WordingAccess, string>;
 /** What can be wrong in a question, as the report dialog offers it (`shared/report.ts`). */
 export const REPORT_KIND_NAMES = {

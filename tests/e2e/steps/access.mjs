@@ -33,20 +33,22 @@ export async function run(ctx) {
   const footer = page.locator('.site-footer');
   assert.equal(await footer.locator('p').count(), 2);
   await card.click();
-  const title = page.getByRole('heading', { level: 1, name: 'הקורס פתוח למחוברים' });
+  const title = page.getByRole('heading', { level: 1, name: 'נדרשת התחברות' });
   await title.waitFor();
+  // Short: no paragraph of explanation, only the course, what is needed and the action.
+  assert.equal(await page.locator('.locked p').count(), 1, 'only the course name as text');
   // One compact block under the bar, not spread down the whole screen.
-  const signIn = page.locator('main').getByRole('link', { name: 'התחברות' });
+  const signIn = page.locator('main').getByRole('link', { name: 'התחברות עם Google' });
   const gap = (await signIn.boundingBox()).y - (await title.boundingBox()).y;
   assert.ok(gap < 160, `the lock screen is spread out: ${gap}px from the title to the button`);
-  await page.locator('main').getByRole('link', { name: 'התחברות' }).click();
-  await page.getByRole('heading', { level: 1, name: 'הקורס פתוח בהרשאה' }).waitFor();
+  await page.locator('main').getByRole('link', { name: 'התחברות עם Google' }).click();
+  await page.getByRole('heading', { level: 1, name: 'נדרשת הרשאה' }).waitFor();
   assert.equal(await page.locator('.locked code').innerText(), ACCOUNT_CODE, 'the code to send');
   await page.locator('.locked').getByRole('button', { name: 'העתקה' }).click();
   await page.locator('.locked').getByRole('button', { name: 'הועתק' }).waitFor();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), ACCOUNT_CODE);
   assert.match(
-    (await page.getByRole('link', { name: 'שליחת הקוד במייל' }).getAttribute('href')) ?? '',
+    (await page.getByRole('link', { name: 'שליחה במייל' }).getAttribute('href')) ?? '',
     new RegExp(`^mailto:my-apps-support@googlegroups\\.com\\?.*${ACCOUNT_CODE}`),
   );
   step('access: a private course is locked for a guest, then asks for the account code');
@@ -81,7 +83,17 @@ export async function run(ctx) {
   await page.locator('.course-card').first().waitFor();
   await page.goForward();
   await page.getByRole('heading', { level: 1, name: 'מסך ניהול' }).waitFor();
+  // The counts: one row of three.
+  const tops = await page
+    .locator('.admin-counts > div')
+    .evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().top)));
+  assert.equal(new Set(tops).size, 1, 'the counts share one row');
   const course = page.locator('.admin-course').first();
+  // Grants only where they matter: a course open by invitation, or one that holds some.
+  const others = page
+    .locator('.admin-course')
+    .filter({ hasNot: page.locator('.admin-grant-form') });
+  assert.equal(await others.count(), (await page.locator('.admin-course').count()) - 1);
   assert.equal(await course.getByRole('combobox', { name: 'מי רואה' }).inputValue(), 'invited');
   await course.getByRole('textbox').fill('ffff-ffff-ffff');
   await course.getByRole('button', { name: 'מתן גישה' }).click();
@@ -93,13 +105,13 @@ export async function run(ctx) {
   // Who sees a course changes only on "שמירה": a choice alone sends nothing, and cancel undoes it.
   const who = course.getByRole('combobox', { name: 'מי רואה' });
   await who.selectOption('public');
-  await course.getByText('השינוי עוד לא נשמר.').waitFor();
+  await course.getByRole('button', { name: 'שמירה' }).waitFor();
   assert.equal(access[id], 'invited', 'a choice alone changed the course');
   await course.getByRole('button', { name: 'ביטול' }).click();
   assert.equal(await who.inputValue(), 'invited');
   await who.selectOption('signed-in');
   await course.getByRole('button', { name: 'שמירה' }).click();
-  await course.getByText('השינוי עוד לא נשמר.').waitFor({ state: 'detached' });
+  await course.getByRole('button', { name: 'שמירה' }).waitFor({ state: 'detached' });
   assert.equal(access[id], 'signed-in', 'saved');
   await page.goto(`${url}#/course/${id}`);
   await page.locator('.tab-bar').waitFor();

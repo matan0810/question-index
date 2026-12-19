@@ -22,6 +22,9 @@ export default function AdminCourse({ course, change }: { course: Course; change
   const [access, setAccess] = useState(course.access);
   const [wording, setWording] = useState(course.wording);
   const changed = access !== course.access || wording !== course.wording;
+  // Grants matter only to a course open by invitation; one that still holds some shows them,
+  // so none is forgotten when the course is opened wider.
+  const grants = access === 'invited' || course.grants.length > 0;
   const undo = () => {
     setAccess(course.access);
     setWording(course.wording);
@@ -71,8 +74,7 @@ export default function AdminCourse({ course, change }: { course: Course; change
         </NativeSelect>
       </div>
       {changed && (
-        <div className="admin-save" role="status">
-          <span>{STRINGS.adminUnsaved}</span>
+        <div className="admin-save">
           <button type="button" className="admin-save-cancel" onClick={undo}>
             {STRINGS.cancel}
           </button>
@@ -81,50 +83,54 @@ export default function AdminCourse({ course, change }: { course: Course; change
           </button>
         </div>
       )}
-      <div className="admin-grant-line">
-        <span className="admin-grant-label">{STRINGS.adminGrants}</span>
-        {course.grants.length ? (
-          <ul className="admin-grants">
-            {course.grants.map((g) => (
-              <li key={g}>
-                <code dir="ltr">{g}</code>
-                <button
-                  type="button"
-                  className="settings-link"
-                  onClick={() =>
-                    void change('DELETE', '/admin/grants', { course: course.id, code: g })
-                  }
-                >
-                  {STRINGS.adminGrantRemove}
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <span className="admin-quiet">{STRINGS.adminNoGrants}</span>
-        )}
-        <form
-          className="admin-grant-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void grant();
-          }}
-        >
-          <input
-            aria-label={STRINGS.accountCode}
-            placeholder="0000-0000-0000"
-            dir="ltr"
-            value={code}
-            maxLength={40}
-            onChange={(e) => setCode(e.target.value)}
-          />
-          <button type="submit">{STRINGS.adminGrantAdd}</button>
-        </form>
-      </div>
-      {problem && (
-        <p className="admin-error" role="alert">
-          {problem}
-        </p>
+      {grants && (
+        <>
+          <div className="admin-grant-line">
+            <span className="admin-grant-label">{STRINGS.adminGrants}</span>
+            {course.grants.length ? (
+              <ul className="admin-grants">
+                {course.grants.map((g) => (
+                  <li key={g}>
+                    <code dir="ltr">{g}</code>
+                    <button
+                      type="button"
+                      className="settings-link"
+                      onClick={() =>
+                        void change('DELETE', '/admin/grants', { course: course.id, code: g })
+                      }
+                    >
+                      {STRINGS.adminGrantRemove}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <span className="admin-quiet">{STRINGS.adminNoGrants}</span>
+            )}
+            <form
+              className="admin-grant-form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void grant();
+              }}
+            >
+              <input
+                aria-label={STRINGS.accountCode}
+                placeholder="0000-0000-0000"
+                dir="ltr"
+                value={code}
+                maxLength={40}
+                onChange={(e) => setCode(e.target.value)}
+              />
+              <button type="submit">{STRINGS.adminGrantAdd}</button>
+            </form>
+          </div>
+          {problem && (
+            <p className="admin-error" role="alert">
+              {problem}
+            </p>
+          )}
+        </>
       )}
     </article>
   );

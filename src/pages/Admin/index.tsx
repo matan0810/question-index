@@ -91,13 +91,19 @@ export default function Admin() {
                 </div>
               ))}
             </dl>
-            <section aria-labelledby="admin-courses">
+            <section className="admin-section" aria-labelledby="admin-courses">
               <h2 id="admin-courses">{STRINGS.adminCourses}</h2>
-              {overview.courses.map((course) => (
-                <AdminCourse key={course.id} course={course} change={change} />
-              ))}
+              <div className="admin-card">
+                {overview.courses.map((course) => (
+                  <AdminCourse key={course.id} course={course} change={change} />
+                ))}
+              </div>
             </section>
-            <AdminReports reports={overview.reports} change={change} />
+            <AdminReports
+              reports={overview.reports}
+              waiting={overview.counts.waiting}
+              change={change}
+            />
           </>
         )}
       </main>

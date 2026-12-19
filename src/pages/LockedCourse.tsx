@@ -10,8 +10,9 @@ import { useAccount } from '../hooks/useAccount';
 import { lockedMailBody, lockedMailSubject, STRINGS, SUPPORT_EMAIL } from '../strings';
 
 // A course the student may not open yet (issue #26): a guest is sent to sign in; a signed-in
-// student is shown their account code, to send the operator for access. Nothing of the
-// course is here but its name, which the list already showed.
+// student is shown their account code, to send the operator for access. Short on purpose
+// (the owner, 2026-12-19): the lock, the course, what is needed, the one action, the way back.
+// Nothing of the course is here but its name, which the list already showed.
 export default function LockedCourse({ lock, name }: { lock: Lock; name: string }) {
   const { pathname, search } = useLocation();
   const account = useAccount();
@@ -35,10 +36,9 @@ export default function LockedCourse({ lock, name }: { lock: Lock; name: string 
         <Icon name="lock" size={28} className="locked-icon" />
         <p className="locked-course">{name}</p>
         <h1>{grant ? STRINGS.lockedGrantTitle : STRINGS.lockedSignInTitle}</h1>
-        <p>{grant ? STRINGS.lockedGrantBody : STRINGS.lockedSignInBody}</p>
         {!grant && (
           <a className="locked-action" href={signInUrl(pathname + search)}>
-            {STRINGS.signIn}
+            {STRINGS.lockedSignIn}
           </a>
         )}
         {grant && code && (

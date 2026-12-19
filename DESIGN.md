@@ -1054,10 +1054,12 @@ for signed-in students (the owner, 2026-12-19): the courses there were then, and
 published for the first time, start `signed-in`; only the owner adds courses. Publishing never
 changes either setting.
 
-- **A locked course** opens a page of its own at its address: for a guest, "הקורס פתוח למחוברים"
-  with a sign-in link that comes back to it; signed in without a grant, "הקורס פתוח בהרשאה"
-  with the student's account code, a copy button and a mail to the support group with the code
-  in it. No content of the course is sent.
+- **A locked course** opens a page of its own at its address, short and with no paragraph of
+  explanation (the owner, 2026-12-19): the lock, the course's name, what is needed and one
+  action, then "לכל הקורסים". For a guest, "נדרשת התחברות" and "התחברות עם Google", which comes
+  back to the course; signed in without a grant, "נדרשת הרשאה", the student's account code
+  with a copy button and "שליחה במייל" (a mail to the support group with the code in it). No
+  content of the course is sent.
 - **The account code** (`xxxx-xxxx-xxxx`, the first 12 hex digits of the stored account id) is
   in the settings with a copy button, under the name. It is not a secret and signs nobody in:
   it only names the account to the admin.
@@ -1070,18 +1072,21 @@ changes either setting.
 
 `#/admin`, reached from a shield icon ("מסך ניהול") in the top bar, beside the settings, shown
 to the admin only and hidden on the admin screen itself, which has a "חזרה" button back to where
-the admin came from (the course list when opened at its address). Dense: the counts in one card,
-each course a row of one card. Shown to an account whose code is
+the admin came from (the course list when opened at its address). Dense: the counts in one narrow row
+of three equal columns (on a phone too), then the courses and the reports, two sections apart,
+each a heading over its own card; the reports' heading shows how many wait. Shown to an account whose code is
 in the Worker's `ADMIN_USERS` (SERVER.md, "Admin"). Anyone else who opens the address gets "המסך הזה
 למנהל האתר בלבד." and nothing from the server. It holds:
 
 - **Counts,** from tables that already exist and nothing more (the owner, 2026-12-19): accounts,
   accounts used in the last 30 days, reports waiting. No analytics, no tracking.
-- **Courses,** each with its `access` and `wording` menus and its grants: a code to add, and the
-  codes already granted, each with a remove button. An unknown code says "אין חשבון עם הקוד
-  הזה." Who sees a course is too weighty for a slip of the finger (the owner, 2026-12-19): the two
-  menus are a draft until "שמירה", with "ביטול" beside it and "השינוי עוד לא נשמר." until then.
-  A grant is added and removed at once.
+- **Courses,** each with its `access` and `wording` menus (the wording as "מלא", "למחוברים",
+  "תקציר בלבד", short enough for a phone). Its grants (a code to add, and the codes already
+  granted, each with a remove button) show only for a course open by invitation, or one that
+  still holds grants, so none is forgotten. An unknown code says "אין חשבון עם הקוד הזה." Who
+  sees a course is too weighty for a slip of the finger (the owner, 2026-12-19): the two menus
+  are a draft until "שמירה", with "ביטול" beside it and no other words. A grant is added and
+  removed at once.
 - **Reports,** newest first, up to 500: the course, the question (a link to it), the kind, the
   words and the time; "טופל" marks one handled (and back), "מחיקה" deletes it. Handled ones stay
   in the list, quieter, with a "טופל" tag.

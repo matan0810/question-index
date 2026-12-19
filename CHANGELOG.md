@@ -13,10 +13,15 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 - A locked course shows a lock beside its arrow, with no word, and its card is as short as the
   course's name.
-- The admin screen is denser: each course is one row, the counts one card. It has a "חזרה"
-  button, and the shield in the top bar is hidden while you are on it.
+- A new admin screen: the counts in one narrow row, the courses and the reports as two
+  separate sections, the reports' heading with how many wait, and a "חזרה" button; the shield
+  in the top bar is hidden while you are on it. A course shows its grants only when it is open
+  by invitation (or still holds some), and the full wording's choices read "מלא", "למחוברים",
+  "תקציר בלבד".
 - On the admin screen, who sees a course and who gets the full wording change only on "שמירה";
-  "ביטול" undoes the choice. The full wording's "לכולם" now reads "לכל מי שפותח את הקורס".
+  "ביטול" undoes the choice.
+- The locked course's page is short: the course, "נדרשת התחברות" or "נדרשת הרשאה", and one
+  action ("התחברות עם Google", or the account code with "שליחה במייל").
 
 ### Fixed
 
