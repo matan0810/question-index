@@ -55,20 +55,25 @@ The Worker (`SERVER.md`) keeps, in its D1 database:
   answers and the notes kept with the data. Written only by the exam loader's workflow.
 - **Reports of mistakes:** the course, the question, the kind (from a closed list) and up to
   500 characters of the student's words, cleaned of control and direction marks, with the
-  time. No name, no account, no address. Deleted after 90 days. A message from "כתבו לנו"
+  time. No name, no account, no address. Deleted after 90 days by the Worker's schedule; until
+  then, a copy goes to a private issue of the courses' repository (SERVER.md, "Reports"). A message from "כתבו לנו"
   (kind `message`) names the course and no question, and must have words.
-- **Accounts:** for each, the SHA-256 of `google:` and the Google account id, and when it was
-  made. No name, address, picture or email: Google is asked for `openid profile` only, and the
-  name goes straight back to the device.
-- **Sessions:** the SHA-256 of each session token (never the token), its account and its end,
-  a year after sign-in. Signing out deletes it; expired ones are purged at the next sign-in.
-- **A signed-in student's progress:** the synced names and their saved text, at most 400 names,
-  100,000 characters each and 2,000,000 in all. "מחיקת ההתקדמות שלי" deletes them all, and
-  deleting an account's row deletes its sessions and progress with it.
-- **Sign-ins under way:** the SHA-256 of the OAuth state, the PKCE verifier and the page to
+- **Accounts:** for each, the HMAC-SHA256 of `google:` and the Google account id under the
+  Worker's secret `ACCOUNT_PEPPER`, when it was made and when it was last used. No name,
+  address, picture or email: Google is asked for `openid profile` only, the picture address it
+  sends is ignored, and the name goes straight back to the device. Deleted after 24 months
+  without use.
+- **Sessions:** the HMAC of each session token (never the token), its account, when it began
+  and its end, a year after sign-in. Signing out deletes it; expired ones are deleted by the
+  schedule.
+- **A signed-in student's progress:** the synced names and their saved text, with when each
+  was last changed, at most 400 names, 100,000 characters each and 2,000,000 in all.
+  "מחיקת החשבון וההתקדמות שלי" deletes the account, its progress and all its sessions.
+- **Sign-ins under way:** the HMAC of the OAuth state, the PKCE verifier and the page to
   return to, for at most 10 minutes.
-- **Rate-limit counters:** what was counted and the SHA-256 of the internet address, never
-  the address itself, until the window ends.
+- **Rate-limit counters:** what was counted and the HMAC of the internet address (or of the
+  account), never the address itself, deleted within ten minutes of the window's end (an
+  hour).
 
 ## Hosts
 

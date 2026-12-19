@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { hmac, sha256 } from '../../shared/hash';
 import { call, env } from './client';
+
+const count = (table: string): number =>
+  Number(env.DB.raw.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get()?.n);
 
 const b64 = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url');
 const idToken = (claims: Record<string, unknown>) =>
@@ -114,6 +118,17 @@ describe('signing in with Google', () => {
     expect(params.get('back')).toBe('/');
   });
 
+  it('is off, and says so, without the secret key', async () => {
+    const pepper = env.ACCOUNT_PEPPER;
+    env.ACCOUNT_PEPPER = 'too-short';
+    try {
+      expect(siteParams(await call('GET', '/auth/google')).get('error')).toBe('unavailable');
+      expect(count('sign_ins')).toBe(0);
+    } finally {
+      env.ACCOUNT_PEPPER = pepper;
+    }
+  });
+
   it('is off, and says so, until the Google client is set', async () => {
     const secret = env.GOOGLE_CLIENT_SECRET;
     env.GOOGLE_CLIENT_SECRET = '';
@@ -133,11 +148,12 @@ describe("an account's progress", () => {
     for (const [method, body] of [
       ['GET', undefined],
       ['POST', { changes: { progress_80181: '[]' } }],
-      ['DELETE', undefined],
     ] as const) {
       expect((await call(method, '/me/data', { body })).status).toBe(401);
       expect((await call(method, '/me/data', { body, token: 'x'.repeat(43) })).status).toBe(401);
     }
+    expect((await call('DELETE', '/me')).status).toBe(401);
+    expect((await call('DELETE', '/me', { token: 'x'.repeat(43) })).status).toBe(401);
   });
 
   it('keeps what is sent, changes and removes it, and gives it back whole', async () => {
@@ -187,13 +203,47 @@ describe("an account's progress", () => {
     expect(over.status).toBe(413);
   });
 
-  it('erases the progress on request, and a signed-out session reads nothing', async () => {
+  it('a signed-out session reads nothing, and the account stays', async () => {
     const t = await token();
-    await call('POST', '/me/data', { token: t, body: { changes: { progress_1: '[]' } } });
-    expect((await call('DELETE', '/me/data', { token: t })).status).toBe(204);
-    expect(await (await call('GET', '/me/data', { token: t })).json()).toEqual({ data: {} });
     expect((await call('POST', '/auth/signout', { token: t })).status).toBe(204);
     expect((await call('GET', '/me/data', { token: t })).status).toBe(401);
+    expect(count('users')).toBe(1);
+  });
+
+  it('deletes the account, its progress and every session of it, and only it', async () => {
+    const t = await token();
+    const onPhone = await token();
+    const other = await token({ sub: '999' });
+    await call('POST', '/me/data', { token: t, body: { changes: { progress_1: '[]' } } });
+    await call('POST', '/me/data', { token: other, body: { changes: { progress_2: '[]' } } });
+    expect((await call('DELETE', '/me', { token: t })).status).toBe(204);
+    expect((await call('GET', '/me/data', { token: onPhone })).status).toBe(401);
+    expect([count('users'), count('sessions'), count('user_data')]).toEqual([1, 1, 1]);
+    expect(await (await call('GET', '/me/data', { token: other })).json()).toEqual({
+      data: { progress_2: '[]' },
+    });
+    // Signing in again is a new, empty account.
+    expect(await (await call('GET', '/me/data', { token: await token() })).json()).toEqual({
+      data: {},
+    });
+  });
+
+  it('marks the account as seen on every signed-in call', async () => {
+    const t = await token();
+    env.DB.raw.prepare('UPDATE users SET last_seen_at = 5').run();
+    await call('GET', '/me/data', { token: t });
+    const seen = env.DB.raw.prepare('SELECT last_seen_at AS at FROM users').get();
+    expect(Number(seen?.at)).toBeGreaterThan(Date.now() - 60_000);
+  });
+
+  it('keeps the Google id and the token only as HMACs under the secret key', async () => {
+    const { params } = await signIn();
+    const pepper = env.ACCOUNT_PEPPER ?? '';
+    const user = env.DB.raw.prepare('SELECT id FROM users').get();
+    const session = env.DB.raw.prepare('SELECT token_hash AS hash FROM sessions').get();
+    expect(user?.id).toBe(await hmac(pepper, 'google:1234567890'));
+    expect(user?.id).not.toBe(await sha256('google:1234567890'));
+    expect(session?.hash).toBe(await hmac(pepper, params.get('token') ?? ''));
   });
 
   it('lets the site send its token across origins', async () => {

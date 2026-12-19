@@ -10,11 +10,12 @@ server and its own sign-in; none depends on another.
 - **A Cloudflare Worker,** `pastpaper-api` (`worker/`), on the free plan, at a `workers.dev`
   address. It answers `GET /health`, `POST /reports`, `GET /courses`,
   `GET /courses/<id>`, the sign-in (`GET /auth/google`, `GET /auth/google/callback`,
-  `POST /auth/signout`) and a student's progress (`GET`, `POST`, `DELETE /me/data`), and
-  nothing else.
+  `POST /auth/signout`), a student's progress (`GET`, `POST /me/data`) and the deletion of
+  their account (`DELETE /me`), and nothing else. Every ten minutes its schedule deletes what
+  has had its time (below, "Deletion on time").
 - **A D1 database,** `pastpaper` (`worker/migrations/`, append-only): the courses, the
-  reports, the accounts, sessions and progress (`0004_accounts.sql`) and the counters behind
-  the rate limits.
+  reports, the accounts, sessions and progress (`0004_accounts.sql`, `0005_cleanup.sql`) and
+  the counters behind the rate limits.
 - **What both ends check** lives in `shared/` (`report.ts`: the kinds, the caps, the parsing),
   so the site and the Worker run the same code. The Worker knows every real question from the
   published courses (`question_keys`): a report of anything else is refused.
@@ -45,9 +46,19 @@ Sign-in with Google only (DESIGN.md, "Account"; SECURITY.md for what is kept):
    state (its hash) and a PKCE verifier for 10 minutes and sends the browser to Google, asking
    for `openid profile`.
 2. Google returns to `/auth/google/callback`. The Worker trades the code for an ID token with
-   the client secret, checks it, makes the account (`sha256("google:" + sub)`) and a session
+   the client secret, checks it, makes the account (`HMAC(pepper, "google:" + sub)`) and a session
    for a year, and sends the browser to the site's `#/signed-in` with the token and first name.
 3. The site keeps them (`pastpaper:account`) and syncs with `/me/data`, the token as a Bearer.
+   Every signed-in call marks the account's `last_seen_at`. "מחיקת החשבון וההתקדמות שלי"
+   calls `DELETE /me`: the account, its progress and all its sessions go in one batch.
+
+**The pepper.** Every hash the Worker stores of something about a person (the account id, a
+session token, a sign-in's state, an internet address in a rate-limit counter) is an
+HMAC-SHA256 under the Worker secret `ACCOUNT_PEPPER`, so a short input cannot be found again
+by trying them all. The deploy creates it, random, the first time and never replaces it: a new
+one would make every account unreachable. It exists only in Cloudflare (Workers →
+`pastpaper-api` → Settings → Variables and Secrets); nobody needs to know it. Without it the
+Worker refuses sign-ins and reports rather than store a weak hash.
 
 Without the secrets `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` the Worker answers a sign-in
 by sending the student back with `error=unavailable`. The OAuth client is a "Web application"
@@ -63,7 +74,8 @@ by name (`scripts/ensure-d1.ts`), the migrations, the deploy, and a call to `/he
 skips itself until the repository has the secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts and
 D1, edit, on the owner's account) and `CLOUDFLARE_ACCOUNT_ID`. When the repository also has
 `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, each deploy hands them to the Worker as its
-secrets. The site's address for the
+secrets. Before the deploy it creates `ACCOUNT_PEPPER` if the Worker has none; if it cannot
+read the Worker's list of secrets, it fails instead. The site's address for the
 Worker is `api` in `package.json` (a build for a local Worker takes `API_URL` instead); the
 repository variable `API_URL` is no longer read and may be deleted.
 
@@ -72,9 +84,24 @@ Deployments), from a phone.
 
 ## Reports
 
-`.github/workflows/reports.yml`, once a day: the reports not yet delivered, read straight from
-the database with the deploy's secrets (so the Worker has no admin address), become one issue
-with a link to each exam, and are marked delivered. A report is deleted after 90 days.
+Once a day the Reports workflow of the private repository `matan0810/paperfetch` reads the
+reports not yet delivered straight from the database with its Cloudflare secrets (so the
+Worker has no admin address), turns them into one issue there with this repository's
+`scripts/reports-digest.ts` (a link to each exam), and marks them delivered. The issue is
+private, since students' words may hold more than they should.
+
+## Deletion on time
+
+The Worker's cron (`wrangler.jsonc`, every ten minutes) runs `worker/src/cleanup.ts`, so
+nothing waits for a request or a person:
+
+| What                        | Deleted                                     |
+| --------------------------- | ------------------------------------------- |
+| A report                    | 90 days after it was sent                   |
+| A rate-limit counter        | once its window (an hour, or a day) is over |
+| A session                   | when it expires, a year after sign-in       |
+| A sign-in under way         | 10 minutes after it began                   |
+| An account, with all it has | after 24 months without a signed-in call    |
 
 ## Locally
 

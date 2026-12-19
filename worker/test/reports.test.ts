@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { COURSE_DOCS, COURSE_REGISTRY } from '../../src/test/courses';
 import { questionKey } from '../../src/utils/keys';
 import { REPORTS_PER_HOUR, REPORT_TEXT_MAX } from '../../shared/report';
+import { hmac, sha256 } from '../../shared/hash';
 import { call, env, publish } from './client';
 
 // Reports name questions of the published courses.
@@ -101,17 +102,22 @@ describe('reports', () => {
     expect((await call('POST', '/reports', { body: good, from: '10.0.0.2' })).status).toBe(201);
   });
 
-  it('keeps no address in clear', async () => {
+  it('keeps no address, nor its bare SHA-256: only an HMAC under the secret key', async () => {
     await call('POST', '/reports', { body: good, from: '203.0.113.7' });
-    const keys = env.DB.raw.prepare('SELECT key FROM counters').all();
-    expect(JSON.stringify(keys)).not.toContain('203.0.113.7');
+    const keys = JSON.stringify(env.DB.raw.prepare('SELECT key FROM counters').all());
+    expect(keys).not.toContain('203.0.113.7');
+    expect(keys).not.toContain(await sha256('203.0.113.7'));
+    expect(keys).toContain(await hmac(env.ACCOUNT_PEPPER ?? '', '203.0.113.7'));
   });
 
-  it('drops reports older than they are kept', async () => {
-    env.DB.raw
-      .prepare('INSERT INTO reports (course, question, kind, text, created_at) VALUES (?,?,?,?,?)')
-      .run(good.course, good.question, 'wording', 'old', 1);
-    await call('POST', '/reports', { body: good });
-    expect(stored()).toEqual([good]);
+  it('takes no report without the secret key, rather than hash an address weakly', async () => {
+    const pepper = env.ACCOUNT_PEPPER;
+    env.ACCOUNT_PEPPER = undefined;
+    try {
+      expect((await call('POST', '/reports', { body: good })).status).toBe(503);
+      expect(env.DB.raw.prepare('SELECT COUNT(*) AS n FROM counters').get()).toEqual({ n: 0 });
+    } finally {
+      env.ACCOUNT_PEPPER = pepper;
+    }
   });
 });

@@ -1,0 +1,66 @@
+import { describe, expect, it } from 'vitest';
+import { REPORT_KEEP_DAYS } from '../../shared/report';
+import { cleanUp, IDLE_ACCOUNT_MS } from '../src/cleanup';
+import { env } from './client';
+
+const NOW = Date.UTC(2027, 0, 1);
+const DAY = 24 * 60 * 60 * 1000;
+const run = (query: string, ...values: (string | number)[]) =>
+  env.DB.raw.prepare(query).run(...values);
+const ids = (query: string) =>
+  env.DB.raw
+    .prepare(query)
+    .all()
+    .map((r) => Object.values(r)[0]);
+
+describe('the scheduled clean-up', () => {
+  it(`deletes reports after ${REPORT_KEEP_DAYS} days, and keeps newer ones`, async () => {
+    const add = (text: string, at: number) =>
+      run(
+        'INSERT INTO reports (course, question, kind, text, created_at) VALUES (?,?,?,?,?)',
+        'c',
+        'q',
+        'wording',
+        text,
+        at,
+      );
+    add('old', NOW - REPORT_KEEP_DAYS * DAY - 1);
+    add('new', NOW - REPORT_KEEP_DAYS * DAY + 1);
+    await cleanUp(env.DB, NOW);
+    expect(ids('SELECT text FROM reports')).toEqual(['new']);
+  });
+
+  it('deletes rate-limit counters once their window is over', async () => {
+    run('INSERT INTO counters (key, until, count) VALUES (?,?,1)', 'spent', NOW - 1);
+    run('INSERT INTO counters (key, until, count) VALUES (?,?,1)', 'live', NOW + 1);
+    await cleanUp(env.DB, NOW);
+    expect(ids('SELECT key FROM counters')).toEqual(['live']);
+  });
+
+  it('deletes expired sessions and sign-ins left unfinished', async () => {
+    run('INSERT INTO users (id, created_at, last_seen_at) VALUES (?,?,?)', 'u', NOW, NOW);
+    run('INSERT INTO sessions VALUES (?,?,?,?)', 'expired', 'u', 0, NOW - 1);
+    run('INSERT INTO sessions VALUES (?,?,?,?)', 'valid', 'u', 0, NOW + 1);
+    run('INSERT INTO sign_ins VALUES (?,?,?,?)', 'stale', 'v', '/', NOW - 11 * 60 * 1000);
+    run('INSERT INTO sign_ins VALUES (?,?,?,?)', 'fresh', 'v', '/', NOW - 60 * 1000);
+    await cleanUp(env.DB, NOW);
+    expect(ids('SELECT token_hash FROM sessions')).toEqual(['valid']);
+    expect(ids('SELECT state_hash FROM sign_ins')).toEqual(['fresh']);
+  });
+
+  it('deletes an account idle for 24 months with all it holds, and keeps an active one', async () => {
+    expect(IDLE_ACCOUNT_MS).toBe(730 * DAY);
+    for (const [id, seen] of [
+      ['idle', NOW - IDLE_ACCOUNT_MS - 1],
+      ['active', NOW - IDLE_ACCOUNT_MS + DAY],
+    ] as const) {
+      run('INSERT INTO users (id, created_at, last_seen_at) VALUES (?,?,?)', id, 0, seen);
+      run('INSERT INTO sessions VALUES (?,?,?,?)', `t-${id}`, id, 0, NOW + DAY);
+      run('INSERT INTO user_data VALUES (?,?,?,?)', id, 'progress_1', '[]', 0);
+    }
+    await cleanUp(env.DB, NOW);
+    expect(ids('SELECT id FROM users')).toEqual(['active']);
+    expect(ids('SELECT user FROM sessions')).toEqual(['active']);
+    expect(ids('SELECT user FROM user_data')).toEqual(['active']);
+  });
+});

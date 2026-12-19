@@ -3,14 +3,14 @@ import { userOf } from './auth';
 import type { Env } from './env';
 import { HttpError, json, readJson } from './http';
 import { hit } from './rate';
-import { rows } from './sql';
+import { rows, type Sql, type Statement, type Value } from './sql';
 
 // A signed-in student's progress (SERVER.md, "Accounts"): read whole, changed by name,
-// erased whole. Only the names of shared/account.ts, each capped, the whole capped too.
+// deleted with the account. Only the names of shared/account.ts, each capped, the whole capped too.
 
 /** GET /me/data: everything the account keeps. */
 export async function readData(request: Request, env: Env): Promise<Response> {
-  const user = await userOf(request, env.DB);
+  const user = await userOf(request, env);
   const saved = await rows(
     env.DB.prepare('SELECT name, value FROM user_data WHERE user = ?1').bind(user),
   );
@@ -20,8 +20,8 @@ export async function readData(request: Request, env: Env): Promise<Response> {
 
 /** POST /me/data {changes}: each name set to its text, or removed for null; all or none. */
 export async function changeData(request: Request, env: Env): Promise<Response> {
-  const user = await userOf(request, env.DB);
-  await hit(env.DB, 'data', user, 1_000, 60 * 60);
+  const user = await userOf(request, env);
+  await hit(env, 'data', user, 1_000, 60 * 60);
   const changes = parseChanges(await readJson(request, 1_200_000));
   if (!changes) throw new HttpError(400, 'Invalid changes');
   const now = Date.now();
@@ -52,9 +52,22 @@ export async function changeData(request: Request, env: Env): Promise<Response> 
   return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 }
 
-/** DELETE /me/data: the account's progress erased, on every device; the account stays. */
-export async function eraseData(request: Request, env: Env): Promise<Response> {
-  const user = await userOf(request, env.DB);
-  await env.DB.prepare('DELETE FROM user_data WHERE user = ?1').bind(user).run();
+/**
+ * DELETE /me: the account itself, its progress and every session of it, on every device, in
+ * one batch. Each table is named rather than left to the foreign keys' cascade.
+ */
+export async function deleteAccount(request: Request, env: Env): Promise<Response> {
+  const user = await userOf(request, env);
+  await env.DB.batch(forgetUsers(env.DB, 'id = ?1', user));
   return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+}
+
+/** The statements that delete the users a condition on `users` picks, and all they own. */
+export function forgetUsers(sql: Sql, where: string, ...values: Value[]): Statement[] {
+  const picked = `SELECT id FROM users WHERE ${where}`;
+  return [
+    sql.prepare(`DELETE FROM user_data WHERE user IN (${picked})`).bind(...values),
+    sql.prepare(`DELETE FROM sessions WHERE user IN (${picked})`).bind(...values),
+    sql.prepare(`DELETE FROM users WHERE ${where}`).bind(...values),
+  ];
 }

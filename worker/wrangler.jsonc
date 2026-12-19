@@ -12,6 +12,9 @@
     "enabled": true,
     "logs": { "invocation_logs": false },
   },
+  // Every ten minutes the Worker deletes what has had its time (src/cleanup.ts): old reports,
+  // spent rate-limit counters, expired sessions and idle accounts.
+  "triggers": { "crons": ["*/10 * * * *"] },
   "d1_databases": [
     {
       "binding": "DB",
@@ -24,7 +27,8 @@
   "vars": {
     "ALLOWED_ORIGINS": "https://matan0810.github.io,http://localhost:5173,http://localhost:4173",
     // Sign-in with Google also needs GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, Worker
-    // secrets that the deploy sets from the repository's secrets (SERVER.md, "Accounts").
+    // secrets that the deploy sets from the repository's secrets, and ACCOUNT_PEPPER, which
+    // the deploy creates once and never replaces (SERVER.md, "Accounts").
     "SITE_URL": "https://matan0810.github.io/question-index/",
   },
 }

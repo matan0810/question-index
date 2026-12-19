@@ -9,7 +9,8 @@
 #   GOOGLE_CLIENT_ID       the OAuth client's id
 #   GOOGLE_CLIENT_SECRET   its secret
 # Each deploy hands them to the Worker as its own secrets; without them sign-in says it is
-# unavailable and the rest works.
+# unavailable and the rest works. A third Worker secret, ACCOUNT_PEPPER, is made by the deploy
+# itself the first time and lives only in Cloudflare.
 name: Deploy Worker
 
 on:
@@ -86,6 +87,27 @@ jobs:
           npx wrangler secret bulk secrets.json --config worker/wrangler.jsonc
           rm secrets.json
 
+      # The key every stored hash of an id, a token or an address is an HMAC under. Created
+      # once, here, and never replaced: a new one would orphan every account. If the list of
+      # secrets cannot be read, the step fails rather than guess that the key is missing.
+      - name: Create the hashing key once, if the Worker has none
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          set -euo pipefail
+          npx wrangler secret list --format json --config worker/wrangler.jsonc > "$RUNNER_TEMP/secrets.json"
+          has=$(node -e '
+            const list = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            if (!Array.isArray(list)) throw new Error("Unexpected secret list");
+            console.log(list.some((s) => s && s.name === "ACCOUNT_PEPPER") ? "yes" : "no");
+          ' "$RUNNER_TEMP/secrets.json")
+          if [ "$has" = "yes" ]; then
+            echo "ACCOUNT_PEPPER exists; left as it is."
+          else
+            openssl rand -base64 48 | tr -d '\n' \
+              | npx wrangler secret put ACCOUNT_PEPPER --config worker/wrangler.jsonc
+            echo "::notice::Created ACCOUNT_PEPPER."
+          fi
+
       - name: Deploy
         if: steps.ready.outputs.ok == 'true'
         run: npx wrangler deploy --config worker/wrangler.jsonc | tee deploy.log
@@ -105,8 +127,6 @@ jobs:
                 echo "### Worker deployed"
                 echo
                 echo "Address: \`$url\`"
-                echo
-                echo "Put it in the repository variable \`API_URL\`, then the site can call it."
               } >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi

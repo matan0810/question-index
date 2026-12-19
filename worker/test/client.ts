@@ -11,6 +11,7 @@ export const env: Env & { DB: ReturnType<typeof testDatabase> } = {
   SITE_URL: 'https://site.test/question-index/',
   GOOGLE_CLIENT_ID: 'client.apps.googleusercontent.com',
   GOOGLE_CLIENT_SECRET: 'secret',
+  ACCOUNT_PEPPER: 'test-pepper-0123456789abcdef0123456789',
   DB: testDatabase(),
 };
 

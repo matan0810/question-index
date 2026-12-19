@@ -1,19 +1,19 @@
 import { displayName, SIGN_IN_BACK as BACK } from '../../shared/account';
-import { sha256 } from '../../shared/hash';
 import type { Env } from './env';
 import { HttpError } from './http';
+import { hasPepper, keyed } from './pepper';
 import { address, hit } from './rate';
-import { first, type Sql } from './sql';
+import { first } from './sql';
 
 // Sign-in with Google (SERVER.md, "Accounts"): the authorization-code flow with PKCE, run
 // by the Worker, so the site loads nothing of Google's. The Worker keeps no name and no
-// email: a user is the SHA-256 of Google's id for them, and the first name goes back to the
-// site in the address, for the device alone.
+// email: a user is the HMAC of Google's id for them under the Worker's secret key, and the
+// first name goes back to the site in the address, for the device alone.
 
 const GOOGLE_AUTH = 'https://accounts.google.com/o/oauth2/v2/auth';
 const GOOGLE_TOKEN = 'https://oauth2.googleapis.com/token';
 const GOOGLE_ISSUERS = ['https://accounts.google.com', 'accounts.google.com'];
-const SIGN_IN_MS = 10 * 60 * 1000;
+export const SIGN_IN_MS = 10 * 60 * 1000;
 const SESSION_MS = 365 * 24 * 60 * 60 * 1000;
 
 const base64url = (bytes: Uint8Array): string =>
@@ -49,18 +49,17 @@ const callbackUrl = (request: Request): string =>
 export async function startSignIn(request: Request, env: Env): Promise<Response> {
   const asked = new URL(request.url).searchParams.get('back') ?? '/';
   const back = BACK.test(asked) ? asked : '/';
-  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET)
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !hasPepper(env))
     return redirect(toSite(env, '/signed-in', { error: 'unavailable', back }));
-  await hit(env.DB, 'sign-in', address(request), 30, 60 * 60);
+  await hit(env, 'sign-in', address(request), 30, 60 * 60);
   const state = randomToken();
   const verifier = randomToken();
   const now = Date.now();
-  await env.DB.batch([
-    env.DB.prepare('DELETE FROM sign_ins WHERE created_at < ?1').bind(now - SIGN_IN_MS),
-    env.DB.prepare(
-      'INSERT INTO sign_ins (state_hash, verifier, back, created_at) VALUES (?1, ?2, ?3, ?4)',
-    ).bind(await sha256(state), verifier, back, now),
-  ]);
+  await env.DB.prepare(
+    'INSERT INTO sign_ins (state_hash, verifier, back, created_at) VALUES (?1, ?2, ?3, ?4)',
+  )
+    .bind(await keyed(env, state), verifier, back, now)
+    .run();
   const query = new URLSearchParams({
     client_id: env.GOOGLE_CLIENT_ID,
     redirect_uri: callbackUrl(request),
@@ -104,13 +103,14 @@ export async function finishSignIn(request: Request, env: Env): Promise<Response
   const params = new URL(request.url).searchParams;
   const state = params.get('state') ?? '';
   const now = Date.now();
-  const started = state
-    ? await first(
-        env.DB.prepare(
-          'DELETE FROM sign_ins WHERE state_hash = ?1 AND created_at >= ?2 RETURNING verifier, back',
-        ).bind(await sha256(state), now - SIGN_IN_MS),
-      )
-    : undefined;
+  const started =
+    state && hasPepper(env)
+      ? await first(
+          env.DB.prepare(
+            'DELETE FROM sign_ins WHERE state_hash = ?1 AND created_at >= ?2 RETURNING verifier, back',
+          ).bind(await keyed(env, state), now - SIGN_IN_MS),
+        )
+      : undefined;
   if (!started) return redirect(toSite(env, '/signed-in', { error: 'expired' }));
   const back = String(started.back);
   const code = params.get('code');
@@ -133,40 +133,49 @@ export async function finishSignIn(request: Request, env: Env): Promise<Response
     typeof body === 'object' && body !== null && 'id_token' in body ? body.id_token : undefined;
   const who = readIdToken(idToken, env.GOOGLE_CLIENT_ID, now);
   if (!who) return redirect(toSite(env, '/signed-in', { error: 'failed', back }));
-  const user = await sha256(`google:${who.sub}`);
+  const user = await keyed(env, `google:${who.sub}`);
   const token = randomToken();
   await env.DB.batch([
-    env.DB.prepare('INSERT OR IGNORE INTO users (id, created_at) VALUES (?1, ?2)').bind(user, now),
-    env.DB.prepare('DELETE FROM sessions WHERE expires_at < ?1').bind(now),
+    env.DB.prepare(
+      `INSERT INTO users (id, created_at, last_seen_at) VALUES (?1, ?2, ?2)
+       ON CONFLICT (id) DO UPDATE SET last_seen_at = ?2`,
+    ).bind(user, now),
     env.DB.prepare(
       'INSERT INTO sessions (token_hash, user, created_at, expires_at) VALUES (?1, ?2, ?3, ?4)',
-    ).bind(await sha256(token), user, now, now + SESSION_MS),
+    ).bind(await keyed(env, token), user, now, now + SESSION_MS),
   ]);
   return redirect(toSite(env, '/signed-in', { token, name: who.name, back }));
 }
 
-/** The user a request's session token names; a 401 without a valid one. */
-export async function userOf(request: Request, sql: Sql): Promise<string> {
-  const header = request.headers.get('Authorization') ?? '';
-  const token = /^Bearer ([\w-]{20,100})$/.exec(header)?.[1];
-  const row = token
-    ? await first(
-        sql
-          .prepare('SELECT user FROM sessions WHERE token_hash = ?1 AND expires_at > ?2')
-          .bind(await sha256(token), Date.now()),
-      )
-    : undefined;
-  if (typeof row?.user !== 'string') throw new HttpError(401, 'Not signed in');
-  return row.user;
+const bearer = (request: Request): string | undefined =>
+  /^Bearer ([\w-]{20,100})$/.exec(request.headers.get('Authorization') ?? '')?.[1];
+
+/**
+ * The user a request's session token names; a 401 without a valid one. The same statement
+ * marks the account as seen now, which keeps it from the deletion of idle accounts.
+ */
+export async function userOf(request: Request, env: Env): Promise<string> {
+  const token = bearer(request);
+  const row =
+    token && hasPepper(env)
+      ? await first(
+          env.DB.prepare(
+            `UPDATE users SET last_seen_at = ?2 WHERE id = (
+               SELECT user FROM sessions WHERE token_hash = ?1 AND expires_at > ?2
+             ) RETURNING id`,
+          ).bind(await keyed(env, token), Date.now()),
+        )
+      : undefined;
+  if (typeof row?.id !== 'string') throw new HttpError(401, 'Not signed in');
+  return row.id;
 }
 
 /** POST /auth/signout: the session ends; the account and its data stay. */
 export async function signOut(request: Request, env: Env): Promise<Response> {
-  const header = request.headers.get('Authorization') ?? '';
-  const token = /^Bearer ([\w-]{20,100})$/.exec(header)?.[1];
-  if (token)
+  const token = bearer(request);
+  if (token && hasPepper(env))
     await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?1')
-      .bind(await sha256(token))
+      .bind(await keyed(env, token))
       .run();
   return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 }

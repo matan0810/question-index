@@ -12,4 +12,9 @@ export interface Env {
   GOOGLE_CLIENT_ID?: string;
   /** A secret of the Worker, never in the repository. */
   GOOGLE_CLIENT_SECRET?: string;
+  /**
+   * The key every stored hash of an id, a token or an address is an HMAC under: a Worker
+   * secret the deploy creates once and never replaces (SERVER.md, "Accounts").
+   */
+  ACCOUNT_PEPPER?: string;
 }
