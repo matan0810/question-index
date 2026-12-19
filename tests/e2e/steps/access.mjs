@@ -84,6 +84,7 @@ export async function run(ctx) {
   await page.goForward();
   await page.getByRole('heading', { level: 1, name: 'מסך ניהול' }).waitFor();
   // The counts: one row of three.
+  await page.locator('.admin-counts > div').nth(2).waitFor();
   const tops = await page
     .locator('.admin-counts > div')
     .evaluateAll((all) => all.map((e) => Math.round(e.getBoundingClientRect().top)));
