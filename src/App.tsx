@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router';
+import ScrollToTop from './components/layout/ScrollToTop';
 import { loadCourse, loadCourseList } from './api/courses';
 import ErrorBoundary from './components/layout/ErrorBoundary';
 import LoadState from './components/layout/LoadState';
@@ -63,6 +64,7 @@ function CourseOpener() {
 export default function App() {
   return (
     <HashRouter>
+      <ScrollToTop />
       <ErrorBoundary>
         <Routes>
           <Route path="/" element={<CoursePicker />} />

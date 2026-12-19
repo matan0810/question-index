@@ -173,9 +173,13 @@ export async function run(ctx) {
     'privacy',
   );
   await pp.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
-  await pp.goto(url);
+  // Opened from the foot of a long page, it starts at its top.
+  await pp.goto(`${url}#/course/discrete?tab=questions`);
+  await pp.locator('.site-footer').scrollIntoViewIfNeeded();
+  assert.ok((await pp.evaluate(() => window.scrollY)) > 500, 'the course page was scrolled');
   await pp.getByRole('link', { name: 'פרטיות', exact: true }).click();
   await pp.getByRole('heading', { level: 1, name: 'מדיניות פרטיות' }).waitFor();
+  assert.equal(await pp.evaluate(() => window.scrollY), 0, 'the privacy page opens at its top');
   assert.ok(pp.url().endsWith('#/privacy'), 'the privacy page has its own address');
   await pp.getByRole('table').getByRole('columnheader', { name: 'מיקום ותקופת שמירה' }).waitFor();
   assert.equal(await pp.getByRole('row').count(), 6, 'the table: a heading and five rows');

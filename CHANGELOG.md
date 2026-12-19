@@ -9,6 +9,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Fixed
+
+- A new screen (the privacy page, a course, the admin screen) opens at its top, not where
+  the last one was scrolled to.
+
 ## [1.16.0] - 2026-12-19
 
 ### Added
