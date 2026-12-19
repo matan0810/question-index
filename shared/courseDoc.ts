@@ -38,6 +38,13 @@ import type {
 /** A course's address name, such as `infi2`. */
 export const COURSE_ID = /^[a-z][a-z0-9_-]{0,31}$/;
 
+/** The one way a question is named across the site: `<exam code>__<question id>`. */
+export const questionKey = (exam: { code: string }, question: { id: string }): string =>
+  `${exam.code}__${question.id}`;
+
+/** A family's id is its address (`?family=<id>`): lowercase words joined by hyphens. */
+export const FAMILY_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
 export interface CourseDoc {
   /** Its address name. */
   id: string;
@@ -79,7 +86,7 @@ const chapter: Read<Chapter> = shape<Chapter>(
   {},
 );
 const trap: Read<Trap> = shape<Trap>(
-  { id: key, t: text, n: text },
+  { id: str({ max: 80, pattern: FAMILY_ID }), t: text, n: text },
   { questions: list(str({ max: 200 }), { max: 500 }) },
 );
 const questionType: Read<QuestionType> = shape<QuestionType>(
@@ -412,7 +419,7 @@ export function courseSummary(doc: CourseDoc): CourseSummary {
  * of a question of a renamed exam, which a page opened before the rename still sends.
  */
 export function reportableKeys(doc: CourseDoc): string[] {
-  const keys = doc.exams.flatMap((e) => e.questions.map((q) => `${e.code}__${q.id}`));
+  const keys = doc.exams.flatMap((e) => e.questions.map((q) => questionKey(e, q)));
   const was = new Map(Object.entries(doc.renamed?.exams ?? {}).map(([old, now]) => [now, old]));
   const old = keys.flatMap((k) => {
     const [code = '', id = ''] = k.split('__');
@@ -421,3 +428,18 @@ export function reportableKeys(doc: CourseDoc): string[] {
   });
   return [...new Set([...keys, ...old])];
 }
+
+const summary: Read<CourseSummary> = shape<CourseSummary>(
+  {
+    id: str({ max: 32, pattern: COURSE_ID }),
+    course,
+    color: str({ max: 40, pattern: /^(#[0-9a-fA-F]{3,8})?$/ }),
+    exams: num({ min: 0, max: 100_000, int: true }),
+    questions: num({ min: 0, max: 1_000_000, int: true }),
+  },
+  { years: (v, p) => [...pair(year)(v, p)] },
+);
+
+/** Reads the course list the server sends (`GET /courses`). Throws a `DataError` on a fault. */
+export const parseCourseList: (value: unknown) => CourseSummary[] = (value) =>
+  list(summary, { max: 500 })(value, '');
