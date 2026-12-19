@@ -1,14 +1,22 @@
 import { useCallback, useRef, useState } from 'react';
-import { eraseProgress } from '../../../account/sync';
+import { deleteAccount, eraseProgress } from '../../../account/sync';
 import { STRINGS } from '../../../strings';
 import Dialog from '../../ui/Dialog';
 
-// Signed in, "מחיקת החשבון וההתקדמות שלי": the account and all it holds, from the server and
-// this device, every device signed out. As a guest, "מחיקת ההתקדמות שלי": this browser's
-// progress in every course. The settings stay either way. The standard for something
+// "מחיקת ההתקדמות שלי": the progress in every course, from the account when signed in (every
+// device; the account stays), else from this browser. With `account`, "מחיקת החשבון
+// וההתקדמות שלי": the account and all it holds, from the server and this device, every
+// device signed out. The settings stay either way. The standard for something
 // that cannot be undone: it says what goes, and the red button stays off until the word is
 // typed. The page then restarts from the home address, so nothing in memory writes it back.
-export default function EraseProgress({ signedIn }: { signedIn: boolean }) {
+export default function EraseProgress({
+  signedIn,
+  account = false,
+}: {
+  signedIn: boolean;
+  /** The account itself, not only its progress. */
+  account?: boolean;
+}) {
   const [asking, setAsking] = useState(false);
   const [typed, setTyped] = useState('');
   const [failed, setFailed] = useState(false);
@@ -23,7 +31,7 @@ export default function EraseProgress({ signedIn }: { signedIn: boolean }) {
   const erase = async () => {
     if (!ready) return;
     setBusy(true);
-    const done = await eraseProgress();
+    const done = await (account ? deleteAccount() : eraseProgress());
     setBusy(false);
     if (done) location.replace(location.pathname + location.search);
     else setFailed(true);
@@ -31,16 +39,22 @@ export default function EraseProgress({ signedIn }: { signedIn: boolean }) {
   return (
     <>
       <button type="button" className="settings-erase is-danger" onClick={() => setAsking(true)}>
-        {signedIn ? STRINGS.deleteAccount : STRINGS.eraseProgress}
+        {account ? STRINGS.deleteAccount : STRINGS.eraseProgress}
       </button>
       {asking && (
         <Dialog
-          title={signedIn ? STRINGS.deleteAccountTitle : STRINGS.eraseProgressTitle}
+          title={account ? STRINGS.deleteAccountTitle : STRINGS.eraseProgressTitle}
           role="alertdialog"
           focus={field}
           onClose={close}
         >
-          <p>{signedIn ? STRINGS.deleteAccountBody : STRINGS.eraseProgressBody}</p>
+          <p>
+            {account
+              ? STRINGS.deleteAccountBody
+              : signedIn
+                ? STRINGS.eraseProgressBodyAccount
+                : STRINGS.eraseProgressBody}
+          </p>
           <label className="erase-confirm">
             <span>{STRINGS.eraseProgressType}</span>
             <input

@@ -79,7 +79,7 @@ export default function Settings({ progress, showGuide, reserved, courseId, acco
               <WordingChoice />
             </section>
             {reserved && <ReservedSettings reserved={reserved} />}
-            {progress && <ProgressSettings progress={progress} />}
+            {progress && <ProgressSettings progress={progress} signedIn={!!account} />}
             <section className="settings-section">
               <h3>{STRINGS.settingsData}</h3>
               <p className="settings-note">
@@ -88,6 +88,7 @@ export default function Settings({ progress, showGuide, reserved, courseId, acco
               <div className="settings-data-actions">
                 <DownloadData />
                 <EraseProgress signedIn={!!account} />
+                {account && <EraseProgress signedIn account />}
               </div>
             </section>
             <About

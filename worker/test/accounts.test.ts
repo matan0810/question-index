@@ -148,6 +148,7 @@ describe("an account's progress", () => {
     for (const [method, body] of [
       ['GET', undefined],
       ['POST', { changes: { progress_80181: '[]' } }],
+      ['DELETE', undefined],
     ] as const) {
       expect((await call(method, '/me/data', { body })).status).toBe(401);
       expect((await call(method, '/me/data', { body, token: 'x'.repeat(43) })).status).toBe(401);
@@ -201,6 +202,15 @@ describe("an account's progress", () => {
       body: { changes: { progress_a: big, progress_b: big } },
     });
     expect(over.status).toBe(413);
+  });
+
+  it('erases the progress on request, on every device, and the account stays', async () => {
+    const t = await token();
+    const onPhone = await token();
+    await call('POST', '/me/data', { token: t, body: { changes: { progress_1: '[]' } } });
+    expect((await call('DELETE', '/me/data', { token: t })).status).toBe(204);
+    expect(await (await call('GET', '/me/data', { token: onPhone })).json()).toEqual({ data: {} });
+    expect([count('users'), count('sessions')]).toEqual([1, 2]);
   });
 
   it('a signed-out session reads nothing, and the account stays', async () => {

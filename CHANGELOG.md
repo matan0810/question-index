@@ -22,7 +22,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - "הורדת הנתונים שלי" in the settings: a file of everything the site keeps of you, signed in
   or not.
 - Signed in, "מחיקת החשבון וההתקדמות שלי" deletes the account itself, with its progress, from
-  the server and the device, and signs out every device.
+  the server and the device, and signs out every device. "מחיקת ההתקדמות שלי" stays apart: it
+  erases the progress, from the account on every device when signed in, and keeps the account.
 - The report form and "כתבו לנו" say that what is sent names nobody, and ask for nothing
   personal.
 
@@ -30,6 +31,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 - "מחיקת כל הנתונים" in the settings is now "מחיקת ההתקדמות שלי": it erases the progress only,
   never the settings.
+- Signed in, the course's progress in the settings no longer says it is kept in this browser
+  only.
 - The server deletes on its own, every ten minutes, what has had its time: reports after 90
   days, accounts unused for 24 months, expired sessions. Anything it keeps about a person
   (an account id, a session, an internet address in a rate limit) is hashed with a secret key.

@@ -1,6 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { API_ORIGIN } from '../../api/server';
-import { eraseProgress, flush, pull, savedForExport, signIn, signOut } from '../sync';
+import {
+  deleteAccount,
+  eraseProgress,
+  flush,
+  pull,
+  savedForExport,
+  signIn,
+  signOut,
+} from '../sync';
 
 // The device's storage and the account on the server, both in memory.
 const store = new Map<string, string>();
@@ -46,6 +54,10 @@ beforeEach(() => {
         account = Object.fromEntries(
           Object.entries(next).filter((e): e is [string, string] => e[1] !== null),
         );
+        return new Response(null, { status: 204 });
+      }
+      if (path === '/me/data' && method === 'DELETE') {
+        account = {};
         return new Response(null, { status: 204 });
       }
       if (path === '/me' && method === 'DELETE') {
@@ -121,15 +133,37 @@ describe('signing out', () => {
 });
 
 describe('erasing my progress', () => {
-  it('signed in: deletes the account, signs this device out and clears it, but not the settings', async () => {
+  it("signed in: erases the account's progress and this device's, and stays signed in", async () => {
+    signedIn();
+    account = { progress_1: 'p' };
+    store.set('pastpaper:progress_1', 'p');
+    store.set('pastpaper:theme', '"dark"');
+    expect(await eraseProgress()).toBe(true);
+    expect(account).toEqual({});
+    expect(deleted).toBe(false);
+    expect(store.has('pastpaper:progress_1')).toBe(false);
+    expect(store.has('pastpaper:theme')).toBe(true);
+    expect(store.has('pastpaper:account')).toBe(true);
+  });
+
+  it('deleting the account: deleted on the server, this device signed out and cleared, the settings kept', async () => {
     signedIn();
     account = { progress_1: 'p' };
     store.set('pastpaper:progress_1', 'p');
     store.set('pastpaper:theme', '"dark"');
     store.set('pastpaper:pending', JSON.stringify({ progress_1: 'p' }));
-    expect(await eraseProgress()).toBe(true);
+    expect(await deleteAccount()).toBe(true);
     expect(deleted).toBe(true);
     expect([...store.keys()]).toEqual(['pastpaper:theme']);
+  });
+
+  it('deleting the account offline: deletes nothing and says so', async () => {
+    signedIn();
+    store.set('pastpaper:progress_1', 'p');
+    down = true;
+    expect(await deleteAccount()).toBe(false);
+    expect(store.has('pastpaper:account')).toBe(true);
+    expect(store.get('pastpaper:progress_1')).toBe('p');
   });
 
   it('signed in but offline: erases nothing and says so', async () => {

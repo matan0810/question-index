@@ -1046,10 +1046,12 @@ Two buttons under "הנתונים שלי" in the settings, for a guest and a sig
   under its names, readable, with the version and the date (`src/account/exportData.ts`).
   Signed in, the account is read first, so the file is the account's. The session token and
   the queue of unsent changes are left out: the file may be passed on.
-- **Erasing.** As a guest, "מחיקת ההתקדמות שלי" (the owner asked for narrow, careful wording,
-  2026-12-18) erases this browser's progress. Signed in, the button reads "מחיקת החשבון
-  וההתקדמות שלי" (the owner, 2026-12-19) and deletes the account itself, its progress and every
-  session of it on the server, then signs this device out and clears it; other devices are
+- **Erasing the progress,** "מחיקת ההתקדמות שלי" (the owner asked for narrow, careful wording,
+  2026-12-18): as a guest, this browser's; signed in, the account's and so every device's, and
+  the account stays.
+- **Deleting the account,** a separate button only when signed in (the owner kept the two
+  apart, 2026-12-19): "מחיקת החשבון וההתקדמות שלי" deletes the account itself, its progress and
+  every session of it on the server, then signs this device out and clears it; other devices are
   signed out at their next call. The standard for what cannot be undone: the dialog says what
   goes, Cancel has the focus, and the red button stays off until the word "מחיקה" is typed. If
   the server cannot be reached nothing is deleted and the dialog says so. Either way it removes

@@ -24,7 +24,13 @@ type Erase = 'done' | 'marks';
 
 // What the student marked in this course, and the two ways to erase it, apart: "solved" is
 // progress; "hard" and "later" are a list to come back to. Each asks before it erases.
-export default function ProgressSettings({ progress }: { progress: SettingsProgress }) {
+export default function ProgressSettings({
+  progress,
+  signedIn,
+}: {
+  progress: SettingsProgress;
+  signedIn: boolean;
+}) {
   const { course, done, hard, later } = progress;
   const [asking, setAsking] = useState<Erase | null>(null);
   const stopAsking = useCallback(() => setAsking(null), []);
@@ -46,7 +52,9 @@ export default function ProgressSettings({ progress }: { progress: SettingsProgr
   return (
     <section className="settings-section">
       <h3>{settingsProgress(course)}</h3>
-      <p className="settings-note">{STRINGS.settingsProgressNote}</p>
+      <p className="settings-note">
+        {signedIn ? STRINGS.settingsProgressNoteAccount : STRINGS.settingsProgressNote}
+      </p>
       {done + hard + later === 0 && !progress.exam && <p>{STRINGS.settingsNothing}</p>}
       {progress.exam && (
         <div className="settings-row">

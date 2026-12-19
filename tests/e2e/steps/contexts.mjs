@@ -137,7 +137,16 @@ export async function run(ctx) {
   await circle.waitFor();
   await ap.waitForFunction(() => localStorage.getItem('pastpaper:progress_80135') !== null);
   await circle.click();
-  assert.equal(await sheet.getByRole('button', { name: 'מחיקת ההתקדמות שלי' }).count(), 0);
+  // Erasing the progress empties the account, and it stays: still signed in.
+  await sheet.getByRole('button', { name: 'מחיקת ההתקדמות שלי' }).click();
+  await ap.getByRole('alertdialog', { name: 'למחוק את ההתקדמות?' }).waitFor();
+  await ap.getByRole('alertdialog').getByRole('textbox').fill('מחיקה');
+  await ap.getByRole('alertdialog').getByRole('button', { name: 'מחיקה', exact: true }).click();
+  await ap.waitForFunction(() => !location.hash);
+  assert.equal(held.data.size, 0, 'erased from the account');
+  assert.ok(!held.deleted, 'the account stays');
+  await circle.waitFor();
+  await circle.click();
   await sheet.getByRole('button', { name: 'מחיקת החשבון וההתקדמות שלי' }).click();
   await ap.getByRole('alertdialog', { name: 'למחוק את החשבון וההתקדמות?' }).waitFor();
   await ap.getByRole('alertdialog').getByRole('textbox').fill('מחיקה');
@@ -154,7 +163,9 @@ export async function run(ctx) {
     'signed out, and nothing of the account left on the device',
   );
   await ac.close();
-  step('account: sign in, sync, download my data, sign out, delete the account');
+  step(
+    'account: sign in, sync, download my data, sign out, erase the progress, delete the account',
+  );
 
   // ---------- Privacy: its own address, reached from the footer ----------
   const { context: pc, page: pp } = await open(

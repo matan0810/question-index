@@ -6,7 +6,7 @@ import { hit } from './rate';
 import { rows, type Sql, type Statement, type Value } from './sql';
 
 // A signed-in student's progress (SERVER.md, "Accounts"): read whole, changed by name,
-// deleted with the account. Only the names of shared/account.ts, each capped, the whole capped too.
+// erased whole, or deleted with the account. Only the names of shared/account.ts, each capped, the whole capped too.
 
 /** GET /me/data: everything the account keeps. */
 export async function readData(request: Request, env: Env): Promise<Response> {
@@ -49,6 +49,13 @@ export async function changeData(request: Request, env: Env): Promise<Response> 
           ).bind(user, name, value, now),
     ),
   );
+  return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+}
+
+/** DELETE /me/data: the account's progress erased, on every device; the account stays. */
+export async function eraseData(request: Request, env: Env): Promise<Response> {
+  const user = await userOf(request, env);
+  await env.DB.prepare('DELETE FROM user_data WHERE user = ?1').bind(user).run();
   return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 }
 

@@ -10,8 +10,8 @@ server and its own sign-in; none depends on another.
 - **A Cloudflare Worker,** `pastpaper-api` (`worker/`), on the free plan, at a `workers.dev`
   address. It answers `GET /health`, `POST /reports`, `GET /courses`,
   `GET /courses/<id>`, the sign-in (`GET /auth/google`, `GET /auth/google/callback`,
-  `POST /auth/signout`), a student's progress (`GET`, `POST /me/data`) and the deletion of
-  their account (`DELETE /me`), and nothing else. Every ten minutes its schedule deletes what
+  `POST /auth/signout`), a student's progress (`GET`, `POST`, `DELETE /me/data`) and the
+  deletion of their account (`DELETE /me`), and nothing else. Every ten minutes its schedule deletes what
   has had its time (below, "Deletion on time").
 - **A D1 database,** `pastpaper` (`worker/migrations/`, append-only): the courses, the
   reports, the accounts, sessions and progress (`0004_accounts.sql`, `0005_cleanup.sql`) and
@@ -49,8 +49,9 @@ Sign-in with Google only (DESIGN.md, "Account"; SECURITY.md for what is kept):
    the client secret, checks it, makes the account (`HMAC(pepper, "google:" + sub)`) and a session
    for a year, and sends the browser to the site's `#/signed-in` with the token and first name.
 3. The site keeps them (`pastpaper:account`) and syncs with `/me/data`, the token as a Bearer.
-   Every signed-in call marks the account's `last_seen_at`. "מחיקת החשבון וההתקדמות שלי"
-   calls `DELETE /me`: the account, its progress and all its sessions go in one batch.
+   Every signed-in call marks the account's `last_seen_at`. "מחיקת ההתקדמות שלי" calls
+   `DELETE /me/data`: the progress goes and the account stays. "מחיקת החשבון" calls
+   `DELETE /me`: the account, its progress and all its sessions go in one batch.
 
 **The pepper.** Every hash the Worker stores of something about a person (the account id, a
 session token, a sign-in's state, an internet address in a rate-limit counter) is an

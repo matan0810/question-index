@@ -63,6 +63,10 @@ export async function serveApi(
         return route.fulfill({ status: 401, headers, body: '{}' });
       if (request.method() === 'GET')
         return route.fulfill({ headers, body: json({ data: Object.fromEntries(account.data) }) });
+      if (request.method() === 'DELETE') {
+        account.data.clear();
+        return route.fulfill({ status: 204, headers });
+      }
       const { changes } = JSON.parse(request.postData() ?? '{}');
       for (const [name, value] of Object.entries(changes))
         if (value === null) account.data.delete(name);
