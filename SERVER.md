@@ -8,19 +8,36 @@ server and its own sign-in; none depends on another.
 ## What runs
 
 - **A Cloudflare Worker,** `pastpaper-api` (`worker/`), on the free plan, at a `workers.dev`
-  address. It answers `GET /health` and `POST /reports`, and nothing else.
-- **A D1 database,** `pastpaper` (`worker/migrations/`, append-only): the reports and the
-  counters behind the rate limits.
+  address. It answers `GET /health`, `POST /reports`, `GET /courses` and
+  `GET /courses/<id>`, and nothing else.
+- **A D1 database,** `pastpaper` (`worker/migrations/`, append-only): the courses, the
+  reports and the counters behind the rate limits.
 - **What both ends check** lives in `shared/` (`report.ts`: the kinds, the caps, the parsing),
   so the site and the Worker run the same code. The Worker knows every real question from the
-  site's own course data (`worker/src/questions.ts`): a report of anything else is refused.
+  published courses (`question_keys`): a report of anything else is refused.
   A message from "כתבו לנו" in the settings (kind `message`, `0002_course_messages.sql`) names
   a real course and no question.
 
+## The courses
+
+The course data is written in the exam loader's repository (`matan0810/paperfetch`,
+`courses/`), where the exams are entered from their PDFs. A push there runs its Publish
+workflow: the courses become documents (`shared/courseDoc.ts`), are checked by the shared
+rules, and `scripts/publish-courses.ts` turns them into SQL (`worker/publish.ts`) applied to
+the database with the same Cloudflare token as the deploy. So the Worker has no address that
+writes courses.
+
+- A course is kept as one JSON document, without the answers and the notes for whoever enters
+  exams, in slices of 30,000 characters (`course_pieces`): a D1 statement is at most 100 KB.
+- A publish writes a new version beside the old one and switches each course to it last, then
+  removes the old version and any course it did not name. A reader never sees half of one.
+- `GET /courses` is the list for the home page (each course's `CourseSummary`), `GET
+/courses/<id>` the whole document, with its SHA-256 as an ETag: an unchanged copy costs a 304. Both may be cached for a minute.
+
 ## How it is deployed
 
-`.github/workflows/deploy-worker.yml`, on a push to `master` that touches `worker/`,
-`shared/` or the course data, and on demand: the checks, then the database found or created
+`.github/workflows/deploy-worker.yml`, on a push to `master` that touches `worker/` or
+`shared/`, and on demand: the checks, then the database found or created
 by name (`scripts/ensure-d1.ts`), the migrations, the deploy, and a call to `/health`. It
 skips itself until the repository has the secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts and
 D1, edit, on the owner's account) and `CLOUDFLARE_ACCOUNT_ID`. The site calls the Worker only
