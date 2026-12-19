@@ -1023,6 +1023,13 @@ gear and opens the same settings, whose top shows the name and "התנתקות".
 - **The name** (the first name Google gives, at most 40 characters) is kept on the device only;
   the server keeps a hash of the Google id and nothing else about the person. No picture.
 
+### Privacy page
+
+`#/privacy`, linked from the footer and given to Google as the app's privacy policy: in plain
+Hebrew, what is kept on the device and on the server, who sees it and how to erase it. The
+texts are `PRIVACY` in `src/strings.ts`; the facts are `SECURITY.md`'s, and a change there that
+a student would care about changes the page too.
+
 ### Erasing my progress
 
 "מחיקת ההתקדמות שלי" in the settings (the owner asked for narrow, careful wording, 2026-12-18).

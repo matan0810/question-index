@@ -127,6 +127,19 @@ export async function run(ctx) {
   await ac.close();
   step('account: sign in, progress moves up and comes down, erase everywhere, sign out');
 
+  // ---------- Privacy: its own address, reached from the footer ----------
+  const { context: pc, page: pp } = await open(
+    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    'privacy',
+  );
+  await pp.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  await pp.goto(url);
+  await pp.getByRole('link', { name: 'פרטיות', exact: true }).click();
+  await pp.getByRole('heading', { level: 1, name: 'פרטיות' }).waitFor();
+  assert.ok(pp.url().endsWith('#/privacy'), 'the privacy page has its own address');
+  await pc.close();
+  step('privacy: a page of its own, linked from the footer');
+
   // ---------- Two tabs ----------
   // What one tab saves reaches the other, so a mark made in either never erases the other's.
   const { context: twoTabs, page: tabA } = await open(

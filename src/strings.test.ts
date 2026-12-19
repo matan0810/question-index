@@ -1,9 +1,29 @@
 import { describe, it, expect } from 'vitest';
-import { STRINGS, examCountText, planDayName, planPassCost, yearSpanText } from './strings';
+import {
+  PRIVACY,
+  STRINGS,
+  examCountText,
+  planDayName,
+  planPassCost,
+  yearSpanText,
+} from './strings';
 
 describe('STRINGS', () => {
   it.each(Object.entries(STRINGS))('%s has a text', (_key, text) => {
     expect(text.trim()).not.toBe('');
+  });
+});
+
+describe('PRIVACY', () => {
+  it('has a text in every part', () => {
+    const texts = [
+      PRIVACY.title,
+      PRIVACY.intro,
+      PRIVACY.contact,
+      PRIVACY.updated,
+      ...PRIVACY.sections.flatMap((s) => [s.heading, s.text]),
+    ];
+    for (const text of texts) expect(text.trim()).not.toBe('');
   });
 });
 

@@ -6,6 +6,7 @@ import LoadState from './components/layout/LoadState';
 import TopBar from './components/layout/TopBar';
 import { useLoaded } from './hooks/useLoaded';
 import CourseApp from './pages/CourseApp';
+import Privacy from './pages/Privacy';
 import SignedIn from './pages/SignedIn';
 import CoursePicker from './pages/CoursePicker';
 import { prepareSaved } from './utils/prepareSaved';
@@ -53,6 +54,7 @@ export default function App() {
           <Route path="/" element={<CoursePicker />} />
           <Route path="/course/:courseId" element={<CourseLoader />} />
           <Route path="/signed-in" element={<SignedIn />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </ErrorBoundary>

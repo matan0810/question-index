@@ -154,6 +154,7 @@ export const STRINGS = {
   tabInsights: 'תובנות',
   footerSource: 'סיווג ידני',
   footerUse: 'לשימוש אישי לצורכי לימוד',
+  footerPrivacy: 'פרטיות',
   cancel: 'ביטול',
 
   noData: 'אין נתונים',
@@ -748,3 +749,34 @@ export const sessionTally = (t: { done: number; hard: number; later: number }) =
 export const sessionNextTopic = (topic: string) => `${STRINGS.walkNextTopic}: ${topic}`;
 export const walkFinishTopic = (topic: string) => `${STRINGS.planFinish}: ${topic}`;
 export const planExamOn = (exam: string) => `המבחן ב־${shortDate(exam)}`;
+
+/** The privacy page (`#/privacy`): what is kept, where and for what, as `SECURITY.md` has it. */
+export const PRIVACY = {
+  title: 'פרטיות',
+  intro: 'Pastpaper הוא כלי לימוד חינמי. כך נשמר המידע שלך, ולא יותר.',
+  sections: [
+    {
+      heading: 'בלי התחברות',
+      text: 'ההתקדמות, הסימונים, תוכנית הלימוד, הסימולציות וההגדרות נשמרים רק בדפדפן שלך. שום דבר מהם לא נשלח אלינו.',
+    },
+    {
+      heading: 'עם התחברות עם Google',
+      text: 'מ־Google אנחנו מקבלים רק את השם ומזהה של החשבון: לא כתובת מייל, לא תמונה ולא שום דבר אחר. בשרת נשמרים רק קוד מגובב (hash) של המזהה, כדי לזהות אותך בפעם הבאה, וההתקדמות שלך באתר, כדי שתופיע בכל מכשיר. השם נשמר רק במכשיר שלך.',
+    },
+    {
+      heading: 'דיווח על טעות ו"כתבו לנו"',
+      text: 'מה שכתבת נשלח בלי שם ובלי פרטים מזהים, ונמחק אחרי 90 יום.',
+    },
+    {
+      heading: 'מי רואה את המידע',
+      text: 'רק מפעיל האתר. המידע לא נמכר, לא נמסר לאחרים ולא משמש לפרסום. באתר אין פרסומות, אין עוגיות מעקב ואין כלי ניתוח תנועה. השרת פועל ב־Cloudflare.',
+    },
+    {
+      heading: 'מחיקה',
+      text: 'בהגדרות, "מחיקת ההתקדמות שלי" מוחקת את ההתקדמות מהחשבון ומכל המכשירים, ו"התנתקות" מוחקת אותה מהמכשיר. כדי למחוק גם את החשבון עצמו, כתבו לנו.',
+    },
+  ],
+  contactLabel: 'יצירת קשר:',
+  contact: 'my-apps-support@googlegroups.com',
+  updated: 'עודכן ב־19 בדצמבר 2026',
+} as const;

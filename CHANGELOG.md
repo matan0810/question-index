@@ -15,6 +15,7 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
   marks, plans and simulations live in the account and follow the student to every device,
   also offline; a first sign-in brings along what was saved on the device. The first letter of
   the name stands in for the settings button, and the settings show the name and "התנתקות".
+- A privacy page ("פרטיות" in the footer): what is kept, where, and how to erase it.
 
 ### Changed
 

@@ -225,3 +225,37 @@ section + section .home-university {
     grid-template-columns: 1fr;
   }
 }
+
+/* The privacy page: plain reading text. */
+.privacy {
+  max-inline-size: 680px;
+  padding-block: 24px;
+  line-height: 1.7;
+}
+.privacy h1 {
+  margin: 0 0 8px;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--dark);
+}
+.privacy h2 {
+  margin: 28px 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.privacy p {
+  margin: 0 0 8px;
+}
+.privacy-intro {
+  font-size: 17px;
+  color: var(--subdued);
+}
+.privacy-updated {
+  margin-block-start: 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.privacy a,
+.site-footer a {
+  color: var(--info);
+}
