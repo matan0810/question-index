@@ -1,5 +1,5 @@
 /**
- * The daily Reports workflow's middle step: turns the new reports wrangler printed into the
+ * The middle step of the daily Reports workflow, which runs in `matan0810/paperfetch`: turns the new reports wrangler printed into the
  * issue's body and the list of their ids, or writes nothing when there are none.
  *
  *   node scripts/reports-digest.ts <rows.json> <body.md> <ids.txt>

@@ -115,10 +115,10 @@ navigates the page to the Worker, which sends it to Google's sign-in page
 - The session token is kept in `localStorage`, readable by a script on the shared origin
   (`matan0810.github.io`), such as another of the owner's sites. It reaches study progress only,
   and the CSP keeps outside scripts off this site. A custom domain would close it.
-- The account id is a hash of the Google id without a secret salt: whoever holds the database
-  and a person's Google id could tell they have an account. The database holds no names.
-
-- Reports are anonymous until sign-in exists (issue #9, stage B): someone could send many
+- Every hash about a person is keyed by `ACCOUNT_PEPPER`, which lives only in Cloudflare. If
+  it were lost, every account would become unreachable (and be deleted after 24 months idle);
+  if it leaked together with the database, the hashes would be no stronger than a bare SHA-256.
+- Reports are anonymous by design, signed in or not: someone could send many
   from many addresses. The daily cap bounds it, and each report is read by a person.
 - KaTeX lays formulas out with inline style attributes, so the policy allows
   `style-src-attr 'unsafe-inline'`. Style attributes cannot run code; `<style>` elements and

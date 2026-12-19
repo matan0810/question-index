@@ -51,7 +51,7 @@ corrections need no release of the site.
    and the year of their first exam in it (`fromYear`), its `lecturer` (the name students
    know) and `summary` (the exam in one line), which the lecturer choice shows. A student who
    writes from "כתבו לנו" in the settings (a lecturer missing, a format that changed) arrives
-   as kind `message` in the daily reports issue.
+   as kind `message` in the daily reports issue, private, in `matan0810/paperfetch`.
 2. `npm run data:report` lists what a course's data still lacks. What is required and what is
    recommended: `DESIGN.md`, "Course data".
 3. Once a new course is published: `npm run data:pull`, then `node scripts/brand.ts` for its
@@ -77,7 +77,7 @@ corrections need no release of the site.
 | `shared/`               | What the site, the Worker and paperfetch share: the course document and its checks, reports                       |
 | `worker/`               | The Cloudflare Worker and its database (`SERVER.md`)                                                              |
 | `tests/e2e/`            | Browser test: `smoke.mjs` runs `steps/` in order (desktop, other contexts, phone, reports); `lib.mjs` the harness |
-| `.github/`              | `checks.yml`, `ci.yml`, `deploy.yml`, `deploy-worker.yml`, `reports.yml`, Dependabot                              |
+| `.github/`              | `checks.yml`, `ci.yml`, `deploy.yml`, `deploy-worker.yml`, Dependabot                                             |
 
 How work is done is in `CLAUDE.md`; what the product does and why in `DESIGN.md`; what it
 stores and how it is protected in `SECURITY.md`; every change in `CHANGELOG.md`. Planned work

@@ -415,9 +415,10 @@ are needed only for "משהו אחר"; words alone, with no answer tapped, are s
 owner, 2026-12-12). A second tap on an answer lets go of it. One button, "שליחה", waits for an
 answer or words, turns to "נשלח ✓" and the dialog closes by
 itself; at the hourly limit or with no connection, a line says so and the form stays for another
-try. Escape and a tap outside close it. Anonymous until sign-in exists (issue #9, stage B); then
-signing in will be asked first. The rules both ends check are in `shared/report.ts`; once a day the new reports become an
-issue (SERVER.md).
+try. Escape and a tap outside close it. A report is anonymous, signed in or not: it carries no
+account, name or address, and one quiet line under the words says so and asks for nothing
+personal ("נשלח ללא פרטים מזהים — נא לא להזין מידע אישי"). The rules both ends check are in
+`shared/report.ts`; once a day the new reports become a private issue (SERVER.md, "Reports").
 
 ### Study plan
 
