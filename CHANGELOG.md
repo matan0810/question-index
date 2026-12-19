@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-19
+
 ### Added
 
 - Each course can be open to everyone, to signed-in students only, to invited students only,
