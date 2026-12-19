@@ -16,7 +16,7 @@ server and its own sign-in; none depends on another.
   has had its time (below, "Deletion on time").
 - **A D1 database,** `pastpaper` (`worker/migrations/`, append-only): the courses, the
   reports, the accounts, sessions and progress (`0004_accounts.sql`, `0005_cleanup.sql`), the
-  courses' access and grants (`0006_access.sql`) and the counters behind the rate limits.
+  courses' access and grants (`0006_access.sql`, `0007_signed_in.sql`) and the counters behind the rate limits.
 - **What both ends check** lives in `shared/` (`report.ts`: the kinds, the caps, the parsing),
   so the site and the Worker run the same code. The Worker knows every real question from the
   published courses (`question_keys`): a report of anything else is refused.
@@ -46,7 +46,7 @@ writes courses.
   a minute; the list and every other course are `private, no-store`.
 - **Access** (DESIGN.md, "Course access") is checked from the session before anything else:
   401 for a guest, 403 without a grant, 404 for a closed course. Publishing never touches
-  `access` or `wording`; a new course starts `invited`.
+  `access` or `wording`; a new course starts `signed-in`.
 
 ## Accounts
 

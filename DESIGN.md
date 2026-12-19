@@ -1006,7 +1006,8 @@ syllabus is issue #24.
 ### Account
 
 Signing in is optional (the owner, 2026-12-18): a guest keeps everything on the device, as
-before. "התחברות" beside the settings signs in with Google, and nothing else: no other kind of
+before. "התחברות" beside the settings (on a phone, a round person icon, so the bar fits beside
+the course switcher) signs in with Google, and nothing else: no other kind of
 account, no password. Signed in, a circle with the first letter of the name stands in for the
 gear and opens the same settings, whose top shows the name and "התנתקות". There is no
 "connected" or "synced" status: syncing is silent.
@@ -1047,9 +1048,10 @@ rules in `shared/access.ts`, both ends check them):
 | `closed`    | nobody but the admin                 | not listed                    |
 
 and `wording`: `full` (the papers' wording for whoever opens it), `signed-in` (the wording for
-signed-in students, the summary for guests) or `summary` (the summary only). A course the
-server has never seen before is `invited` until the admin opens it; publishing never changes
-either setting.
+signed-in students, the summary for guests) or `summary` (the summary only). Every course is
+for signed-in students (the owner, 2026-12-19): the courses there were then, and every course
+published for the first time, start `signed-in`; only the owner adds courses. Publishing never
+changes either setting.
 
 - **A locked course** opens a page of its own at its address: for a guest, "הקורס פתוח למחוברים"
   with a sign-in link that comes back to it; signed in without a grant, "הקורס פתוח בהרשאה"
@@ -1065,7 +1067,8 @@ either setting.
 
 ### Admin screen
 
-`#/admin`, linked from the settings ("מסך ניהול") for the admin only: an account whose code is
+`#/admin`, reached from a shield icon ("מסך ניהול") in the top bar, beside the settings, shown
+to the admin only: an account whose code is
 in the Worker's `ADMIN_USERS` (SERVER.md, "Admin"). Anyone else who opens the address gets "המסך הזה
 למנהל האתר בלבד." and nothing from the server. It holds:
 

@@ -776,6 +776,22 @@ button.filter-chip[aria-expanded='true'] {
 .sign-in:hover {
   color: var(--dark);
 }
+.sign-in svg {
+  display: none;
+}
+@media (max-width: 600px) {
+  .sign-in {
+    justify-content: center;
+    inline-size: 38px;
+    padding: 0;
+  }
+  .sign-in svg {
+    display: block;
+  }
+  .sign-in-word {
+    display: none;
+  }
+}
 /* Signed in, the first letter of the name stands in for the gear. */
 .account-button {
   background: var(--course, var(--info));

@@ -53,6 +53,7 @@ const ICONS = {
   ],
   calendar: [{ rect: [4, 5, 16, 15, 3] }, { path: 'M4 10h16M9 3v4M15 3v4' }],
   user: [{ circle: [12, 8, 4] }, { path: 'M4 21c1-4 4-6 8-6s7 2 8 6' }],
+  shield: [{ path: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z' }, { path: 'M9 12l2 2 4-4' }],
   chevronDown: [{ path: 'M6 9l6 6 6-6' }],
   chevronStart: [{ path: 'M9 6l6 6-6 6' }],
   chevronEnd: [{ path: 'M15 6l-6 6 6 6' }],

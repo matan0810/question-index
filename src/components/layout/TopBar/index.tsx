@@ -6,6 +6,7 @@ import ShareButton from './ShareButton';
 import Settings, { type SettingsProgress, type SettingsReserved } from '../Settings';
 import { useAccount } from '../../../hooks/useAccount';
 import SignIn from './SignIn';
+import Icon from '../../ui/Icon';
 
 interface Props {
   /** Absent on the course picker: the bar then has the brand and the settings only. */
@@ -41,6 +42,16 @@ export default function TopBar({ course, courseId, progress, showGuide, reserved
           {...(reserved ? { reserved } : {})}
           {...(courseId ? { courseId } : {})}
         />
+        {account?.admin && (
+          <Link
+            to="/admin"
+            className="icon-button"
+            aria-label={STRINGS.adminLink}
+            title={STRINGS.adminLink}
+          >
+            <Icon name="shield" size={19} />
+          </Link>
+        )}
       </div>
     </header>
   );

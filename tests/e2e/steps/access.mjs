@@ -43,7 +43,7 @@ export async function run(ctx) {
   );
   step('access: a private course is locked for a guest, then asks for the account code');
 
-  // The settings show the code, and the admin the way to the admin screen. The owner's
+  // The settings show the code, and the top bar the admin's way to the admin screen. The owner's
   // account is made the admin, and the site learns it when it opens again.
   held.admin = true;
   await page.goto(url);
@@ -52,7 +52,9 @@ export async function run(ctx) {
   await page.getByRole('button', { name: 'החשבון וההגדרות' }).click();
   const sheet = page.getByRole('dialog');
   assert.equal(await sheet.locator('.settings-account code').innerText(), ACCOUNT_CODE);
-  await sheet.getByRole('link', { name: 'מסך ניהול' }).click();
+  await page.keyboard.press('Escape');
+  await sheet.waitFor({ state: 'detached' });
+  await page.locator('.top-bar').getByRole('link', { name: 'מסך ניהול' }).click();
   await page.getByRole('heading', { level: 1, name: 'מסך ניהול' }).waitFor();
   assert.ok(page.url().endsWith('#/admin'), 'the admin screen has its own address');
   const course = page.locator('.admin-course').first();

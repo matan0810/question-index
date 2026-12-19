@@ -28,6 +28,22 @@ export async function run(ctx) {
   await phoneGuide.getByRole('button', { name: 'דלגו' }).click();
   await phone.locator('.guide').waitFor({ state: 'detached' });
   step('phone: the guide fits, its card below the lit part, and skips');
+
+  // The top bar of a guest: the tools never ride over the course switcher, down to 360.
+  for (const width of [390, 360]) {
+    await phone.setViewportSize({ width, height: 844 });
+    const [tools, switcher] = await Promise.all([
+      phone.locator('.top-bar-tools').boundingBox(),
+      phone.locator('.course-switcher-button').boundingBox(),
+    ]);
+    assert.ok(tools && switcher, 'the bar has its tools and the switcher');
+    assert.ok(
+      tools.x + tools.width <= switcher.x,
+      `${width}px: the tools end at ${tools.x + tools.width}, the switcher starts at ${switcher.x}`,
+    );
+  }
+  await phone.setViewportSize(screen);
+  step('phone: the top bar of a guest fits, nothing over the course switcher');
   for (const [id, label] of TABS) {
     await phone.goto(`${url}#/course/discrete?tab=${id}`);
     await phone.getByRole('heading', { level: 1 }).waitFor();

@@ -9,7 +9,17 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- Every course is for signed-in students: a guest sees the list, each course with its lock,
+  and signs in to open one. A course added later starts the same way.
+- On a phone, "התחברות" is a round person icon, so the top bar fits beside the course
+  switcher.
+- The admin screen is reached from a shield icon in the top bar, shown to the admin only.
+
 ### Fixed
+
+- On a phone, the guest's top bar no longer rides over the course switcher.
 
 - A new screen (the privacy page, a course, the admin screen) opens at its top, not where
   the last one was scrolled to.
