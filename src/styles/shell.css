@@ -759,38 +759,19 @@ button.filter-chip[aria-expanded='true'] {
   }
 }
 
-/* For a guest, beside the settings: the way into an account. */
+/* For a guest, beside the settings: the way into an account, a round icon like the gear. */
 .sign-in {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  inline-size: 38px;
   block-size: 38px;
-  padding-inline: 14px;
   border-radius: 99px;
   background: var(--well);
   color: var(--text);
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
 }
 .sign-in:hover {
   color: var(--dark);
-}
-.sign-in svg {
-  display: none;
-}
-@media (max-width: 600px) {
-  .sign-in {
-    justify-content: center;
-    inline-size: 38px;
-    padding: 0;
-  }
-  .sign-in svg {
-    display: block;
-  }
-  .sign-in-word {
-    display: none;
-  }
 }
 /* Signed in, the first letter of the name stands in for the gear. */
 .account-button {

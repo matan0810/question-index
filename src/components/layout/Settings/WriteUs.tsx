@@ -5,6 +5,7 @@ import { useAddressedPanel } from '../../../hooks/useAddressedPanel';
 import { useSend } from '../../../hooks/useSend';
 import { STRINGS } from '../../../strings';
 import Dialog from '../../ui/Dialog';
+import Icon from '../../ui/Icon';
 import SendFooter from '../../ui/SendFooter';
 
 /** The address of "כתבו לנו" (`?write=1`): Back closes it. */
@@ -16,8 +17,10 @@ export default function WriteUs({ course }: { course: string }) {
   const { open, show, close } = useAddressedPanel(WRITE_PARAM);
   return (
     <>
-      <button type="button" className="settings-link" onClick={show}>
+      <button type="button" className="settings-action" onClick={show}>
+        <Icon name="chat" size={18} />
         {STRINGS.writeUs}
+        <Icon name="chevronEnd" size={16} className="settings-action-go" />
       </button>
       {open && <WriteDialog course={course} onClose={close} />}
     </>

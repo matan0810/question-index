@@ -1,5 +1,6 @@
 import { STRINGS, versionText } from '../../../strings';
 import { APP_VERSION } from '../../../version';
+import Icon from '../../ui/Icon';
 import WriteUs from './WriteUs';
 
 const MARK = `${import.meta.env.BASE_URL}favicon.svg`;
@@ -23,12 +24,18 @@ export default function About({ showGuide, course }: Props) {
         </div>
       </div>
       <p>{STRINGS.aboutBody}</p>
-      {showGuide && (
-        <button type="button" className="settings-link" onClick={showGuide}>
-          {STRINGS.settingsGuide}
-        </button>
+      {(showGuide || course) && (
+        <div className="settings-actions">
+          {showGuide && (
+            <button type="button" className="settings-action" onClick={showGuide}>
+              <Icon name="book" size={18} />
+              {STRINGS.settingsGuide}
+              <Icon name="chevronEnd" size={16} className="settings-action-go" />
+            </button>
+          )}
+          {course && <WriteUs course={course} />}
+        </div>
       )}
-      {course && <WriteUs course={course} />}
       <p className="settings-note">{versionText(APP_VERSION)}</p>
     </section>
   );

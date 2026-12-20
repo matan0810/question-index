@@ -33,7 +33,9 @@ export default function LockedCourse({ lock, name }: { lock: Lock; name: string 
     <div className="home-page">
       <TopBar />
       <main className="locked">
-        <Icon name="lock" size={28} className="locked-icon" />
+        <span className="locked-icon">
+          <Icon name="lock" size={26} />
+        </span>
         <p className="locked-course">{name}</p>
         <h1>{grant ? STRINGS.lockedGrantTitle : STRINGS.lockedSignInTitle}</h1>
         {!grant && (
@@ -52,6 +54,7 @@ export default function LockedCourse({ lock, name }: { lock: Lock; name: string 
           </div>
         )}
         <Link to="/" className="locked-back">
+          <Icon name="chevronStart" size={16} />
           {STRINGS.lockedBack}
         </Link>
       </main>

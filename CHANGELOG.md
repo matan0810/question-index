@@ -9,6 +9,16 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- The settings' choices are small segmented controls in rows, and "הנתונים שלי" is a short list
+  of actions instead of large buttons.
+- In "אודות", "הצגת המדריך שוב" and "כתבו לנו" are two rows with icons instead of links run
+  together.
+- For a guest, "התחברות" in the top bar is a round person icon beside the gear.
+- The screen of a locked course is one card: the lock in a circle, the course, what is needed,
+  the action and a quiet way back.
+
 ## [1.18.1] - 2026-12-20
 
 ### Changed

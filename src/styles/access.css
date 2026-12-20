@@ -66,21 +66,36 @@
   color: var(--dark);
 }
 
-/* The screen of a course that is not open to this student. */
+/* The screen of a course that is not open to this student: one quiet card under the bar. */
 .locked {
   display: grid;
   justify-items: center;
-  /* The page stretches main to fill the screen; the block stays together at its top. */
-  align-content: start;
   gap: 10px;
-  max-inline-size: 560px;
-  margin-inline: auto;
-  padding-block: 56px 24px;
+  inline-size: min(440px, calc(100% - 32px));
+  margin: 48px auto 24px;
+  padding: 36px 28px 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow-soft);
   text-align: center;
   line-height: 1.6;
 }
+/* The page stretches its main to fill the screen; this card keeps its own height, and the
+   space below it pushes the footer down. */
+.home-page .locked {
+  flex: none;
+  margin-block-end: auto;
+}
 .locked-icon {
-  color: var(--muted);
+  display: grid;
+  place-items: center;
+  inline-size: 60px;
+  block-size: 60px;
+  margin-block-end: 6px;
+  border-radius: 50%;
+  background: var(--well);
+  color: var(--dark);
 }
 .locked-course {
   margin: 0;
@@ -89,8 +104,8 @@
   color: var(--subdued);
 }
 .locked h1 {
-  margin: 0;
-  font-size: 28px;
+  margin: 0 0 8px;
+  font-size: 26px;
   font-weight: 900;
   color: var(--dark);
 }
@@ -101,23 +116,38 @@
   display: grid;
   justify-items: center;
   gap: 12px;
-  margin-block-start: 8px;
 }
 .locked-action {
   display: inline-flex;
   align-items: center;
-  block-size: 42px;
-  padding-inline: 20px;
-  border-radius: 99px;
+  justify-content: center;
+  min-inline-size: 220px;
+  block-size: 44px;
+  padding-inline: 22px;
+  border-radius: var(--radius-control);
   background: var(--action);
   color: var(--action-text);
   font-weight: 700;
   text-decoration: none;
 }
+.locked-action:hover {
+  filter: brightness(1.08);
+}
 .locked-back {
-  margin-block-start: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-block-start: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
   font-size: 14px;
-  color: var(--info);
+  font-weight: 600;
+  color: var(--subdued);
+  text-decoration: none;
+}
+.locked-back:hover {
+  background: var(--well);
+  color: var(--dark);
 }
 
 /* The admin screen: counts, courses, reports. Plain and dense; only the owner sees it. */

@@ -1014,8 +1014,8 @@ syllabus is issue #24.
 ### Account
 
 Signing in is optional (the owner, 2026-12-18): a guest keeps everything on the device, as
-before. "התחברות" beside the settings (on a phone, a round person icon, so the bar fits beside
-the course switcher) signs in with Google, and nothing else: no other kind of
+before. A round person icon beside the settings, named "התחברות" (the owner, 2026-12-20: an
+icon, not the word), signs in with Google, and nothing else: no other kind of
 account, no password. Signed in, a circle with the first letter of the name stands in for the
 gear and opens the account menu (the owner, 2026-12-19, like a browser's profile menu): the
 name, "הגדרות", "מסך ניהול" for the admin (not on

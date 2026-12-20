@@ -280,6 +280,110 @@
   color: var(--subdued);
 }
 
+/* Inside a part: each setting a row, its name at the start and a small segmented choice at
+   the end; the selected option a raised chip, not a black block (the owner, 2026-12-20). */
+.settings-part .settings-row {
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--row-divider);
+}
+.settings-part .settings-row:last-of-type {
+  border-bottom: 0;
+}
+.settings-part .settings-row.is-stacked {
+  flex-direction: row;
+  align-items: center;
+}
+.settings-part .settings-row.is-stacked .theme-choice {
+  display: inline-flex;
+}
+.settings-part .settings-row.is-stacked .theme-choice button {
+  flex: none;
+  padding-inline: 12px;
+}
+.settings-part .theme-choice {
+  padding: 3px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--well);
+}
+.settings-part .theme-choice button {
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--subdued);
+}
+.settings-part .theme-choice button[aria-pressed='true'] {
+  background: var(--card-bg);
+  color: var(--dark);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 14%);
+}
+.settings-part .settings-erase {
+  padding: 5px 12px;
+  font-size: 14px;
+}
+/* My data: a list of actions, one a row, the erases in red, rather than a cloud of pills. */
+.settings-part .settings-data-actions {
+  flex-direction: column;
+  gap: 0;
+  margin-block-start: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.settings-part .settings-data-actions .settings-erase {
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: start;
+}
+.settings-part .settings-data-actions .settings-erase + .settings-erase {
+  border-block-start: 1px solid var(--row-divider);
+}
+.settings-part .settings-data-actions .settings-erase:hover {
+  background: var(--hover-bg);
+}
+/* A short list of things to open (the guide, a message to the site): rows, not links. */
+.settings-actions {
+  display: flex;
+  flex-direction: column;
+  margin-block: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.settings-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+}
+.settings-action + .settings-action {
+  border-block-start: 1px solid var(--row-divider);
+}
+.settings-action:hover {
+  background: var(--hover-bg);
+  color: var(--dark);
+}
+.settings-action svg {
+  flex: none;
+  color: var(--subdued);
+}
+.settings-action-go {
+  margin-inline-start: auto;
+}
+
 /* On a phone it rises from the bottom, like the filters: the list of parts, then a part in
    its place, with a way back to the list. */
 @media (max-width: 600px) {
