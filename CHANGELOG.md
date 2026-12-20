@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.18.2] - 2026-12-20
+
 ### Added
 
 - The home page shows how far you are in each course you started: a bar of the questions done
