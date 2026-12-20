@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.18.3] - 2026-12-20
+
 ### Changed
 
 - In the settings, "My data" shows its download and erase as rows with icons, like "About".
