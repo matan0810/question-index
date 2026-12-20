@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.18.1] - 2026-12-20
+
 ### Changed
 
 - The letter of a signed-in account opens a menu: the name, "הגדרות", "מסך ניהול" for the
