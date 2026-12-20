@@ -255,6 +255,15 @@
 .settings-erase.settings-download:hover {
   border-color: var(--text);
 }
+.settings-account-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--dark);
+  overflow-wrap: anywhere;
+}
+.settings-section .settings-account-note {
+  margin-block-start: 10px;
+}
 .settings-brand {
   display: flex;
   align-items: center;

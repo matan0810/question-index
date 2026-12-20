@@ -11,8 +11,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
-- The letter of a signed-in account opens a menu: the name and the account code, "הגדרות",
-  "מסך ניהול" for the site's admin, and "התנתקות". The shield in the top bar is gone.
+- The letter of a signed-in account opens a menu: the name, "הגדרות", "מסך ניהול" for the
+  site's admin, and "התנתקות". The shield in the top bar is gone. The account code moved to the
+  settings' own part, "החשבון".
 - The settings are a window with a list of their parts beside the part chosen; on a phone, the
   list, and each part in its place with a way back.
 - The admin screen's way back is a round arrow before its heading.

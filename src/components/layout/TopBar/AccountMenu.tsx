@@ -4,11 +4,10 @@ import { signOut } from '../../../account/sync';
 import { initial, type Account } from '../../../account/session';
 import { useSettingsAddress } from '../../../hooks/useSettingsAddress';
 import { STRINGS } from '../../../strings';
-import CopyCode from '../../ui/CopyCode';
 import Icon from '../../ui/Icon';
 
 // The signed-in student's letter, and what it opens (the owner, 2026-12-19, like a browser's
-// profile menu): the name and the account code, the settings, the admin screen for the admin,
+// profile menu): the name, the settings, the admin screen for the admin,
 // and the way out. Escape, a press outside or a choice closes it.
 export default function AccountMenu({ account }: { account: Account }) {
   const [open, setOpen] = useState(false);
@@ -59,12 +58,6 @@ export default function AccountMenu({ account }: { account: Account }) {
             </span>
             <div>
               <b>{account.name}</b>
-              {account.code && (
-                <span className="account-menu-code">
-                  {STRINGS.accountCodeShort}
-                  <CopyCode code={account.code} label={STRINGS.accountCode} quiet />
-                </span>
-              )}
             </div>
           </div>
           <button

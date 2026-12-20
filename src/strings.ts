@@ -75,6 +75,8 @@ export const STRINGS = {
   signOut: 'התנתקות',
   accountCode: 'קוד החשבון',
   accountCodeShort: 'קוד',
+  settingsAccount: 'החשבון',
+  accountCodeNote: 'הקוד מזהה את החשבון. שולחים אותו למפעיל האתר כדי לקבל גישה לקורס.',
   copy: 'העתקה',
   copied: 'הועתק',
   adminLink: 'מסך ניהול',

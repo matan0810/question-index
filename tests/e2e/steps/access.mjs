@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { ACCOUNT_CODE, COURSES } from '../lib.mjs';
+import { ACCOUNT_CODE, COURSES, openSettings } from '../lib.mjs';
 
 // Course access (issue #26): a private course is listed with its lock, opens to nobody
 // before sign-in, then asks a signed-in student for their code; the admin lets them in from
@@ -60,13 +60,22 @@ export async function run(ctx) {
   await page.reload();
   await page.locator('.course-card').first().waitFor();
   const circle = page.getByRole('button', { name: 'החשבון וההגדרות' });
-  await circle.click();
   const menu = page.locator('.account-menu');
-  assert.equal(await menu.locator('code').innerText(), ACCOUNT_CODE);
+  // The code is in the settings' own part for the account, not in the menu.
+  await circle.click();
+  assert.equal(await menu.locator('code').count(), 0, 'the menu does not show the code');
+  await page.keyboard.press('Escape');
+  await menu.waitFor({ state: 'detached' });
+  const sheet = await openSettings(page, 'החשבון');
+  assert.equal(await sheet.locator('.copy-code code').innerText(), ACCOUNT_CODE);
+  assert.match(page.url(), /settings=account/);
   await page.evaluate(() => navigator.clipboard.writeText(''));
-  await menu.getByRole('button', { name: 'העתקה' }).click();
-  await menu.getByRole('button', { name: 'הועתק' }).waitFor();
+  await sheet.getByRole('button', { name: 'העתקה' }).click();
+  await sheet.getByRole('button', { name: 'הועתק' }).waitFor();
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), ACCOUNT_CODE);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !/[?&]settings=/.test(location.hash));
+  await circle.click();
   // The bar itself holds only the letter: the admin screen is in its menu.
   assert.equal(await page.locator('.top-bar > .top-bar-tools > a[href*="admin"]').count(), 0);
   await page.mouse.click(5, 400);

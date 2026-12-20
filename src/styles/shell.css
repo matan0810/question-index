@@ -848,13 +848,6 @@ button.filter-chip[aria-expanded='true'] {
   font-weight: 800;
   color: var(--action-text);
 }
-.account-menu-code {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--subdued);
-}
 .account-menu-item {
   display: flex;
   align-items: center;

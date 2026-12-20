@@ -15,6 +15,7 @@ import DownloadData from './DownloadData';
 import EraseProgress from './EraseProgress';
 import ProgressSettings, { type SettingsProgress } from './ProgressSettings';
 import ReservedSettings, { type SettingsReserved } from './ReservedSettings';
+import AccountSettings from './AccountSettings';
 import ThemeChoice from './ThemeChoice';
 import WordingChoice from './WordingChoice';
 
@@ -33,10 +34,11 @@ interface Props {
 }
 
 const PARTS: Record<SettingsSection, { label: string; icon: IconName }> = {
+  account: { label: STRINGS.settingsAccount, icon: 'user' },
   look: { label: STRINGS.settingsLook, icon: 'sun' },
   reserved: { label: STRINGS.reservedTitle, icon: 'lock' },
   progress: { label: STRINGS.settingsProgressNav, icon: 'check' },
-  data: { label: STRINGS.settingsData, icon: 'user' },
+  data: { label: STRINGS.settingsData, icon: 'document' },
   about: { label: STRINGS.settingsAbout, icon: 'info' },
 };
 
@@ -48,14 +50,19 @@ export default function Settings({ progress, showGuide, reserved, courseId, acco
   const ref = useModal(open);
   const phone = useMediaQuery(PHONE_QUERY);
   const offered = SETTINGS_SECTIONS.filter(
-    (s) => (s !== 'reserved' || reserved) && (s !== 'progress' || progress),
+    (s) =>
+      (s !== 'account' || account) &&
+      (s !== 'reserved' || reserved) &&
+      (s !== 'progress' || progress),
   );
   const chosen = settingsSection(value, offered);
-  // A wide window always shows a part, the first unless one is named.
+  // A wide window always shows a part, the look unless one is named (the account is a step
+  // away, not what the settings are opened for).
   const shown = chosen ?? (phone ? null : 'look');
   const signedIn = !!account;
 
   const part: Record<SettingsSection, () => ReactNode> = {
+    account: () => account && <AccountSettings account={account} />,
     look: () => (
       <section className="settings-section">
         <h3>{STRINGS.settingsLook}</h3>

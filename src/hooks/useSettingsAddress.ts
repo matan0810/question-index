@@ -3,7 +3,14 @@ import { useAddressedPanel } from './useAddressedPanel';
 export const SETTINGS_PARAM = 'settings';
 
 /** The settings' parts, in the order their list shows them. */
-export const SETTINGS_SECTIONS = ['look', 'reserved', 'progress', 'data', 'about'] as const;
+export const SETTINGS_SECTIONS = [
+  'account',
+  'look',
+  'reserved',
+  'progress',
+  'data',
+  'about',
+] as const;
 export type SettingsSection = (typeof SETTINGS_SECTIONS)[number];
 
 /** The part an address names, if it is one of those offered here; otherwise none. */

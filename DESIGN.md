@@ -111,7 +111,7 @@ opening its ladder in Practice.
 On a phone the bar goes, so the tabs stay on the first screen.
 
 The settings are a window of parts (the owner, 2026-12-19: option B): a list at the start,
-"מראה", "מבחנים לסימולציה" and "ההתקדמות בקורס" (in a course), "הנתונים שלי" and "אודות", and
+"החשבון" (signed in: the name and the account code with a copy button; the owner, 2026-12-19: the code is not in the menu), "מראה", "מבחנים לסימולציה" and "ההתקדמות בקורס" (in a course), "הנתונים שלי" and "אודות", and
 the part chosen beside it, the first unless one is named; the window keeps its height as the
 parts change. On a phone it rises from the bottom (at once, when the device asks for less
 motion) with the list alone, and a part takes the list's place with a way back to it. Its
@@ -1018,7 +1018,7 @@ before. "התחברות" beside the settings (on a phone, a round person icon, s
 the course switcher) signs in with Google, and nothing else: no other kind of
 account, no password. Signed in, a circle with the first letter of the name stands in for the
 gear and opens the account menu (the owner, 2026-12-19, like a browser's profile menu): the
-name and the account code with a copy button, "הגדרות", "מסך ניהול" for the admin (not on
+name, "הגדרות", "מסך ניהול" for the admin (not on
 the admin screen itself), and "התנתקות". Escape, a press outside or a choice closes it. There is no
 "connected" or "synced" status: syncing is silent.
 
@@ -1070,7 +1070,7 @@ changes either setting.
   with a copy button and "שליחה במייל" (a mail to the support group with the code in it). No
   content of the course is sent.
 - **The account code** (`xxxx-xxxx-xxxx`, the first 12 hex digits of the stored account id) is
-  in the settings with a copy button, under the name. It is not a secret and signs nobody in:
+  in the settings' part "החשבון" with a copy button, under the name. It is not a secret and signs nobody in:
   it only names the account to the admin.
 - **Saved progress of a course that became locked stays whole** on the device and in the
   account, and is in "הורדת הנתונים שלי"; it is shown again once the course opens.
