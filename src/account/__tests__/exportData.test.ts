@@ -41,4 +41,15 @@ describe('the download of my data', () => {
   it('names the file by the day', () => {
     expect(exportFileName(AT)).toBe('pastpaper-data-2026-12-19.json');
   });
+
+  it("names the file by the device's day, not the day in UTC", () => {
+    const zone = process.env.TZ;
+    process.env.TZ = 'Asia/Jerusalem';
+    try {
+      // Half past midnight in Israel is still the day before in UTC.
+      expect(exportFileName(new Date(2026, 11, 20, 0, 30))).toBe('pastpaper-data-2026-12-20.json');
+    } finally {
+      process.env.TZ = zone;
+    }
+  });
 });

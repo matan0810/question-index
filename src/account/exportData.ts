@@ -1,3 +1,4 @@
+import { dayOf } from '../utils/days';
 import { SAVED, SAVED_PREFIX } from '../utils/savedKeys';
 import { parseAccount } from './session';
 
@@ -39,6 +40,5 @@ export function buildExport(
   return `${JSON.stringify(file, null, 2)}\n`;
 }
 
-/** The file's name, by the day it was made. */
-export const exportFileName = (at: Date): string =>
-  `pastpaper-data-${at.toISOString().slice(0, 10)}.json`;
+/** The file's name, by the day it was made on the device's clock. */
+export const exportFileName = (at: Date): string => `pastpaper-data-${dayOf(at)}.json`;
