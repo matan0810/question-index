@@ -137,10 +137,21 @@ describe('signing out', () => {
     store.set('pastpaper:progress_1', 'p');
     store.set('pastpaper:theme', '"dark"');
     store.set('pastpaper:pending', JSON.stringify({ progress_1: 'p' }));
-    await signOut();
+    expect(await signOut()).toBe(true);
     expect(account).toEqual({ progress_1: 'p' });
     expect([...store.keys()]).toEqual(['pastpaper:theme']);
     expect(calls.at(-1)).toMatchObject({ method: 'POST', path: '/auth/signout' });
+  });
+
+  it('offline, with changes not yet sent: stays signed in and keeps them', async () => {
+    signedIn();
+    store.set('pastpaper:progress_1', 'p');
+    store.set('pastpaper:pending', JSON.stringify({ progress_1: 'p' }));
+    down = true;
+    expect(await signOut()).toBe(false);
+    expect(store.has('pastpaper:account')).toBe(true);
+    expect(store.get('pastpaper:progress_1')).toBe('p');
+    expect(store.has('pastpaper:pending')).toBe(true);
   });
 });
 

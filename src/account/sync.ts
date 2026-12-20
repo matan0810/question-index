@@ -159,13 +159,21 @@ function clearDevice(): void {
   rereadAll();
 }
 
-/** Signs out: what waits is sent first, then the device keeps nothing of the account. */
-export async function signOut(): Promise<void> {
+/**
+ * Signs out: what waits is sent first, then the device keeps nothing of the account. False,
+ * and still signed in, when what waits could not be sent: clearing the device then would lose
+ * it (the owner, 2026-12-20).
+ */
+export async function signOut(): Promise<boolean> {
   await flush();
+  // The session had ended elsewhere: signed out already, and the device keeps what it has.
+  if (!readAccount()) return true;
+  if (Object.keys(readPending()).length) return false;
   await call('POST', '/auth/signout');
   saveAccount(undefined);
   clearDevice();
   announce();
+  return true;
 }
 
 /**

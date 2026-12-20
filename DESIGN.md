@@ -1051,7 +1051,9 @@ the admin screen itself), and "התנתקות". Escape, a press outside or a cho
   format, the years): the account's wins, and the device's goes up only where the account has
   none.
 - **Signing out** sends what waits, ends the session on the server, and removes the account's
-  progress from the device; the settings stay.
+  progress from the device; the settings stay. When what waits cannot be sent (no connection),
+  it stays signed in and keeps it, and the menu says "אין חיבור, נסו שוב" (the owner,
+  2026-12-20): signing out then would lose the latest changes.
 - **The name** (the first name Google gives, at most 40 characters) is kept on the device only;
   the server keeps an HMAC of the Google id (SERVER.md, "The pepper") and nothing else about
   the person. No picture.

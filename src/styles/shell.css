@@ -851,6 +851,16 @@ button.filter-chip[aria-expanded='true'] {
 .account-menu-item .icon {
   color: var(--subdued);
 }
+/* Sign-out could not send what waits (the owner, 2026-12-20). Empty, it takes no room. */
+.account-menu-note {
+  margin: 0;
+  padding-inline: 10px;
+  font-size: 14px;
+  color: var(--danger);
+}
+.account-menu-note:not(:empty) {
+  padding-block: 4px 8px;
+}
 @media (max-width: 600px) {
   .account-menu {
     position: fixed;

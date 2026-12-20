@@ -15,6 +15,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Fixed
 
+- Signing out without a connection no longer loses the changes not yet sent: it stays signed
+  in and says there is no connection.
 - The downloaded data file is named by the device's date; after midnight in Israel it carried the day before.
 
 ## [1.18.2] - 2026-12-20

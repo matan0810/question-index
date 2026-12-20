@@ -208,12 +208,13 @@ export function harness(browser, problems) {
     const page = await context.newPage();
     page.on('pageerror', (error) => problems.push(`${tag}: ${error.message}`));
     // The reports step meets the hourly limit, another step finds the server down, and the
-    // access step is refused a locked course and an unknown code, on purpose; the browser
-    // logs those answers itself.
+    // access step is refused a locked course and an unknown code, the account step signs out
+    // with the server out of reach, on purpose; the browser logs those answers itself.
     const expected = (text) =>
       (tag === 'reports' && /status of 429/.test(text)) ||
       (tag === 'access' && /status of 40[134]/.test(text)) ||
-      (tag === 'server down' && /status of 503/.test(text));
+      (tag === 'server down' && /status of 503/.test(text)) ||
+      (tag === 'account' && /net::ERR_FAILED/.test(text));
     page.on(
       'console',
       (m) =>

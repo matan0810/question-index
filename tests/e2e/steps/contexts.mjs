@@ -141,9 +141,19 @@ export async function run(ctx) {
   // Signing out keeps the account; deleting it takes it, its progress and this device's copy.
   await ap.keyboard.press('Escape');
   await sheet.waitFor({ state: 'hidden' });
+  // Offline, with a change not yet sent: it stays signed in and keeps the change.
+  await ap.route('**/me/data', (route) => route.abort());
+  await ap.evaluate(() =>
+    localStorage.setItem('pastpaper:pending', JSON.stringify({ progress_80181: '["late"]' })),
+  );
   await circle.click();
   await menu.getByRole('button', { name: 'התנתקות' }).click();
+  await menu.getByRole('status').getByText('אין חיבור, נסו שוב').waitFor();
+  assert.notEqual(await ap.evaluate(() => localStorage.getItem('pastpaper:pending')), null);
+  await ap.unroute('**/me/data');
+  await menu.getByRole('button', { name: 'התנתקות' }).click();
   await ap.getByRole('link', { name: 'התחברות', exact: true }).waitFor();
+  assert.equal(held.data.get('progress_80181'), '["late"]', 'the change waiting was sent');
   assert.equal(await ap.evaluate(() => localStorage.getItem('pastpaper:account')), null);
   assert.ok(held.data.size > 0, 'signing out keeps the account');
   await ap.getByRole('link', { name: 'התחברות', exact: true }).click();

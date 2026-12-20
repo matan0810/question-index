@@ -11,6 +11,7 @@ import Icon from '../../ui/Icon';
 // and the way out. Escape, a press outside or a choice closes it.
 export default function AccountMenu({ account }: { account: Account }) {
   const [open, setOpen] = useState(false);
+  const [offline, setOffline] = useState(false);
   const menuId = useId();
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -42,7 +43,10 @@ export default function AccountMenu({ account }: { account: Account }) {
         ref={button}
         type="button"
         className="icon-button account-button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          setOffline(false);
+          setOpen((o) => !o);
+        }}
         aria-label={STRINGS.accountLabel}
         title={STRINGS.accountLabel}
         aria-expanded={open}
@@ -81,13 +85,15 @@ export default function AccountMenu({ account }: { account: Account }) {
             type="button"
             className="account-menu-item"
             onClick={() => {
-              setOpen(false);
-              void signOut();
+              void signOut().then((out) => (out ? setOpen(false) : setOffline(true)));
             }}
           >
             <Icon name="signOut" size={18} />
             {STRINGS.signOut}
           </button>
+          <p className="account-menu-note" role="status">
+            {offline ? STRINGS.signOutOffline : ''}
+          </p>
         </div>
       )}
     </div>
