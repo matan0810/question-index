@@ -50,7 +50,9 @@ writes courses.
 
 ## Accounts
 
-Sign-in with Google only (DESIGN.md, "Account"; SECURITY.md for what is kept):
+Sign-in with Google only (DESIGN.md, "Account"; SECURITY.md for what is kept), by the
+owner's one method for every site (the template's `SERVER.md`, part 2, "Sign-in"). Where this
+Worker still differs from it is listed in issue #25:
 
 1. "התחברות" on the site opens `GET /auth/google?back=<hash path>`. The Worker keeps a one-time
    state (its hash) and a PKCE verifier for 10 minutes and sends the browser to Google, asking

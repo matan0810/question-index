@@ -152,6 +152,11 @@ Checks green, browser checked when the UI changed, CHANGELOG updated, pushed to 
 - Files a user downloads are safe: CSV cells that start like a formula are escaped; file
   names cannot climb folders or hide their type.
 - Secrets live in the hosting platform's secret store, never in the repository.
+- **Sign-in is one method on every site** (the owner, 2026-12-20): Google through the site's
+  own Worker, as the template's `SERVER.md`, part 2, "Sign-in" sets out: the code flow with
+  PKCE, a one-time code home (never a token in an address), every hash keyed by the Worker's
+  pepper, no name or email kept, deletion on time and on request, a privacy page. A site with
+  no accounts has no sign-in; none invents another.
 - Supply chain: `ignore-scripts=true` in `.npmrc`, `npm ci` from the lockfile, `npm audit`
   blocks high advisories in runtime dependencies.
 - CI: read-only permissions by default, more only for the job that needs it; checkouts do
