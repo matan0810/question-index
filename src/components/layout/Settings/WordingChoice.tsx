@@ -9,7 +9,7 @@ export default function WordingChoice() {
     { value: 'short', label: STRINGS.wordingChoiceShort },
   ];
   return (
-    <div className="settings-row is-stacked">
+    <div className="settings-row">
       <span>{STRINGS.settingsWording}</span>
       <span className="theme-choice" role="group" aria-label={STRINGS.settingsWording}>
         {options.map((o) => (

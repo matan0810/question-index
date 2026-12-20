@@ -11,7 +11,7 @@ export default function ThemeChoice() {
     { value: 'dark', icon: 'moon', label: STRINGS.themeDark },
   ] as const;
   return (
-    <div className="settings-row is-stacked">
+    <div className="settings-row">
       <span>{STRINGS.settingsTheme}</span>
       <span className="theme-choice" role="group" aria-label={STRINGS.settingsTheme}>
         {options.map((o) => (

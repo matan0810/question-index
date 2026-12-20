@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { deleteAccount, eraseProgress } from '../../../account/sync';
 import { STRINGS } from '../../../strings';
 import Dialog from '../../ui/Dialog';
+import Icon from '../../ui/Icon';
 
 // "מחיקת ההתקדמות שלי": the progress in every course, from the account when signed in (every
 // device; the account stays), else from this browser. With `account`, "מחיקת החשבון
@@ -38,7 +39,8 @@ export default function EraseProgress({
   };
   return (
     <>
-      <button type="button" className="settings-erase is-danger" onClick={() => setAsking(true)}>
+      <button type="button" className="settings-action is-danger" onClick={() => setAsking(true)}>
+        <Icon name="reset" size={18} />
         {account ? STRINGS.deleteAccount : STRINGS.eraseProgress}
       </button>
       {asking && (

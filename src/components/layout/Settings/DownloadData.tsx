@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { buildExport, exportFileName } from '../../../account/exportData';
 import { savedForExport } from '../../../account/sync';
 import { STRINGS } from '../../../strings';
+import Icon from '../../ui/Icon';
 import { APP_VERSION } from '../../../version';
 
 // "הורדת הנתונים שלי": a JSON file of everything the site keeps of the student, for a guest
@@ -23,10 +24,11 @@ export default function DownloadData() {
   return (
     <button
       type="button"
-      className="settings-erase settings-download"
+      className="settings-action"
       disabled={busy}
       onClick={() => void download()}
     >
+      <Icon name="document" size={18} />
       {STRINGS.downloadData}
     </button>
   );

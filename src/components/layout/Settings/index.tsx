@@ -78,7 +78,7 @@ export default function Settings({ progress, showGuide, reserved, courseId, acco
         <p className="settings-note">
           {signedIn ? STRINGS.settingsDataNoteAccount : STRINGS.settingsDataNote}
         </p>
-        <div className="settings-data-actions">
+        <div className="settings-actions">
           <DownloadData />
           <EraseProgress signedIn={signedIn} />
           {signedIn && <EraseProgress signedIn account />}
