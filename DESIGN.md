@@ -71,10 +71,23 @@ word so both filters share a line. "Where to start" sits on Practice's home inst
 
 ### Course picker
 
-The course last opened, with a button back to it (`lastCourse` on the device); on a first
-visit, the site's name and what it does. Below, every course the server lists, in registry
-order and under a quiet line naming its university (the course's own header names only its
-number), as a card in its colour with its number of exams, questions and years. In the dark theme a
+The course last opened, with a button back to it (`lastCourse` on the device), and, when the
+student has started it, how far they are: a bar of the questions marked done out of the
+course's, and the days to the exam of its study plan (the owner, 2026-12-20, "a personal hub"
+on the look the page had). Signed in, it greets the student by first name. On a first visit,
+the site's name and what it does in three lines: every question by topic, year and kind; a
+study plan to the exam's day; a simulation like the real exam.
+
+A guest sees a card beside the top: what signing in gives (progress on every device, the
+courses open to the signed-in), "התחברות עם Google", and that it is optional, as everything
+is kept on the device.
+
+Below, "הקורסים שלי": every open course the student has started (a question done or a plan
+running), each with its bar; then every other course, as "עוד קורסים" (or "בחרו קורס" when
+none is started), in registry order and under a quiet line naming its university (the
+course's own header names only its number). What is read for this is parsed and checked
+(`src/utils/courseStanding.ts`); questions done never count past the course's own. Each course
+is a card in its colour with its number of exams, questions and years. In the dark theme a
 tint of the colour turns muddy, so the cards stay plain, with a stripe of the colour on top.
 A course the visitor may not open yet is listed with a bare lock beside its arrow (no word, the
 owner 2026-12-19; read aloud and on hover as "פתוח למחוברים" or "פתוח בהרשאה") instead of its

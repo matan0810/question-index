@@ -185,6 +185,32 @@ export async function run(ctx) {
   await page.waitForFunction(() => location.hash.startsWith('#/course/discrete'));
   step('home: the course last opened is one step away');
 
+  // A course with questions done and a planned exam is the student's own, with how far they
+  // are; a guest is offered the sign-in beside the top.
+  const examDay = await page.evaluate(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 12);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  });
+  await page.evaluate((exam) => {
+    localStorage.setItem('pastpaper:progress_80135', JSON.stringify(['x1', 'x2', 'x3']));
+    localStorage.setItem('pastpaper:plan_80135', JSON.stringify({ exam }));
+  }, examDay);
+  await page.goto(url);
+  const mine = page.getByRole('region', { name: 'הקורסים שלי' });
+  const started = mine.locator('.course-card', { hasText: 'אלגברה' });
+  await started.waitFor();
+  assert.match(await started.locator('.home-progress-text').innerText(), /3 מתוך \d+ שאלות/);
+  assert.match(await started.locator('.home-exam').innerText(), /עוד 12 ימים למבחן/);
+  await page.getByRole('region', { name: 'עוד קורסים' }).waitFor();
+  await page.locator('.home-sign-in').getByRole('link', { name: 'התחברות עם Google' }).waitFor();
+  await page.evaluate(() => {
+    localStorage.removeItem('pastpaper:progress_80135');
+    localStorage.removeItem('pastpaper:plan_80135');
+  });
+  step('home: a started course shows its progress and exam; a guest is offered sign-in');
+
   await page.goto(`${url}#/course/discrete?tab=insights`);
   // The first family stands open; folding and opening it again works the same.
   const firstFamily = page.locator('.recurring-row').first();

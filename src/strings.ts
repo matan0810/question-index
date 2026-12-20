@@ -19,6 +19,17 @@ export const STRINGS = {
   pickerContinue: 'ממשיכים מאיפה שעצרת',
   pickerGo: 'להמשיך',
   pickerChoose: 'בחרו קורס',
+  pickerMine: 'הקורסים שלי',
+  pickerMore: 'עוד קורסים',
+  homeIntro: 'כל שאלות המבחנים הקודמים, ממוינות ומוכנות לתרגול.',
+  homePointQuestions: 'כל שאלה לפי נושא, שנה וסוג',
+  homePointPlan: 'תוכנית לימוד עד יום המבחן',
+  homePointSimulation: 'סימולציה כמו במבחן האמיתי',
+  homeSignInTitle: 'מתחברים, וממשיכים מכל מקום',
+  homeSignInSync: 'ההתקדמות נשמרת בכל מכשיר',
+  homeSignInCourses: 'גישה לקורסים הפתוחים למחוברים',
+  homeSignInNote: 'אפשר גם בלי: הכל נשמר במכשיר הזה.',
+  homeProgress: 'ההתקדמות בקורס',
   loading: 'טוען…',
   loadFailed: 'לא הצלחנו לטעון. בדקו את החיבור לאינטרנט.',
   tryAgain: 'לנסות שוב',
@@ -558,6 +569,10 @@ export const FORM_NAME: Readonly<Record<AnswerForm, string>> = {
 
 /** "5 מתוך 8" */
 export const ofText = (part: number, whole: number) => `${part} מתוך ${whole}`;
+export const homeDone = (done: number, total: number) => `${ofText(done, total)} שאלות`;
+/** The continue card's line, with the student's first name when signed in. */
+export const pickerContinueNamed = (name: string) =>
+  name ? `${name}, ${STRINGS.pickerContinue}` : STRINGS.pickerContinue;
 /** The reports waiting, beside the reports' heading on the admin screen. */
 export const adminWaitingText = (n: number) => `${n} ממתינים`;
 export const lockedMailSubject = (course: string) => `בקשת גישה לקורס ${course}`;

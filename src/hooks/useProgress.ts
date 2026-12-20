@@ -4,7 +4,8 @@ import { SAVED } from '../utils/savedKeys';
 
 const storageKey = SAVED.progress;
 
-const parseDone = (value: unknown): Set<string> | undefined =>
+/** The questions marked done, as saved (`progress_<course>`). */
+export const parseDone = (value: unknown): Set<string> | undefined =>
   Array.isArray(value)
     ? new Set(value.filter((key): key is string => typeof key === 'string'))
     : undefined;

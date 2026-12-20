@@ -1,13 +1,22 @@
 import type { CSSProperties } from 'react';
 import { Link } from 'react-router';
-import Icon from '../components/ui/Icon';
-import { courseColor } from '../courses';
-import type { CourseListing } from '../../shared/courseDoc';
-import { STRINGS, yearSpanText } from '../strings';
+import Icon from '../../components/ui/Icon';
+import { courseColor } from '../../courses';
+import type { CourseListing } from '../../../shared/courseDoc';
+import { STRINGS, yearSpanText } from '../../strings';
+import { started, type Standing } from '../../utils/courseStanding';
+import CourseProgress from './CourseProgress';
 
 // A course on the home page: its number, its name in its colour, and its numbers; a locked
-// one shows a lock beside its arrow instead, as the list holds nothing more of it.
-export default function CourseCard({ course }: { course: CourseListing }) {
+// one shows a lock beside its arrow instead, as the list holds nothing more of it. A course
+// the student has started shows how far they are in it.
+export default function CourseCard({
+  course,
+  standing,
+}: {
+  course: CourseListing;
+  standing: Standing | undefined;
+}) {
   const stats = course.lock
     ? []
     : ([
@@ -52,6 +61,9 @@ export default function CourseCard({ course }: { course: CourseListing }) {
           </div>
         ))}
       </dl>
+      {!course.lock && standing && started(standing) && (
+        <CourseProgress standing={standing} questions={course.questions} />
+      )}
     </Link>
   );
 }

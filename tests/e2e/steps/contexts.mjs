@@ -105,7 +105,7 @@ export async function run(ctx) {
   });
   await ap.goto(`${url}#/course/infi2?tab=exams`);
   await ap.getByRole('heading', { level: 1 }).waitFor();
-  await ap.getByRole('link', { name: 'התחברות' }).click();
+  await ap.getByRole('link', { name: 'התחברות', exact: true }).click();
   const circle = ap.getByRole('button', { name: 'החשבון וההגדרות' });
   await circle.waitFor();
   assert.equal((await circle.textContent())?.trim(), 'ד', 'the first letter replaces the gear');
@@ -118,7 +118,7 @@ export async function run(ctx) {
   );
   await ap.waitForFunction(() => localStorage.getItem('pastpaper:pending') === null);
   assert.equal(held.data.get('progress_80132'), '["guest"]', 'the guest progress moved up');
-  assert.equal(await ap.getByRole('link', { name: 'התחברות' }).count(), 0);
+  assert.equal(await ap.getByRole('link', { name: 'התחברות', exact: true }).count(), 0);
   // The letter opens the account menu: the name, the settings, the way out.
   await circle.click();
   const menu = ap.locator('.account-menu');
@@ -143,10 +143,10 @@ export async function run(ctx) {
   await sheet.waitFor({ state: 'hidden' });
   await circle.click();
   await menu.getByRole('button', { name: 'התנתקות' }).click();
-  await ap.getByRole('link', { name: 'התחברות' }).waitFor();
+  await ap.getByRole('link', { name: 'התחברות', exact: true }).waitFor();
   assert.equal(await ap.evaluate(() => localStorage.getItem('pastpaper:account')), null);
   assert.ok(held.data.size > 0, 'signing out keeps the account');
-  await ap.getByRole('link', { name: 'התחברות' }).click();
+  await ap.getByRole('link', { name: 'התחברות', exact: true }).click();
   await circle.waitFor();
   await ap.waitForFunction(() => localStorage.getItem('pastpaper:progress_80135') !== null);
   await openSettings(ap, 'הנתונים שלי');
@@ -164,7 +164,7 @@ export async function run(ctx) {
   await ap.getByRole('alertdialog', { name: 'למחוק את החשבון וההתקדמות?' }).waitFor();
   await ap.getByRole('alertdialog').getByRole('textbox').fill('מחיקה');
   await ap.getByRole('alertdialog').getByRole('button', { name: 'מחיקה', exact: true }).click();
-  await ap.getByRole('link', { name: 'התחברות' }).waitFor();
+  await ap.getByRole('link', { name: 'התחברות', exact: true }).waitFor();
   assert.ok(held.deleted, 'the account was deleted on the server');
   assert.equal(held.data.size, 0);
   assert.deepEqual(

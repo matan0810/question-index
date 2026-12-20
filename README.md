@@ -74,7 +74,7 @@ data:pull`, `node scripts/brand.ts` for its link card and `node scripts/make-fix
 | `src/utils/`            | Pure logic over exams and questions, with unit tests                                                              |
 | `src/hooks/`            | State: the address, saved progress and labels, filters, statistics                                                |
 | `src/math/`             | Rendering formulas with KaTeX                                                                                     |
-| `src/pages/`            | The course picker and the course page                                                                             |
+| `src/pages/`            | The home page (`Home/`: course picker and progress) and the course page                                           |
 | `src/tabs/`             | One folder per tab                                                                                                |
 | `src/components/`       | Shared pieces: header, cards, chips, controls                                                                     |
 | `src/styles/`           | Design tokens (`global.css`, light and dark), then one sheet per screen or part                                   |

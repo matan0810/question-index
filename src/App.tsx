@@ -12,7 +12,7 @@ import CourseApp from './pages/CourseApp';
 import LockedCourse from './pages/LockedCourse';
 import Privacy from './pages/Privacy';
 import SignedIn from './pages/SignedIn';
-import CoursePicker from './pages/CoursePicker';
+import CoursePicker from './pages/Home';
 import { prepareSaved } from './utils/prepareSaved';
 import { renameAddress } from './utils/renames';
 
