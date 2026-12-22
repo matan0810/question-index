@@ -612,7 +612,7 @@ export async function run(ctx) {
   step('exams: the order is its own control and changes in one step');
 
   // The lecturer: the site's own menu, worked by keyboard. It opens on the choice it holds.
-  const lecturer = page.locator('.course-hero-filters [aria-haspopup="listbox"]');
+  const lecturer = page.locator('.course-filters [aria-haspopup="listbox"]');
   await lecturer.click();
   await page.locator('.select-menu-list [aria-selected="true"]:focus').waitFor();
   await page.keyboard.press('ArrowDown');

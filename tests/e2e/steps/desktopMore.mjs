@@ -6,7 +6,7 @@ export async function run(ctx) {
   // The simulation: composed to the course's shape, which the student may change; the clock
   // runs from the saved start; only the questions show; checking marks them.
   await page.goto(`${url}#/course/discrete?tab=practice`);
-  await page.getByRole('button', { name: 'להתחיל סימולציה' }).click();
+  await page.getByRole('button', { name: 'סימולציה', exact: true }).click();
   await page.getByText(/^9 שאלות במבנה של המבחן/).waitFor();
   await page.getByRole('button', { name: /^פחות שאלות: פרק ב/ }).click();
   await page.getByText(/^8 שאלות במבנה של המבחן/).waitFor();
@@ -51,7 +51,7 @@ export async function run(ctx) {
   assert.ok(marks[1][simKeys[1]]?.includes('hard'), 'not solved is marked hard');
   assert.ok(marks[1][simKeys[2]]?.includes('hard'), 'not checked is marked hard');
   // Cancelled: asked once, nothing marked, and its questions free for the next one.
-  await page.getByRole('button', { name: 'להתחיל סימולציה' }).click();
+  await page.getByRole('button', { name: 'סימולציה', exact: true }).click();
   await page.locator('.sim-start').getByRole('button', { name: 'להתחיל' }).click();
   await page.locator('.sim-clock').waitFor();
   await page.getByRole('button', { name: 'לבטל את הסימולציה' }).click();
@@ -104,30 +104,13 @@ export async function run(ctx) {
   );
   assert.ok(!afterShort[shortKeys[0]]?.includes('hard'), 'solved is no longer hard');
   assert.ok(afterShort[shortKeys[1]]?.includes('hard'), 'not solved stays hard');
-  // The quiz card: a topic chosen already, and one tap to start.
-  const quizCard = page.getByRole('region', { name: 'בוחן' });
-  assert.ok(await quizCard.getByRole('combobox').inputValue(), 'a topic by default');
-  await quizCard.getByRole('combobox').selectOption({ index: 3 });
-  const quizTopic = await quizCard.locator('option:checked').innerText();
-  await quizCard.getByRole('button', { name: 'להתחיל' }).click();
-  await page.locator('.sim-clock').waitFor();
-  await page.getByRole('button', { name: 'לבטל את הסימולציה' }).click();
-  await page.getByRole('button', { name: 'כן, לבטל' }).click();
-  await page.locator('.practice-home').waitFor();
-  // More: its own screen, the topic picked, others by chapter, only the hard ones, a time.
-  await quizCard.getByRole('combobox').selectOption({ label: quizTopic });
-  await quizCard.getByRole('button', { name: 'להתאים את הבוחן' }).click();
+  // The quiz's own screen: a topic chosen already, others by chapter, only the hard ones, a time.
+  await page.getByRole('button', { name: 'בוחן קצר' }).click();
   await page.getByRole('heading', { name: 'בוחן', exact: true }).waitFor();
-  assert.equal(
-    await page
-      .locator('.sim-quiz')
-      .getByRole('button', { name: quizTopic, exact: true })
-      .getAttribute('aria-pressed'),
-    'true',
-    'the topic of the card',
-  );
+  const quizTopic = page.locator('.sim-quiz .plan-chips .plan-chip[aria-pressed=true]');
+  assert.equal(await quizTopic.count(), 1, 'a topic by default');
   assert.equal(await page.getByRole('radio').count(), 0, 'no exam to pick');
-  await page.locator('.sim-quiz').getByRole('button', { name: quizTopic, exact: true }).click();
+  await quizTopic.click();
   await page.getByText('בלי נושא שנבחר, הבוחן מכל הנושאים, קודם הצפויים במבחן.').waitFor();
   await page.getByRole('button', { name: /^רק שאלות קשות · \d+$/ }).click();
   assert.equal(await page.getByLabel('דקות').count(), 0, 'no time by default');
@@ -173,8 +156,9 @@ export async function run(ctx) {
     'true',
     'Practice is the tab',
   );
-  // Practice's home: any topic of the student's choice opens its ladder, and back.
+  // Any topics of the student's choice, on a screen of their own, and back.
   await page.goto(`${url}#/course/discrete?tab=practice`);
+  await page.getByRole('button', { name: 'שאלות לפי נושא' }).click();
   const mix = page.locator('.practice-mix');
   await mix.waitFor();
   assert.equal(
@@ -198,7 +182,6 @@ export async function run(ctx) {
   await page.locator('.walk-next').click();
   await page.locator('.walk-count').getByText('שאלה 2 מתוך').waitFor();
   await page.goBack();
-  await page.locator('.practice-home').waitFor();
   await page.locator('.practice-mix').waitFor();
   await page.goForward();
   await page.locator('.walk-count').getByText('שאלה 2 מתוך').waitFor();
@@ -401,6 +384,8 @@ export async function run(ctx) {
   await closeSettings();
   await page.locator('.question-row .covered').first().waitFor();
   await page.goto(`${url}#/course/discrete?tab=practice`);
+  await plan.getByRole('button', { name: 'מתי המבחן?' }).click();
+  await page.keyboard.press('Escape');
   await page.locator('.plan-reserved').getByRole('button', { name: 'שינוי' }).click();
   await settings.getByRole('group', { name: 'כמה מהאחרונים' }).waitFor();
   assert.match(

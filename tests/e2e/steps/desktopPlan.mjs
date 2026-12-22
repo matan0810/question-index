@@ -103,7 +103,13 @@ export async function run(ctx) {
   await page.getByRole('dialog').getByRole('button', { name: 'ניקוי הסימונים' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'ניקוי', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
+  await page.goto(`${url}#/course/discrete`);
   await page.locator('.start-here').waitFor();
+  // The same start waits above Practice's choice of topics.
+  await page.goto(`${url}#/course/discrete?tab=practice`);
+  await page.getByRole('button', { name: 'שאלות לפי נושא' }).click();
+  await page.waitForFunction(() => /[?&]pick=1/.test(location.hash));
+  await page.locator('.practice-card .start-here .topic-link').first().waitFor();
   step(
     'guide: a new student starts from a topic; a question marked hard is one tap away, and practised from Practice',
   );
@@ -118,18 +124,22 @@ export async function run(ctx) {
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   });
   // The site's own date picker: the past is out of reach, Escape closes it, a tap chooses.
-  await plan.getByLabel('תאריך המבחן').click();
+  await plan.getByRole('button', { name: 'מתי המבחן?' }).click();
   assert.ok(
     await plan.locator('.date-day:disabled').first().isVisible(),
     'today and the past cannot be chosen',
   );
   await page.keyboard.press('Escape');
   await plan.locator('.date-panel').waitFor({ state: 'detached' });
+  assert.ok(
+    await plan.getByRole('button', { name: 'קודם בוחרים תאריך' }).isDisabled(),
+    'the button says what is missing',
+  );
   await pickDay(plan, 'תאריך המבחן', examDay);
   await plan.locator('.date-note', { hasText: 'עוד 12 ימים למבחן' }).waitFor();
   await plan.getByRole('button', { name: 'בניית התוכנית' }).click();
   await plan.locator('.plan-topic').first().waitFor();
-  await page.locator('.plan-countdown').getByText('עוד 12 ימים למבחן').waitFor();
+  await plan.locator('.plan-when').getByText('עוד 12 ימים למבחן').waitFor();
   assert.equal(await page.locator('.start-here').count(), 0, 'the plan replaces where to start');
   await page.reload();
   const todayTopic = plan.locator('button.plan-topic').first();
@@ -205,7 +215,7 @@ export async function run(ctx) {
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   await page.locator('.plan-countdown').waitFor({ state: 'detached' });
   await page.goto(`${url}#/course/discrete?tab=practice`);
-  await plan.getByRole('button', { name: 'בניית התוכנית' }).waitFor();
+  await plan.getByRole('button', { name: 'מתי המבחן?' }).waitFor();
   step(
     'plan: a date builds it, it survives a reload, a topic opens its ladder, takes more questions and stays when marked finished, more topics join today, the settings delete it',
   );
@@ -470,8 +480,7 @@ export async function run(ctx) {
   await plan.getByText('להתאים את התוכנית', { exact: true }).click();
   const [todayName, todayCell, weekLater, examEve] = await page.evaluate(() => {
     const names = ['יום א׳', 'יום ב׳', 'יום ג׳', 'יום ד׳', 'יום ה׳', 'יום ו׳', 'שבת'];
-    const label = (d) =>
-      `${names[d.getDay()]} ${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
+    const label = (d) => `${names[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}`;
     const now = new Date();
     const ahead = (n) => label(new Date(now.getTime() + n * 864e5));
     return [names[now.getDay()], label(now), ahead(7), ahead(11)];
@@ -555,7 +564,7 @@ export async function run(ctx) {
   const savedPlan = await page.evaluate(() => localStorage.getItem('pastpaper:plan_80181'));
   await plan.getByRole('button', { name: 'ניהול התוכנית' }).click();
   await plan.getByRole('menuitem', { name: 'מחיקת התוכנית' }).click();
-  await plan.getByRole('button', { name: 'בניית התוכנית' }).waitFor();
+  await plan.getByRole('button', { name: 'מתי המבחן?' }).waitFor();
   await plan.getByRole('status').getByRole('button', { name: 'לבטל' }).click();
   await plan.locator('.plan-topics > li.has-menu').first().waitFor();
   assert.equal(
@@ -564,7 +573,7 @@ export async function run(ctx) {
     'the plan comes back whole',
   );
   await page.goto(`${url}#/course/discrete?tab=practice`);
-  await page.getByRole('button', { name: 'להתחיל סימולציה' }).click();
+  await page.getByRole('button', { name: 'סימולציה', exact: true }).click();
   await page.getByRole('radio', { name: /^רק הנושאים של התוכנית \(\d+\)/ }).waitFor();
   assert.ok(
     await page.getByRole('radio', { name: 'כל הקורס' }).isChecked(),

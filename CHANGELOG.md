@@ -9,6 +9,25 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- The course's big card shows in Overview only. The other tabs start with the tabs and the
+  filters, so their content begins much higher on the screen.
+- The tabs stay in reach while scrolling, as a thin strip along the top.
+- On a phone, the exams are a line for each year, with a cell for each exam showing how much of it
+  is solved; over ten exams fit on the first screen instead of one or two.
+- Practice opens on a short choice: the study plan, questions by topic, a short quiz or a
+  simulation. Each one's settings open on a screen of their own.
+- A button that cannot be pressed yet is grey and says what is missing.
+
+### Fixed
+
+- Pale texts read better: small counts, the numbers on the charts, chosen chips in dark mode.
+- On a phone, "Filter" is as tall as "Sort", the points line up with the question's source, and a
+  full stop after a long formula no longer falls on a line of its own.
+- The rows of "What changed lately" line up with their heading.
+- In dark mode the checkboxes are dark, and the Google button matches the other buttons.
+
 ## [1.18.3] - 2026-12-20
 
 ### Changed

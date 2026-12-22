@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import CourseHero from '../components/layout/CourseHero';
+import CourseFilters from '../components/layout/CourseHero/CourseFilters';
 import Footer from '../components/layout/Footer';
 import Guide from '../components/layout/Guide';
 import ScrollProgress from '../components/layout/ScrollProgress';
@@ -13,12 +14,13 @@ import type { CourseData } from '../courses/types';
 import { useCourseState } from '../hooks/useCourseState';
 import CourseTabs from './CourseTabs';
 
-// A course's page: the header, its filters and the tab that is open. The state is wired in
+// A course's page: the tabs, the filters and the tab that is open, under the course's card in
+// Overview alone. The state is wired in
 // useCourseState; the page and the tabs only show it.
 export default function CourseApp({ course }: { course: CourseData }) {
   const state = useCourseState(course);
   const { navigation, global, reserved, report } = state;
-  const practiceOpen = navigation.activeTab === 'practice';
+  const overview = navigation.activeTab === 'overview';
 
   return (
     <FamiliesContext.Provider value={state.families}>
@@ -33,16 +35,13 @@ export default function CourseApp({ course }: { course: CourseData }) {
             reserved={reserved.settings}
           />
           <main>
-            <CourseHero
-              course={course.COURSE}
-              exams={practiceOpen ? course.EXAMS : state.exams}
-              filters={global}
-              progress={state.heroProgress}
-              start={state.heroStart}
-              plan={state.plan.countdown}
-              narrows={!practiceOpen}
-            />
+            {overview ? (
+              <CourseHero course={course.COURSE} exams={state.exams} {...state.header} />
+            ) : (
+              <h1 className="visually-hidden">{course.COURSE.name}</h1>
+            )}
             <TabBar tab={navigation.activeTab} setTab={navigation.setActiveTab} />
+            {!overview && <CourseFilters {...state.header} />}
             <CourseTabs
               course={course}
               exams={state.exams}

@@ -335,9 +335,14 @@ export async function run(ctx) {
         .map((el) => el.textContent.trim()),
     );
   await sp.goto(`${url}#/course/infi2?tab=exams`);
-  await sp.locator('.exams-order .sort-button').waitFor();
-  assert.deepEqual(await cramped('.exams-order button'), [], 'exams list toolbar at 320');
-  await sp.locator('.exam-item').first().click();
+  await sp.locator('.exam-filters summary').click();
+  await sp.locator('.exam-filters .sort-button').waitFor();
+  assert.deepEqual(
+    await cramped('.exam-filters :is(summary, .sort-button)'),
+    [],
+    'exams list at 320',
+  );
+  await sp.locator('.exam-cell').first().click();
   await sp.locator('.paper-nav').waitFor();
   assert.deepEqual(
     await cramped('.paper-back, .paper-pager.is-compact button'),

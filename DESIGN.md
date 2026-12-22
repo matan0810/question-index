@@ -63,9 +63,20 @@ the same menu. Anything a
 user can press is a real `<button>` or `<a>`: it is reached with the keyboard and announced by
 screen readers.
 
-**On a phone** the header is compact, so the tabs are on the first screen, not below it: the
-numbers are one quiet line under the course's name, not a card, and the year range drops its
-word so both filters share a line. "Where to start" sits on Practice's home instead of the header.
+**The course's card is Overview's alone** (the owner, 2026-12-22): its name, numbers and filters.
+Every other tab starts with the tabs, right under the top bar, which names the course already;
+then a quiet row with the years and the lecturer (none in Practice, which draws on every exam),
+then the content. On a wide screen the student's progress and the plan's days stand at the end
+of that row; on a phone they are in Overview only, so the content starts at once. On a phone the
+card's numbers are one quiet line under the course's name, and the year range drops its word so
+both filters share a line.
+
+**The tabs stay when scrolled past:** a thin strip along the top of the window, words alone
+(`TabBar`, `useScrolledPast`). At the top of the page nothing changes. A tab opened from the
+strip opens at its start. Whatever sticks to the top sits under it (`--strip`).
+
+**A button that cannot be pressed yet** is grey, and says what is missing ("קודם בוחרים תאריך",
+"בחרו נושא") rather than fade.
 
 ## 3. Behaviour
 
@@ -209,13 +220,14 @@ session lists each question once, in the order of the chosen topics' ladders (ow
 then newest), which is not a difficulty order. Marking solved is the question's ⋯ menu. The
 choice is in the address (`mix`, `mixOn`) (`src/utils/mix.ts`).
 
-**Its home** (the owner, 2026-12-12: one list, not a card each): the plan, then one card,
-"עוד דרכים לתרגל", beside it on a wide screen as Overview's two columns and under it on a
-phone (the owner's choice A; Practice takes the full width like the other tabs, its sessions
-too), a row for each other way in: practice by choice, a quiz, the
-questions marked hard (while there are any) and the simulation. A row has its icon, its name
-and a line on it, then its choice and its way in ("לתרגל ›", "להתחיל ›"); a phone puts the
-controls on a line of their own.
+**Its home: choose first, details later** (the owner, 2026-12-22; it costs one more tap): the
+plan's card, which before there is a plan only offers one ("מתי המבחן?" opens the form with its
+month showing), then "או תרגול עכשיו" ("עוד דרכים לתרגל" beside a running plan): a row for each
+way, all of it one button to that way's own screen. "שאלות לפי נושא" (`pick=1`) has where to start,
+until something is marked, over the choice of topics; "בוחן קצר" opens the quiz with a topic
+chosen already; "סימולציה" its start. While questions are marked hard, a last row opens them or a
+quiz of them. The plan and the rows are two columns on a wide screen, one under the other on a
+phone.
 
 **One session for every source** (`src/tabs/Practice/Session`, `src/utils/session.ts`; the
 owner chose one way over a list or a switch): a topic's ladder, the day's review question,
@@ -238,14 +250,7 @@ questions; for today, its topics to mark finished and more topics. The questions
 are taken as the session opens, so one taken off "hard" on the way stays in place. The
 simulation is timed and stays apart (see Simulation).
 
-With nothing open, from the top: where to start (on a phone, before any mark; on a wide screen
-it is in the header), the whole study plan (see Study plan), then three cards:
-
-- **"נושא לבחירה":** any topic with questions, in syllabus order, opens its ladder, plan or not;
-  "לתרגול" above a ladder returns home.
-- **"שאלות קשות":** only while some are marked hard: how many, and "לתרגל" opens them as a list
-  (`hard=1`), the same the plan's review offers.
-- **"סימולציה של מבחן":** its intro and "להתחיל סימולציה", or "להמשיך סימולציה" while one runs.
+With nothing open, Practice shows its home (above).
 
 ### Heat map
 
@@ -282,6 +287,11 @@ of the query, in any order); the other filters fold under "סינון", and the 
 how many exams it holds (the same control as the Questions tab's). On a wide screen an exam is always open:
 the one in the address (`exam=<code>`), else the first listed. On a phone the list is a page of
 its own, an exam opens over it, and the back button returns to the list.
+
+The phone's list (the owner, 2026-12-22) is a line for each year with a cell for each exam, first
+held first: its session and semester, a bar along the foot for how much of it is solved, green
+once all is, a lock when it is kept for a simulation. The date is on the paper. The search and
+"סינון" share a line, and the order is inside the filters. Sorted by lecturer it is a plain list.
 
 - The paper: the title (year, session, semester) with a tick when it was checked against the
   source, then the date, lecturers and duration (no lecturer when the source names none); a chip per
@@ -802,6 +812,7 @@ Hash addresses, so GitHub Pages serves every one of them.
 | `…&ladder=<topic>&review=<key>`    | Practice, the day's review question (plan)  |
 | `…&exam=<code>`                    | Exams, the open exam                        |
 | `…&tab=practice&sim=1`             | Practice, the simulation                    |
+| `…&tab=practice&pick=1`            | Practice, the choice of topics              |
 | `…&tab=practice&hard=1`            | Practice, the questions marked hard         |
 | `…&tab=practice&sim=1&simOn=<t>`   | Practice, a quiz on a topic, or `hard`      |
 | `…&activeLecturer=`                | The header's lecturer filter                |

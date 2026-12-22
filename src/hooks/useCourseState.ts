@@ -91,8 +91,7 @@ export function useCourseState(course: CourseData) {
   );
   const views = usePlanViews(plan, navigation, countOf('hard'), reservedKept, sim.current !== null);
 
-  // A topic to start or go on with opens its ladder in Practice. On a phone the header stays
-  // short: where to start sits on Practice's home instead.
+  // A topic to start or go on with opens its ladder in Practice.
   const phone = useMediaQuery(PHONE_QUERY);
   const { goToPractice, goToQuestions } = navigation;
   const openLadder = useCallback(
@@ -104,6 +103,21 @@ export function useCourseState(course: CourseData) {
   const hard = useMemo(() => hardKeys.flatMap((k) => found(k) ?? []), [hardKeys, found]);
   const widenYears = useWidenYears(course, global);
   const counts = { done: doneCount, hard: countOf('hard'), later: countOf('later') };
+
+  // On a phone only Overview's card has room for more than the filters: the other tabs keep
+  // to them, so what the tab shows starts at once.
+  const tab = navigation.activeTab;
+  const roomy = !phone || tab === 'overview';
+  // What the header shows of the student's progress, once there is any.
+  const headerProgress = marked
+    ? {
+        ...counts,
+        total,
+        next: views.planned ? null : guide.next,
+        openMarked: (label: LabelKey) => goToQuestions({ progress: label }),
+        openTopic: openLadder,
+      }
+    : null;
 
   return {
     navigation,
@@ -123,19 +137,16 @@ export function useCourseState(course: CourseData) {
     hard,
     widenYears,
     report: { key: reporting, close: closeReport },
-    /** The header's start, on a wide screen; Practice's, on a phone before any mark. */
-    heroStart: phone ? null : start,
-    tabStart: phone && !marked ? start : null,
-    /** What the header shows of the student's progress, once there is any. */
-    heroProgress: marked
-      ? {
-          ...counts,
-          total,
-          next: views.planned ? null : guide.next,
-          openMarked: (label: LabelKey) => goToQuestions({ progress: label }),
-          openTopic: openLadder,
-        }
-      : null,
+    /** The course's filters and, beside them, where the student stands. */
+    header: {
+      filters: tab === 'practice' ? null : global,
+      progress: roomy ? headerProgress : null,
+      // Practice says both on its own home.
+      start: tab === 'overview' && !phone ? start : null,
+      plan: roomy && tab !== 'practice' ? views.countdown : null,
+    },
+    /** Where to start, above Practice's choice of topics: until something is marked. */
+    tabStart: marked ? null : start,
     settingsProgress: {
       ...counts,
       course: COURSE.name,

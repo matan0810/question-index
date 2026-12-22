@@ -118,17 +118,17 @@ export async function run(ctx) {
   assert.match(phone.url(), /tab=search/, 'Back stays on the questions');
   await phone.waitForFunction(() => /[?&]topic=/.test(location.hash));
 
-  // Where to start opens Practice on a phone, not the header.
-  await phone.goto(`${url}#/course/discrete?tab=practice`);
-  await phone.locator('.practice-start .topic-link').first().waitFor();
+  // Where to start is with Practice's topics on a phone, not in the header.
+  await phone.goto(`${url}#/course/discrete`);
+  await phone.locator('.course-hero').waitFor();
   assert.equal(
     await phone.locator('.course-hero .start-here').count(),
     0,
     'the header stays short',
   );
   // A long topic name once widened the plan's card past a phone's screen.
-  await phone.goto(`${url}#/course/infi2?tab=practice`);
-  await phone.locator('.practice-start .topic-link').first().waitFor();
+  await phone.goto(`${url}#/course/infi2?tab=practice&pick=1`);
+  await phone.locator('.practice-card .topic-link').first().waitFor();
   await noOverflow(phone, 'phone infi2 practice');
 
   // The lecturer's menu stays on the screen, whichever lecturer is chosen: a name that wraps
@@ -150,18 +150,33 @@ export async function run(ctx) {
   }
 
   await phone.goto(`${url}#/course/discrete?tab=exams`);
-  const phoneRow = await phone.locator('.exam-item-main small').first().innerText();
-  assert.match(phoneRow, /^[\d.]+$/, 'a row of the list shows its date alone');
-  await phone.locator('.exam-item').first().click();
+  // A line for each year: a screen holds ten exams or more, each named in full to a reader.
+  await phone.locator('.exam-cell').first().waitFor();
+  const inView = await phone
+    .locator('.exam-cell')
+    .evaluateAll((cells) => cells.filter((c) => c.getBoundingClientRect().bottom <= 664).length);
+  assert.ok(inView >= 10, `${inView} exams on the first screen`);
+  assert.match(await phone.locator('.exam-cell').first().getAttribute('aria-label'), /^\d{4} · /);
+  await phone.locator('.exam-cell').first().click();
   await phone.locator('.exam-paper').waitFor();
   await noOverflow(phone, 'phone exam paper');
   await phone.goBack();
-  await phone.locator('.exam-item').first().waitFor();
+  await phone.locator('.exam-cell').first().waitFor();
   assert.equal(await phone.locator('.exam-paper').count(), 0, 'back returns to the list');
   const tabsTop = await phone.getByRole('tablist').evaluate((el) => el.getBoundingClientRect().top);
   assert.ok(tabsTop < 600, `the tabs start at ${tabsTop}px: they should be on the first screen`);
+  // Past the tabs they stay as a strip along the top, from which a tab opens at its start.
+  await phone.goto(`${url}#/course/discrete?tab=search`);
+  await phone.locator('.question-row').nth(5).scrollIntoViewIfNeeded();
+  await phone.locator('.tab-bar.is-stuck').waitFor();
+  const strip = await phone.locator('.tab-bar').boundingBox();
+  assert.ok(strip && strip.y === 0 && strip.width === 390, 'the strip is along the top');
+  await phone.getByRole('tab', { name: 'מבחנים' }).click();
+  await phone.locator('.exam-cell').first().waitFor();
+  await phone.locator('.tab-bar:not(.is-stuck)').waitFor();
+  assert.equal(await phone.evaluate(() => scrollY), 0, 'the tab opens at its start');
   step(
-    'phone: the home page and every tab fit the width, the tabs are on the first screen, where to start opens Practice, the filter sheet narrows the questions and Back closes it, an exam opens over the list',
+    'phone: the home page and every tab fit the width, the tabs are on the first screen and stay past it, where to start opens Practice, the filter sheet narrows the questions and Back closes it, an exam opens over the list',
   );
   await context.close();
 }

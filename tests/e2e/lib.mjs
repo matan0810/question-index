@@ -148,7 +148,7 @@ function adminRoute(route, { headers, signedIn, account, access }) {
 }
 
 // What every tab shows first: a card, or the note that there is nothing to show.
-export const TAB_CONTENT = '.insight-card, .exams-aside, .search-bar, .practice-card, .empty-state';
+export const TAB_CONTENT = '.insight-card, .exams-aside, .search-bar, .practice-home, .empty-state';
 export const TABS = [
   ['overview', 'סקירה'],
   ['practice', 'תרגול'],
@@ -160,7 +160,11 @@ export const TABS = [
 // Chooses a day in the site's date picker: opens it, turns the months on until the day shows,
 // and taps it.
 export async function pickDay(scope, label, day) {
-  await scope.getByLabel(label).click();
+  // Before there is a plan, its card first asks for the date, which opens the form's month.
+  const ask = scope.locator('.plan-open');
+  await ask.or(scope.getByLabel(label)).first().waitFor();
+  if (await ask.count()) await ask.click();
+  else await scope.getByLabel(label).click();
   const panel = scope.locator('.date-panel');
   const cell = panel.locator(`[data-day="${day}"]`);
   for (let i = 0; i < 13 && !(await cell.count()); i++)
