@@ -23,6 +23,13 @@
   --series-5: #a583c8;
   --series-other: #d8cebf;
   --series-ink: #fff;
+  /* The number on a segment: dark on the light ones, white on the deep ones (AA). */
+  --series-ink-1: #fff;
+  --series-ink-2: #16130f;
+  --series-ink-3: #fff;
+  --series-ink-4: #16130f;
+  --series-ink-5: #16130f;
+  --series-ink-other: #16130f;
 
   /* Surfaces: the page, a card on it, and a well inside a card (bars, insets). */
   --bg: #faf7f2;
@@ -49,9 +56,14 @@
   --radius-card: 24px;
   --radius-control: 14px;
   --page-pad: 64px;
+  --page-width: 1280px;
+  /* The tabs' strip along the top of the window once they are scrolled past (TabBar). */
+  --strip: 50px;
 }
 
 :root[data-dark] {
+  /* The browser's own parts (checkboxes, scroll bars) follow. */
+  color-scheme: dark;
   --hard: #e0906a;
   --later: #dcb45e;
   --recurring: #b99ad6;
@@ -63,6 +75,9 @@
   --series-5: #d2b6ec;
   --series-other: #4a443c;
   --series-ink: #16130f;
+  --series-ink-1: #16130f;
+  --series-ink-3: #16130f;
+  --series-ink-other: #fff;
 
   --bg: #13110f;
   --card-bg: #221f1b;
@@ -79,6 +94,9 @@
   --done-border: #2f5c42;
   --done-text: #9fdcb6;
   --hard-bg: #3a2419;
+  /* A main button is a deep green with white, as inside a course, not the light ink. */
+  --action: #2f7d4f;
+  --action-text: #fff;
 }
 
 /* A course or chapter colour carried as --c: as text it is lightened in the dark theme. */
@@ -150,7 +168,7 @@ textarea {
 
   min-height: 100vh;
   direction: rtl;
-  max-width: 1280px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 var(--page-pad) 20px;
   overflow-x: clip;
@@ -214,6 +232,18 @@ textarea {
 .math-formula {
   display: inline-block;
   vertical-align: middle;
+}
+
+/* A long formula breaks inside its own box, which then fills the line: its full stop shares
+   the box's last line rather than falling alone on the next. */
+.math-closed {
+  display: inline-flex;
+  align-items: last baseline;
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+.math-closed > .math-formula {
+  min-inline-size: 0;
 }
 
 /* Turning the theme over: one short cross-fade of the page, and no element's own colour

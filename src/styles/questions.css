@@ -96,7 +96,7 @@
   block-size: 18px;
   border-radius: 99px;
   background: var(--course);
-  color: var(--card-bg);
+  color: var(--action-text);
   font-size: 11px;
 }
 .search-chosen {
@@ -127,8 +127,8 @@
 .questions-aside {
   grid-area: aside;
   position: sticky;
-  top: 12px;
-  max-block-size: calc(100vh - 24px);
+  top: calc(var(--strip) + 12px);
+  max-block-size: calc(100vh - var(--strip) - 24px);
   overflow-y: auto;
   padding: 18px 20px;
 }
@@ -345,6 +345,10 @@
   vertical-align: -3px;
 }
 .question-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
   margin: 0 0 4px;
   font-size: 12.5px;
   font-weight: 700;
@@ -474,13 +478,12 @@
   .search-bar-row > .select-menu .sort-button {
     flex: 1;
     justify-content: center;
-    padding-block: 9px;
   }
   .search-bar-row > .select-menu,
   .search-filters-button {
     flex: 1;
     justify-content: center;
-    padding-block: 9px;
+    block-size: 40px;
   }
   .questions-list {
     gap: 10px;

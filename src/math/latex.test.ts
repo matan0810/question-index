@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { renderLatex, splitMath } from './latex';
+import { closeFormulas, renderLatex, splitMath } from './latex';
 
 describe('splitMath', () => {
   it('keeps prose and math islands in order', () => {
@@ -26,6 +26,24 @@ describe('splitMath', () => {
 
   it('treats a lone dollar sign as prose', () => {
     expect(splitMath('עלות 5$')).toEqual([{ math: false, text: 'עלות 5$' }]);
+  });
+});
+
+describe('closeFormulas', () => {
+  const long = 'x+'.repeat(25) + 'x';
+  it('joins the full stop to a long formula alone', () => {
+    expect(closeFormulas(splitMath(`א $${long}$. ב $n$.`))).toEqual([
+      { math: false, text: 'א ' },
+      { math: true, text: long, closing: '.' },
+      { math: false, text: ' ב ' },
+      { math: true, text: 'n' },
+      { math: false, text: '.' },
+    ]);
+  });
+  it('leaves nothing behind when the punctuation ends the text', () => {
+    expect(closeFormulas(splitMath(`$${long}$?`))).toEqual([
+      { math: true, text: long, closing: '?' },
+    ]);
   });
 });
 

@@ -46,6 +46,34 @@ export function renderLatex(latex: string): MathHtml | null {
 const RTL_ARROW: Record<string, string> = { '⟹': '⟸', '⟸': '⟹' };
 const forRtl = (prose: string) => prose.replace(/[⟹⟸]/g, (arrow) => RTL_ARROW[arrow] ?? arrow);
 
+// Longer than this, a formula may break into lines on a phone.
+const LONG = 40;
+const CLOSING = /^[.,;:?!]+/;
+
+export interface MathPart {
+  math: boolean;
+  text: string;
+  /** The punctuation right after a long formula, to be kept on its last line. */
+  closing?: string;
+}
+
+/** The parts to draw: as split, with the punctuation after a long formula joined to it. */
+export function closeFormulas(parts: readonly MathPart[]): MathPart[] {
+  const out: MathPart[] = [];
+  for (const part of parts) {
+    const before = out.at(-1);
+    const closing = part.math ? undefined : CLOSING.exec(part.text)?.[0];
+    if (!closing || !before?.math || before.text.length <= LONG) {
+      out.push(part);
+      continue;
+    }
+    out[out.length - 1] = { ...before, closing };
+    const rest = part.text.slice(closing.length);
+    if (rest) out.push({ math: false, text: rest });
+  }
+  return out;
+}
+
 /** Splits text into prose and $…$ math islands, in order, with prose ready for a right-to-left line. */
 export function splitMath(text: string): { math: boolean; text: string }[] {
   return text

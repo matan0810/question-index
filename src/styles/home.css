@@ -499,5 +499,5 @@
 }
 .privacy a,
 .site-footer a {
-  color: var(--info);
+  color: color-mix(in oklab, var(--info) 85%, var(--dark));
 }

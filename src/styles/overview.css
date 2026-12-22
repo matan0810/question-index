@@ -38,7 +38,7 @@
   inline-size: 26px;
   block-size: 26px;
   border-radius: 8px;
-  background: color-mix(in oklab, var(--c, var(--course)) 12%, var(--card-bg));
+  background: color-mix(in oklab, var(--c, var(--course)) 8%, var(--card-bg));
   font-size: 12px;
   font-weight: 800;
 }
@@ -108,7 +108,7 @@
   color: var(--subdued);
   cursor: pointer;
 }
-.overview-excluded .topic-bar {
+.overview-excluded .topic-bar-track {
   opacity: 0.6;
 }
 

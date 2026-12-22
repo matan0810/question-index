@@ -18,7 +18,8 @@
   cursor: pointer;
 }
 .pill-button:disabled {
-  opacity: 0.5;
+  background: var(--well);
+  color: var(--subdued);
   cursor: default;
 }
 

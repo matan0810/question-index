@@ -23,7 +23,9 @@ const pct = (share: number) => Math.round(share * 100);
 const Num = ({ value }: { value: number }) => (
   <span className={value < 10 ? 'ask-num is-short' : 'ask-num'}>{value}%</span>
 );
-const series = (i: number, types: number) => `var(--series-${i < types ? i + 1 : 'other'})`;
+const seriesKey = (i: number, types: number) => (i < types ? i + 1 : 'other');
+const series = (i: number, types: number) => `var(--series-${seriesKey(i, types)})`;
+const inkOn = (i: number, types: number) => `var(--series-ink-${seriesKey(i, types)})`;
 
 interface RowProps {
   years: string;
@@ -50,7 +52,11 @@ function Row({ years, shares, other, types, names, lit, light, open }: RowProps)
           if (s <= 0) return null;
           const type = types[i];
           const text = `${names[i] ?? ''} ${pct(s)}%`;
-          const style = { inlineSize: `${s * 100}%`, '--c': series(i, types.length) };
+          const style = {
+            inlineSize: `${s * 100}%`,
+            '--c': series(i, types.length),
+            '--ink-on': inkOn(i, types.length),
+          };
           const dim = lit !== null && type !== lit ? ' is-dim' : '';
           if (type === undefined)
             return (
