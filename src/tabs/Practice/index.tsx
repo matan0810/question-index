@@ -5,6 +5,7 @@ import {
   HARD,
   MIX,
   MIX_ON,
+  PICK,
   SIM,
   SIM_ON,
   type PracticeAddress,
@@ -16,6 +17,7 @@ import { STRINGS } from '../../strings';
 import ChosenSession from './ChosenSession';
 import { isMixMark, mixQuestions } from '../../utils/mix';
 import PracticeHome from './PracticeHome';
+import PracticePick from './PracticePick';
 import Simulation, { type SimulationProps } from './Simulation';
 import TodayWalk from './TodayWalk';
 import TopicLadder from './TopicLadder';
@@ -26,7 +28,7 @@ interface Props extends QuestionLinks {
   simulation: SimulationProps;
   /** The questions marked hard. */
   hard: readonly Found[];
-  /** Where to start, when the header has no room for it (a phone). */
+  /** Where to start, above the choice of topics, until something is marked. */
   start: StartHereProps | null;
   study: StudyMarks;
   chapterColor: (chapter: string) => string;
@@ -128,30 +130,32 @@ export default function Practice(props: Props) {
       </div>
     );
 
+  if (address.pick)
+    return (
+      <PracticePick
+        start={start}
+        topics={topics}
+        plan={state}
+        marks={study}
+        open={(t, m) => goToPractice({ [MIX]: t.join(','), [MIX_ON]: m.join(',') })}
+        back={home}
+      />
+    );
+
   return (
     <PracticeHome
       plan={plan}
-      start={start}
-      topics={topics}
       hard={hard.length}
       simRunning={running}
-      marks={study}
-      openMix={(t, m) => goToPractice({ [MIX]: t.join(','), [MIX_ON]: m.join(',') })}
+      openPick={() => goToPractice({ [PICK]: '1' })}
       openHard={() => goToPractice({ [HARD]: '1' })}
       shortHard={simulation.hard > 0 && !running ? () => quizNow({ topics: [], hard: true }) : null}
-      quiz={
+      openQuiz={
         running || !simulation.quizGroups.length
           ? null
-          : {
-              topics: simulation.quizGroups.flatMap((g) =>
-                g.topics.map((key) => ({ key, name: simulation.topicName(key) })),
-              ),
-              initial: simulation.quizTopic,
-              start: (topic) => quizNow({ topics: [topic], hard: false }),
-              adjust: (topic) => goToPractice({ [SIM]: '1', [SIM_ON]: topic }),
-            }
+          : () => goToPractice({ [SIM]: '1', [SIM_ON]: simulation.quizTopic })
       }
-      openSim={() => goToPractice({ sim: '1' })}
+      openSim={() => goToPractice({ [SIM]: '1' })}
     />
   );
 }

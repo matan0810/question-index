@@ -189,8 +189,8 @@ export const STRINGS = {
   practiceBack: 'לתרגול',
   practiceHard: 'שאלות קשות',
   practiceHardNone: 'אין עכשיו שאלות שסימנתם קשות.',
-  practiceMix: 'תרגול לפי בחירה',
-  practiceMixHint: 'כמה נושאים, וממה שסימנתם.',
+  practiceMix: 'שאלות לפי נושא',
+  practiceMixHint: 'בוחרים נושאים, בקצב שלכם',
   mixTopics: 'נושאים',
   mixAll: 'בחירת הכול',
   mixClear: 'ניקוי',
@@ -211,9 +211,12 @@ export const STRINGS = {
   sessionEnd: 'סוף',
   sessionSteps: 'השאלות',
   practiceGo: 'לתרגל',
+  practiceNow: 'או תרגול עכשיו',
   practiceMore: 'עוד דרכים לתרגל',
-  practiceQuizHint: 'כמה שאלות מנושא אחד, בזמן.',
-  practiceSimHint: 'מבחן שלם בזמן אמת, ובסוף בודקים לבד.',
+  practiceQuiz: 'בוחן קצר',
+  practiceQuizHint: 'כמה שאלות מנושא אחד, עם זמן או בלי',
+  practiceSim: 'סימולציה',
+  practiceSimHint: 'מבחן שלם, בזמן אמת',
   tabInsights: 'תובנות',
   footerSource: 'סיווג ידני',
   footerUse: 'לשימוש אישי לצורכי לימוד',
@@ -258,9 +261,12 @@ export const STRINGS = {
   startHere: 'מאיפה להתחיל',
   // The study plan.
   planTitle: 'התוכנית שלי',
+  planIntro: 'בוחרים את תאריך המבחן, ומקבלים כל יום מה לתרגל.',
+  planOpen: 'מתי המבחן?',
   planAsk: 'מתי המבחן? נחלק את כל הנושאים על הימים שנשארו, השכיחים קודם, וכל יום תדעו מה לתרגל.',
   planOver: 'המבחן עבר. יש עוד מבחן בקורס?',
   planDate: 'תאריך המבחן',
+  planNoDate: 'קודם בוחרים תאריך',
   planBuild: 'בניית התוכנית',
   planToday: 'היום',
   planGo: 'לשאלות',
@@ -420,8 +426,6 @@ export const STRINGS = {
   simWhich: 'איזה מבחן',
   simMix: 'מבחן מלא',
   simQuiz: 'בוחן',
-  simQuizTopic: 'נושא הבוחן',
-  simQuizAdjust: 'להתאים את הבוחן',
   simQuizTopics: 'נושאים',
   simQuizAll: 'בלי נושא שנבחר, הבוחן מכל הנושאים, קודם הצפויים במבחן.',
   simTimed: 'עם זמן',
@@ -749,6 +753,19 @@ export const yearSpanText = (first: number | null, last: number | null) =>
 export const cardCourse = (number: string, university: string) => `קורס ${number} · ${university}`;
 export const cardCounts = (exams: number, questions: number) =>
   `${questions} שאלות מ־${exams} מבחנים, לפי נושא`;
+/** An exam's cell read out: its name, how much of it is solved, and whether it is kept. */
+export const examCellLabel = (
+  name: string,
+  solved: { done: number; total: number } | null,
+  kept: boolean,
+) =>
+  [
+    name,
+    solved && solved.done > 0 && `נפתרו ${solved.done} מתוך ${solved.total}`,
+    kept && STRINGS.reservedTag,
+  ]
+    .filter(Boolean)
+    .join(', ');
 export const progressText = (done: number, total: number) => `פתרתם ${done} מתוך ${total} שאלות`;
 
 /** "מועד ב", and "מועד מיוחד" for a session that is not numbered. */

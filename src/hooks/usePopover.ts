@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from 'react';
  * A small panel that opens from a button (a menu, a picker): it closes on a tap outside it
  * and on Escape, which returns the focus to its button. Escape closes only the innermost one
  * open (a menu inside a panel): it is heard on the panel itself first, as it bubbles up from the
- * focus, and on the document only when the focus is elsewhere.
+ * focus, and on the document only when the focus is elsewhere. `startOpen` shows it at once.
  */
-export function usePopover<Root extends HTMLElement>() {
-  const [open, setOpen] = useState(false);
+export function usePopover<Root extends HTMLElement>(startOpen = false) {
+  const [open, setOpen] = useState(startOpen);
   const root = useRef<Root>(null);
   const button = useRef<HTMLButtonElement>(null);
 

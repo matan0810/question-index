@@ -21,13 +21,16 @@ interface Props {
   choose: (day: Day) => void;
   /** A few words beside the field about the day chosen, such as how far away it is. */
   note?: ReactNode;
+  /** The month shows at once, when the field was just asked for. */
+  startOpen?: boolean;
 }
 
 // A date field in the site's own look: the day in words, and a month of round days under it,
 // the chosen one in the course's colour, the days out of bounds faded. The arrows move a day or
 // a week, Enter or a tap chooses, Escape or a tap elsewhere closes.
-export default function DatePicker({ id, value, min, max, choose, note }: Props) {
-  const { open, setOpen, root, button } = usePopover<HTMLDivElement>();
+export default function DatePicker(props: Props) {
+  const { id, value, min, max, choose, note, startOpen } = props;
+  const { open, setOpen, root, button } = usePopover<HTMLDivElement>(startOpen);
   const [shown, setShown] = useState<Month>(monthOf(value || min));
   const [focus, setFocus] = useState<Day>(value || min);
   const grid = useRef<HTMLDivElement>(null);

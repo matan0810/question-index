@@ -13,12 +13,8 @@
     align-items: start;
     gap: 20px;
   }
-  .practice-home > .practice-start {
-    grid-column: 1 / -1;
-  }
   .practice-home > .practice-more {
     grid-column: 2;
-    grid-row: span 3;
   }
 }
 /* A ladder or the walk keeps the Questions list's look, in Practice's one column. */
@@ -65,21 +61,44 @@
   font-weight: 700;
   color: var(--course-ink);
 }
-.practice-pick {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+/* Where to start, above the choice of topics. */
+.practice-card .start-here {
+  margin: 0;
 }
-.practice-pick .native-select {
-  flex: 1 1 220px;
-}
-/* The other ways in: one card, a row each, its controls beside it or, on a phone, below. */
-.practice-more {
-  gap: 0;
-  padding-block: 18px 8px;
-}
+/* The ways to practise now: a heading over a card of rows; beside the plan on a wide screen,
+   the heading is inside the card, so both start on one line. */
 .practice-more > h2 {
-  margin-block-end: 6px;
+  margin: 8px 4px 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--subdued);
+}
+.practice-ways {
+  padding-inline: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow-soft);
+}
+.practice-ways > :first-child {
+  border-block-start: 0;
+}
+@media (min-width: 1000px) {
+  .practice-more {
+    padding: 22px 8px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow-soft);
+  }
+  .practice-more > h2 {
+    margin: 0 18px 6px;
+  }
+  .practice-ways {
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
 }
 .practice-row {
   display: flex;
@@ -88,9 +107,6 @@
   gap: 10px 14px;
   padding-block: 14px;
   border-block-start: 1px solid var(--row-divider);
-}
-.practice-more > h2 + .practice-row {
-  border-block-start: 0;
 }
 .practice-row-icon {
   flex: none;
@@ -126,15 +142,38 @@
   justify-content: flex-end;
   gap: 14px;
 }
-.practice-row-actions .practice-pick {
-  flex: 1 1 auto;
-  min-inline-size: 0;
+/* A row that is one button, to the screen it names. */
+.practice-way {
   flex-wrap: nowrap;
-  align-items: center;
+  inline-size: 100%;
+  border-inline: 0;
+  border-block-end: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
 }
-.practice-row-actions .practice-pick .native-select {
-  flex: 1 1 auto;
-  min-inline-size: 0;
+.practice-way .practice-row-icon {
+  inline-size: 44px;
+  block-size: 44px;
+}
+.practice-way .practice-row-text {
+  display: grid;
+  flex-basis: 0;
+  gap: 2px;
+  font-size: 14px;
+  color: var(--subdued);
+}
+.practice-way b {
+  font-size: 16.5px;
+  color: var(--dark);
+}
+.practice-way:hover b {
+  color: var(--course-ink);
+}
+.practice-way-arrow {
+  flex: none;
+  color: var(--subdued);
 }
 .practice-go {
   display: inline-flex;
@@ -160,6 +199,11 @@
   }
 }
 @media (max-width: 600px) {
+  .plan-open {
+    justify-content: center;
+    inline-size: 100%;
+    padding-block: 13px;
+  }
   .practice-card {
     padding: 18px;
   }
@@ -167,7 +211,7 @@
 
 /* ---------- A session, whatever its source: one question at a time ---------- */
 .walk {
-  scroll-margin-block-start: 16px;
+  scroll-margin-block-start: calc(var(--strip) + 16px);
 }
 .session-head {
   display: grid;

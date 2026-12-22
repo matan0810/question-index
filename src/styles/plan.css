@@ -351,7 +351,7 @@ button.plan-topic:hover {
 .plan-chip[aria-pressed='true'] {
   border-color: transparent;
   background: var(--course);
-  color: var(--card-bg);
+  color: var(--action-text);
 }
 .plan-tuning-note {
   margin: 6px 0 0;
@@ -421,7 +421,7 @@ button.plan-cal-day {
   border-color: var(--course);
   background: var(--course);
   font-weight: 700;
-  color: var(--card-bg);
+  color: var(--action-text);
 }
 .plan-cal-legend {
   display: flex;

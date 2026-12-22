@@ -3,7 +3,7 @@ import { STRINGS, mixGo, mixMore } from '../../strings';
 import { MIX_MARKS, markCounts, mixQuestions, type MixMark, type MixMarks } from '../../utils/mix';
 import type { StudyPlanState } from '../../hooks/studyPlanState';
 
-interface Props {
+export interface PracticeMixProps {
   /** The topics with questions to practise, in syllabus order. */
   topics: readonly string[];
   plan: StudyPlanState;
@@ -23,7 +23,7 @@ const MARK_LABEL: Record<MixMark, string> = {
 
 // Practice by choice: any topics, and which of their questions by the student's own marks;
 // the button says how many that makes before anything starts.
-export default function PracticeMix({ topics, plan, marks, open }: Props) {
+export default function PracticeMix({ topics, plan, marks, open }: PracticeMixProps) {
   const id = useId();
   const [chosen, setChosen] = useState<readonly string[]>([]);
   const [more, setMore] = useState(false);

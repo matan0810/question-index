@@ -133,7 +133,7 @@
 }
 .sim-clock {
   position: sticky;
-  top: 8px;
+  top: calc(var(--strip) + 8px);
   z-index: 2;
   justify-self: center;
   margin: 0;
@@ -234,15 +234,4 @@
 }
 .sim-cancel-ask span {
   font-size: 14px;
-}
-
-/* Where to start, on a phone: the header has no room for it, so Practice opens with it. */
-.practice-start {
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--card-bg);
-}
-.practice-start .start-here {
-  margin: 0;
 }

@@ -38,13 +38,14 @@ export default function PlanDateForm(props: Props) {
         min={addDays(today, 1)}
         max={addDays(today, MAX_DAYS_AHEAD)}
         choose={setValue}
+        startOpen={!initial}
         note={valid && planDaysLeft(daysBetween(today, value))}
       />
       {children?.(valid ? value : null)}
       {/* Last, after the settings it builds from, so it is never read as the date's own button. */}
       <div className="plan-date-actions">
         <button type="submit" className="pill-button" disabled={!valid}>
-          {submitLabel}
+          {valid ? submitLabel : STRINGS.planNoDate}
         </button>
         {cancel && (
           <button type="button" className="plan-link" onClick={cancel}>

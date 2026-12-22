@@ -37,6 +37,8 @@ export default function PlanCard(props: PlanCardProps) {
   const { state, hard, reserved, openTopic, openReview, openWalk, openHard } = props;
   // The form is open to change the date, or to fit the plan with its settings unfolded.
   const [editing, setEditing] = useState<'date' | 'tune' | null>(null);
+  // Before there is a plan the card only offers one; asked for, it shows the form.
+  const [asked, setAsked] = useState(false);
   // Deleted a moment ago: what puts it back, while the card offers it.
   const [undo, setUndo] = useState<(() => void) | null>(null);
   const forgetUndo = useCallback(() => setUndo(null), []);
@@ -62,6 +64,18 @@ export default function PlanCard(props: PlanCardProps) {
     </section>
   );
 
+  if (!running && !asked)
+    return card(
+      STRINGS.planTitle,
+      null,
+      <>
+        <p className="plan-text">{plan?.kind === 'over' ? STRINGS.planOver : STRINGS.planIntro}</p>
+        <button type="button" className="pill-button plan-open" onClick={() => setAsked(true)}>
+          {STRINGS.planOpen}
+        </button>
+      </>,
+    );
+
   if (!running || editing)
     return card(
       STRINGS.planTitle,
@@ -73,6 +87,7 @@ export default function PlanCard(props: PlanCardProps) {
         tune={editing === 'tune'}
         close={() => {
           setEditing(null);
+          setAsked(false);
           setUndo(null);
         }}
       />,
@@ -88,6 +103,7 @@ export default function PlanCard(props: PlanCardProps) {
         remove={() => {
           const back = state.clearPlan();
           setUndo(() => back);
+          setAsked(false);
         }}
       />
     </span>
