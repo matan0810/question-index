@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import SelectMenu, { type MenuOption } from '../../components/ui/SelectMenu';
 import { STRINGS } from '../../strings';
 import { MOED_OPTIONS, SEMESTER_OPTIONS } from '../../utils/sessions';
@@ -22,6 +23,8 @@ interface Props extends ExamFilterState {
   lecturers: readonly string[];
   /** How many filters are on, for the button's badge. */
   active: number;
+  /** On a phone, the list's order: with the filters, so the search and they share a line. */
+  order?: ReactNode;
 }
 
 function Select(props: {
@@ -88,6 +91,7 @@ export default function ExamFilters(p: Props) {
             options={asOptions(p.lecturers)}
           />
         )}
+        {p.order}
         {p.active > 0 && (
           <button type="button" className="text-button" onClick={p.clearAll}>
             {STRINGS.examsClear}

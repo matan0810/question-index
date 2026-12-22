@@ -2,6 +2,7 @@ import type { Exam, Question } from '../courses/types';
 import { examLecturerLabel } from './lecturers';
 import { normalizeExamPart } from './parts';
 import { questionKey } from './keys';
+import { sortExams } from './sorting';
 
 // The exam as a paper: its sections in order, what each chapter is worth, and the student's
 // progress on it. Rules: DESIGN.md, "Exams".
@@ -116,6 +117,10 @@ export function groupExams(exams: readonly Exam[], by: 'year' | 'lecturer'): Exa
   }
   return groups;
 }
+
+/** The same groups, each one's exams from the first held to the last, whatever the order of both. */
+export const yearsInOrder = (groups: readonly ExamGroup[]): ExamGroup[] =>
+  groups.map((g) => ({ ...g, exams: sortExams(g.exams, 'date', 'asc') }));
 
 export interface ExamNeighbours {
   prev: Exam | null;

@@ -5,6 +5,7 @@ import {
   examNeighbours,
   groupExams,
   paperSections,
+  yearsInOrder,
 } from '../examPaper';
 import { exam, question } from '../../test/fixtures';
 import { COURSE_REGISTRY } from '../../test/courses';
@@ -81,6 +82,18 @@ describe('groupExams and examNeighbours', () => {
       ['2024', 1],
     ]);
     expect(groupExams(list, 'lecturer').map((g) => g.exams.length)).toEqual([1, 2]);
+  });
+  it('runs forward in time inside a year, the years as listed', () => {
+    const held = [
+      exam({ code: 'spring', year: 2025, moed: 'א', date: '10.07.25' }),
+      exam({ code: 'winterB', year: 2025, moed: 'ב', date: '05.03.25' }),
+      exam({ code: 'winterA', year: 2025, moed: 'א', date: '02.02.25' }),
+      exam({ code: 'old', year: 2024, moed: 'א', date: '01.02.24' }),
+    ];
+    expect(yearsInOrder(groupExams(held, 'year')).map((g) => g.exams.map((e) => e.code))).toEqual([
+      ['winterA', 'winterB', 'spring'],
+      ['old'],
+    ]);
   });
   const codes = (n: { prev: { code: string } | null; next: { code: string } | null }) => [
     n.prev?.code ?? null,
