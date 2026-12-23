@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-23
+
 ### Changed
 
 - On a phone, the course's big card shows in Overview only. The other tabs start with the tabs and
