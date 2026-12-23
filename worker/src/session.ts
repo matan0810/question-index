@@ -1,5 +1,6 @@
-import { SIGN_IN_CODE } from '../../shared/account';
+import { SIGN_IN_CODE, SIGN_IN_SECRET } from '../../shared/account';
 import { isRecord } from '../../shared/check';
+import { sha256 } from '../../shared/hash';
 import type { Env } from './env';
 import { HttpError, json, readJson } from './http';
 import { hasPepper, keyed } from './pepper';
@@ -25,6 +26,7 @@ export async function giveCode(
   user: string,
   name: string,
   back: string,
+  device: string,
   now: number,
 ): Promise<string> {
   const code = randomToken();
@@ -34,26 +36,31 @@ export async function giveCode(
        ON CONFLICT (id) DO UPDATE SET last_seen_at = ?2`,
     ).bind(user, now),
     env.DB.prepare(
-      'INSERT INTO sign_in_codes (code_hash, user, back, created_at) VALUES (?1, ?2, ?3, ?4)',
-    ).bind(await keyed(env, code), user, back, now),
+      'INSERT INTO sign_in_codes (code_hash, user, back, device, created_at) VALUES (?1, ?2, ?3, ?4, ?5)',
+    ).bind(await keyed(env, code), user, back, device, now),
   ]);
   return `${code}.${await seal(env, code, name)}`;
 }
 
-/** POST /auth/session {code}: the session, the student's first name and where they were. */
+/**
+ * POST /auth/session {code, secret}: the session, the student's first name and where they
+ * were, for the browser that began the sign-in alone: a code sent to someone else is refused.
+ */
 export async function startSession(request: Request, env: Env): Promise<Response> {
   await hit(env, 'session', address(request), 60, 60 * 60);
   const body = await readJson(request, 1_000);
   const given = isRecord(body) && typeof body.code === 'string' ? body.code : '';
-  if (!SIGN_IN_CODE.test(given)) throw new HttpError(400, 'Invalid code');
+  const secret = isRecord(body) && typeof body.secret === 'string' ? body.secret : '';
+  if (!SIGN_IN_CODE.test(given) || !SIGN_IN_SECRET.test(secret))
+    throw new HttpError(400, 'Invalid code');
   const [code = '', sealed = ''] = given.split('.');
   const now = Date.now();
   const row = await first(
     env.DB.prepare(
-      'DELETE FROM sign_in_codes WHERE code_hash = ?1 AND created_at >= ?2 RETURNING user, back',
-    ).bind(await keyed(env, code), now - CODE_MS),
+      'DELETE FROM sign_in_codes WHERE code_hash = ?1 AND created_at >= ?2 AND device = ?3 RETURNING user, back',
+    ).bind(await keyed(env, code), now - CODE_MS, await sha256(secret)),
   );
-  if (!row) throw new HttpError(401, 'The code was used or has expired');
+  if (!row) throw new HttpError(401, 'The code was used, has expired or is of another browser');
   const token = randomToken();
   await env.DB.prepare(
     'INSERT INTO sessions (token_hash, user, created_at, expires_at) VALUES (?1, ?2, ?3, ?4)',

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router';
 import type { Lock } from '../../shared/access';
-import { signInUrl } from '../account/sync';
+import { signInPath } from '../account/sync';
 import Footer from '../components/layout/Footer';
 import TopBar from '../components/layout/TopBar';
 import CopyCode from '../components/ui/CopyCode';
@@ -39,9 +39,9 @@ export default function LockedCourse({ lock, name }: { lock: Lock; name: string 
         <p className="locked-course">{name}</p>
         <h1>{grant ? STRINGS.lockedGrantTitle : STRINGS.lockedSignInTitle}</h1>
         {!grant && (
-          <a className="locked-action" href={signInUrl(pathname + search)}>
+          <Link className="locked-action" to={signInPath(pathname + search)}>
             {STRINGS.lockedSignIn}
-          </a>
+          </Link>
         )}
         {grant && code && (
           <div className="locked-code">

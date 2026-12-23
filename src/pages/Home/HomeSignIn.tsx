@@ -1,5 +1,5 @@
-import { useLocation } from 'react-router';
-import { signInUrl } from '../../account/sync';
+import { Link, useLocation } from 'react-router';
+import { signInPath } from '../../account/sync';
 import Icon from '../../components/ui/Icon';
 import { STRINGS } from '../../strings';
 
@@ -18,9 +18,9 @@ export default function HomeSignIn() {
           </li>
         ))}
       </ul>
-      <a className="home-sign-in-go" href={signInUrl(pathname + search)}>
+      <Link className="home-sign-in-go" to={signInPath(pathname + search)}>
         {STRINGS.lockedSignIn}
-      </a>
+      </Link>
       <p>{STRINGS.homeSignInNote}</p>
     </section>
   );

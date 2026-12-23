@@ -41,10 +41,29 @@ describe('the scheduled clean-up', () => {
     run('INSERT INTO users (id, created_at, last_seen_at) VALUES (?,?,?)', 'u', NOW, NOW);
     run('INSERT INTO sessions VALUES (?,?,?,?)', 'expired', 'u', 0, NOW - 1);
     run('INSERT INTO sessions VALUES (?,?,?,?)', 'valid', 'u', 0, NOW + 1);
-    run('INSERT INTO sign_ins VALUES (?,?,?,?)', 'stale', 'v', '/', NOW - 11 * 60 * 1000);
-    run('INSERT INTO sign_ins VALUES (?,?,?,?)', 'fresh', 'v', '/', NOW - 60 * 1000);
-    run('INSERT INTO sign_in_codes VALUES (?,?,?,?)', 'unused', 'u', '/', NOW - 3 * 60 * 1000);
-    run('INSERT INTO sign_in_codes VALUES (?,?,?,?)', 'new', 'u', '/', NOW - 60 * 1000);
+    run(
+      'INSERT INTO sign_ins (state_hash, verifier, back, created_at) VALUES (?,?,?,?)',
+      'stale',
+      'v',
+      '/',
+      NOW - 11 * 60 * 1000,
+    );
+    run(
+      'INSERT INTO sign_ins (state_hash, verifier, back, created_at) VALUES (?,?,?,?)',
+      'fresh',
+      'v',
+      '/',
+      NOW - 60 * 1000,
+    );
+    run(
+      'INSERT INTO sign_in_codes VALUES (?,?,?,?,?)',
+      'unused',
+      'u',
+      '/',
+      'd',
+      NOW - 3 * 60 * 1000,
+    );
+    run('INSERT INTO sign_in_codes VALUES (?,?,?,?,?)', 'new', 'u', '/', 'd', NOW - 60 * 1000);
     await cleanUp(env.DB, NOW);
     expect(ids('SELECT code_hash FROM sign_in_codes')).toEqual(['new']);
     expect(ids('SELECT token_hash FROM sessions')).toEqual(['valid']);

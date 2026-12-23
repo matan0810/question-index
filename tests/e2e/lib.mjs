@@ -2,6 +2,7 @@
 // that opens a checked browser context.
 
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { pulledCourses } from '../../scripts/pulledCourses.ts';
 import { courseSummary, publicDoc } from '../../shared/courseDoc.ts';
@@ -47,6 +48,7 @@ export async function serveApi(
       return route.fulfill({ status, headers, body: '{}' });
     }
     if (account && pathname === '/auth/google') {
+      account.device = new URL(request.url()).searchParams.get('device');
       account.back = new URL(request.url()).searchParams.get('back') ?? '/';
       return route.fulfill({
         status: 302,
@@ -58,7 +60,9 @@ export async function serveApi(
       // Once: the code leaves with the first answer.
       const { back } = account;
       account.back = undefined;
-      return back && JSON.parse(request.postData() ?? '{}').code === SIGN_IN_CODE
+      const given = JSON.parse(request.postData() ?? '{}');
+      const ours = createHash('sha256').update(String(given.secret)).digest('hex');
+      return back && given.code === SIGN_IN_CODE && ours === account.device
         ? route.fulfill({ headers, body: json({ token: ACCOUNT_TOKEN, name: 'דנה', back }) })
         : route.fulfill({ status: 401, headers, body: '{}' });
     }

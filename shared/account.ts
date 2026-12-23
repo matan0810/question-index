@@ -78,6 +78,9 @@ export const SIGN_IN_BACK = /^\/(?!\/)[\w\-./?=&%:]{0,300}$/;
 /** A finished sign-in's one-time code: a random part and the name sealed under it. */
 export const SIGN_IN_CODE = /^[\w-]{43}\.[\w-]{22,400}$/;
 
+/** The secret a browser keeps while signing in, and its SHA-256, which starts the sign-in. */
+export const SIGN_IN_SECRET = /^[0-9a-f]{64}$/;
+
 /** The name shown for a student: their first name from Google, trimmed and capped. */
 export function displayName(raw: unknown): string {
   if (typeof raw !== 'string') return '';

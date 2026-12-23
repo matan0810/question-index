@@ -53,14 +53,15 @@ writes courses.
 Sign-in with Google only (DESIGN.md, "Account"; SECURITY.md for what is kept), by the
 owner's one method for every site (the template's `SERVER.md`, part 2, "Sign-in"):
 
-1. "התחברות" on the site opens `GET /auth/google?back=<hash path>`. The Worker keeps a one-time
+1. "התחברות" on the site (`#/sign-in`) keeps a random secret in the browser and opens
+   `GET /auth/google?back=<hash path>&device=<the secret's SHA-256>`. The Worker keeps a one-time
    state (its hash) and a PKCE verifier for 10 minutes and sends the browser to Google, with a
    nonce made from the state, asking for `openid profile`.
 2. Google returns to `/auth/google/callback`. The Worker trades the code for an ID token with
    the client secret, checks it, makes the account (`HMAC(pepper, "google:" + sub)`), and sends
    the browser to the site's `#/signed-in/<code>`: a one-time code, good for two minutes. The
    first name is sealed inside the code (`worker/src/seal.ts`), so the server never keeps it.
-3. The site sends the code to `POST /auth/session` and gets the session token (good for a
+3. The site sends the code and the secret to `POST /auth/session` and gets the session token (good for a
    year), the first name and the page to return to. The token never travels in an address.
    `DELETE /auth/session` signs out; `POST /auth/signout`, its old name, stays for pages still
    open from releases up to 1.19.

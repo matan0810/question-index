@@ -16,6 +16,8 @@ export const SAVED = {
   guideSeen: saved('guideSeen'),
   /** The signed-in account on this device: its session and first name (DESIGN.md, "Account"). */
   account: saved('account'),
+  /** A sign-in under way: the secret that proves it began in this browser. */
+  signIn: saved('signIn'),
   /** Changes of a signed-in student not yet taken by the server. */
   pending: saved('pending'),
   progress: (course: string) => saved(dataName('progress', course)),

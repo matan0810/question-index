@@ -1,4 +1,4 @@
-import { displayName, SIGN_IN_BACK as BACK } from '../../shared/account';
+import { displayName, SIGN_IN_BACK as BACK, SIGN_IN_SECRET } from '../../shared/account';
 import type { Env } from './env';
 import { hasPepper, keyed } from './pepper';
 import { address, hit } from './rate';
@@ -43,19 +43,26 @@ const callbackUrl = (request: Request): string =>
  */
 const nonceOf = (env: Env, state: string): Promise<string> => keyed(env, `nonce:${state}`);
 
-/** GET /auth/google?back=<path>: off to Google, to come back to `back` on the site. */
+/**
+ * GET /auth/google?back=<path>&device=<hash>: off to Google, to come back to `back` on the
+ * site, in the browser that holds the secret `device` is the hash of (session.ts).
+ */
 export async function startSignIn(request: Request, env: Env): Promise<Response> {
-  const asked = new URL(request.url).searchParams.get('back') ?? '/';
+  const params = new URL(request.url).searchParams;
+  const asked = params.get('back') ?? '/';
+  const device = params.get('device') ?? '';
   const back = BACK.test(asked) ? asked : '/';
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !hasPepper(env))
     return redirect(toSite(env, '/signed-in', { error: 'unavailable', back }));
+  if (!SIGN_IN_SECRET.test(device))
+    return redirect(toSite(env, '/signed-in', { error: 'expired', back }));
   await hit(env, 'sign-in', address(request), 30, 60 * 60);
   const state = randomToken();
   const verifier = randomToken();
   await env.DB.prepare(
-    'INSERT INTO sign_ins (state_hash, verifier, back, created_at) VALUES (?1, ?2, ?3, ?4)',
+    'INSERT INTO sign_ins (state_hash, verifier, back, created_at, device) VALUES (?1, ?2, ?3, ?4, ?5)',
   )
-    .bind(await keyed(env, state), verifier, back, Date.now())
+    .bind(await keyed(env, state), verifier, back, Date.now(), device)
     .run();
   const query = new URLSearchParams({
     client_id: env.GOOGLE_CLIENT_ID,
@@ -105,7 +112,7 @@ export async function finishSignIn(request: Request, env: Env): Promise<Response
     state && hasPepper(env)
       ? await first(
           env.DB.prepare(
-            'DELETE FROM sign_ins WHERE state_hash = ?1 AND created_at >= ?2 RETURNING verifier, back',
+            'DELETE FROM sign_ins WHERE state_hash = ?1 AND created_at >= ?2 RETURNING verifier, back, device',
           ).bind(await keyed(env, state), now - SIGN_IN_MS),
         )
       : undefined;
@@ -132,5 +139,10 @@ export async function finishSignIn(request: Request, env: Env): Promise<Response
   const who = readIdToken(idToken, env.GOOGLE_CLIENT_ID, await nonceOf(env, state), now);
   if (!who) return redirect(toSite(env, '/signed-in', { error: 'failed', back }));
   const user = await keyed(env, `google:${who.sub}`);
-  return redirect(toSite(env, `/signed-in/${await giveCode(env, user, who.name, back, now)}`));
+  return redirect(
+    toSite(
+      env,
+      `/signed-in/${await giveCode(env, user, who.name, back, String(started.device), now)}`,
+    ),
+  );
 }

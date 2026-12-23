@@ -297,7 +297,7 @@ told. Tools pinned to the cloud sessions' versions (Playwright) are never upgrad
     (`sim_<course>`) and the year range (`yearFrom:<course>`, `yearTo:<course>`); the theme
     under `theme`, the course last opened under `lastCourse`, the closed first-visit guide
     under `guideSeen`, and when signed in the session under `account` and the changes not yet
-    sent under `pending`. The per-course names are what an account syncs (`shared/account.ts`). Every value is parsed and checked when read (`SECURITY.md`). Renaming a
+    sent under `pending` (a sign-in under way, under `signIn`). The per-course names are what an account syncs (`shared/account.ts`). Every value is parsed and checked when read (`SECURITY.md`). Renaming a
     key loses users' progress: never do it without a migration (`moveLegacyKeys` moved the bare
     names of releases up to 1.9).
   - The interface is Hebrew only and right to left. Formulas are LTR islands inside it

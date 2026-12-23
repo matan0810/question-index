@@ -16,7 +16,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Security
 
-- Signing in brings back a one-time code in the address, never the key that keeps you signed in.
+- Signing in brings back a one-time code in the address, never the key that keeps you signed in, and
+  the code works only in the browser where the sign-in began.
 
 ## [1.19.1] - 2026-12-23
 

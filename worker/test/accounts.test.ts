@@ -35,9 +35,14 @@ const siteParams = (answer: Response) => {
   return new URLSearchParams(to.split('?')[1] ?? '');
 };
 
+/** What the browser that signs in keeps, and the hash it starts with. */
+const SECRET = 'a1'.repeat(32);
+const start = async (back = '/') =>
+  call('GET', `/auth/google?${new URLSearchParams({ back, device: await sha256(SECRET) })}`);
+
 /** A whole sign-in, as the browser makes it: to Google and back. Returns the site's params. */
 async function signIn(claims: Record<string, unknown> = {}, back = '/course/discrete') {
-  const started = await call('GET', `/auth/google?back=${encodeURIComponent(back)}`);
+  const started = await start(back);
   expect(started.status).toBe(302);
   const to = new URL(started.headers.get('Location') ?? '');
   const send = google({ nonce: to.searchParams.get('nonce'), ...claims });
@@ -51,7 +56,8 @@ async function signIn(claims: Record<string, unknown> = {}, back = '/course/disc
 const codeOf = (answer: Response): string =>
   /#\/signed-in\/([^?]+)$/.exec(answer.headers.get('Location') ?? '')?.[1] ?? '';
 
-const trade = (code: unknown) => call('POST', '/auth/session', { body: { code } });
+const trade = (code: unknown, secret: unknown = SECRET) =>
+  call('POST', '/auth/session', { body: { code, secret } });
 
 /** A whole sign-in and the session it opens. */
 async function session(claims: Record<string, unknown> = {}, back?: string) {
@@ -107,6 +113,16 @@ describe('signing in with Google', () => {
     expect(count('sessions')).toBe(1);
   });
 
+  it('opens a session only in the browser that began the sign-in', async () => {
+    const { code } = await signIn();
+    expect((await trade(code, 'b2'.repeat(32))).status).toBe(401);
+    expect((await trade(code, undefined)).status).toBe(200);
+    for (const bad of [null, '', 'short']) expect((await trade(code, bad)).status).toBe(400);
+    const started = await call('GET', '/auth/google?back=/');
+    expect(siteParams(started).get('error')).toBe('expired');
+    expect(count('sign_ins')).toBe(0);
+  });
+
   it('shows no name when the name sealed in the code was changed', async () => {
     const [mine] = (await signIn()).code.split('.');
     const [, other] = (await signIn({ given_name: 'נועם' })).code.split('.');
@@ -127,7 +143,7 @@ describe('signing in with Google', () => {
   });
 
   it('refuses a state it did not give, or one used already', async () => {
-    const started = await call('GET', '/auth/google?back=/');
+    const started = await start();
     const asked = new URL(started.headers.get('Location') ?? '').searchParams;
     const state = asked.get('state');
     google({ nonce: asked.get('nonce') });
@@ -155,7 +171,7 @@ describe('signing in with Google', () => {
   });
 
   it('goes back to the site when the student cancels at Google', async () => {
-    const started = await call('GET', '/auth/google?back=/course/infi2');
+    const started = await start('/course/infi2');
     const state = new URL(started.headers.get('Location') ?? '').searchParams.get('state');
     const params = siteParams(
       await call('GET', `/auth/google/callback?error=access_denied&state=${state}`),
@@ -172,7 +188,7 @@ describe('signing in with Google', () => {
     const pepper = env.ACCOUNT_PEPPER;
     env.ACCOUNT_PEPPER = 'too-short';
     try {
-      expect(siteParams(await call('GET', '/auth/google')).get('error')).toBe('unavailable');
+      expect(siteParams(await start()).get('error')).toBe('unavailable');
       expect(count('sign_ins')).toBe(0);
     } finally {
       env.ACCOUNT_PEPPER = pepper;
@@ -183,7 +199,7 @@ describe('signing in with Google', () => {
     const secret = env.GOOGLE_CLIENT_SECRET;
     env.GOOGLE_CLIENT_SECRET = '';
     try {
-      expect(siteParams(await call('GET', '/auth/google')).get('error')).toBe('unavailable');
+      expect(siteParams(await start()).get('error')).toBe('unavailable');
     } finally {
       env.GOOGLE_CLIENT_SECRET = secret;
     }

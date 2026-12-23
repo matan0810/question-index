@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { SIGN_IN_SECRET } from '../../../shared/account';
+import { sha256 } from '../../../shared/hash';
 import { API_ORIGIN } from '../../api/server';
 import {
   deleteAccount,
@@ -8,6 +10,7 @@ import {
   savedForExport,
   signIn,
   signOut,
+  startSignIn,
 } from '../sync';
 
 // The device's storage and the account on the server, both in memory.
@@ -18,7 +21,10 @@ let down = false;
 let deleted = false;
 
 const token = 't'.repeat(43);
+type Row = Record<string, string>;
 const CODE = 'one-time-code';
+const SECRET = 'a1'.repeat(32);
+const beginning = () => store.set('pastpaper:signIn', JSON.stringify(SECRET));
 const signedIn = () => store.set('pastpaper:account', JSON.stringify({ token, name: 'דנה' }));
 
 beforeEach(() => {
@@ -47,7 +53,7 @@ beforeEach(() => {
       const body: unknown = typeof init.body === 'string' ? JSON.parse(init.body) : undefined;
       calls.push({ method, path, body });
       if (path === '/auth/session' && method === 'POST')
-        return (body as { code: string }).code === CODE
+        return (body as Row).code === CODE && (body as Row).secret === SECRET
           ? Response.json({ token, name: 'דנה', back: '/course/x' })
           : new Response(null, { status: 401 });
       if (new Headers(init.headers).get('Authorization') !== `Bearer ${token}`)
@@ -80,19 +86,37 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('signing in', () => {
   it('trades the code for the session and says where to go back to', async () => {
+    beginning();
     expect(await signIn(CODE)).toBe('/course/x');
     expect(store.has('pastpaper:account')).toBe(true);
   });
 
   it('changes nothing when the code is refused or the server is out of reach', async () => {
     store.set('pastpaper:progress_1', 'p');
+    expect(await signIn(CODE), 'a code this browser did not ask for').toBeUndefined();
+    beginning();
     expect(await signIn('used')).toBeUndefined();
     down = true;
+    beginning();
     expect(await signIn(CODE)).toBeUndefined();
-    expect([...store.keys()]).toEqual(['pastpaper:progress_1']);
+    expect(store.has('pastpaper:account')).toBe(false);
+    expect(store.get('pastpaper:progress_1')).toBe('p');
+  });
+
+  it('starts with the hash of a secret this browser keeps until it is back', async () => {
+    const to = new URL(await startSignIn('/course/x?tab=exams'));
+    const secret = JSON.parse(store.get('pastpaper:signIn') ?? '') as string;
+    expect(secret).toMatch(SIGN_IN_SECRET);
+    expect(to.searchParams.get('device')).toBe(await sha256(secret));
+    expect(to.searchParams.get('back')).toBe('/course/x?tab=exams');
+    expect(to.href).not.toContain(secret);
+    beginning();
+    await signIn(CODE);
+    expect(store.has('pastpaper:signIn')).toBe(false);
   });
 
   it('keeps the account code and whether it is an admin, as the server says', async () => {
+    beginning();
     await signIn(CODE);
     expect(JSON.parse(store.get('pastpaper:account') ?? '')).toEqual({
       token,
@@ -106,6 +130,7 @@ describe('signing in', () => {
     store.set('pastpaper:progress_1', 'guest');
     store.set('pastpaper:theme', '"dark"');
     account = { labels_2: 'from another device' };
+    beginning();
     await signIn(CODE);
     expect(account).toEqual({ progress_1: 'guest', labels_2: 'from another device' });
     expect(store.get('pastpaper:labels_2')).toBe('from another device');

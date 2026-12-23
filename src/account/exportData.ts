@@ -5,10 +5,10 @@ import { parseAccount } from './session';
 // "הורדת הנתונים שלי" (DESIGN.md, "My data"): everything the site keeps of the student, as
 // one JSON file they can read. The session token is left out, since the file may be passed
 // on and the token would sign in as them; the queue of changes not yet sent is the same data
-// again. Values saved as JSON are shown as JSON, anything else as its text.
+// again, and a sign-in's secret is no one's data. Values saved as JSON are shown as JSON, anything else as its text.
 
 const bare = (key: string) => key.slice(SAVED_PREFIX.length);
-const LEFT_OUT = new Set([bare(SAVED.account), bare(SAVED.pending)]);
+const LEFT_OUT = new Set([bare(SAVED.account), bare(SAVED.pending), bare(SAVED.signIn)]);
 
 function readable(text: string): unknown {
   try {

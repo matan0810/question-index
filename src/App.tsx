@@ -9,6 +9,7 @@ import { useAccount } from './hooks/useAccount';
 import { useLoaded } from './hooks/useLoaded';
 import LockedCourse from './pages/LockedCourse';
 import SignedIn from './pages/SignedIn';
+import SignIn from './pages/SignIn';
 import CoursePicker from './pages/Home';
 import { loadMath } from './math/latex';
 import { prepareSaved } from './utils/prepareSaved';
@@ -89,6 +90,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<CoursePicker />} />
             <Route path="/course/:courseId" element={<CourseLoader />} />
+            <Route path="/sign-in" element={<SignIn />} />
             <Route path="/signed-in/:code?" element={<SignedIn />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/admin" element={<Admin />} />

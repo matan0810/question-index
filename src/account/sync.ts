@@ -1,6 +1,7 @@
 import { MAX_CHANGES, parseData, type DataChanges } from '../../shared/account';
 import { ACCOUNT_CODE } from '../../shared/access';
 import { isRecord } from '../../shared/check';
+import { sha256 } from '../../shared/hash';
 import { forgetCourses } from '../api/courses';
 import { API_ORIGIN } from '../api/server';
 import { onSaved, readSaved, readStored, rereadAll, writeStored } from '../hooks/storage';
@@ -148,13 +149,17 @@ export async function pull(moving = false): Promise<void> {
 /**
  * Back from Google with a one-time code: it is traded for the session, the account is this
  * device's, and its guest progress moves into it. Gives the page the student came from, or
- * undefined when the code did not work: nothing changed, and they can sign in again.
+ * undefined when the code did not work (used, late, or of a sign-in begun elsewhere): nothing changed, and they can sign in again.
  */
 export async function signIn(code: string): Promise<string | undefined> {
+  const secret = readStored(readSaved(SAVED.signIn), undefined, (v) =>
+    typeof v === 'string' ? v : undefined,
+  );
+  if (!secret) return undefined;
   const body: unknown = await fetch(`${API_ORIGIN}/auth/session`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ code }),
+    body: JSON.stringify({ code, secret }),
     credentials: 'omit',
     referrerPolicy: 'no-referrer',
   })
@@ -162,6 +167,7 @@ export async function signIn(code: string): Promise<string | undefined> {
     .catch(() => undefined);
   const account = parseAccount(body);
   if (!account || !isRecord(body)) return undefined;
+  writeStored(SAVED.signIn, undefined);
   saveAccount({ token: account.token, name: account.name });
   announce();
   await pull(true).catch(() => undefined);
@@ -239,9 +245,22 @@ export async function savedForExport(): Promise<Record<string, string>> {
   return saved;
 }
 
-/** The address that signs in with Google and comes back to `back` (a hash path). */
-export const signInUrl = (back: string): string =>
-  `${API_ORIGIN}/auth/google?back=${encodeURIComponent(back)}`;
+/** The link of a sign-in button: the site's own step on the way to Google (pages/SignIn.tsx). */
+export const signInPath = (back: string): string => `/sign-in?back=${encodeURIComponent(back)}`;
+
+/**
+ * The address that signs in with Google and comes back to `back` (a hash path). It carries the
+ * hash of a secret kept in this browser, which `signIn` must show: a link with someone else's
+ * code opens nothing here.
+ */
+export async function startSignIn(back: string): Promise<string> {
+  const secret = [...crypto.getRandomValues(new Uint8Array(32))]
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+  writeStored(SAVED.signIn, secret);
+  const query = new URLSearchParams({ back, device: await sha256(secret) });
+  return `${API_ORIGIN}/auth/google?${query}`;
+}
 
 /** Starts syncing: on every save, on opening, and whenever the site comes back to view. */
 export function startSync(): void {

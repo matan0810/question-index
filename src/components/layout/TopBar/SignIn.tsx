@@ -1,5 +1,5 @@
-import { useLocation } from 'react-router';
-import { signInUrl } from '../../../account/sync';
+import { Link, useLocation } from 'react-router';
+import { signInPath } from '../../../account/sync';
 import { STRINGS } from '../../../strings';
 import Icon from '../../ui/Icon';
 
@@ -8,13 +8,13 @@ import Icon from '../../ui/Icon';
 export default function SignIn() {
   const { pathname, search } = useLocation();
   return (
-    <a
+    <Link
       className="sign-in"
-      href={signInUrl(pathname + search)}
+      to={signInPath(pathname + search)}
       aria-label={STRINGS.signIn}
       title={STRINGS.signIn}
     >
       <Icon name="user" size={19} />
-    </a>
+    </Link>
   );
 }
