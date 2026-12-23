@@ -11,16 +11,14 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Changed
 
-- The course's big card shows in Overview only. The other tabs start with the tabs and the
-  filters, so their content begins much higher on the screen.
+- On a phone, the course's big card shows in Overview only. The other tabs start with the tabs and
+  the filters, so their content begins much higher on the screen.
 - The tabs stay in reach while scrolling, as a thin strip along the top.
 - On a phone, the exams are a line for each year, with a cell for each exam showing how much of it
   is solved; over ten exams fit on the first screen instead of one or two.
 - Practice opens on a short choice: the study plan, questions by topic, a short quiz or a
   simulation. Each one's settings open on a screen of their own; on a computer with no plan yet, the
   choice of topics is open at once.
-- On a computer, the filters, the days to the exam and the progress share one line. Today's topics
-  are in Overview and in Practice.
 - A button that cannot be pressed yet is grey and says what is missing.
 
 ### Fixed

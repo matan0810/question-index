@@ -14,13 +14,12 @@ import type { CourseData } from '../courses/types';
 import { useCourseState } from '../hooks/useCourseState';
 import CourseTabs from './CourseTabs';
 
-// A course's page: the tabs, the filters and the tab that is open, under the course's card in
-// Overview alone. The state is wired in
-// useCourseState; the page and the tabs only show it.
+// A course's page: its card with the filters, the tabs and the tab that is open; on a phone the
+// card is Overview's alone. The state is wired in useCourseState; the page and the tabs only show it.
 export default function CourseApp({ course }: { course: CourseData }) {
   const state = useCourseState(course);
   const { navigation, global, reserved, report } = state;
-  const overview = navigation.activeTab === 'overview';
+  const practiceOpen = navigation.activeTab === 'practice';
 
   return (
     <FamiliesContext.Provider value={state.families}>
@@ -35,13 +34,17 @@ export default function CourseApp({ course }: { course: CourseData }) {
             reserved={reserved.settings}
           />
           <main>
-            {overview ? (
-              <CourseHero course={course.COURSE} exams={state.exams} {...state.header} />
+            {state.card ? (
+              <CourseHero
+                course={course.COURSE}
+                exams={practiceOpen ? course.EXAMS : state.exams}
+                {...state.header}
+              />
             ) : (
               <h1 className="visually-hidden">{course.COURSE.name}</h1>
             )}
             <TabBar tab={navigation.activeTab} setTab={navigation.setActiveTab} />
-            {!overview && <CourseFilters {...state.header} />}
+            {!state.card && <CourseFilters {...state.header} />}
             <CourseTabs
               course={course}
               exams={state.exams}

@@ -212,15 +212,10 @@ export async function run(ctx) {
     .nth(todayCount + 1)
     .waitFor();
   assert.equal(await plan.locator('.plan-more-list').count(), 0, 'the list closes once picked');
-  // Outside Overview the filters, the days and the progress share one line.
+  // The course's card, with the plan and the progress, tops the other tabs too.
   await page.goto(`${url}#/course/discrete?tab=exams`);
-  await page.locator('.course-filters .plan-countdown').waitFor();
-  await page.locator('.course-filters .study-progress').waitFor();
-  const filtersRow = await page.locator('.course-filters').boundingBox();
-  assert.ok(
-    filtersRow && filtersRow.height < 50,
-    `the row of filters is one line, not ${filtersRow?.height}px`,
-  );
+  await page.locator('.course-hero .plan-countdown').waitFor();
+  await page.locator('.course-hero .study-progress').waitFor();
   await openSettings(page, 'ההתקדמות בקורס');
   await page.getByRole('dialog').getByRole('button', { name: 'איפוס ההתקדמות' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'איפוס', exact: true }).click();

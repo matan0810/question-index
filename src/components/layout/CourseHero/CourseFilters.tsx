@@ -33,7 +33,7 @@ export interface CourseFiltersProps {
 }
 
 // The two filters that narrow every tab at once, and beside them where the student stands: in
-// Overview inside the course's card, in the other tabs a quiet row of its own under the tabs.
+// the course's card, and in a phone's other tabs a quiet row of its own under the tabs.
 export default function CourseFilters({ filters, progress, start, plan }: CourseFiltersProps) {
   if (!filters && !plan && !progress && !start) return null;
   return (

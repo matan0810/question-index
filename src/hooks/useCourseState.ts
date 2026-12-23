@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import type { CourseData } from '../courses/types';
-import type { PlanCountdownProps } from '../components/layout/CourseHero/PlanCountdown';
 import { courseTitle } from '../strings';
 import { countQuestions } from '../utils/aggregate';
 import { useExamFilters } from './useExamFilters';
@@ -28,10 +27,6 @@ import { useWidenYears } from './useWidenYears';
  * Everything a course's page holds: the address, the saved progress, the plan and the
  * simulation, wired together once so the page only lays them out (`CourseApp`).
  */
-/** Outside Overview the days alone: today's topics would push the row to a second line. */
-const daysOnly = (plan: PlanCountdownProps | null, only: boolean) =>
-  plan && only ? { ...plan, today: [] } : plan;
-
 export function useCourseState(course: CourseData) {
   const { COURSE, EXAMS, isExcluded } = course;
   const id = COURSE.number;
@@ -109,10 +104,10 @@ export function useCourseState(course: CourseData) {
   const widenYears = useWidenYears(course, global);
   const counts = { done: doneCount, hard: countOf('hard'), later: countOf('later') };
 
-  // On a phone only Overview's card has room for more than the filters: the other tabs keep
-  // to them, so what the tab shows starts at once.
+  // The course's card tops every tab; on a phone only Overview, and the other tabs keep to the
+  // filters, so what the tab shows starts at once.
   const tab = navigation.activeTab;
-  const roomy = !phone || tab === 'overview';
+  const card = !phone || tab === 'overview';
   // What the header shows of the student's progress, once there is any.
   const headerProgress = marked
     ? {
@@ -142,13 +137,15 @@ export function useCourseState(course: CourseData) {
     hard,
     widenYears,
     report: { key: reporting, close: closeReport },
+    /** Whether the course's card shows on the tab open. */
+    card,
     /** The course's filters and, beside them, where the student stands. */
     header: {
       filters: tab === 'practice' ? null : global,
-      progress: roomy ? headerProgress : null,
+      progress: card ? headerProgress : null,
       // Practice says both on its own home.
-      start: tab === 'overview' && !phone ? start : null,
-      plan: roomy && tab !== 'practice' ? daysOnly(views.countdown, tab !== 'overview') : null,
+      start: !phone && tab !== 'practice' ? start : null,
+      plan: card && tab !== 'practice' ? views.countdown : null,
     },
     /** Where to start, above Practice's choice of topics: until something is marked. */
     tabStart: marked ? null : start,
