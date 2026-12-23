@@ -1,7 +1,7 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useSyncExternalStore } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router';
 import ScrollToTop from './components/layout/ScrollToTop';
-import { onRefused } from './api/courses';
+import { onRefused, refusalCount } from './api/courses';
 import ErrorBoundary from './components/layout/ErrorBoundary';
 import LoadState from './components/layout/LoadState';
 import TopBar from './components/layout/TopBar';
@@ -25,8 +25,7 @@ const Privacy = lazy(() => import('./pages/Privacy'));
 function CourseLoader() {
   const { courseId = '' } = useParams();
   const account = useAccount();
-  const [refused, setRefused] = useState(0);
-  useEffect(() => onRefused(() => setRefused((n) => n + 1)), []);
+  const refused = useSyncExternalStore(onRefused, refusalCount);
   return (
     <CourseOpener key={`${account?.token ?? ''} ${refused} ${courseId}`} courseId={courseId} />
   );

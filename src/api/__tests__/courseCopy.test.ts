@@ -3,7 +3,14 @@ import { courseSummary, publicDoc } from '../../../shared/courseDoc';
 import { dropCopies, OPEN_STORE } from '../../account/courseCopy';
 import { saveAccount } from '../../account/session';
 import { COURSE_DOCS } from '../../test/courses';
-import { forgetCourses, loadCourse, loadCourseList, onRefused, savedCourseList } from '../courses';
+import {
+  forgetCourses,
+  loadCourse,
+  loadCourseList,
+  onRefused,
+  refusalCount,
+  savedCourseList,
+} from '../courses';
 
 const ORIGIN = 'https://api.test';
 const [doc] = COURSE_DOCS;
@@ -138,6 +145,7 @@ describe("a signed-in student's copy of a course", () => {
     await open(gives());
     expect(saved()).toHaveLength(1);
     const refused = vi.fn();
+    const before = refusalCount();
     const stop = onRefused(refused);
     await open(answers(status));
     await settled();
@@ -145,6 +153,7 @@ describe("a signed-in student's copy of a course", () => {
     expect(saved()).toEqual([]);
     // It was on the screen from its copy: the page is told, and finds the refusal.
     expect(refused).toHaveBeenCalledTimes(1);
+    expect(refusalCount()).toBe(before + 1);
     const now = await loadCourse(doc.id, ORIGIN, noNetwork);
     expect(now).toEqual(
       status === 404 ? undefined : { lock: status === 403 ? 'grant' : 'sign-in' },

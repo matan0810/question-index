@@ -90,7 +90,14 @@ const lists = new Map<string, Promise<CourseListing[]>>();
 const courses = new Map<string, Promise<CourseLoad | undefined>>();
 
 const refusals = new Set<() => void>();
-/** Hears that the server refused a course already shown from its copy; `loadCourse` says why. */
+let refused = 0;
+/**
+ * How many times the server refused a course already shown from its copy. Counted, not only
+ * told: a refusal that comes while the page is being drawn, before anyone listens, is seen in
+ * the count.
+ */
+export const refusalCount = (): number => refused;
+/** Hears that the count went up; `loadCourse` then says why the course was refused. */
 export function onRefused(listener: () => void): () => void {
   refusals.add(listener);
   return () => refusals.delete(listener);
@@ -169,6 +176,7 @@ export const loadCourse = (
         // Signed in or out meanwhile: the answer is no longer about what is on the screen.
         if (!refusal(answer) || key !== mine(id)) return;
         courses.set(key, Promise.resolve(answer));
+        refused += 1;
         for (const listener of refusals) listener();
       })
       .catch(() => undefined);

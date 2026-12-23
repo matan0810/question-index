@@ -98,6 +98,34 @@ async function refreshing({ browser, url, problems, step }) {
   step('refreshing: the home page and a course come at once, with a server that never answers');
 
   granted.delete('infi2');
+  // The hardest moment for the refusal: the course is drawn, and React has not yet run the effects
+  // that listen. Its scheduler (a MessageChannel) is held for a moment after the first drawing.
+  await page.addInitScript(() => {
+    let held = false;
+    const post = MessagePort.prototype.postMessage;
+    MessagePort.prototype.postMessage = function (...message) {
+      if (held) setTimeout(() => post.apply(this, message), 1000);
+      else post.apply(this, message);
+    };
+    const drawn = new Promise((resolve) => {
+      const append = Node.prototype.appendChild;
+      Node.prototype.appendChild = function (child) {
+        if (this.id === 'root') {
+          Node.prototype.appendChild = append;
+          held = true;
+          setTimeout(() => (held = false), 500);
+          resolve();
+        }
+        return append.call(this, child);
+      };
+    });
+    const ask = window.fetch;
+    window.fetch = async (...request) => {
+      const answer = await ask(...request);
+      if (answer.status === 403) await drawn;
+      return answer;
+    };
+  });
   await page.goto(`${url}#/course/infi2`);
   await page.reload();
   await page.getByRole('heading', { name: 'נדרשת הרשאה' }).waitFor();
