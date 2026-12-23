@@ -18,6 +18,7 @@ let down = false;
 let deleted = false;
 
 const token = 't'.repeat(43);
+const CODE = 'one-time-code';
 const signedIn = () => store.set('pastpaper:account', JSON.stringify({ token, name: 'דנה' }));
 
 beforeEach(() => {
@@ -45,6 +46,10 @@ beforeEach(() => {
       const method = init.method ?? 'GET';
       const body: unknown = typeof init.body === 'string' ? JSON.parse(init.body) : undefined;
       calls.push({ method, path, body });
+      if (path === '/auth/session' && method === 'POST')
+        return (body as { code: string }).code === CODE
+          ? Response.json({ token, name: 'דנה', back: '/course/x' })
+          : new Response(null, { status: 401 });
       if (new Headers(init.headers).get('Authorization') !== `Bearer ${token}`)
         return new Response(null, { status: 401 });
       if (path === '/me' && method === 'GET')
@@ -74,8 +79,21 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('signing in', () => {
+  it('trades the code for the session and says where to go back to', async () => {
+    expect(await signIn(CODE)).toBe('/course/x');
+    expect(store.has('pastpaper:account')).toBe(true);
+  });
+
+  it('changes nothing when the code is refused or the server is out of reach', async () => {
+    store.set('pastpaper:progress_1', 'p');
+    expect(await signIn('used')).toBeUndefined();
+    down = true;
+    expect(await signIn(CODE)).toBeUndefined();
+    expect([...store.keys()]).toEqual(['pastpaper:progress_1']);
+  });
+
   it('keeps the account code and whether it is an admin, as the server says', async () => {
-    await signIn(token, 'דנה');
+    await signIn(CODE);
     expect(JSON.parse(store.get('pastpaper:account') ?? '')).toEqual({
       token,
       name: 'דנה',
@@ -88,7 +106,7 @@ describe('signing in', () => {
     store.set('pastpaper:progress_1', 'guest');
     store.set('pastpaper:theme', '"dark"');
     account = { labels_2: 'from another device' };
-    await signIn(token, 'דנה');
+    await signIn(CODE);
     expect(account).toEqual({ progress_1: 'guest', labels_2: 'from another device' });
     expect(store.get('pastpaper:labels_2')).toBe('from another device');
     expect(store.has('pastpaper:pending')).toBe(false);
@@ -140,7 +158,7 @@ describe('signing out', () => {
     expect(await signOut()).toBe(true);
     expect(account).toEqual({ progress_1: 'p' });
     expect([...store.keys()]).toEqual(['pastpaper:theme']);
-    expect(calls.at(-1)).toMatchObject({ method: 'POST', path: '/auth/signout' });
+    expect(calls.at(-1)).toMatchObject({ method: 'DELETE', path: '/auth/session' });
   });
 
   it('offline, with changes not yet sent: stays signed in and keeps them', async () => {

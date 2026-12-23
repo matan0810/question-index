@@ -1,0 +1,111 @@
+import { SIGN_IN_CODE } from '../../shared/account';
+import { isRecord } from '../../shared/check';
+import type { Env } from './env';
+import { HttpError, json, readJson } from './http';
+import { hasPepper, keyed } from './pepper';
+import { address, hit } from './rate';
+import { base64url, seal, unseal } from './seal';
+import { first } from './sql';
+
+// The session of a signed-in student (SERVER.md, "Accounts"): begun with the one-time code a
+// finished sign-in gave the site, named by a Bearer token on every call, ended on request.
+
+/** How long a finished sign-in's code may be traded for the session. */
+export const CODE_MS = 2 * 60 * 1000;
+const SESSION_MS = 365 * 24 * 60 * 60 * 1000;
+
+export const randomToken = (): string => base64url(crypto.getRandomValues(new Uint8Array(32)));
+
+/**
+ * Makes or finds the account and gives the code that opens a session for it, once: a random
+ * part, kept as its hash, and the student's name sealed under it.
+ */
+export async function giveCode(
+  env: Env,
+  user: string,
+  name: string,
+  back: string,
+  now: number,
+): Promise<string> {
+  const code = randomToken();
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO users (id, created_at, last_seen_at) VALUES (?1, ?2, ?2)
+       ON CONFLICT (id) DO UPDATE SET last_seen_at = ?2`,
+    ).bind(user, now),
+    env.DB.prepare(
+      'INSERT INTO sign_in_codes (code_hash, user, back, created_at) VALUES (?1, ?2, ?3, ?4)',
+    ).bind(await keyed(env, code), user, back, now),
+  ]);
+  return `${code}.${await seal(env, code, name)}`;
+}
+
+/** POST /auth/session {code}: the session, the student's first name and where they were. */
+export async function startSession(request: Request, env: Env): Promise<Response> {
+  await hit(env, 'session', address(request), 60, 60 * 60);
+  const body = await readJson(request, 1_000);
+  const given = isRecord(body) && typeof body.code === 'string' ? body.code : '';
+  if (!SIGN_IN_CODE.test(given)) throw new HttpError(400, 'Invalid code');
+  const [code = '', sealed = ''] = given.split('.');
+  const now = Date.now();
+  const row = await first(
+    env.DB.prepare(
+      'DELETE FROM sign_in_codes WHERE code_hash = ?1 AND created_at >= ?2 RETURNING user, back',
+    ).bind(await keyed(env, code), now - CODE_MS),
+  );
+  if (!row) throw new HttpError(401, 'The code was used or has expired');
+  const token = randomToken();
+  await env.DB.prepare(
+    'INSERT INTO sessions (token_hash, user, created_at, expires_at) VALUES (?1, ?2, ?3, ?4)',
+  )
+    .bind(await keyed(env, token), String(row.user), now, now + SESSION_MS)
+    .run();
+  return json({ token, name: (await unseal(env, code, sealed)) ?? '', back: String(row.back) });
+}
+
+const bearer = (request: Request): string | undefined =>
+  /^Bearer ([\w-]{20,100})$/.exec(request.headers.get('Authorization') ?? '')?.[1];
+
+/**
+ * The user a request's session token names; a 401 without a valid one. The same statement
+ * marks the account as seen now, which keeps it from the deletion of idle accounts.
+ */
+export async function userOf(request: Request, env: Env): Promise<string> {
+  const token = bearer(request);
+  const row =
+    token && hasPepper(env)
+      ? await first(
+          env.DB.prepare(
+            `UPDATE users SET last_seen_at = ?2 WHERE id = (
+               SELECT user FROM sessions WHERE token_hash = ?1 AND expires_at > ?2
+             ) RETURNING id`,
+          ).bind(await keyed(env, token), Date.now()),
+        )
+      : undefined;
+  if (typeof row?.id !== 'string') throw new HttpError(401, 'Not signed in');
+  return row.id;
+}
+
+/**
+ * The user of a request that may come from a guest: undefined without a session, or with one
+ * that is no longer valid (the site learns of that from its own account calls).
+ */
+export async function maybeUserOf(request: Request, env: Env): Promise<string | undefined> {
+  if (!bearer(request)) return undefined;
+  try {
+    return await userOf(request, env);
+  } catch (error) {
+    if (error instanceof HttpError && error.status === 401) return undefined;
+    throw error;
+  }
+}
+
+/** DELETE /auth/session: the session ends; the account and its data stay. */
+export async function signOut(request: Request, env: Env): Promise<Response> {
+  const token = bearer(request);
+  if (token && hasPepper(env))
+    await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?1')
+      .bind(await keyed(env, token))
+      .run();
+  return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+}

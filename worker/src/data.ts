@@ -1,7 +1,7 @@
 import { MAX_NAMES, MAX_TOTAL_CHARS, parseChanges } from '../../shared/account';
 import { accountCode } from '../../shared/access.ts';
 import { isAdmin } from './admins';
-import { userOf } from './auth';
+import { userOf } from './session';
 import type { Env } from './env';
 import { HttpError, json, readJson } from './http';
 import { hit } from './rate';
@@ -83,6 +83,7 @@ export function forgetUsers(sql: Sql, where: string, ...values: Value[]): Statem
   return [
     sql.prepare(`DELETE FROM user_data WHERE user IN (${picked})`).bind(...values),
     sql.prepare(`DELETE FROM course_grants WHERE user IN (${picked})`).bind(...values),
+    sql.prepare(`DELETE FROM sign_in_codes WHERE user IN (${picked})`).bind(...values),
     sql.prepare(`DELETE FROM sessions WHERE user IN (${picked})`).bind(...values),
     sql.prepare(`DELETE FROM users WHERE ${where}`).bind(...values),
   ];

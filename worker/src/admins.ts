@@ -1,5 +1,5 @@
 import { accountCode } from '../../shared/access';
-import { userOf } from './auth';
+import { userOf } from './session';
 import type { Env } from './env';
 import { HttpError } from './http';
 

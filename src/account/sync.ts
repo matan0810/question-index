@@ -6,7 +6,7 @@ import { API_ORIGIN } from '../api/server';
 import { onSaved, readSaved, readStored, rereadAll, writeStored } from '../hooks/storage';
 import { accountName, SAVED, SAVED_PREFIX } from '../utils/savedKeys';
 import { afterSend, mergeWithAccount } from './merge';
-import { readAccount, saveAccount } from './session';
+import { parseAccount, readAccount, saveAccount } from './session';
 
 // A signed-in student's progress lives in their account (DESIGN.md, "Account"). The device
 // keeps a working copy, so the site opens at once and works offline: every save is sent on,
@@ -145,11 +145,27 @@ export async function pull(moving = false): Promise<void> {
   await flush();
 }
 
-/** Back from Google: the account is this device's, and its guest progress moves into it. */
-export async function signIn(token: string, name: string): Promise<void> {
-  saveAccount({ token, name });
+/**
+ * Back from Google with a one-time code: it is traded for the session, the account is this
+ * device's, and its guest progress moves into it. Gives the page the student came from, or
+ * undefined when the code did not work: nothing changed, and they can sign in again.
+ */
+export async function signIn(code: string): Promise<string | undefined> {
+  const body: unknown = await fetch(`${API_ORIGIN}/auth/session`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code }),
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+  })
+    .then((answer) => (answer.ok ? answer.json() : undefined))
+    .catch(() => undefined);
+  const account = parseAccount(body);
+  if (!account || !isRecord(body)) return undefined;
+  saveAccount({ token: account.token, name: account.name });
   announce();
-  await pull(true);
+  await pull(true).catch(() => undefined);
+  return typeof body.back === 'string' ? body.back : undefined;
 }
 
 /** Removes the account's progress from this device, and what waited to be sent. */
@@ -169,7 +185,7 @@ export async function signOut(): Promise<boolean> {
   // The session had ended elsewhere: signed out already, and the device keeps what it has.
   if (!readAccount()) return true;
   if (Object.keys(readPending()).length) return false;
-  await call('POST', '/auth/signout');
+  await call('DELETE', '/auth/session');
   saveAccount(undefined);
   clearDevice();
   announce();

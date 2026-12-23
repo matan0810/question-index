@@ -65,7 +65,8 @@ The Worker (`SERVER.md`) keeps, in its D1 database:
 - **Accounts:** for each, the HMAC-SHA256 of `google:` and the Google account id under the
   Worker's secret `ACCOUNT_PEPPER`, when it was made and when it was last used. No name,
   address, picture or email: Google is asked for `openid profile` only, the picture address it
-  sends is ignored, and the name goes straight back to the device. Deleted after 24 months
+  sends is ignored, and the name goes straight back to the device,
+  sealed inside the one-time code and never stored. Deleted after 24 months
   without use.
 - **Sessions:** the HMAC of each session token (never the token), its account, when it began
   and its end, a year after sign-in. Signing out deletes it; expired ones are deleted by the
@@ -74,7 +75,9 @@ The Worker (`SERVER.md`) keeps, in its D1 database:
   was last changed, at most 400 names, 100,000 characters each and 2,000,000 in all.
   "מחיקת החשבון וההתקדמות שלי" deletes the account, its progress and all its sessions.
 - **Sign-ins under way:** the HMAC of the OAuth state, the PKCE verifier and the page to
-  return to, for at most 10 minutes.
+  return to, for at most 10 minutes. Once finished, the HMAC of the one-time code, its account
+  and the page to return to, until it is used; an unused code stops working after 2 minutes
+  and is deleted at the schedule's next run.
 - **Rate-limit counters:** what was counted and the HMAC of the internet address (or of the
   account), never the address itself, deleted within ten minutes of the window's end (an
   hour).
@@ -107,7 +110,8 @@ navigates the page to the Worker, which sends it to Google's sign-in page
 | Another site calling the API    | CORS answers the site's own origin only                                                                                                                                                                                                                                             | unit (`worker/test/reports.test.ts`)                                                           |
 | Tampered or broken course data  | Written only by a workflow with the Cloudflare token, never through the Worker; every course is read by the shared strict reader (`shared/courseDoc.ts`), on publishing and again in the site before it is used: unknown fields, wrong types, bad ids and broken references refused | unit (`courseDoc.test.ts`, `worker/test/courses.test.ts`, `src/api/__tests__/courses.test.ts`) |
 | Answers leaking to students     | The published document leaves out `answer` and `check`                                                                                                                                                                                                                              | unit (`worker/test/courses.test.ts`)                                                           |
-| A stolen sign-in (CSRF, code)   | OAuth code flow with PKCE and a one-time state kept as its hash for 10 minutes; the code is exchanged by the Worker with the client secret; the ID token comes straight from Google over TLS and its issuer, audience and expiry are checked                                        | unit (`worker/test/accounts.test.ts`)                                                          |
+| A stolen sign-in (CSRF, code)   | OAuth code flow with PKCE and a one-time state kept as its hash for 10 minutes; the code is exchanged by the Worker with the client secret; the ID token comes straight from Google over TLS and its issuer, audience, nonce and expiry are checked                                 | unit (`worker/test/accounts.test.ts`)                                                          |
+| A session read from an address  | The address carries only a one-time code, good for two minutes and one use; the session comes in the answer to a POST, so the history, a screenshot or a shared link holds nothing that signs in                                                                                    | unit (`worker/test/accounts.test.ts`)                                                          |
 | Sent elsewhere after sign-in    | The page to return to is a path of the site's hash addresses only (`SIGN_IN_BACK`): no host, no `//`; the Worker redirects only to `SITE_URL`                                                                                                                                       | unit (`worker/test/accounts.test.ts`)                                                          |
 | Reading another's progress      | Every `/me` call needs a session token (Bearer, never a cookie, so no CSRF); the server keeps only its hash; the user is the session's, never a value from the client                                                                                                               | unit (`worker/test/accounts.test.ts`)                                                          |
 | Junk or floods in synced data   | Names from a closed list (`isDataName`), text only, capped per value, per account and per call; 1,000 writes an hour per account, 30 sign-ins an hour per address; read back on the device by the same checks as any saved value                                                    | unit (`worker/test/accounts.test.ts`, `src/account/__tests__/`)                                |
@@ -123,6 +127,9 @@ navigates the page to the Worker, which sends it to Google's sign-in page
 - The session token is kept in `localStorage`, readable by a script on the shared origin
   (`matan0810.github.io`), such as another of the owner's sites. It reaches study progress only,
   and the CSP keeps outside scripts off this site. A custom domain would close it.
+- The one-time code is not tied to the browser that began the sign-in: someone could send
+  their own unused code within its two minutes, and whoever opens the link would be signed in to
+  the sender's account. The name in the bar shows whose account it is.
 - Every hash about a person is keyed by `ACCOUNT_PEPPER`, which lives only in Cloudflare. If
   it were lost, every account would become unreachable (and be deleted after 24 months idle);
   if it leaked together with the database, the hashes would be no stronger than a bare SHA-256.

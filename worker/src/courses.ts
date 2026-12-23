@@ -11,7 +11,7 @@ import { isRecord } from '../../shared/check.ts';
 import { COURSE_ID } from '../../shared/courseDoc.ts';
 import { summaryVersion } from '../publish.ts';
 import { isAdmin } from './admins';
-import { maybeUserOf } from './auth';
+import { maybeUserOf } from './session';
 import type { Env } from './env';
 import { HttpError } from './http';
 import { first, int, rows, type Row } from './sql';

@@ -23,6 +23,7 @@ export const COURSES = DOCS.map((d) => d.id);
 // courses in `granted` (a Set) are open to it. `access` maps a course id to `signed-in` or
 // `invited`, as the admin screen sets it; any other course is open to everyone.
 export const ACCOUNT_TOKEN = 'e2e-session-token-0123456789abcdef';
+const SIGN_IN_CODE = `${'c'.repeat(43)}.${'n'.repeat(30)}`;
 export const ACCOUNT_CODE = 'e2e0-0000-c0de';
 
 export async function serveApi(
@@ -46,14 +47,21 @@ export async function serveApi(
       return route.fulfill({ status, headers, body: '{}' });
     }
     if (account && pathname === '/auth/google') {
-      const back = new URL(request.url()).searchParams.get('back') ?? '/';
-      const query = new URLSearchParams({ token: ACCOUNT_TOKEN, name: 'דנה', back });
+      account.back = new URL(request.url()).searchParams.get('back') ?? '/';
       return route.fulfill({
         status: 302,
-        headers: { Location: `${account.site}#/signed-in?${query}` },
+        headers: { Location: `${account.site}#/signed-in/${SIGN_IN_CODE}` },
       });
     }
-    if (account && pathname === '/auth/signout') return route.fulfill({ status: 204, headers });
+    if (account && pathname === '/auth/session') {
+      if (request.method() === 'DELETE') return route.fulfill({ status: 204, headers });
+      // Once: the code leaves with the first answer.
+      const { back } = account;
+      account.back = undefined;
+      return back && JSON.parse(request.postData() ?? '{}').code === SIGN_IN_CODE
+        ? route.fulfill({ headers, body: json({ token: ACCOUNT_TOKEN, name: 'דנה', back }) })
+        : route.fulfill({ status: 401, headers, body: '{}' });
+    }
     if (account && pathname === '/me' && request.method() === 'DELETE') {
       if (request.headers().authorization !== `Bearer ${ACCOUNT_TOKEN}`)
         return route.fulfill({ status: 401, headers, body: '{}' });

@@ -2,7 +2,8 @@ import type { Env } from './env';
 import { corsHeaders, guard, HttpError, json } from './http';
 import { getCourse, listCourses } from './courses';
 import { createReport } from './reports';
-import { finishSignIn, signOut, startSignIn } from './auth';
+import { finishSignIn, startSignIn } from './auth';
+import { signOut, startSession } from './session';
 import { changeData, deleteAccount, eraseData, readData, readMe } from './data';
 import { addGrant, changeCourse, deleteReport, markReport, readAdmin, removeGrant } from './admin';
 
@@ -22,6 +23,9 @@ const ROUTES: [method: string, path: string, run: Handler][] = [
   ['GET', '/courses/:id', getCourse],
   ['GET', '/auth/google', startSignIn],
   ['GET', '/auth/google/callback', finishSignIn],
+  ['POST', '/auth/session', startSession],
+  ['DELETE', '/auth/session', signOut],
+  // The old name, for pages still open from releases up to 1.19.
   ['POST', '/auth/signout', signOut],
   ['GET', '/me/data', readData],
   ['POST', '/me/data', changeData],

@@ -69,7 +69,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<CoursePicker />} />
           <Route path="/course/:courseId" element={<CourseLoader />} />
-          <Route path="/signed-in" element={<SignedIn />} />
+          <Route path="/signed-in/:code?" element={<SignedIn />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<Navigate to="/" replace />} />

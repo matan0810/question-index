@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { SIGN_IN_CODE } from '../../shared/account';
 import { hmac, sha256 } from '../../shared/hash';
+import { CODE_MS } from '../src/session';
 import { call, env } from './client';
 
 const count = (table: string): number =>
@@ -38,11 +40,25 @@ async function signIn(claims: Record<string, unknown> = {}, back = '/course/disc
   const started = await call('GET', `/auth/google?back=${encodeURIComponent(back)}`);
   expect(started.status).toBe(302);
   const to = new URL(started.headers.get('Location') ?? '');
-  const send = google(claims);
+  const send = google({ nonce: to.searchParams.get('nonce'), ...claims });
   const state = to.searchParams.get('state') ?? '';
   const answer = await call('GET', `/auth/google/callback?code=abc&state=${state}`);
   expect(answer.status).toBe(302);
-  return { params: siteParams(answer), to, send };
+  return { params: siteParams(answer), code: codeOf(answer), to, send };
+}
+
+/** The one-time code in the address a sign-in lands on, if it gave one. */
+const codeOf = (answer: Response): string =>
+  /#\/signed-in\/([^?]+)$/.exec(answer.headers.get('Location') ?? '')?.[1] ?? '';
+
+const trade = (code: unknown) => call('POST', '/auth/session', { body: { code } });
+
+/** A whole sign-in and the session it opens. */
+async function session(claims: Record<string, unknown> = {}, back?: string) {
+  const { code } = await signIn(claims, back);
+  const answer = await trade(code);
+  expect(answer.status).toBe(200);
+  return (await answer.json()) as { token: string; name: string; back: string };
 }
 
 describe('signing in with Google', () => {
@@ -54,11 +70,19 @@ describe('signing in with Google', () => {
     expect(to.searchParams.get('redirect_uri')).toBe('https://api.test/auth/google/callback');
   });
 
-  it('comes back with a session and the first name, and keeps neither name nor email', async () => {
-    const { params, send } = await signIn();
-    expect(params.get('token')).toMatch(/^[\w-]{40,}$/);
-    expect(params.get('name')).toBe('דנה');
-    expect(params.get('back')).toBe('/course/discrete');
+  it('comes back with a code alone, which opens the session, and keeps no name or email', async () => {
+    const { params, code, send } = await signIn();
+    expect(code).toMatch(SIGN_IN_CODE);
+    expect([...params.keys()]).toEqual([]);
+    const kept = JSON.stringify(env.DB.raw.prepare('SELECT * FROM sign_in_codes').all());
+    expect(kept).not.toMatch(/דנה|dana|1234567890/);
+    expect(kept).not.toContain(code.split('.')[0]);
+    const opened = (await (await trade(code)).json()) as { token: string };
+    expect(opened).toEqual({
+      token: expect.stringMatching(/^[\w-]{40,}$/),
+      name: 'דנה',
+      back: '/course/discrete',
+    });
     const sent = String(send.mock.calls[0]?.[1]?.body);
     expect(sent).toContain('code_verifier=');
     expect(sent).toContain('client_secret=secret');
@@ -67,7 +91,32 @@ describe('signing in with Google', () => {
       env.DB.raw.prepare('SELECT * FROM sessions').all(),
     ]);
     expect(stored).not.toMatch(/דנה|dana|1234567890/);
-    expect(stored).not.toContain(params.get('token'));
+    expect(stored).not.toContain(opened.token);
+  });
+
+  it('takes a code once, within two minutes, and never one it did not give', async () => {
+    const { code } = await signIn();
+    expect((await trade(code)).status).toBe(200);
+    expect((await trade(code)).status).toBe(401);
+    const { code: late } = await signIn();
+    env.DB.raw.prepare('UPDATE sign_in_codes SET created_at = ?').run(Date.now() - CODE_MS - 1);
+    expect((await trade(late)).status).toBe(401);
+    expect((await trade(`${'x'.repeat(43)}.${'y'.repeat(30)}`)).status).toBe(401);
+    for (const bad of [undefined, 7, '', 'short', `${late}!`])
+      expect((await trade(bad)).status).toBe(400);
+    expect(count('sessions')).toBe(1);
+  });
+
+  it('shows no name when the name sealed in the code was changed', async () => {
+    const [mine] = (await signIn()).code.split('.');
+    const [, other] = (await signIn({ given_name: 'נועם' })).code.split('.');
+    expect(await (await trade(`${mine}.${other}`)).json()).toMatchObject({ name: '' });
+  });
+
+  it('refuses too many tries from one address', async () => {
+    const code = `${'x'.repeat(43)}.${'y'.repeat(30)}`;
+    for (let i = 0; i < 60; i++) await trade(code);
+    expect((await trade(code)).status).toBe(429);
   });
 
   it('gives the same account to the same Google id, and another to another', async () => {
@@ -79,14 +128,15 @@ describe('signing in with Google', () => {
 
   it('refuses a state it did not give, or one used already', async () => {
     const started = await call('GET', '/auth/google?back=/');
-    const state = new URL(started.headers.get('Location') ?? '').searchParams.get('state');
-    google();
+    const asked = new URL(started.headers.get('Location') ?? '').searchParams;
+    const state = asked.get('state');
+    google({ nonce: asked.get('nonce') });
     expect(
       siteParams(await call('GET', '/auth/google/callback?code=a&state=forged')).get('error'),
     ).toBe('expired');
-    expect(
-      siteParams(await call('GET', `/auth/google/callback?code=a&state=${state}`)).has('token'),
-    ).toBe(true);
+    expect(codeOf(await call('GET', `/auth/google/callback?code=a&state=${state}`))).toMatch(
+      SIGN_IN_CODE,
+    );
     expect(
       siteParams(await call('GET', `/auth/google/callback?code=a&state=${state}`)).get('error'),
     ).toBe('expired');
@@ -96,11 +146,12 @@ describe('signing in with Google', () => {
     ['another audience', { aud: 'someone-else' }],
     ['another issuer', { iss: 'https://evil.example' }],
     ['an expired token', { exp: 1 }],
+    ['a token of another sign-in', { nonce: 'other' }],
     ['no id', { sub: '' }],
   ])('refuses %s', async (_name, claims) => {
-    const { params } = await signIn(claims);
+    const { params, code } = await signIn(claims);
     expect(params.get('error')).toBe('failed');
-    expect(params.has('token')).toBe(false);
+    expect(code).toBe('');
   });
 
   it('goes back to the site when the student cancels at Google', async () => {
@@ -114,8 +165,7 @@ describe('signing in with Google', () => {
   });
 
   it('lands only on a path of the site', async () => {
-    const { params } = await signIn({}, '//evil.example');
-    expect(params.get('back')).toBe('/');
+    expect((await session({}, '//evil.example')).back).toBe('/');
   });
 
   it('is off, and says so, without the secret key', async () => {
@@ -141,8 +191,7 @@ describe('signing in with Google', () => {
 });
 
 describe("an account's progress", () => {
-  const token = async (claims: Record<string, unknown> = {}) =>
-    (await signIn(claims)).params.get('token') ?? '';
+  const token = async (claims: Record<string, unknown> = {}) => (await session(claims)).token;
 
   it('refuses every call without a valid session', async () => {
     for (const [method, body] of [
@@ -213,9 +262,15 @@ describe("an account's progress", () => {
     expect([count('users'), count('sessions')]).toEqual([1, 2]);
   });
 
-  it('a signed-out session reads nothing, and the account stays', async () => {
+  it('still signs out under the old name, for pages open from before', async () => {
     const t = await token();
     expect((await call('POST', '/auth/signout', { token: t })).status).toBe(204);
+    expect(count('sessions')).toBe(0);
+  });
+
+  it('a signed-out session reads nothing, and the account stays', async () => {
+    const t = await token();
+    expect((await call('DELETE', '/auth/session', { token: t })).status).toBe(204);
     expect((await call('GET', '/me/data', { token: t })).status).toBe(401);
     expect(count('users')).toBe(1);
   });
@@ -247,13 +302,13 @@ describe("an account's progress", () => {
   });
 
   it('keeps the Google id and the token only as HMACs under the secret key', async () => {
-    const { params } = await signIn();
+    const { token } = await session();
     const pepper = env.ACCOUNT_PEPPER ?? '';
     const user = env.DB.raw.prepare('SELECT id FROM users').get();
-    const session = env.DB.raw.prepare('SELECT token_hash AS hash FROM sessions').get();
+    const row = env.DB.raw.prepare('SELECT token_hash AS hash FROM sessions').get();
     expect(user?.id).toBe(await hmac(pepper, 'google:1234567890'));
     expect(user?.id).not.toBe(await sha256('google:1234567890'));
-    expect(session?.hash).toBe(await hmac(pepper, params.get('token') ?? ''));
+    expect(row?.hash).toBe(await hmac(pepper, token));
   });
 
   it('lets the site send its token across origins', async () => {

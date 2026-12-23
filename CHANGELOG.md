@@ -9,6 +9,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Security
+
+- Signing in brings back a one-time code in the address, never the key that keeps you signed in.
+
 ## [1.19.1] - 2026-12-23
 
 ### Fixed

@@ -10,7 +10,7 @@ server and its own sign-in; none depends on another.
 - **A Cloudflare Worker,** `pastpaper-api` (`worker/`), on the free plan, at a `workers.dev`
   address. It answers `GET /health`, `POST /reports`, `GET /courses`,
   `GET /courses/<id>`, the sign-in (`GET /auth/google`, `GET /auth/google/callback`,
-  `POST /auth/signout`), the account's code (`GET /me`), a student's progress (`GET`, `POST`,
+  `POST` and `DELETE /auth/session`), the account's code (`GET /me`), a student's progress (`GET`, `POST`,
   `DELETE /me/data`), the deletion of their account (`DELETE /me`) and the admin's routes
   (`/admin`, below), and nothing else. Every ten minutes its schedule deletes what
   has had its time (below, "Deletion on time").
@@ -51,22 +51,26 @@ writes courses.
 ## Accounts
 
 Sign-in with Google only (DESIGN.md, "Account"; SECURITY.md for what is kept), by the
-owner's one method for every site (the template's `SERVER.md`, part 2, "Sign-in"). Where this
-Worker still differs from it is listed in issue #25:
+owner's one method for every site (the template's `SERVER.md`, part 2, "Sign-in"):
 
 1. "התחברות" on the site opens `GET /auth/google?back=<hash path>`. The Worker keeps a one-time
-   state (its hash) and a PKCE verifier for 10 minutes and sends the browser to Google, asking
-   for `openid profile`.
+   state (its hash) and a PKCE verifier for 10 minutes and sends the browser to Google, with a
+   nonce made from the state, asking for `openid profile`.
 2. Google returns to `/auth/google/callback`. The Worker trades the code for an ID token with
-   the client secret, checks it, makes the account (`HMAC(pepper, "google:" + sub)`) and a session
-   for a year, and sends the browser to the site's `#/signed-in` with the token and first name.
-3. The site keeps them (`pastpaper:account`) and syncs with `/me/data`, the token as a Bearer.
+   the client secret, checks it, makes the account (`HMAC(pepper, "google:" + sub)`), and sends
+   the browser to the site's `#/signed-in/<code>`: a one-time code, good for two minutes. The
+   first name is sealed inside the code (`worker/src/seal.ts`), so the server never keeps it.
+3. The site sends the code to `POST /auth/session` and gets the session token (good for a
+   year), the first name and the page to return to. The token never travels in an address.
+   `DELETE /auth/session` signs out; `POST /auth/signout`, its old name, stays for pages still
+   open from releases up to 1.19.
+4. The site keeps the token and the name (`pastpaper:account`) and syncs with `/me/data`, the token as a Bearer.
    Every signed-in call marks the account's `last_seen_at`. "מחיקת ההתקדמות שלי" calls
    `DELETE /me/data`: the progress goes and the account stays. "מחיקת החשבון" calls
    `DELETE /me`: the account, its progress and all its sessions go in one batch.
 
 **The pepper.** Every hash the Worker stores of something about a person (the account id, a
-session token, a sign-in's state, an internet address in a rate-limit counter) is an
+session token, a sign-in's state or code, an internet address in a rate-limit counter) is an
 HMAC-SHA256 under the Worker secret `ACCOUNT_PEPPER`, so a short input cannot be found again
 by trying them all. The deploy creates it, random, the first time and never replaces it: a new
 one would make every account unreachable. It exists only in Cloudflare (Workers →
@@ -127,6 +131,7 @@ nothing waits for a request or a person:
 | A rate-limit counter        | once its window (an hour, or a day) is over |
 | A session                   | when it expires, a year after sign-in       |
 | A sign-in under way         | 10 minutes after it began                   |
+| A sign-in's one-time code   | when used, or 2 minutes after it was given  |
 | An account, with all it has | after 24 months without a signed-in call    |
 | A grant                     | with its account, or its course unpublished |
 
