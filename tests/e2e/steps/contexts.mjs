@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ACCOUNT_TOKEN, COURSES, openSettings, pickDay, serveApi } from '../lib.mjs';
+import { ACCOUNT_TOKEN, COURSES, DOCS, openSettings, pickDay, serveApi } from '../lib.mjs';
 
 export async function run(ctx) {
   const { browser, url, problems, open, noOverflow, step } = ctx;
@@ -302,6 +302,11 @@ export async function run(ctx) {
   for (const id of ['discrete', 'algebra2', 'infi2']) {
     await sp.goto(`${url}#/course/${id}?tab=insights`);
     await sp.locator('.ask-bar').first().waitFor();
+    const apart = await sp.evaluate(() => {
+      const box = (css) => document.querySelector(css).getBoundingClientRect();
+      return box('.course-switcher-button').left - box('.top-bar-tools').right;
+    });
+    assert.ok(apart >= 0, `${id}: the course's button is ${apart}px from the tools`);
     const cut = await sp.$$eval('.ask-bar .ask-part', (parts) =>
       parts
         .filter((p) => p.textContent && p.scrollWidth > p.clientWidth)
@@ -334,6 +339,18 @@ export async function run(ctx) {
         })
         .map((el) => el.textContent.trim()),
     );
+  // Solved in an old exam and in one in view: the card counts the one in view.
+  const papers = DOCS.find((c) => c.id === 'discrete').exams;
+  const solved = [papers.find((e) => e.year < 2016), papers.find((e) => e.year === 2024)].map(
+    (e) => `${e.code}__${e.questions[0].id}`,
+  );
+  await sp.evaluate(
+    (keys) => localStorage.setItem('pastpaper:progress_80181', JSON.stringify(keys)),
+    solved,
+  );
+  await sp.goto(`${url}#/course/discrete`);
+  await sp.reload();
+  await sp.getByText(/^פתרתם 1 מתוך \d+ שאלות$/).waitFor();
   await sp.goto(`${url}#/course/infi2?tab=exams`);
   await sp.locator('.exam-filters summary').click();
   await sp.locator('.exam-filters .sort-button').waitFor();

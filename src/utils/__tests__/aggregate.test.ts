@@ -1,6 +1,18 @@
 import { describe, it, expect } from 'vitest';
-import { bump, examYears, countQuestions, examTotals, countTopics } from '../aggregate';
+import { bump, examYears, countDone, countQuestions, examTotals, countTopics } from '../aggregate';
 import { exam, question } from '../../test/fixtures';
+
+describe('countDone', () => {
+  const of = (code: string) =>
+    exam({ code, questions: [question({ id: '1' }), question({ id: '2' })] });
+  const done = new Set(['old__1', 'old__2', 'new__1', 'gone__1']);
+
+  it('counts the done questions of these exams alone', () => {
+    expect(countDone([of('new')], (k) => done.has(k))).toBe(1);
+    expect(countDone([of('new'), of('old')], (k) => done.has(k))).toBe(3);
+    expect(countDone([], (k) => done.has(k))).toBe(0);
+  });
+});
 
 describe('examYears', () => {
   it('returns distinct years sorted oldest → newest', () => {

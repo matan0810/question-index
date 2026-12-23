@@ -1,4 +1,5 @@
 import type { Exam } from '../courses/types';
+import { questionKey } from './keys';
 import { questionTopics } from './questions';
 
 // Aggregates over a list of exams — for headers, footers, badges and dropdowns.
@@ -10,6 +11,10 @@ export const examYears = (exams: readonly Exam[]): number[] =>
 // Total questions across a list of exams — for result-count badges.
 export const countQuestions = (exams: readonly Exam[]): number =>
   exams.reduce((sum, exam) => sum + exam.questions.length, 0);
+
+/** How many of the exams' questions are marked done; a mark on any other exam is left out. */
+export const countDone = (exams: readonly Exam[], isDone: (key: string) => boolean): number =>
+  exams.reduce((sum, e) => sum + e.questions.filter((q) => isDone(questionKey(e, q))).length, 0);
 
 // Header/footer totals in a single pass: question count and the covered year
 // range. Returns zeros for an empty list.

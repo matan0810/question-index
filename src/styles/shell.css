@@ -56,6 +56,7 @@
 
 .course-switcher {
   position: relative;
+  min-inline-size: 0;
 }
 .course-switcher-button {
   display: inline-flex;
@@ -725,6 +726,18 @@ button.filter-chip[aria-expanded='true'] {
   .course-switcher-book {
     display: none;
   }
+  /* On a narrow phone a long name is cut short rather than slide under the tools. */
+  .course-switcher-button {
+    max-inline-size: 100%;
+  }
+  .course-switcher-button > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-bar-home,
+  .top-bar-tools {
+    flex: none;
+  }
   .course-hero {
     padding: 20px 18px;
     border-radius: 24px;
@@ -904,5 +917,23 @@ button.filter-chip[aria-expanded='true'] {
     inset-block-start: 62px;
     inset-inline: 12px;
     inline-size: auto;
+  }
+}
+
+/* The narrowest phones: the bar's own gaps give way before the course's name does. */
+@media (max-width: 360px) {
+  .top-bar,
+  .top-bar-start {
+    gap: 6px;
+  }
+  .top-bar-home {
+    padding: 4px 0;
+  }
+  .course-switcher-button {
+    padding-inline: 10px;
+  }
+  .top-bar-tools {
+    gap: 3px;
+    padding: 3px;
   }
 }

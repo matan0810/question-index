@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import type { CourseData } from '../courses/types';
 import { courseTitle } from '../strings';
-import { countQuestions } from '../utils/aggregate';
+import { countDone, countQuestions } from '../utils/aggregate';
 import { useExamFilters } from './useExamFilters';
 import { useExamFormat } from './useExamFormat';
 import { useFamilyIndex } from './useFamilyIndex';
@@ -71,6 +71,7 @@ export function useCourseState(course: CourseData) {
   );
   // What only means something once the student has marked a question: their progress, the
   // filter by marks and how they stand in Insights.
+  const doneHere = useMemo(() => countDone(counted, isDone), [counted, isDone]);
   const marked = doneCount + labels.labelCount > 0;
   const isHard = useCallback((key: string) => hasLabel(key, 'hard'), [hasLabel]);
   const guide = useStudyGuide(course, exams, isDone, isHard);
@@ -114,6 +115,7 @@ export function useCourseState(course: CourseData) {
   const headerProgress = marked
     ? {
         ...counts,
+        done: doneHere,
         total,
         next: views.planned ? null : guide.next,
         openMarked: (label: LabelKey) => goToQuestions({ progress: label }),

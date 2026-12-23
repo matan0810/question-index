@@ -11,7 +11,7 @@ export const brand = await readJson('../../brand.json');
 
 /** The server the build talks to; the test answers for it, so nothing leaves the machine. */
 export const API = new URL(api).origin;
-const DOCS = pulledCourses();
+export const DOCS = pulledCourses();
 export const COURSES = DOCS.map((d) => d.id);
 
 /**

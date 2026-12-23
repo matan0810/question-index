@@ -130,7 +130,7 @@ start", the first 3 topics in the study plan's order (see Study plan), over the 
 a topic, not an exam, since practising by topic is what the site is for, and a click opens its
 ladder in Practice. Over the header's
 default years it starts on the plan's first topic, so the two point the same way. Once something is marked: how many
-questions are solved, a link to the questions marked hard and one to those for later (each
+of the questions in view are solved (of the whole course in Practice), a link to the questions marked hard and one to those for later (each
 only when there are any), and the next topic: the first of the top 8 in that order neither solved nor marked hard,
 opening its ladder in Practice.
 On a phone the bar goes, so the tabs stay on the first screen.

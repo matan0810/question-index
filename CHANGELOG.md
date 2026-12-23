@@ -12,6 +12,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 ### Fixed
 
 - On a phone, the choices under "Appearance" in the settings line up, each as wide as the sheet.
+- "Solved X of Y" counts only the solved questions of the years and lecturer in view, as Y does.
+- On a very narrow phone, the course's button no longer covers the share button.
 
 ## [1.19.0] - 2026-12-23
 
