@@ -12,6 +12,7 @@ import { REPORT_KINDS } from '../../shared/report.ts';
 import { adminOf } from './admins';
 import type { Env } from './env';
 import { listErrors } from './errors';
+import { listUses } from './uses';
 import { HttpError, json, readJson } from './http';
 import { first, int, rowId, rows, text as str, type Row } from './sql';
 
@@ -48,7 +49,7 @@ function reportOf(row: Row): AdminReport {
   };
 }
 
-/** GET /admin: the counts, every course with its settings and grants, the newest reports, the errors. */
+/** GET /admin: the counts, every course with its settings and grants, the newest reports, the errors, the use. */
 export async function readAdmin(request: Request, env: Env): Promise<Response> {
   await adminOf(request, env);
   const grants = new Map<string, string[]>();
@@ -80,6 +81,7 @@ export async function readAdmin(request: Request, env: Env): Promise<Response> {
     courses: courses.map((row) => courseOf(row, grants)),
     reports: reports.map(reportOf),
     errors: await listErrors(env),
+    uses: await listUses(env),
   };
   return json(overview);
 }

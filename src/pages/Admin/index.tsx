@@ -11,6 +11,7 @@ import { STRINGS } from '../../strings';
 import AdminCourse from './AdminCourse';
 import AdminErrors from './AdminErrors';
 import AdminReports from './AdminReports';
+import AdminUses from './AdminUses';
 
 /** A change the screen sends: its status comes back, and the screen reads everything again. */
 export type AdminChange = (
@@ -105,6 +106,7 @@ export default function Admin() {
                 ))}
               </div>
             </section>
+            {overview.uses && <AdminUses uses={overview.uses} courses={overview.courses} />}
             <AdminReports
               reports={overview.reports}
               waiting={overview.counts.waiting}

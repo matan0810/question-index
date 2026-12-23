@@ -6,6 +6,7 @@
 import { ACCESS, ACCOUNT_CODE, WORDING_ACCESS, type Access, type WordingAccess } from './access.ts';
 import { bool, list, num, oneOf, shape, str, type Read } from './check.ts';
 import { ADMIN_ERRORS_MAX, readAdminError, type AdminError } from './errorReport.ts';
+import { ADMIN_USES_MAX, readAdminUse, type AdminUse } from './usage.ts';
 import { REPORT_KINDS, REPORT_TEXT_MAX, type ReportKind } from './report.ts';
 
 export interface AdminCounts {
@@ -41,6 +42,8 @@ export interface AdminOverview {
   reports: AdminReport[];
   /** Errors met on students' devices; an older Worker sends none. */
   errors?: AdminError[];
+  /** How much the site is used; an older Worker sends none. */
+  uses?: AdminUse[];
 }
 
 /** The newest reports the screen lists; older ones wait for their deletion at 90 days. */
@@ -86,5 +89,8 @@ export const parseAdminOverview: (value: unknown) => AdminOverview = (value) =>
       courses: list(course, { max: 500 }),
       reports: list(report, { max: ADMIN_REPORTS_MAX }),
     },
-    { errors: list(readAdminError, { max: ADMIN_ERRORS_MAX }) },
+    {
+      errors: list(readAdminError, { max: ADMIN_ERRORS_MAX }),
+      uses: list(readAdminUse, { max: ADMIN_USES_MAX }),
+    },
   )(value, '');

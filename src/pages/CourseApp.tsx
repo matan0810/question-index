@@ -10,7 +10,9 @@ import ReportDialog from '../components/question/ReportDialog';
 import { CoveringContext } from '../context/covering';
 import { FamiliesContext } from '../context/families';
 import { courseColor } from '../courses';
+import { courseUse, type UsePart } from '../../shared/usage';
 import type { CourseData } from '../courses/types';
+import { useCounted } from '../hooks/useCounted';
 import { useCourseState } from '../hooks/useCourseState';
 import CourseTabs from './CourseTabs';
 import { bringTabs } from './tabFiles';
@@ -21,6 +23,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
   const state = useCourseState(course);
   const { navigation, global, reserved, report } = state;
   const { exams: counted, ...filters } = state.header;
+  useCounted(state.uses.map((part: UsePart) => courseUse(course.id, part)));
   // Now the course shows, the other tabs come; one that fails is asked for again when opened.
   useEffect(() => void bringTabs().catch(() => undefined), []);
 

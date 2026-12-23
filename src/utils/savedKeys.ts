@@ -20,6 +20,8 @@ export const SAVED = {
   signIn: saved('signIn'),
   /** The errors this device already reported, so each is counted once. */
   errorsSent: saved('errorsSent'),
+  /** What this device already counted today (`src/api/uses.ts`), so each is counted once. */
+  counted: saved('counted'),
   /** Changes of a signed-in student not yet taken by the server. */
   pending: saved('pending'),
   progress: (course: string) => saved(dataName('progress', course)),

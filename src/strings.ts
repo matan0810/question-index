@@ -1,3 +1,4 @@
+import type { UsePart } from '../shared/usage.ts';
 import { daysBetween, weekday } from './utils/days.ts';
 import type { Access, WordingAccess } from '../shared/access';
 import type { QuestionReportKind } from '../shared/report';
@@ -129,6 +130,10 @@ export const STRINGS = {
   adminErrorsFew: 'רק מה שקרה ביותר ממכשיר אחד',
   errorScreenHome: 'דף הבית',
   errorScreenSignIn: 'התחברות',
+  adminUses: 'שימוש באתר',
+  adminUsesNote: 'כל מכשיר נספר פעם אחת ביום. כשהחשבון שלך מחובר, הכניסות שלך לא נספרות.',
+  adminVisits: 'כניסות',
+  adminVisitsAccount: 'מהן בחשבון מחובר',
   adminFailed: 'לא הצלחנו לשמור. נסו שוב.',
   accountLabel: 'החשבון וההגדרות',
   aboutBody:
@@ -597,6 +602,18 @@ export const homeDone = (done: number, total: number) => `${ofText(done, total)}
 /** The continue card's line, with the student's first name when signed in. */
 export const pickerContinueNamed = (name: string) =>
   name ? `${name}, ${STRINGS.pickerContinue}` : STRINGS.pickerContinue;
+/** The days a sum on the admin screen covers. */
+export const daysText = (n: number) => `${n} ימים`;
+/** What is counted in a course, by the admin screen's table (`shared/usage.ts`). */
+export const USE_PART_NAMES = {
+  open: 'פתיחת הקורס',
+  practice: STRINGS.tabPractice,
+  plan: 'עם תוכנית לימוד',
+  sim: 'סימולציה',
+  exams: STRINGS.tabExams,
+  search: STRINGS.tabQuestions,
+  insights: STRINGS.tabInsights,
+} satisfies Record<UsePart, string>;
 /** The reports waiting, beside the reports' heading on the admin screen. */
 export const adminWaitingText = (n: number) => `${n} ממתינים`;
 /** An error on the admin screen: how many devices met it, and on which screen. */
@@ -939,7 +956,7 @@ export const PRIVACY: {
 } = {
   title: 'מדיניות פרטיות',
   summary:
-    'Pastpaper הוא כלי לימוד חינמי ולא מסחרי. בשימוש ללא התחברות הנתונים נשמרים בדפדפן שלך בלבד. בעת התחברות עם Google, נשמור בשרת רק מזהה חד־כיווני (מגובב), נתוני הלמידה והרשאות הגישה שלך — ללא כתובת מייל, ללא תמונה, ללא עוגיות, ללא פרסומות וללא כלי מעקב.',
+    'Pastpaper הוא כלי לימוד חינמי ולא מסחרי. בשימוש ללא התחברות הנתונים נשמרים בדפדפן שלך בלבד. בעת התחברות עם Google, נשמור בשרת רק מזהה חד־כיווני (מגובב), נתוני הלמידה והרשאות הגישה שלך — ללא כתובת מייל, ללא תמונה, ללא עוגיות, ללא פרסומות וללא כלי מעקב. השימוש באתר נספר בסכומים יומיים בלבד, בלי לזהות אף אחד.',
   sections: [
     {
       heading: '1. מפעיל האתר ויצירת קשר',
@@ -986,6 +1003,11 @@ export const PRIVACY: {
               '**תקלות טכניות באתר**',
               'הודעת השגיאה, המסך שבו קרתה, גרסת האתר, סוג הדפדפן ומערכת ההפעלה (ללא פרטים מזהים או IP) — לאיתור תקלות ולתיקונן',
               'שרתי Cloudflare (D1), לטיפול מפעיל האתר בלבד. נמחק אוטומטית לאחר 90 יום',
+            ],
+            [
+              '**ספירת שימוש**',
+              'כמה מכשירים נכנסו בכל יום, אילו קורסים ולשוניות נפתחו והאם נעשה שימוש בתוכנית לימוד או בסימולציה. סכומים יומיים בלבד, ללא מזהה, ללא IP וללא קשר לחשבון — כדי לדעת מה לשפר',
+              'שרתי Cloudflare (D1), לעיון מפעיל האתר בלבד. נמחק אוטומטית לאחר כ־13 חודשים. מה שכבר נספר היום נרשם בדפדפן שלך בלבד',
             ],
             [
               '**פנייה במייל**',

@@ -1149,7 +1149,7 @@ in the Worker's `ADMIN_USERS` (SERVER.md, "Admin"). Anyone else who opens the ad
 למנהל האתר בלבד." and nothing from the server. It holds:
 
 - **Counts,** from tables that already exist and nothing more (the owner, 2026-12-19): accounts,
-  accounts used in the last 30 days, reports waiting. No analytics, no tracking.
+  accounts used in the last 30 days, reports waiting.
 - **Courses,** each with its `access` and `wording` menus (the wording as "מלא", "למחוברים",
   "תקציר בלבד", short enough for a phone). Its grants (a code to add, and the codes already
   granted, each with a remove button) show only for a course open by invitation, or one that
@@ -1157,6 +1157,8 @@ in the Worker's `ADMIN_USERS` (SERVER.md, "Admin"). Anyone else who opens the ad
   sees a course is too weighty for a slip of the finger (the owner, 2026-12-19): the two menus
   are a draft until "שמירה", with "ביטול" beside it and no other words. A grant is added and
   removed at once.
+- **Use** ("שימוש באתר"): the visits of the last 7 and 30 days, and for the 30 days a table of what
+  was opened, a column for each course ("Counting use" below). A Worker that sends none hides it.
 - **Reports,** newest first, up to 500: the course, the question (a link to it), the kind, the
   words and the time; "טופל" marks one handled (and back), "מחיקה" deletes it. Handled ones stay
   in the list, quieter, with a "טופל" tag.
@@ -1164,6 +1166,22 @@ in the Worker's `ADMIN_USERS` (SERVER.md, "Admin"). Anyone else who opens the ad
   the screen fell, where, when, the message, the version, the browsers and the place in the file.
   Only those more than one device met, the rest behind a button. "מחיקה" deletes one; met by another
   device, it comes back.
+
+### Counting use
+
+How many come and what they open (the owner, 2026-12-23; issue #31), so that what to build next is
+not a guess. The least that answers it, and no tool of others:
+
+- **What is counted:** a visit, a visit signed in, and in each course that it was opened, each tab
+  but Overview, a study plan on the device, and a simulation under way (`shared/usage.ts`).
+- **Once a day for each device.** The device remembers what it counted today (`counted`) and sends
+  only what is new; the server adds one to the day's sum. So a sum over a week is of device-days,
+  not of different people: how many different people came cannot be known without an identifier, and
+  there is none. A day is a UTC day, on both ends.
+- **Not counted:** the admin's own visits (once this device knows it is the admin's), a browser that
+  sends Global Privacy Control or Do Not Track, a device that cannot save, a visit with no
+  connection. So the numbers are a little low.
+- Kept 400 days, to set one exam season beside the last.
 
 ### Errors on students' devices
 

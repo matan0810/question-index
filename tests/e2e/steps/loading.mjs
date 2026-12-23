@@ -4,7 +4,8 @@
 import assert from 'node:assert/strict';
 import { serveApi } from '../lib.mjs';
 
-export async function run({ browser, url, step }) {
+export async function run(ctx) {
+  const { browser, url, step } = ctx;
   // Not `open`: a file held back or cut off is a console error, which `open` fails on.
   const context = await browser.newContext({ locale: 'he-IL', serviceWorkers: 'block' });
   context.setDefaultTimeout(15_000);
@@ -42,4 +43,48 @@ export async function run({ browser, url, step }) {
   await page.locator('.overview').waitFor();
   step('loading: a tab whose file does not come says so, and the others stay');
   await context.close();
+  await counting(ctx);
+}
+
+// What a visit counts: each thing once a day for the device, with nothing of the student.
+async function counting({ open, url, step }) {
+  const counted = [];
+  const account = { site: url, data: new Map() };
+  const { context, page } = await open(
+    { viewport: { width: 1280, height: 800 }, locale: 'he-IL' },
+    'counting use',
+    10,
+    {
+      account,
+      uses: ({ uses }, headers) => {
+        assert.equal(headers.authorization, undefined, 'no session goes with a count');
+        counted.push(...uses);
+      },
+    },
+  );
+  await page.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  const until = (use) => expectSoon(() => counted.includes(use), `${use} counted`);
+  await page.goto(`${url}#/course/infi2`);
+  await until('infi2/open');
+  await page.getByRole('tab', { name: 'תובנות' }).click();
+  await until('infi2/insights');
+  await page.reload();
+  await page.locator('.insight-card').first().waitFor();
+  await page.getByRole('tab', { name: 'מבחנים' }).click();
+  await until('infi2/exams');
+  assert.deepEqual(
+    [...counted].sort(),
+    ['infi2/exams', 'infi2/insights', 'infi2/open', 'visit'],
+    'each once, a reload adds nothing',
+  );
+  await context.close();
+  step('counting use: each thing once a day, with no session');
+}
+
+async function expectSoon(met, what) {
+  const end = Date.now() + 10_000;
+  while (!met()) {
+    assert.ok(Date.now() < end, what);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
 }

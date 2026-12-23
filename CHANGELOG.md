@@ -9,6 +9,13 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- The site counts its use in daily sums: how many devices came, which courses and tabs they opened,
+  and whether a study plan or a simulation was used. Nothing says who: no identifier, no session, and
+  a browser that asks not to be followed is not counted. The admin screen shows the last week and
+  month. The privacy page says so.
+
 ### Changed
 
 - A course opened straight from its link shows sooner on a slow connection: only the tab the link

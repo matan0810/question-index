@@ -32,6 +32,7 @@ export async function serveApi(
   {
     report = () => 201,
     error = undefined,
+    uses = () => undefined,
     down = () => false,
     unexpected = () => undefined,
     account = undefined,
@@ -59,6 +60,10 @@ export async function serveApi(
       // Any step that makes the site report an error it did not expect has found one.
       if (error) error(body);
       else unexpected(`the site reported an error: ${body?.message}`);
+      return route.fulfill({ status: 201, headers, body: '{}' });
+    }
+    if (request.method() === 'POST' && pathname === '/uses') {
+      uses(JSON.parse(request.postData() ?? 'null'), request.headers());
       return route.fulfill({ status: 201, headers, body: '{}' });
     }
     if (account && pathname === '/auth/google') {
@@ -162,6 +167,7 @@ function adminRoute(route, { headers, signedIn, account, access }) {
         })),
         reports: [],
         errors: account.errors ?? [],
+        uses: account.uses ?? [],
       }),
     });
   const gone = pathname.match(/^\/admin\/errors\/(\d+)$/)?.[1];

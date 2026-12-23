@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
+import { USE_PARTS, type UsePart } from '../../shared/usage';
 import type { CourseData } from '../courses/types';
 import { courseTitle } from '../strings';
 import { countDone, countQuestions } from '../utils/aggregate';
@@ -125,8 +126,18 @@ export function useCourseState(course: CourseData) {
       }
     : null;
 
+  // What is counted of this visit (DESIGN.md, "Counting use").
+  const uses = USE_PARTS.filter(
+    (part: UsePart) =>
+      part === 'open' ||
+      part === tab ||
+      (part === 'plan' && views.planned) ||
+      (part === 'sim' && sim.current !== null),
+  );
+
   return {
     navigation,
+    uses,
     global,
     examFilters,
     searchFilters,

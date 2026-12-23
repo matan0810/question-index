@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ERROR_KEEP_DAYS } from '../../shared/errorReport';
+import { USE_KEEP_DAYS, dayOfUse } from '../../shared/usage';
 import { REPORT_KEEP_DAYS } from '../../shared/report';
 import { cleanUp, IDLE_ACCOUNT_MS } from '../src/cleanup';
 import { env } from './client';
@@ -44,6 +45,13 @@ describe('the scheduled clean-up', () => {
     add('new', NOW - ERROR_KEEP_DAYS * DAY + 1);
     await cleanUp(env.DB, NOW);
     expect(ids('SELECT message FROM errors')).toEqual(['new']);
+  });
+
+  it(`deletes a day's use after ${USE_KEEP_DAYS} days`, async () => {
+    for (const days of [USE_KEEP_DAYS + 1, USE_KEEP_DAYS])
+      run("INSERT INTO uses VALUES (?, 'visit', 1)", dayOfUse(NOW - days * DAY));
+    await cleanUp(env.DB, NOW);
+    expect(ids('SELECT day FROM uses')).toEqual([dayOfUse(NOW - USE_KEEP_DAYS * DAY)]);
   });
 
   it('deletes rate-limit counters once their window is over', async () => {

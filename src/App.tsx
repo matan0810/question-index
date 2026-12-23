@@ -6,6 +6,7 @@ import ErrorBoundary from './components/layout/ErrorBoundary';
 import LoadState from './components/layout/LoadState';
 import TopBar from './components/layout/TopBar';
 import { useAccount } from './hooks/useAccount';
+import { useCounted } from './hooks/useCounted';
 import { useLoaded } from './hooks/useLoaded';
 import LockedCourse from './pages/LockedCourse';
 import SignedIn from './pages/SignedIn';
@@ -83,7 +84,11 @@ function CourseOpener() {
   return <CourseApp key={courseId} course={course} />;
 }
 
+const VISIT = ['visit'];
+const VISIT_SIGNED_IN = ['visit', 'account'];
+
 export default function App() {
+  useCounted(useAccount() ? VISIT_SIGNED_IN : VISIT);
   return (
     <HashRouter>
       <ScrollToTop />

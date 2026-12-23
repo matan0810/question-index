@@ -3,6 +3,7 @@ import { corsHeaders, guard, HttpError, json } from './http';
 import { getCourse, listCourses } from './courses';
 import { createError, deleteError } from './errors';
 import { createReport } from './reports';
+import { countUses } from './uses';
 import { finishSignIn, startSignIn } from './auth';
 import { signOut, startSession } from './session';
 import { changeData, deleteAccount, eraseData, readData, readMe } from './data';
@@ -21,6 +22,7 @@ const ROUTES: [method: string, path: string, run: Handler][] = [
   ['GET', '/health', async () => json({ ok: true, service: SERVICE })],
   ['POST', '/reports', createReport],
   ['POST', '/errors', createError],
+  ['POST', '/uses', countUses],
   ['GET', '/courses', listCourses],
   ['GET', '/courses/:id', getCourse],
   ['GET', '/auth/google', startSignIn],
