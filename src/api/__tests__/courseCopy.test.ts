@@ -36,8 +36,6 @@ const cacheStorage = {
   },
 };
 const url = `${ORIGIN}/courses/${doc.id}`;
-/** The server's answer, which comes after the copy was shown, has been dealt with. */
-const settled = () => new Promise((done) => setTimeout(done, 5));
 const saved = () => [...stores.values()].flatMap((store) => [...store.keys()]);
 
 const gives = (cacheControl = 'private, no-store') =>
@@ -99,7 +97,6 @@ describe("a signed-in student's copy of a course", () => {
       });
     const name = async (send: typeof fetch) => {
       const loaded = await open(send);
-      await settled();
       return loaded && 'course' in loaded ? loaded.course.COURSE.name : undefined;
     };
     expect(await name(tagged('"1"', 'one'))).toBe('one');
@@ -108,6 +105,10 @@ describe("a signed-in student's copy of a course", () => {
     expect((await same.mock.results[0]?.value)?.status).toBe(304);
     // What is on the screen stays as it is; the change shows the next time.
     expect(await name(tagged('"2"', 'two'))).toBe('one');
+    await vi.waitFor(async () => {
+      const copies = [...stores.values()].flatMap((store) => [...store.values()]);
+      expect(await copies[0]?.clone().text()).toContain('two');
+    });
     expect(await name(noNetwork)).toBe('two');
   });
 
@@ -148,11 +149,10 @@ describe("a signed-in student's copy of a course", () => {
     const before = refusalCount();
     const stop = onRefused(refused);
     await open(answers(status));
-    await settled();
+    // It was on the screen from its copy: the page is told, once the copy is gone.
+    await vi.waitFor(() => expect(refused).toHaveBeenCalledTimes(1));
     stop();
     expect(saved()).toEqual([]);
-    // It was on the screen from its copy: the page is told, and finds the refusal.
-    expect(refused).toHaveBeenCalledTimes(1);
     expect(refusalCount()).toBe(before + 1);
     const now = await loadCourse(doc.id, ORIGIN, noNetwork);
     expect(now).toEqual(
@@ -173,7 +173,8 @@ describe("a signed-in student's copy of a course", () => {
     await open(gives());
     expect(await read(courseSummary(doc))).toBe(1);
     expect(await read({ ...locked, lock: 'sign-in' })).toBe(1);
-    expect(await read({ ...locked, lock: 'grant' })).toBe(0);
+    await read({ ...locked, lock: 'grant' });
+    await vi.waitFor(() => expect(saved()).toEqual([]));
   });
 
   it('is not written after signing out, and signing out leaves none', async () => {
