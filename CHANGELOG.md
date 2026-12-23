@@ -9,6 +9,18 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Added
+
+- Signed in, a course you opened opens again with no connection, from a copy kept on the device. It
+  is deleted on signing out, and once the course is no longer open to you.
+- When the site or its server stops answering, an issue is opened on GitHub, which tells the owner;
+  it closes by itself once all is well.
+
+### Fixed
+
+- The settings' headings follow in order for screen readers. Every screen is now checked for
+  accessibility by the browser test.
+
 ## [1.20.0] - 2026-12-23
 
 ### Changed

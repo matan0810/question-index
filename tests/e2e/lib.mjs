@@ -120,8 +120,10 @@ export async function serveApi(
     const locked = doc && lock(doc.id);
     if (locked)
       return route.fulfill({ status: locked === 'sign-in' ? 401 : 403, headers, body: '{}' });
+    // As the Worker marks a course that is not open to everyone, and lets the site read it.
+    const kept = doc && access[doc.id] ? { 'Cache-Control': 'private, no-store' } : {};
     return doc
-      ? route.fulfill({ headers, body: json(publicDoc(doc)) })
+      ? route.fulfill({ headers: { ...headers, ...kept }, body: json(publicDoc(doc)) })
       : route.fulfill({ status: 404, headers, body: '{}' });
   });
 }
@@ -160,6 +162,25 @@ function adminRoute(route, { headers, signedIn, account, access }) {
 }
 
 // What every tab shows first: a card, or the note that there is nothing to show.
+const AXE = await readFile(
+  new URL('../../node_modules/axe-core/axe.min.js', import.meta.url),
+  'utf8',
+);
+
+/** What a screen reader, a keyboard or weak eyes would trip on, by axe-core's rules. */
+export async function accessible(page, where) {
+  await page.evaluate(AXE);
+  const found = await page.evaluate(async () => {
+    const { violations } = await window.axe.run(document, {
+      resultTypes: ['violations'],
+      // The name of a row that is one button is its title; the line under it is its description.
+      rules: { 'label-content-name-mismatch': { enabled: false } },
+    });
+    return violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.target.join(' ')}`));
+  });
+  assert.deepEqual(found, [], `${where}: not accessible`);
+}
+
 export const TAB_CONTENT = '.insight-card, .exams-aside, .search-bar, .practice-home, .empty-state';
 export const TABS = [
   ['overview', 'סקירה'],

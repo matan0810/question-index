@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { ACCOUNT_CODE, COURSES, openSettings } from '../lib.mjs';
+import { ACCOUNT_CODE, COURSES, accessible, openSettings } from '../lib.mjs';
 
 // Course access (issue #26): a private course is listed with its lock, opens to nobody
 // before sign-in, then asks a signed-in student for their code; the admin lets them in from
@@ -35,6 +35,7 @@ export async function run(ctx) {
   await card.click();
   const title = page.getByRole('heading', { level: 1, name: 'נדרשת התחברות' });
   await title.waitFor();
+  await accessible(page, 'a locked course');
   // Short: no paragraph of explanation, only the course, what is needed and the action.
   assert.equal(await page.locator('.locked p').count(), 1, 'only the course name as text');
   // One compact block under the bar, not spread down the whole screen.
@@ -89,6 +90,7 @@ export async function run(ctx) {
   assert.equal(await menu.getByRole('link', { name: 'מסך ניהול' }).count(), 0);
   await page.keyboard.press('Escape');
   await menu.waitFor({ state: 'detached' });
+  await accessible(page, 'the admin screen');
   // Dense: a course is a row, not a card a screen tall.
   const rows = page.locator('.admin-course');
   for (const box of await rows.evaluateAll((all) =>

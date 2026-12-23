@@ -11,7 +11,7 @@ export default function AccountSettings({ account }: { account: Account }) {
       <p className="settings-account-name">{account.name}</p>
       {account.code && (
         <>
-          <h4 className="settings-label">{STRINGS.accountCode}</h4>
+          <p className="settings-label">{STRINGS.accountCode}</p>
           <CopyCode code={account.code} label={STRINGS.accountCode} />
           <p className="settings-note settings-account-note">{STRINGS.accountCodeNote}</p>
         </>

@@ -60,7 +60,7 @@ export default function ReservedSettings({ reserved }: { reserved: SettingsReser
     <section className="settings-section">
       <h3>{STRINGS.reservedTitle}</h3>
       <p className="settings-note">{STRINGS.reservedNote}</p>
-      <h4 className="settings-label">{STRINGS.reservedCount}</h4>
+      <p className="settings-label">{STRINGS.reservedCount}</p>
       <Choice
         label={STRINGS.reservedCount}
         options={[
@@ -113,7 +113,7 @@ export default function ReservedSettings({ reserved }: { reserved: SettingsReser
       )}
       {codes.length > 0 && (
         <>
-          <h4 className="settings-label">{STRINGS.reservedShown}</h4>
+          <p className="settings-label">{STRINGS.reservedShown}</p>
           <p className="settings-note">{STRINGS.reservedShownNote}</p>
           <Choice
             label={STRINGS.reservedShown}

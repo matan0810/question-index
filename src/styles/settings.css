@@ -198,6 +198,7 @@
 .settings-label {
   margin: 14px 0 6px;
   font-size: 15px;
+  font-weight: 700;
   color: var(--dark);
 }
 .theme-choice.is-wide {

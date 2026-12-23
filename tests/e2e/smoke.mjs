@@ -17,9 +17,19 @@ import * as contexts from './steps/contexts.mjs';
 import * as phone from './steps/phone.mjs';
 import * as reports from './steps/reports.mjs';
 import * as access from './steps/access.mjs';
+import * as accessibility from './steps/accessibility.mjs';
 
 // In this order: the desktop steps share one page, each going on from where the last left it.
-const STEPS = [desktopBasics, desktopPlan, desktopMore, contexts, phone, reports, access];
+const STEPS = [
+  desktopBasics,
+  desktopPlan,
+  desktopMore,
+  contexts,
+  phone,
+  reports,
+  access,
+  accessibility,
+];
 
 async function main() {
   const server = await preview({ preview: { port: 0 }, logLevel: 'silent' });
