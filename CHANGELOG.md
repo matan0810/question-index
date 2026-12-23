@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-23
+
 ### Added
 
 - When a screen of the site fails on a student's device, the server is told what failed: the error,
