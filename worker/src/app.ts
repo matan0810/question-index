@@ -1,6 +1,7 @@
 import type { Env } from './env';
 import { corsHeaders, guard, HttpError, json } from './http';
 import { getCourse, listCourses } from './courses';
+import { createError, deleteError } from './errors';
 import { createReport } from './reports';
 import { finishSignIn, startSignIn } from './auth';
 import { signOut, startSession } from './session';
@@ -19,6 +20,7 @@ type Handler = (request: Request, env: Env, param: string) => Promise<Response>;
 const ROUTES: [method: string, path: string, run: Handler][] = [
   ['GET', '/health', async () => json({ ok: true, service: SERVICE })],
   ['POST', '/reports', createReport],
+  ['POST', '/errors', createError],
   ['GET', '/courses', listCourses],
   ['GET', '/courses/:id', getCourse],
   ['GET', '/auth/google', startSignIn],
@@ -38,6 +40,7 @@ const ROUTES: [method: string, path: string, run: Handler][] = [
   ['DELETE', '/admin/grants', removeGrant],
   ['POST', '/admin/reports/:id', markReport],
   ['DELETE', '/admin/reports/:id', deleteReport],
+  ['DELETE', '/admin/errors/:id', deleteError],
 ];
 
 /** The route a path is for, and its last segment when the route takes one. */

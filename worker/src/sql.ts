@@ -37,6 +37,18 @@ export function int(row: Row, key: string): number {
   return value;
 }
 
+export function text(row: Row, key: string): string {
+  const value = row[key];
+  if (typeof value !== 'string') throw new HttpError(500, 'Bad stored data');
+  return value;
+}
+
+/** A row's number from the last segment of an address; a 404 for anything else. */
+export function rowId(id: string): number {
+  if (!/^[1-9]\d{0,15}$/.test(id)) throw new HttpError(404, 'Not found');
+  return Number(id);
+}
+
 export async function first(statement: Statement): Promise<Row | undefined> {
   return asRow(await statement.first());
 }

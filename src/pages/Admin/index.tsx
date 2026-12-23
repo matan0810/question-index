@@ -9,6 +9,7 @@ import type { AdminOverview } from '../../../shared/admin';
 import type { Loaded } from '../../hooks/useLoaded';
 import { STRINGS } from '../../strings';
 import AdminCourse from './AdminCourse';
+import AdminErrors from './AdminErrors';
 import AdminReports from './AdminReports';
 
 /** A change the screen sends: its status comes back, and the screen reads everything again. */
@@ -19,7 +20,7 @@ export type AdminChange = (
 ) => Promise<number>;
 
 // The admin screen (issue #26): counts, every course's access with its grants, and the
-// reports. The server checks the caller on every call; anyone else sees one line.
+// reports, and the errors met on devices. The server checks the caller on every call; anyone else sees one line.
 export default function Admin() {
   const navigate = useNavigate();
   // Back to where the admin came from; to the courses when the screen was opened at its address.
@@ -109,6 +110,13 @@ export default function Admin() {
               waiting={overview.counts.waiting}
               change={change}
             />
+            {overview.errors && (
+              <AdminErrors
+                errors={overview.errors}
+                courseName={(id) => overview.courses.find((c) => c.id === id)?.name ?? id}
+                change={change}
+              />
+            )}
           </>
         )}
       </main>

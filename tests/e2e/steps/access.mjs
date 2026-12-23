@@ -57,6 +57,20 @@ export async function run(ctx) {
   // The account menu shows the code, and for the admin the way to the admin screen. The owner's
   // account is made the admin, and the site learns it when it opens again.
   held.admin = true;
+  const met = {
+    message: "TypeError: Cannot read properties of undefined (reading 'topic')",
+    file: 'CourseApp-BxT3k9aQ.js',
+    at: '14:20713',
+    screen: `course/${COURSES[0]}/practice`,
+    version: '1.21.0',
+    browsers: 'Chrome 140 · Android, Safari 18 · iOS',
+    crash: true,
+    lastAt: Date.now(),
+  };
+  held.errors = [
+    { ...met, id: 1, devices: 3 },
+    { ...met, id: 2, devices: 1, crash: false, browsers: 'Firefox 140 · Windows' },
+  ];
   await page.goto(url);
   await page.reload();
   await page.locator('.course-card').first().waitFor();
@@ -92,6 +106,15 @@ export async function run(ctx) {
   await menu.waitFor({ state: 'detached' });
   await accessible(page, 'the admin screen');
   // Dense: a course is a row, not a card a screen tall.
+  // Errors met on devices: those of one device wait behind a button; one dealt with goes.
+  const errors = page.locator('[aria-labelledby=admin-errors]');
+  await errors.getByText('3 מכשירים').waitFor();
+  assert.equal(await errors.locator('li').count(), 1, 'one device alone is not shown');
+  await errors.getByRole('button', { name: 'עוד אחת, ממכשיר אחד בלבד' }).click();
+  await errors.getByText('מכשיר אחד', { exact: true }).waitFor();
+  await errors.locator('li').first().getByRole('button', { name: 'מחיקה' }).click();
+  await errors.getByText('3 מכשירים').waitFor({ state: 'detached' });
+  assert.equal(await errors.locator('li').count(), 1);
   const rows = page.locator('.admin-course');
   for (const box of await rows.evaluateAll((all) =>
     all.map((e) => e.getBoundingClientRect().height),

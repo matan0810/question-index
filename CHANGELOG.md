@@ -11,6 +11,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Added
 
+- When a screen of the site fails on a student's device, the server is told what failed: the error,
+  the screen, the version and the kind of browser, with nothing about the student. The admin screen
+  lists each error once, with how many devices met it. The privacy page says so.
 - "My history" in Practice: every simulation you finish, with its grade, the grades over time and
   how each question went, and every study plan you leave behind. Kept until you delete it, and
   synced when signed in. It starts with this version.

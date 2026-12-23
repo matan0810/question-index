@@ -123,6 +123,12 @@ export const STRINGS = {
   adminMarkWaiting: 'החזרה לממתינים',
   adminDelete: 'מחיקה',
   adminMessage: 'פנייה',
+  adminErrors: 'תקלות במכשירים',
+  adminNoErrors: 'אין תקלות שקרו ביותר ממכשיר אחד.',
+  adminCrash: 'המסך נפל',
+  adminErrorsFew: 'רק מה שקרה ביותר ממכשיר אחד',
+  errorScreenHome: 'דף הבית',
+  errorScreenSignIn: 'התחברות',
   adminFailed: 'לא הצלחנו לשמור. נסו שוב.',
   accountLabel: 'החשבון וההגדרות',
   aboutBody:
@@ -593,6 +599,28 @@ export const pickerContinueNamed = (name: string) =>
   name ? `${name}, ${STRINGS.pickerContinue}` : STRINGS.pickerContinue;
 /** The reports waiting, beside the reports' heading on the admin screen. */
 export const adminWaitingText = (n: number) => `${n} ממתינים`;
+/** An error on the admin screen: how many devices met it, and on which screen. */
+export const errorDevicesText = (n: number) => (n === 1 ? 'מכשיר אחד' : `${n} מכשירים`);
+export const errorsAllText = (n: number) =>
+  n === 1 ? 'עוד אחת, ממכשיר אחד בלבד' : `עוד ${n}, כל אחת ממכשיר אחד בלבד`;
+const ERROR_SCREENS: Readonly<Record<string, string>> = {
+  home: STRINGS.errorScreenHome,
+  admin: STRINGS.adminTitle,
+  privacy: 'פרטיות',
+  'sign-in': STRINGS.errorScreenSignIn,
+  'signed-in': STRINGS.errorScreenSignIn,
+  overview: STRINGS.tabOverview,
+  practice: STRINGS.tabPractice,
+  exams: STRINGS.tabExams,
+  search: STRINGS.tabQuestions,
+  insights: STRINGS.tabInsights,
+};
+export const errorScreenText = (screen: string, courseName: (id: string) => string) => {
+  const [first = '', course = '', tab = ''] = screen.split('/');
+  return first === 'course'
+    ? `${courseName(course)}, ${ERROR_SCREENS[tab] ?? tab}`
+    : (ERROR_SCREENS[first] ?? first);
+};
 export const lockedMailSubject = (course: string) => `בקשת גישה לקורס ${course}`;
 export const lockedMailBody = (code: string) => `קוד החשבון שלי: ${code}`;
 /** "כ־5 נק׳" */
@@ -952,6 +980,11 @@ export const PRIVACY: {
             [
               '**דיווחים ו"כתבו לנו"**',
               'קורס, שאלה, תוכן הדיווח ומועד השליחה (ללא פרטים מזהים או IP) — לתיקון טעויות ושיפור האתר',
+              'שרתי Cloudflare (D1), לטיפול מפעיל האתר בלבד. נמחק אוטומטית לאחר 90 יום',
+            ],
+            [
+              '**תקלות טכניות באתר**',
+              'הודעת השגיאה, המסך שבו קרתה, גרסת האתר, סוג הדפדפן ומערכת ההפעלה (ללא פרטים מזהים או IP) — לאיתור תקלות ולתיקונן',
               'שרתי Cloudflare (D1), לטיפול מפעיל האתר בלבד. נמחק אוטומטית לאחר 90 יום',
             ],
             [

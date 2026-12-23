@@ -29,7 +29,14 @@ export const ACCOUNT_CODE = 'e2e0-0000-c0de';
 
 export async function serveApi(
   context,
-  { report = () => 201, down = () => false, account = undefined, access = {} } = {},
+  {
+    report = () => 201,
+    error = undefined,
+    down = () => false,
+    unexpected = () => undefined,
+    account = undefined,
+    access = {},
+  } = {},
 ) {
   const json = (body) => JSON.stringify(body);
   await context.route(`${API}/**`, (route) => {
@@ -46,6 +53,13 @@ export async function serveApi(
     if (request.method() === 'POST' && pathname === '/reports') {
       const status = report(JSON.parse(request.postData() ?? 'null'));
       return route.fulfill({ status, headers, body: '{}' });
+    }
+    if (request.method() === 'POST' && pathname === '/errors') {
+      const body = JSON.parse(request.postData() ?? 'null');
+      // Any step that makes the site report an error it did not expect has found one.
+      if (error) error(body);
+      else unexpected(`the site reported an error: ${body?.message}`);
+      return route.fulfill({ status: 201, headers, body: '{}' });
     }
     if (account && pathname === '/auth/google') {
       account.device = new URL(request.url()).searchParams.get('device');
@@ -147,8 +161,11 @@ function adminRoute(route, { headers, signedIn, account, access }) {
           grants: account.granted?.has(d.id) ? [ACCOUNT_CODE] : [],
         })),
         reports: [],
+        errors: account.errors ?? [],
       }),
     });
+  const gone = pathname.match(/^\/admin\/errors\/(\d+)$/)?.[1];
+  if (gone) account.errors = account.errors?.filter((e) => String(e.id) !== gone);
   if (pathname === '/admin/grants') {
     if (body.code !== ACCOUNT_CODE) return route.fulfill({ status: 404, headers, body: '{}' });
     account.granted ??= new Set();
@@ -226,7 +243,7 @@ export function harness(browser, problems) {
       },
     );
     // Routes added later win: the server's calls are answered, every other host refused.
-    await serveApi(context, api);
+    await serveApi(context, { unexpected: (what) => problems.push(`${tag}: ${what}`), ...api });
     await context.exposeFunction('__cspViolation', (what) =>
       problems.push(`${tag}: blocked by the CSP: ${what}`),
     );

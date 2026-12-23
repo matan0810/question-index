@@ -1,5 +1,10 @@
 import { loadCourse, loadCourseList } from './api/courses';
 import { courseOfHash } from './utils/coursePage';
+import { sendError } from './utils/sendError';
+
+// An error nothing caught is told to the owner (src/api/errors.ts), from the first moment.
+addEventListener('error', (e) => sendError(e.error));
+addEventListener('unhandledrejection', (e) => sendError(e.reason));
 
 // The page's first script, small on purpose: what the address needs from the server is asked
 // for at once, while the rest of the site is still on its way (vite.config.ts names those

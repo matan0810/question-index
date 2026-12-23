@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { API } from '../lib.mjs';
+import { API, openSettings, serveApi } from '../lib.mjs';
 
 export async function run(ctx) {
-  const { url, open, step } = ctx;
+  const { browser, url, open, step } = ctx;
   // ---------- The server ----------
   // Down, the page says so and offers to try again; back up, the course opens.
   let down = true;
@@ -27,6 +27,48 @@ export async function run(ctx) {
   );
   await cut.close();
   step('server: down, the page says so and tries again; the policy names it alone');
+
+  // ---------- Errors on the device ----------
+  // A screen that falls tells the owner, once however often it falls, and nothing of the
+  // student; an error that is not from the site's own files is not told at all.
+  const told = [];
+  const fallen = await browser.newContext({ locale: 'he-IL' });
+  fallen.setDefaultTimeout(15_000);
+  await serveApi(fallen, { error: (body) => told.push(body) });
+  const fp = await fallen.newPage();
+  await fp.addInitScript(() => {
+    localStorage.setItem('pastpaper:guideSeen', '1');
+    HTMLDialogElement.prototype.showModal = () => {
+      throw new TypeError('Cannot read \'someName\' of "מילים של סטודנט" at user@example.com');
+    };
+  });
+  for (let i = 0; i < 2; i++) {
+    await fp.goto(`${url}#/course/discrete?tab=exams&q=secret`);
+    await fp.reload();
+    await fp.locator('.exam-item').first().waitFor();
+    await fp.evaluate(() => setTimeout(() => Promise.reject(new Error('not of the site'))));
+    const answered = i === 0 ? fp.waitForResponse(`${API}/errors`) : undefined;
+    await openSettings(fp).catch(() => undefined);
+    await fp.locator('.error-page').waitFor();
+    await answered;
+  }
+  assert.equal(told.length, 1, 'once from this device');
+  const { file, at, version, ...rest } = told[0];
+  assert.match(file, /^[\w.-]+\.js$/);
+  assert.match(at, /^\d+:\d+$/);
+  assert.match(version, /^\d+\.\d+\.\d+$/);
+  assert.match(rest.browser, /^Chrome \d+ · Linux$/);
+  assert.deepEqual(
+    { ...rest, browser: '' },
+    {
+      message: "TypeError: Cannot read 'someName' of … at …",
+      screen: 'course/discrete/exams',
+      browser: '',
+      crash: true,
+    },
+  );
+  await fallen.close();
+  step('errors: a fallen screen is told once, with nothing of the student');
 
   // ---------- Reports of mistakes ----------
   // The test answers the server: the first report is taken, the second meets the hourly

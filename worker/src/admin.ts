@@ -11,8 +11,9 @@ import {
 import { REPORT_KINDS } from '../../shared/report.ts';
 import { adminOf } from './admins';
 import type { Env } from './env';
+import { listErrors } from './errors';
 import { HttpError, json, readJson } from './http';
-import { first, int, rows, type Row } from './sql';
+import { first, int, rowId, rows, text as str, type Row } from './sql';
 
 // The admin screen's routes (SERVER.md, "Admin"). Each one checks the caller is an admin
 // before it reads anything (`adminOf`), and answers with no-store like every JSON answer.
@@ -20,12 +21,6 @@ import { first, int, rows, type Row } from './sql';
 const MONTH_MS = 30 * 24 * 60 * 60 * 1000;
 const done = (): Response =>
   new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
-
-const str = (row: Row, key: string): string => {
-  const value = row[key];
-  if (typeof value !== 'string') throw new HttpError(500, 'Bad stored data');
-  return value;
-};
 
 const count = async (env: Env, sql: string, ...values: (number | string)[]): Promise<number> =>
   int((await first(env.DB.prepare(sql).bind(...values))) ?? {}, 'n');
@@ -53,7 +48,7 @@ function reportOf(row: Row): AdminReport {
   };
 }
 
-/** GET /admin: the counts, every course with its settings and grants, the newest reports. */
+/** GET /admin: the counts, every course with its settings and grants, the newest reports, the errors. */
 export async function readAdmin(request: Request, env: Env): Promise<Response> {
   await adminOf(request, env);
   const grants = new Map<string, string[]>();
@@ -84,6 +79,7 @@ export async function readAdmin(request: Request, env: Env): Promise<Response> {
     },
     courses: courses.map((row) => courseOf(row, grants)),
     reports: reports.map(reportOf),
+    errors: await listErrors(env),
   };
   return json(overview);
 }
@@ -164,11 +160,6 @@ export async function removeGrant(request: Request, env: Env): Promise<Response>
   return done();
 }
 
-const reportId = (id: string): number => {
-  if (!/^[1-9]\d{0,15}$/.test(id)) throw new HttpError(404, 'No such report');
-  return Number(id);
-};
-
 /** POST /admin/reports/<id> {handled}: marks a report as handled, or as waiting again. */
 export async function markReport(request: Request, env: Env, id: string): Promise<Response> {
   await adminOf(request, env);
@@ -177,7 +168,7 @@ export async function markReport(request: Request, env: Env, id: string): Promis
     throw new HttpError(400, 'Invalid change');
   const changed = await first(
     env.DB.prepare('UPDATE reports SET delivered_at = ?2 WHERE id = ?1 RETURNING id').bind(
-      reportId(id),
+      rowId(id),
       body.handled ? Date.now() : null,
     ),
   );
@@ -188,6 +179,6 @@ export async function markReport(request: Request, env: Env, id: string): Promis
 /** DELETE /admin/reports/<id>: a report deleted for good. */
 export async function deleteReport(request: Request, env: Env, id: string): Promise<Response> {
   await adminOf(request, env);
-  await env.DB.prepare('DELETE FROM reports WHERE id = ?1').bind(reportId(id)).run();
+  await env.DB.prepare('DELETE FROM reports WHERE id = ?1').bind(rowId(id)).run();
   return done();
 }

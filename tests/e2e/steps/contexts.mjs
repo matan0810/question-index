@@ -205,7 +205,7 @@ export async function run(ctx) {
   assert.equal(await pp.evaluate(() => window.scrollY), 0, 'the privacy page opens at its top');
   assert.ok(pp.url().endsWith('#/privacy'), 'the privacy page has its own address');
   await pp.getByRole('table').getByRole('columnheader', { name: 'מיקום ותקופת שמירה' }).waitFor();
-  assert.equal(await pp.getByRole('row').count(), 6, 'the table: a heading and five rows');
+  assert.equal(await pp.getByRole('row').count(), 7, 'the table: a heading and six rows');
   assert.equal(
     await pp
       .getByRole('link', { name: 'my-apps-support@googlegroups.com' })

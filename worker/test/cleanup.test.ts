@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ERROR_KEEP_DAYS } from '../../shared/errorReport';
 import { REPORT_KEEP_DAYS } from '../../shared/report';
 import { cleanUp, IDLE_ACCOUNT_MS } from '../src/cleanup';
 import { env } from './client';
@@ -28,6 +29,21 @@ describe('the scheduled clean-up', () => {
     add('new', NOW - REPORT_KEEP_DAYS * DAY + 1);
     await cleanUp(env.DB, NOW);
     expect(ids('SELECT text FROM reports')).toEqual(['new']);
+  });
+
+  it(`deletes an error ${ERROR_KEEP_DAYS} days after it was first met`, async () => {
+    const add = (message: string, first: number) =>
+      run(
+        `INSERT INTO errors (version, message, file, at, screen, browsers, crash, devices, first_at, last_at)
+           VALUES ('1.0.0', ?, 'a.js', '1:1', 'home', 'Other · Other', 0, 1, ?, ?)`,
+        message,
+        first,
+        NOW,
+      );
+    add('old', NOW - ERROR_KEEP_DAYS * DAY - 1);
+    add('new', NOW - ERROR_KEEP_DAYS * DAY + 1);
+    await cleanUp(env.DB, NOW);
+    expect(ids('SELECT message FROM errors')).toEqual(['new']);
   });
 
   it('deletes rate-limit counters once their window is over', async () => {

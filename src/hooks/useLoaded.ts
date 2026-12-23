@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { sendError } from '../utils/sendError';
 
 export type Loaded<T> =
   { state: 'loading' } | { state: 'failed'; retry: () => void } | { state: 'ready'; value: T };
@@ -19,7 +20,11 @@ export function useLoaded<T>(load: () => Promise<T>): Loaded<T> {
     let live = true;
     load().then(
       (value) => live && setResult({ load, attempt, loaded: { state: 'ready', value } }),
-      () => live && setResult({ load, attempt, loaded: { state: 'failed', retry } }),
+      (error: unknown) => {
+        // The network's failures are left out there; what stays is data the site cannot read.
+        sendError(error);
+        if (live) setResult({ load, attempt, loaded: { state: 'failed', retry } });
+      },
     );
     return () => {
       live = false;

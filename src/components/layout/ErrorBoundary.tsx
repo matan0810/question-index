@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { STRINGS } from '../../strings';
+import { sendError } from '../../utils/sendError';
 
 interface State {
   failed: boolean;
@@ -16,6 +17,7 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, St
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error('Unexpected render error:', error, info.componentStack);
+    sendError(error, true);
   }
 
   goHome = () => {

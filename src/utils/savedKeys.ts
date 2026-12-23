@@ -18,6 +18,8 @@ export const SAVED = {
   account: saved('account'),
   /** A sign-in under way: the secret that proves it began in this browser. */
   signIn: saved('signIn'),
+  /** The errors this device already reported, so each is counted once. */
+  errorsSent: saved('errorsSent'),
   /** Changes of a signed-in student not yet taken by the server. */
   pending: saved('pending'),
   progress: (course: string) => saved(dataName('progress', course)),

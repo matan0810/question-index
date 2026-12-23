@@ -158,6 +158,7 @@ describe('the admin routes', () => {
     ['DELETE', '/admin/grants', { course: ID, code: '0000-0000-0000' }],
     ['POST', '/admin/reports/1', { handled: true }],
     ['DELETE', '/admin/reports/1'],
+    ['DELETE', '/admin/errors/1'],
   ];
 
   it.each(routes)('%s %s refuses a guest and anyone but an admin', async (method, path, body) => {

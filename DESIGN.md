@@ -1155,6 +1155,29 @@ in the Worker's `ADMIN_USERS` (SERVER.md, "Admin"). Anyone else who opens the ad
 - **Reports,** newest first, up to 500: the course, the question (a link to it), the kind, the
   words and the time; "טופל" marks one handled (and back), "מחיקה" deletes it. Handled ones stay
   in the list, quieter, with a "טופל" tag.
+- **Errors on devices** ("תקלות במכשירים"), the last met first, up to 200: how many devices, whether
+  the screen fell, where, when, the message, the version, the browsers and the place in the file.
+  Only those more than one device met, the rest behind a button. "מחיקה" deletes one; met by another
+  device, it comes back.
+
+### Errors on students' devices
+
+The site tells the server when it fails on a device (the owner, 2026-12-23; issue #31): an error
+that brought a screen down (`ErrorBoundary`), one nothing caught (`src/start.ts`), and a course whose
+data the site could not read (`useLoaded`). No mail and no notice: a list on the admin screen.
+
+- **What is sent:** the error's kind and message, the place in the site's file, the screen, the
+  version, the browser with its major version, and the system. The message is cleaned on the device
+  and again on the server (`cleanMessage`): quoted text, addresses, long numbers and Hebrew go, since
+  a browser may quote what the student wrote.
+- **Not a flood:** a device sends an error once per version, and 20 different ones at most; the
+  server counts the same message, file and version in one row, so the count is of devices. Browsers
+  word some errors differently, so one fault may take a row for each family of browsers.
+- **Not ours, left out** (`src/utils/errorReport.ts`): offline and cut requests, a file of an older
+  release, extensions, scripts not of the site, a page the browser translated, blocked storage, and
+  browsers older than the build supports. What cannot be told apart this way shows by its count: one
+  device alone.
+- The code that sends is downloaded only when there is an error.
 
 ### Footer
 

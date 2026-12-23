@@ -8,7 +8,7 @@ server and its own sign-in; none depends on another.
 ## What runs
 
 - **A Cloudflare Worker,** `pastpaper-api` (`worker/`), on the free plan, at a `workers.dev`
-  address. It answers `GET /health`, `POST /reports`, `GET /courses`,
+  address. It answers `GET /health`, `POST /reports`, `POST /errors`, `GET /courses`,
   `GET /courses/<id>`, the sign-in (`GET /auth/google`, `GET /auth/google/callback`,
   `POST` and `DELETE /auth/session`), the account's code (`GET /me`), a student's progress (`GET`, `POST`,
   `DELETE /me/data`), the deletion of their account (`DELETE /me`) and the admin's routes
@@ -108,15 +108,20 @@ separated). The deploy checks its characters and passes it to the Worker as a pl
 it is not a secret, since a code signs nobody in. After a change, run the Deploy Worker
 workflow. Every admin route checks the session against it first and answers 401 or 403:
 
-| Route                          | Does                                                               |
-| ------------------------------ | ------------------------------------------------------------------ |
-| `GET /admin`                   | the counts, every course with its settings and grants, the reports |
-| `POST /admin/courses/<id>`     | sets `access` and/or `wording`                                     |
-| `POST`, `DELETE /admin/grants` | grants or removes a course for an account code                     |
-| `POST /admin/reports/<id>`     | marks a report handled or not                                      |
-| `DELETE /admin/reports/<id>`   | deletes a report                                                   |
+| Route                          | Does                                                                           |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| `GET /admin`                   | the counts, every course with its settings and grants, the reports, the errors |
+| `POST /admin/courses/<id>`     | sets `access` and/or `wording`                                                 |
+| `POST`, `DELETE /admin/grants` | grants or removes a course for an account code                                 |
+| `POST /admin/reports/<id>`     | marks a report handled or not                                                  |
+| `DELETE /admin/reports/<id>`   | deletes a report                                                               |
+| `DELETE /admin/errors/<id>`    | deletes an error                                                               |
 
-## Reports
+## Reports and errors
+
+Errors on students' devices (`POST /errors`, `0009_errors.sql`, `shared/errorReport.ts`) are one row for
+each message, file and version, with a count (DESIGN.md, "Errors on students' devices"); the admin
+screen lists them.
 
 Reports are read in the admin screen only (DESIGN.md, "Admin screen"); `delivered_at` now
 means "handled". The daily issue in `matan0810/paperfetch` is gone.
@@ -129,6 +134,7 @@ nothing waits for a request or a person:
 | What                        | Deleted                                     |
 | --------------------------- | ------------------------------------------- |
 | A report                    | 90 days after it was sent                   |
+| An error from a device      | 90 days after it was first met              |
 | A rate-limit counter        | once its window (an hour, or a day) is over |
 | A session                   | when it expires, a year after sign-in       |
 | A sign-in under way         | 10 minutes after it began                   |
