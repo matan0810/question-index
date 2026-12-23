@@ -21,6 +21,7 @@ import PracticePick from './PracticePick';
 import Simulation, { type SimulationProps } from './Simulation';
 import TodayWalk from './TodayWalk';
 import TopicLadder from './TopicLadder';
+import type { TopicsCardProps } from './TopicsCard';
 
 interface Props extends QuestionLinks {
   address: PracticeAddress;
@@ -130,21 +131,19 @@ export default function Practice(props: Props) {
       </div>
     );
 
-  if (address.pick)
-    return (
-      <PracticePick
-        start={start}
-        topics={topics}
-        plan={state}
-        marks={study}
-        open={(t, m) => goToPractice({ [MIX]: t.join(','), [MIX_ON]: m.join(',') })}
-        back={home}
-      />
-    );
+  const choice: TopicsCardProps = {
+    start,
+    topics,
+    plan: state,
+    marks: study,
+    open: (t, m) => goToPractice({ [MIX]: t.join(','), [MIX_ON]: m.join(',') }),
+  };
+  if (address.pick) return <PracticePick {...choice} back={home} />;
 
   return (
     <PracticeHome
       plan={plan}
+      topics={choice}
       hard={hard.length}
       simRunning={running}
       openPick={() => goToPractice({ [PICK]: '1' })}

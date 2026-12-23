@@ -127,7 +127,9 @@ export async function run(ctx) {
     'the header stays short',
   );
   // A long topic name once widened the plan's card past a phone's screen.
-  await phone.goto(`${url}#/course/infi2?tab=practice&pick=1`);
+  await phone.goto(`${url}#/course/infi2?tab=practice`);
+  await phone.getByRole('button', { name: 'שאלות לפי נושא' }).click();
+  await phone.waitForFunction(() => /[?&]pick=1/.test(location.hash));
   await phone.locator('.practice-card .topic-link').first().waitFor();
   await noOverflow(phone, 'phone infi2 practice');
 

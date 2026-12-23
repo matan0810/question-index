@@ -1,25 +1,12 @@
 import PracticeBack from './PracticeBack';
-import StartHere, { type StartHereProps } from '../../components/layout/CourseHero/StartHere';
-import { STRINGS } from '../../strings';
-import PracticeMix, { type PracticeMixProps } from './PracticeMix';
+import TopicsCard, { type TopicsCardProps } from './TopicsCard';
 
-interface Props extends PracticeMixProps {
-  /** Where to start, for a student who has marked nothing yet. */
-  start: StartHereProps | null;
-  back: () => void;
-}
-
-// Questions by topic: a few topics to start from, or any the student chooses, before anything
-// opens.
-export default function PracticePick({ start, back, ...mix }: Props) {
+// The choice of topics on a screen of its own, from its row on Practice's home.
+export default function PracticePick({ back, ...topics }: TopicsCardProps & { back: () => void }) {
   return (
     <div className="practice">
       <PracticeBack back={back} />
-      <section className="practice-card" aria-labelledby="practice-pick">
-        <h2 id="practice-pick">{STRINGS.practiceMix}</h2>
-        {start && <StartHere {...start} />}
-        <PracticeMix {...mix} />
-      </section>
+      <TopicsCard {...topics} />
     </div>
   );
 }

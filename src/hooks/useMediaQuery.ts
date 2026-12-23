@@ -14,3 +14,6 @@ export function useMediaQuery(query: string): boolean {
 
 /** The width under which the layout is a phone's: the same number as the stylesheets use. */
 export const PHONE_QUERY = '(max-width: 600px)';
+
+/** Room for two columns side by side (the same width as in practice.css). */
+export const WIDE_QUERY = '(min-width: 1000px)';

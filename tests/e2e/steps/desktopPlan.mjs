@@ -105,10 +105,14 @@ export async function run(ctx) {
   await page.getByRole('dialog').getByRole('button', { name: 'סגירת ההגדרות' }).click();
   await page.goto(`${url}#/course/discrete`);
   await page.locator('.start-here').waitFor();
-  // The same start waits above Practice's choice of topics.
+  // The same start waits above Practice's choice of topics, open on its home while no plan is.
   await page.goto(`${url}#/course/discrete?tab=practice`);
-  await page.getByRole('button', { name: 'שאלות לפי נושא' }).click();
-  await page.waitForFunction(() => /[?&]pick=1/.test(location.hash));
+  await page.locator('.practice-home .practice-mix').waitFor();
+  assert.equal(
+    await page.getByRole('button', { name: 'שאלות לפי נושא' }).count(),
+    0,
+    'open already, with no row to it',
+  );
   await page.locator('.practice-card .start-here .topic-link').first().waitFor();
   step(
     'guide: a new student starts from a topic; a question marked hard is one tap away, and practised from Practice',

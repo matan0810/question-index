@@ -227,7 +227,9 @@ way, all of it one button to that way's own screen. "שאלות לפי נושא"
 until something is marked, over the choice of topics; "בוחן קצר" opens the quiz with a topic
 chosen already; "סימולציה" its start. While questions are marked hard, a last row opens them or a
 quiz of them. The plan and the rows are two columns on a wide screen, one under the other on a
-phone.
+phone. On a wide screen with no plan, half of it would stand empty, so the choice of topics is
+open there in place of its row, with the plan and the other ways beside it (the owner,
+2026-12-23).
 
 **One session for every source** (`src/tabs/Practice/Session`, `src/utils/session.ts`; the
 owner chose one way over a list or a switch): a topic's ladder, the day's review question,

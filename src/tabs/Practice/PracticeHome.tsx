@@ -3,12 +3,16 @@ import PlanCard, { type PlanCardProps } from './Plan';
 import GoButton from './GoButton';
 import PracticeRow from './PracticeRow';
 import PracticeWay from './PracticeWay';
+import TopicsCard, { type TopicsCardProps } from './TopicsCard';
+import { WIDE_QUERY, useMediaQuery } from '../../hooks/useMediaQuery';
 
 interface Props {
   plan: PlanCardProps;
+  /** The choice of topics, open on the home itself where there is room. */
+  topics: TopicsCardProps;
   hard: number;
   simRunning: boolean;
-  /** The choice of topics. */
+  /** The choice of topics on its own screen. */
   openPick: () => void;
   openHard: () => void;
   /** A quiz of the hard ones, in real time; null when none can be given now. */
@@ -19,22 +23,28 @@ interface Props {
 }
 
 // Practice with nothing open: the study plan on top (or the way to it), then the ways to
-// practise now. It only offers them; each one's choices wait on its own screen.
+// practise now. It only offers them; each one's choices wait on its own screen. On a wide
+// screen with no plan to fill it, the choice of topics is open there instead of its row.
 export default function PracticeHome(props: Props) {
-  const { plan, hard, simRunning, openPick, openHard, shortHard, openQuiz, openSim } = props;
+  const { plan, topics, hard, simRunning, openPick, openHard, shortHard, openQuiz, openSim } =
+    props;
   const planned = plan.state.plan && plan.state.plan.kind !== 'over';
+  const open = useMediaQuery(WIDE_QUERY) && !planned;
   return (
-    <div className="practice practice-home">
+    <div className={`practice practice-home${open ? ' is-open' : ''}`}>
+      {open && <TopicsCard {...topics} />}
       <PlanCard {...plan} />
       <section className="practice-more" aria-labelledby="practice-more">
-        <h2 id="practice-more">{planned ? STRINGS.practiceMore : STRINGS.practiceNow}</h2>
+        <h2 id="practice-more">{planned || open ? STRINGS.practiceMore : STRINGS.practiceNow}</h2>
         <div className="practice-ways">
-          <PracticeWay
-            icon="questions"
-            title={STRINGS.practiceMix}
-            hint={STRINGS.practiceMixHint}
-            onClick={openPick}
-          />
+          {!open && (
+            <PracticeWay
+              icon="questions"
+              title={STRINGS.practiceMix}
+              hint={STRINGS.practiceMixHint}
+              onClick={openPick}
+            />
+          )}
           {openQuiz && (
             <PracticeWay
               icon="play"

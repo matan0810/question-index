@@ -16,6 +16,14 @@
   .practice-home > .practice-more {
     grid-column: 2;
   }
+  /* No plan yet: the choice of topics fills the wide column, the rest stack beside it. */
+  .practice-home.is-open {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .practice-home.is-open > .practice-card:first-child {
+    grid-row: 1 / span 2;
+  }
 }
 /* A ladder or the walk keeps the Questions list's look, in Practice's one column. */
 .practice > .questions-main {
