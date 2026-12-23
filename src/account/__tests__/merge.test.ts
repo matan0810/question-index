@@ -79,6 +79,23 @@ describe('a name saved on both sides', () => {
   });
 });
 
+describe('a history on both sides', () => {
+  const plan = (endedAt: number) => ({
+    endedAt,
+    exam: '2026-07-28',
+    since: '',
+    topics: ['a', 'b'],
+    finished: ['a'],
+  });
+  const text = (...times: number[]) => JSON.stringify({ sims: [], plans: times.map(plan) });
+
+  it('is joined, each entry once', () => {
+    expect(combine('history_1', text(3, 1), text(2, 1))).toBe(text(2, 1, 3));
+    expect(combine('history_1', text(1), text(2, 1)), 'nothing new').toBe(text(2, 1));
+    expect(combine('history_1', '"x"', text(1))).toBe(text(1));
+  });
+});
+
 describe('after a send', () => {
   it('keeps only what changed again meanwhile', () => {
     expect(afterSend({ a: '1', b: '2', c: null }, { a: '1', b: 'old' })).toEqual({

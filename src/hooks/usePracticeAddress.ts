@@ -19,11 +19,25 @@ export const MIX = 'mix';
 export const MIX_ON = 'mixOn';
 /** The choice of topics, before anything opens. */
 export const PICK = 'pick';
+/** The history: `1` for its list, or the id of the simulation or plan open (`history.ts`). */
+export const HISTORY = 'history';
 /** In a ladder or the hard questions: the key of the question shown, or `end`. */
 const AT = 'at';
 
 /** The Practice tab's own address keys: what is open in it. With none, its home. */
-export const PRACTICE_KEYS = [LADDER, REVIEW, WALK, SIM, SIM_ON, HARD, MIX, MIX_ON, PICK, AT];
+export const PRACTICE_KEYS = [
+  LADDER,
+  REVIEW,
+  WALK,
+  SIM,
+  SIM_ON,
+  HARD,
+  MIX,
+  MIX_ON,
+  PICK,
+  HISTORY,
+  AT,
+];
 
 /** Whether an address opens something of Practice: also how old addresses on other tabs read. */
 export const opensPractice = (params: Params): boolean => PRACTICE_KEYS.some((k) => params.has(k));
@@ -52,6 +66,7 @@ export function usePracticeAddress(params: Params, setParams: SetParams) {
     mix: params.get(MIX) ?? '',
     mixOn: params.get(MIX_ON) ?? '',
     pick: params.get(PICK) === '1',
+    history: params.get(HISTORY) ?? '',
     at,
     setAt,
     /** Where a session by this source stopped, or nothing. */

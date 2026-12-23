@@ -772,6 +772,22 @@ and shows one of three screens by what is saved.
   ("לבטל בלי לסמן אף שאלה?") and then throws the simulation away: nothing is marked, and a
   composed exam gives its questions back, so the next one may draw them again.
 
+### History
+
+"ההיסטוריה שלי" (the owner, 2026-12-23; `src/utils/history.ts`), a row among Practice's ways
+once there is something in it, with how many there are and the last grade. It opens a screen of
+its own (`history=1`): the simulations with their grades over time (a bar each, the last 7),
+then the plans; each opens on its own address (`history=<id>`).
+
+- **A simulation** is kept when its check is closed ("לסיים") with at least one question checked:
+  its grade, how long it took, and how each question went, with its text on request. A quiz is
+  not kept: its grade, on a few questions of one topic, does not compare. One cancelled is not.
+- **A plan** is kept when it is deleted, or replaced once its exam has passed: its dates, and which
+  topics were finished and which were left. One never followed (nothing given on an earlier day and
+  nothing finished) is not. Undoing the deletion takes it out again.
+- **All are kept,** until the student deletes one, which asks first. Only past what an account takes
+  for one value (`MAX_VALUE_CHARS`, over 75 simulations) do the oldest drop off.
+
 ### First-visit guide
 
 Four short steps over the course page (`src/components/layout/Guide`, `useGuide`), each
@@ -822,6 +838,7 @@ Hash addresses, so GitHub Pages serves every one of them.
 | `…&exam=<code>`                    | Exams, the open exam                        |
 | `…&tab=practice&sim=1`             | Practice, the simulation                    |
 | `…&tab=practice&pick=1`            | Practice, the choice of topics              |
+| `…&tab=practice&history=<id>`      | Practice, the history; `1` for its list     |
 | `…&tab=practice&hard=1`            | Practice, the questions marked hard         |
 | `…&tab=practice&sim=1&simOn=<t>`   | Practice, a quiz on a topic, or `hard`      |
 | `…&activeLecturer=`                | The header's lecturer filter                |
@@ -1057,7 +1074,7 @@ the admin screen itself), and "התנתקות". Escape, a press outside or a cho
 
 - **One source.** A signed-in student's progress lives in the account on the server. Synced:
   every name a course saves under (`COURSE_DATA_KINDS` in `shared/account.ts`: progress, marks,
-  the plan, the simulation, the reserved exams, the exam format, the year range). The theme,
+  the plan, the simulation, the history, the reserved exams, the exam format, the year range). The theme,
   the wording, the course last opened and the guide stay with the device.
 - **The device keeps a working copy,** so the site opens at once and works offline. Every save
   is queued (`pending`) and sent 1.5 seconds later, in batches of 100; a send that fails waits
@@ -1067,7 +1084,7 @@ the admin screen itself), and "התנתקות". Escape, a press outside or a cho
 - **First sign-in on a device, merged by kind** (the owner, 2026-12-19; `combine` in
   `src/account/merge.ts`): nothing is lost and nothing is asked. Answered questions
   (`progress_<course>`) are the union of both; marks (`labels_<course>`) the union for each
-  question. Every other kind is a choice (the plan, the simulation, the reserved exams, the
+  question; the history (`history_<course>`) every entry of both. Every other kind is a choice (the plan, the simulation, the reserved exams, the
   format, the years): the account's wins, and the device's goes up only where the account has
   none.
 - **Signing out** sends what waits, ends the session on the server, and removes the account's

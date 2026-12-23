@@ -223,6 +223,13 @@ describe('givenBefore, reviewedBefore and planFor', () => {
     });
   });
 
+  it('remembers the day it was made when the exam moves', () => {
+    const since = '2026-11-30';
+    expect(planFor('2026-12-20', { ...saved, since }, TODAY).since).toBe(since);
+    expect(parsePlan({ exam: '2026-12-18', since })?.since).toBe(since);
+    expect(parsePlan({ exam: '2026-12-18', since: 'x' })?.since).toBeUndefined();
+  });
+
   it('keeps the plan when the exam is moved on its own day', () => {
     const today = { ...saved, exam: TODAY };
     expect(planFor('2027-02-01', today, TODAY).given).toEqual(givenBefore(today, TODAY));
@@ -230,8 +237,8 @@ describe('givenBefore, reviewedBefore and planFor', () => {
 
   it('starts a new exam over, after the last one passed', () => {
     const over = { ...saved, exam: '2026-12-01' };
-    expect(planFor('2027-02-01', over, TODAY)).toEqual(fresh('2027-02-01'));
-    expect(planFor('2027-02-01', null, TODAY)).toEqual(fresh('2027-02-01'));
+    expect(planFor('2027-02-01', over, TODAY)).toEqual({ ...fresh('2027-02-01'), since: TODAY });
+    expect(planFor('2027-02-01', null, TODAY).since, 'the day it was made').toBe(TODAY);
   });
 });
 

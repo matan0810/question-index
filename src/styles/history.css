@@ -1,0 +1,132 @@
+/* ---------- History: past simulations and plans, in Practice ---------- */
+.history-list,
+.history-questions,
+.history-topics ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.history-list > li + li,
+.history-questions > li + li {
+  border-block-start: 1px solid var(--row-divider);
+}
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  inline-size: 100%;
+  padding: 13px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.history-row-text {
+  flex: 1;
+  min-inline-size: 0;
+}
+.history-row-text b {
+  display: block;
+  font-size: 15.5px;
+  color: var(--dark);
+}
+.history-row-text span {
+  font-size: 13.5px;
+  color: var(--subdued);
+}
+.history-value {
+  font-size: 20px;
+  color: var(--course-ink);
+}
+.score-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding-block: 6px 10px;
+}
+.score-chart > div {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  gap: 4px;
+  max-inline-size: 64px;
+  font-size: 12.5px;
+  color: var(--subdued);
+}
+.score-chart b {
+  font-size: 14px;
+  color: var(--dark);
+}
+/* A grade of 0 still shows a line. */
+.score-chart i {
+  inline-size: 100%;
+  block-size: calc(3px + var(--share) * 84px);
+  border-radius: 8px 8px 3px 3px;
+  background: color-mix(in srgb, var(--course) 28%, transparent);
+}
+.score-chart > div:last-child i {
+  background: var(--course);
+}
+.history-questions summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 12px;
+  color: var(--dark);
+  list-style: none;
+  cursor: pointer;
+}
+.history-questions summary::-webkit-details-marker {
+  display: none;
+}
+.history-questions summary b {
+  flex: 1;
+  min-inline-size: 0;
+  font-size: 15px;
+}
+.history-questions details[open] summary .icon {
+  rotate: 180deg;
+}
+.history-number {
+  min-inline-size: 1.2em;
+  font-weight: 700;
+  color: var(--subdued);
+}
+.history-result {
+  flex: none;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--subdued);
+}
+.history-result.is-full {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--course) 7%, transparent);
+  color: var(--course-ink);
+}
+.history-result.is-part {
+  border-color: transparent;
+  background: var(--row-divider);
+  color: var(--text);
+}
+.history-question {
+  padding-block: 2px 16px;
+}
+.history-topics h3 {
+  margin: 6px 0 4px;
+  font-size: 15px;
+  color: var(--dark);
+}
+.history-topics li {
+  padding-block: 4px;
+  font-size: 14.5px;
+}
+.history-delete {
+  justify-self: start;
+  padding-inline: 0;
+  color: var(--subdued);
+}

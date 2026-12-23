@@ -1,7 +1,7 @@
 // A question as the paper words it (`Wording`), laid out like its summary (`questionLayout`):
 // its opening, then each part once with the items under it, each with its subpart's topic.
-import type { Subpart, Wording } from '../courses/types';
-import type { LaidPart, QuestionLayout } from './parts';
+import type { FullQuestion, Subpart, Wording } from '../courses/types';
+import { questionLayout, type LaidPart, type QuestionLayout } from './parts';
 
 type TopicSource = Pick<Subpart, 'id' | 'cancelled'> & { topic?: string };
 
@@ -39,3 +39,7 @@ export function wordingLayout(wording: Wording, subparts: readonly TopicSource[]
   const layout: QuestionLayout = { stem: wording.text ?? '', parts };
   return wording.figure ? { ...layout, figure: wording.figure } : layout;
 }
+
+/** A question as an exam asks it: the paper's own wording where it was copied, else the summary. */
+export const askedLayout = ({ wording, summary, subparts = [] }: FullQuestion): QuestionLayout =>
+  wording ? wordingLayout(wording, subparts) : questionLayout(summary, subparts);

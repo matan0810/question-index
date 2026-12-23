@@ -3,6 +3,7 @@ import type { QuestionLinks } from '../../components/question/QuestionTags';
 import type { StudyMarks } from '../../components/question/StudyMenu';
 import {
   HARD,
+  HISTORY,
   MIX,
   MIX_ON,
   PICK,
@@ -10,11 +11,13 @@ import {
   SIM_ON,
   type PracticeAddress,
 } from '../../hooks/usePracticeAddress';
+import type { HistoryState } from '../../hooks/useHistory';
 import { SHORT_DEFAULT, type QuizFocus } from '../../utils/shortExam';
 import type { Found } from '../../utils/questionSearch';
 import type { PlanCardProps } from './Plan';
 import { STRINGS } from '../../strings';
 import ChosenSession from './ChosenSession';
+import History from './History';
 import { isMixMark, mixQuestions } from '../../utils/mix';
 import PracticeHome from './PracticeHome';
 import PracticePick from './PracticePick';
@@ -27,6 +30,7 @@ interface Props extends QuestionLinks {
   address: PracticeAddress;
   plan: PlanCardProps;
   simulation: SimulationProps;
+  history: HistoryState;
   /** The questions marked hard. */
   hard: readonly Found[];
   /** Where to start, above the choice of topics, until something is marked. */
@@ -44,7 +48,18 @@ interface Props extends QuestionLinks {
 // questions marked hard) and the simulation, each on its own address; with none open, what
 // there is to practise.
 export default function Practice(props: Props) {
-  const { address, plan, simulation, hard, start, study, chapterColor, goToExam, ...links } = props;
+  const {
+    address,
+    plan,
+    simulation,
+    history,
+    hard,
+    start,
+    study,
+    chapterColor,
+    goToExam,
+    ...links
+  } = props;
   const { goToPractice, showTopic, ...questionLinks } = links;
   const state = plan.state;
   const home = () => goToPractice({});
@@ -68,6 +83,18 @@ export default function Practice(props: Props) {
       <div className="practice practice-sim">
         <Simulation {...simulation} focus={address.simOn} back={home} />
       </div>
+    );
+
+  if (address.history)
+    return (
+      <History
+        state={history}
+        at={address.history}
+        open={(id) => goToPractice({ [HISTORY]: id })}
+        found={simulation.state.found}
+        topicName={links.topicName}
+        back={home}
+      />
     );
 
   if (address.walk && state.walk.length)
@@ -145,6 +172,8 @@ export default function Practice(props: Props) {
       plan={plan}
       topics={choice}
       hard={hard.length}
+      history={history.history}
+      openHistory={() => goToPractice({ [HISTORY]: '1' })}
       simRunning={running}
       openPick={() => goToPractice({ [PICK]: '1' })}
       openHard={() => goToPractice({ [HARD]: '1' })}

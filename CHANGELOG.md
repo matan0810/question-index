@@ -11,6 +11,9 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ### Added
 
+- "My history" in Practice: every simulation you finish, with its grade, the grades over time and
+  how each question went, and every study plan you leave behind. Kept until you delete it, and
+  synced when signed in. It starts with this version.
 - Signed in, a course you opened opens again with no connection, from a copy kept on the device. It
   is deleted on signing out, and once the course is no longer open to you.
 - Once a week the site and its server are checked, and an issue is opened on GitHub when one does

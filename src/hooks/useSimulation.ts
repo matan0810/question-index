@@ -11,6 +11,7 @@ import {
   simKeys,
   withUsed,
   withoutUsed,
+  type RunningSim,
   type SavedSim,
   type SimResult,
 } from '../utils/simulation';
@@ -21,6 +22,8 @@ const storageKey = SAVED.sim;
 const toSaved = (sim: SavedSim) => (sim.current || sim.used.length ? sim : undefined);
 /** A simulation's source when it is composed from past exams, not a reserved one. */
 export const MIX = 'mix';
+/** And when it is a quiz: composed too, but no exam, so the history leaves it out. */
+const QUIZ = 'quiz';
 
 /** What a simulation is asked for: a reserved exam as it was set, a composed one, or a short one. */
 export type SimRequest =
@@ -44,6 +47,8 @@ export function useSimulation(
     markHard: (keys: string[], solved: string[]) => void;
   },
   hardKeys: readonly string[],
+  /** Keeps a finished exam in the history. */
+  keep: (sim: RunningSim) => void,
 ) {
   const { EXAMS, isExcluded } = course;
   const id = course.COURSE.number;
@@ -92,7 +97,7 @@ export function useSimulation(
       if (!keys.length) return;
       store({
         current: {
-          source: exam ? exam.code : MIX,
+          source: exam ? exam.code : request.kind === 'short' ? QUIZ : MIX,
           parts,
           minutes,
           startedAt: Date.now(),
@@ -132,16 +137,19 @@ export function useSimulation(
         keys.filter((k) => current.results[k] !== 'full'),
         solved,
       );
+      // One closed with nothing checked has no grade to remember.
+      if (current.source !== QUIZ && Object.keys(current.results).length) keep(current);
     }
     store({ ...saved, current: null });
-  }, [current, marks, saved, store]);
+  }, [current, marks, saved, store, keep]);
 
   // Cancelled: nothing is marked, and a composed exam gives its questions back for the next.
   const cancel = useCallback(() => {
     const { current: sim, used } = saved;
     store({
       current: null,
-      used: sim?.source === MIX ? withoutUsed(used, simKeys(sim.parts)) : used,
+      used:
+        sim?.source === MIX || sim?.source === QUIZ ? withoutUsed(used, simKeys(sim.parts)) : used,
     });
   }, [saved, store]);
 

@@ -3,6 +3,7 @@ import type { StartHereProps } from '../components/layout/CourseHero/StartHere';
 import type { Found } from '../utils/questionSearch';
 import type { StudyMarks } from '../components/question/StudyMenu';
 import type { CourseData, Exam } from '../courses/types';
+import type { HistoryState } from '../hooks/useHistory';
 import type { useExamFormat } from '../hooks/useExamFormat';
 import type { useExamFilters } from '../hooks/useExamFilters';
 import type { SearchFilterState } from '../hooks/useSearchFilters';
@@ -48,6 +49,8 @@ interface Props {
   hard: readonly Found[];
   /** What Practice has open. */
   practice: PracticeAddress;
+  /** The past simulations and plans, in Practice. */
+  history: HistoryState;
   /** The simulation, in Practice. */
   simulation: SimulationProps;
 }
@@ -96,6 +99,7 @@ export default function CourseTabs(props: Props) {
           address={practice}
           plan={plan}
           simulation={simulation}
+          history={state.history}
           hard={props.hard}
           start={start}
           study={study}

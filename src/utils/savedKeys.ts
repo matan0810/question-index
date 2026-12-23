@@ -24,6 +24,7 @@ export const SAVED = {
   labels: (course: string) => saved(dataName('labels', course)),
   plan: (course: string) => saved(dataName('plan', course)),
   sim: (course: string) => saved(dataName('sim', course)),
+  history: (course: string) => saved(dataName('history', course)),
   reserved: (course: string) => saved(dataName('reserved', course)),
   format: (course: string) => saved(dataName('format', course)),
   yearFrom: (course: string) => saved(dataName('yearFrom', course)),

@@ -28,6 +28,8 @@ const MAX_MORE = 100;
 /** What is saved on the device: the exam's day, the topics given and what the student did. */
 export interface SavedPlan {
   exam: Day;
+  /** The day the plan was made; a plan of releases up to 1.20 has none. */
+  since?: Day;
   /** The day `today` and `review` were given on: they stay the same through that day. */
   day: Day;
   today: string[];
@@ -80,7 +82,7 @@ export function examDayValid(exam: Day, today: Day): boolean {
 const isName = (value: unknown): value is string =>
   typeof value === 'string' && value.length > 0 && value.length <= MAX_NAME;
 
-const topicList = (value: unknown, cap: number): string[] =>
+export const topicList = (value: unknown, cap: number): string[] =>
   Array.isArray(value) ? [...new Set(value.filter(isName))].slice(0, cap) : [];
 
 const pinnedDays = (value: unknown): Record<string, Day> => {
@@ -199,9 +201,11 @@ export function parsePlan(value: unknown): SavedPlan | undefined {
   const review: unknown = Reflect.get(value, 'review');
   const at: unknown = Reflect.get(value, 'at');
   const upTo: unknown = Reflect.get(value, 'upTo');
+  const since: unknown = Reflect.get(value, 'since');
   if (!isDay(exam)) return undefined;
   return {
     exam,
+    ...(isDay(since) ? { since } : {}),
     day: isDay(day) ? day : '',
     today: topicList(Reflect.get(value, 'today'), MAX_LIST),
     given: topicList(Reflect.get(value, 'given'), MAX_LIST),
@@ -242,6 +246,7 @@ export function planFor(exam: Day, previous: SavedPlan | null, today: Day): Save
   if (previous === null || daysBetween(today, previous.exam) < 0)
     return {
       ...fresh,
+      since: today,
       given: [],
       finished: [],
       reviewed: [],
@@ -256,6 +261,7 @@ export function planFor(exam: Day, previous: SavedPlan | null, today: Day): Save
     };
   return {
     ...fresh,
+    ...(previous.since ? { since: previous.since } : {}),
     given: givenBefore(previous, today),
     finished: previous.finished,
     reviewed: reviewedBefore(previous, today),

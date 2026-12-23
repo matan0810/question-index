@@ -8,6 +8,7 @@ import { useExamFormat } from './useExamFormat';
 import { useFamilyIndex } from './useFamilyIndex';
 import { useGlobalFilters } from './useGlobalFilters';
 import { useGuide } from './useGuide';
+import { useHistory } from './useHistory';
 import { useLabels, type LabelKey } from './useLabels';
 import { PHONE_QUERY, useMediaQuery } from './useMediaQuery';
 import { useRememberCourse } from './useLastCourse';
@@ -75,11 +76,12 @@ export function useCourseState(course: CourseData) {
   const marked = doneCount + labels.labelCount > 0;
   const isHard = useCallback((key: string) => hasLabel(key, 'hard'), [hasLabel]);
   const guide = useStudyGuide(course, exams, isDone, isHard);
+  const history = useHistory(id);
   // A plan for part of the course, as for a midterm, keeps no exam aside by default: a practice
   // exam of the whole course would not be its exam.
-  const plan = useStudyPlan(course, reserved.set, hardKeys, reserved.fitScope);
+  const plan = useStudyPlan(course, reserved.set, hardKeys, reserved.fitScope, history.addPlan);
   const marks = useMemo(() => ({ markDone, markHard }), [markDone, markHard]);
-  const sim = useSimulation(course, reserved.set, isDone, marks, hardKeys);
+  const sim = useSimulation(course, reserved.set, isDone, marks, hardKeys, history.addSim);
   const simulation = useSimulationView(
     course,
     examFormat.format.shape,
@@ -138,6 +140,7 @@ export function useCourseState(course: CourseData) {
     reserved,
     plan: views,
     simulation,
+    history,
     hard,
     widenYears,
     report: { key: reporting, close: closeReport },

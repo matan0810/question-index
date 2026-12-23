@@ -196,7 +196,7 @@ export function simClock(startedAt: number, now: number, minutes: number) {
 }
 
 export interface RunningSim {
-  /** 'mix' for an exam composed from past ones, else the code of a reserved exam. */
+  /** 'mix' for an exam composed from past ones, 'quiz' for a quiz, else the code of a reserved exam. */
   source: string;
   parts: SimPart[];
   /** The time set; 0 for none, as a quiz is by default. */
@@ -243,7 +243,7 @@ function parsePart(value: unknown): SimPart | null {
   };
 }
 
-function parseRunning(value: unknown): RunningSim | null {
+export function parseRunning(value: unknown): RunningSim | null {
   if (typeof value !== 'object' || value === null) return null;
   const get = (k: string): unknown => Reflect.get(value, k);
   const source = get('source');

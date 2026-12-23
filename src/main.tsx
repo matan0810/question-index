@@ -30,6 +30,7 @@ import './styles/heatmap.css';
 import './styles/overview.css';
 import './styles/practice.css';
 import './styles/simulation.css';
+import './styles/history.css';
 import './styles/plan.css';
 import './styles/practice-mix.css';
 import './styles/home.css';

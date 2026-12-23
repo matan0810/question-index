@@ -95,6 +95,7 @@ const ICONS = {
   circle: [{ circle: [12, 12, 8] }],
   repeat: [{ path: 'M20 12a8 8 0 1 1-3-6.2M20 4v5h-5' }],
   reset: [{ path: 'M4 12a8 8 0 1 0 3-6.2M4 4v5h5' }],
+  history: [{ path: 'M4 12a8 8 0 1 0 3-6.2M4 4v5h5' }, { path: 'M12 8v4.5l3 1.5' }],
   target: [{ circle: [12, 12, 8] }, { circle: [12, 12, 4] }],
   // A dumbbell, for Practice: training (the owner's pick).
   practice: [

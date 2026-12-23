@@ -60,6 +60,7 @@ export default function CourseApp({ course }: { course: CourseData }) {
               start={state.tabStart}
               plan={state.plan.card}
               simulation={state.simulation}
+              history={state.history}
               widenYears={state.widenYears}
             />
           </main>

@@ -1,4 +1,4 @@
-import type { DataChanges } from '../../shared/account';
+import { MAX_VALUE_CHARS, type DataChanges } from '../../shared/account';
 import { isRecord } from '../../shared/check';
 
 /**
@@ -41,9 +41,17 @@ const union = (theirs: unknown[], mine: unknown[]): string[] => [
   ...new Set([...theirs, ...mine].filter(isString)),
 ];
 
+/** The entries of both lists, the account's first, each once. */
+const entries = (theirs: unknown, mine: unknown): unknown[] => {
+  const all = [theirs, mine].flatMap((list: unknown): unknown[] =>
+    Array.isArray(list) ? list : [],
+  );
+  return [...new Map(all.map((one) => [JSON.stringify(one), one])).values()];
+};
+
 /**
  * A name saved both as a guest and in the account, at the first sign-in: the questions
- * marked done, and each question's labels, are joined; any other value (a plan, a
+ * marked done, each question's labels and the history are joined; any other value (a plan, a
  * simulation, the reserved exams, the exam format, the years) is a choice, and the account's
  * stands. A value that does not read is left to the account's too.
  */
@@ -56,6 +64,15 @@ export function combine(name: string, mine: string, theirs: string): string {
     b = JSON.parse(theirs);
   } catch {
     return theirs;
+  }
+  // Only put together here: the history's own reader orders it, and drops what does not read.
+  if (kind === 'history' && isRecord(a) && isRecord(b)) {
+    const text = JSON.stringify({
+      ...b,
+      sims: entries(b.sims, a.sims),
+      plans: entries(b.plans, a.plans),
+    });
+    return text.length > MAX_VALUE_CHARS ? theirs : text;
   }
   if (kind === 'progress' && Array.isArray(a) && Array.isArray(b)) {
     const joined = union(b, a);

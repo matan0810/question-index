@@ -10,6 +10,7 @@ export const COURSE_DATA_KINDS = [
   'labels',
   'plan',
   'sim',
+  'history',
   'reserved',
   'format',
   'yearFrom',

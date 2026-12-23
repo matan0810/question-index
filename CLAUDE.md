@@ -297,7 +297,7 @@ told. Tools pinned to the cloud sessions' versions (Playwright) are never upgrad
     owner's sites share the origin `matan0810.github.io` and so one storage). Per course, by
     its number: progress (`progress_<course>`), labels (`labels_<course>`), the study plan
     (`plan_<course>`), the reserved exams (`reserved_<course>`), the simulation
-    (`sim_<course>`) and the year range (`yearFrom:<course>`, `yearTo:<course>`); the theme
+    (`sim_<course>`), the history (`history_<course>`) and the year range (`yearFrom:<course>`, `yearTo:<course>`); the theme
     under `theme`, the course last opened under `lastCourse`, the closed first-visit guide
     under `guideSeen`, and when signed in the session under `account` and the changes not yet
     sent under `pending` (a sign-in under way, under `signIn`). The per-course names are what an account syncs (`shared/account.ts`). Every value is parsed and checked when read (`SECURITY.md`). Renaming a

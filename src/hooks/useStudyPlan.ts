@@ -14,6 +14,8 @@ import {
   type Tuning,
   type SavedPlan,
 } from '../utils/planSaved';
+import type { PastPlan } from '../utils/history';
+import { pastPlan } from '../utils/pastPlan';
 import { buildPlan } from '../utils/studyPlan';
 import { useStored } from './storage';
 import { useToday } from './useToday';
@@ -42,6 +44,8 @@ export function useStudyPlan(
   hardKeys: readonly string[],
   /** Called when a plan is built or changed: for part of the course, as for a midterm, or all. */
   onScope: (part: boolean) => void,
+  /** Keeps a plan left behind in the history; returns what takes it out again. */
+  keep: (plan: PastPlan) => () => void,
 ) {
   const { CHAPTERS, TOPIC_HE } = course;
   const id = course.COURSE.number;
@@ -58,6 +62,19 @@ export function useStudyPlan(
   );
 
   const { edit, forget, offered } = usePlanEdits(saved, setSaved);
+  const { clearPlan: clear } = offered;
+  const keepPast = useCallback(() => {
+    const past = saved && pastPlan(saved, topicsInScope(data.topics, scope), new Date());
+    return past ? keep(past) : () => undefined;
+  }, [saved, data, scope, keep]);
+  const clearPlan = useCallback(() => {
+    const leave = keepPast();
+    const back = clear();
+    return () => {
+      back();
+      leave();
+    };
+  }, [keepPast, clear]);
   const { spreads, shownBefore, ladder, moreQuestion } = usePlanLadders({
     saved,
     plan,
@@ -99,6 +116,8 @@ export function useStudyPlan(
       if (!examDayValid(day, now)) return;
       forget();
       onScope(tuning.scope.length > 0);
+      // The last exam passed: this one starts over, and the plan for it is history.
+      if (saved && daysBetween(now, saved.exam) < 0) keepPast();
       setSaved((previous) => {
         const tuned = tunePlan(planFor(day, previous, now), tuning, known);
         if (previous && daysBetween(now, previous.exam) >= 0) return tuned;
@@ -118,7 +137,7 @@ export function useStudyPlan(
         return { ...tuned, spread };
       });
     },
-    [setSaved, data, count, forget, onScope],
+    [saved, setSaved, data, count, forget, onScope, keepPast],
   );
   const upcoming = useMemo(
     () => (plan?.kind === 'study' ? plan.next.flatMap((d) => d.topics) : []),
@@ -166,6 +185,7 @@ export function useStudyPlan(
     dropped: saved?.dropped ?? [],
     ...day,
     ...offered,
+    clearPlan,
     reviewQuestion,
     canFinish: plan !== null && plan.kind !== 'over',
     walkAt: saved?.at ?? '',

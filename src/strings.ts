@@ -2,6 +2,7 @@ import { daysBetween, weekday } from './utils/days.ts';
 import type { Access, WordingAccess } from '../shared/access';
 import type { QuestionReportKind } from '../shared/report';
 import type { AnswerForm } from './courses/types';
+import type { SimResult } from './utils/simulation';
 
 /** Where students write to the site's operator: privacy, access to a course, anything. */
 export const SUPPORT_EMAIL = 'my-apps-support@googlegroups.com';
@@ -187,6 +188,18 @@ export const STRINGS = {
   tabQuestions: 'שאלות',
   tabPractice: 'תרגול',
   practiceBack: 'לתרגול',
+  history: 'ההיסטוריה שלי',
+  historyBack: 'להיסטוריה',
+  historySims: 'סימולציות',
+  historyPlans: 'תוכניות לימוד',
+  historyEmpty: 'עוד אין היסטוריה. סימולציה שתסיימו תופיע כאן.',
+  historyGone: 'השאלות של הסימולציה כבר לא בקורס.',
+  historyFinished: 'נושאים שסיימתם',
+  historyLeft: 'נושאים שנשארו',
+  historyDelete: 'מחיקה מההיסטוריה',
+  historyDeleteAsk: 'למחוק מההיסטוריה?',
+  historyDeleteBody: 'אי אפשר לשחזר אחרי המחיקה. השאלות שסימנתם לא ישתנו.',
+  historyDeleteYes: 'מחיקה',
   practiceHard: 'שאלות קשות',
   practiceHardNone: 'אין עכשיו שאלות שסימנתם קשות.',
   practiceMix: 'שאלות לפי נושא',
@@ -660,6 +673,11 @@ export const simFewer = (chapter: string) => `פחות שאלות: ${chapter}`;
 export const simMoreOf = (chapter: string) => `עוד שאלה: ${chapter}`;
 export const simPartName = (n: number) => `חלק ${n}`;
 export const simScoreText = (score: number) => `ציון משוער: ${score}`;
+export const SIM_RESULT_NAME = {
+  full: 'נפתרה',
+  part: 'חלקית',
+  none: 'לא נפתרה',
+} satisfies Record<SimResult, string>;
 export const simTook = (seconds: number) => `לקח ${clockText(seconds)} שעות`;
 export const simQuestionResult = (n: string) => `שאלה ${n}: עד כמה פתרתם?`;
 export const hoursText = (hours: number) => (hours === 1 ? 'שעה' : `${hours} שעות`);
@@ -801,10 +819,27 @@ export const longDate = (day: string) => {
   return `${prefix}, ${Number(d)} ב${MONTHS[Number(m) - 1] ?? ''} ${y}`;
 };
 /** dd.mm of a YYYY-MM-DD day. */
-const shortDate = (day: string) => {
+export const shortDate = (day: string) => {
   const [, m = '', d = ''] = day.split('-');
   return `${Number(d)}.${Number(m)}`;
 };
+/** d.m.yyyy of a YYYY-MM-DD day. */
+export const historyDate = (day: string) => `${shortDate(day)}.${day.slice(0, 4)}`;
+export const historyDates = (from: string, to: string) =>
+  `${historyDate(from)} עד ${historyDate(to)}`;
+export const historySimHint = (day: string, seconds: number) =>
+  `${historyDate(day)} · ${clockText(Math.max(0, seconds))} שעות`;
+export const historyShare = (done: number, of: number) => `${Math.round((done * 100) / of)}%`;
+export const historyPlanName = (exam: string) => `מבחן ב־${historyDate(exam)}`;
+export const planTopicsDone = (done: number, of: number) => `${done} מתוך ${of} נושאים`;
+/** The history in a line: how many simulations and the last grade, how many plans. */
+export const historySummary = (sims: number, last: number, plans: number) =>
+  [
+    sims && (sims === 1 ? `סימולציה אחת · ציון ${last}` : `${sims} סימולציות · ציון אחרון ${last}`),
+    plans && (plans === 1 ? 'תוכנית אחת' : `${plans} תוכניות`),
+  ]
+    .filter(Boolean)
+    .join(' · ');
 /** A day of the plan: "tomorrow", else its weekday and date. */
 export const planDayName = (day: string, today: string) =>
   daysBetween(today, day) === 1

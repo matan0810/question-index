@@ -1,11 +1,16 @@
 import assert from 'node:assert/strict';
-import { openSettings, openSettingsPart, pickDay } from '../lib.mjs';
+import { accessible, openSettings, openSettingsPart, pickDay } from '../lib.mjs';
 
 export async function run(ctx) {
   const { url, open, step, desk, page, inDays, plan } = ctx;
   // The simulation: composed to the course's shape, which the student may change; the clock
   // runs from the saved start; only the questions show; checking marks them.
   await page.goto(`${url}#/course/discrete?tab=practice`);
+  // The plans the steps before deleted are in the history: this step starts with none. Cleared
+  // only once the course is up, which writes what it read.
+  await page.locator('.practice-home').waitFor();
+  await page.evaluate(() => localStorage.removeItem('pastpaper:history_80181'));
+  await page.reload();
   await page.getByRole('button', { name: 'סימולציה', exact: true }).click();
   await page.getByText(/^9 שאלות במבנה של המבחן/).waitFor();
   await page.getByRole('button', { name: /^פחות שאלות: פרק ב/ }).click();
@@ -104,6 +109,24 @@ export async function run(ctx) {
   );
   assert.ok(!afterShort[shortKeys[0]]?.includes('hard'), 'solved is no longer hard');
   assert.ok(afterShort[shortKeys[1]]?.includes('hard'), 'not solved stays hard');
+  // The history: the simulation, not the quiz; each question's result, its text on request.
+  const historyRow = page.getByRole('button', { name: 'ההיסטוריה שלי' });
+  await page.getByText('סימולציה אחת · ציון 13', { exact: true }).waitFor();
+  await historyRow.click();
+  await page.locator('.history-row').click();
+  await page.getByText('ציון משוער: 13', { exact: true }).waitFor();
+  await page.reload();
+  await page.getByText('ציון משוער: 13', { exact: true }).waitFor();
+  assert.match(page.url(), /history=s\d+/, 'a past simulation has its own address');
+  assert.equal(await page.locator('.history-questions > li').count(), 8, 'every question');
+  assert.equal(await page.locator('.history-result.is-full').count(), 1, 'one was solved');
+  await page.locator('.history-questions summary').first().click();
+  await page.locator('.history-question').first().waitFor();
+  await accessible(page, 'a past simulation');
+  await page.getByRole('button', { name: 'מחיקה מההיסטוריה' }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'מחיקה', exact: true }).click();
+  await page.locator('.practice-home').waitFor();
+  assert.equal(await historyRow.count(), 0, 'with nothing in it, no row');
   // The quiz's own screen: a topic chosen already, others by chapter, only the hard ones, a time.
   await page.getByRole('button', { name: 'בוחן קצר' }).click();
   await page.getByRole('heading', { name: 'בוחן', exact: true }).waitFor();
@@ -148,6 +171,27 @@ export async function run(ctx) {
     /tab=practice.*sim=1|sim=1.*tab=practice/,
     'the plan opens the simulation',
   );
+  // A plan deleted is in the history, and taken out again when the deleting is undone.
+  await page.goto(`${url}#/course/discrete?tab=practice`);
+  const planText = await page.evaluate(() => localStorage.getItem('pastpaper:plan_80181'));
+  await page.getByRole('button', { name: 'ניהול התוכנית' }).click();
+  await page.getByRole('menuitem', { name: 'מחיקת התוכנית' }).click();
+  await historyRow.waitFor();
+  await page.getByRole('button', { name: 'לבטל', exact: true }).click();
+  await historyRow.waitFor({ state: 'detached' });
+  await page.getByRole('button', { name: 'ניהול התוכנית' }).click();
+  await page.getByRole('menuitem', { name: 'מחיקת התוכנית' }).click();
+  await historyRow.click();
+  await page.locator('.history-row', { hasText: /^מבחן ב־.*0 מתוך \d+ נושאים/ }).click();
+  await page.getByRole('heading', { name: 'נושאים שנשארו' }).waitFor();
+  await accessible(page, 'a past plan');
+  await page.getByRole('button', { name: 'מחיקה מההיסטוריה' }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'מחיקה', exact: true }).click();
+  await page.locator('.practice-home').waitFor();
+  // The steps after this one have the plan.
+  await page.evaluate((text) => localStorage.setItem('pastpaper:plan_80181', text), planText);
+  await page.reload();
+  await page.locator('.practice-home').waitFor();
   // An old address of the simulation, in Exams, opens it in Practice.
   await page.goto(`${url}#/course/discrete?tab=exams&sim=1`);
   await page.locator('.sim-start').waitFor();

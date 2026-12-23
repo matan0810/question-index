@@ -60,6 +60,19 @@ export interface PlanInput {
   topics: readonly string[];
 }
 
+/** To pass, the topics asked least stay out: a share of the syllabus, not of the exam. */
+const inGoal = (goal: SavedPlan['goal'], topics: number): number =>
+  goal === 'pass' ? Math.ceil(topics * PASS_SHARE) : topics;
+
+/** Of the topics the exam covers, the most asked first, those the plan gives. */
+export function aimedTopics(
+  saved: Pick<SavedPlan, 'goal' | 'dropped'>,
+  all: readonly string[],
+): string[] {
+  const dropped = new Set(saved.dropped);
+  return all.slice(0, inGoal(saved.goal, all.length)).filter((t) => !dropped.has(t));
+}
+
 /**
  * The plan from today: the topics not given on an earlier day, in order, split evenly over
  * the days before the review days. Today's topics are the saved ones when they were saved
@@ -70,10 +83,7 @@ export function buildPlan({ saved, today, topics: all }: PlanInput): Plan {
   if (daysLeft < 0) return { kind: 'over' };
   // On the exam day itself, what is left is the review.
   if (daysLeft === 0) return { kind: 'review', daysLeft, off: isReviewOff(saved, today) };
-  const dropped = new Set(saved.dropped);
-  // To pass, the topics asked least stay out: a share of the syllabus, not of the exam.
-  const aimed = saved.goal === 'pass' ? all.slice(0, Math.ceil(all.length * PASS_SHARE)) : all;
-  const topics = aimed.filter((t) => !dropped.has(t));
+  const topics = aimedTopics(saved, all);
   const given = new Set(givenBefore(saved, today));
   const left = topics.filter((t) => !given.has(t));
   // The last days are review, unless the plan was made in them: then they go to topics.
@@ -196,7 +206,7 @@ export function buildPlan({ saved, today, topics: all }: PlanInput): Plan {
     // follows the plan when a missed day spread its topics over the days left.
     mix: topics.filter((t) => given.has(t)).length * 2 >= topics.length,
     off: kept.length > 0 && isOff(0),
-    outOfGoal: all.length - aimed.length,
+    outOfGoal: all.length - inGoal(saved.goal, all.length),
     perTopic: ladderSize(units, open.length),
     openDays: open.length,
   };
