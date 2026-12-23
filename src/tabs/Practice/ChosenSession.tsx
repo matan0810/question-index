@@ -1,6 +1,5 @@
+import PracticeBack from './PracticeBack';
 import { useState } from 'react';
-import Icon from '../../components/ui/Icon';
-import { STRINGS } from '../../strings';
 import type { Found } from '../../utils/questionSearch';
 import { sessionSteps } from '../../utils/session';
 import Session, { type SessionProps } from './Session';
@@ -22,10 +21,7 @@ export default function ChosenSession({ questions, kicker, empty, ...session }: 
   if (!taken.length)
     return (
       <section className="questions-main">
-        <button type="button" className="text-button practice-back" onClick={session.back}>
-          <Icon name="chevronStart" size={15} />
-          {STRINGS.practiceBack}
-        </button>
+        <PracticeBack back={session.back} />
         <p className="plan-text">{empty}</p>
       </section>
     );

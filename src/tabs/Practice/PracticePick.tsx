@@ -1,5 +1,5 @@
+import PracticeBack from './PracticeBack';
 import StartHere, { type StartHereProps } from '../../components/layout/CourseHero/StartHere';
-import Icon from '../../components/ui/Icon';
 import { STRINGS } from '../../strings';
 import PracticeMix, { type PracticeMixProps } from './PracticeMix';
 
@@ -14,10 +14,7 @@ interface Props extends PracticeMixProps {
 export default function PracticePick({ start, back, ...mix }: Props) {
   return (
     <div className="practice">
-      <button type="button" className="text-button practice-back" onClick={back}>
-        <Icon name="chevronStart" size={15} />
-        {STRINGS.practiceBack}
-      </button>
+      <PracticeBack back={back} />
       <section className="practice-card" aria-labelledby="practice-pick">
         <h2 id="practice-pick">{STRINGS.practiceMix}</h2>
         {start && <StartHere {...start} />}

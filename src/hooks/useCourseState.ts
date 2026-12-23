@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import type { CourseData } from '../courses/types';
+import type { PlanCountdownProps } from '../components/layout/CourseHero/PlanCountdown';
 import { courseTitle } from '../strings';
 import { countQuestions } from '../utils/aggregate';
 import { useExamFilters } from './useExamFilters';
@@ -27,6 +28,10 @@ import { useWidenYears } from './useWidenYears';
  * Everything a course's page holds: the address, the saved progress, the plan and the
  * simulation, wired together once so the page only lays them out (`CourseApp`).
  */
+/** Outside Overview the days alone: today's topics would push the row to a second line. */
+const daysOnly = (plan: PlanCountdownProps | null, only: boolean) =>
+  plan && only ? { ...plan, today: [] } : plan;
+
 export function useCourseState(course: CourseData) {
   const { COURSE, EXAMS, isExcluded } = course;
   const id = COURSE.number;
@@ -143,7 +148,7 @@ export function useCourseState(course: CourseData) {
       progress: roomy ? headerProgress : null,
       // Practice says both on its own home.
       start: tab === 'overview' && !phone ? start : null,
-      plan: roomy && tab !== 'practice' ? views.countdown : null,
+      plan: roomy && tab !== 'practice' ? daysOnly(views.countdown, tab !== 'overview') : null,
     },
     /** Where to start, above Practice's choice of topics: until something is marked. */
     tabStart: marked ? null : start,

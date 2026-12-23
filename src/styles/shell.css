@@ -567,6 +567,21 @@ button.filter-chip[aria-expanded='true'] {
 .study-progress {
   flex-wrap: wrap;
 }
+/* Outside the card: one line, the days beside the progress, and nothing far from the start
+   when there are no filters before it (Practice). */
+.tab-slot ~ .course-filters .plan-countdown + .study-progress,
+.tab-slot ~ .course-filters > .study-progress:first-child {
+  margin-inline-start: 0;
+}
+.tab-slot ~ .course-filters .study-progress-bar {
+  background: var(--border);
+}
+/* A narrow window keeps the ways to what was marked; the count is on Overview's card. */
+@media (max-width: 1150px) {
+  .tab-slot ~ .course-filters > .study-progress:not(:first-child) > span {
+    display: none;
+  }
+}
 /* Where to start, and what is next: topics as quiet links, each with its chapter's dot. */
 /* Where to start, or the days left in the plan, at the end of the header's row. */
 .start-here,

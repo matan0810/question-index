@@ -146,6 +146,7 @@
 .practice-way {
   flex-wrap: nowrap;
   inline-size: 100%;
+  padding-inline: 0;
   border-inline: 0;
   border-block-end: 0;
   background: none;
@@ -153,7 +154,7 @@
   text-align: start;
   cursor: pointer;
 }
-.practice-way .practice-row-icon {
+.practice-ways .practice-row-icon {
   inline-size: 44px;
   block-size: 44px;
 }
@@ -174,6 +175,21 @@
 .practice-way-arrow {
   flex: none;
   color: var(--subdued);
+}
+/* The questions marked hard, in the same list: the same name, and its ways in on its line. */
+.practice-ways h3 {
+  font-size: 16.5px;
+}
+@media (min-width: 601px) {
+  .practice-ways .practice-row {
+    flex-wrap: nowrap;
+  }
+  .practice-ways .practice-row-text {
+    flex-basis: 0;
+  }
+  .practice-ways .practice-row-actions {
+    flex: none;
+  }
 }
 .practice-go {
   display: inline-flex;

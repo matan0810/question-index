@@ -66,8 +66,8 @@ screen readers.
 **The course's card is Overview's alone** (the owner, 2026-12-22): its name, numbers and filters.
 Every other tab starts with the tabs, right under the top bar, which names the course already;
 then a quiet row with the years and the lecturer (none in Practice, which draws on every exam),
-then the content. On a wide screen the student's progress and the plan's days stand at the end
-of that row; on a phone they are in Overview only, so the content starts at once. On a phone the
+then the content. On a wide screen the plan's days and the student's progress stand at the end
+of that row, on one line, so today's topics are named in Overview and Practice only, and a window under 1150px leaves out the count of solved questions; on a phone they are in Overview only, so the content starts at once. On a phone the
 card's numbers are one quiet line under the course's name, and the year range drops its word so
 both filters share a line.
 

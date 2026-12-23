@@ -1,5 +1,5 @@
+import PracticeBack from '../PracticeBack';
 import type { ReactNode } from 'react';
-import Icon from '../../../components/ui/Icon';
 import { STRINGS, walkCount, walkStepLabel } from '../../../strings';
 
 interface Props {
@@ -21,10 +21,7 @@ export default function SessionHead({ kicker, title, at, steps, go, back }: Prop
   return (
     <header className="session-head">
       <div className="session-top">
-        <button type="button" className="text-button practice-back" onClick={back}>
-          <Icon name="chevronStart" size={15} />
-          {STRINGS.practiceBack}
-        </button>
+        <PracticeBack back={back} />
         <span className="walk-count">{at ? walkCount(at, of) : STRINGS.sessionEnd}</span>
       </div>
       <p className="session-kicker">{kicker}</p>

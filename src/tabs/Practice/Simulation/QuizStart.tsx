@@ -1,3 +1,4 @@
+import PracticeBack from '../PracticeBack';
 import { useState } from 'react';
 import type { ExamShape } from '../../../courses/types';
 import { STRINGS, simSummary } from '../../../strings';
@@ -34,9 +35,7 @@ export default function QuizStart(props: Props) {
   const minutes = timed ? Math.min(MAX_SIM_MINUTES, length) : 0;
   return (
     <section className="sim sim-start" aria-labelledby="quiz-title">
-      <button type="button" className="text-button" onClick={back}>
-        {STRINGS.practiceBack}
-      </button>
+      <PracticeBack back={back} />
       <h2 id="quiz-title">{STRINGS.simQuiz}</h2>
       <SimQuiz
         groups={groups}

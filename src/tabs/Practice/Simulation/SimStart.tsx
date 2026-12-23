@@ -1,3 +1,4 @@
+import PracticeBack from '../PracticeBack';
 import { useState } from 'react';
 import type { ExamShape } from '../../../courses/types';
 import { STRINGS, simMixHint, simSummary } from '../../../strings';
@@ -49,9 +50,7 @@ export default function SimStart(props: Props) {
 
   return (
     <section className="sim sim-start" aria-labelledby="sim-title">
-      <button type="button" className="text-button" onClick={back}>
-        {STRINGS.practiceBack}
-      </button>
+      <PracticeBack back={back} />
       <h2 id="sim-title">{STRINGS.simTitle}</h2>
       <p className="sim-intro">{STRINGS.simIntro}</p>
       <fieldset className="sim-field">
