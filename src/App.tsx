@@ -11,8 +11,9 @@ import LockedCourse from './pages/LockedCourse';
 import SignedIn from './pages/SignedIn';
 import SignIn from './pages/SignIn';
 import CoursePicker from './pages/Home';
-import { loadMath } from './math/latex';
+import { bringTab } from './pages/tabFiles';
 import { prepareSaved } from './utils/prepareSaved';
+import { tabOfHash } from './utils/coursePage';
 import { renameAddress } from './utils/renames';
 
 // What the home page does not need comes when it is asked for, so the site opens sooner; the
@@ -29,7 +30,8 @@ async function openCourse(id: string) {
     loadCourseList(),
     loadCourse(id),
     import('./pages/CourseApp'),
-    loadMath(),
+    // The tab the address opens, drawn at once with the course.
+    bringTab(tabOfHash(window.location.hash)),
   ]);
   if (loaded && 'course' in loaded)
     prepareSaved(

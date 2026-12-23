@@ -1,7 +1,7 @@
 // What an error on a student's device tells the owner, and which errors are not the site's at
 // all (DESIGN.md, "Errors on students' devices"). Pure: src/api/errors.ts sends it.
 import { cleanMessage, parseErrorReport, type ErrorReport } from '../../shared/errorReport';
-import { courseOfHash, tabOf } from './coursePage';
+import { courseOfHash, tabOfHash } from './coursePage';
 
 export interface ErrorPlace {
   /** The page's address, with its hash. */
@@ -18,7 +18,7 @@ export interface ErrorPlace {
 export function errorScreen(hash: string): string {
   const course = courseOfHash(hash);
   if (course) {
-    const tab = tabOf(new URLSearchParams(hash.split('?')[1] ?? '').get('tab'));
+    const tab = tabOfHash(hash);
     return `course/${course}/${/^[a-z]{1,12}$/.test(tab) ? tab : 'overview'}`;
   }
   return /^#\/(admin|privacy|sign-in|signed-in)(?=[/?]|$)/.exec(hash)?.[1] ?? 'home';

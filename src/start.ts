@@ -1,5 +1,6 @@
 import { loadCourse, loadCourseList } from './api/courses';
-import { courseOfHash } from './utils/coursePage';
+import { courseOfHash, tabOfHash } from './utils/coursePage';
+import { bringTab, bringTabs } from './pages/tabFiles';
 import { sendError } from './utils/sendError';
 
 // An error nothing caught is told to the owner (src/api/errors.ts), from the first moment.
@@ -11,20 +12,23 @@ addEventListener('unhandledrejection', (e) => sendError(e.reason));
 // files in the page, so they come at the same time). The screens find the same requests
 // under way (`src/api/courses.ts` makes each once) and show a failure themselves.
 const quiet = () => undefined;
-const bringCourseFiles = () => {
-  import('./pages/CourseApp').catch(quiet);
-  import('./math/katex').catch(quiet);
-};
+const bringCourse = () => void import('./pages/CourseApp').catch(quiet);
 
 const list = loadCourseList();
 const id = courseOfHash(location.hash);
 if (id) {
   loadCourse(id).catch(quiet);
-  bringCourseFiles();
+  bringCourse();
+  bringTab(tabOfHash(location.hash)).catch(quiet);
   list.catch(quiet);
 } else {
   // Elsewhere they wait until the list is here, so they never slow the first screen, and a
   // course then opens at once.
-  list.then(bringCourseFiles, quiet);
+  list
+    .then(() => {
+      bringCourse();
+      return bringTabs();
+    })
+    .catch(quiet);
 }
 void import('./main');

@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useEffect, type CSSProperties } from 'react';
 import CourseHero from '../components/layout/CourseHero';
 import CourseFilters from '../components/layout/CourseHero/CourseFilters';
 import Footer from '../components/layout/Footer';
@@ -13,6 +13,7 @@ import { courseColor } from '../courses';
 import type { CourseData } from '../courses/types';
 import { useCourseState } from '../hooks/useCourseState';
 import CourseTabs from './CourseTabs';
+import { bringTabs } from './tabFiles';
 
 // A course's page: its card with the filters, the tabs and the tab that is open; on a phone the
 // card is Overview's alone. The state is wired in useCourseState; the page and the tabs only show it.
@@ -20,6 +21,8 @@ export default function CourseApp({ course }: { course: CourseData }) {
   const state = useCourseState(course);
   const { navigation, global, reserved, report } = state;
   const { exams: counted, ...filters } = state.header;
+  // Now the course shows, the other tabs come; one that fails is asked for again when opened.
+  useEffect(() => void bringTabs().catch(() => undefined), []);
 
   return (
     <FamiliesContext.Provider value={state.families}>

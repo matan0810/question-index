@@ -32,3 +32,7 @@ export const courseAddress = (id: string, tab: string | null): string => {
 /** The course a hash address opens (`#/course/<id>?…`), if it opens one. */
 export const courseOfHash = (hash: string): string | undefined =>
   /^#\/course\/([a-z][a-z0-9_-]{0,31})(?=[/?]|$)/.exec(hash)?.[1];
+
+/** The tab a course's hash address opens. */
+export const tabOfHash = (hash: string): string =>
+  tabOf(new URLSearchParams(hash.split('?')[1] ?? '').get('tab'));

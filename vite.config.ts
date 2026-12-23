@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import {
@@ -153,7 +154,22 @@ function lazyFiles(): Plugin {
         );
         if (!main) throw new Error('lazy-files: src/main.tsx has no file of its own');
         add(main.fileName);
-        return Object.keys(bundle)
+        // The Hebrew letters of nearly every word, asked for before the style sheet names them,
+        // so the first text is not drawn in another typeface and then again in this one.
+        const hebrew = Object.keys(bundle).find((f) => /heebo-hebrew-[^/]*\.woff2$/.test(f));
+        if (!hebrew) throw new Error('lazy-files: no Hebrew typeface');
+        const typeface = {
+          tag: 'link',
+          attrs: {
+            rel: 'preload',
+            as: 'font',
+            type: 'font/woff2',
+            crossorigin: true,
+            href: `${BASE}${hebrew}`,
+          },
+          injectTo: 'head' as const,
+        };
+        const files = Object.keys(bundle)
           .filter((file) => /\.(js|css)$/.test(file) && !html.includes(file))
           .map((file) => {
             const css = file.endsWith('.css');
@@ -164,6 +180,7 @@ function lazyFiles(): Plugin {
               injectTo: 'head' as const,
             };
           });
+        return [typeface, ...files];
       },
     },
   };
@@ -216,6 +233,27 @@ function coursePages(): Plugin {
   };
 }
 
+interface ModuleGraph {
+  getModuleInfo: (
+    id: string,
+  ) => { importedIds: readonly string[]; dynamicallyImportedIds: readonly string[] } | null;
+}
+
+/** Whether a module comes with the first screen: `src/main.tsx` or `src/start.ts` import it. */
+function inFirstScreen(id: string, graph: ModuleGraph): boolean {
+  const seen = new Set<string>();
+  const queue = [`${SRC}main.tsx`, `${SRC}start.ts`];
+  for (let next = queue.pop(); next; next = queue.pop()) {
+    if (next === id) return true;
+    if (seen.has(next)) continue;
+    seen.add(next);
+    queue.push(...(graph.getModuleInfo(next)?.importedIds ?? []));
+  }
+  return false;
+}
+const SRC = fileURLToPath(new URL('./src/', import.meta.url));
+const OWN_CODE = /[\\/](src|shared)[\\/]/;
+
 // GitHub Pages serves a project site at /<repository>/; package.json's name is the repository.
 const BASE = `/${name}/`;
 
@@ -239,6 +277,15 @@ export default defineConfig({
               name: 'react',
               test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/,
             },
+            // What the first screen needs, in one file, and what the course's tabs share, in
+            // another: left alone they would be a dozen tiny ones.
+            {
+              name: (id, graph) => (inFirstScreen(id, graph) ? 'first' : null),
+              debugName: 'first',
+              test: OWN_CODE,
+              minShareCount: 2,
+            },
+            { name: 'course', test: OWN_CODE, minShareCount: 2 },
           ],
         },
       },

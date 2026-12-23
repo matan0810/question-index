@@ -35,18 +35,14 @@ const escape = (s: string) =>
 const rtl = /^(he|ar|fa)_/.test(brand.locale);
 
 // The site's own typeface, Heebo, for the course cards, so they read like the site.
-const fontFile = (subset: string, weight: number) =>
-  readFile(file(`node_modules/@fontsource/heebo/files/heebo-${subset}-${weight}-normal.woff2`));
 const fontFaces = (
   await Promise.all(
-    [400, 700, 900].flatMap((weight) =>
-      ['hebrew', 'latin'].map(
-        async (subset) =>
-          `@font-face{font-family:Heebo;font-weight:${weight};src:url(data:font/woff2;base64,${(
-            await fontFile(subset, weight)
-          ).toString('base64')}) format("woff2")}`,
-      ),
-    ),
+    ['hebrew', 'latin'].map(async (subset) => {
+      const font = await readFile(
+        file(`node_modules/@fontsource-variable/heebo/files/heebo-${subset}-wght-normal.woff2`),
+      );
+      return `@font-face{font-family:Heebo;font-weight:100 900;src:url(data:font/woff2;base64,${font.toString('base64')}) format("woff2")}`;
+    }),
   )
 ).join('');
 

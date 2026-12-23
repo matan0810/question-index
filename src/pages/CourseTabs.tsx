@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { chapterColorOf } from '../utils/chapters';
 import type { StartHereProps } from '../components/layout/CourseHero/StartHere';
 import type { Found } from '../utils/questionSearch';
@@ -8,16 +9,19 @@ import type { useExamFormat } from '../hooks/useExamFormat';
 import type { useExamFilters } from '../hooks/useExamFilters';
 import type { SearchFilterState } from '../hooks/useSearchFilters';
 import type { useTabNavigation } from '../hooks/useTabNavigation';
-import ExamsTab from '../tabs/Exams';
-import Insights from '../tabs/Insights';
-import Overview from '../tabs/Overview';
 import type { PlanCardProps } from '../tabs/Practice/Plan';
-import QuestionsView from './QuestionsView';
-import Practice from '../tabs/Practice';
 import type { SimulationProps } from '../tabs/Practice/Simulation';
 import type { PracticeAddress } from '../hooks/usePracticeAddress';
 import { RESERVED } from '../hooks/useSearchFilters';
 import type { ReservedView } from '../utils/reserved';
+import LoadState from '../components/layout/LoadState';
+import { TAB_FILES } from './tabFiles';
+
+const Overview = TAB_FILES.overview.Component;
+const Practice = TAB_FILES.practice.Component;
+const ExamsTab = TAB_FILES.exams.Component;
+const QuestionsView = TAB_FILES.search.Component;
+const Insights = TAB_FILES.insights.Component;
 
 interface Props {
   course: CourseData;
@@ -55,8 +59,17 @@ interface Props {
   simulation: SimulationProps;
 }
 
-// The open tab, given what it needs of the course and the page's state.
+// The open tab; its files are usually here before it is asked for (`tabFiles`).
 export default function CourseTabs(props: Props) {
+  return (
+    <Suspense fallback={<LoadState loaded={{ state: 'loading' }} />}>
+      <OpenTab {...props} />
+    </Suspense>
+  );
+}
+
+// The tab, given what it needs of the course and the page's state.
+function OpenTab(props: Props) {
   const {
     course,
     exams,

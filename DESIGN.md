@@ -23,7 +23,8 @@ way the line reads.
 
 The design tokens are in `src/styles/global.css`, light (`:root`) and dark (`:root[data-dark]`).
 The direction is editorial, like a printed study booklet: warm paper (`--bg`), black rules,
-Frank Ruhl Libre for numbers and Heebo for text, square cards with a hard 2px offset shadow.
+Heebo for text and numbers, Frank Ruhl Libre for the line a screen with nothing to show says,
+square cards with a hard 2px offset shadow.
 Each course has its own colour, the colour of its first chapter, carried by the title, the
 course card, the active tab, the bars and the main buttons (`--action`; green outside a course).
 Secondary text (`--muted`, `--subdued`) and the reserved tag meet 4.5:1 on the page, the cards
@@ -805,10 +806,14 @@ any way remembers it. The settings show it again ("הצגת המדריך שוב"
 
 **The first visit is kept light** (issue #30). The page's first script (`src/start.ts`) is
 small and asks the server for the courses while the site itself is still on its way. A
-course's page, KaTeX, the admin and the privacy pages are files of their own: on a course's
-address they are asked for at once, elsewhere only after the course list has come, so they
-never slow the home page and a course still opens at once. A course is drawn once its formulas
-can be, so nothing jumps. CI holds the download to a budget (`scripts/size.ts`).
+course's page, each of its tabs, KaTeX, the admin and the privacy pages are files of their own.
+On a course's address the course and the tab it names are asked for at once, and the other tabs
+once the course shows; elsewhere all of them follow the course list, so they never slow the home
+page and a course still opens at once (`src/pages/tabFiles.ts`). A tab that shows formulas is
+drawn once KaTeX is here, so nothing jumps; Overview, where a shared link opens, shows none and
+does not wait. A tab whose file does not come says so in its place, with a way to try again.
+Heebo is one file for each script with every weight in it, and the Hebrew one is asked for with
+the page, so the text is drawn once. CI holds the download to a budget (`scripts/size.ts`).
 
 `public/sw.js` saves the page, its scripts (those not needed yet too), its stylesheets, the icons and the woff2 fonts the
 stylesheets use (every browser with a service worker reads woff2; the older formats would add

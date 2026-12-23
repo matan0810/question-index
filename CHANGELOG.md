@@ -9,6 +9,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- A course opened straight from its link shows sooner on a slow connection: only the tab the link
+  opens is downloaded first. The text no longer jumps when the typeface arrives.
+
 ## [1.21.0] - 2026-12-23
 
 ### Added
