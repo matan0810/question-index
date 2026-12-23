@@ -9,6 +9,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Fixed
+
+- On a phone, the choices under "Appearance" in the settings line up, each as wide as the sheet.
+
 ## [1.19.0] - 2026-12-23
 
 ### Changed

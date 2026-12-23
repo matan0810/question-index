@@ -177,6 +177,14 @@ export async function run(ctx) {
   await phone.locator('.exam-cell').first().waitFor();
   await phone.locator('.tab-bar:not(.is-stuck)').waitFor();
   assert.equal(await phone.evaluate(() => scrollY), 0, 'the tab opens at its start');
+  // The settings' choices line up under their names, each as wide as the sheet.
+  await phone.goto(`${url}#/course/discrete?tab=exams&settings=look`);
+  const choices = phone.locator('.settings-row > .theme-choice');
+  await choices.first().waitFor();
+  const widths = await choices.evaluateAll((all) =>
+    all.map((el) => Math.round(el.getBoundingClientRect().width)),
+  );
+  assert.deepEqual(widths, [350, 350], 'the choices are of one width');
   step(
     'phone: the home page and every tab fit the width, the tabs are on the first screen and stay past it, where to start opens Practice, the filter sheet narrows the questions and Back closes it, an exam opens over the list',
   );
