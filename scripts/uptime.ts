@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-// Is the site up? Run by .github/workflows/uptime.yml every half hour (issue #31). What
+// Is the site up? Run by .github/workflows/uptime.yml once a week (issue #31). What
 // students need is asked for as they do: the page, and the course list, which goes through the
 // server and its database. Down on every try, an issue is opened, which GitHub tells the owner
 // of on the phone; up again, the issue is closed. One outage is one issue.

@@ -222,8 +222,9 @@ CHANGELOG alone always tells what is live.
 
 ## 10. Something is wrong in production
 
-- _How it is found:_ `.github/workflows/uptime.yml` checks the site and the server every half
-  hour and opens an issue labelled `site-down`, which it closes once all is well.
+- _How it is found:_ `.github/workflows/uptime.yml` checks the site and the server once a week,
+  or when run by hand from the Actions tab, and opens an issue labelled `site-down`; the next
+  check that finds all well closes it.
 - _Rollback first:_ the owner re-runs the deploy of the previous release from the Actions
   tab (or the host's rollback), from a phone.
 - _Hotfix:_ fix on `dev` with a test that reproduces the bug, a `Fixed` line in the

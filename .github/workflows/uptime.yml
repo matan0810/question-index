@@ -1,4 +1,4 @@
-# Checks every half hour that the site and its server answer (scripts/uptime.ts), and opens an
+# Checks once a week (the owner, 2026-12-23) that the site and its server answer (scripts/uptime.ts), and opens an
 # issue when they do not, so the owner hears of it from GitHub and not from a student. Free: a
 # public repository's Actions cost nothing. GitHub runs a schedule from the default branch
 # only, may start it late, and stops it after 60 days with no commit in the repository (it
@@ -7,7 +7,7 @@ name: Uptime
 
 on:
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '43 5 * * 0'
   workflow_dispatch:
 
 permissions:
