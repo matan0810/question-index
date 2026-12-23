@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.21.2] - 2026-12-23
+
 ### Changed
 
 - A refresh shows the page at once, with no loading screen: what the device already has is drawn
