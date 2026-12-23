@@ -46,11 +46,15 @@ function sandbox() {
     delete: async (r: Req) => store.delete(abs(r)),
     match: async (r: Req) => store.get(abs(r))?.clone(),
   };
+  const others = new Map<string, Response>();
+  const names = ['question-index-v1', 'question-index-v2', 'pastpaper-courses-1', 'another-site'];
   const caches = {
     open: async () => cache,
-    keys: async () => ['question-index-v2'],
-    delete: async () => true,
-    match: async (r: Req) => store.get(abs(r))?.clone(),
+    keys: async () => [...names],
+    delete: async (name: string) => names.splice(names.indexOf(name), 1).length > 0,
+    // Without a name the browser looks in every cache of the origin, in the order they came.
+    match: async (r: Req, options?: { cacheName?: string }) =>
+      (options?.cacheName ? undefined : others.get(abs(r)))?.clone() ?? store.get(abs(r))?.clone(),
   };
   const self = {
     location: new URL(`${ORIGIN}${SCOPE}sw.js?api=${encodeURIComponent(API)}`),
@@ -80,6 +84,13 @@ function sandbox() {
   return {
     routes,
     stored: () => [...store.keys()].map((u) => new URL(u).pathname).sort(),
+    names,
+    others,
+    activate() {
+      let done: Promise<unknown> = Promise.resolve();
+      handlers.activate?.({ waitUntil: (p: Promise<unknown>) => (done = p) });
+      return done;
+    },
     install() {
       let done: Promise<unknown> = Promise.resolve();
       handlers.install?.({ waitUntil: (p: Promise<unknown>) => (done = p) });
@@ -99,6 +110,18 @@ describe('service worker', () => {
     sw.routes.set(`${SCOPE}assets/one.js`, 'code');
     await sw.install();
     expect(sw.stored()).toEqual([SCOPE, `${SCOPE}assets/one.js`, ...EXTRAS].sort());
+  });
+
+  it("drops its own old caches, never the student's courses or another site's", async () => {
+    const sw = sandbox();
+    await sw.activate();
+    expect(sw.names).toEqual(['question-index-v2', 'pastpaper-courses-1', 'another-site']);
+  });
+
+  it("never answers from a student's own copy of a course", async () => {
+    const sw = sandbox();
+    sw.others.set(`${API}/courses/infi2`, new Response('a course of the signed-in'));
+    await expect(sw.api('/courses/infi2')).rejects.toThrow();
   });
 
   it('saves the woff2 fonts the stylesheet uses, not the older formats, and drops them with an old release', async () => {

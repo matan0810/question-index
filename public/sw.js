@@ -16,6 +16,8 @@
 // - A page is saved only if it really is the site (it has the app's root element and
 //   script), so an error page from the host never replaces it.
 
+// Every name of this site's, old or new; the origin is shared with the owner's other sites.
+const CACHES = 'question-index-';
 // v2: drops every course saved before some became private.
 const CACHE = 'question-index-v2';
 const SCOPE = new URL(self.registration.scope).pathname; // e.g. /fantazy-statistics/
@@ -34,7 +36,8 @@ const COURSE_ID = /^[a-z][a-z0-9_-]{0,31}$/;
 // Servers mark files as varying by headers such as Origin or Accept-Encoding, which differ
 // between how a file was saved and how the page asks for it (a module script sends an
 // Origin). The saved files never change, so the stored copy is always right.
-const MATCH = { ignoreVary: true };
+// This cache alone: a look in all of them would find a signed-in student's own courses.
+const MATCH = { ignoreVary: true, cacheName: CACHE };
 
 function assetsOf(html) {
   const pattern = new RegExp(`(?:src|href)="(${SCOPE}assets/[^"]+)"`, 'g');
@@ -167,7 +170,11 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((names) => Promise.all(names.filter((n) => n !== CACHE).map((n) => caches.delete(n))))
+      .then((names) =>
+        Promise.all(
+          names.filter((n) => n.startsWith(CACHES) && n !== CACHE).map((n) => caches.delete(n)),
+        ),
+      )
       .then(() => self.clients.claim()),
   );
 });

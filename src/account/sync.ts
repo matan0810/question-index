@@ -7,6 +7,7 @@ import { API_ORIGIN } from '../api/server';
 import { onSaved, readSaved, readStored, rereadAll, writeStored } from '../hooks/storage';
 import { accountName, SAVED, SAVED_PREFIX } from '../utils/savedKeys';
 import { afterSend, mergeWithAccount } from './merge';
+import { dropCopies } from './courseCopy';
 import { parseAccount, readAccount, saveAccount } from './session';
 
 // A signed-in student's progress lives in their account (DESIGN.md, "Account"). The device
@@ -69,6 +70,12 @@ function writeLocal(changes: DataChanges): void {
   }
 }
 
+/** This device is no longer signed in, and keeps no course only the account could open. */
+async function endSession(): Promise<void> {
+  saveAccount(undefined);
+  await dropCopies();
+}
+
 async function call(method: string, path: string, body?: unknown): Promise<Response | undefined> {
   const account = readAccount();
   if (!account) return undefined;
@@ -84,7 +91,7 @@ async function call(method: string, path: string, body?: unknown): Promise<Respo
   }).catch(() => undefined);
   // The session ended elsewhere: this device is signed out, and keeps what it has.
   if (answer?.status === 401) {
-    saveAccount(undefined);
+    await endSession();
     announce();
   }
   return answer;
@@ -192,7 +199,7 @@ export async function signOut(): Promise<boolean> {
   if (!readAccount()) return true;
   if (Object.keys(readPending()).length) return false;
   await call('DELETE', '/auth/session');
-  saveAccount(undefined);
+  await endSession();
   clearDevice();
   announce();
   return true;
@@ -220,7 +227,7 @@ export async function eraseProgress(): Promise<boolean> {
 export async function deleteAccount(): Promise<boolean> {
   const answer = await call('DELETE', '/me');
   if (answer?.status !== 204) return false;
-  saveAccount(undefined);
+  await endSession();
   clearDevice();
   announce();
   return true;
@@ -265,6 +272,8 @@ export async function startSignIn(back: string): Promise<string> {
 /** Starts syncing: on every save, on opening, and whenever the site comes back to view. */
 export function startSync(): void {
   onSaved(noteSaved);
+  // Signed out some other way (the browser's storage cleared): no copy outlives the session.
+  if (!readAccount()) void dropCopies();
   const refresh = () => {
     if (readAccount() && document.visibilityState === 'visible') void pull();
   };

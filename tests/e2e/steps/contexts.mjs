@@ -438,6 +438,53 @@ export async function run(ctx) {
   await offline.close();
   step('offline: a course never opened online opens from the saved copy, formulas and fonts too');
 
+  // A course only the signed-in open: a student who opened it has it offline, until signing out.
+  const kept = await browser.newContext({
+    locale: 'he-IL',
+    viewport: { width: 390, height: 800 },
+  });
+  let serverDown = false;
+  await serveApi(kept, {
+    account: { site: url, data: new Map() },
+    access: { infi2: 'signed-in' },
+    down: () => serverDown,
+  });
+  const kp = await kept.newPage();
+  kp.on('pageerror', (error) => problems.push(`kept course: ${error.message}`));
+  await kp.addInitScript(() => localStorage.setItem('pastpaper:guideSeen', '1'));
+  const copies = () =>
+    kp.evaluate(async () => {
+      const names = (await caches.keys()).filter((n) => n.startsWith('pastpaper-courses-'));
+      const keys = await Promise.all(names.map(async (n) => (await caches.open(n)).keys()));
+      return keys.flat().map((r) => new URL(r.url).pathname);
+    });
+  await kp.goto(`${url}#/course/infi2?tab=exams`);
+  await kp.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.active);
+  await kp.locator('main').getByRole('link', { name: 'התחברות עם Google' }).click();
+  await kp.locator('.exam-cell').first().waitFor();
+  await kp.waitForFunction(async () =>
+    (await caches.keys()).some((n) => n.startsWith('pastpaper-courses-')),
+  );
+  assert.deepEqual(await copies(), ['/courses/infi2']);
+  await kp.reload();
+  await kp.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await kp.locator('.exam-cell').first().waitFor();
+  serverDown = true;
+  await kept.setOffline(true);
+  await kp.reload();
+  await kp.locator('.exam-cell').first().waitFor();
+  // From the home page too, as the app on the phone's screen opens.
+  await kp.goto(url);
+  await kp.locator('.course-card').first().waitFor();
+  serverDown = false;
+  await kept.setOffline(false);
+  await kp.getByRole('button', { name: 'החשבון וההגדרות' }).click();
+  await kp.locator('.account-menu').getByRole('button', { name: 'התנתקות' }).click();
+  await kp.locator('main').getByRole('link', { name: 'התחברות עם Google' }).waitFor();
+  assert.deepEqual(await copies(), [], 'signing out leaves no course on the device');
+  await kept.close();
+  step('offline: a signed-in student has the course they opened, and loses it on signing out');
+
   // ---------- Evening ----------
   // Built late in the day, a new plan starts tomorrow unless the student says today.
   const { context: evening, page: ev } = await open(

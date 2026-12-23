@@ -1109,8 +1109,12 @@ changes either setting.
   it only names the account to the admin.
 - **Saved progress of a course that became locked stays whole** on the device and in the
   account, and is in "הורדת הנתונים שלי"; it is shown again once the course opens.
-- **Offline,** only a public course is saved on the device (`no-store` on every other; the
-  service worker deletes a copy the server refuses or the list locks).
+- **Offline,** the service worker saves public courses only (`no-store` on every other; it
+  deletes a copy the server refuses or the list locks). A signed-in student has the courses they
+  opened: the site keeps each in a store of its own (`src/account/courseCopy.ts`), named by the
+  hash of the session so no other account reads it, and shows it when the server does not answer
+  within 2.5 seconds. A course's copy goes when the server refuses it or the list locks or drops
+  it; every copy goes on signing out, on deleting the account and when the session is refused.
 
 ### Admin screen
 
