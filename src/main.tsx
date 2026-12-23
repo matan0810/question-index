@@ -18,7 +18,6 @@ import '@fontsource/frank-ruhl-libre/hebrew-700.css';
 import '@fontsource/frank-ruhl-libre/latin-700.css';
 import '@fontsource/frank-ruhl-libre/hebrew-900.css';
 import '@fontsource/frank-ruhl-libre/latin-900.css';
-import 'katex/dist/katex.min.css';
 import './styles/global.css';
 import './styles/shell.css';
 import './styles/controls.css';

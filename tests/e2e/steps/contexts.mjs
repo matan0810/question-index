@@ -293,6 +293,22 @@ export async function run(ctx) {
   step('storage refused: blocked or full, the site opens and every choice works for the visit');
 
   // ---------- A small phone ----------
+  // The home page asks for what only a course needs after the courses have come, not before.
+  const { context: first, page: fp } = await open(
+    { viewport: { width: 390, height: 800 }, locale: 'he-IL', serviceWorkers: 'block' },
+    'first visit',
+  );
+  const order = [];
+  fp.on('response', (r) => order.push(`came ${new URL(r.url()).pathname}`));
+  fp.on('request', (r) => order.push(`asked ${new URL(r.url()).pathname}`));
+  const late = fp.waitForRequest(/katex-.*\.js/);
+  await fp.goto(url);
+  await late;
+  const listCame = order.indexOf('came /courses');
+  const formulas = order.findIndex((o) => /^asked .*katex-/.test(o));
+  assert.ok(listCame >= 0 && formulas > listCame, `the home page waits for no formulas: ${order}`);
+  await fp.locator('.course-card').first().waitFor();
+  await first.close();
   // On 320 pixels a number in the mix bar shows whole or not at all: a cut "11%" reads "1%".
   const { context: small, page: sp } = await open(
     { viewport: { width: 320, height: 640 }, locale: 'he-IL' },
@@ -398,7 +414,8 @@ export async function run(ctx) {
   const off = await offline.newPage();
   off.on('pageerror', (error) => problems.push(`offline: ${error.message}`));
   await off.goto(url);
-  await off.evaluate(() => navigator.serviceWorker.ready);
+  // Asked for by a condition, which gives up in seconds: `ready` would wait for ever.
+  await off.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.active);
   await off.reload();
   await off.waitForFunction(() => navigator.serviceWorker.controller !== null);
   // Under the service worker, the home page's list saves every course it names.

@@ -54,4 +54,6 @@ jobs:
       # The test answers the server's calls itself, from the dummy courses.
       - run: npm run data:pull
       - run: npm run build
+      # What a first visit downloads stays within its budget (scripts/size.ts).
+      - run: npm run size
       - run: npm run e2e

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { closeFormulas, renderLatex, splitMath } from './latex';
+import { closeFormulas, loadMath, renderLatex, splitMath } from './latex';
 
 describe('splitMath', () => {
   it('keeps prose and math islands in order', () => {
@@ -48,6 +48,12 @@ describe('closeFormulas', () => {
 });
 
 describe('renderLatex', () => {
+  it('gives nothing until KaTeX is here, and the formula from then on', async () => {
+    expect(renderLatex('x^2')).toBeNull();
+    await loadMath();
+    expect(renderLatex('x^2')?.__html).toContain('katex');
+  });
+
   it('takes Hebrew words inside \\text without a warning', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     expect(renderLatex('a<b\\ \\text{או}\\ a=b')?.__html).toContain('או');

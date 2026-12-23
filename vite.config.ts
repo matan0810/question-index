@@ -126,6 +126,49 @@ function brandMeta(): Plugin {
   };
 }
 
+/**
+ * The files the first screen does without (a course's page, KaTeX, the admin and privacy
+ * pages) named in the page as `lazy-file`, which a browser ignores: the service worker saves
+ * every file the page names (public/sw.js), so these work offline too. A `prefetch` would
+ * have the browser fetch them beside the first screen's own files and slow it. The files the
+ * site is drawn with are named as preloads, since only `src/start.ts` asks for them.
+ */
+function lazyFiles(): Plugin {
+  return {
+    name: 'lazy-files',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler: (html, { bundle = {} }) => {
+        const first = new Set<string>();
+        const add = (file: string) => {
+          const chunk = bundle[file];
+          if (first.has(file) || chunk?.type !== 'chunk') return;
+          first.add(file);
+          for (const css of chunk.viteMetadata?.importedCss ?? []) first.add(css);
+          chunk.imports.forEach(add);
+        };
+        const main = Object.values(bundle).find(
+          (c) => c.type === 'chunk' && c.facadeModuleId?.endsWith('/src/main.tsx'),
+        );
+        if (!main) throw new Error('lazy-files: src/main.tsx has no file of its own');
+        add(main.fileName);
+        return Object.keys(bundle)
+          .filter((file) => /\.(js|css)$/.test(file) && !html.includes(file))
+          .map((file) => {
+            const css = file.endsWith('.css');
+            const rel = !first.has(file) ? 'lazy-file' : css ? 'stylesheet' : 'modulepreload';
+            return {
+              tag: 'link',
+              attrs: { rel, crossorigin: true, href: `${BASE}${file}` },
+              injectTo: 'head' as const,
+            };
+          });
+      },
+    },
+  };
+}
+
 const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /**
@@ -177,7 +220,7 @@ function coursePages(): Plugin {
 const BASE = `/${name}/`;
 
 export default defineConfig({
-  plugins: [react(), securityMeta(), brandMeta(), coursePages()],
+  plugins: [react(), securityMeta(), brandMeta(), coursePages(), lazyFiles()],
   define: {
     __APP_VERSION__: JSON.stringify(version),
     __API_ORIGIN__: JSON.stringify(API_ORIGIN),
@@ -187,7 +230,8 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         // The libraries change less often than the app and the data, so they get files of
-        // their own that stay cached across releases. KaTeX alone is a quarter megabyte.
+        // their own that stay cached across releases. KaTeX alone is a quarter megabyte, and
+        // comes only with a course.
         codeSplitting: {
           groups: [
             { name: 'katex', test: /node_modules[\\/]katex/ },

@@ -1,0 +1,25 @@
+import { loadCourse, loadCourseList } from './api/courses';
+import { courseOfHash } from './utils/coursePage';
+
+// The page's first script, small on purpose: what the address needs from the server is asked
+// for at once, while the rest of the site is still on its way (vite.config.ts names those
+// files in the page, so they come at the same time). The screens find the same requests
+// under way (`src/api/courses.ts` makes each once) and show a failure themselves.
+const quiet = () => undefined;
+const bringCourseFiles = () => {
+  import('./pages/CourseApp').catch(quiet);
+  import('./math/katex').catch(quiet);
+};
+
+const list = loadCourseList();
+const id = courseOfHash(location.hash);
+if (id) {
+  loadCourse(id).catch(quiet);
+  bringCourseFiles();
+  list.catch(quiet);
+} else {
+  // Elsewhere they wait until the list is here, so they never slow the first screen, and a
+  // course then opens at once.
+  list.then(bringCourseFiles, quiet);
+}
+void import('./main');

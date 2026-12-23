@@ -26,9 +26,11 @@ function serviceWorkerUrl(base: string): string {
 /** Saves the site on the device for offline use; only in the build, where the worker exists. */
 export function registerServiceWorker(): void {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register(serviceWorkerUrl(import.meta.env.BASE_URL)).catch(() => {
+  const register = () =>
+    void navigator.serviceWorker.register(serviceWorkerUrl(import.meta.env.BASE_URL)).catch(() => {
       // No offline copy this time; the site works as before.
     });
-  });
+  // This code may come after the page has loaded (src/start.ts), when no event will follow.
+  if (document.readyState === 'complete') register();
+  else window.addEventListener('load', register);
 }

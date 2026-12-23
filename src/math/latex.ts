@@ -1,9 +1,16 @@
-import katex from 'katex';
+import type Katex from 'katex';
 import { createPolicy } from '../security/trustedTypes';
 
 // KaTeX escapes the LaTeX it is given; what it returns is its own markup. This policy is the
 // only way HTML is written on the page.
 const policy = createPolicy('katex', { createHTML: (html) => html });
+
+let katex: typeof Katex | undefined;
+
+/** Brings KaTeX, once. A course waits for it before it is drawn, so formulas never flicker. */
+export const loadMath = async (): Promise<void> => {
+  katex ??= (await import('./katex')).default;
+};
 
 /** What React's dangerouslySetInnerHTML accepts: a string, or a TrustedHTML under the policy. */
 export interface MathHtml {
@@ -12,7 +19,7 @@ export interface MathHtml {
 
 // A given formula always renders to the same HTML, so each distinct LaTeX string is rendered
 // once for the page's lifetime; this survives tab switches and the hundreds of repeats across
-// cards. `null` means KaTeX failed and the source should be shown as text.
+// cards. `null` means KaTeX failed (or is not here yet) and the source should be shown as text.
 const cache = new Map<string, MathHtml | null>();
 
 // A Hebrew word inside a formula (`\\text{או}`) is meant: KaTeX has no metrics for Hebrew
@@ -23,6 +30,7 @@ const strict = (_code: string, message: string) => (HEBREW.test(message) ? 'igno
 export function renderLatex(latex: string): MathHtml | null {
   const cached = cache.get(latex);
   if (cached !== undefined) return cached;
+  if (!katex) return null;
   let result: MathHtml | null;
   try {
     const html = katex.renderToString(latex, {

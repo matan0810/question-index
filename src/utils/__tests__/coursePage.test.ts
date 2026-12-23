@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { courseAddress, courseOfPagePath, tabOf } from '../coursePage';
+import { courseAddress, courseOfHash, courseOfPagePath, tabOf } from '../coursePage';
 
 describe('courseOfPagePath', () => {
   const base = '/question-index/';
@@ -12,6 +12,17 @@ describe('courseOfPagePath', () => {
       expect(courseOfPagePath(path, base)).toBeNull();
     expect(courseOfPagePath('/question-index/c/../x/', base)).toBeNull();
     expect(courseOfPagePath('/question-index/c/Discrete/', base)).toBeNull();
+  });
+});
+
+describe('courseOfHash', () => {
+  it('finds the course an address opens, whatever follows it', () => {
+    expect(courseOfHash('#/course/infi2')).toBe('infi2');
+    expect(courseOfHash('#/course/infi2?tab=exams&exam=x')).toBe('infi2');
+  });
+  it('finds none in any other address', () => {
+    for (const hash of ['', '#/', '#/course/', '#/admin', '#/course/Infi2', '#/signed-in/a.b'])
+      expect(courseOfHash(hash)).toBeUndefined();
   });
 });
 

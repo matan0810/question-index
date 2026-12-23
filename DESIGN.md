@@ -787,10 +787,16 @@ any way remembers it. The settings show it again ("הצגת המדריך שוב"
 
 ## 4. Offline copy and installing
 
-`public/sw.js` saves the page, its scripts, its stylesheets, the icons and the woff2 fonts the
+**The first visit is kept light** (issue #30). The page's first script (`src/start.ts`) is
+small and asks the server for the courses while the site itself is still on its way. A
+course's page, KaTeX, the admin and the privacy pages are files of their own: on a course's
+address they are asked for at once, elsewhere only after the course list has come, so they
+never slow the home page and a course still opens at once. A course is drawn once its formulas
+can be, so nothing jumps. CI holds the download to a budget (`scripts/size.ts`).
+
+`public/sw.js` saves the page, its scripts (those not needed yet too), its stylesheets, the icons and the woff2 fonts the
 stylesheets use (every browser with a service worker reads woff2; the older formats would add
-1.4 MB). Every course's data is inside the script, so the whole site works with no connection:
-about 1.5 MB on the device. The page comes from the network when it answers within 2.5
+1.4 MB). What it keeps of the courses is in section 6 and under "Course access". The page comes from the network when it answers within 2.5
 seconds, so a release shows on the next visit, and from the saved copy otherwise. A page is
 saved only if it really is the site, so a host error page never replaces it. With the web
 manifest, this lets the browser offer to install the site as an app; there is no button of

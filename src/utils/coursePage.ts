@@ -28,3 +28,7 @@ export const courseAddress = (id: string, tab: string | null): string => {
   const open = tabOf(tab);
   return isTab(open) && open !== 'overview' ? `/course/${id}?tab=${open}` : `/course/${id}`;
 };
+
+/** The course a hash address opens (`#/course/<id>?…`), if it opens one. */
+export const courseOfHash = (hash: string): string | undefined =>
+  /^#\/course\/([a-z][a-z0-9_-]{0,31})(?=[/?]|$)/.exec(hash)?.[1];

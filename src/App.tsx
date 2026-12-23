@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { lazy, Suspense, useCallback } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router';
 import ScrollToTop from './components/layout/ScrollToTop';
 import { loadCourse, loadCourseList } from './api/courses';
@@ -7,27 +7,39 @@ import LoadState from './components/layout/LoadState';
 import TopBar from './components/layout/TopBar';
 import { useAccount } from './hooks/useAccount';
 import { useLoaded } from './hooks/useLoaded';
-import Admin from './pages/Admin';
-import CourseApp from './pages/CourseApp';
 import LockedCourse from './pages/LockedCourse';
-import Privacy from './pages/Privacy';
 import SignedIn from './pages/SignedIn';
 import CoursePicker from './pages/Home';
+import { loadMath } from './math/latex';
 import { prepareSaved } from './utils/prepareSaved';
 import { renameAddress } from './utils/renames';
+
+// What the home page does not need comes when it is asked for, so the site opens sooner; the
+// built page has the browser fetch it once idle (vite.config.ts, `lazyFiles`).
+const Admin = lazy(() => import('./pages/Admin'));
+const Privacy = lazy(() => import('./pages/Privacy'));
 
 /**
  * A course, whole or locked, with its name from the list; a whole one's saved data made ready
  * before anything reads it.
  */
 async function openCourse(id: string) {
-  const [list, loaded] = await Promise.all([loadCourseList(), loadCourse(id)]);
+  const [list, loaded, page] = await Promise.all([
+    loadCourseList(),
+    loadCourse(id),
+    import('./pages/CourseApp'),
+    loadMath(),
+  ]);
   if (loaded && 'course' in loaded)
     prepareSaved(
       list.map((c) => c.course.number),
       loaded.course,
     );
-  return { loaded, name: list.find((c) => c.id === id)?.course.name ?? id };
+  return {
+    loaded,
+    CourseApp: page.default,
+    name: list.find((c) => c.id === id)?.course.name ?? id,
+  };
 }
 
 // A course is opened again whenever the account changes: signing in may open a locked one.
@@ -46,10 +58,17 @@ function CourseOpener() {
     return (
       <div className="home-page">
         <TopBar />
-        <LoadState loaded={loaded} />
+        {/* Trying again opens the page anew: after a release its old files may be gone. */}
+        <LoadState
+          loaded={
+            loaded.state === 'failed'
+              ? { state: 'failed', retry: () => window.location.reload() }
+              : loaded
+          }
+        />
       </div>
     );
-  const { loaded: opened, name } = loaded.value;
+  const { loaded: opened, CourseApp, name } = loaded.value;
   if (!opened) return <Navigate to="/" replace />;
   if ('lock' in opened) return <LockedCourse lock={opened.lock} name={name} />;
   const { course } = opened;
@@ -66,14 +85,16 @@ export default function App() {
     <HashRouter>
       <ScrollToTop />
       <ErrorBoundary>
-        <Routes>
-          <Route path="/" element={<CoursePicker />} />
-          <Route path="/course/:courseId" element={<CourseLoader />} />
-          <Route path="/signed-in/:code?" element={<SignedIn />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={<LoadState loaded={{ state: 'loading' }} />}>
+          <Routes>
+            <Route path="/" element={<CoursePicker />} />
+            <Route path="/course/:courseId" element={<CourseLoader />} />
+            <Route path="/signed-in/:code?" element={<SignedIn />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </ErrorBoundary>
     </HashRouter>
   );

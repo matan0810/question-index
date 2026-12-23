@@ -5,7 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import { COURSE_LIST } from '../../test/courses';
 import { FAMILY_ID, familyMembers, questionKey } from '../../utils/families';
-import { renderLatex, splitMath } from '../../math/latex';
+import { loadMath, renderLatex, splitMath } from '../../math/latex';
 import { FIGURE_LINE } from '../../utils/wording';
 import type { FullQuestion } from '../types';
 import { questionKeysByTopic } from '../../utils/insights';
@@ -29,6 +29,8 @@ const shownTexts = (q: FullQuestion): string[] => [
   ...(q.subparts ?? []).map((s) => s.summary ?? ''),
   ...wordingTexts(q),
 ];
+
+await loadMath();
 
 describe.each(COURSE_LIST.map((c) => [c.id, c]))('course %s', (_id, course) => {
   const { EXAMS, TOPIC_HE, QUESTION_TYPES, CHAPTERS, TRAPS } = course;

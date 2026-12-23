@@ -9,6 +9,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- The first visit is faster: the home page no longer waits for what only a course needs, and the
+  courses are asked for while the site is still loading.
+
 ### Security
 
 - Signing in brings back a one-time code in the address, never the key that keeps you signed in.

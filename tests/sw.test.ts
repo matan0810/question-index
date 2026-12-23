@@ -124,6 +124,16 @@ describe('service worker', () => {
     expect(sw.stored()).not.toContain(`${SCOPE}assets/font-a.woff2`);
   });
 
+  it('saves the files the page names for later, so a course opens offline', async () => {
+    const sw = sandbox();
+    const late = `<link rel="lazy-file" crossorigin href="${SCOPE}assets/course.js"></head>`;
+    sw.routes.set(SCOPE, sitePage('one').replace('</head>', late));
+    sw.routes.set(`${SCOPE}assets/one.js`, 'code');
+    sw.routes.set(`${SCOPE}assets/course.js`, 'code');
+    await sw.install();
+    expect(sw.stored()).toContain(`${SCOPE}assets/course.js`);
+  });
+
   it('an error page from the host never replaces the saved site', async () => {
     const sw = sandbox();
     sw.routes.set(SCOPE, sitePage('one'));
