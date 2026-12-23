@@ -56,7 +56,7 @@ export default function Home() {
           )}
           {!account && <HomeSignIn />}
         </div>
-        <LoadState loaded={loaded} />
+        <LoadState shape="cards" loaded={loaded} />
         {mine.length > 0 && (
           <CourseList title={STRINGS.pickerMine} courses={mine} standings={standings} />
         )}

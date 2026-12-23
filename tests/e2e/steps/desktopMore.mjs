@@ -278,6 +278,8 @@ export async function run(ctx) {
   assert.equal(await tags('.exam-item').count(), 2, 'the newest two exams are kept');
   await page.goto(`${url}#/course/discrete?tab=search`);
   await tags('.question-row').first().waitFor();
+  // All of the list's first page, whose end is drawn a moment after its start.
+  await page.locator('.question-row').nth(49).waitFor();
   // Their questions are listed with the text covered, each shown by its own button.
   const kept = page.locator('.question-row', { has: page.locator('.reserved-tag') }).first();
   await kept.locator('.covered-text[inert]').waitFor();

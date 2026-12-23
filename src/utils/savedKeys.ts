@@ -14,6 +14,8 @@ export const SAVED = {
   wording: saved('wording'),
   lastCourse: saved('lastCourse'),
   guideSeen: saved('guideSeen'),
+  /** The course list as it last came, so the site opens with it (`src/api/courses.ts`). */
+  courses: saved('courses'),
   /** The signed-in account on this device: its session and first name (DESIGN.md, "Account"). */
   account: saved('account'),
   /** A sign-in under way: the secret that proves it began in this browser. */

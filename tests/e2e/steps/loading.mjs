@@ -2,7 +2,7 @@
 // costs that tab alone (src/pages/tabFiles.ts).
 
 import assert from 'node:assert/strict';
-import { serveApi } from '../lib.mjs';
+import { ACCOUNT_TOKEN, API, serveApi } from '../lib.mjs';
 
 export async function run(ctx) {
   const { browser, url, step } = ctx;
@@ -43,7 +43,67 @@ export async function run(ctx) {
   await page.locator('.overview').waitFor();
   step('loading: a tab whose file does not come says so, and the others stay');
   await context.close();
+  await refreshing(ctx);
   await counting(ctx);
+}
+
+// A refresh draws what the device has, with no loading screen and whatever the server does; and a
+// course the student is no longer let into goes once the server says so.
+async function refreshing({ browser, url, problems, step }) {
+  const context = await browser.newContext({
+    locale: 'he-IL',
+    viewport: { width: 390, height: 800 },
+  });
+  context.setDefaultTimeout(15_000);
+  const granted = new Set(['infi2']);
+  await serveApi(context, {
+    account: { site: url, data: new Map(), granted },
+    access: { infi2: 'invited' },
+  });
+  const page = await context.newPage();
+  page.on('pageerror', (error) => problems.push(`refreshing: ${error.message}`));
+  await page.addInitScript(
+    (account) => {
+      localStorage.setItem('pastpaper:guideSeen', '1');
+      localStorage.setItem('pastpaper:account', JSON.stringify(account));
+      window.waited = 0;
+      new MutationObserver(() => {
+        if (document.querySelector('.load-state, .skeleton')) window.waited += 1;
+      }).observe(document, { childList: true, subtree: true });
+    },
+    { token: ACCOUNT_TOKEN, name: 'דנה' },
+  );
+  await page.goto(`${url}#/course/infi2`);
+  await page.locator('.overview').waitFor();
+  // The page is the service worker's from now on, and the course has a copy here.
+  await page.waitForFunction(async () => {
+    const page = await caches.match(location.pathname, { cacheName: 'question-index-v2' });
+    const own = (await caches.keys()).some((n) => n.startsWith('pastpaper-courses-'));
+    return page && own && navigator.serviceWorker.controller;
+  });
+
+  const silent = () => undefined;
+  await context.route(`${API}/**`, silent);
+  for (const [hash, shown] of [
+    ['#/course/infi2', '.overview'],
+    ['#/course/infi2?tab=exams', '.exam-cell'],
+    ['#/', '.course-card'],
+  ]) {
+    await page.goto(`${url}${hash}`);
+    await page.reload();
+    await page.locator(shown).first().waitFor();
+    assert.equal(await page.evaluate(() => window.waited), 0, `${hash}: no loading screen`);
+  }
+  await context.unroute(`${API}/**`, silent);
+  step('refreshing: the home page and a course come at once, with a server that never answers');
+
+  granted.delete('infi2');
+  await page.goto(`${url}#/course/infi2`);
+  await page.reload();
+  await page.getByRole('heading', { name: 'נדרשת הרשאה' }).waitFor();
+  assert.equal(await page.locator('.overview').count(), 0);
+  await context.close();
+  step('refreshing: a course no longer open to the student goes when the server says so');
 }
 
 // What a visit counts: each thing once a day for the device, with nothing of the student.

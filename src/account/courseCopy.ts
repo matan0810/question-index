@@ -2,7 +2,7 @@ import { sha256 } from '../../shared/hash';
 import { readAccount } from './session';
 
 // A signed-in student's own copy of the courses the server gave them, so a course they opened
-// opens with no connection too (issue #28; DESIGN.md, "Course access"). The service worker
+// opens at once, and with no connection too (issue #28; DESIGN.md, "Course access"). The service worker
 // keeps open courses only; these are kept here, one store per session, and go the moment the
 // session does or the server refuses the course.
 
@@ -21,20 +21,38 @@ async function quietly<T>(work: (stores: CacheStorage) => Promise<T>): Promise<T
   }
 }
 
-export const readCopy = (token: string, url: string): Promise<unknown> =>
-  quietly(async (stores): Promise<unknown> => {
-    const name = await storeOf(token);
-    if (!(await stores.has(name))) return undefined;
-    const saved = await (await stores.open(name)).match(url);
-    return saved?.json();
+/** Where the service worker keeps the open courses, for everyone (public/sw.js, `CACHE`). */
+export const OPEN_STORE = 'question-index-v2';
+
+/** A saved course, and the server's tag of it when it is this session's own. */
+export interface Copy {
+  body: unknown;
+  etag?: string;
+}
+
+/** The course as this device has it: the session's own copy, or the one open to everyone. */
+export const readCopy = (token: string | undefined, url: string): Promise<Copy | undefined> =>
+  quietly(async (stores): Promise<Copy | undefined> => {
+    const from = async (name: string) =>
+      (await stores.has(name))
+        ? (await stores.open(name)).match(url, { ignoreVary: true })
+        : undefined;
+    const own = token ? await from(await storeOf(token)) : undefined;
+    const saved = own ?? (await from(OPEN_STORE));
+    if (!saved) return undefined;
+    const etag = own?.headers.get('ETag');
+    return { body: await saved.json(), ...(etag ? { etag } : {}) };
   });
 
 /** Keeps a course for the session it was given to, unless that session ended meanwhile. */
-export async function saveCopy(token: string, url: string, body: unknown): Promise<void> {
+export async function saveCopy(token: string, url: string, { body, etag }: Copy): Promise<void> {
   const current = () => readAccount()?.token === token;
   if (!current()) return;
   await quietly(async (stores) =>
-    (await stores.open(await storeOf(token))).put(url, new Response(JSON.stringify(body))),
+    (await stores.open(await storeOf(token))).put(
+      url,
+      new Response(JSON.stringify(body), etag ? { headers: { ETag: etag } } : {}),
+    ),
   );
   if (!current()) await dropCopies();
 }

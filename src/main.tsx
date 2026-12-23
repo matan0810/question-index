@@ -26,8 +26,10 @@ import './styles/print.css';
 import App from './App';
 import { ThemeProvider } from './context/ThemeContext';
 import { registerServiceWorker } from './security/scriptUrl';
-import { courseOfPagePath } from './utils/coursePage';
+import { openCourse } from './pages/openCourse';
+import { courseOfHash, courseOfPagePath } from './utils/coursePage';
 import { prepareSaved } from './utils/prepareSaved';
+import { savedCourseList } from './api/courses';
 import { startSync } from './account/sync';
 
 // A course's shared page, answered by the service worker with the site itself: open the course.
@@ -40,15 +42,28 @@ prepareSaved([]);
 
 const root = document.getElementById('root');
 if (!root) throw new Error('index.html has no #root');
-createRoot(root).render(
-  <StrictMode>
-    <ThemeProvider>
-      <WordingProvider>
-        <App />
-      </WordingProvider>
-    </ThemeProvider>
-  </StrictMode>,
-);
+const draw = () => {
+  createRoot(root).render(
+    <StrictMode>
+      <ThemeProvider>
+        <WordingProvider>
+          <App />
+        </WordingProvider>
+      </ThemeProvider>
+    </StrictMode>,
+  );
+  registerServiceWorker();
+  startSync();
+};
 
-registerServiceWorker();
-startSync();
+// A device that was here before (it has the course list) most likely has the course too, a
+// moment away. The first drawing waits for it, and until then the browser keeps the page as it
+// was: a refresh shows no loading screen. A course that takes longer gets one.
+const COURSE_WAIT_MS = 600;
+const id = courseOfHash(location.hash);
+if (id && savedCourseList())
+  void Promise.race([
+    openCourse(id).catch(() => undefined),
+    new Promise((resolve) => setTimeout(resolve, COURSE_WAIT_MS)),
+  ]).then(draw);
+else draw();

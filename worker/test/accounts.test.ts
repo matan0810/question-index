@@ -330,6 +330,9 @@ describe("an account's progress", () => {
   it('lets the site send its token across origins', async () => {
     const pre = await call('OPTIONS', '/me/data', { origin: 'https://matan0810.github.io' });
     expect(pre.headers.get('Access-Control-Allow-Headers')).toContain('Authorization');
+    // A course is asked for again by its tag (src/api/courses.ts).
+    expect(pre.headers.get('Access-Control-Allow-Headers')).toContain('If-None-Match');
+    expect(pre.headers.get('Access-Control-Expose-Headers')).toBe('ETag');
     expect(pre.headers.get('Access-Control-Allow-Methods')).toContain('DELETE');
   });
 });

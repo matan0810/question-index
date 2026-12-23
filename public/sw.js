@@ -1,15 +1,19 @@
 // Service worker: keeps a copy of the site on the device, so it opens at once and works
 // with no connection. It also lets the browser offer "install app" (no button of ours).
 //
-// - The page itself is taken from the network when it answers within 2.5 seconds, so a
-//   release shows on the next visit; otherwise the saved copy is used.
+// - The page itself is the saved copy, at once, so a refresh never waits for the network. A
+//   fresh one is asked for meanwhile; a release is saved whole, and shows the next time the
+//   site opens.
 // - Files in assets/ carry a hash of their content in the name and never change, so the
-//   saved copy is always right. Of the fonts, only the woff2 files are saved: every browser that runs a service
-//   worker reads woff2, and the older formats would triple the download.
+//   saved copy is always right. Those of the release before stay until the next one, for a
+//   page still open on them. Of the fonts, only the woff2 files are saved: every browser that
+//   runs a service worker reads woff2, and the older formats would triple the download.
 // - The courses come from the server (`?api=` in this script's address names it): taken
-//   fresh when it answers within 2.5 seconds, else the saved copy. Each time the list comes
-//   in, every open course it names is saved too, so all of them open offline; the browser
-//   asks the server again only for what changed (ETag).
+//   fresh when it answers within 2.5 seconds, else the saved copy (the site shows its saved
+//   one first, src/api/courses.ts). Each time a guest's list comes in, every open course it
+//   names is saved too, so all of them open offline; the browser asks the server again only
+//   for what changed (ETag). A signed-in student's list only takes away: this worker asks as
+//   a guest, and would be refused every course that is not public.
 // - A course that is not open to everyone is never saved (issue #26): the server marks it
 //   `no-store`, and a course the server refuses (401, 403, 404) or the list locks or leaves
 //   out is deleted from the saved copy. The list holds names only, so it is always saved.
@@ -30,7 +34,7 @@ const EXTRAS = [
   'brand/icon-192.png',
   'brand/icon-512.png',
 ].map((file) => SCOPE + file);
-const PAGE_WAIT_MS = 2500;
+const SERVER_WAIT_MS = 2500;
 const API = new URL(self.location.href).searchParams.get('api') ?? '';
 const COURSE_ID = /^[a-z][a-z0-9_-]{0,31}$/;
 // Servers mark files as varying by headers such as Origin or Accept-Encoding, which differ
@@ -56,21 +60,36 @@ function isSitePage(html) {
   return html.includes('<div id="root">') && assetsOf(html).length > 0;
 }
 
-// Save a fresh page with everything it needs, and drop assets no page uses any more.
+// The files a page needs, those its style sheets name too, as far as they are saved.
+async function filesOf(html, cache) {
+  const files = assetsOf(html);
+  for (const sheet of files.filter((a) => a.endsWith('.css'))) {
+    const saved = await cache.match(sheet, MATCH);
+    if (saved) files.push(...urlsInCss(await saved.text()));
+  }
+  return files;
+}
+
+// Save a fresh page with everything it needs. A page that did not change has it all already;
+// a new one downloads only the files that are new, and drops those older than the last page.
 async function savePage(response, html) {
   const cache = await caches.open(CACHE);
-  const assets = assetsOf(html);
-  await cache.addAll([...EXTRAS, ...assets]);
-  for (const sheet of assets.filter((a) => a.endsWith('.css'))) {
-    const saved = await cache.match(sheet, MATCH);
-    const extra = saved ? urlsInCss(await saved.text()) : [];
-    await cache.addAll(extra);
-    assets.push(...extra);
-  }
+  const before = await (await cache.match(PAGE, MATCH))?.text();
+  const add = async (files) => {
+    const saved = await Promise.all(files.map((file) => cache.match(file, MATCH)));
+    await cache.addAll(files.filter((_, i) => !saved[i]));
+  };
+  // Again each time, though nothing changed: a file the browser dropped comes back.
+  await add(assetsOf(html));
+  const files = await filesOf(html, cache);
+  await add(files);
+  if (before === html) return;
+  await cache.addAll(EXTRAS);
   await cache.put(PAGE, response);
+  const keep = new Set([...files, ...(before ? await filesOf(before, cache) : [])]);
   for (const request of await cache.keys()) {
     const path = new URL(request.url).pathname;
-    if (path.startsWith(`${SCOPE}assets/`) && !assets.includes(path)) await cache.delete(request);
+    if (path.startsWith(`${SCOPE}assets/`) && !keep.has(path)) await cache.delete(request);
   }
 }
 
@@ -85,14 +104,13 @@ function fetchPage() {
   return { network, saved };
 }
 
-// The fresh page if it comes in time, the saved one otherwise.
-async function page() {
-  const { network, saved: fresh } = fetchPage();
+// The saved page, with a fresh one saved for the next time; the network's when none is saved.
+async function page(event) {
   const saved = await caches.match(PAGE, MATCH);
+  const { network, saved: fresh } = fetchPage();
   if (!saved) return fresh.catch(() => network);
-  fresh.catch(() => undefined);
-  const late = new Promise((resolve) => setTimeout(() => resolve(saved), PAGE_WAIT_MS));
-  return Promise.race([fresh.catch(() => saved), late]);
+  event.waitUntil(fresh.catch(() => undefined));
+  return saved;
 }
 
 async function savedFirst(request, keep) {
@@ -115,9 +133,9 @@ const REFUSED = [401, 403, 404];
 const keepable = (url, response) =>
   response.ok && (isList(url) || !/no-store/.test(response.headers.get('Cache-Control') ?? ''));
 
-// Saves every open course the list names, so each opens offline, and deletes the saved copy
-// of any course it locks or no longer names.
-async function saveCourses(list) {
+// Deletes the saved copy of any course the list locks or no longer names, and, for a guest,
+// saves every open course it names, so each opens offline.
+async function saveCourses(list, guest) {
   const entries = await list.json().catch(() => []);
   const open = new Set(
     (Array.isArray(entries) ? entries : [])
@@ -130,6 +148,7 @@ async function saveCourses(list) {
     const id = url.pathname.split('/')[2];
     if (url.origin === API && id && !open.has(id)) await cache.delete(request);
   }
+  if (!guest) return;
   await Promise.all(
     [...open].map(async (id) => {
       const url = `${API}/courses/${id}`;
@@ -149,7 +168,11 @@ async function fromServer(event) {
     if (keepable(request.url, response)) {
       await cache.put(request.url, response.clone());
       if (isList(request.url))
-        event.waitUntil(saveCourses(response.clone()).catch(() => undefined));
+        event.waitUntil(
+          saveCourses(response.clone(), !request.headers.has('Authorization')).catch(
+            () => undefined,
+          ),
+        );
     } else if (REFUSED.includes(response.status) || response.ok) await cache.delete(request.url);
     return response;
   });
@@ -158,7 +181,7 @@ async function fromServer(event) {
   const answered = network
     .then((r) => (r.ok || REFUSED.includes(r.status) ? r : saved))
     .catch(() => saved);
-  const late = new Promise((resolve) => setTimeout(() => resolve(saved), PAGE_WAIT_MS));
+  const late = new Promise((resolve) => setTimeout(() => resolve(saved), SERVER_WAIT_MS));
   return Promise.race([answered, late]);
 }
 
@@ -185,7 +208,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   if (API && isCourses(url)) return event.respondWith(fromServer(event));
   if (url.origin !== self.location.origin) return;
-  if (request.mode === 'navigate' || url.pathname === PAGE) event.respondWith(page());
+  if (request.mode === 'navigate' || url.pathname === PAGE) event.respondWith(page(event));
   else if (url.pathname.startsWith(`${SCOPE}assets/`) || EXTRAS.includes(url.pathname))
     event.respondWith(savedFirst(request, false));
 });

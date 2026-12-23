@@ -817,9 +817,11 @@ the page, so the text is drawn once. CI holds the download to a budget (`scripts
 
 `public/sw.js` saves the page, its scripts (those not needed yet too), its stylesheets, the icons and the woff2 fonts the
 stylesheets use (every browser with a service worker reads woff2; the older formats would add
-1.4 MB). What it keeps of the courses is in section 6 and under "Course access". The page comes from the network when it answers within 2.5
-seconds, so a release shows on the next visit, and from the saved copy otherwise. A page is
-saved only if it really is the site, so a host error page never replaces it. With the web
+1.4 MB). What it keeps of the courses is in section 6 and under "Course access". The page is the saved copy, at once, so a refresh never waits for the network (the owner,
+2026-12-23); a fresh one is asked for meanwhile. **So a release shows the second time the site is
+opened after it:** the first brings it, whole, and the next shows it. The files of the release
+before stay until the one after, for a page still open on them, and a refresh downloads nothing
+the device has. A page is saved only if it really is the site, so a host error page never replaces it. With the web
 manifest, this lets the browser offer to install the site as an app; there is no button of
 ours. The approach is the Pantheon's, shared across projects.
 
@@ -858,11 +860,22 @@ The shape is `Exam` in `shared/courseTypes.ts`; the data lives in paperfetch, wh
 starts with `npm run scaffold:course` (README, "Adding a course").
 
 **Loading.** The site loads the course list and each course from the server (SERVER.md, "The
-courses") when a page needs them, once per visit. While they come it shows "טוען…" in place
-of the content; when the server cannot be reached, a line that says so and "לנסות שוב". The
-service worker keeps a copy: the list and every course it names, saved whenever the list
-comes, so all of them open offline; online, the server's answer is taken when it comes within
-2.5 seconds, the saved copy otherwise.
+courses") when a page needs them, once per visit.
+
+- **What the device has is shown first** (the owner, 2026-12-23: no loading on a refresh): the
+  list as it last came, and the course's copy. The server is asked meanwhile. A new list takes its
+  place on the screen; a changed course shows the next time it is opened, so nothing moves under a
+  student in the middle of a question; a course the server refuses goes from the screen at once.
+- **A course this session keeps is asked for by its tag** (`If-None-Match`), so one that did not
+  change is not downloaded again.
+- **On a refresh the first drawing waits for the course's copy,** up to 0.6 seconds, and until then
+  the browser keeps the page as it was (`src/main.tsx`). The Questions tab draws its first 8
+  questions and the rest right after.
+- **A loading screen** is for what the device does not have: the shapes of the page to come, in
+  their places, fading in after 0.3 seconds (`Skeleton`), so what comes quickly shows none. When the
+  server cannot be reached and there is no copy, a line that says so and "לנסות שוב".
+- **Offline copies:** the service worker keeps the list and, for a guest, every open course it
+  names, saved whenever the list comes, so all of them open offline.
 
 **Required.** `npm run check` fails without them (`src/courses/__tests__/courseData.test.ts`).
 
@@ -1134,8 +1147,8 @@ changes either setting.
 - **Offline,** the service worker saves public courses only (`no-store` on every other; it
   deletes a copy the server refuses or the list locks). A signed-in student has the courses they
   opened: the site keeps each in a store of its own (`src/account/courseCopy.ts`), named by the
-  hash of the session so no other account reads it, and shows it when the server does not answer
-  within 2.5 seconds. A course's copy goes when the server refuses it or the list locks or drops
+  hash of the session so no other account reads it, and shows it at once while the server is
+  asked (section 6, "Loading"). A course's copy goes when the server refuses it or the list locks or drops
   it; every copy goes on signing out, on deleting the account and when the session is refused.
 
 ### Admin screen

@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { useContext, useDeferredValue } from 'react';
 import { CoveringContext } from '../../context/covering';
 import type { QuestionLinks } from '../../components/question/QuestionTags';
 import type { StudyMarks } from '../../components/question/StudyMenu';
@@ -8,6 +8,8 @@ import { STRINGS, fromExams, questionCount, showMore } from '../../strings';
 import QuestionRow from './QuestionRow';
 
 const PAGE = 50;
+/** Drawn first: more than a screen holds. Fifty with their formulas keep a phone busy for a second. */
+const FIRST = 8;
 
 interface Props extends QuestionLinks {
   search: QuestionSearch;
@@ -24,6 +26,7 @@ export default function QuestionResults(props: Props) {
   const { search, resetKey, chapterColor, goToExam, study, reserved, ...links } = props;
   const { results } = search;
   const page = usePagination(results.length, { pageSize: PAGE, resetKey });
+  const drawn = useDeferredValue(page.visible, Math.min(FIRST, page.visible));
   const covering = useContext(CoveringContext);
   const focus = { topics: search.chosen.topic, types: search.chosen.type };
   return (
@@ -37,7 +40,7 @@ export default function QuestionResults(props: Props) {
       </h2>
       {results.length ? (
         <ol className="questions-list">
-          {results.slice(0, page.visible).map((found) => (
+          {results.slice(0, drawn).map((found) => (
             <QuestionRow
               key={found.key}
               found={found}

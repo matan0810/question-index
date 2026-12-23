@@ -42,7 +42,7 @@ writes courses.
   gets 503.
 - `GET /courses` is the list for the home page (each course's `CourseSummary`; a locked one as
   its id, name, colour and lock; a closed one left out), `GET /courses/<id>` the whole document,
-  with its SHA-256 as an ETag: an unchanged copy costs a 304. A public course may be cached for
+  with its SHA-256 as an ETag, which the site may read and send back: an unchanged copy costs a 304. A public course may be cached for
   a minute; the list and every other course are `private, no-store`.
 - **Access** (DESIGN.md, "Course access") is checked from the session before anything else:
   401 for a guest, 403 without a grant, 404 for a closed course. Publishing never touches

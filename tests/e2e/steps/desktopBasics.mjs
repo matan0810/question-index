@@ -225,11 +225,10 @@ export async function run(ctx) {
   await page.locator('.family-banner').waitFor();
   await page.locator('.question-row').first().waitFor();
   assert.ok(promised >= 3, 'a family has at least three questions');
-  assert.equal(
-    await page.locator('.question-row').count(),
-    promised,
-    'the search shows exactly the family',
-  );
+  // The first questions are drawn at once, the rest a moment later.
+  await page
+    .waitForFunction((n) => document.querySelectorAll('.question-row').length === n, promised)
+    .catch(() => assert.fail('the search shows exactly the family'));
   await page.locator('.question-row .family-link').first().waitFor();
   await page.locator('.family-banner-clear').click();
   await page.locator('.family-banner').waitFor({ state: 'detached' });

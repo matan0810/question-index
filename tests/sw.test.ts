@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { describe, expect, it } from 'vitest';
+import { OPEN_STORE } from '../src/account/courseCopy';
 
 const ORIGIN = 'https://site.test';
 const SCOPE = '/question-index/';
@@ -30,7 +31,11 @@ function sandbox() {
   const store = new Map<string, Response>();
   const handlers: Record<string, Handler> = {};
   const abs = (r: Req) => new URL(typeof r === 'string' ? r : r.url, ORIGIN).href;
+  let hung = false;
+  const asked: string[] = [];
   const fetch = async (r: Req) => {
+    asked.push(new URL(abs(r)).pathname);
+    if (hung) return new Promise<Response>(() => undefined);
     const answer = routes.get(new URL(abs(r)).pathname);
     if (answer === undefined) throw new TypeError('network down');
     if (typeof answer === 'string') return new Response(answer, { status: 200 });
@@ -66,23 +71,29 @@ function sandbox() {
   vm.runInNewContext(SOURCE, { self, caches, fetch, URL, Response, RegExp, setTimeout, Promise });
   for (const path of EXTRAS) routes.set(path, 'file');
 
-  const respond = async (path: string, mode: string) => {
+  const respond = async (path: string, mode: string, headers = {}) => {
     let answer: Promise<Response> | undefined;
     const later: Promise<unknown>[] = [];
     handlers.fetch?.({
-      request: { method: 'GET', url: path.startsWith('http') ? path : ORIGIN + path, mode },
+      request: {
+        method: 'GET',
+        url: path.startsWith('http') ? path : ORIGIN + path,
+        mode,
+        headers: new Headers(headers),
+      },
       respondWith: (p: Promise<Response>) => (answer = p),
       waitUntil: (p: Promise<unknown>) => void later.push(p),
     });
     if (!answer) return undefined;
     const res = await answer;
     await new Promise((r) => setTimeout(r, 10)); // let background saves finish
-    await Promise.all(later);
+    if (!hung) await Promise.all(later);
     return res.text();
   };
 
   return {
     routes,
+    hang: () => (hung = true),
     stored: () => [...store.keys()].map((u) => new URL(u).pathname).sort(),
     names,
     others,
@@ -98,12 +109,17 @@ function sandbox() {
     },
     open: (path = SCOPE) => respond(path, 'navigate'),
     get: (path: string) => respond(path, 'no-cors'),
-    api: (path: string) => respond(API + path, 'cors'),
+    api: (path: string, headers = {}) => respond(API + path, 'cors', headers),
+    asked,
     saved: () => [...store.keys()].filter((u) => u.startsWith(API)).map((u) => u.slice(API.length)),
   };
 }
 
 describe('service worker', () => {
+  it('names its store as the site looks for it', () => {
+    expect(SOURCE).toContain(`const CACHE = '${OPEN_STORE}';`);
+  });
+
   it('installing saves the page, its script and the icons', async () => {
     const sw = sandbox();
     sw.routes.set(SCOPE, sitePage('one'));
@@ -124,7 +140,7 @@ describe('service worker', () => {
     await expect(sw.api('/courses/infi2')).rejects.toThrow();
   });
 
-  it('saves the woff2 fonts the stylesheet uses, not the older formats, and drops them with an old release', async () => {
+  it('saves the woff2 fonts the stylesheet uses, not the older formats, and drops them two releases on', async () => {
     const sw = sandbox();
     const page = sitePage('one').replace(
       '</head>',
@@ -143,6 +159,10 @@ describe('service worker', () => {
     expect(sw.stored()).not.toContain(`${SCOPE}assets/font-a.ttf`);
     sw.routes.set(SCOPE, sitePage('two'));
     sw.routes.set(`${SCOPE}assets/two.js`, 'new');
+    await sw.open();
+    expect(sw.stored()).toContain(`${SCOPE}assets/font-a.woff2`);
+    sw.routes.set(SCOPE, sitePage('three'));
+    sw.routes.set(`${SCOPE}assets/three.js`, 'newer');
     await sw.open();
     expect(sw.stored()).not.toContain(`${SCOPE}assets/font-a.woff2`);
   });
@@ -166,16 +186,36 @@ describe('service worker', () => {
     expect(await sw.open()).toBe(sitePage('one'));
   });
 
-  it('a new release replaces the page and drops the old script', async () => {
+  it('a refresh never waits for the network, and downloads nothing it has', async () => {
+    const sw = sandbox();
+    sw.routes.set(SCOPE, sitePage('one'));
+    sw.routes.set(`${SCOPE}assets/one.js`, 'code');
+    await sw.install();
+    sw.asked.length = 0;
+    expect(await sw.open()).toBe(sitePage('one'));
+    expect(sw.asked).toEqual([SCOPE]);
+    sw.hang();
+    expect(await sw.open()).toBe(sitePage('one'));
+  });
+
+  it('a new release shows on the next opening, and the one before keeps its files', async () => {
     const sw = sandbox();
     sw.routes.set(SCOPE, sitePage('one'));
     sw.routes.set(`${SCOPE}assets/one.js`, 'old');
     await sw.install();
     sw.routes.set(SCOPE, sitePage('two'));
     sw.routes.set(`${SCOPE}assets/two.js`, 'new');
-    expect(await sw.open()).toBe(sitePage('two'));
+    expect(await sw.open()).toBe(sitePage('one'));
     expect(sw.stored()).toContain(`${SCOPE}assets/two.js`);
+    // A page still open on the old release finds its files.
+    expect(sw.stored()).toContain(`${SCOPE}assets/one.js`);
+    expect(await sw.open()).toBe(sitePage('two'));
+    sw.routes.set(SCOPE, sitePage('three'));
+    sw.routes.set(`${SCOPE}assets/three.js`, 'newer');
+    await sw.open();
+    expect(await sw.open()).toBe(sitePage('three'));
     expect(sw.stored()).not.toContain(`${SCOPE}assets/one.js`);
+    expect(sw.stored()).toContain(`${SCOPE}assets/two.js`);
   });
 
   it('with no network at all, the saved site opens', async () => {
@@ -203,6 +243,22 @@ describe('service worker', () => {
       sw.routes.set('/courses/beta', '{"b":1}');
       await sw.api('/courses');
       expect(sw.saved().sort()).toEqual(['/courses', '/courses/alpha']);
+    });
+
+    it("a signed-in student's list asks for no course, and still takes the locked ones away", async () => {
+      const sw = sandbox();
+      sw.routes.set('/courses', list(open('alpha'), open('beta')));
+      sw.routes.set('/courses/alpha', '{"a":1}');
+      sw.routes.set('/courses/beta', '{"b":1}');
+      await sw.api('/courses/alpha');
+      sw.asked.length = 0;
+      const signedIn = { Authorization: 'Bearer x' };
+      await sw.api('/courses', signedIn);
+      expect(sw.asked).toEqual(['/courses']);
+      expect(sw.saved().sort()).toEqual(['/courses', '/courses/alpha']);
+      sw.routes.set('/courses', list(open('beta')));
+      await sw.api('/courses', signedIn);
+      expect(sw.saved()).toEqual(['/courses']);
     });
 
     it('a course the server marks no-store is never saved', async () => {

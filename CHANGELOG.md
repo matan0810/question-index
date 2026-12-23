@@ -9,6 +9,14 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- A refresh shows the page at once, with no loading screen: what the device already has is drawn
+  first, and the server is asked meanwhile. A refresh no longer downloads the course again when it
+  did not change. The Questions tab draws its first questions sooner.
+- When something does have to load, the shapes of the page show in their places instead of a line.
+- A new version of the site shows the second time it is opened after a release.
+
 ## [1.21.1] - 2026-12-23
 
 ### Added

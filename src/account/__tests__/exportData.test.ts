@@ -13,6 +13,7 @@ describe('the download of my data', () => {
         theme: 'dark',
         account: JSON.stringify({ token: TOKEN, name: 'דנה' }),
         pending: '{"progress_80135":"[]"}',
+        courses: '{"signedIn":true,"list":[]}',
       },
       '1.15.0',
       AT,

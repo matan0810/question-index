@@ -62,7 +62,7 @@ interface Props {
 // The open tab; its files are usually here before it is asked for (`tabFiles`).
 export default function CourseTabs(props: Props) {
   return (
-    <Suspense fallback={<LoadState loaded={{ state: 'loading' }} />}>
+    <Suspense fallback={<LoadState shape="tab" loaded={{ state: 'loading' }} />}>
       <OpenTab {...props} />
     </Suspense>
   );

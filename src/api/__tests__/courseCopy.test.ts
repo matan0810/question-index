@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { courseSummary, publicDoc } from '../../../shared/courseDoc';
-import { dropCopies } from '../../account/courseCopy';
+import { dropCopies, OPEN_STORE } from '../../account/courseCopy';
 import { saveAccount } from '../../account/session';
 import { COURSE_DOCS } from '../../test/courses';
-import { forgetCourses, loadCourse, loadCourseList } from '../courses';
+import { forgetCourses, loadCourse, loadCourseList, onRefused, savedCourseList } from '../courses';
 
 const ORIGIN = 'https://api.test';
 const [doc] = COURSE_DOCS;
@@ -28,6 +28,9 @@ const cacheStorage = {
     };
   },
 };
+const url = `${ORIGIN}/courses/${doc.id}`;
+/** The server's answer, which comes after the copy was shown, has been dealt with. */
+const settled = () => new Promise((done) => setTimeout(done, 5));
 const saved = () => [...stores.values()].flatMap((store) => [...store.keys()]);
 
 const gives = (cacheControl = 'private, no-store') =>
@@ -61,7 +64,6 @@ beforeEach(() => {
   saveAccount(account);
 });
 afterEach(() => {
-  vi.useRealTimers();
   vi.unstubAllGlobals();
 });
 
@@ -72,13 +74,46 @@ describe("a signed-in student's copy of a course", () => {
     expect(await number(answers(503))).toBe(doc.course.number);
   });
 
-  it('opens it when the server is slow to answer', async () => {
+  it('opens it at once, however slow the server is', async () => {
     await open(gives());
-    vi.useFakeTimers({ toFake: ['setTimeout'] });
-    const loading = number(vi.fn<typeof fetch>(() => new Promise<Response>(() => undefined)));
-    while (!vi.getTimerCount()) await new Promise((done) => setImmediate(done));
-    await vi.advanceTimersByTimeAsync(3000);
-    expect(await loading).toBe(doc.course.number);
+    const never = vi.fn<typeof fetch>(() => new Promise<Response>(() => undefined));
+    expect(await number(never)).toBe(doc.course.number);
+  });
+
+  it('asks the server only for what changed, and keeps the new copy for the next time', async () => {
+    const tagged = (tag: string, name: string) =>
+      vi.fn<typeof fetch>(async (_url, init) => {
+        const same = new Headers(init?.headers).get('If-None-Match') === tag;
+        const body = { ...publicDoc(doc), course: { ...doc.course, name } };
+        return new Response(same ? null : JSON.stringify(body), {
+          status: same ? 304 : 200,
+          headers: { 'Cache-Control': 'private, no-store', ETag: tag },
+        });
+      });
+    const name = async (send: typeof fetch) => {
+      const loaded = await open(send);
+      await settled();
+      return loaded && 'course' in loaded ? loaded.course.COURSE.name : undefined;
+    };
+    expect(await name(tagged('"1"', 'one'))).toBe('one');
+    const same = tagged('"1"', 'one');
+    expect(await name(same)).toBe('one');
+    expect((await same.mock.results[0]?.value)?.status).toBe(304);
+    // What is on the screen stays as it is; the change shows the next time.
+    expect(await name(tagged('"2"', 'two'))).toBe('one');
+    expect(await name(noNetwork)).toBe('two');
+  });
+
+  it('asks again from the start when the copy is of a shape this release cannot read', async () => {
+    await open(gives());
+    for (const store of stores.values()) store.set(url, new Response('{"old":1}'));
+    expect(await number(gives())).toBe(doc.course.number);
+  });
+
+  it("opens a public course for a guest from the service worker's copy", async () => {
+    saveAccount(undefined);
+    stores.set(OPEN_STORE, new Map([[url, new Response(JSON.stringify(publicDoc(doc)))]]));
+    expect(await number(noNetwork)).toBe(doc.course.number);
   });
 
   it('keeps nothing for a guest, nor a course any cache may keep', async () => {
@@ -102,8 +137,18 @@ describe("a signed-in student's copy of a course", () => {
   ])('goes when the course is %s', async (_why, status) => {
     await open(gives());
     expect(saved()).toHaveLength(1);
+    const refused = vi.fn();
+    const stop = onRefused(refused);
     await open(answers(status));
+    await settled();
+    stop();
     expect(saved()).toEqual([]);
+    // It was on the screen from its copy: the page is told, and finds the refusal.
+    expect(refused).toHaveBeenCalledTimes(1);
+    const now = await loadCourse(doc.id, ORIGIN, noNetwork);
+    expect(now).toEqual(
+      status === 404 ? undefined : { lock: status === 403 ? 'grant' : 'sign-in' },
+    );
   });
 
   it('goes when the list locks the course, and stays with an old list of a guest', async () => {
@@ -124,7 +169,9 @@ describe("a signed-in student's copy of a course", () => {
 
   it('is not written after signing out, and signing out leaves none', async () => {
     let answer: (r: Response) => void = () => undefined;
-    const loading = open(vi.fn<typeof fetch>(() => new Promise((done) => (answer = done))));
+    const slow = vi.fn<typeof fetch>(() => new Promise((done) => (answer = done)));
+    const loading = open(slow);
+    await vi.waitFor(() => expect(slow).toHaveBeenCalled());
     saveAccount(undefined);
     answer(await gives()(''));
     await loading;
@@ -134,5 +181,28 @@ describe("a signed-in student's copy of a course", () => {
     stores.set('another-site', new Map());
     await dropCopies();
     expect([...stores.keys()]).toEqual(['another-site']);
+  });
+});
+
+describe('the course list this device has', () => {
+  const list = (entries: unknown[]) =>
+    vi.fn<typeof fetch>(async () => new Response(JSON.stringify(entries)));
+
+  it('is here for the next opening, only for the one it came to', async () => {
+    expect(savedCourseList()).toBeUndefined();
+    await loadCourseList(ORIGIN, list([courseSummary(doc)]));
+    expect(savedCourseList()?.map((c) => c.id)).toEqual([doc.id]);
+    saveAccount(undefined);
+    expect(savedCourseList()).toBeUndefined();
+  });
+
+  it("is not replaced by a guest's old list, nor read when it is not a list", async () => {
+    await loadCourseList(ORIGIN, list([courseSummary(doc)]));
+    forgetCourses();
+    const { id, course } = doc;
+    await loadCourseList(ORIGIN, list([{ id, course, color: '#123456', lock: 'sign-in' }]));
+    expect(savedCourseList()?.[0]?.lock).toBeUndefined();
+    localStorage.setItem('pastpaper:courses', '{"signedIn":true,"list":[{"id":"../x"}]}');
+    expect(savedCourseList()).toBeUndefined();
   });
 });

@@ -283,6 +283,88 @@ textarea {
 .load-state p {
   margin: 0;
 }
+/* What comes at once shows no line and no shapes before it (DESIGN.md, "Loading"). */
+.load-line,
+.skeleton {
+  animation: load-in 0.25s ease 0.3s backwards;
+}
+@keyframes load-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The shapes of what is coming, in the places it will take. */
+.skeleton,
+.skeleton-cards,
+.skeleton-cards > div,
+.skeleton-hero {
+  display: grid;
+  gap: 20px;
+}
+.skeleton-hero,
+.skeleton-tabs,
+.skeleton-cards > div {
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+}
+.skeleton-hero {
+  align-content: end;
+  min-block-size: 196px;
+  padding: 30px 38px 24px;
+  border-radius: 32px;
+}
+.skeleton-tabs {
+  block-size: 58px;
+  border-radius: 20px;
+}
+.skeleton.is-cards {
+  margin-block-start: 34px;
+}
+.skeleton-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+.skeleton-cards > div {
+  align-content: start;
+  min-block-size: 168px;
+  padding: 22px 24px;
+  border-radius: 28px;
+}
+.is-course .skeleton-cards > div,
+.is-tab .skeleton-cards > div {
+  min-block-size: 300px;
+}
+.skeleton i {
+  block-size: 16px;
+  inline-size: 100%;
+  border-radius: 8px;
+  background: var(--well);
+  animation: skeleton-breathe 1.6s ease-in-out infinite alternate;
+}
+.skeleton i:nth-child(1) {
+  inline-size: 28%;
+}
+.skeleton i:nth-child(2) {
+  block-size: 30px;
+  inline-size: 56%;
+}
+@keyframes skeleton-breathe {
+  to {
+    opacity: 0.45;
+  }
+}
+@media (max-width: 720px) {
+  .skeleton-hero {
+    min-block-size: 0;
+    padding: 22px 20px;
+    border-radius: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton i {
+    animation: none;
+  }
+}
 .load-retry {
   padding: 9px 20px;
   border: 1px solid var(--border);
