@@ -33,6 +33,8 @@ jobs:
       # The real ones are checked by these tests in paperfetch before they are published.
       - run: npm run data:pull
       - run: npm run check
+      - name: The server builds (nothing is published)
+        run: npm run worker:build
       # What each course's data still lacks; it never fails (DESIGN.md, "Course data").
       - name: Course data report
         run: npm run data:report

@@ -29,6 +29,7 @@ Live at https://matan0810.github.io/question-index/
 - `npm run check`: types, lint, format, unit tests (including the integrity of every course's
   data). Must pass before any push.
 - `npm run build && npm run e2e`: the browser test.
+- `npm run worker:build`: the server builds as a deploy would; nothing is published.
 - `npm run size`: after a build, what a first visit downloads, against its budget.
 - `npm run bump -- patch|minor|major`: prepare a release (`CLAUDE.md`, section 9).
 - `npm run data:pull`: the courses the tests, the browser test and the brand files run on,

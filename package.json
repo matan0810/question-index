@@ -22,6 +22,7 @@
     "backtest": "vitest run --silent=false --reporter=dot src/utils/__tests__/backtest.test.ts",
     "bump": "node scripts/bump.ts",
     "worker:dev": "wrangler dev --config worker/wrangler.jsonc",
+    "worker:build": "wrangler deploy --dry-run --config worker/wrangler.jsonc",
     "data:pull": "node scripts/pull-courses.ts"
   },
   "dependencies": {

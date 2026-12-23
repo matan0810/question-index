@@ -9,6 +9,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- For the owner: the working rules match the template's, every push checks that the server
+  builds, and the build and test tools are updated.
+
 ## [1.21.2] - 2026-12-23
 
 ### Changed
