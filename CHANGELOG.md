@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.21.1] - 2026-12-23
+
 ### Added
 
 - The site counts its use in daily sums: how many devices came, which courses and tabs they opened,
