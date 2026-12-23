@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-23
+
 ### Changed
 
 - The first visit is faster: the home page no longer waits for what only a course needs, and the
