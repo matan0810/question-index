@@ -170,10 +170,10 @@ One reusable workflow, `.github/workflows/checks.yml`, called on every push to `
 working branches), every pull request, and again on `master` before a deploy, so `dev` and
 production can never drift apart. A new check belongs there.
 
-| Job                                    | What it proves                                             |
-| -------------------------------------- | ---------------------------------------------------------- |
-| Types, lint, format, audit, unit tests | `npm audit --omit=dev --audit-level=high`, `npm run check` |
-| Browser smoke test                     | `npm run e2e`: desktop and phone, every course and tab     |
+| Job                                    | What it proves                                                        |
+| -------------------------------------- | --------------------------------------------------------------------- |
+| Types, lint, format, audit, unit tests | `npm audit --omit=dev --audit-level=high`, `npm run check`            |
+| Browser smoke test                     | `npm run e2e`: desktop and phone, every course and tab, accessibility |
 
 ## 8. Versions
 
@@ -222,6 +222,8 @@ CHANGELOG alone always tells what is live.
 
 ## 10. Something is wrong in production
 
+- _How it is found:_ `.github/workflows/uptime.yml` checks the site and the server every half
+  hour and opens an issue labelled `site-down`, which it closes once all is well.
 - _Rollback first:_ the owner re-runs the deploy of the previous release from the Actions
   tab (or the host's rollback), from a phone.
 - _Hotfix:_ fix on `dev` with a test that reproduces the bug, a `Fixed` line in the
