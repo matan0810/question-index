@@ -27,6 +27,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 - On a phone, "Filter" is as tall as "Sort", the points line up with the question's source, and a
   full stop after a long formula no longer falls on a line of its own.
 - The rows of "What changed lately" line up with their heading.
+- In Practice, the count of solved questions is out of all the course's questions, as the number
+  beside it.
 - In dark mode the checkboxes are dark, and the Google button matches the other buttons.
 
 ## [1.18.3] - 2026-12-20

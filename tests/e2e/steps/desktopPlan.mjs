@@ -216,6 +216,27 @@ export async function run(ctx) {
   await page.goto(`${url}#/course/discrete?tab=exams`);
   await page.locator('.course-hero .plan-countdown').waitFor();
   await page.locator('.course-hero .study-progress').waitFor();
+  // Practice draws on every exam: the solved are counted out of the questions its card names.
+  await page.goto(`${url}#/course/discrete?tab=practice`);
+  const years = await page.evaluate(() => {
+    const was = localStorage.getItem('pastpaper:yearFrom:80181');
+    localStorage.setItem('pastpaper:yearFrom:80181', '2020');
+    return was;
+  });
+  await page.reload();
+  await page.locator('.practice-home').waitFor();
+  const cardText = await page.locator('.course-hero').innerText();
+  const outOf = /מתוך (\d+) שאלות/.exec(cardText)?.[1];
+  assert.ok(outOf, 'the card says how many are solved');
+  assert.equal(cardText.split(outOf).length - 1, 2, `the two counts agree on ${outOf}`);
+  await page.evaluate(
+    (was) =>
+      was === null
+        ? localStorage.removeItem('pastpaper:yearFrom:80181')
+        : localStorage.setItem('pastpaper:yearFrom:80181', was),
+    years,
+  );
+  await page.reload();
   await openSettings(page, 'ההתקדמות בקורס');
   await page.getByRole('dialog').getByRole('button', { name: 'איפוס ההתקדמות' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'איפוס', exact: true }).click();

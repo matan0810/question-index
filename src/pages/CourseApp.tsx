@@ -19,7 +19,7 @@ import CourseTabs from './CourseTabs';
 export default function CourseApp({ course }: { course: CourseData }) {
   const state = useCourseState(course);
   const { navigation, global, reserved, report } = state;
-  const practiceOpen = navigation.activeTab === 'practice';
+  const { exams: counted, ...filters } = state.header;
 
   return (
     <FamiliesContext.Provider value={state.families}>
@@ -35,16 +35,12 @@ export default function CourseApp({ course }: { course: CourseData }) {
           />
           <main>
             {state.card ? (
-              <CourseHero
-                course={course.COURSE}
-                exams={practiceOpen ? course.EXAMS : state.exams}
-                {...state.header}
-              />
+              <CourseHero course={course.COURSE} exams={counted} {...filters} />
             ) : (
               <h1 className="visually-hidden">{course.COURSE.name}</h1>
             )}
             <TabBar tab={navigation.activeTab} setTab={navigation.setActiveTab} />
-            {!state.card && <CourseFilters {...state.header} />}
+            {!state.card && <CourseFilters {...filters} />}
             <CourseTabs
               course={course}
               exams={state.exams}

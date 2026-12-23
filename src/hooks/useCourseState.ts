@@ -43,7 +43,10 @@ export function useCourseState(course: CourseData) {
   const exams = global.displayExams;
   const families = useFamilyIndex(course.TRAPS, exams, navigation.goToFamily);
   const examFormat = useExamFormat(course);
-  const total = useMemo(() => countQuestions(exams), [exams]);
+  // Practice draws on every exam, whatever the filters, so its card counts them all.
+  const tab = navigation.activeTab;
+  const counted = tab === 'practice' ? EXAMS : exams;
+  const total = useMemo(() => countQuestions(counted), [counted]);
   const guideState = useGuide(params, setParams);
   useRememberCourse(course.id);
 
@@ -106,7 +109,6 @@ export function useCourseState(course: CourseData) {
 
   // The course's card tops every tab; on a phone only Overview, and the other tabs keep to the
   // filters, so what the tab shows starts at once.
-  const tab = navigation.activeTab;
   const card = !phone || tab === 'overview';
   // What the header shows of the student's progress, once there is any.
   const headerProgress = marked
@@ -141,6 +143,7 @@ export function useCourseState(course: CourseData) {
     card,
     /** The course's filters and, beside them, where the student stands. */
     header: {
+      exams: counted,
       filters: tab === 'practice' ? null : global,
       progress: card ? headerProgress : null,
       // Practice says both on its own home.
