@@ -5,7 +5,7 @@ import { gzipSync } from 'node:zlib';
 // visit downloads, gzipped, before the home page and before a course can be drawn. A change
 // that passes a limit makes the site slower for everyone, so raising one is a decision, said
 // in the commit. KB of 1,000 bytes, as Vite prints them.
-const LIMITS = { firstJs: 135, firstCss: 24, allJs: 290 };
+const LIMITS = { firstJs: 135, firstCss: 24, firstFont: 13, allJs: 290 };
 
 const page = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
 const tags = [
@@ -19,10 +19,13 @@ const files = tags.map(([tag, file = '']) => ({
 const total = (pick: (f: (typeof files)[number]) => boolean) =>
   files.filter(pick).reduce((sum, f) => sum + f.size, 0);
 const js = (f: { file: string }) => f.file.endsWith('.js');
+const css = (f: { file: string }) => f.file.endsWith('.css');
+const font = (f: { file: string }) => f.file.endsWith('.woff2');
 
 const sizes: Record<keyof typeof LIMITS, number> = {
   firstJs: total((f) => js(f) && !f.lazy),
-  firstCss: total((f) => !js(f) && !f.lazy),
+  firstCss: total((f) => css(f) && !f.lazy),
+  firstFont: total(font),
   allJs: total(js),
 };
 let over = !files.length;
