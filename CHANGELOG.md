@@ -9,6 +9,8 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+## [1.21.3] - 2026-12-24
+
 ### Fixed
 
 - Dark mode: the red of the erase and remove actions is lighter, so it can be read.
