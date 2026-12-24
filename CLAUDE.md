@@ -255,6 +255,7 @@ CHANGELOG alone always tells what is live.
   tab (or the host's rollback), from a phone.
 - _Hotfix:_ fix on `dev` with a test that reproduces the bug, a `Fixed` line in the
   CHANGELOG, then ask the owner for a `patch` release.
+- _Lost or damaged data:_ `SERVER.md`, "Restoring the database"; only on the owner's order.
 - _Undo a release:_ `git revert` on `dev`, then a `patch` release. Never reset or
   force-push.
 

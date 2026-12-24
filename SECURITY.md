@@ -148,6 +148,9 @@ navigates the page to the Worker, which sends it to Google's sign-in page
 - Every hash about a person is keyed by `ACCOUNT_PEPPER`, which lives only in Cloudflare. If
   it were lost, every account would become unreachable (and be deleted after 24 months idle);
   if it leaked together with the database, the hashes would be no stronger than a bare SHA-256.
+- What is deleted leaves the database at once, but Cloudflare's own history of it (Time Travel) can
+  bring it back for 7 days on the free plan. After a restore, whoever had asked to be deleted is
+  deleted again (SERVER.md, "Restoring the database").
 - Reports are anonymous by design, signed in or not: someone could send many
   from many addresses. The daily cap bounds it, and each report is read by a person.
 - An error's count is what devices say of themselves: someone could send made-up ones, within the

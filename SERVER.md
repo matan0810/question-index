@@ -166,6 +166,75 @@ nothing waits for a request or a person:
 | An account, with all it has | after 24 months without a signed-in call    |
 | A grant                     | with its account, or its course unpublished |
 
+## Restoring the database
+
+Cloudflare keeps the history of the database `pastpaper` by itself
+([Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/)): on the free plan it
+can go back to any minute of the last 7 days. There is no other copy (issue #31). The commands
+below follow Cloudflare's documentation and have not been run here yet.
+
+**When.** Accounts, grants or progress were lost or damaged: a wrong deletion, a bug, a migration
+gone wrong. Not for a site that is down (CLAUDE.md, section 10), and not for a wrong course: its
+source is in `matan0810/paperfetch`, and
+[Publish courses](https://github.com/matan0810/paperfetch/actions/workflows/publish.yml) writes it again.
+
+**What it costs.** The whole database goes back, never one student. What was saved after the chosen
+minute is lost from the server, and a device still signed in then takes the older progress. So pick
+**the last minute before the damage**, not an earlier one.
+
+**What it needs.** A computer with Node.js and the owner's Cloudflare login: the documentation gives
+only a command, no button in the dashboard. Run the commands outside this repository's folder, whose
+config has no database id.
+
+1. **Stop the cause.** Run no deploy and no publishing until step 6. If the new Worker does the
+   damage, roll it back first (above, "Rollback").
+2. **Sign in, and look without changing anything.** The time carries Israel's offset: `+02:00` in
+   winter, `+03:00` in summer.
+
+   ```
+   npx wrangler@4 login
+   npx wrangler@4 d1 time-travel info pastpaper --timestamp="2026-12-24T14:05:00+02:00"
+   ```
+
+   It answers with a bookmark. An error means the minute is out of reach.
+
+3. **Note who is there now,** to know afterwards who had asked to be deleted: in the
+   [D1 page](https://dash.cloudflare.com/?to=/:account/workers/d1) → `pastpaper` → Console, or by a
+   session with the Cloudflare connector. Keep the answer out of every repository.
+
+   ```sql
+   SELECT u.id, COUNT(d.name) AS saved FROM users u LEFT JOIN user_data d ON d.user = u.id GROUP BY u.id;
+   ```
+
+4. **Restore,** and answer `y`. It overwrites the database. Copy the bookmark it prints for undoing.
+
+   ```
+   npx wrangler@4 d1 time-travel restore pastpaper --timestamp="2026-12-24T14:05:00+02:00"
+   ```
+
+   To undo: `npx wrangler@4 d1 time-travel restore pastpaper --bookmark="<that bookmark>"`.
+
+5. **Delete again whoever had asked for it.** Run the query of step 3 again. An account that is back
+   but was missing from the first list, and that the damage did not remove, was deleted by its
+   student: delete it from every table `forgetUsers` names (`worker/src/data.ts`). One whose `saved`
+   was 0 and no longer is had its progress erased: delete its rows from `user_data`. When the damage
+   itself removed accounts the lists cannot tell the two apart; the Worker's log shows how many
+   `DELETE /me` and `DELETE /me/data` calls there were and when, for as long as Cloudflare keeps it.
+   Then delete the saved lists.
+6. **Bring the rest up to date.** Run
+   [Deploy Worker](https://github.com/matan0810/question-index/actions/workflows/deploy-worker.yml)
+   on `master` if a migration ran after the chosen minute (not while that migration is the cause: fix
+   it first), and Publish courses if a course was published after it. Give or take back by hand the
+   grants and course access changed since.
+7. **Check.** `https://pastpaper-api.mey-apps.workers.dev/health` answers `"ok":true`; the site opens
+   a course, signs in and shows the admin screen. A student who signed in after the chosen minute is
+   signed out once and signs in again; what their device holds joins the account.
+
+**The database itself was deleted.** Do not run Deploy Worker or Publish courses: finding none, the
+deploy would create an empty one under the same name. Within 7 days it can be brought back, with its
+id, by `npx cf d1 undelete <database id>` (the id is in Cloudflare's audit log). After that,
+Time Travel cannot go to a minute before the undeletion.
+
 ## Locally
 
 `npm run worker:dev` runs the Worker with a local database (apply the migrations first with
