@@ -2,23 +2,21 @@ import type { StartHereProps } from '../../components/layout/CourseHero/StartHer
 import type { QuestionLinks } from '../../components/question/QuestionTags';
 import type { StudyMarks } from '../../components/question/StudyMenu';
 import {
-  HARD,
   HISTORY,
   MIX,
   MIX_ON,
   PICK,
   SIM,
-  SIM_ON,
+  HARD,
   type PracticeAddress,
 } from '../../hooks/usePracticeAddress';
 import type { HistoryState } from '../../hooks/useHistory';
-import { SHORT_DEFAULT, type QuizFocus } from '../../utils/shortExam';
 import type { Found } from '../../utils/questionSearch';
 import type { PlanCardProps } from './Plan';
-import { STRINGS } from '../../strings';
 import ChosenSession from './ChosenSession';
 import History from './History';
-import { isMixMark, mixQuestions } from '../../utils/mix';
+import { chosenSet } from './chosenSet';
+import { quizzes } from './quizzes';
 import PracticeHome from './PracticeHome';
 import PracticePick from './PracticePick';
 import Simulation, { type SimulationProps } from './Simulation';
@@ -66,17 +64,7 @@ export default function Practice(props: Props) {
   const openTopic = (t: string) => goToPractice({ ladder: t });
   const topics = state.syllabus.filter((t) => state.ladder(t).length > 0);
   const shared = { chapterColor, goToExam, study, back: home, ...questionLinks };
-  // A quiz starts at once on what it was asked for, untimed, and shows; not while a simulation
-  // already runs. Its own screen adjusts it first.
-  const running = simulation.state.current !== null;
-  const quizNow = (focus: QuizFocus) => {
-    simulation.state.start({ kind: 'short', focus, count: SHORT_DEFAULT }, 0);
-    goToPractice({ [SIM]: '1' });
-  };
-  const quizOn = (topic: string) =>
-    running || !simulation.quizGroups.some((g) => g.topics.includes(topic))
-      ? null
-      : () => quizNow({ topics: [topic], hard: false });
+  const quiz = quizzes(simulation, goToPractice);
 
   if (address.sim)
     return (
@@ -104,22 +92,7 @@ export default function Practice(props: Props) {
       </div>
     );
 
-  // The student's mix, or the questions marked hard.
-  const chosen = address.mix
-    ? {
-        id: MIX,
-        kicker: STRINGS.practiceMix,
-        empty: STRINGS.mixEmpty,
-        questions: mixQuestions(
-          topics.filter((t) => address.mix.split(',').includes(t)),
-          state.pool,
-          address.mixOn.split(',').filter(isMixMark),
-          study,
-        ),
-      }
-    : address.hard
-      ? { id: HARD, kicker: STRINGS.practiceHard, empty: STRINGS.practiceHardNone, questions: hard }
-      : null;
+  const chosen = chosenSet(address, { topics, pool: state.pool, marks: study, hard });
   if (chosen)
     return (
       <div className="practice">
@@ -152,7 +125,7 @@ export default function Practice(props: Props) {
           topics={topics}
           openTopic={openTopic}
           showAll={() => showTopic(topic)}
-          shortExam={quizOn(topic)}
+          shortExam={quiz.on(topic)}
           {...shared}
         />
       </div>
@@ -174,15 +147,11 @@ export default function Practice(props: Props) {
       hard={hard.length}
       history={history.history}
       openHistory={() => goToPractice({ [HISTORY]: '1' })}
-      simRunning={running}
+      simRunning={quiz.running}
       openPick={() => goToPractice({ [PICK]: '1' })}
       openHard={() => goToPractice({ [HARD]: '1' })}
-      shortHard={simulation.hard > 0 && !running ? () => quizNow({ topics: [], hard: true }) : null}
-      openQuiz={
-        running || !simulation.quizGroups.length
-          ? null
-          : () => goToPractice({ [SIM]: '1', [SIM_ON]: simulation.quizTopic })
-      }
+      shortHard={quiz.hard}
+      openQuiz={quiz.open}
       openSim={() => goToPractice({ [SIM]: '1' })}
     />
   );
