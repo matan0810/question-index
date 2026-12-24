@@ -41,7 +41,7 @@
   color: var(--dark);
 }
 .home-hero.is-continue h1 {
-  color: color-mix(in oklab, var(--course) 80%, #000);
+  color: color-mix(in oklab, var(--course) 80%, var(--mix-dark));
 }
 .home-hero p {
   position: relative;
@@ -55,7 +55,7 @@
 }
 :root[data-dark] .home-hero.is-continue h1,
 :root[data-dark] .home-hero.is-continue p {
-  color: color-mix(in oklab, var(--course) 55%, #fff);
+  color: color-mix(in oklab, var(--course) 55%, var(--mix-light));
 }
 .home-go {
   position: relative;
@@ -68,11 +68,11 @@
   background: var(--course);
   font-size: 16px;
   font-weight: 800;
-  color: #fff;
+  color: var(--on-color);
   text-decoration: none;
 }
 .home-go:hover {
-  background: color-mix(in oklab, var(--course) 85%, #000);
+  background: color-mix(in oklab, var(--course) 85%, var(--mix-dark));
 }
 
 .home-choose {
@@ -136,7 +136,7 @@
   color: var(--course-ink);
 }
 :root[data-dark] .course-card-head b {
-  color: color-mix(in oklab, var(--course) 55%, #fff);
+  color: color-mix(in oklab, var(--course) 55%, var(--mix-light));
 }
 .course-card-go {
   display: grid;
@@ -146,7 +146,7 @@
   block-size: 40px;
   border-radius: 50%;
   background: var(--course);
-  color: #fff;
+  color: var(--on-color);
 }
 .course-card-end {
   display: flex;

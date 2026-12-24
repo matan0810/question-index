@@ -76,7 +76,7 @@
   min-inline-size: 220px;
 }
 .study-menu-item.is-danger {
-  color: var(--danger-strong);
+  color: var(--danger-text-strong);
 }
 .plan-reserved .plan-link {
   font-size: 13px;

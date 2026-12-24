@@ -225,7 +225,7 @@
   background: color-mix(in srgb, var(--danger) 12%, transparent);
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--danger);
+  color: var(--danger-text);
 }
 .admin-card {
   border-radius: 16px;
@@ -366,7 +366,7 @@
   margin: 8px 0 0;
   font-size: 14px;
   font-weight: 600;
-  color: var(--danger);
+  color: var(--danger-text);
 }
 .admin-reports {
   margin: 0;
@@ -456,7 +456,7 @@
 /* An error met on devices: the browser's own words, left to right, under the Hebrew line. */
 .admin-crash {
   font-weight: 700;
-  color: var(--danger);
+  color: var(--danger-text);
 }
 .admin-report-head b {
   color: var(--dark);

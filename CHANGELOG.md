@@ -9,6 +9,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Fixed
+
+- Dark mode: the red of the erase and remove actions is lighter, so it can be read.
+
 ### Changed
 
 - For the owner: the working rules match the template's, every push checks that the server

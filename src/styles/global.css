@@ -9,6 +9,9 @@
   /* Colours of the study labels, the destructive actions and the question-type chips. */
   --danger: #c1440e;
   --danger-strong: #a83a0b;
+  /* The same reds as text and outlines: dark has one light enough to read there (AA). */
+  --danger-text: var(--danger);
+  --danger-text-strong: var(--danger-strong);
   --info: #4a7aab;
   --hard: #a0461b;
   --later: #b7871f;
@@ -53,6 +56,27 @@
   --action-ink: var(--done-text);
   --hard-bg: #fbeee6;
 
+  /* The same in both themes: what is written on a course's or a button's colour, what a
+     colour is mixed with to lighten or deepen it, shadows, the veil behind a dialog, paper. */
+  --on-color: #fff;
+  --mix-light: #fff;
+  --mix-dark: #000;
+  --shadow-chip: 0 1px 3px rgb(0 0 0 / 14%);
+  --shadow-bar: 0 6px 20px rgb(60 40 10 / 0.1);
+  --shadow-menu: 0 12px 32px rgb(60 40 20 / 14%);
+  --shadow-popover: 0 10px 28px rgb(0 0 0 / 0.14);
+  --shadow-drop: 0 12px 32px rgb(0 0 0 / 0.14);
+  --shadow-float: 0 14px 30px -14px #0004;
+  --shadow-toast: 0 12px 40px rgb(0 0 0 / 16%);
+  --shadow-dialog: 0 20px 50px -20px #0008;
+  --shadow-sheet: 0 20px 60px rgb(0 0 0 / 22%);
+  --scrim-settings: rgb(20 16 10 / 35%);
+  --scrim-sheet: rgb(0 0 0 / 0.4);
+  --scrim-confirm: #0007;
+  --scrim-guide: rgb(20 14 8 / 55%);
+  --paper-ink: #000;
+  --paper-line: #999;
+
   --radius-card: 24px;
   --radius-control: 14px;
   --page-pad: 64px;
@@ -65,6 +89,8 @@
   /* The browser's own parts (checkboxes, scroll bars) follow. */
   color-scheme: dark;
   --hard: #e0906a;
+  --danger-text: #ea8a5e;
+  --danger-text-strong: #ea8a5e;
   --later: #dcb45e;
   --recurring: #b99ad6;
   --reserved: #8fb3d9;
@@ -96,7 +122,7 @@
   --hard-bg: #3a2419;
   /* A main button is a deep green with white, as inside a course, not the light ink. */
   --action: #2f7d4f;
-  --action-text: #fff;
+  --action-text: var(--on-color);
 }
 
 /* A course or chapter colour carried as --c: as text it is lightened in the dark theme. */
@@ -104,7 +130,7 @@
   color: var(--c);
 }
 :root[data-dark] .ink-c {
-  color: color-mix(in oklab, var(--c) 55%, #fff);
+  color: color-mix(in oklab, var(--c) 55%, var(--mix-light));
 }
 
 /* ============================================================
@@ -158,12 +184,12 @@ textarea {
   --course-ink: var(--course);
 }
 :root[data-dark] :is(.course-page, .course-card, .home-hero) {
-  --course-ink: color-mix(in oklab, var(--course) 55%, #fff);
+  --course-ink: color-mix(in oklab, var(--course) 55%, var(--mix-light));
 }
 /* Dark keeps the button's colour; its outline and text are lightened to read on dark. */
 .course-page {
   --action: var(--course);
-  --action-text: #fff;
+  --action-text: var(--on-color);
   --action-ink: var(--course-ink);
 
   min-height: 100vh;

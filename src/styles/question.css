@@ -265,7 +265,7 @@
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--card-bg);
-  box-shadow: 0 10px 28px rgb(0 0 0 / 0.14);
+  box-shadow: var(--shadow-popover);
 }
 /* Physical sides on purpose: the menu opens toward the middle of the screen, whichever side
    of the row its button is on (StudyMenu measures it). */

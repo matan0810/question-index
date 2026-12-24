@@ -88,7 +88,7 @@
   background: color-mix(in oklab, var(--c, var(--course)) 12%, var(--card-bg));
 }
 :root[data-dark] .insight-icon {
-  color: color-mix(in oklab, var(--c, var(--course)) 55%, #fff);
+  color: color-mix(in oklab, var(--c, var(--course)) 55%, var(--mix-light));
   background: color-mix(in oklab, var(--c, var(--course)) 22%, var(--card-bg));
 }
 .insight-pair {

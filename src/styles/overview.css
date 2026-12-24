@@ -131,7 +131,7 @@
   font: inherit;
   font-size: 13px;
   font-weight: 800;
-  color: #fff;
+  color: var(--on-color);
   cursor: pointer;
   transition: opacity 0.15s;
 }
@@ -263,7 +263,7 @@
   color: var(--c);
 }
 :root[data-dark] .format-points {
-  color: color-mix(in oklab, var(--c) 55%, #fff);
+  color: color-mix(in oklab, var(--c) 55%, var(--mix-light));
 }
 .format-points small {
   display: block;

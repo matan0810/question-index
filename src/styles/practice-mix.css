@@ -53,7 +53,7 @@
   border: 0;
   border-radius: 99px;
   background: var(--course, var(--dark));
-  color: var(--action-text, #fff);
+  color: var(--action-text, var(--on-color));
   font: inherit;
   font-weight: 700;
   font-size: 16px;

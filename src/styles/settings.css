@@ -17,7 +17,7 @@
   border-radius: 18px;
   background: var(--card-bg);
   color: var(--text);
-  box-shadow: 0 20px 60px rgb(0 0 0 / 22%);
+  box-shadow: var(--shadow-sheet);
   overflow: hidden;
 }
 .settings-sheet[open] {
@@ -26,7 +26,7 @@
   animation: settings-in 0.18s ease-out;
 }
 .settings-sheet::backdrop {
-  background: rgb(20 16 10 / 35%);
+  background: var(--scrim-settings);
 }
 .settings-sheet[open]::backdrop {
   animation: overlay-in 0.2s;
@@ -237,7 +237,7 @@
   background: var(--card-bg);
   color: var(--dark);
   font-weight: 700;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 14%);
+  box-shadow: var(--shadow-chip);
 }
 .settings-erase {
   flex-shrink: 0;
@@ -248,11 +248,11 @@
   background: none;
   font: inherit;
   font-weight: 700;
-  color: var(--danger);
+  color: var(--danger-text);
   cursor: pointer;
 }
 .settings-erase:hover {
-  border-color: var(--danger);
+  border-color: var(--danger-text);
 }
 .settings-account-name {
   font-size: 16px;
@@ -306,7 +306,7 @@
   border-block-start: 1px solid var(--row-divider);
 }
 .settings-action.is-danger {
-  color: var(--danger);
+  color: var(--danger-text);
 }
 .settings-action:disabled {
   opacity: 0.5;
@@ -447,7 +447,7 @@
 }
 .guide-hole {
   border-radius: var(--radius-card);
-  box-shadow: 0 0 0 9999px rgb(20 14 8 / 55%);
+  box-shadow: 0 0 0 9999px var(--scrim-guide);
   transition:
     top 0.2s ease,
     left 0.2s ease,
@@ -456,7 +456,7 @@
 }
 .guide-dim {
   inset: 0;
-  background: rgb(20 14 8 / 55%);
+  background: var(--scrim-guide);
 }
 .guide-card {
   position: fixed;
@@ -468,7 +468,7 @@
   border-radius: var(--radius-card);
   background: var(--card-bg);
   border: 1px solid var(--border);
-  box-shadow: 0 20px 50px -20px #0008;
+  box-shadow: var(--shadow-dialog);
   color: var(--text);
   animation: dialog-in 0.2s ease;
 }

@@ -97,7 +97,7 @@
   border: 1px solid var(--border);
   border-radius: 18px;
   background: var(--card-bg);
-  box-shadow: 0 14px 30px -14px #0004;
+  box-shadow: var(--shadow-float);
 }
 .course-switcher-menu ul {
   margin: 0;
@@ -211,7 +211,7 @@
   pointer-events: none;
 }
 :root[data-dark] .native-select svg {
-  color: color-mix(in oklab, var(--course) 55%, #fff);
+  color: color-mix(in oklab, var(--course) 55%, var(--mix-light));
 }
 
 /* Printing a paper: a small round button, like the paper's arrows beside it. */
@@ -241,7 +241,7 @@
   background: color-mix(in oklab, var(--course) 6%, transparent);
 }
 :root[data-dark] .print-button {
-  color: color-mix(in oklab, var(--course) 55%, #fff);
+  color: color-mix(in oklab, var(--course) 55%, var(--mix-light));
 }
 
 /* ---------- Course hero ---------- */
@@ -286,7 +286,7 @@
 }
 :root[data-dark] .course-hero-kicker,
 :root[data-dark] .course-hero h1 {
-  color: color-mix(in oklab, var(--course) 50%, #fff);
+  color: color-mix(in oklab, var(--course) 50%, var(--mix-light));
 }
 .course-hero h1 {
   margin: 10px 0 0;
@@ -295,7 +295,7 @@
     system-ui,
     sans-serif;
   letter-spacing: -1.5px;
-  color: color-mix(in oklab, var(--course) 70%, #000);
+  color: color-mix(in oklab, var(--course) 70%, var(--mix-dark));
 }
 .hero-stats {
   display: flex;
@@ -397,7 +397,7 @@ button.filter-chip[aria-expanded='true'] {
   border: 1px solid var(--border);
   border-radius: 18px;
   background: var(--card-bg);
-  box-shadow: 0 14px 30px -14px #0004;
+  box-shadow: var(--shadow-float);
 }
 .select-menu-list.is-end {
   inset-inline-end: 0;
@@ -456,7 +456,7 @@ button.filter-chip[aria-expanded='true'] {
   border: 1px solid var(--border);
   border-radius: 18px;
   background: var(--card-bg);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.14);
+  box-shadow: var(--shadow-drop);
 }
 .year-panel .year-panel-title {
   margin: 0 0 10px;
@@ -613,7 +613,7 @@ button.filter-chip[aria-expanded='true'] {
   color: var(--subdued);
 }
 .mark-link.is-hard {
-  --c: var(--danger);
+  --c: var(--danger-text);
 }
 .mark-link.is-later {
   --c: var(--info);
@@ -659,11 +659,11 @@ button.filter-chip[aria-expanded='true'] {
 }
 .tab.is-on {
   background: var(--course);
-  color: #fff;
+  color: var(--on-color);
 }
 :root[data-dark] .tab.is-on {
   background: color-mix(in srgb, var(--course) 30%, var(--card-bg));
-  color: color-mix(in oklab, var(--course) 45%, #fff);
+  color: color-mix(in oklab, var(--course) 45%, var(--mix-light));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--course) 50%, var(--card-bg));
 }
 
@@ -678,7 +678,7 @@ button.filter-chip[aria-expanded='true'] {
   padding: 5px max(12px, (100vw - var(--page-width)) / 2 + var(--page-pad));
   border-width: 0 0 1px;
   border-radius: 0 0 18px 18px;
-  box-shadow: 0 6px 20px rgb(60 40 10 / 0.1);
+  box-shadow: var(--shadow-bar);
 }
 .tab-bar.is-stuck .tab {
   padding: 0 4px;
@@ -848,7 +848,7 @@ button.filter-chip[aria-expanded='true'] {
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--card-bg);
-  box-shadow: 0 12px 40px rgb(0 0 0 / 16%);
+  box-shadow: var(--shadow-toast);
 }
 .account-menu-who {
   display: flex;
@@ -906,7 +906,7 @@ button.filter-chip[aria-expanded='true'] {
   margin: 0;
   padding-inline: 10px;
   font-size: 14px;
-  color: var(--danger);
+  color: var(--danger-text);
 }
 .account-menu-note:not(:empty) {
   padding-block: 4px 8px;

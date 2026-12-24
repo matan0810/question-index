@@ -32,11 +32,11 @@
 }
 :is(.heat-cell, .heat-swatch)[data-level='3'] {
   background: var(--course);
-  color: #fff;
+  color: var(--on-color);
 }
 :is(.heat-cell, .heat-swatch)[data-level='4'] {
-  background: color-mix(in oklab, var(--course) 62%, #000);
-  color: #fff;
+  background: color-mix(in oklab, var(--course) 62%, var(--mix-dark));
+  color: var(--on-color);
 }
 :root[data-dark] :is(.heat-cell, .heat-swatch)[data-level='1'] {
   background: color-mix(in oklab, var(--course) 40%, var(--card-bg));
@@ -45,11 +45,11 @@
   background: color-mix(in oklab, var(--course) 70%, var(--card-bg));
 }
 :root[data-dark] :is(.heat-cell, .heat-swatch)[data-level='3'] {
-  background: color-mix(in oklab, var(--course) 75%, #fff);
+  background: color-mix(in oklab, var(--course) 75%, var(--mix-light));
   color: var(--series-ink);
 }
 :root[data-dark] :is(.heat-cell, .heat-swatch)[data-level='4'] {
-  background: color-mix(in oklab, var(--course) 45%, #fff);
+  background: color-mix(in oklab, var(--course) 45%, var(--mix-light));
   color: var(--series-ink);
 }
 
@@ -105,7 +105,7 @@
 }
 :root[data-dark] .heat-year.is-latest b,
 :root[data-dark] .heat-year.is-latest small {
-  color: color-mix(in oklab, var(--course) 55%, #fff);
+  color: color-mix(in oklab, var(--course) 55%, var(--mix-light));
 }
 .heat-year button[aria-expanded='true'] {
   background: var(--well);

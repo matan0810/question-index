@@ -42,7 +42,7 @@
     border: 0 !important;
     background: none !important;
     box-shadow: none !important;
-    color: #000;
+    color: var(--paper-ink);
   }
 
   .print-sheet .print-only {
@@ -80,7 +80,7 @@
 
   .print-sheet .paper-question {
     break-inside: avoid;
-    border-color: #999 !important;
+    border-color: var(--paper-line) !important;
   }
 
   .print-sheet .paper-section h3 {
