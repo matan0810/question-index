@@ -10,8 +10,14 @@ const SCREENS = [
   '#/course/infi2?tab=exams',
   '#/course/algebra2?tab=search',
   '#/course/infi2?tab=insights',
-  '#/course/discrete?settings=look',
-  '#/course/discrete?settings=reserved',
+  '#/course/discrete?tab=practice&sim=1',
+  '#/course/discrete?tab=practice&pick=1',
+  `#/course/infi2?tab=exams&exam=${encodeURIComponent('2025s_ב_I')}`,
+  '#/course/discrete?tab=insights',
+  '#/course/discrete?settings=1',
+  ...['account', 'look', 'reserved', 'progress', 'data', 'about'].map(
+    (part) => `#/course/discrete?settings=${part}`,
+  ),
 ];
 
 export async function run({ url, open, step }) {

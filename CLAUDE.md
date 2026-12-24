@@ -330,6 +330,8 @@ told. Tools pinned to the cloud sessions' versions (Playwright) are never upgrad
     sent under `pending` (a sign-in under way, under `signIn`; the errors already told to the server, under `errorsSent`; what was counted today, under `counted`). The per-course names are what an account syncs (`shared/account.ts`). Every value is parsed and checked when read (`SECURITY.md`). Renaming a
     key loses users' progress: never do it without a migration (`moveLegacyKeys` moved the bare
     names of releases up to 1.9).
+    The two offline caches are named by the repository instead (`question-index-`, `public/sw.js`;
+    `pastpaper-courses-`, `src/account/courseCopy.ts`) and hold only copies.
   - The interface is Hebrew only and right to left. Formulas are LTR islands inside it
     (`MathText`).
   - Dark mode follows the device (`prefers-color-scheme`) until the visitor chooses light or
