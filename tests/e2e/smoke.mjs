@@ -16,6 +16,7 @@ import * as desktopMore from './steps/desktopMore.mjs';
 import * as contexts from './steps/contexts.mjs';
 import * as phone from './steps/phone.mjs';
 import * as loading from './steps/loading.mjs';
+import * as tabs from './steps/tabs.mjs';
 import * as reports from './steps/reports.mjs';
 import * as access from './steps/access.mjs';
 import * as accessibility from './steps/accessibility.mjs';
@@ -28,6 +29,7 @@ const STEPS = [
   contexts,
   phone,
   loading,
+  tabs,
   reports,
   access,
   accessibility,

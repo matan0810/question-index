@@ -77,6 +77,11 @@ word so both filters share a line.
 (`TabBar`, `useScrolledPast`). At the top of the page nothing changes. A tab opened from the
 strip opens at its start. Whatever sticks to the top sits under it (`--strip`).
 
+**A change of tab is soft** (the owner, 2026-12-24): one mark slides to the tab chosen; where the
+card above the tabs is not the same height (a phone shows it on Overview alone) the tabs glide from
+where they were tapped instead of jumping; what is under them fades in. About a quarter of a second,
+and none of it for a visitor who asked for less motion (`useTabMotion`).
+
 **A button that cannot be pressed yet** is grey, and says what is missing ("קודם בוחרים תאריך",
 "בחרו נושא") rather than fade.
 

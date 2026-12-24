@@ -9,6 +9,11 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- Moving between a course's tabs is smooth: the mark slides to the tab chosen, the tabs glide
+  instead of jumping when the card above them changes, and the page under them fades in.
+
 ## [1.21.3] - 2026-12-24
 
 ### Fixed

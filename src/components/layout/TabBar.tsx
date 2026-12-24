@@ -1,4 +1,6 @@
+import type { CSSProperties } from 'react';
 import { useScrolledPast } from '../../hooks/useScrolledPast';
+import { useTabMotion } from '../../hooks/useTabMotion';
 import { STRINGS } from '../../strings';
 import type { TabId } from '../../utils/coursePage';
 import Icon, { type IconName } from '../ui/Icon';
@@ -26,7 +28,10 @@ interface Props {
 export default function TabBar({ tab, setTab }: Props) {
   const { slot, height } = useScrolledPast();
   const stuck = height !== null;
+  const motion = useTabMotion(tab, slot);
   const open = (id: string) => {
+    // Along the top of the window the tabs do not move.
+    if (!stuck) motion.keep();
     setTab(id);
     // From the strip, a tab opens at its start, not as far down as the last one was read.
     if (stuck) window.scrollTo(0, 0);
@@ -42,7 +47,12 @@ export default function TabBar({ tab, setTab }: Props) {
         className={stuck ? 'tab-bar is-stuck' : 'tab-bar'}
         role="tablist"
         aria-label={STRINGS.tabsLabel}
+        style={
+          { '--at': TABS.findIndex((t) => t.id === tab), '--of': TABS.length } as CSSProperties
+        }
       >
+        {/* The mark of the open tab: one, which slides to the tab chosen. */}
+        <span className="tab-mark" aria-hidden="true" />
         {TABS.map((t) => (
           <button
             key={t.id}

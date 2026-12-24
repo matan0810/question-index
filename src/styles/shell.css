@@ -630,14 +630,32 @@ button.filter-chip[aria-expanded='true'] {
   margin-block-start: 24px;
 }
 .tab-bar {
+  --pad: 6px;
+  --pad-block: 6px;
+  --gap: 4px;
+
+  position: relative;
   display: flex;
-  gap: 4px;
-  padding: 6px;
+  gap: var(--gap);
+  padding: var(--pad-block) var(--pad);
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 20px;
 }
+/* As wide as one tab, and `--at` tabs from the start. */
+.tab-mark {
+  --wide: calc((100% - 2 * var(--pad) - (var(--of) - 1) * var(--gap)) / var(--of));
+
+  position: absolute;
+  inset-block: var(--pad-block);
+  inset-inline-start: calc(var(--pad) + var(--at) * (var(--wide) + var(--gap)));
+  inline-size: var(--wide);
+  border-radius: 14px;
+  background: var(--course);
+  transition: inset-inline-start 0.28s cubic-bezier(0.2, 0, 0, 1);
+}
 .tab {
+  position: relative;
   flex: 1;
   display: inline-flex;
   justify-content: center;
@@ -652,19 +670,29 @@ button.filter-chip[aria-expanded='true'] {
   font-size: 15px;
   color: var(--subdued);
   cursor: pointer;
+  transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
 }
 .tab:hover {
   color: var(--dark);
   background: var(--hover-bg);
 }
 .tab.is-on {
-  background: var(--course);
+  background: none;
   color: var(--on-color);
 }
-:root[data-dark] .tab.is-on {
+:root[data-dark] .tab-mark {
   background: color-mix(in srgb, var(--course) 30%, var(--card-bg));
-  color: color-mix(in oklab, var(--course) 45%, var(--mix-light));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--course) 50%, var(--card-bg));
+}
+:root[data-dark] .tab.is-on {
+  color: color-mix(in oklab, var(--course) 45%, var(--mix-light));
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-mark,
+  .tab {
+    transition: none;
+  }
 }
 
 /* Scrolled past, the tabs stay along the top of the window: thin, words alone, in the page's
@@ -674,8 +702,10 @@ button.filter-chip[aria-expanded='true'] {
   z-index: 15;
   inset-block-start: 0;
   inset-inline: 0;
+  --pad: max(12px, (100vw - var(--page-width)) / 2 + var(--page-pad));
+  --pad-block: 5px;
+
   block-size: var(--strip);
-  padding: 5px max(12px, (100vw - var(--page-width)) / 2 + var(--page-pad));
   border-width: 0 0 1px;
   border-radius: 0 0 18px 18px;
   box-shadow: var(--shadow-bar);
@@ -684,6 +714,9 @@ button.filter-chip[aria-expanded='true'] {
   padding: 0 4px;
   border-radius: 12px;
   font-size: 14.5px;
+}
+.tab-bar.is-stuck .tab-mark {
+  border-radius: 12px;
 }
 .tab-bar.is-stuck svg {
   display: none;
