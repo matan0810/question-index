@@ -337,8 +337,15 @@ export async function run(ctx) {
   );
 
   // A choice in the filters never moves the others: what was under the pointer stays there.
+  // Measured at rest: the whole list drawn, not the cell's, and the change of tab over.
   await page.goto(`${url}#/course/discrete?tab=search`);
-  await page.locator('.question-row').first().waitFor();
+  await page.waitForFunction(
+    (n) =>
+      document.querySelectorAll('.question-row').length > n &&
+      document.getAnimations().every((a) => a.playState !== 'running'),
+    count,
+    { timeout: 3000 },
+  );
   const chips = page.locator('.facet-chip');
   const chipCount = await chips.count();
   const boxes = await page.locator('.facet-check').count();
