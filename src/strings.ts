@@ -952,7 +952,6 @@ export const PRIVACY: {
   title: string;
   summary: PrivacyText;
   sections: readonly { heading: string; blocks: readonly PrivacyBlock[] }[];
-  updated: string;
 } = {
   title: 'מדיניות פרטיות',
   summary:
@@ -1080,5 +1079,4 @@ export const PRIVACY: {
       ],
     },
   ],
-  updated: 'עודכן לאחרונה: 23 בדצמבר 2026',
 };

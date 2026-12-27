@@ -9,6 +9,10 @@ Versions up to 0.6.1 were numbered in December 2026, after the fact, from the gi
 
 ## [Unreleased]
 
+### Changed
+
+- The privacy page no longer carries a date.
+
 ## [1.21.4] - 2026-12-24
 
 ### Changed

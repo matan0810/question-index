@@ -27,7 +27,6 @@ export default function Privacy() {
             ))}
           </section>
         ))}
-        <p className="privacy-updated">{PRIVACY.updated}</p>
       </main>
       <Footer />
     </div>

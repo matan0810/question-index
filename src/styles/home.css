@@ -492,11 +492,6 @@
     display: none;
   }
 }
-.privacy-updated {
-  margin-block-start: 24px;
-  font-size: 13px;
-  color: var(--muted);
-}
 .privacy a,
 .site-footer a {
   color: color-mix(in oklab, var(--info) 85%, var(--dark));

@@ -19,7 +19,6 @@ describe('PRIVACY', () => {
     const texts = [
       PRIVACY.title,
       PRIVACY.summary,
-      PRIVACY.updated,
       ...PRIVACY.sections.flatMap((s) => [
         s.heading,
         ...s.blocks.flatMap((b) =>
